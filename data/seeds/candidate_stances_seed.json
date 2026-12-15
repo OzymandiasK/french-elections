@@ -1,0 +1,3369 @@
+{
+  "schema_version": "0.1.0",
+  "as_of_date": "2026-12-15",
+  "quiz_tier": "core_15",
+  "metadata": {
+    "project": "France 2027 — Bas les masques (french-elections)",
+    "decision_refs": [
+      "D05",
+      "D20",
+      "D27",
+      "D29"
+    ],
+    "active_candidate_count": 12,
+    "active_candidate_ids": [
+      "lepen",
+      "melenchon",
+      "lisnard",
+      "glucksmann",
+      "philippe",
+      "retailleau",
+      "attal",
+      "zemmour",
+      "riner",
+      "villepin",
+      "dupont-aignan",
+      "roussel"
+    ],
+    "quiz_item_count": 15,
+    "total_stance_slots": 180,
+    "non_null_stance_count": 162,
+    "null_stance_count": 18,
+    "unique_verified_urls": 147,
+    "live_http_200_verified_urls": 147,
+    "ches_benchmark_candidates_count": 9,
+    "ches_citation": "Rovny, J., Polk, J., Bakker, R., Hooghe, L., Jolly, S., Marks, G., Steenbergen, M., & Vachudova, M. A. (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe. Electoral Studies, 97, 102981. https://doi.org/10.1016/j.electstud.2025.102981",
+    "item_stance_variances": {
+      "q-core-01": 0.8223,
+      "q-core-02": 0.5469,
+      "q-core-03": 0.5556,
+      "q-core-04": 0.6033,
+      "q-core-05": 0.4298,
+      "q-core-06": 0.6225,
+      "q-core-07": 0.6529,
+      "q-core-08": 0.6364,
+      "q-core-09": 0.4091,
+      "q-core-10": 0.6181,
+      "q-core-11": 0.595,
+      "q-core-12": 0.7438,
+      "q-core-13": 0.5372,
+      "q-core-14": 0.7222,
+      "q-core-15": 0.4023
+    }
+  },
+  "ches_reference_coords": {
+    "lepen": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "610",
+      "ches_party_label": "RN",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 6.0,
+      "raw_galtan_0_10": 8.3636,
+      "normalized_x": 0.2,
+      "normalized_y": -0.6727,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec le Rassemblement national (code CHES 610, vague 2024).",
+        "en": "Direct party match with Rassemblement national (CHES party_id 610, 2024 wave)."
+      }
+    },
+    "melenchon": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "627",
+      "ches_party_label": "FI",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 0.9091,
+      "raw_galtan_0_10": 1.8182,
+      "normalized_x": -0.8182,
+      "normalized_y": 0.6364,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec La France insoumise (code CHES 627, vague 2024).",
+        "en": "Direct party match with La France insoumise (CHES party_id 627, 2024 wave)."
+      }
+    },
+    "lisnard": {
+      "ches_available": false,
+      "survey_wave": null,
+      "ches_party_id": null,
+      "ches_party_label": null,
+      "benchmark_scope": "none",
+      "raw_lrecon_0_10": null,
+      "raw_galtan_0_10": null,
+      "normalized_x": null,
+      "normalized_y": null,
+      "source_url": null,
+      "note": {
+        "fr": "Nouvelle Énergie n’est pas codé séparément dans CHES 2019 ni CHES 2024 ; aucun écart CHES numérique n’est imputé.",
+        "en": "Nouvelle Énergie is not independently surveyed in CHES 2019 or CHES 2024; no numeric CHES delta is imputed."
+      }
+    },
+    "glucksmann": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "602",
+      "ches_party_label": "PS (coalition benchmark)",
+      "benchmark_scope": "coalition_partner_ps",
+      "raw_lrecon_0_10": 3.3636,
+      "raw_galtan_0_10": 2.7273,
+      "normalized_x": -0.3273,
+      "normalized_y": 0.4545,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Place publique ne dispose pas de code CHES autonome ; repère de coalition adossé au Parti socialiste (code CHES 602, vague 2024) après sa victoire à la primaire socialiste d’octobre 2026.",
+        "en": "Place publique lacks a standalone CHES code; calibrated against coalition partner Parti socialiste (CHES party_id 602, 2024 wave) following his October 2026 Socialist primary win."
+      }
+    },
+    "philippe": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "631",
+      "ches_party_label": "Horizons",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 6.8,
+      "raw_galtan_0_10": 5.3,
+      "normalized_x": 0.36,
+      "normalized_y": -0.06,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec Horizons (nouveau code CHES 631 introduit dans la vague 2024).",
+        "en": "Direct party match with Horizons (newly added CHES party_id 631 in the 2024 wave)."
+      }
+    },
+    "retailleau": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "609",
+      "ches_party_label": "LR",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 7.8182,
+      "raw_galtan_0_10": 7.1818,
+      "normalized_x": 0.5636,
+      "normalized_y": -0.4364,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec Les Républicains (code CHES 609, vague 2024, antérieure à la présidence Retailleau de 2025).",
+        "en": "Direct party match with Les Républicains (CHES party_id 609, 2024 wave, fielded prior to Retailleau’s 2025 party presidency)."
+      }
+    },
+    "attal": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "626",
+      "ches_party_label": "RE",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 6.1818,
+      "raw_galtan_0_10": 4.0909,
+      "normalized_x": 0.2364,
+      "normalized_y": 0.1818,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec Renaissance (code CHES 626, vague 2024, antérieure au tournant sécuritaire et budgétaire de la plateforme 2027).",
+        "en": "Direct party match with Renaissance (CHES party_id 626, 2024 wave, prior to the security and fiscal-rule rightward shift of his 2027 platform)."
+      }
+    },
+    "zemmour": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "630",
+      "ches_party_label": "REC",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 8.3333,
+      "raw_galtan_0_10": 9.1,
+      "normalized_x": 0.6667,
+      "normalized_y": -0.82,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec Reconquête (nouveau code CHES 630 introduit dans la vague 2024).",
+        "en": "Direct party match with Reconquête (newly added CHES party_id 630 in the 2024 wave)."
+      }
+    },
+    "riner": {
+      "ches_available": false,
+      "survey_wave": null,
+      "ches_party_id": null,
+      "ches_party_label": null,
+      "benchmark_scope": "none",
+      "raw_lrecon_0_10": null,
+      "raw_galtan_0_10": null,
+      "normalized_x": null,
+      "normalized_y": null,
+      "source_url": null,
+      "note": {
+        "fr": "Candidat indépendant sans étiquette déclaré le 9 novembre 2026 ; absent de CHES.",
+        "en": "Independent non-partisan candidate declared on 9 November 2026; absent from CHES."
+      }
+    },
+    "villepin": {
+      "ches_available": false,
+      "survey_wave": null,
+      "ches_party_id": null,
+      "ches_party_label": null,
+      "benchmark_scope": "none",
+      "raw_lrecon_0_10": null,
+      "raw_galtan_0_10": null,
+      "normalized_x": null,
+      "normalized_y": null,
+      "source_url": null,
+      "note": {
+        "fr": "La France humaniste, fondée en juin 2025, est postérieure à la vague CHES 2024 ; aucun score CHES n’est imputé.",
+        "en": "La France humaniste, founded in June 2025, post-dates the CHES 2024 survey; no CHES score is imputed."
+      }
+    },
+    "dupont-aignan": {
+      "ches_available": true,
+      "survey_wave": "CHES 2019",
+      "ches_party_id": "628",
+      "ches_party_label": "DLF",
+      "benchmark_scope": "direct_party_2019",
+      "raw_lrecon_0_10": 7.0,
+      "raw_galtan_0_10": 8.2857,
+      "normalized_x": 0.4,
+      "normalized_y": -0.6571,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES2019V3.csv",
+      "note": {
+        "fr": "Correspondance directe avec Debout la France (code CHES 628, dernière vague disponible : CHES 2019, le parti ne figurant plus dans l’échantillon CHES 2024).",
+        "en": "Direct party match with Debout la France (CHES party_id 628, latest available wave: CHES 2019, as DLF was not included in the CHES 2024 sample)."
+      }
+    },
+    "roussel": {
+      "ches_available": true,
+      "survey_wave": "CHES 2024",
+      "ches_party_id": "601",
+      "ches_party_label": "PCF",
+      "benchmark_scope": "direct_party",
+      "raw_lrecon_0_10": 1.2727,
+      "raw_galtan_0_10": 3.5455,
+      "normalized_x": -0.7455,
+      "normalized_y": 0.2909,
+      "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+      "note": {
+        "fr": "Correspondance directe avec le Parti communiste français (code CHES 601, vague 2024).",
+        "en": "Direct party match with Parti communiste français (CHES party_id 601, 2024 wave)."
+      }
+    }
+  },
+  "stances_by_quiz_item": {
+    "q-core-01": [
+      {
+        "candidate_id": "lepen",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Marine Le Pen rejette le rétablissement de l’ISF classique et la taxe Zucman sur les hauts patrimoines, mais propose en contrepartie un impôt sur la fortune financière (IFF) excluant la résidence principale et l’outil productif.",
+          "en": "Marine Le Pen rejects both restoring the classic ISF and the 2% Zucman wealth tax, while proposing a narrower tax on financial wealth (IFF) excluding primary homes and business assets."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf",
+          "https://www.publicsenat.fr/actualites/economie/budget-2027-le-senat-ecarte-a-nouveau-la-taxe-zucman-et-le-retablissement-de-lisf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le programme 2027 de Jean-Luc Mélenchon prévoit le rétablissement d’un ISF renforcé à volet climatique ainsi qu’un impôt plancher de 2 % sur les patrimoines supérieurs à 100 millions d’euros.",
+          "en": "Jean-Luc Mélenchon’s 2027 platform calls for restoring a strengthened climate wealth tax (ISF) alongside a 2% floor tax on fortunes above €100 million."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+          "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard s’oppose frontalement à tout nouvel impôt sur le patrimoine, défendant au contraire la suppression des surcharges pesant sur le capital et la transmission des entreprises.",
+          "en": "David Lisnard strongly opposes any new wealth tax, advocating instead lower taxes on capital and business transfers."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Raphaël Glucksmann propose une contribution exceptionnelle pour l’investissement climatique sur les plus hauts patrimoines ainsi qu’une taxation ciblée des 1 % des plus gros héritages.",
+          "en": "Raphaël Glucksmann proposes an exceptional climate-investment levy on the largest fortunes alongside higher taxation on the top 1% of inheritances."
+        },
+        "source_urls": [
+          "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+          "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Édouard Philippe s’engage à ne créer aucun nouvel impôt pendant cinq ans, défend le pacte Dutreil pour les entreprises familiales et rejette le retour d’un impôt sur la fortune.",
+          "en": "Édouard Philippe pledges zero new taxes over five years, defends the Dutreil family-business tax shield, and rejects restoring a wealth tax."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/comptes-publics",
+          "https://www.edouardphilippe.fr/programme/entreprises"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau récuse la taxe Zucman comme le retour de l’ISF, dénonçant une surimposition du patrimoine déjà taxé, et promet de réduire les droits de succession.",
+          "en": "Bruno Retailleau rejects both the Zucman tax and restoring the ISF as double taxation on savings, and pledges to cut inheritance taxes."
+        },
+        "source_urls": [
+          "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/",
+          "https://www.publicsenat.fr/actualites/economie/budget-2027-le-senat-ecarte-a-nouveau-la-taxe-zucman-et-le-retablissement-de-lisf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Gabriel Attal s’engage sur aucune hausse d’impôts pendant cinq ans ni sur l’héritage, s’opposant à l’instauration d’un nouvel impôt annuel sur le patrimoine.",
+          "en": "Gabriel Attal pledges zero tax increases over five years including on inheritances, opposing any new annual wealth tax."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
+          "https://attalpresident.fr/programme/mesures/aucune-hausse-impot-heritage"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Dans ses priorités 2027, Éric Zemmour réclame explicitement la fin des droits de succession et la suppression de l’impôt sur la fortune immobilière.",
+          "en": "In his 2027 campaign priorities, Éric Zemmour explicitly demands abolishing both inheritance taxes and the real-estate wealth tax."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune prise de position documentée de Teddy Riner sur l’instauration d’un impôt progressif sur les très hauts patrimoines ou la taxe Zucman au 15 décembre 2026.",
+          "en": "No documented position from Teddy Riner on introducing a progressive wealth tax or the Zucman tax as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le projet économique 2027 de Dominique de Villepin propose explicitement un « impôt unique sur le patrimoine des 1 % » dans le cadre de sa refonte fiscale contre les rentes.",
+          "en": "Dominique de Villepin’s 2027 economic platform explicitly proposes a single wealth tax on the top 1% as part of his anti-rent fiscal overhaul."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Debout la France privilégie l’allègement de la fiscalité patrimoniale et successorale (suppression des droits de succession sur la résidence principale et exonération à 90 % des transmissions d’entreprises) plutôt qu’un nouvel impôt sur la fortune.",
+          "en": "Debout la France prioritizes cutting wealth and inheritance taxes (abolishing inheritance tax on primary residences and exempting 90% of business transfers) rather than enacting a new wealth tax."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/economie-travail/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Fabien Roussel et le PCF défendent le rétablissement d’un ISF renforcé ainsi que la taxe Zucman sur les très hauts patrimoines afin de financer les services publics.",
+          "en": "Fabien Roussel and the PCF champion restoring a strengthened ISF and adopting the Zucman wealth tax on ultra-high net worth households to fund public services."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/resources/196ruQVLCSZ4NkJsKDRS57/budget-2026-macron-et-le-pen-refusent-la-justice-fiscale",
+          "https://www.publicsenat.fr/actualites/economie/budget-2027-le-senat-ecarte-a-nouveau-la-taxe-zucman-et-le-retablissement-de-lisf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-02": [
+      {
+        "candidate_id": "lepen",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Marine Le Pen propose de baisser les impôts de production (suppression de la CFE) et d’exonérer de cotisations patronales les hausses volontaires de salaires plutôt que d’augmenter autoritairement le Smic.",
+          "en": "Marine Le Pen proposes lowering production taxes (abolishing the CFE) and exempting voluntary wage raises from employer payroll contributions rather than mandating statutory SMIC hikes."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon s’oppose aux allègements inconditionnels de cotisations patronales et propose de porter immédiatement le Smic à 1 700 euros net.",
+          "en": "Jean-Luc Mélenchon opposes unconditional employer payroll-tax relief and pledges to raise the statutory minimum wage immediately to €1,700 net."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+          "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard fait de la baisse massive des impôts de production (suppression de la C3S et de la CVAE) et de l’allègement des charges sociales sur les entreprises le cœur de son projet de compétitivité.",
+          "en": "David Lisnard places deep cuts to production taxes (abolishing C3S and CVAE) and lower employer social charges at the core of his competitiveness agenda."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann propose d’augmenter le Smic à 1 600 euros net en deux ans et de relever les salaires nets en taxant le capital et les méga-héritages plutôt que par des baisses générales de cotisations patronales.",
+          "en": "Raphaël Glucksmann proposes raising the SMIC to €1,600 net within two years and boosting take-home pay via capital and mega-inheritance taxes rather than broad employer payroll cuts."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Édouard Philippe propose un « choc de compétitivité » de 50 milliards d’euros d’impôts de production en moins, une baisse des cotisations sur le travail et la sortie des 35 heures.",
+          "en": "Édouard Philippe proposes a €50 billion production-tax cut competitiveness shock, lower payroll contributions, and exiting the 35-hour workweek."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/entreprises",
+          "https://www.edouardphilippe.fr/programme/travail"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau et Les Républicains proposent de baisser les impôts de production et les cotisations sociales (« seuil zéro cotisation ») tout en assouplissant les 35 heures pour doper la compétitivité.",
+          "en": "Bruno Retailleau and Les Républicains propose cutting production taxes and payroll contributions ('zero-contribution threshold') while loosening the 35-hour workweek to restore competitiveness."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf",
+          "https://republicains.fr/actualites/2026/05/02/priorite-travail-france-35h-salaires-retraites/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Gabriel Attal propose d’alléger la fiscalité sur le travail via la suppression de la CSG sur les 3 000 premiers euros bruts (« droit au brut ») et un statut Auto-TPE allégé pour les embauches, sans hausser le coût employeur.",
+          "en": "Gabriel Attal proposes cutting labor taxation via CSG abolition on the first €3,000 of gross wages ('droit au brut') and a streamlined Auto-TPE hiring status without raising employer costs."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/droit-au-brut",
+          "https://attalpresident.fr/programme/mesures/statut-auto-tpe"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour propose une baisse massive des prélèvements sur le travail et les entreprises, dont la suppression de la CSG sur les revenus d’activité, dans une ligne économique libérale proche de Sarah Knafo.",
+          "en": "Éric Zemmour advocates sweeping cuts to taxes and charges on work and businesses, including abolishing CSG on earned income, along a free-market fiscal line aligned with Sarah Knafo."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites",
+          "https://www.publicsenat.fr/actualites/politique/elle-a-un-discours-economique-tres-proche-du-mien-david-lisnard-admet-des-convergences-avec-sarah-knafo-mais-ecarte-tout-rapprochement"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Teddy Riner propose de « baisser les charges sur les salaires », de réduire l’écart brut-net et d’alléger les taxes pesant sur les entreprises pour favoriser l’emploi, sans proposer de blocage explicite du Smic.",
+          "en": "Teddy Riner calls for lowering payroll charges on wages, narrowing the gross-to-net gap, and easing business taxes to boost hiring, without explicitly proposing a SMIC freeze."
+        },
+        "source_urls": [
+          "https://www.riner2027.fr/",
+          "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin propose de basculer plus de 200 milliards d’euros de cotisations sociales vers une CSG universelle pour alléger le coût du travail et de confier la revalorisation annuelle du Smic aux partenaires sociaux.",
+          "en": "Dominique de Villepin proposes shifting over €200 billion in payroll contributions onto a universal CSG to lower labor costs and transferring annual SMIC adjustments to social partners."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html",
+          "https://lafrancehumaniste.fr/programme/justice-sociale.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan propose de baisser les impôts de production, de créer un crédit d’impôt production et de réduire les charges sociales pour relocaliser l’emploi industriel.",
+          "en": "Nicolas Dupont-Aignan proposes lowering production taxes, creating a production tax credit, and cutting social charges to reshore industrial jobs."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/economie-travail/",
+          "https://www.debout-la-france.fr/projet/produire-en-france/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Fabien Roussel prône une hausse immédiate et substantielle du Smic ainsi que la remise en cause des exonérations de cotisations patronales sur les entreprises.",
+          "en": "Fabien Roussel advocates a substantial immediate SMIC hike and ending broad employer payroll-tax exemptions."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours",
+          "https://www.pcf.fr/resources/196ruQVLCSZ4NkJsKDRS57/budget-2026-macron-et-le-pen-refusent-la-justice-fiscale"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-03": [
+      {
+        "candidate_id": "lepen",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Marine Le Pen met en avant un plan de 140 milliards d’euros d’économies d’ici 2032 (fraude, immigration, contribution UE) et refuse les hausses d’impôts sur les ménages, tout en maintenant des dépenses sociales élevées pour les nationaux.",
+          "en": "Marine Le Pen highlights a €140 billion savings plan through 2032 (fraud, immigration, EU contributions) and opposes household tax hikes, while preserving large social outlays for French nationals."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon rejette les coupes budgétaires jugées récessives et propose de redresser les comptes publics par une hausse de la fiscalité sur le capital, les superprofits et les hauts revenus.",
+          "en": "Jean-Luc Mélenchon rejects spending-cut austerity as recessionary and proposes stabilizing public finances through higher taxes on capital, windfall profits, and top incomes."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard fixe pour priorité absolue de ramener la dépense publique sous 50 % du PIB (baisse de 8 points en dix ans) et d’inscrire une règle d’or budgétaire plutôt que d’augmenter les impôts.",
+          "en": "David Lisnard makes cutting public expenditure below 50% of GDP (down 8 percentage points over ten years) under a constitutional golden rule his top priority rather than raising taxes."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann assume un plan d’investissement public écologique de 200 milliards d’euros financé par une fiscalité accrue sur les plus hauts patrimoines, tout en affichant une trajectoire de stabilisation de la dette en 2032.",
+          "en": "Raphaël Glucksmann commits to a €200 billion public ecological investment plan funded by higher taxes on top wealth, while targeting debt stabilization by 2032."
+        },
+        "source_urls": [
+          "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Édouard Philippe propose près de 150 milliards d’euros d’économies, la suppression de 250 000 postes publics, une règle d’or constitutionnelle et zéro nouvel impôt pour ramener le déficit sous 2,5 % du PIB.",
+          "en": "Édouard Philippe proposes nearly €150 billion in spending cuts, 250,000 fewer public-sector posts, a constitutional golden rule, and zero new taxes to bring the deficit below 2.5% of GDP."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/comptes-publics"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau alerte sur une « catastrophe budgétaire » et exige un désendettement fondé sur la baisse massive des dépenses publiques plutôt que sur l’alourdissement des prélèvements obligatoires.",
+          "en": "Bruno Retailleau warns of a looming fiscal catastrophe and insists on debt reduction driven by deep public-spending cuts rather than higher mandatory taxes."
+        },
+        "source_urls": [
+          "https://republicains.fr/actualites/2026/07/01/la-prochaine-catastrophe-sera-budgetaire/",
+          "https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Gabriel Attal inscrit une double règle d’or dans la Constitution et s’engage sur « aucune hausse d’impôts pendant cinq ans », faisant reposer le retour à l’équilibre uniquement sur les économies de dépense.",
+          "en": "Gabriel Attal proposes enshrining a double golden rule in the Constitution and pledges zero tax increases over five years, relying solely on expenditure cuts to balance the budget."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
+          "https://attalpresident.fr/programme/mesures/regle-d-or-constitution"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour fait de la devise « Dépenser moins pour taxer moins » sa quatrième priorité 2027, combinant coupes drastiques dans la dépense publique et baisses d’impôts.",
+          "en": "Éric Zemmour makes 'Spend less to tax less' his fourth 2027 priority, pairing steep public-spending reductions with broad tax cuts."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Teddy Riner affirme vouloir « stabiliser puis réduire la dette en dépensant moins et en investissant mieux » en simplifiant l’action administrative, s’inscrivant dans une logique de maîtrise de la dépense.",
+          "en": "Teddy Riner commits to stabilizing and reducing public debt by 'spending less and investing better' alongside administrative simplification, aligning with expenditure-led consolidation."
+        },
+        "source_urls": [
+          "https://www.riner2027.fr/",
+          "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Dominique de Villepin combine un verrou constitutionnel des trois cinquièmes pour créer tout nouvel impôt et la simplification fiscale avec un impôt sur le patrimoine des 1 % et un Fonds France d’investissement public.",
+          "en": "Dominique de Villepin pairs a three-fifths constitutional hurdle for new taxes and tax simplification with a top-1% wealth tax and a state-backed Fonds France investment vehicle."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan dénonce l’explosion de la dette publique à 3 600 milliards d’euros et privilégie la réduction des gaspillages administratifs et des normes tout en allégeant les impôts des ménages et des PME.",
+          "en": "Nicolas Dupont-Aignan denounces France’s €3.6 trillion public debt and favors cutting administrative waste and regulatory overhead while lowering household and SME taxes."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/economie-travail/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Fabien Roussel refuse l’austérité budgétaire et propose d’accroître les recettes publiques par la taxation des grandes entreprises, des dividendes et du capital pour financer l’investissement social.",
+          "en": "Fabien Roussel rejects fiscal austerity and proposes raising public revenues via corporate, dividend, and capital taxes to expand social investment."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/resources/196ruQVLCSZ4NkJsKDRS57/budget-2026-macron-et-le-pen-refusent-la-justice-fiscale",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-04": [
+      {
+        "candidate_id": "lepen",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Le projet retraites dévoilé par Marine Le Pen le 17 novembre 2026 promet un retour vers 60 à 62 ans en abrogeant la réforme Borne, mais l’associe à un durcissement des droits et à un pilier de capitalisation obligatoire plutôt qu’à une hausse des cotisations.",
+          "en": "Marine Le Pen’s 17 November 2026 pension plan promises lowering retirement back toward 60–62 by repealing the 64-year reform, yet pairs it with stricter benefit rules and a mandatory funded pillar rather than higher payroll contributions."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
+          "https://lcp.fr/actualites/reforme-des-retraites-c-est-quoi-la-capitalisation-obligatoire-que-marine-le-pen-veut"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon s’engage à abroger immédiatement la réforme des 64 ans et à rétablir la retraite à 60 ans financée par la hausse des salaires et de nouvelles cotisations sur les revenus financiers.",
+          "en": "Jean-Luc Mélenchon pledges immediate repeal of the 64-year reform and a return to retirement at 60 financed through higher wages and new contributions on financial income."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard rejette tout abaissement de l’âge de départ à 60 ou 62 ans et défend un allongement de la durée d’activité couplé au développement de la retraite par capitalisation.",
+          "en": "David Lisnard rejects lowering the retirement age toward 60 or 62 and advocates longer working careers paired with funded pension capitalization."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/",
+          "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Opposé à la réforme Borne de 2023 pour les métiers pénibles et carrières hachées, Raphaël Glucksmann écarte néanmoins un retour généralisé à 60 ans et estime que les actifs en bonne santé à espérance de vie longue devront travailler plus tard.",
+          "en": "While opposing the 2023 Borne reform for arduous and interrupted careers, Raphaël Glucksmann rejects a blanket return to 60 and argues healthy workers with longer life expectancy must retire later."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Édouard Philippe propose au contraire de porter progressivement l’âge de départ à 65 ans et la durée de cotisation à 45 ans sans hausse des cotisations, tout en généralisant la capitalisation collective.",
+          "en": "Édouard Philippe instead proposes gradually raising the retirement age to 65 and contribution length to 45 years without contribution hikes, while generalizing collective capitalization."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/retraites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau réclame le retour intégral de la réforme des retraites à 64 ans, s’oppose à son abrogation et promeut le travail des seniors ainsi qu’une part de capitalisation.",
+          "en": "Bruno Retailleau demands full reinstatement of the 64-year pension reform, opposes repealing it, and promotes senior employment alongside funded capitalization."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/budget-bruno-retailleau-demande-au-gouvernement-le-retour-de-la-reforme-des-retraites",
+          "https://republicains.fr/actualites/2026/09/23/je-veux-sauver-notre-systeme-de-retraite/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Gabriel Attal s’oppose au retour à 60 ou 62 ans : il propose de supprimer l’âge légal au profit de la seule durée de cotisation et d’introduire une part de capitalisation dédiée à l’innovation.",
+          "en": "Gabriel Attal opposes lowering the age to 60 or 62, proposing instead to abolish the statutory age in favor of contribution duration plus a funded capitalization pillar."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation",
+          "https://attalpresident.fr/programme/mesures/capitalisation-startups"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": null,
+        "rationale": {
+          "fr": "Les priorités 2027 publiées sur ericzemmour.fr au 15 décembre 2026 ne précisent pas d’âge légal de départ à la retraite ni de mode de financement chiffré ; position laissée non renseignée.",
+          "en": "Éric Zemmour’s published 2027 priorities on ericzemmour.fr as of 15 December 2026 do not specify a statutory retirement age or pension financing formula; left unstated."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Teddy Riner estime que « le système actuel ne tient pas » face à la démographie et n’écarte pas d’ajouter une part de capitalisation à la répartition, s’éloignant d’un abaissement à 60–62 ans financé par des cotisations.",
+          "en": "Teddy Riner argues the current pension system is unsustainable given demographics and is open to adding a funded capitalization pillar to pay-as-you-go, distancing himself from lowering the age to 60–62 via higher payroll taxes."
+        },
+        "source_urls": [
+          "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin ne propose pas d’abaisser l’âge légal à 60 ou 62 ans par hausse de cotisations ; il prône un système par points confié aux partenaires sociaux, une capitalisation publique garantie et un référendum d’ici juin 2028.",
+          "en": "Dominique de Villepin does not propose lowering the retirement age to 60–62 via higher payroll taxes; he favors a points-based system run by social partners, a guaranteed public capitalization pillar, and a 2028 referendum."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html",
+          "https://lafrancehumaniste.fr/programme/justice-sociale.html",
+          "https://lafrancehumaniste.fr/programme/mesures.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan s’oppose au recul de l’âge légal au-delà de 62 ans et défend la répartition, mais privilégie la croissance, la natalité et un fonds public de capitalisation dès la naissance plutôt qu’une hausse des cotisations.",
+          "en": "Nicolas Dupont-Aignan opposes raising the statutory age beyond 62 and defends pay-as-you-go, yet relies on growth, natality, and a birth-endowed public capitalization fund rather than higher payroll contributions."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/retraites/",
+          "https://www.debout-la-france.fr/projet/economie-travail/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Fabien Roussel réclame l’abrogation de la réforme des 64 ans et le retour à la retraite à taux plein à 60 ans, financé par la hausse des salaires et de nouvelles cotisations sur les revenus financiers.",
+          "en": "Fabien Roussel demands repealing the 64-year reform and restoring full-rate retirement at 60 financed through higher wages and new contributions on financial income."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/petition/je-signe-pour-l-abrogation-une-bonne-retraite-est-possible?locale=fr",
+          "https://www.publicsenat.fr/actualites/politique/le-pcf-a-matignon-fabien-roussel-decu-par-labsence-douverture-sur-la-reforme-des-retraites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-05": [
+      {
+        "candidate_id": "lepen",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Marine Le Pen soutient le réinvestissement dans l’hôpital public, mais son camp refuse la régulation coercitive de l’installation des médecins libéraux (seul groupe non signataire de la proposition Garot), privilégiant les incitations.",
+          "en": "Marine Le Pen backs hospital reinvestment, yet her party opposes coercive zoning restrictions on private doctor installations (the only group not signing the Garot bill), favoring incentives instead."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-la-sante.pdf",
+          "https://www.publicsenat.fr/actualites/parlementaire/deserts-medicaux-au-senat-le-ps-reprend-la-proposition-des-deputes-pour-reguler-linstallation-des-medecins-la-droite-fait-barrage"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon propose un plan massif de sauvetage de l’hôpital public ainsi que la régulation explicite de l’installation des médecins libéraux pour résorber les déserts médicaux.",
+          "en": "Jean-Luc Mélenchon champions a major public-hospital rescue plan coupled with explicit regulation of private doctor installations to tackle medical deserts."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/plans-thematiques/sante/",
+          "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard rejette à la fois la hausse globale des dépenses publiques de santé (« ce n’est pas une question de moyens ») et toute contrainte administrative sur la liberté d’installation des médecins.",
+          "en": "David Lisnard rejects both higher aggregate public health spending ('it is not a question of funding') and any administrative coercion restricting doctors’ freedom of installation."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann défend un réinvestissement massif dans l’hôpital public et les centres de santé pluriprofessionnels, tout en privilégiant l’exercice mixte et la coordination plutôt qu’une contrainte stricte d’installation (à la différence des sénateurs PS).",
+          "en": "Raphaël Glucksmann backs major public-hospital and health-center investment while favoring mixed hospital-community practice and coordination over strict coercive installation bans (unlike PS senators)."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://projet-socialiste.fr/projet/etre-en-securites/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Édouard Philippe propose d’investir davantage dans la santé, d’instaurer une obligation solidaire d’une semaine par an en zone sous-dotée et de recourir à la régulation de l’installation si la concertation échoue.",
+          "en": "Édouard Philippe proposes higher health investment, a mandatory one-week-per-year solidarity rotation in underserved areas, and installation regulation if negotiations fail."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/sante"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "La droite sénatoriale LR soutenue par Bruno Retailleau a fait barrage à la régulation contraignante de l’installation des médecins (loi Garot), privilégiant le volontariat, la formation et la réorganisation territoriale.",
+          "en": "The LR Senate majority led by Bruno Retailleau’s party blocked coercive doctor-installation restrictions (Garot bill), favoring voluntary engagement, expanded training, and local incentives."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/parlementaire/deserts-medicaux-au-senat-le-ps-reprend-la-proposition-des-deputes-pour-reguler-linstallation-des-medecins-la-droite-fait-barrage"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Gabriel Attal propose une loi de programmation de cinq ans sur le financement de la santé et une réponse médicale en 48 heures via des équipes de premier recours et des assistants médicaux, sans prévoir de régulation coercitive de l’installation.",
+          "en": "Gabriel Attal proposes a five-year health funding law and a 48-hour medical response via primary-care teams and medical assistants, without endorsing coercive installation zoning."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures",
+          "https://attalpresident.fr/programme/mesures/financement-sante-cinq-ans"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Éric Zemmour met en avant la lutte contre les déserts médicaux par la débureaucratisation et la liberté rendue aux soignants à l’hôpital, sans soutenir de régulation contraignante ni d’expansion budgétaire globale.",
+          "en": "Éric Zemmour stresses fighting medical deserts through debureaucratization and empowering hospital clinicians, without endorsing coercive installation limits or higher aggregate spending."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Si Teddy Riner appelle à réinvestir dans les hôpitaux et à en finir avec les déserts médicaux, il n’a pris aucune position documentée sur l’encadrement coercitif de l’installation des médecins libéraux au 15 décembre 2026.",
+          "en": "While Teddy Riner calls for reinvesting in hospitals and ending medical deserts, he has taken no documented position on coercively restricting private doctor installations as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin propose une hausse de 50 % des dépenses de prévention, une pluriannualisation de l’ONDAM et le renforcement territorial de l’hôpital public, sans préconiser de contrainte d’installation sur les libéraux.",
+          "en": "Dominique de Villepin proposes a 50% increase in prevention funding, multi-year ONDAM planning, and stronger territorial public hospitals, without proposing coercive installation limits on private doctors."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html",
+          "https://lafrancehumaniste.fr/programme/justice-sociale.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan défend le redressement de l’hôpital public mais rejette la coercition générale sur la médecine libérale, privilégiant des bourses d’études contre engagement de cinq ans et des exonérations fiscales.",
+          "en": "Nicolas Dupont-Aignan supports rebuilding public hospitals yet rejects blanket installation coercion, favoring medical scholarships tied to five-year commitments and tax incentives."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/sante/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Fabien Roussel et le PCF défendent un plan d’urgence pour l’hôpital public ainsi que la régulation de l’installation des médecins pour éradiquer les déserts médicaux.",
+          "en": "Fabien Roussel and the PCF advocate an emergency funding plan for public hospitals alongside regulating doctor installations to eliminate medical deserts."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/resources/1nSojcXrr6EfOo0Fu282QQ/declaration-de-la-commission-sur-les-deserts-medicaux",
+          "https://www.publicsenat.fr/actualites/parlementaire/deserts-medicaux-au-senat-le-ps-reprend-la-proposition-des-deputes-pour-reguler-linstallation-des-medecins-la-droite-fait-barrage"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-06": [
+      {
+        "candidate_id": "lepen",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Le projet éducatif de Marine Le Pen repose sur un pilotage national fort de l’Éducation nationale (programmes, examens, discipline) plutôt que sur une large autonomie managériale ou une mise en concurrence entre public et privé.",
+          "en": "Marine Le Pen’s education platform relies on centralized national control over curricula, exams, and discipline rather than broad principal hiring autonomy or public–private school competition."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-l-ecole.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon défend le service public unifié de l’Éducation nationale et propose de conditionner le financement des établissements privés sous contrat à des objectifs stricts de mixité sociale.",
+          "en": "Jean-Luc Mélenchon defends a unified public education service and proposes conditioning public funding of state-contracted private schools on strict social-mixity targets."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf",
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard propose de conférer une pleine autonomie aux chefs d’établissement et de supprimer progressivement la carte scolaire pour garantir le libre choix des familles.",
+          "en": "David Lisnard proposes granting broad autonomy to school principals and phasing out school zoning (carte scolaire) to establish full family school choice."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/",
+          "https://www.unenouvelleenergie.fr/notre-programme/education/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Place publique propose explicitement d’intégrer les établissements privés sous contrat à la carte scolaire afin d’imposer la mixité sociale et de refuser la logique de libre choix concurrentiel.",
+          "en": "Place publique explicitly proposes folding state-contracted private schools into public school zoning to enforce social mixity, rejecting competitive school-choice expansion."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Édouard Philippe propose un statut d’école publique autonome donnant aux chefs d’établissement la liberté d’adapter méthodes, horaires, organisation des classes et règles internes, sans remettre en cause l’équilibre public-privé.",
+          "en": "Édouard Philippe proposes an autonomous public-school status letting principals adapt pedagogy, schedules, class organization, and rules, without overhauling the public–private framework."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/ecole"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le livret Éducation 2026 des Républicains porté par Bruno Retailleau prône explicitement de « donner une autonomie réelle aux établissements » et de « rendre aux familles la liberté de choisir » entre public et privé sous contrat.",
+          "en": "Les Républicains’ 2026 Education platform led by Bruno Retailleau explicitly calls for granting real school autonomy and restoring family choice between public and state-contracted private schools."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-refonder-lecole-autour-de-quatre-axes-principaux"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Gabriel Attal propose davantage de pouvoir et d’autonomie d’organisation aux chefs d’établissement (« plus de pouvoir aux chefs de terrain »), sans faire du libre choix vers le privé un axe de son programme.",
+          "en": "Gabriel Attal proposes expanding management and organizational autonomy for school principals ('more power to local leaders'), without making private-school choice expansion a platform plank."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/moins-d-echelons-chefs-de-terrain",
+          "https://attalpresident.fr/programme/mesures/remplacement-enseignants-absents"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Éric Zemmour défend la fin du collège unique, le renforcement de l’autorité des chefs d’établissement et la liberté des familles face au « pédagogisme », tout en valorisant l’enseignement privé traditionnel.",
+          "en": "Éric Zemmour calls for ending the comprehensive middle school (collège unique), strengthening principal authority, and defending traditional private schooling alongside family choice."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Teddy Riner appelle à réinvestir dans l’enseignement et les enseignants, mais n’a formulé aucune position documentée sur l’autonomie de recrutement des chefs d’établissement ni sur le libre choix public-privé au 15 décembre 2026.",
+          "en": "Teddy Riner advocates reinvesting in education and teachers, yet has taken no documented stance on principal hiring autonomy or expanded public–private school choice as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin défend une autonomie collective et coopérative des équipes éducatives, mais exige explicitement que l’enseignement privé financé sur fonds publics prenne toute sa part de la mixité sociale.",
+          "en": "Dominique de Villepin promotes collective team autonomy yet explicitly demands that publicly funded private schools bear their full share of social mixity."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": null,
+        "rationale": {
+          "fr": "Le projet « Instruction publique » de Debout la France porte sur les programmes nationaux, l’uniforme et la discipline, sans prise de position explicite sur l’autonomie de recrutement des chefs d’établissement ni l’extension du libre choix vers le privé.",
+          "en": "Debout la France’s 'Public Instruction' platform focuses on national curricula, uniforms, and discipline, without an explicit stance on principal hiring autonomy or expanding private-school choice."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Fabien Roussel et le PCF défendent un service public unifié de l’éducation émancipatrice et s’opposent à la mise en concurrence des établissements et à l’extension du secteur privé.",
+          "en": "Fabien Roussel and the PCF champion a unified public education service and oppose school-level competitive autonomy and private-sector expansion."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/resources/4GMCsDPF9z5wv3jWSPDRxZ/le-projet-communiste-pour-une-ecole-emancipatrice"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-07": [
+      {
+        "candidate_id": "lepen",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Marine Le Pen combat le Pacte vert européen (« Farm to Fork ») et les normes environnementales jugées pénalisantes pour la souveraineté agricole et industrielle française.",
+          "en": "Marine Le Pen strongly opposes the EU Green Deal ('Farm to Fork') and environmental regulations viewed as undermining French agricultural and industrial sovereignty."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-l-agriculture.pdf",
+          "https://mlafrance.fr/pdfs/projet-lecologie.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon s’oppose à tout recul des normes environnementales et propose au contraire une planification écologique contraignante assortie de pénalités sur les actifs financiers polluants.",
+          "en": "Jean-Luc Mélenchon rejects weakening environmental standards and instead champions binding ecological planning with penalties on polluting financial assets."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1/",
+          "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard dénonce les « injonctions environnementales, normes technocratiques et taxes absurdes » pesant sur les agriculteurs et propose une déréglementation massive.",
+          "en": "David Lisnard denounces 'environmental injunctions, technocratic rules, and absurd taxes' burdening farmers and advocates sweeping regulatory relief."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
+          "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Raphaël Glucksmann refuse tout recul climatique, défend l’interdiction des pesticides dangereux (glyphosate, néonicotinoïdes, PFAS) et maintient le cap de neutralité carbone en 2050.",
+          "en": "Raphaël Glucksmann opposes environmental rollbacks, backs banning hazardous pesticides (glyphosate, neonicotinoids, PFAS), and upholds the 2050 carbon-neutrality timeline."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://glucks2027.fr/revolution-ecologique/200-milliards/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Édouard Philippe promet « zéro surtransposition normative » pour l’agriculture et aucune nouvelle norme ou taxe sur les entreprises, tout en conservant un objectif d’écologie à impact sur les émissions.",
+          "en": "Édouard Philippe pledges 'zero regulatory gold-plating' for French farmers and no new norms or taxes on businesses, while preserving an impact-focused decarbonization goal."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/adaptation-climatique",
+          "https://www.edouardphilippe.fr/programme/entreprises"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau fustige l’écologie punitive, demande l’assouplissement des normes environnementales et phytosanitaires européennes sur les agriculteurs et privilégie l’adaptation climatique à la contrainte.",
+          "en": "Bruno Retailleau attacks punitive ecology, calls for easing EU environmental and pesticide regulations on farmers, and prioritizes climate adaptation over regulatory constraints."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/03/LR_Agriculture.pdf",
+          "https://republicains.fr/actualites/2026/08/09/face-au-rechauffement-climatique-adapter-la-france-plutot-que-punir/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Gabriel Attal propose une « loi de paix fiscale et normative » et des procédures simplifiées pour l’élevage, tout en réaffirmant l’objectif exigeant de réduire de moitié les émissions de GES en dix ans.",
+          "en": "Gabriel Attal proposes a five-year 'fiscal and regulatory peace law' and streamlined livestock rules, while reaffirming an ambitious target to halve GHG emissions within ten years."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale",
+          "https://attalpresident.fr/programme/mesures/diviser-par-deux-les-emissions"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour proclame qu’« il faut saigner les normes et les impôts » et propose 40 centimes de baisse des taxes sur les carburants, en rupture frontale avec la fiscalité carbone et les normes écologiques.",
+          "en": "Éric Zemmour declares France must 'bleed dry regulations and taxes' and pledges a 40-cent fuel-tax cut, squarely opposing carbon levies and green regulations."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/",
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Teddy Riner évoque une transition écologique « opportunité pour nos industries » sans trancher sur un allègement des normes environnementales ou taxes carbone au détriment du calendrier climatique.",
+          "en": "Teddy Riner frames ecological transition as an industrial opportunity without taking a documented position on easing environmental rules or carbon levies at the cost of slowing emissions cuts."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin critique la logique morale « pollueur-payeur », mais investit 1,5 milliard d’euros par an dans la transition agroécologique (20 % de bio) et renforce le mécanisme d’ajustement carbone aux frontières.",
+          "en": "Dominique de Villepin critiques moralizing 'polluter-pays' framing, yet commits €1.5 billion annually to agroecological transition (20% organic) and strengthens the EU Carbon Border Adjustment Mechanism."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan propose de diviser par deux les normes administratives, de supprimer les ZFE, les seuils DPE et les contraintes environnementales de la PAC pesant sur les agriculteurs.",
+          "en": "Nicolas Dupont-Aignan pledges to halve administrative norms, abolish low-emission zones and DPE rental bans, and remove EU CAP environmental burdens on farmers."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/economie-travail/",
+          "https://www.debout-la-france.fr/projet/agriculture/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Fabien Roussel soutient la bifurcation climatique et les normes sanitaires tout en défendant les agriculteurs français contre le libre-échange déloyal et les taxes punitives sur les ménages ruraux.",
+          "en": "Fabien Roussel backs climate transition and high food standards while protecting French farmers against unfair trade imports and punitive rural carbon levies."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/resources/5sEO5NfJ34xXcx0tz1XoEw/programme-agriculture-alimentation-presidentielles-2022",
+          "https://www.publicsenat.fr/actualites/economie/pour-lagriculture-la-premiere-menace-cest-lukraine-affirme-fabien-roussel"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-08": [
+      {
+        "candidate_id": "lepen",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Marine Le Pen prône le patriotisme économique, la priorité nationale dans la commande publique, des protections douanières ciblées et la dérogation aux règles de concurrence du marché unique européen.",
+          "en": "Marine Le Pen champions economic patriotism, national priority in public procurement, targeted border tariffs, and derogating from EU Single Market competition rules."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf",
+          "https://mlafrance.fr/pdfs/projet-l-agriculture.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon propose un bouclier douanier national, la constitution de pôles publics dans les secteurs stratégiques (dont la nationalisation d’ArcelorMittal) et la désobéissance aux règles du marché unique incompatibles.",
+          "en": "Jean-Luc Mélenchon proposes a national customs shield, state-run public poles in strategic industries (including nationalizing ArcelorMittal), and disobeying conflicting EU Single Market rules."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1/",
+          "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2/",
+          "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard rejette le dirigisme étatique et le « social-étatisme », privilégiant la compétitivité par la baisse des charges et le marché ouvert plutôt que des barrières douanières nationales ou des nationalisations.",
+          "en": "David Lisnard rejects state dirigisme and 'social-statism', prioritizing tax competitiveness and open markets over national tariffs or state-steered industries."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
+          "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann défend une politique industrielle volontariste et des droits de douane face au dumping chinois, mais strictement au niveau de l’Union européenne (« Fabriqué en Europe ») et sans déroger unilatéralement au marché unique.",
+          "en": "Raphaël Glucksmann backs proactive industrial policy and tariffs against Chinese dumping strictly at the EU level ('Made in Europe') without unilateral derogations from the Single Market."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://glucks2027.fr/revolution-ecologique/souverainete/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Édouard Philippe défend explicitement « l’achèvement du marché unique européen » et des réponses commerciales européennes coordonnées plutôt que des barrières nationales unilatérales.",
+          "en": "Édouard Philippe explicitly champions 'completing the EU Single Market' and coordinated European trade defense rather than unilateral national tariff derogations."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/entreprises",
+          "https://www.edouardphilippe.fr/programme/energie"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Bruno Retailleau promeut le « Produire plus » par la compétitivité et le contrôle douanier renforcé aux frontières extérieures de l’UE, sans prôner le dirigisme étatique ni la sortie du marché unique.",
+          "en": "Bruno Retailleau promotes 'Producing more' through deregulation and tighter external EU customs enforcement rather than state dirigisme or leaving the Single Market."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Gabriel Attal défend le marché unique et les clauses miroir ou interdictions de marchés publics à l’échelle européenne, excluant les barrières douanières nationales unilatérales tout en soutenant une politique industrielle européenne.",
+          "en": "Gabriel Attal upholds the EU Single Market and pushes EU-wide mirror clauses and public-procurement reciprocity, rejecting unilateral national tariffs while backing European industrial strategy."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/etats-unis-d-europe",
+          "https://attalpresident.fr/programme/mesures/clauses-miroir-systematiques"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Éric Zemmour conjugue un fort libéralisme économique intérieur avec un souverainisme critique envers Bruxelles au sein du groupe européen ESN, sans prôner de nationalisations étatiques.",
+          "en": "Éric Zemmour combines strong domestic economic deregulation with nationalist skepticism toward Brussels via the ESN European group, without advocating state nationalizations."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites",
+          "https://www.parti-reconquete.fr/parlement-europeen"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Teddy Riner appelle à la souveraineté industrielle et agricole, mais n’a formulé aucune position documentée sur des tarifs douaniers nationaux dérogeant au marché unique européen au 15 décembre 2026.",
+          "en": "Teddy Riner invokes industrial and agricultural sovereignty, yet has taken no documented stance on national tariffs derogating from EU Single Market rules as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin revendique un « État stratège » pour réindustrialiser la France, mais l’inscrit dans la souveraineté européenne et le MACF plutôt que dans une dérogation nationale au marché unique.",
+          "en": "Dominique de Villepin champions a strategic state for French reindustrialization, explicitly anchored within European sovereignty and EU border-carbon tools rather than unilateral Single Market exit."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Debout la France appelle à « oser le protectionnisme intelligent », à instaurer des droits de douane nationaux compensateurs, à sortir de la PAC et à rétablir un monopole public sur l’énergie.",
+          "en": "Debout la France calls for 'intelligent protectionism', national compensatory tariffs, exiting the EU CAP, and restoring a public energy monopoly."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/produire-en-france/",
+          "https://www.debout-la-france.fr/projet/agriculture/",
+          "https://www.debout-la-france.fr/projet/economie-travail/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Fabien Roussel défend la souveraineté industrielle par la nationalisation de grands groupes stratégiques (TotalEnergies, ArcelorMittal, pôle bancaire) et un protectionnisme rompant avec les règles libérales du marché unique.",
+          "en": "Fabien Roussel advocates industrial sovereignty through nationalizing strategic firms (TotalEnergies, ArcelorMittal, banking) and protectionism breaking with Single Market competition rules."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/posts/21dPmjV8pK3w1WJYzVswOR/souverainete-industrielle",
+          "https://www.pcf.fr/petition/totalenergies-assez-de-profit-sur-la-crise-nationalisation?locale=fr",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-09": [
+      {
+        "candidate_id": "lepen",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Marine Le Pen rejette la priorité aux renouvelables intermittents, propose un moratoire et le démantèlement progressif de l’éolien ainsi que la fin de ses subventions au profit d’un mix massivement nucléaire.",
+          "en": "Marine Le Pen rejects prioritizing intermittent renewables, proposing a moratorium and gradual dismantling of wind farms alongside ending renewable subsidies in favor of nuclear expansion."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-lecologie.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon place la sobriété, la planification écologique et l’objectif 100 % énergies renouvelables au cœur de sa bifurcation énergétique et sociale.",
+          "en": "Jean-Luc Mélenchon places energy sufficiency, binding ecological planning, and a 100% renewables transition at the center of his ecological bifurcation program."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1/",
+          "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard rejette catégoriquement « la vision décroissante et punitive » de l’écologie politique, privilégiant l’innovation technologique et la production bas-carbone sans contraintes sur la consommation.",
+          "en": "David Lisnard flatly rejects 'degrowth and punitive' political ecology, favoring technological innovation and low-carbon growth without consumption restrictions."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann place la sortie accélérée des fossiles et le déploiement massif des renouvelables au cœur de son plan « 100 jours », tout en conservant pragmatiquement le nucléaire dans le mix bas-carbone.",
+          "en": "Raphaël Glucksmann anchors his 100-day ecological plan in a rapid fossil-fuel phase-out and massive renewables expansion, while pragmatically retaining nuclear within the low-carbon mix."
+        },
+        "source_urls": [
+          "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf",
+          "https://glucks2027.fr/revolution-ecologique/souverainete/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Édouard Philippe refuse toute décroissance ou écologie punitive et mise prioritairement sur la relance nucléaire (14 nouveaux EPR au total) complétée par les renouvelables là où elles sont efficaces.",
+          "en": "Édouard Philippe rejects degrowth and punitive restrictions, prioritizing nuclear expansion (14 new EPR reactors in total) complemented by renewables where cost-effective."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/energie"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau et le livret Électricité 2026 de LR misent sur le nucléaire et l’hydraulique pilotables et récusent les obligations de sobriété punitive et la priorité aux renouvelables intermittents.",
+          "en": "Bruno Retailleau and LR’s 2026 Electricity platform bet on dispatchable nuclear and hydro power while rejecting punitive sufficiency mandates and intermittent-renewable priority."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf",
+          "https://republicains.fr/actualites/2026/08/09/face-au-rechauffement-climatique-adapter-la-france-plutot-que-punir/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Gabriel Attal défend un « plan Messmer II » axé sur la relance nucléaire, la fusion européenne et l’électrification massive aux côtés des renouvelables, plutôt que sur la sobriété réglementaire contraignante.",
+          "en": "Gabriel Attal champions a 'Messmer II Plan' centered on nuclear expansion, European fusion, and electrification alongside renewables rather than regulatory consumption limits."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+          "https://attalpresident.fr/programme/mesures/diviser-par-deux-les-emissions"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Éric Zemmour s’oppose à la transition écologique par la contrainte sur la consommation (proposant 40 centimes de baisse sur les carburants) et défend la filière nucléaire face aux renouvelables intermittents.",
+          "en": "Éric Zemmour opposes consumption-limiting green mandates (proposing a 40-cent fuel-tax cut) and defends nuclear power against intermittent renewables."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites",
+          "https://www.parti-reconquete.fr/parlement-europeen"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune prise de position documentée de Teddy Riner sur l’arbitrage entre nucléaire, énergies renouvelables prioritaires et contraintes réglementaires de sobriété au 15 décembre 2026.",
+          "en": "No documented stance from Teddy Riner on prioritizing nuclear versus renewables and regulatory energy-sufficiency limits as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin place un grand plan présidentiel « nouveau nucléaire » (« l’électricité au prix du nucléaire français ») au cœur de la décarbonation tout en rejetant l’écologie punitive.",
+          "en": "Dominique de Villepin centers decarbonization on a presidential 'new nuclear' plan ('electricity at French nuclear cost') while rejecting punitive consumption constraints."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/economie.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan défend résolument le modèle électronucléaire français et s’oppose aux énergies électriques intermittentes imposées « au coût pharaonique ».",
+          "en": "Nicolas Dupont-Aignan staunchly defends France’s nuclear power model and opposes mandated intermittent renewable generation."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/environnement-energie/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Fabien Roussel défend un mix décarboné fortement appuyé sur le nucléaire public (plan Empreinte 2050) et récuse les restrictions punitives sur la consommation (« la France des interdictions, je n’en veux plus »).",
+          "en": "Fabien Roussel champions a low-carbon mix anchored in public nuclear power (Empreinte 2050 plan) and rejects punitive consumption restrictions ('I want no part of a France of bans')."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/nucleaire-fabien-roussel-fustige-l-amateurisme-et-le-zig-zag-d-emmanuel-macron-sur",
+          "https://www.pcf.fr/resources/yhGVGWjOP209qCWMSBXm0/plan-climat-empreinte-2050-discours-d-introduction-de-fabien-roussel-6-novembre-2023",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-10": [
+      {
+        "candidate_id": "lepen",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Marine Le Pen rejette tout approfondissement supranational de l’UE, prône une « Alliance européenne des nations » et entend rétablir la primauté constitutionnelle du droit français sur le droit européen.",
+          "en": "Marine Le Pen opposes deeper supranational EU integration, advocating a 'European Alliance of Nations' and restoring constitutional primacy of French law over EU law."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf",
+          "https://www.publicsenat.fr/actualites/politique/marine-le-pen-clement-beaune-predit-une-crise-europeenne-majeure-si-la-candidate-rn-est-elue-a-la-presidentielle"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon reste critique envers les traités européens actuels, le marché unique libéral et les statuts de la BCE, revendiquant une révision ou une désobéissance ciblée sans prôner la sortie de l’UE.",
+          "en": "Jean-Luc Mélenchon strongly criticizes current EU treaties, Single Market competition rules, and ECB statutes, advocating treaty revision or targeted disobedience without advocating EU exit."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3/",
+          "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "David Lisnard dénonce « l’enlisement dans l’Europe technocratique » et propose un bras de fer avec la CEDH et les cours européennes pour affirmer la primauté nationale en matière migratoire, sans quitter l’UE.",
+          "en": "David Lisnard criticizes 'technocratic European stagnation' and calls for asserting national sovereignty over ECHR/EU courts on migration, without advocating EU exit."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/",
+          "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Raphaël Glucksmann fait de l’approfondissement de l’intégration politique, économique et de défense européenne (défense commune, emprunt européen, dissuasion partagée) l’axe majeur de sa campagne.",
+          "en": "Raphaël Glucksmann makes deepening EU political, economic, and defense integration (common defense, joint EU borrowing, shared deterrence) the centerpiece of his campaign."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://projet-socialiste.fr/projet/pacifier-le-monde/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Édouard Philippe défend l’achèvement du marché unique, une Europe puissance énergétique et un effort européen de défense « made in Europe » d’au moins 1 % du PIB.",
+          "en": "Édouard Philippe champions completing the EU Single Market, building a European energy power, and dedicating at least 1% of EU GDP to 'Made in Europe' defense."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/defense",
+          "https://www.edouardphilippe.fr/programme/entreprises",
+          "https://www.edouardphilippe.fr/programme/energie"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Tout en soutenant la coopération européenne et un espace Schengen réservé aux Européens, Bruno Retailleau réclame la primauté constitutionnelle du droit national sur les normes européennes et internationales.",
+          "en": "While supporting European cooperation and a Europeans-only Schengen zone, Bruno Retailleau demands constitutional primacy of national law over European and international norms."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/referendum-sur-limmigration-primaute-du-droit-national-le-projet-de-bruno-retailleau-est-il-faisable",
+          "https://republicains.fr/actualites/2026/08/02/lespace-schengen-doit-etre-reserve-aux-europeens/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Gabriel Attal appelle explicitement à « bâtir les États-Unis d’Europe », avec un dôme de fer européen, l’extension du parapluie nucléaire et une politique commune de l’IA financée par le budget européen.",
+          "en": "Gabriel Attal explicitly calls to 'build the United States of Europe', including a European Iron Dome, an extended nuclear umbrella, and a joint EU-funded AI policy."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/etats-unis-d-europe",
+          "https://attalpresident.fr/programme/mesures/dome-de-fer-europeen"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Éric Zemmour et Reconquête (membre du groupe souverainiste Europe des Nations Souveraines au Parlement européen) s’opposent à toute intégration supranationale supplémentaire et défendent la souveraineté nationale.",
+          "en": "Éric Zemmour and Reconquête (part of the sovereignist Europe of Sovereign Nations EP group) reject deeper supranational EU integration in favor of national sovereignty."
+        },
+        "source_urls": [
+          "https://www.parti-reconquete.fr/parlement-europeen",
+          "https://www.parti-reconquete.fr/le-mouvement"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Teddy Riner défend « une Europe puissante et unie » et le renforcement de la voix française dans les institutions européennes, couplé à une simplification normative, sans prôner le fédéralisme.",
+          "en": "Teddy Riner advocates 'a powerful and united Europe' and a stronger French voice within EU institutions alongside regulatory simplification, without advocating full federalism."
+        },
+        "source_urls": [
+          "https://www.riner2027.fr/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin propose un Pacte de souveraineté européen, un Conseil de sécurité européen, un pilier de défense et une DARPA européenne, dans un cadre intergouvernemental respectant les nations souveraines.",
+          "en": "Dominique de Villepin proposes a European Sovereignty Pact, European Security Council, EU defense pillar, and European DARPA within an intergovernmental framework preserving nation-states."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan qualifie l’UE de « monstre supranational », propose un référendum sur l’appartenance à l’Union européenne et veut lui substituer une Communauté des nations libres à la carte.",
+          "en": "Nicolas Dupont-Aignan calls the EU a 'supranational monster', proposes a referendum on EU membership, and seeks to replace it with an à-la-carte Community of Free Nations."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/affaires-europeennes/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Fabien Roussel et le PCF critiquent l’intégration libérale actuelle, le marché unique concurrentiel et les règles d’austérité, plaidant pour une Europe de coopérations sociales respectueuse des souverainetés nationales.",
+          "en": "Fabien Roussel and the PCF criticize current market-liberal EU integration and fiscal rules, advocating a Europe of social cooperation anchored in national sovereignty."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/document/1ALeWqbBlWQObGoHwTD6mW/manifesto-european-lef-fr-reduced-size.pdf",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-11": [
+      {
+        "candidate_id": "lepen",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Marine Le Pen propose un référendum constitutionnel pour réduire drastiquement l’immigration légale et illégale, supprimer le droit du sol, restreindre le regroupement familial et instaurer la priorité nationale.",
+          "en": "Marine Le Pen proposes a constitutional referendum to sharply cut legal and illegal immigration, abolish jus soli, curb family reunification, and establish national priority."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-controle-de-limmigration.pdf",
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon rejette le durcissement migratoire, défend le rétablissement du droit du sol intégral et facilite l’accès au séjour, à l’asile et à la nationalité.",
+          "en": "Jean-Luc Mélenchon opposes tighter immigration restrictions, defends restoring full jus soli, and favors broader legal residency, asylum, and citizenship pathways."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/",
+          "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard propose de réduire drastiquement les titres de séjour, de durcir le regroupement familial, de supprimer l’automaticité du droit du sol et de conditionner les aides sociales à cinq ans de résidence.",
+          "en": "David Lisnard proposes sharply slashing residence permits, tightening family reunification, ending automatic jus soli, and requiring five years of residency for welfare benefits."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Raphaël Glucksmann rejette l’objectif « immigration zéro » et souligne les besoins économiques en immigration légale via une convention citoyenne, tout en reconnaissant la nécessité d’exécuter les OQTF.",
+          "en": "Raphaël Glucksmann rejects 'zero immigration' rhetoric and stresses economic needs for legal immigration via a citizens’ convention, while acknowledging the need to enforce removal orders."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Édouard Philippe propose de diviser l’immigration légale par deux, d’instaurer un moratoire de cinq ans sur le regroupement familial, des quotas de travail, de dénoncer l’accord franco-algérien de 1968 et de mettre fin à la nationalité automatique.",
+          "en": "Édouard Philippe pledges to halve legal immigration, impose a five-year moratorium on family reunification, set labor quotas, denounce the 1968 Franco-Algerian accord, and end automatic citizenship."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/immigration"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau propose un référendum sur l’immigration, le doublement des taxes sur les titres de séjour et naturalisations, et un durcissement global des entrées, du regroupement familial et des expulsions.",
+          "en": "Bruno Retailleau proposes an immigration referendum, doubling residence-permit and naturalization fees, and sweeping restrictions on entry, family reunification, and removals."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/referendum-sur-limmigration-primaute-du-droit-national-le-projet-de-bruno-retailleau-est-il-faisable",
+          "https://www.publicsenat.fr/actualites/politique/budget-un-amendement-de-bruno-retailleau-double-le-prix-des-demandes-de-titres-de-sejour-et-de-naturalisation"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Gabriel Attal propose de durcir le regroupement familial (24 mois de présence, maîtrise du français) et d’instaurer des quotas biennaux ainsi qu’un système à points, tout en conservant une immigration professionnelle choisie.",
+          "en": "Gabriel Attal proposes tightening family reunification (24 months residency, French proficiency) and introducing biennial quotas and a points system while maintaining selective work immigration."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/durcir-regroupement-familial",
+          "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour place « l’immigration négative » en priorité numéro un : arrêt de l’immigration légale et illégale, remigration et expulsion même des étrangers réguliers chômeurs de longue durée.",
+          "en": "Éric Zemmour makes 'negative immigration' his top 2027 priority: halting legal and illegal inflows, remigration, and expelling even legally resident long-term unemployed foreigners."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites",
+          "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027",
+          "https://www.stop-immigration.com/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune proposition documentée de Teddy Riner sur le durcissement des conditions d’entrée, du regroupement familial ou de séjour des ressortissants extra-européens au 15 décembre 2026.",
+          "en": "No documented proposal from Teddy Riner on tightening entry, family-reunification, or residency requirements for non-EU nationals as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin récuse la surenchère migratoire, défend « l’hospitalité et la sérénité », une loi pluriannuelle sur l’immigration de travail et un Livre blanc issu d’une conférence de consentement.",
+          "en": "Dominique de Villepin rejects anti-immigration escalation, calling for 'hospitality and serenity', a multi-year labor-migration law, and a consensus-built White Paper."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+          "https://lafrancehumaniste.fr/programme/justice-sociale.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Debout la France propose la sortie de Schengen, la suspension du regroupement familial, la suppression du droit du sol et le recrutement de 10 000 agents aux frontières.",
+          "en": "Debout la France proposes exiting Schengen, suspending family reunification, abolishing jus soli, and hiring 10,000 border officers."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Fabien Roussel et le PCF s’opposent aux durcissements restrictifs et aux quotas supplémentaires, défendant le droit à la circulation et des voies légales de travail encadrées contre l’exploitation.",
+          "en": "Fabien Roussel and the PCF oppose restrictive immigration crackdowns and new quotas, defending freedom of movement and regulated legal work visas against labor exploitation."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/trombinoscope/1w9QdKXNR9PKFfWa8F4KzO/commission-immigration",
+          "https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-12": [
+      {
+        "candidate_id": "lepen",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Marine Le Pen propose de supprimer l’aide médicale de l’État (AME) au profit d’une aide strictement limitée aux urgences vitales et s’oppose à toute régularisation par le travail.",
+          "en": "Marine Le Pen proposes replacing State Medical Aid (AME) with strictly emergency care and opposes work-based regularization pathways."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-la-sante.pdf",
+          "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon garantit le maintien intégral de l’AME ainsi que la régularisation des travailleurs sans papiers.",
+          "en": "Jean-Luc Mélenchon guarantees universal access to AME alongside regularizing undocumented workers."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard propose explicitement de « supprimer l’aide médicale d’État (AME) et la remplacer par une aide d’urgence » (700 millions d’euros d’économies) et s’oppose aux régularisations.",
+          "en": "David Lisnard explicitly proposes abolishing State Medical Aid (AME) in favor of emergency aid (€700M savings) and opposes regularizations."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Place publique propose explicitement de « faciliter les démarches de régularisation des travailleurs sans papiers » et défend le maintien de l’AME contre les coupes de la droite sénatoriale.",
+          "en": "Place publique explicitly proposes facilitating regularization procedures for undocumented workers and defends preserving AME against Senate right-wing cuts."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Édouard Philippe refuse toute régularisation massive (« verrou Schengen »), souhaite éloigner les étrangers en situation irrégulière via des centres de retour et restreindre les aides sociales aux étrangers.",
+          "en": "Édouard Philippe rejects mass regularizations ('Schengen lock'), favors returning undocumented migrants via external return hubs, and tightens welfare eligibility for foreign nationals."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/immigration"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau et la majorité sénatoriale LR ont voté une coupe de 400 millions d’euros dans l’AME en vue de la remplacer par une aide médicale d’urgence et s’opposent aux régularisations par le travail.",
+          "en": "Bruno Retailleau and the LR Senate majority voted a €400 million AME cut aimed at replacing it with emergency medical aid and oppose work-based regularizations."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique",
+          "https://www.publicsenat.fr/actualites/politique/referendum-sur-limmigration-primaute-du-droit-national-le-projet-de-bruno-retailleau-est-il-faisable"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Gabriel Attal s’oppose à toute régularisation massive unilatérale dans l’espace Schengen et privilégie l’immigration professionnelle légale encadrée (« préférence travail ») plutôt que l’extension des régularisations.",
+          "en": "Gabriel Attal opposes unilateral mass regularizations within Schengen and prioritizes regulated legal labor channels ('work preference') rather than expanding regularizations."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/schengen-aucune-regularisation-massive-seul",
+          "https://attalpresident.fr/programme/mesures/preference-travail-constitution"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Éric Zemmour exige la suppression totale de l’AME (« qui soigne les clandestins avec votre argent ») et rejette toute régularisation de travailleurs sans papiers.",
+          "en": "Éric Zemmour demands total abolition of AME and rejects any regularization of undocumented workers."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune prise de position documentée de Teddy Riner sur la régularisation par le travail dans les métiers en tension ni sur l’aide médicale de l’État (AME) au 15 décembre 2026.",
+          "en": "No documented stance from Teddy Riner on work-based regularization in shortage occupations or State Medical Aid (AME) as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Dominique de Villepin reconnaît l’utilité sanitaire et administrative de l’AME, propose un enregistrement biométrique pour accompagner les personnes sans titre et soutient une régulation pragmatique du travail immigré.",
+          "en": "Dominique de Villepin acknowledges AME’s public-health and administrative role, proposes biometric registration to support undocumented residents, and favors regulated labor-migration pathways."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+          "https://lafrancehumaniste.fr/programme/justice-sociale.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan critique l’expansion de l’AME (qu’il veut remplacer par une aide d’urgence stricte), rétablit le délit de séjour irrégulier et rejette les régularisations.",
+          "en": "Nicolas Dupont-Aignan targets AME for replacement with strict emergency aid, restores criminal penalties for irregular stay, and opposes regularizations."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Fabien Roussel propose la régularisation de tous les travailleurs sans papiers pour mettre fin à leur surexploitation et défend le maintien universel de l’AME.",
+          "en": "Fabien Roussel proposes regularizing all undocumented workers to end employer exploitation and defends universal access to AME."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans",
+          "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-13": [
+      {
+        "candidate_id": "lepen",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Marine Le Pen et le RN portent le rétablissement des peines planchers au Parlement, la fin des aménagements automatiques de peine, des courtes peines fermes immédiates et la construction massive de places de prison.",
+          "en": "Marine Le Pen and the RN push mandatory minimum sentences in Parliament, ending automatic sentence adjustments, immediate short prison terms, and massive prison-capacity expansion."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-la-securite.pdf",
+          "https://mlafrance.fr/pdfs/manifeste-m-la-france-programme-presidentiel.pdf",
+          "https://www.publicsenat.fr/actualites/parlementaire/peines-planchers-le-senat-rejette-largement-le-texte-du-groupe-rn-et-reaffirme-le-cordon-sanitaire-avec-lextreme-droite"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon s’oppose aux peines planchers et au tout-carcéral, défend l’individualisation des peines, le retour aux principes éducatifs de l’ordonnance de 1945 pour les mineurs et le rejet des textes répressifs du RN.",
+          "en": "Jean-Luc Mélenchon opposes mandatory minimum sentences and mass incarceration, defending individualized sentencing, the 1945 juvenile-justice principles, and rejecting RN penal bills."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/",
+          "https://www.publicsenat.fr/actualites/parlementaire/peines-planchers-le-senat-rejette-largement-le-texte-du-groupe-rn-et-reaffirme-le-cordon-sanitaire-avec-lextreme-droite"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "David Lisnard défend le principe « une infraction, une sanction », la construction de places de prison, l’abaissement de la majorité pénale à 16 ans et la fin des aménagements de peine jugés laxistes.",
+          "en": "David Lisnard champions 'one offense, one sanction', expanding prison capacity, lowering criminal majority to 16, and curbing lenient sentence adjustments."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Place publique rejette les « postures martiales inefficaces » et les automatismes pénaux comme les peines planchers, privilégiant la justice de proximité, la prévention et l’exécution effective de peines individualisées.",
+          "en": "Place publique rejects 'ineffective martial posturing' and automatic penalties like mandatory minimums, favoring neighborhood justice, prevention, and effective individualized sentencing."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://projet-socialiste.fr/projet/etre-en-securites/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le programme Justice 2027 d’Édouard Philippe propose explicitement le rétablissement des peines planchers, la suppression du juge d’application des peines, des peines courtes dès le premier délit et 30 000 places de prison.",
+          "en": "Édouard Philippe’s 2027 Justice platform explicitly proposes reinstating mandatory minimum sentences, abolishing sentence-enforcement judges (JAP), first-offense short prison terms, and 30,000 new prison places."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/justice",
+          "https://www.edouardphilippe.fr/programme/securite"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Bruno Retailleau dénonce le « gouvernement des juges » et le « corporatisme judiciaire », militant pour la fermeté pénale, les peines minimales, l’exécution rapide des peines de prison et l’extension du parc carcéral.",
+          "en": "Bruno Retailleau attacks 'government by judges' and judicial corporatism, championing penal severity, minimum sentences, rapid custody execution, and prison expansion."
+        },
+        "source_urls": [
+          "https://republicains.fr/actualites/2026/09/06/on-est-dans-un-gouvernement-des-juges/",
+          "https://republicains.fr/actualites/2026/06/09/mettre-fin-au-corporatisme-judiciaire/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Gabriel Attal propose de supprimer le juge d’application des peines, d’abolir les remises et aménagements de peine pour les multirécidivistes et de construire des prisons par loi d’urgence, sans rétablir de peines planchers générales.",
+          "en": "Gabriel Attal proposes abolishing sentence-enforcement judges (JAP), eliminating sentence adjustments for repeat offenders, and fast-tracking prison construction, without blanket mandatory minimums."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/supprimer-juge-application-peines",
+          "https://attalpresident.fr/programme/mesures/prisons-operation-interet-national"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour exige la « fin des aménagements de peine », la construction de 100 000 places de prison et le rétablissement de la fermeté pénale automatique dans sa troisième priorité 2027.",
+          "en": "Éric Zemmour demands ending sentence adjustments, building 100,000 new prison places, and strict penal severity as his third 2027 priority."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Teddy Riner appelle à la fermeté et aux moyens de la justice, mais n’a formulé aucune position documentée sur les peines planchers, la construction de prisons ou la restriction des aménagements de peine au 15 décembre 2026.",
+          "en": "Teddy Riner calls for authority and judicial resources, yet has taken no documented position on mandatory minimum sentences, prison expansion, or restricting sentence adjustments as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": 0.0,
+        "rationale": {
+          "fr": "Dominique de Villepin combine la fin des « peines de papier » et une répression ciblée avec une loi de prévention de 3 milliards d’euros par an, sans proposer de peines planchers ni de construction carcérale massive.",
+          "en": "Dominique de Villepin pairs ending unenforced 'paper sentences' with a €3 billion/year prevention law, without proposing mandatory minimum sentences or massive prison expansion."
+        },
+        "source_urls": [
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Nicolas Dupont-Aignan veut abroger la loi de 2019 sur les aménagements, poser en principe le mandat de dépôt à l’audience, combler le déficit de 20 000 places de prison et durcir les peines automatiques en récidive.",
+          "en": "Nicolas Dupont-Aignan pledges to repeal the 2019 sentencing law, mandate immediate courtroom incarceration, build 20,000 prison places, and tighten automatic repeat-offender penalties."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/justice/",
+          "https://www.debout-la-france.fr/projet/securite/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Fabien Roussel réclame davantage de moyens pour la justice et la police de proximité, mais rejette les peines planchers automatiques du RN et privilégie l’individualisation des sanctions.",
+          "en": "Fabien Roussel advocates stronger judicial resources and community policing while rejecting RN mandatory minimum sentences in favor of individualized sentencing."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours",
+          "https://www.publicsenat.fr/actualites/parlementaire/peines-planchers-le-senat-rejette-largement-le-texte-du-groupe-rn-et-reaffirme-le-cordon-sanitaire-avec-lextreme-droite"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-14": [
+      {
+        "candidate_id": "lepen",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Marine Le Pen propose au contraire de généraliser la vidéoprotection dans l’espace public et les établissements scolaires et s’oppose à tout encadrement supplémentaire des contrôles policiers.",
+          "en": "Marine Le Pen instead proposes generalizing video surveillance across public spaces and secondary schools and opposes additional constraints on police identity checks."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-la-securite.pdf",
+          "https://mlafrance.fr/pdfs/projet-l-ecole.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon propose explicitement le récépissé de contrôle d’identité, la suppression de l’IGPN/IGGN au profit d’une autorité indépendante, le rejet de la surveillance généralisée et le retour à la police de proximité.",
+          "en": "Jean-Luc Mélenchon explicitly proposes ID-check receipts, replacing IGPN/IGGN with an independent oversight authority, rejecting mass surveillance, and restoring community policing."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/",
+          "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "David Lisnard défend le déploiement de la vidéoprotection et de « l’IA de prévention » ainsi que la réduction des contraintes procédurales et hiérarchiques pesant sur les forces de sécurité.",
+          "en": "David Lisnard champions deploying video surveillance and 'preventive AI' alongside cutting procedural and administrative constraints on law enforcement."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Place publique prône la renaissance d’une police de proximité axée sur la prévention et la gouvernance démocratique des infrastructures algorithmiques, tout en restant plus modéré que LFI sur le contrôle institutionnel.",
+          "en": "Place publique advocates reviving prevention-oriented community policing and democratic oversight of algorithmic systems, while taking a more moderate institutional stance than LFI."
+        },
+        "source_urls": [
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://projet-socialiste.fr/projet/etre-en-securites/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Édouard Philippe propose explicitement « l’utilisation de la vidéoprotection avec intelligence artificielle pour identifier les casseurs et les criminels » ainsi qu’un état d’urgence narco étendant les pouvoirs policiers.",
+          "en": "Édouard Philippe explicitly proposes AI-powered video surveillance to identify rioters and criminals alongside an anti-narcotics emergency regime expanding police powers."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/securite"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Ancien ministre de l’Intérieur et chef de LR, Bruno Retailleau soutient la poursuite de la vidéosurveillance algorithmique (projet de loi JO 2030) et rejette l’encadrement accru des contrôles d’identité.",
+          "en": "Former Interior Minister and LR leader Bruno Retailleau backs extending algorithmic video surveillance (2030 Winter Games bill) and opposes stricter restrictions on police ID checks."
+        },
+        "source_urls": [
+          "https://www.publicsenat.fr/actualites/parlementaire/jo-dhiver-2030-le-gouvernement-veut-poursuivre-lexperimentation-de-la-videosurveillance-algorithmique"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Le programme 2027 de Gabriel Attal prévoit explicitement de « pérenniser la vidéoprotection algorithmique » testée lors des JO de Paris, d’interconnecter les fichiers et d’armer les polices municipales.",
+          "en": "Gabriel Attal’s 2027 platform explicitly pledges to make Olympic algorithmic video surveillance permanent, interconnect state databases, and arm municipal police."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/perenniser-videoprotection-algorithmique"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": null,
+        "rationale": {
+          "fr": "Les priorités 2027 publiées sur ericzemmour.fr au 15 décembre 2026 ne comportent pas de position explicite documentée sur la vidéosurveillance algorithmique ni sur le récépissé de contrôle d’identité ; position laissée non renseignée.",
+          "en": "Éric Zemmour’s published 2027 priorities on ericzemmour.fr as of 15 December 2026 do not contain an explicit documented position on algorithmic video surveillance or ID-check receipts; left unstated."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune prise de position documentée de Teddy Riner sur les contrôles d’identité, la vidéosurveillance algorithmique ou le contrôle indépendant des forces de l’ordre au 15 décembre 2026.",
+          "en": "No documented stance from Teddy Riner on identity-check safeguards, algorithmic video surveillance, or independent police oversight as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": null,
+        "rationale": {
+          "fr": "Le chapitre Sécurité du projet 2027 de Dominique de Villepin évoque le renforcement du lien Police-Nation sans trancher explicitement sur le récépissé de contrôle d’identité ou l’interdiction de la vidéosurveillance algorithmique.",
+          "en": "The security chapter of Dominique de Villepin’s 2027 platform emphasizes strengthening Police–Nation ties without taking an explicit documented stance on ID-check receipts or banning algorithmic video surveillance."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": -0.5,
+        "rationale": {
+          "fr": "Debout la France prône l’allègement des contrôles administratifs sur les policiers, le recours à des capteurs de reconnaissance aux frontières et l’état d’urgence ciblé contre le narcotrafic.",
+          "en": "Debout la France favors reducing administrative oversight burdens on police, deploying border recognition sensors, and targeted emergency powers against narcotrafficking."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/securite/",
+          "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le PCF dénonce la doctrine répressive de maintien de l’ordre, les délits de faciès et les restrictions aux libertés publiques, défendant une police de proximité strictement encadrée.",
+          "en": "The PCF denounces repressive policing practices, racial profiling, and civil-liberty curbs, advocating strictly accountable community policing."
+        },
+        "source_urls": [
+          "https://www.pcf.fr/posts/CTu7NfR3ewv2YjYLeW9f7/le-mouvement-social-ne-s-eteindra-pas-par-la-repression-mais-par-la-satisfaction-des-revendications"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ],
+    "q-core-15": [
+      {
+        "candidate_id": "lepen",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Marine Le Pen propose explicitement le port obligatoire d’un uniforme en primaire et au collège, des sanctions-plancher en conseil de discipline et un recentrage sur l’histoire nationale.",
+          "en": "Marine Le Pen explicitly proposes mandatory school uniforms in primary and middle schools, mandatory floor disciplinary sanctions, and a renewed focus on national history."
+        },
+        "source_urls": [
+          "https://mlafrance.fr/pdfs/projet-l-ecole.pdf"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "melenchon",
+        "stance": -1.0,
+        "rationale": {
+          "fr": "Jean-Luc Mélenchon s’oppose aux mesures disciplinaires autoritaires et au « choc des savoirs », défendant la liberté pédagogique et l’émancipation par la gratuité et les moyens publics.",
+          "en": "Jean-Luc Mélenchon opposes authoritarian school-discipline measures and the 'choc des savoirs', defending pedagogical freedom and public-school emancipation."
+        },
+        "source_urls": [
+          "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf",
+          "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "lisnard",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "David Lisnard défend la restauration de l’autorité du professeur, les disciplines structurantes (français, histoire, latin, grec) et des examens nationaux exigeants, en laissant aux établissements le choix des règles internes.",
+          "en": "David Lisnard champions restoring teacher authority, classical core subjects (French, history, Latin, Greek), and demanding national exams, while leaving internal rules such as dress codes to schools."
+        },
+        "source_urls": [
+          "https://www.unenouvelleenergie.fr/notre-programme/education/",
+          "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "glucksmann",
+        "stance": null,
+        "rationale": {
+          "fr": "Si Raphaël Glucksmann défend un plan de sauvetage de l’école publique axé sur les salaires enseignants et la mixité sociale, ses documents programmatiques vérifiés au 15 décembre 2026 ne prennent pas position explicitement sur l’uniforme obligatoire.",
+          "en": "While Raphaël Glucksmann prioritizes a public-school rescue plan focused on teacher pay and social mixity, his verified platform documents as of 15 December 2026 do not take an explicit stance on mandatory uniforms."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "philippe",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Édouard Philippe recentre le primaire sur les savoirs fondamentaux et prévoit des sanctions contre les manquements parentaux, mais refuse d’imposer l’uniforme au niveau national, laissant ce choix à chaque établissement autonome.",
+          "en": "Édouard Philippe refocuses primary school on fundamentals and introduces parental sanctions, while declining a national uniform mandate and delegating the choice to each autonomous school."
+        },
+        "source_urls": [
+          "https://www.edouardphilippe.fr/programme/ecole"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "retailleau",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Le programme Éducation 2026 de Bruno Retailleau place l’autorité, la discipline stricte, la transmission de l’histoire nationale et le port d’une tenue commune au cœur de la refondation scolaire.",
+          "en": "Bruno Retailleau’s 2026 Education platform places authority, strict discipline, national historical transmission, and common school attire at the core of school reform."
+        },
+        "source_urls": [
+          "https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf",
+          "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-refonder-lecole-autour-de-quatre-axes-principaux"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "attal",
+        "stance": 0.5,
+        "rationale": {
+          "fr": "Gabriel Attal propose un conseil de discipline dès l’école primaire, le rétablissement du certificat d’études en CM2 et du redoublement, dans le prolongement de son expérimentation de la tenue unique.",
+          "en": "Gabriel Attal proposes disciplinary councils starting in primary school, restoring the CM2 certificate and grade retention, building on his school-uniform experiment."
+        },
+        "source_urls": [
+          "https://attalpresident.fr/programme/mesures/conseil-discipline-primaire",
+          "https://attalpresident.fr/programme/mesures/certificat-etudes-cm2"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "zemmour",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Éric Zemmour place la transmission de l’histoire et de la culture françaises, la discipline, la fin du collège unique et des examens exigeants au cœur de sa cinquième priorité 2027.",
+          "en": "Éric Zemmour places transmitting French history and culture, discipline, ending the collège unique, and rigorous exams at the heart of his fifth 2027 priority."
+        },
+        "source_urls": [
+          "https://www.ericzemmour.fr/priorites"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "riner",
+        "stance": null,
+        "rationale": {
+          "fr": "Aucune prise de position documentée de Teddy Riner sur le port obligatoire de l’uniforme scolaire, les sanctions disciplinaires ou l’enseignement du récit national au 15 décembre 2026.",
+          "en": "No documented stance from Teddy Riner on mandatory school uniforms, disciplinary sanctions, or national historical curricula as of 15 December 2026."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "villepin",
+        "stance": null,
+        "rationale": {
+          "fr": "Le chapitre Éducation du projet 2027 de Dominique de Villepin traite des savoirs fondamentaux, du tutorat et de la mixité sociale, sans prise de position documentée sur l’uniforme obligatoire ni un durcissement disciplinaire.",
+          "en": "The education chapter of Dominique de Villepin’s 2027 program focuses on core skills, tutoring, and social mixity, with no documented position on mandatory uniforms or stricter discipline."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "dupont-aignan",
+        "stance": 1.0,
+        "rationale": {
+          "fr": "Debout la France propose explicitement « l’uniforme obligatoire, un niveau de langage minimum et le vouvoiement », des établissements disciplinaires et des programmes nationaux stricts en histoire.",
+          "en": "Debout la France explicitly mandates school uniforms, formal teacher address (vouvoiement), disciplinary centers, and strict national history curricula."
+        },
+        "source_urls": [
+          "https://www.debout-la-france.fr/projet/instruction-publique/"
+        ],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      },
+      {
+        "candidate_id": "roussel",
+        "stance": null,
+        "rationale": {
+          "fr": "Les documents programmatiques vérifiés du PCF pour l’école émancipatrice mettent l’accent sur les recrutements, la gratuité et les moyens publics, sans prise de position documentée sur l’uniforme scolaire obligatoire.",
+          "en": "Verified PCF education documents focus on teacher hiring, free schooling, and public funding, without an explicit documented stance on mandatory school uniforms."
+        },
+        "source_urls": [],
+        "verbatim_quote_fr": null,
+        "linked_claim_ids": []
+      }
+    ]
+  },
+  "computed_coordinates_preview": {
+    "lepen": {
+      "x": 0.0556,
+      "y": -1.0,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 0.25,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 0.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": -0.5,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": -1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": 0.2,
+      "ches_reference_y": -0.6727,
+      "ches_dx": -0.1444,
+      "ches_dy": -0.3273,
+      "ches_delta": 0.3578,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,358 (ΔX = -0,144, ΔY = -0,327).",
+        "en": "CHES delta: d = 0.358 (ΔX = -0.144, ΔY = -0.327)."
+      }
+    },
+    "melenchon": {
+      "x": -0.9722,
+      "y": 0.6875,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": -1.0,
+          "y": 1.0,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": -1.0,
+          "y": 1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": -0.8333,
+          "y": -0.6667,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": 1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": 1.0,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": -0.8182,
+      "ches_reference_y": 0.6364,
+      "ches_dx": -0.154,
+      "ches_dy": 0.0511,
+      "ches_delta": 0.1623,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,162 (ΔX = -0,154, ΔY = +0,051).",
+        "en": "CHES delta: d = 0.162 (ΔX = -0.154, ΔY = +0.051)."
+      }
+    },
+    "lisnard": {
+      "x": 0.9167,
+      "y": -0.75,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 1.0,
+          "y": -0.5,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": null,
+      "ches_reference_y": null,
+      "ches_dx": null,
+      "ches_dy": null,
+      "ches_delta": null,
+      "calibration_notes": null
+    },
+    "glucksmann": {
+      "x": -0.4167,
+      "y": 0.6786,
+      "coded_item_count": 14,
+      "null_item_count": 1,
+      "coverage_pct": 93.3,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": -0.75,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": -0.25,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": -0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "energy_climate": {
+          "x": -0.8333,
+          "y": 0.6667,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.6667,
+          "y": 0.8333,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": 0.75,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": 0.5,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": -0.3273,
+      "ches_reference_y": 0.4545,
+      "ches_dx": -0.0894,
+      "ches_dy": 0.2241,
+      "ches_delta": 0.2412,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,241 (ΔX = -0,089, ΔY = +0,224).",
+        "en": "CHES delta: d = 0.241 (ΔX = -0.089, ΔY = +0.224)."
+      }
+    },
+    "philippe": {
+      "x": 0.6944,
+      "y": -0.4062,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": -0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 0.5,
+          "y": -0.5,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 0.5,
+          "y": -0.5,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 1.0,
+          "y": 1.0,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -0.75,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": 0.36,
+      "ches_reference_y": -0.06,
+      "ches_dx": 0.3344,
+      "ches_dy": -0.3463,
+      "ches_delta": 0.4814,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,481 (ΔX = +0,334, ΔY = -0,346).",
+        "en": "CHES delta: d = 0.481 (ΔX = +0.334, ΔY = -0.346)."
+      }
+    },
+    "retailleau": {
+      "x": 0.8056,
+      "y": -0.8438,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.1667,
+          "y": -0.1667,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": 0.5636,
+      "ches_reference_y": -0.4364,
+      "ches_dx": 0.242,
+      "ches_dy": -0.4073,
+      "ches_delta": 0.4738,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,474 (ΔX = +0,242, ΔY = -0,407).",
+        "en": "CHES delta: d = 0.474 (ΔX = +0.242, ΔY = -0.407)."
+      }
+    },
+    "attal": {
+      "x": 0.5833,
+      "y": -0.2812,
+      "coded_item_count": 15,
+      "null_item_count": 0,
+      "coverage_pct": 100.0,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 0.75,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": 0.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 0.5,
+          "y": -0.5,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 0.1667,
+          "y": -0.3333,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.6667,
+          "y": 0.8333,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -0.5,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -0.75,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": 0.2364,
+      "ches_reference_y": 0.1818,
+      "ches_dx": 0.3469,
+      "ches_dy": -0.463,
+      "ches_delta": 0.5786,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,579 (ΔX = +0,347, ΔY = -0,463).",
+        "en": "CHES delta: d = 0.579 (ΔX = +0.347, ΔY = -0.463)."
+      }
+    },
+    "zemmour": {
+      "x": 0.625,
+      "y": -0.9286,
+      "coded_item_count": 13,
+      "null_item_count": 2,
+      "coverage_pct": 86.7,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "health": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 0.5,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "energy_climate": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": -0.3333,
+          "y": -0.6667,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 1
+        }
+      },
+      "ches_reference_x": 0.6667,
+      "ches_reference_y": -0.82,
+      "ches_dx": -0.0417,
+      "ches_dy": -0.1086,
+      "ches_delta": 0.1163,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,116 (ΔX = -0,042, ΔY = -0,109).",
+        "en": "CHES delta: d = 0.116 (ΔX = -0.042, ΔY = -0.109)."
+      }
+    },
+    "riner": {
+      "x": 0.5,
+      "y": 0.5,
+      "coded_item_count": 4,
+      "null_item_count": 11,
+      "coverage_pct": 26.7,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "budget_debt": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.5,
+          "y": 0.5,
+          "item_count": 1
+        }
+      },
+      "ches_reference_x": null,
+      "ches_reference_y": null,
+      "ches_dx": null,
+      "ches_dy": null,
+      "ches_delta": null,
+      "calibration_notes": null
+    },
+    "villepin": {
+      "x": -0.0556,
+      "y": 0.25,
+      "coded_item_count": 13,
+      "null_item_count": 2,
+      "coverage_pct": 86.7,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": -0.25,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 0.25,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": -0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": -0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "energy_climate": {
+          "x": -0.1667,
+          "y": -0.1667,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": 0.5,
+          "y": 0.5,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": 0.5,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": 0.0,
+          "item_count": 1
+        }
+      },
+      "ches_reference_x": null,
+      "ches_reference_y": null,
+      "ches_dx": null,
+      "ches_dy": null,
+      "ches_delta": null,
+      "calibration_notes": null
+    },
+    "dupont-aignan": {
+      "x": 0.25,
+      "y": -0.9375,
+      "coded_item_count": 14,
+      "null_item_count": 1,
+      "coverage_pct": 93.3,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": 0.75,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": 0.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": 0.5,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 1
+        },
+        "energy_climate": {
+          "x": 1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": -1.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": -1.0,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": -0.75,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": 0.4,
+      "ches_reference_y": -0.6571,
+      "ches_dx": -0.15,
+      "ches_dy": -0.2804,
+      "ches_delta": 0.318,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,318 (ΔX = -0,150, ΔY = -0,280).",
+        "en": "CHES delta: d = 0.318 (ΔX = -0.150, ΔY = -0.280)."
+      }
+    },
+    "roussel": {
+      "x": -0.8333,
+      "y": 0.25,
+      "coded_item_count": 14,
+      "null_item_count": 1,
+      "coverage_pct": 93.3,
+      "domain_breakdowns": {
+        "economy_tax": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "budget_debt": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 2
+        },
+        "health": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "education": {
+          "x": -1.0,
+          "y": 0.0,
+          "item_count": 1
+        },
+        "energy_climate": {
+          "x": -0.1667,
+          "y": -0.1667,
+          "item_count": 2
+        },
+        "europe_foreign": {
+          "x": -0.8333,
+          "y": -0.6667,
+          "item_count": 2
+        },
+        "immigration": {
+          "x": 0.0,
+          "y": 0.75,
+          "item_count": 2
+        },
+        "security_justice": {
+          "x": 0.0,
+          "y": 0.75,
+          "item_count": 2
+        }
+      },
+      "ches_reference_x": -0.7455,
+      "ches_reference_y": 0.2909,
+      "ches_dx": -0.0878,
+      "ches_dy": -0.0409,
+      "ches_delta": 0.0969,
+      "calibration_notes": {
+        "fr": "Écart CHES : d = 0,097 (ΔX = -0,088, ΔY = -0,041).",
+        "en": "CHES delta: d = 0.097 (ΔX = -0.088, ΔY = -0.041)."
+      }
+    }
+  }
+}
