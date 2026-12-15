@@ -199,15 +199,19 @@ class TestFrenchTypography:
     def test_protects_urls_dois_and_timestamps(self) -> None:
         raw = (
             "Débat de 20:00 (extrait à 01:12:45) : "
-            "voir https://insee.fr/fr/statistiques:123?a=1 et doi:10.1257/aer.20201234."
+            "voir https://insee.fr/fr/statistiques:123?a=1, doi:10.1257/aer.20201234 "
+            "et 10.1257/aer.20201234 ou 10.1000/ref:2026."
         )
         formatted = format_french_typography(raw)
         assert "20:00" in formatted
         assert "01:12:45" in formatted
         assert "https://insee.fr/fr/statistiques:123?a=1" in formatted
         assert "doi:10.1257/aer.20201234" in formatted
+        assert "10.1257/aer.20201234" in formatted
+        assert "10.1000/ref:2026" in formatted
         assert f"){NNBSP}:" in formatted
         assert check_french_typography(formatted) == []
+        assert check_french_typography("Voir 10.1257/aer.20201234.") == []
 
     def test_idempotence(self) -> None:
         raw = 'Citation : "Hausse de 3,5 % ?" Voir https://example.fr/test:1 à 19:30 !'
@@ -523,6 +527,24 @@ class TestPollAndCandidateSchemas:
                 as_of_date=date(2026, 12, 15),
                 alt_hypothesis_min_pct=15.0,
                 alt_hypothesis_max_pct=12.0,
+            )
+
+        # Regression: qualifying counts cannot exceed total counts even when total is 0
+        with pytest.raises(ValidationError, match="qualifying_waves_90d"):
+            CandidatePolling(
+                weighted_pct=5.0,
+                as_of_date=date(2026, 12, 15),
+                wave_count_90d=0,
+                qualifying_waves_90d=3,
+            )
+        with pytest.raises(ValidationError, match="qualifying_institutes_90d"):
+            CandidatePolling(
+                weighted_pct=5.0,
+                as_of_date=date(2026, 12, 15),
+                wave_count_90d=3,
+                qualifying_waves_90d=3,
+                institute_count_90d=0,
+                qualifying_institutes_90d=2,
             )
 
         with pytest.raises(ValidationError, match="portrait_credit.candidate_id"):

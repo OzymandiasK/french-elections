@@ -40,12 +40,15 @@ cd pipeline && uv run fe-pipeline --help
 | `src/french_elections/config.py` | Ready (Phase 1 Foundation) | Methodology constants (polling thresholds, consensus weights, quiz & privacy thresholds) and canonical repo/data `Path` constants (zero filesystem side effects on import). |
 | `src/french_elections/schemas.py` | Ready (Phase 1 Foundation) | Strict Pydantic v2 contracts (`extra="forbid"`) for candidates, polls, claims, 2D evaluations, 4-tier citations, topic briefs, adaptive quiz items, blinded LLM batch envelopes, self-audit reports, portrait credits, and editorial annotations. |
 | `src/french_elections/typography.py` | Ready (Phase 1 Foundation) | *Imprimerie nationale* French micro-typography formatter & linter (`\u202F` before `: ; ! ? %`, `«\u202F...\u202F»`, French decimal/thousands formatting, URL/DOI/timestamp-safe `check_french_typography`). |
-| `src/french_elections/cli.py` | Wave 2 | Typer + Rich CLI exposed as `fe-pipeline`. |
+| `src/french_elections/portraits.py` | Ready (Phase 1 — `D19` & `D39`) | Parameterized editorial portrait printmaking engine (`enquete`, `revue`, `instrument`), Wikimedia Commons fetcher/manifest, and *Mode Masqué* archival Guilloché SVG seals. |
 | `src/french_elections/polls.py` | Wave 2 | Commission des sondages poll ingestion, 90-day eligibility gating, and 21-day half-life recency weighting. |
 | `src/french_elections/citations.py` | Wave 2 | Programmatic citation gate (OpenAlex, Crossref, HAL, INSEE, Eurostat, passage verification). |
+| `src/french_elections/ingestion/` | Wave 2 | Multi-source ingestion (`parliament.py`, `youtube.py`, `manifestos.py` for `D15`, `D16`, `D37`). |
 | `src/french_elections/blinding.py` | Wave 2 | Candidate-masking neutralizer and Gemini × Claude `BlindBatchEnvelope` handoff workflow. |
+| `src/french_elections/veracity.py` | Wave 2 | Consensus-weighted veracity scoring and `D23` compass filter lenses. |
 | `src/french_elections/audit.py` | Wave 2 | Coverage symmetry, calibration benchmark, counterfactual framing, and Krippendorff's $\alpha$ self-audit suite. |
-| `src/french_elections/portraits.py` | Wave 2 | Stylized editorial candidate portrait asset pipeline (`D19`). |
+| `src/french_elections/exports.py` | Wave 2 | Versioned CSV, JSON, Parquet, and BibTeX/APA open-data export bundles (`D18`, `D25`). |
+| `src/french_elections/cli.py` | Wave 2 | Typer + Rich CLI exposed as `fe-pipeline`. |
 
 ---
 

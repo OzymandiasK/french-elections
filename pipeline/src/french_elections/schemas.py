@@ -329,9 +329,9 @@ class CandidatePolling(StrictModel):
             and self.alt_hypothesis_min_pct > self.alt_hypothesis_max_pct
         ):
             raise ValueError("alt_hypothesis_min_pct cannot exceed alt_hypothesis_max_pct")
-        if self.wave_count_90d and self.qualifying_waves_90d > self.wave_count_90d:
+        if self.qualifying_waves_90d > self.wave_count_90d:
             raise ValueError("qualifying_waves_90d cannot exceed wave_count_90d")
-        if self.institute_count_90d and self.qualifying_institutes_90d > self.institute_count_90d:
+        if self.qualifying_institutes_90d > self.institute_count_90d:
             raise ValueError("qualifying_institutes_90d cannot exceed institute_count_90d")
         return self
 

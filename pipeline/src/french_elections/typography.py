@@ -23,9 +23,9 @@ GUILLEMET_CLOSE: Final[str] = "»"
 HIGH_PUNCTUATION: Final[tuple[str, ...]] = (":", ";", "!", "?", "%")
 
 # Protected spans that must not be mutated or flagged by punctuation/decimal rules:
-# URLs, DOIs (doi:10.xxxx/...), and clock timestamps (HH:MM or HH:MM:SS).
+# URLs, DOIs (with or without `doi:` prefix, e.g. `10.xxxx/...`), and clock timestamps.
 _PROTECTED_SPAN_RE: Final[re.Pattern[str]] = re.compile(
-    r"https?://[^\s<>\"»]+|mailto:[^\s<>\"»]+|\bdoi:10\.\d{4,9}/[^\s<>\"»]+|\b\d{1,2}:\d{2}(?::\d{2})?\b",
+    r"https?://[^\s<>\"»]+|mailto:[^\s<>\"»]+|\b(?:doi:)?10\.\d{4,9}/[^\s<>\"»]+|\b\d{1,2}:\d{2}(?::\d{2})?\b",
     re.IGNORECASE,
 )
 
