@@ -3671,7 +3671,7 @@
         {
           "candidate_id": "ruffin",
           "candidate_name": "François Ruffin",
-          "party": "Debout ! (D!)",
+          "party": "Debout ! (D !)",
           "voting_intention_pct": 3.0
         },
         {
@@ -4703,7 +4703,7 @@
         {
           "candidate_id": "ruffin",
           "candidate_name": "François Ruffin",
-          "party": "Debout ! (D!)",
+          "party": "Debout ! (D !)",
           "voting_intention_pct": 3.0
         },
         {
@@ -5031,7 +5031,7 @@
         {
           "candidate_id": "ruffin",
           "candidate_name": "François Ruffin",
-          "party": "Debout ! (D!)",
+          "party": "Debout ! (D !)",
           "voting_intention_pct": 3.0
         },
         {
@@ -5497,7 +5497,7 @@
       "sampling_method": "Online quota sample (CAWI, Étude N°122607) of 1,415 registered voters extracted from 1,539 French adults aged 18+; quotas on sex, age, occupation stratified by region and urban density; weighted to INSEE 2020 + 2022 presidential R1, 2024 European, and 2024 legislative R1 votes (n=802–840 certain voters expressed).",
       "margin_of_error_note": "95% CI: ±1.5 to ±3.5 percentage points for n=800 expressed certain voters (±1.1 to ±2.6 pts for n=1,400 registered).",
       "margin_of_error_max_pct": 3.5,
-      "hypothesis_label": "Hypothèse avec D. Lisnard (2%) et J. Bardella",
+      "hypothesis_label": "Hypothèse avec D. Lisnard (2 %) et J. Bardella",
       "is_primary_hypothesis": false,
       "source_url": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
       "commission_des_sondages_notice_url": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
@@ -6033,7 +6033,7 @@
         {
           "candidate_id": "ruffin",
           "candidate_name": "François Ruffin",
-          "party": "Debout ! (D!)",
+          "party": "Debout ! (D !)",
           "voting_intention_pct": 8.0
         },
         {
