@@ -22,5 +22,6 @@ Thumbs.db
 .env
 .env.*
 
-# Pipeline ephemeral caches
+# Pipeline ephemeral caches & private blind relink vault (anti-peek blinding)
 data/cache/
+data/blind/relink_vault.json
