@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+pipeline/.venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+
+# Pipeline ephemeral caches
+data/cache/
