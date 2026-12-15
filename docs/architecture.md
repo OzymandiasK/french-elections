@@ -2,7 +2,7 @@
 
 **Project:** France 2027 — Bas les masques (internal slug: `french-elections`)  
 **Target Region:** `europe-west9` (Paris, France — EU data residency & low latency)  
-**Version:** 0.1.1 (Updated 2026-12-15)
+**Version:** 0.4.0 (Updated 2026-12-15 — Phase 0 Completed, *L’Enquête* Locked)
 
 ---
 
@@ -55,6 +55,7 @@ flowchart TB
 
 ### 2.2 Bilingual Web Application (`web/`)
 - **Framework:** **Next.js (App Router)** + **TypeScript** + **Tailwind CSS**.
+- **Locked Visual Design System (`D19`, `D35`):** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`) — *Le Monde / Les Décodeurs × NYT Graphics × Financial Times* warm broadsheet aesthetic (`#FBF9F5` paper, `#161D24` charcoal-slate ink, `#025E8A` institutional blue, `#C69214` ochre-gold hairline rules, *Spectral* + *Libre Franklin* + *Barlow Condensed*, *Imprimerie nationale* micro-typography, Bret Victor inline lens prose, NYT direct canvas annotations, monochrome copperplate-lithograph portraits + Engraved Archival Guilloché Blind Seals, Mediapart-style documentary claim sheets), strictly governed by the **12 Testable Anti-Slop Design Laws** in [`docs/design-taste-research.md`](./design-taste-research.md). **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`) is retained in `mockups/v2/` as a secondary reserve reference.
 - **Internationalization:** `next-intl` with clean locale-prefixed routes (`/fr/...`, `/en/...`) and localized SEO metadata.
 - **Data Visualization:** Custom **D3.js + React SVG** components for:
   - Interactive 2D Cartesian Compass (polling-scaled circular portraits, smooth X-axis gradient rings, force-directed anti-overlap nudging with exact-coordinate anchor indicators, hover tooltips on desktop & tap-to-inspect on mobile, smooth animated filter transitions, and the interactive **"Mode Masqué / Bas les masques"** blind-reveal toggle).
@@ -91,7 +92,7 @@ Strict compliance with **CNIL / GDPR Art. 9** (political opinion is sensitive da
 
 | Phase | Scope & Deliverables | Exit Criteria |
 |---|---|---|
-| **Phase 0 (Now)** | Project documentation (`README.md`, `docs/`) + **5 live interactive HTML/CSS/JS Home-Page Compass & Tooltip mockups** (Scientific Editorial, Modern Data-Lab, Academic Swiss Monograph, Wildly Creative, Modern Informative). | User reviews all 5 interactive compass mockups and selects one winning visual identity. |
-| **Phase 1** | Python `pipeline/` (Pydantic schemas, poll aggregator, OpenAlex/Crossref/HAL/INSEE citation gate, blinding & Gemini×Claude handoff workflow, self-audit scripts), real 2027 poll & candidate ingestion, stylized editorial portraits, initial symmetric verified claim corpus & 15+N quiz calibration. | Validated `data/` corpus passes 100% of schema, citation-gate, and symmetry tests. |
-| **Phase 2** | Bilingual FR/EN Next.js `web/` app implementing the selected design system across all 5 views (Compass, Candidate Dossiers + Comparator, Topics/Briefs, Adaptive Quiz + Results + Share Card, Methodology & Filtered Data Exports). | All interactive features verified locally (desktop + mobile) with automated tests. |
+| **Phase 0 (Completed)** | Project documentation (`README.md`, `docs/`, including [`docs/design-taste-research.md`](./design-taste-research.md) & 12 Anti-Slop Laws) + Phase-0 v1 archive (`mockups/01–05*.html`) + 3 contrasting Phase-0 v2 flagship editorial editions (`mockups/v2/`) with 12 verified Wikimedia Commons monochrome copperplate-lithograph portraits & Engraved Archival Guilloché Blind Seals. | **Completed (2026-12-15):** User locked **Edition I (*L’Enquête*)** as the flagship design system and preserved **Edition III (*L’Instrument*)** as a retained reserve reference. |
+| **Phase 1 (Next Up / Active)** | Python `pipeline/` (Pydantic schemas, poll aggregator, OpenAlex/Crossref/HAL/INSEE citation gate, blinding & Gemini×Claude handoff workflow, self-audit scripts), real 2027 poll & candidate ingestion, automated monochrome copperplate-lithograph press portrait pipeline, initial symmetric verified claim corpus & 15+N quiz calibration. | Validated `data/` corpus passes 100% of schema, citation-gate, and symmetry tests. |
+| **Phase 2** | Bilingual FR/EN Next.js `web/` app implementing the **locked Edition I (*L’Enquête*) design system** (`mockups/v2/01-le-monde-enquete.html`) and **12 Anti-Slop Design Laws** ([`docs/design-taste-research.md`](./design-taste-research.md)) across all 5 views (Compass, Candidate Dossiers + Comparator, Topics/Briefs, Adaptive Quiz + Results + Share Card, Methodology & Filtered Data Exports), retaining Edition III (*L’Instrument*) as secondary reserve reference. | All interactive features verified locally (desktop + mobile) with automated tests and 12-Law Anti-Slop audit. |
 | **Phase 3** | GCP `europe-west9` IaC/deployment scripts (Cloud Run, Firestore sharded aggregates, Cloud Storage exports, optional reCAPTCHA Enterprise/rate limits), security & CNIL privacy audit, production launch. | Live URL running smoothly on GCP `europe-west9` within target budget. |

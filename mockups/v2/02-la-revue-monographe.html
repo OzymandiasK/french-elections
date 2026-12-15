@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bas les masques — France 2027 · La Revue</title>
+  <meta name="description" content="Les promesses présidentielles de 2027 à l’épreuve des faits&#8239;: boussole politique et examen scientifique à l’aveugle.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F7F3EA'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231A1815' stroke-width='1.5' stroke-opacity='0.28'/%3E%3Cline x1='32' y1='10' x2='32' y2='54' stroke='%231A1815' stroke-width='1.2' stroke-opacity='0.24'/%3E%3Cline x1='10' y1='32' x2='54' y2='32' stroke='%231A1815' stroke-width='1.2' stroke-opacity='0.24'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%239B2226'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%239B2226' stroke-width='1.2' stroke-dasharray='2 2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+     * Direction II — La Revue (Le Grand Continent × Stripe Press × Hara × Tufte)
+     * Warm uncoated cotton paper, charcoal ink, French carmine lacquer accent,
+     * open book spread, living Tufte marginalium, zero static bordered cards.
+     * ======================================================================== */
+    :root {
+      --paper: #F7F3EA;
+      --paper-vellum: #EFEAE0;
+      --current-paper: #F7F3EA;
+      --paper-elevated: #FAF7F0;
+      --paper-tint: rgba(26, 24, 21, 0.036);
+
+      --ink: #1A1815;
+      --ink-secondary: #615B52;
+      --ink-muted: #6E675C;
+
+      --rule: rgba(26, 24, 21, 0.11);
+      --rule-soft: rgba(26, 24, 21, 0.075);
+      --rule-axis: rgba(26, 24, 21, 0.21);
+      --rule-strong: rgba(26, 24, 21, 0.34);
+
+      --carmine: #9B2226;
+      --carmine-hover: #7D191D;
+      --carmine-faint: rgba(155, 34, 38, 0.12);
+
+      /* Desaturated mineral consensus ink palette */
+      --cons-high: #2D5A4E;
+      --cons-moderate: #8C7444;
+      --cons-contested: #A3553A;
+      --cons-insufficient: #C2B9AA;
+
+      --font-display: 'Cormorant Garamond', Baskerville, 'Times New Roman', Georgia, serif;
+      --font-prose: 'Newsreader', Charter, Georgia, serif;
+      --font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+      --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--current-paper);
+      color: var(--ink);
+      font-family: var(--font-prose);
+      font-size: 15.5px;
+      line-height: 1.54;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1;
+      transition: background-color 280ms var(--ease-ui);
+      overflow-x: hidden;
+    }
+
+    body.is-masked {
+      --current-paper: var(--paper-vellum);
+    }
+
+    body.is-masked #fe-v2-switcher {
+      background: rgba(239, 234, 224, 0.94) !important;
+      transition: background-color 280ms var(--ease-ui);
+    }
+
+    ::selection {
+      background: rgba(155, 34, 38, 0.14);
+      color: var(--ink);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:not(.cand-node):focus-visible {
+      outline: 1.5px solid var(--carmine);
+      outline-offset: 3px;
+    }
+
+    .nnbsp {
+      display: inline-block;
+      min-width: 0.17em;
+    }
+
+    .tabular {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Main Archival Folio Container
+     * ------------------------------------------------------------------------ */
+    .revue-page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: calc(var(--fe-switcher-height, 34px) + 5px) clamp(1rem, 1.8vw, 1.65rem) 4rem;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Quiet Book-Folio Header & Asymmetrical Literary Masthead
+     * ------------------------------------------------------------------------ */
+    .folio-topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .folio-edition {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .folio-right-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1.25rem;
+    }
+
+    .folio-mask-whisper {
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--carmine);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-ui);
+    }
+
+    body.is-masked .folio-mask-whisper {
+      opacity: 1;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      padding: 2px 1px;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      color: var(--ink-muted);
+      transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--carmine);
+    }
+
+    .lang-sep {
+      color: var(--rule-strong);
+      font-size: 11px;
+      user-select: none;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(296px, 24.8%, 344px);
+      gap: 0.4rem clamp(1.35rem, 2vw, 1.9rem);
+      align-items: baseline;
+      padding: 6px 0 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 4.05vw, 3.8rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .masthead-subtitle {
+      margin: 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1rem, 1.24vw, 1.16rem);
+      line-height: 1.3;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Asymmetrical Open Book Spread (Zero Boxed Containers!)
+     * Left Main Column (~72%) + Right Tufte Sidenote Margin (~25%)
+     * ------------------------------------------------------------------------ */
+    .monograph-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(296px, 24.8%, 344px);
+      gap: clamp(1.35rem, 2vw, 1.9rem);
+      align-items: start;
+      padding-top: 6px;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Left Column: The Unobstructed Open-Paper Compass
+     * ------------------------------------------------------------------------ */
+    .compass-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compass-stage {
+      position: relative;
+      width: 100%;
+      padding: 18px 0 18px;
+      user-select: none;
+    }
+
+    .compass-svg-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .compass-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 667px;
+      overflow: visible;
+    }
+
+    /* Neutral D21 Axis-End Labels (Pure Italic Newsreader on Open Paper — Zero Buttons/Boxes!) */
+    .axis-pole {
+      position: absolute;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 3px 4px;
+      margin: 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 13.5px;
+      line-height: 1.28;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 150ms var(--ease-ui), text-decoration-color 150ms var(--ease-ui);
+      z-index: 4;
+    }
+
+    .axis-pole:hover,
+    .axis-pole.is-open,
+    .axis-pole:focus-visible {
+      color: var(--ink);
+      text-decoration-color: var(--carmine);
+    }
+
+    .axis-pole--top {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .axis-pole--bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .axis-pole--left {
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: left;
+      max-width: 118px;
+    }
+
+    .axis-pole--right {
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: right;
+      max-width: 118px;
+    }
+
+    /* SVG Graph Elements */
+    .grid-hairline {
+      stroke: var(--rule-soft);
+      stroke-width: 0.8;
+    }
+
+    .axis-hairline {
+      stroke: var(--rule-axis);
+      stroke-width: 1;
+    }
+
+    .axis-origin-dot {
+      fill: var(--current-paper);
+      stroke: var(--rule-axis);
+      stroke-width: 1;
+      transition: fill 280ms var(--ease-ui);
+    }
+
+    .axis-tick {
+      stroke: var(--rule-axis);
+      stroke-width: 0.9;
+    }
+
+    .tether-line {
+      stroke: rgba(26, 24, 21, 0.34);
+      stroke-width: 0.95;
+      stroke-linecap: round;
+      transition: stroke 160ms var(--ease-ui), stroke-opacity 160ms var(--ease-ui);
+    }
+
+    .tether-line.is-emphasized {
+      stroke: var(--carmine);
+      stroke-width: 1.2;
+    }
+
+    .anchor-halo {
+      fill: var(--current-paper);
+      opacity: 0.92;
+      transition: fill 280ms var(--ease-ui);
+    }
+
+    .anchor-dot {
+      fill: var(--ink);
+      opacity: 0.72;
+      transition: fill 150ms var(--ease-ui), opacity 150ms var(--ease-ui);
+    }
+
+    .anchor-dot.is-emphasized {
+      fill: var(--carmine);
+      opacity: 1;
+    }
+
+    .anchor-rim-tick {
+      stroke: rgba(26, 24, 21, 0.56);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      transition: stroke 150ms var(--ease-ui);
+    }
+
+    .anchor-rim-tick.is-emphasized {
+      stroke: var(--carmine);
+      stroke-width: 1.5;
+    }
+
+    /* Candidate Nodes — Keyed & Smoothly Gliding */
+    .cand-node,
+    .cand-node:focus,
+    .cand-node:focus-visible {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .cand-node {
+      transition: transform 340ms var(--ease-glide), opacity 220ms var(--ease-ui);
+    }
+
+    .cand-focus-ring {
+      fill: none;
+      stroke: var(--carmine);
+      stroke-width: 1.6;
+      stroke-dasharray: 3.5 2.5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms var(--ease-ui);
+    }
+
+    .cand-node:focus-visible .cand-focus-ring {
+      opacity: 0.92;
+    }
+
+    .cand-scale {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 150ms var(--ease-ui), opacity 240ms var(--ease-ui);
+    }
+
+    @media (hover: hover) {
+      .cand-node:hover .cand-scale {
+        transform: scale(1.065);
+      }
+    }
+
+    .cand-node:active .cand-scale {
+      transform: scale(0.97);
+    }
+
+    .cand-node.is-pinned .cand-scale {
+      transform: scale(1.06);
+    }
+
+    .cand-node.is-dimmed {
+      opacity: 0.38;
+    }
+
+    .cand-node.is-archived .cand-img {
+      opacity: 0.78;
+    }
+
+    .cand-node.is-veiling .cand-scale {
+      opacity: 0.18;
+      transform: scale(0.95);
+    }
+
+    .cand-bg {
+      fill: var(--current-paper);
+      transition: fill 280ms var(--ease-ui);
+    }
+
+    .cand-ring {
+      fill: none;
+      stroke-width: 2.1;
+      transition: stroke 260ms var(--ease-ui), stroke-opacity 220ms var(--ease-ui), stroke-width 150ms var(--ease-ui);
+    }
+
+    body.is-masked .cand-ring {
+      stroke-opacity: 0.72;
+    }
+
+    .cand-inner-rim {
+      fill: none;
+      stroke: rgba(26, 24, 21, 0.13);
+      stroke-width: 0.65;
+      pointer-events: none;
+    }
+
+    /* Dedicated Top Halo & Projection Hairlines (pointer-events: none, zero DOM reordering!) */
+    .active-halo-ring {
+      fill: none;
+      stroke: var(--ink);
+      stroke-opacity: 0.42;
+      stroke-width: 1.1;
+      transition: opacity 140ms var(--ease-ui);
+    }
+
+    .active-halo-ring.is-pinned {
+      stroke: var(--carmine);
+      stroke-opacity: 0.92;
+      stroke-width: 1.5;
+    }
+
+    .coord-guide {
+      stroke: rgba(26, 24, 21, 0.22);
+      stroke-width: 0.8;
+      stroke-dasharray: 2.5 3.5;
+    }
+
+    .coord-guide.is-pinned {
+      stroke: rgba(155, 34, 38, 0.36);
+    }
+
+    /* ------------------------------------------------------------------------
+     * Compass Foot: Fine-Press Timeline Ruler + Whisper-Quiet Inline Filter Strip
+     * Strictly ≤ 40px tall on desktop, zero boxes, zero pills!
+     * ------------------------------------------------------------------------ */
+    .compass-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 36px;
+      padding-top: 8px;
+      margin-top: 4px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Fine-Press Timeline Ruler (2026 — 2027) */
+    .timeline-ruler {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .timeline-bound {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-track-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 124px;
+      height: 24px;
+    }
+
+    .timeline-ticks {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .timeline-ticks::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--rule-axis);
+    }
+
+    .timeline-tick {
+      position: relative;
+      width: 1px;
+      height: 7px;
+      background: var(--rule-strong);
+      z-index: 1;
+    }
+
+    .timeline-tick.is-current {
+      height: 10px;
+      background: var(--carmine);
+    }
+
+    .timeline-input {
+      position: relative;
+      z-index: 2;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .timeline-input::-webkit-slider-runnable-track {
+      height: 1px;
+      background: transparent;
+    }
+
+    .timeline-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--carmine);
+      border: 2px solid var(--current-paper);
+      box-shadow: 0 0 0 1px var(--carmine);
+      margin-top: -4.5px;
+      transition: transform 120ms var(--ease-ui);
+    }
+
+    .timeline-input:hover::-webkit-slider-thumb {
+      transform: scale(1.18);
+    }
+
+    .timeline-input::-moz-range-track {
+      height: 1px;
+      background: transparent;
+    }
+
+    .timeline-input::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--carmine);
+      border: 2px solid var(--current-paper);
+      box-shadow: 0 0 0 1px var(--carmine);
+    }
+
+    .timeline-current-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 62px;
+      white-space: nowrap;
+    }
+
+    /* Whisper-Quiet Inline Filter Strip (Domaine · Source · Type · Retirés) */
+    .filter-strip {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .filter-trigger {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      padding: 2px 1px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: color 130ms var(--ease-ui), border-color 130ms var(--ease-ui);
+    }
+
+    .filter-trigger:hover,
+    .filter-trigger.is-open {
+      color: var(--ink);
+      border-bottom-color: var(--rule-strong);
+    }
+
+    .filter-trigger.is-filtered {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom-color: var(--carmine);
+    }
+
+    .filter-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .filter-dot {
+      color: var(--rule-strong);
+      user-select: none;
+      font-size: 12px;
+    }
+
+    .filter-reset {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 2px 1px;
+      margin-left: 0.25rem;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--carmine);
+      text-decoration: underline;
+      text-decoration-color: rgba(155, 34, 38, 0.35);
+      text-underline-offset: 3px;
+      transition: color 130ms var(--ease-ui), text-decoration-color 130ms var(--ease-ui);
+    }
+
+    .filter-reset:hover {
+      color: var(--carmine-hover);
+      text-decoration-color: var(--carmine);
+    }
+
+    .filter-reset[hidden] {
+      display: none;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Right Column: Living Tufte Sidenote Margin (~28.5% width)
+     * Separated ONLY by whitespace & a faint vertical hairline — ZERO box borders!
+     * ------------------------------------------------------------------------ */
+    .tufte-margin {
+      border-left: 1px solid var(--rule);
+      padding-left: clamp(1.15rem, 1.9vw, 1.75rem);
+      padding-top: 4px;
+      padding-bottom: 8px;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: calc(var(--fe-switcher-height, 34px) + 14px);
+    }
+
+    .margin-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 130ms var(--ease-ui);
+    }
+
+    /* State 1: At Rest (Editorial Intro + Sculptural Mode Masqué Ritual + 3-Item Note) */
+    .rest-intro {
+      margin: 0;
+      font-family: var(--font-prose);
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .rest-intro em {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .mask-ritual {
+      margin-top: 2rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mask-ritual-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--carmine);
+      margin-bottom: 0.55rem;
+    }
+
+    .mask-seal-glyph {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .mask-ritual-trigger {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0 0 3px 0;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      border-bottom: 1.25px solid var(--carmine);
+      transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui), transform 100ms var(--ease-ui);
+    }
+
+    .mask-ritual-trigger:hover {
+      color: var(--carmine);
+    }
+
+    .mask-ritual-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .mask-ritual-caption {
+      margin: 0.65rem 0 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    /* Whisper-Quiet 3-Item Reading Note */
+    .reading-notes {
+      margin: auto 0 0;
+      padding: 2rem 0 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .reading-note-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    .reading-note-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 16px;
+    }
+
+    /* State 2 & 3: Living Tufte Specimen Note & Locked Documentary Exhibit */
+    .specimen-topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .specimen-kicker {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .specimen-kicker.is-pinned {
+      color: var(--carmine);
+    }
+
+    .specimen-close {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      padding: 1px 0;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 130ms var(--ease-ui), border-color 130ms var(--ease-ui);
+    }
+
+    .specimen-close:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .specimen-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .specimen-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 2px;
+      border: 2px solid var(--ink);
+      background: var(--current-paper);
+    }
+
+    .specimen-seal.is-archived {
+      border-style: dashed;
+    }
+
+    .specimen-seal img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .specimen-identity {
+      min-width: 0;
+    }
+
+    .specimen-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .specimen-party {
+      margin: 0.22rem 0 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--ink-secondary);
+    }
+
+    .specimen-status-note {
+      display: inline-block;
+      margin-top: 0.22rem;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--carmine);
+    }
+
+    /* Two-Column Tabular Readout (Zero Boxes, Hairline Dividers Only) */
+    .specimen-metrics {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 0.8rem;
+    }
+
+    .metric-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-figure {
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    .metric-sub {
+      display: block;
+      margin-top: 0.28rem;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.3;
+      color: var(--ink-secondary);
+    }
+
+    .metric-coords {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Hairline 4-Part Consensus Bar */
+    .consensus-block {
+      margin-bottom: 0.82rem;
+    }
+
+    .consensus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .consensus-bar {
+      display: flex;
+      height: 3.5px;
+      width: 100%;
+      gap: 1.5px;
+      overflow: hidden;
+      margin-bottom: 0.42rem;
+    }
+
+    .consensus-seg--high { background: var(--cons-high); }
+    .consensus-seg--moderate { background: var(--cons-moderate); }
+    .consensus-seg--contested { background: var(--cons-contested); }
+    .consensus-seg--insufficient { background: var(--cons-insufficient); }
+
+    .consensus-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .consensus-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .consensus-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Sample Verbatim Quote */
+    .specimen-quote-block {
+      margin: 0 0 0.72rem;
+      padding-left: 0.85rem;
+      border-left: 1.5px solid var(--rule-strong);
+    }
+
+    .specimen-quote-block.is-exhibit {
+      border-left-color: var(--carmine);
+    }
+
+    .specimen-quote {
+      margin: 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .specimen-quote-meta {
+      margin-top: 0.32rem;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Layer-2 Documentary Exhibit Expansion (On Click / Pin or Mobile Sheet) */
+    .exhibit-section {
+      margin-top: 0.7rem;
+      padding-top: 0.68rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .exhibit-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.22rem;
+    }
+
+    .exhibit-prop {
+      margin: 0 0 0.58rem;
+      font-family: var(--font-prose);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .exhibit-facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1rem;
+      margin-bottom: 0.58rem;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .exhibit-facts-row strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .exhibit-citation {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-prose);
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    .exhibit-source-link {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--carmine);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(155, 34, 38, 0.42);
+      padding-bottom: 1px;
+      transition: color 130ms var(--ease-ui), border-color 130ms var(--ease-ui);
+    }
+
+    .exhibit-source-link:hover {
+      color: var(--carmine-hover);
+      border-bottom-color: var(--carmine);
+    }
+
+    .exhibit-poll-footnote {
+      margin: 0.65rem 0 0;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .specimen-pin-hint {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Persistent Quiet Mode Masqué Footer Trigger inside Specimen/Exhibit */
+    .margin-mask-foot {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .margin-mask-link {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(155, 34, 38, 0.45);
+      padding: 0 0 1px;
+      font-family: var(--font-prose);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--carmine);
+      transition: color 130ms var(--ease-ui), border-color 130ms var(--ease-ui);
+    }
+
+    .margin-mask-link:hover {
+      color: var(--carmine-hover);
+      border-bottom-color: var(--carmine);
+    }
+
+    /* ------------------------------------------------------------------------
+     * Floating Archival Popovers (Filter Menus & Axis Marginalia Definitions)
+     * Scale 0.96 -> 1, 160ms, origin-aware, viewport-clamped
+     * ------------------------------------------------------------------------ */
+    .archival-popover {
+      position: fixed;
+      z-index: 900;
+      background: var(--paper-elevated);
+      border: 1px solid rgba(26, 24, 21, 0.15);
+      box-shadow: 0 10px 28px rgba(26, 24, 21, 0.08), 0 1px 3px rgba(26, 24, 21, 0.05);
+      padding: 0.5rem 0;
+      min-width: 218px;
+      max-width: min(320px, calc(100vw - 24px));
+      opacity: 0;
+      transform: scale(0.96) translateY(3px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 155ms var(--ease-ui), transform 155ms var(--ease-ui), visibility 0s linear 155ms;
+    }
+
+    .archival-popover.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 155ms var(--ease-ui), transform 155ms var(--ease-ui), visibility 0s linear 0s;
+    }
+
+    .popover-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .popover-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0.45rem 0.95rem;
+      text-align: left;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      transition: background-color 100ms var(--ease-ui), color 100ms var(--ease-ui);
+    }
+
+    .popover-option:hover {
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+
+    .popover-option.is-selected {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .popover-option.is-selected::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--carmine);
+      flex-shrink: 0;
+    }
+
+    /* Axis Marginalia Popover */
+    .axis-popover {
+      padding: 0.95rem 1.15rem;
+      max-width: min(340px, calc(100vw - 24px));
+    }
+
+    .axis-popover-title {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .axis-popover-body {
+      margin: 0;
+      font-family: var(--font-prose);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Mobile Archival Bottom Sheet (<= 920px, Apple/Vaul Curve)
+     * Scrubbed & visibility:hidden when closed (0 Mode Masqué leaks!)
+     * ------------------------------------------------------------------------ */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(26, 24, 21, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-sheet), visibility 0s linear 280ms;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 280ms var(--ease-sheet), visibility 0s linear 0s;
+    }
+
+    .mobile-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1060;
+      max-height: 84vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--paper-elevated);
+      border-top: 1px solid rgba(26, 24, 21, 0.16);
+      padding: 0.65rem 1.25rem 2rem;
+      transform: translateY(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 380ms var(--ease-sheet), visibility 0s linear 380ms;
+    }
+
+    body.is-masked .mobile-sheet {
+      background: var(--paper-vellum);
+    }
+
+    .mobile-sheet.is-open {
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 380ms var(--ease-sheet), visibility 0s linear 0s;
+    }
+
+    .sheet-handle {
+      width: 34px;
+      height: 3px;
+      background: rgba(26, 24, 21, 0.22);
+      border-radius: 2px;
+      margin: 0 auto 0.9rem;
+    }
+
+    /* ------------------------------------------------------------------------
+     * Quiet Editorial Colophon (Bottom of Page Only)
+     * ------------------------------------------------------------------------ */
+    .colophon {
+      margin-top: 4.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.5rem clamp(1.75rem, 3.5vw, 3.5rem);
+      font-family: var(--font-prose);
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .colophon-heading {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .colophon p {
+      margin: 0 0 0.7rem;
+      max-width: 65ch;
+      text-wrap: pretty;
+    }
+
+    .colophon p:last-child {
+      margin-bottom: 0;
+    }
+
+    .colophon-credits {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.9rem;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .colophon-credits a {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 3px;
+    }
+
+    .colophon-credits a:hover {
+      color: var(--carmine);
+      text-decoration-color: var(--carmine);
+    }
+
+    /* ------------------------------------------------------------------------
+     * Responsive Book Reflow (Tablet & Mobile 390×844)
+     * ------------------------------------------------------------------------ */
+    @media (max-width: 920px) {
+      .revue-page {
+        padding: calc(var(--fe-switcher-height, 34px) + 10px) 1rem 3rem;
+      }
+
+      .masthead {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 12px 0 12px;
+      }
+
+      .masthead-title {
+        font-size: clamp(2.35rem, 9.2vw, 3.1rem);
+      }
+
+      .masthead-subtitle {
+        font-size: 1.02rem;
+      }
+
+      .monograph-spread {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding-top: 8px;
+      }
+
+      .tufte-margin {
+        position: static;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 1.15rem;
+        min-height: 0;
+      }
+
+      .mask-ritual {
+        margin-top: 1.15rem;
+        padding: 1rem 0;
+      }
+
+      .compass-stage {
+        padding: 26px 0 26px;
+      }
+
+      .compass-svg {
+        max-height: 460px;
+      }
+
+      /* Mobile X-axis poles sit cleanly above/below horizontal axis without squeezing chart */
+      .axis-pole {
+        font-size: 12px;
+      }
+
+      .axis-pole--left,
+      .axis-pole--right {
+        top: 50%;
+        max-width: 96px;
+        font-size: 11px;
+        line-height: 1.22;
+      }
+
+      .compass-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.7rem;
+        padding-top: 10px;
+      }
+
+      .timeline-ruler {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .timeline-track-wrap {
+        flex: 1;
+        width: auto;
+        max-width: 210px;
+      }
+
+      .filter-strip {
+        justify-content: flex-start;
+        gap: 0.3rem 0.45rem;
+      }
+
+      .colophon {
+        grid-template-columns: 1fr;
+        margin-top: 3rem;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .compass-stage {
+        padding: 24px 0 54px;
+      }
+
+      .axis-pole--left {
+        top: auto;
+        bottom: 24px;
+        left: 0;
+        transform: none;
+        max-width: 48%;
+        font-size: 11px;
+      }
+
+      .axis-pole--right {
+        top: auto;
+        bottom: 24px;
+        right: 0;
+        transform: none;
+        max-width: 48%;
+        font-size: 11px;
+      }
+
+      .axis-pole--bottom {
+        bottom: 0;
+      }
+
+      .folio-mask-whisper {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-v2-id="02" data-v2-paper="#F7F3EA">
+  <div class="revue-page">
+    <!-- Quiet Book-Folio Header -->
+    <header class="folio-header">
+      <div class="folio-topbar">
+        <p class="folio-edition" id="folio-edition">France 2027</p>
+        <div class="folio-right-meta">
+          <span class="folio-mask-whisper" id="folio-mask-whisper" aria-live="polite">Examen à l’aveugle</span>
+          <div class="lang-switch" role="group" aria-label="Langue">
+            <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <h1 class="masthead-title" id="masthead-title">«&#8239;Bas les masques&#8239;»</h1>
+        <p class="masthead-subtitle" id="masthead-subtitle">Les promesses présidentielles à l’épreuve des faits</p>
+      </div>
+    </header>
+
+    <!-- Asymmetrical Open Two-Column Monograph Spread -->
+    <main class="monograph-spread" id="monograph-spread">
+      <!-- Left Main Column: Unobstructed Open-Paper Compass -->
+      <section class="compass-column" aria-labelledby="masthead-title">
+        <div class="compass-stage" id="compass-stage">
+          <button type="button" class="axis-pole axis-pole--top" data-axis="y" id="axis-y-max" aria-haspopup="dialog" aria-expanded="false">
+            Libéralisme culturel &amp; autonomie
+          </button>
+          <button type="button" class="axis-pole axis-pole--bottom" data-axis="y" id="axis-y-min" aria-haspopup="dialog" aria-expanded="false">
+            Traditionalisme &amp; autorité
+          </button>
+          <button type="button" class="axis-pole axis-pole--left" data-axis="x" id="axis-x-min" aria-haspopup="dialog" aria-expanded="false">
+            Interventionnisme &amp; redistribution
+          </button>
+          <button type="button" class="axis-pole axis-pole--right" data-axis="x" id="axis-x-max" aria-haspopup="dialog" aria-expanded="false">
+            Économie de marché &amp; dérégulation
+          </button>
+
+          <div class="compass-svg-wrap">
+            <svg class="compass-svg" id="compass-svg" viewBox="0 0 980 658" role="img" aria-label="Boussole politique France 2027">
+              <defs id="compass-defs"></defs>
+              <g id="layer-grid"></g>
+              <g id="layer-tethers"></g>
+              <g id="layer-nodes"></g>
+              <g id="layer-anchors" pointer-events="none"></g>
+              <g id="layer-active-halo" pointer-events="none"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Quiet Fine-Press Timeline Ruler & Inline Filter Strip (<= 40px) -->
+        <div class="compass-foot" aria-label="Filtres et chronologie">
+          <div class="timeline-ruler">
+            <span class="timeline-bound tabular">2026</span>
+            <div class="timeline-track-wrap">
+              <div class="timeline-ticks" id="timeline-ticks" aria-hidden="true">
+                <span class="timeline-tick" data-idx="0"></span>
+                <span class="timeline-tick" data-idx="1"></span>
+                <span class="timeline-tick" data-idx="2"></span>
+                <span class="timeline-tick" data-idx="3"></span>
+                <span class="timeline-tick is-current" data-idx="4"></span>
+              </div>
+              <input
+                type="range"
+                id="timeline-slider"
+                class="timeline-input"
+                min="0"
+                max="4"
+                step="1"
+                value="4"
+                aria-label="Chronologie de campagne"
+              >
+            </div>
+            <span class="timeline-bound tabular">2027</span>
+            <span class="timeline-current-label tabular" id="timeline-label">Mars 2027</span>
+          </div>
+
+          <div class="filter-strip" id="filter-strip">
+            <button type="button" class="filter-trigger" id="trigger-domain" data-filter="domain" aria-haspopup="listbox" aria-expanded="false">Domaine</button>
+            <span class="filter-dot" aria-hidden="true">·</span>
+            <button type="button" class="filter-trigger" id="trigger-source" data-filter="source" aria-haspopup="listbox" aria-expanded="false">Source</button>
+            <span class="filter-dot" aria-hidden="true">·</span>
+            <button type="button" class="filter-trigger" id="trigger-claimType" data-filter="claimType" aria-haspopup="listbox" aria-expanded="false">Type</button>
+            <span class="filter-dot" aria-hidden="true">·</span>
+            <button type="button" class="filter-trigger" id="trigger-archived" aria-pressed="false">Retirés</button>
+            <button type="button" class="filter-reset" id="btn-reset-filters" hidden>Réinitialiser</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Living Tufte Sidenote Margin (Zero Box Borders!) -->
+      <aside class="tufte-margin" id="tufte-margin" aria-live="polite">
+        <div class="margin-stage" id="margin-stage"></div>
+      </aside>
+    </main>
+
+    <!-- Quiet Editorial Colophon -->
+    <footer class="colophon" id="colophon">
+      <div class="colophon-col">
+        <h2 class="colophon-heading" id="colophon-method-heading">Note éditoriale &amp; sondages</h2>
+        <p id="colophon-illustrative"></p>
+        <p id="colophon-polllaw"></p>
+      </div>
+      <div class="colophon-col">
+        <h2 class="colophon-heading" id="colophon-credits-heading">Portraits &amp; sources</h2>
+        <p id="colophon-method"></p>
+        <ul class="colophon-credits" id="colophon-credits"></ul>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shared Filter Popover -->
+  <div class="archival-popover" id="filter-popover" role="listbox" aria-hidden="true"></div>
+
+  <!-- Shared Axis Marginalia Definition Popover -->
+  <div class="archival-popover axis-popover" id="axis-popover" role="dialog" aria-hidden="true"></div>
+
+  <!-- Mobile Archival Bottom Sheet (<= 920px, scrubbed when closed) -->
+  <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
+  <div class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Fiche d’examen">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="mobile-sheet-body"></div>
+  </div>
+
+  <!-- Frozen Shared Scripts -->
+  <script src="../shared/data.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script src="./shared/data-v2.js"></script>
+  <script src="./shared/portraits-v2.js"></script>
+  <script src="./shared/switcher-v2.js"></script>
+
+  <script>
+    (function (global, doc) {
+      "use strict";
+
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      /* --------------------------------------------------------------------
+       * Editorial Copy Dictionary (Authentic French Micro-Typography)
+       * -------------------------------------------------------------------- */
+      var COPY = {
+        fr: {
+          edition: "France 2027",
+          title: "«\u202FBas les masques\u202F»",
+          subtitle: "Les promesses présidentielles à l’épreuve des faits",
+          maskWhisper: "Examen à l’aveugle",
+          svgAria: "Boussole politique France 2027",
+          restIntro:
+            "Dix prétendants à l’Élysée, situés sur deux axes économiques et culturels puis confrontés à l’état des connaissances scientifiques. Chaque portrait est proportionnel aux intentions de vote\u202F; survolez un visage pour lire sa notice en marge.",
+          restIntroArchived:
+            "Douze figures de la campagne, y compris les candidatures retirées ou sous le seuil des 2\u202F%, confrontées à l’état des connaissances scientifiques. Survolez un portrait pour lire sa notice en marge.",
+          restIntroMasked:
+            "Dix candidatures voilées de A à J, situées sur deux axes économiques et culturels puis confrontées à l’état des connaissances scientifiques. Chaque sceau est proportionnel aux intentions de vote\u202F; survolez un médaillon pour lire sa notice en marge.",
+          restIntroMaskedArchived:
+            "Douze candidatures voilées de A à L, y compris les figures retirées ou sous le seuil des 2\u202F%, confrontées à l’état des connaissances scientifiques. Survolez un médaillon pour lire sa notice en marge.",
+          maskKickerOff: "Examen à l’aveugle",
+          maskKickerOn: "Voile posé",
+          maskCtaOff: "Essayer l’examen à l’aveugle",
+          maskCtaOn: "Lever le voile — Bas les masques",
+          maskCaptionOff:
+            "Voiler visages, noms et étiquettes partisanes afin de juger les affirmations à leur seule valeur empirique.",
+          maskCaptionOn:
+            "Visages et partis sont dissimulés de A à L. Parcourez les positions et les preuves sans préjugé, puis révélez les identités.",
+          noteSize: "Surface proportionnelle aux intentions de vote (échelle √)",
+          noteRing: "Anneau minéral\u202F: de la redistribution vers le marché",
+          noteDash: "Pointillé\u202F: retiré ou < 2\u202F% · point\u202F: ancrage exact",
+          filterDomain: "Domaine",
+          filterSource: "Source",
+          filterType: "Type",
+          filterArchived: "Retirés",
+          reset: "Réinitialiser",
+          timelineLabels: ["Mars 2026", "Juin 2026", "Sept. 2026", "Déc. 2026", "Mars 2027"],
+          previewKicker: "Notice en marge",
+          exhibitKicker: "Pièce justificative",
+          closeLabel: "Fermer",
+          veracityLabel: "Véracité pondérée",
+          pollingLabel: "Intentions de vote",
+          claimsUnit: "affirmations",
+          consensusTitle: "Consensus scientifique",
+          consHigh: "Fort",
+          consMod: "Modéré",
+          consCont: "Débattu",
+          consInsuf: "Insuff.",
+          pinHint: "Cliquer sur le portrait pour ouvrir la pièce justificative\u00A0→",
+          pinHintMasked: "Cliquer sur le médaillon pour ouvrir la pièce justificative\u00A0→",
+          neutralPropLabel: "Proposition neutre évaluée à l’aveugle",
+          assessmentLabel: "Évaluation empirique",
+          supportLabel: "Soutien empirique",
+          tierLabel: "Niveau de preuve",
+          tierPrefix: "Niveau",
+          citationHeading: "Référence primaire",
+          sourceLinkText: "Consulter la source institutionnelle ↗",
+          maskedParty: "Identité et parti voilés",
+          maskedPollNote:
+            "Moyenne pondérée illustrative d’instituts agréés (hypothèses de candidature voilées pendant l’examen à l’aveugle).",
+          statusWithdrawn: "Candidature retirée",
+          statusBelow: "Sous le seuil (< 2\u202F%)",
+          sourceProgram: "Programme officiel",
+          sourcePublic: "Déclaration publique",
+          clipPrefix: "Extrait vidéo",
+          marginMaskOff: "Passer à l’examen à l’aveugle\u00A0→",
+          marginMaskOn: "Lever le voile — Bas les masques",
+          colophonMethodHeading: "Note éditoriale & sondages",
+          colophonCreditsHeading: "Portraits & méthode",
+          colophonIllustrative:
+            "Édition de travail reposant sur un jeu de données illustratif. Chaque score de véracité pondère le soutien empirique par la force du consensus scientifique (fort, modéré, débattu\u202F; les cas insuffisamment documentés sont exclus du calcul).",
+          colophonMethod:
+            "Les quatre pôles cartographiques sont étalonnés sur des référentiels neutres sans aucune étiquette de quadrant. Cliquer sur un intitulé d’axe affiche sa définition méthodologique complète.",
+          colophonCreditsMasked:
+            "Les attributions individuelles des portraits sont temporairement voilées pendant l’examen à l’aveugle afin de préserver la stricte confidentialité des identités.",
+          colophonCreditsFallback:
+            "Médaillons typographiques gravés originaux (monogrammes d’archive).",
+          axes: {
+            xMin: "Interventionnisme & redistribution",
+            xMax: "Économie de marché & dérégulation",
+            yMax: "Libéralisme culturel & autonomie",
+            yMin: "Traditionalisme & autorité"
+          }
+        },
+        en: {
+          edition: "France 2027",
+          title: "“Masks Off”",
+          subtitle: "Presidential promises put to the empirical test",
+          maskWhisper: "Blind Examination",
+          svgAria: "France 2027 political compass",
+          restIntro:
+            "Ten contenders for the Élysée, mapped along economic and cultural axes and measured against peer-reviewed scientific evidence. Each portrait scales with polling weight; hover any face to read its marginal note.",
+          restIntroArchived:
+            "Twelve campaign figures, including withdrawn or sub-2% candidacies, measured against peer-reviewed scientific evidence. Hover any portrait to read its marginal note.",
+          restIntroMasked:
+            "Ten veiled contenders (A to J), mapped along economic and cultural axes and measured against peer-reviewed scientific evidence. Each archival seal scales with polling weight; hover any seal to read its marginal note.",
+          restIntroMaskedArchived:
+            "Twelve veiled campaign figures (A to L), including withdrawn or sub-2% candidacies, measured against peer-reviewed scientific evidence. Hover any seal to read its marginal note.",
+          maskKickerOff: "Blind Examination",
+          maskKickerOn: "Veil Drawn",
+          maskCtaOff: "Try the blind examination",
+          maskCtaOn: "Lift the veil — Masks Off",
+          maskCaptionOff:
+            "Conceal faces, names, and party labels to judge empirical claims without partisan cues.",
+          maskCaptionOn:
+            "Faces and parties are concealed from A to L. Inspect positions and evidence without bias, then reveal every identity.",
+          noteSize: "Area proportional to voting intention (√ scale)",
+          noteRing: "Mineral ring: redistribution toward free market",
+          noteDash: "Dashed: withdrawn or < 2% · dot: exact anchor",
+          filterDomain: "Domain",
+          filterSource: "Source",
+          filterType: "Type",
+          filterArchived: "Archived",
+          reset: "Reset",
+          timelineLabels: ["Mar 2026", "Jun 2026", "Sep 2026", "Dec 2026", "Mar 2027"],
+          previewKicker: "Marginal Specimen",
+          exhibitKicker: "Documentary Exhibit",
+          closeLabel: "Close",
+          veracityLabel: "Weighted Veracity",
+          pollingLabel: "Voting Intention",
+          claimsUnit: "claims",
+          consensusTitle: "Scientific Consensus",
+          consHigh: "High",
+          consMod: "Mod.",
+          consCont: "Contested",
+          consInsuf: "Insuff.",
+          pinHint: "Click portrait to pin full documentary exhibit\u00A0→",
+          pinHintMasked: "Click seal to pin full documentary exhibit\u00A0→",
+          neutralPropLabel: "Neutral Proposition (Evaluated Blind)",
+          assessmentLabel: "Empirical Assessment",
+          supportLabel: "Empirical Support",
+          tierLabel: "Evidence Tier",
+          tierPrefix: "Tier",
+          citationHeading: "Primary Reference",
+          sourceLinkText: "Inspect primary institutional source ↗",
+          maskedParty: "Identity and party concealed",
+          maskedPollNote:
+            "Illustrative recency-weighted polling average from certified pollsters (candidate scenario details veiled during blind examination).",
+          statusWithdrawn: "Withdrawn",
+          statusBelow: "Below 2% threshold",
+          sourceProgram: "Official Program",
+          sourcePublic: "Public Statement",
+          clipPrefix: "Video excerpt",
+          marginMaskOff: "Switch to blind examination\u00A0→",
+          marginMaskOn: "Lift the veil — Masks Off",
+          colophonMethodHeading: "Editorial & Polling Notice",
+          colophonCreditsHeading: "Portraits & Method",
+          colophonIllustrative:
+            "Working monograph edition using an illustrative dataset. Each veracity figure weights empirical support by scientific consensus strength (high, moderate, contested; insufficiently documented claims are excluded from the score).",
+          colophonMethod:
+            "All four compass poles follow neutral calibration rubrics with no ideological quadrant labels. Hover or click any axis phrase to read its methodological definition.",
+          colophonCreditsMasked:
+            "Individual portrait attributions are temporarily veiled during blind examination to prevent any identity leak.",
+          colophonCreditsFallback:
+            "Original engraved archival monogram medallions.",
+          axes: {
+            xMin: "State Intervention & Redistribution",
+            xMax: "Free Market & Deregulation",
+            yMax: "Cultural Liberalism & Autonomy",
+            yMin: "Cultural Traditionalism & Authority"
+          }
+        }
+      };
+
+      /* --------------------------------------------------------------------
+       * Application State
+       * -------------------------------------------------------------------- */
+      var engine = global.FE_ENGINE;
+      var baseState = engine && engine.defaultState ? engine.defaultState() : {
+        lang: "fr",
+        domain: "all",
+        source: "all",
+        claimType: "all",
+        timelineIndex: 4,
+        showArchived: false,
+        masked: false
+      };
+
+      var state = {
+        lang: baseState.lang || "fr",
+        domain: "all",
+        source: "all",
+        claimType: "all",
+        timelineIndex: 4,
+        showArchived: false,
+        masked: false,
+        hoveredId: null,
+        pinnedId: null,
+        openPopover: null,     // "domain" | "source" | "claimType" | null
+        openAxis: null,        // "x" | "y" | null
+        axisPinned: false,
+        axisTriggerId: null,
+        mobileSheetOpen: false
+      };
+
+      var nodeMap = Object.create(null);
+      var clipMap = Object.create(null);
+      var currentCandidates = [];
+      var currentPositions = Object.create(null);
+      var isMobileLayout = false;
+
+      /* --------------------------------------------------------------------
+       * DOM References
+       * -------------------------------------------------------------------- */
+      var el = {
+        folioEdition: doc.getElementById("folio-edition"),
+        folioMaskWhisper: doc.getElementById("folio-mask-whisper"),
+        mastheadTitle: doc.getElementById("masthead-title"),
+        mastheadSubtitle: doc.getElementById("masthead-subtitle"),
+        compassStage: doc.getElementById("compass-stage"),
+        compassSvg: doc.getElementById("compass-svg"),
+        compassDefs: doc.getElementById("compass-defs"),
+        layerGrid: doc.getElementById("layer-grid"),
+        layerTethers: doc.getElementById("layer-tethers"),
+        layerNodes: doc.getElementById("layer-nodes"),
+        layerAnchors: doc.getElementById("layer-anchors"),
+        layerHalo: doc.getElementById("layer-active-halo"),
+        axisYMax: doc.getElementById("axis-y-max"),
+        axisYMin: doc.getElementById("axis-y-min"),
+        axisXMin: doc.getElementById("axis-x-min"),
+        axisXMax: doc.getElementById("axis-x-max"),
+        timelineSlider: doc.getElementById("timeline-slider"),
+        timelineTicks: doc.getElementById("timeline-ticks"),
+        timelineLabel: doc.getElementById("timeline-label"),
+        triggerDomain: doc.getElementById("trigger-domain"),
+        triggerSource: doc.getElementById("trigger-source"),
+        triggerClaimType: doc.getElementById("trigger-claimType"),
+        triggerArchived: doc.getElementById("trigger-archived"),
+        btnReset: doc.getElementById("btn-reset-filters"),
+        marginStage: doc.getElementById("margin-stage"),
+        filterPopover: doc.getElementById("filter-popover"),
+        axisPopover: doc.getElementById("axis-popover"),
+        sheetBackdrop: doc.getElementById("sheet-backdrop"),
+        mobileSheet: doc.getElementById("mobile-sheet"),
+        mobileSheetBody: doc.getElementById("mobile-sheet-body"),
+        colophonMethodHeading: doc.getElementById("colophon-method-heading"),
+        colophonCreditsHeading: doc.getElementById("colophon-credits-heading"),
+        colophonIllustrative: doc.getElementById("colophon-illustrative"),
+        colophonPollLaw: doc.getElementById("colophon-polllaw"),
+        colophonMethod: doc.getElementById("colophon-method"),
+        colophonCredits: doc.getElementById("colophon-credits")
+      };
+
+      /* --------------------------------------------------------------------
+       * Typography & Defensive Data Helpers
+       * -------------------------------------------------------------------- */
+      function C() {
+        return state.lang === "en" ? COPY.en : COPY.fr;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function typographize(text, lang) {
+        var s = String(text == null ? "" : text);
+        if (lang === "en") {
+          return s
+            .replace(/^"(.+)"$/, "“$1”")
+            .replace(/'/g, "’");
+        }
+        return s
+          .replace(/«\s+/g, "«\u202F")
+          .replace(/\s+»/g, "\u202F»")
+          .replace(/\s+%/g, "\u202F%")
+          .replace(/\s+:/g, "\u202F:")
+          .replace(/\s+;/g, "\u202F;")
+          .replace(/\s+!/g, "\u202F!")
+          .replace(/\s+\?/g, "\u202F?")
+          .replace(/'/g, "’");
+      }
+
+      function formatPct(val, decimals) {
+        var n = Number(val) || 0;
+        var s = decimals > 0 ? n.toFixed(decimals) : String(Math.round(n));
+        if (state.lang === "en") return s + "%";
+        return s.replace(".", ",") + "\u202F%";
+      }
+
+      function formatPctHtml(val, decimals) {
+        var n = Number(val) || 0;
+        var s = decimals > 0 ? n.toFixed(decimals) : String(Math.round(n));
+        if (state.lang === "en") return escapeHtml(s + "%");
+        return escapeHtml(s.replace(".", ",")) + '<span class="nnbsp">\u202F</span>%';
+      }
+
+      function formatCoord(val) {
+        var n = Number(val) || 0;
+        var sign = n > 0.004 ? "+" : n < -0.004 ? "\u2212" : "";
+        var abs = Math.abs(n).toFixed(2);
+        return sign + (state.lang === "en" ? abs : abs.replace(".", ","));
+      }
+
+      function formatCoordPair(x, y) {
+        return state.lang === "en"
+          ? "X " + formatCoord(x) + " · Y " + formatCoord(y)
+          : "X\u202F" + formatCoord(x) + " · Y\u202F" + formatCoord(y);
+      }
+
+      function fallbackMineralRing(x) {
+        var stops = [
+          { p: -1.0, c: [154, 52, 52] },
+          { p: -0.45, c: [181, 103, 74] },
+          { p: 0.0, c: [123, 114, 99] },
+          { p: 0.45, c: [61, 106, 115] },
+          { p: 1.0, c: [30, 75, 122] }
+        ];
+        var v = Math.max(-1, Math.min(1, Number(x) || 0));
+        for (var i = 0; i < stops.length - 1; i++) {
+          var a = stops[i], b = stops[i + 1];
+          if (v >= a.p && v <= b.p) {
+            var t = (v - a.p) / (b.p - a.p || 1);
+            var r = Math.round(a.c[0] + (b.c[0] - a.c[0]) * t);
+            var g = Math.round(a.c[1] + (b.c[1] - a.c[1]) * t);
+            var bl = Math.round(a.c[2] + (b.c[2] - a.c[2]) * t);
+            return "rgb(" + r + "," + g + "," + bl + ")";
+          }
+        }
+        return "#7B7263";
+      }
+
+      function fallbackMaskedUri(letter) {
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<rect width="120" height="120" fill="#EFEAE0"/>' +
+          '<circle cx="60" cy="60" r="52" fill="none" stroke="#1A1815" stroke-opacity="0.2" stroke-width="0.9"/>' +
+          '<circle cx="60" cy="60" r="46" fill="none" stroke="#1A1815" stroke-opacity="0.14" stroke-dasharray="2 3" stroke-width="0.8"/>' +
+          '<text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#1A1815">' +
+          escapeHtml(letter) +
+          "</text></svg>";
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function getPortraitUri(c) {
+        var p = global.FE_V2_PORTRAITS;
+        if (state.masked) {
+          if (p && typeof p.getMaskedDataUri === "function") {
+            return p.getMaskedDataUri(c.maskedLetter, "vellum");
+          }
+          return fallbackMaskedUri(c.maskedLetter);
+        }
+        if (p && typeof p.getPortraitDataUri === "function") {
+          return p.getPortraitDataUri(c.id);
+        }
+        return fallbackMaskedUri(c.initials || c.maskedLetter);
+      }
+
+      function getSafeDisplayName(c) {
+        if (state.masked) {
+          return state.lang === "en" ? "Candidate " + c.maskedLetter : "Candidat " + c.maskedLetter;
+        }
+        return c.name;
+      }
+
+      function getSafeParty(c) {
+        if (state.masked) {
+          return C().maskedParty;
+        }
+        return c.party;
+      }
+
+      function getSafeNodeAria(c) {
+        var name = getSafeDisplayName(c);
+        var ver = formatPct(c.veracity, 0);
+        var poll = formatPct(c.pollingPct, 1);
+        if (state.lang === "en") {
+          return name + " — Weighted veracity " + ver + ", polling " + poll;
+        }
+        return name + " — Véracité pondérée " + ver + ", intentions de vote " + poll;
+      }
+
+      function getCandidates() {
+        var v2 = global.FE_V2_DATA;
+        var list;
+        if (v2 && typeof v2.computeV2Candidates === "function") {
+          list = v2.computeV2Candidates(state);
+        } else if (engine && typeof engine.computeCandidates === "function") {
+          list = engine.computeCandidates(state);
+        } else {
+          list = [];
+        }
+        return list.map(function (c) {
+          var ring = c.mineralRingColor ||
+            (v2 && typeof v2.mineralSpectrum === "function" ? v2.mineralSpectrum(c.x) : fallbackMineralRing(c.x));
+          return Object.assign({}, c, {
+            mineralRingColor: ring
+          });
+        });
+      }
+
+      function getCandidateById(id) {
+        if (!id) return null;
+        for (var i = 0; i < currentCandidates.length; i++) {
+          if (currentCandidates[i].id === id) return currentCandidates[i];
+        }
+        return null;
+      }
+
+      /* --------------------------------------------------------------------
+       * Responsive Compass Geometry
+       * -------------------------------------------------------------------- */
+      function getCompassMetrics() {
+        var narrow = global.innerWidth <= 540;
+        var tablet = global.innerWidth <= 920;
+        if (narrow) {
+          return {
+            vw: 440,
+            vh: 375,
+            left: 28,
+            right: 412,
+            top: 22,
+            bottom: 353,
+            minR: 15,
+            maxR: 31,
+            pad: 7
+          };
+        }
+        if (tablet) {
+          return {
+            vw: 720,
+            vh: 500,
+            left: 102,
+            right: 618,
+            top: 32,
+            bottom: 468,
+            minR: 17,
+            maxR: 35,
+            pad: 9
+          };
+        }
+        return {
+          vw: 980,
+          vh: 658,
+          left: 120,
+          right: 860,
+          top: 26,
+          bottom: 632,
+          minR: 19,
+          maxR: 40,
+          pad: 12
+        };
+      }
+
+      function svgEl(tag, attrs) {
+        var node = doc.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          }
+        }
+        return node;
+      }
+
+      /* --------------------------------------------------------------------
+       * Render Static Subtle Grid & Origin Axes
+       * -------------------------------------------------------------------- */
+      function renderGrid(m) {
+        el.compassSvg.setAttribute("viewBox", "0 0 " + m.vw + " " + m.vh);
+        var cx = (m.left + m.right) / 2;
+        var cy = (m.top + m.bottom) / 2;
+        var halfW = (m.right - m.left) / 2;
+        var halfH = (m.bottom - m.top) / 2;
+
+        el.layerGrid.innerHTML = "";
+
+        // Subliminal quarter cross-hairlines (x = ±0.5, y = ±0.5)
+        [-0.5, 0.5].forEach(function (q) {
+          var qx = cx + q * halfW;
+          var qy = cy - q * halfH;
+          el.layerGrid.appendChild(svgEl("line", {
+            class: "grid-hairline",
+            x1: qx, y1: m.top + 8, x2: qx, y2: m.bottom - 8
+          }));
+          el.layerGrid.appendChild(svgEl("line", {
+            class: "grid-hairline",
+            x1: m.left + 8, y1: qy, x2: m.right - 8, y2: qy
+          }));
+        });
+
+        // Delicate central origin axes
+        el.layerGrid.appendChild(svgEl("line", {
+          class: "axis-hairline",
+          x1: m.left, y1: cy, x2: m.right, y2: cy
+        }));
+        el.layerGrid.appendChild(svgEl("line", {
+          class: "axis-hairline",
+          x1: cx, y1: m.top, x2: cx, y2: m.bottom
+        }));
+
+        // Fine-press end ticks at ±0.5 and ±1.0
+        [-1, -0.5, 0.5, 1].forEach(function (t) {
+          var tx = cx + t * halfW;
+          var ty = cy - t * halfH;
+          var len = Math.abs(t) === 1 ? 4.5 : 3;
+          el.layerGrid.appendChild(svgEl("line", {
+            class: "axis-tick",
+            x1: tx, y1: cy - len, x2: tx, y2: cy + len
+          }));
+          el.layerGrid.appendChild(svgEl("line", {
+            class: "axis-tick",
+            x1: cx - len, y1: ty, x2: cx + len, y2: ty
+          }));
+        });
+
+        // Quiet engraved origin ring
+        el.layerGrid.appendChild(svgEl("circle", {
+          class: "axis-origin-dot",
+          cx: cx, cy: cy, r: 2.6
+        }));
+      }
+
+      /* --------------------------------------------------------------------
+       * Render Compass Candidates, Tethers & Active Halo
+       * -------------------------------------------------------------------- */
+      function renderCompass(veilPulse) {
+        var m = getCompassMetrics();
+        renderGrid(m);
+
+        var cands = getCandidates();
+        currentCandidates = cands;
+
+        // If pinned/hovered candidate was hidden (e.g. showArchived toggled off), clear cleanly
+        if (state.pinnedId && !getCandidateById(state.pinnedId)) {
+          state.pinnedId = null;
+          if (state.mobileSheetOpen) closeMobileSheet();
+        }
+        if (state.hoveredId && !getCandidateById(state.hoveredId)) {
+          state.hoveredId = null;
+        }
+
+        var cx = (m.left + m.right) / 2;
+        var cy = (m.top + m.bottom) / 2;
+        var halfW = (m.right - m.left) / 2;
+        var halfH = (m.bottom - m.top) / 2;
+
+        // Prepare collision inputs
+        var rawNodes = cands.map(function (c) {
+          var r = engine ? engine.computeRadius(c.pollingPct, m.minR, m.maxR) : 24;
+          return {
+            id: c.id,
+            x: cx + c.x * halfW,
+            y: cy - c.y * halfH,
+            anchorX: cx + c.x * halfW,
+            anchorY: cy - c.y * halfH,
+            r: r
+          };
+        });
+
+        var resolved = engine
+          ? engine.resolveCollisions(
+              rawNodes,
+              { minX: m.left, maxX: m.right, minY: m.top, maxY: m.bottom },
+              m.pad
+            )
+          : rawNodes.map(function (n) {
+              return Object.assign({}, n, { displaced: false, dist: 0 });
+            });
+
+        currentPositions = Object.create(null);
+        for (var i = 0; i < resolved.length; i++) {
+          currentPositions[resolved[i].id] = resolved[i];
+        }
+
+        // 1. Render visible collision anchor pins & hairline tethers (never occluding portrait faces!)
+        el.layerTethers.innerHTML = "";
+        el.layerAnchors.innerHTML = "";
+        var activeId = state.pinnedId || state.hoveredId;
+        for (var j = 0; j < resolved.length; j++) {
+          var p = resolved[j];
+          if (!p.displaced) continue;
+          var emph = p.id === activeId;
+          var dxA = p.anchorX - p.x;
+          var dyA = p.anchorY - p.y;
+          var dA = Math.sqrt(dxA * dxA + dyA * dyA) || 1;
+          var uxA = dxA / dA;
+          var uyA = dyA / dA;
+
+          // Full tether behind portrait circles
+          el.layerTethers.appendChild(svgEl("line", {
+            class: "tether-line" + (emph ? " is-emphasized" : ""),
+            "data-tether-for": p.id,
+            x1: p.anchorX,
+            y1: p.anchorY,
+            x2: p.x,
+            y2: p.y
+          }));
+
+          // Check whether the exact anchor sits safely clear of every portrait's inner face core (0.76 * r)
+          var coversAnyFace = false;
+          for (var cIdx = 0; cIdx < resolved.length; cIdx++) {
+            var other = resolved[cIdx];
+            var od = Math.sqrt(
+              (p.anchorX - other.x) * (p.anchorX - other.x) +
+              (p.anchorY - other.y) * (p.anchorY - other.y)
+            );
+            if (od < other.r * 0.76) {
+              coversAnyFace = true;
+              break;
+            }
+          }
+
+          if (!coversAnyFace) {
+            // Exact coordinate pin sits cleanly on or outside the outer ring rim — render visibly above rings
+            var rimStartX = p.x + uxA * (p.r + 0.5);
+            var rimStartY = p.y + uyA * (p.r + 0.5);
+            if (dA > p.r + 1.5) {
+              el.layerAnchors.appendChild(svgEl("line", {
+                class: "tether-line" + (emph ? " is-emphasized" : ""),
+                "data-tether-for": p.id,
+                x1: rimStartX,
+                y1: rimStartY,
+                x2: p.anchorX,
+                y2: p.anchorY
+              }));
+            }
+            el.layerAnchors.appendChild(svgEl("circle", {
+              class: "anchor-halo",
+              cx: p.anchorX,
+              cy: p.anchorY,
+              r: 4.3
+            }));
+            el.layerAnchors.appendChild(svgEl("circle", {
+              class: "anchor-dot" + (emph ? " is-emphasized" : ""),
+              "data-anchor-for": p.id,
+              cx: p.anchorX,
+              cy: p.anchorY,
+              r: emph ? 2.8 : 2.3
+            }));
+          } else {
+            // Anchor lies behind a face core: draw a crisp displacement pointer tick & pin on the outer rim toward the exact anchor
+            var tickX1 = p.x + uxA * (p.r + 1.2);
+            var tickY1 = p.y + uyA * (p.r + 1.2);
+            var tickX2 = p.x + uxA * (p.r + 6.5);
+            var tickY2 = p.y + uyA * (p.r + 6.5);
+            el.layerAnchors.appendChild(svgEl("line", {
+              class: "anchor-rim-tick" + (emph ? " is-emphasized" : ""),
+              "data-tether-for": p.id,
+              x1: tickX1,
+              y1: tickY1,
+              x2: tickX2,
+              y2: tickY2
+            }));
+            el.layerAnchors.appendChild(svgEl("circle", {
+              class: "anchor-halo",
+              cx: tickX2,
+              cy: tickY2,
+              r: 3.6
+            }));
+            el.layerAnchors.appendChild(svgEl("circle", {
+              class: "anchor-dot" + (emph ? " is-emphasized" : ""),
+              "data-anchor-for": p.id,
+              cx: tickX2,
+              cy: tickY2,
+              r: emph ? 2.6 : 2.0
+            }));
+          }
+        }
+
+        // 2. Determine active set & sort by descending radius (smaller circles rendered last = always clickable!)
+        var activeSet = Object.create(null);
+        var sorted = cands.slice().sort(function (a, b) {
+          var ra = currentPositions[a.id] ? currentPositions[a.id].r : 20;
+          var rb = currentPositions[b.id] ? currentPositions[b.id].r : 20;
+          return rb - ra;
+        });
+
+        for (var s = 0; s < sorted.length; s++) {
+          activeSet[sorted[s].id] = true;
+        }
+
+        // Remove nodes no longer in dataset (e.g. archived hidden)
+        for (var existingId in nodeMap) {
+          if (Object.prototype.hasOwnProperty.call(nodeMap, existingId) && !activeSet[existingId]) {
+            if (nodeMap[existingId].parentNode) {
+              nodeMap[existingId].parentNode.removeChild(nodeMap[existingId]);
+            }
+            delete nodeMap[existingId];
+            if (clipMap[existingId] && clipMap[existingId].parentNode) {
+              clipMap[existingId].parentNode.removeChild(clipMap[existingId]);
+            }
+            delete clipMap[existingId];
+          }
+        }
+
+        // Upsert keyed candidate <g> nodes cleanly without reordering on hover/focus!
+        for (var k = 0; k < sorted.length; k++) {
+          var cand = sorted[k];
+          var pos = currentPositions[cand.id];
+          var r = pos.r;
+          var clipId = "clip-cand-" + cand.id;
+          var g = nodeMap[cand.id];
+
+          if (!g) {
+            // Create clipPath
+            var cp = svgEl("clipPath", { id: clipId });
+            var cpCircle = svgEl("circle", { cx: 0, cy: 0, r: Math.max(4, r - 1.5) });
+            cp.appendChild(cpCircle);
+            el.compassDefs.appendChild(cp);
+            clipMap[cand.id] = cp;
+
+            // Create node group
+            g = svgEl("g", {
+              class: "cand-node",
+              "data-id": cand.id,
+              role: "button",
+              tabindex: "0"
+            });
+
+            var inner = svgEl("g", { class: "cand-scale" });
+            var bg = svgEl("circle", { class: "cand-bg", cx: 0, cy: 0, r: r });
+            var img = svgEl("image", {
+              class: "cand-img",
+              x: -r,
+              y: -r,
+              width: r * 2,
+              height: r * 2,
+              "clip-path": "url(#" + clipId + ")",
+              preserveAspectRatio: "xMidYMid slice"
+            });
+            var innerRim = svgEl("circle", { class: "cand-inner-rim", cx: 0, cy: 0, r: Math.max(4, r - 2.4) });
+            var ring = svgEl("circle", { class: "cand-ring", cx: 0, cy: 0, r: r });
+            var focusRing = svgEl("circle", { class: "cand-focus-ring", cx: 0, cy: 0, r: r + 4.5 });
+            var hit = svgEl("circle", { class: "cand-hit", cx: 0, cy: 0, r: Math.max(r + 4, 22), fill: "transparent" });
+
+            inner.appendChild(bg);
+            inner.appendChild(img);
+            inner.appendChild(innerRim);
+            inner.appendChild(ring);
+            inner.appendChild(focusRing);
+            inner.appendChild(hit);
+            g.appendChild(inner);
+
+            bindNodeEvents(g, cand.id);
+            el.layerNodes.appendChild(g);
+            nodeMap[cand.id] = g;
+          }
+
+          // Update geometry & visual attributes
+          g.style.transform = "translate(" + pos.x + "px, " + pos.y + "px)";
+          g.setAttribute("aria-label", getSafeNodeAria(cand));
+          g.setAttribute("aria-pressed", state.pinnedId === cand.id ? "true" : "false");
+          g.classList.toggle("is-archived", Boolean(cand.isArchived));
+          g.classList.toggle("is-pinned", state.pinnedId === cand.id);
+
+          var cpC = clipMap[cand.id].firstChild;
+          cpC.setAttribute("r", Math.max(4, r - 1.5));
+
+          var bgEl = g.querySelector(".cand-bg");
+          var imgEl = g.querySelector(".cand-img");
+          var rimEl = g.querySelector(".cand-inner-rim");
+          var ringEl = g.querySelector(".cand-ring");
+          var focusRingEl = g.querySelector(".cand-focus-ring");
+          var hitEl = g.querySelector(".cand-hit");
+
+          bgEl.setAttribute("r", r);
+          imgEl.setAttribute("x", -r);
+          imgEl.setAttribute("y", -r);
+          imgEl.setAttribute("width", r * 2);
+          imgEl.setAttribute("height", r * 2);
+          rimEl.setAttribute("r", Math.max(4, r - 2.4));
+          ringEl.setAttribute("r", r);
+          if (focusRingEl) focusRingEl.setAttribute("r", r + 4.5);
+          ringEl.setAttribute("stroke", cand.mineralRingColor);
+          if (cand.isArchived) {
+            ringEl.setAttribute("stroke-dasharray", "4.5 3");
+          } else {
+            ringEl.removeAttribute("stroke-dasharray");
+          }
+          hitEl.setAttribute("r", Math.max(r + 4, 22));
+
+          var nextUri = getPortraitUri(cand);
+          if (veilPulse) {
+            (function (nodeEl, targetImg, uri, delay) {
+              nodeEl.classList.add("is-veiling");
+              global.setTimeout(function () {
+                targetImg.setAttribute("href", uri);
+                nodeEl.classList.remove("is-veiling");
+              }, 85 + delay);
+            })(g, imgEl, nextUri, k * 14);
+          } else {
+            imgEl.setAttribute("href", nextUri);
+          }
+        }
+
+        // Ensure deterministic radius order ONLY when new archived nodes were added
+        if (sorted.length !== el.layerNodes.children.length) {
+          for (var z = 0; z < sorted.length; z++) {
+            el.layerNodes.appendChild(nodeMap[sorted[z].id]);
+          }
+        }
+
+        renderActiveHalo(m);
+      }
+
+      /* --------------------------------------------------------------------
+       * Top Active Halo & Coordinate Projection Hairlines (Zero Node Reordering!)
+       * -------------------------------------------------------------------- */
+      function renderActiveHalo(metrics) {
+        var m = metrics || getCompassMetrics();
+        var cx = (m.left + m.right) / 2;
+        var cy = (m.top + m.bottom) / 2;
+        var activeId = state.pinnedId || state.hoveredId;
+        var isPinned = Boolean(state.pinnedId);
+
+        el.layerHalo.innerHTML = "";
+
+        // Subtle dimming of unrelated nodes when a specimen is pinned
+        for (var id in nodeMap) {
+          if (Object.prototype.hasOwnProperty.call(nodeMap, id)) {
+            nodeMap[id].classList.toggle("is-dimmed", isPinned && id !== state.pinnedId);
+            nodeMap[id].classList.toggle("is-pinned", id === state.pinnedId);
+            nodeMap[id].setAttribute("aria-pressed", id === state.pinnedId ? "true" : "false");
+          }
+        }
+
+        // Emphasize active tether/anchor across both tether & anchor layers
+        var tethers = el.compassSvg.querySelectorAll("[data-tether-for]");
+        for (var t = 0; t < tethers.length; t++) {
+          tethers[t].classList.toggle("is-emphasized", tethers[t].getAttribute("data-tether-for") === activeId);
+        }
+        var anchors = el.compassSvg.querySelectorAll("[data-anchor-for]");
+        for (var a = 0; a < anchors.length; a++) {
+          anchors[a].classList.toggle("is-emphasized", anchors[a].getAttribute("data-anchor-for") === activeId);
+        }
+
+        if (!activeId || !currentPositions[activeId]) return;
+        var pos = currentPositions[activeId];
+
+        // Quiet Tufte coordinate projection hairlines from exact anchor to X and Y central axes
+        el.layerHalo.appendChild(svgEl("line", {
+          class: "coord-guide" + (isPinned ? " is-pinned" : ""),
+          x1: pos.anchorX, y1: pos.anchorY, x2: pos.anchorX, y2: cy
+        }));
+        el.layerHalo.appendChild(svgEl("line", {
+          class: "coord-guide" + (isPinned ? " is-pinned" : ""),
+          x1: pos.anchorX, y1: pos.anchorY, x2: cx, y2: pos.anchorY
+        }));
+
+        // Crisp concentric halo ring around the active portrait
+        el.layerHalo.appendChild(svgEl("circle", {
+          class: "active-halo-ring" + (isPinned ? " is-pinned" : ""),
+          cx: pos.x,
+          cy: pos.y,
+          r: pos.r + 5.2
+        }));
+      }
+
+      /* --------------------------------------------------------------------
+       * Node Event Binding (0ms Glide, Zero Focus/Click Cancellation)
+       * -------------------------------------------------------------------- */
+      function bindNodeEvents(g, candId) {
+        g.addEventListener("pointerenter", function (ev) {
+          if (ev.pointerType === "touch") return;
+          if (isMobileLayout) return;
+          if (state.hoveredId === candId) return;
+          state.hoveredId = candId;
+          if (!state.pinnedId) {
+            renderActiveHalo();
+            renderMargin();
+          }
+        });
+
+        g.addEventListener("pointerleave", function (ev) {
+          if (ev.pointerType === "touch") return;
+          if (state.hoveredId === candId) {
+            state.hoveredId = null;
+            if (!state.pinnedId) {
+              renderActiveHalo();
+              renderMargin();
+            }
+          }
+        });
+
+        g.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          closeAllPopovers();
+          // Pointer clicks must not leave lingering focus rings on SVG nodes
+          if (ev.detail > 0 && typeof g.blur === "function") {
+            g.blur();
+          }
+          if (isMobileLayout) {
+            state.pinnedId = candId;
+            renderActiveHalo();
+            openMobileSheet(candId);
+            return;
+          }
+          if (state.pinnedId === candId) {
+            state.pinnedId = null;
+          } else {
+            state.pinnedId = candId;
+          }
+          renderActiveHalo();
+          renderMargin();
+        });
+
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            g.click();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+       * Living Tufte Sidenote Margin & Documentary Exhibit Rendering
+       * -------------------------------------------------------------------- */
+      function buildMaskSealSvg() {
+        return (
+          '<svg class="mask-seal-glyph" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+          '<circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.15"/>' +
+          '<circle cx="10" cy="10" r="4.8" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.8 1.8"/>' +
+          '<circle cx="10" cy="10" r="1.7" fill="currentColor"/>' +
+          "</svg>"
+        );
+      }
+
+      function buildRestHtml() {
+        var c = C();
+        var intro = state.masked
+          ? (state.showArchived ? c.restIntroMaskedArchived : c.restIntroMasked)
+          : (state.showArchived ? c.restIntroArchived : c.restIntro);
+        var kicker = state.masked ? c.maskKickerOn : c.maskKickerOff;
+        var cta = state.masked ? c.maskCtaOn : c.maskCtaOff;
+        var caption = state.masked ? c.maskCaptionOn : c.maskCaptionOff;
+
+        return (
+          '<p class="rest-intro">' + escapeHtml(intro) + "</p>" +
+          '<div class="mask-ritual">' +
+            '<div class="mask-ritual-kicker">' + buildMaskSealSvg() + "<span>" + escapeHtml(kicker) + "</span></div>" +
+            '<button type="button" class="mask-ritual-trigger" data-action="toggle-mask">' + escapeHtml(cta) + "</button>" +
+            '<p class="mask-ritual-caption">' + escapeHtml(caption) + "</p>" +
+          "</div>" +
+          '<ul class="reading-notes" aria-label="Clé de lecture">' +
+            '<li class="reading-note-item">' +
+              '<span class="reading-note-mark" aria-hidden="true">' +
+                '<svg width="20" height="16" viewBox="0 0 20 16" fill="none">' +
+                  '<circle cx="10" cy="8" r="6.8" stroke="#615B52" stroke-width="0.9"/>' +
+                  '<circle cx="10" cy="10.4" r="3.4" stroke="#615B52" stroke-width="0.9"/>' +
+                "</svg>" +
+              "</span>" +
+              "<span>" + escapeHtml(c.noteSize) + "</span>" +
+            "</li>" +
+            '<li class="reading-note-item">' +
+              '<span class="reading-note-mark" aria-hidden="true">' +
+                '<svg width="22" height="8" viewBox="0 0 22 8" fill="none">' +
+                  '<defs><linearGradient id="note-mineral" x1="0" y1="0" x2="1" y2="0">' +
+                    '<stop offset="0%" stop-color="#9A3434"/>' +
+                    '<stop offset="50%" stop-color="#7B7263"/>' +
+                    '<stop offset="100%" stop-color="#1E4B7A"/>' +
+                  "</linearGradient></defs>" +
+                  '<rect x="1" y="2.5" width="20" height="3" rx="1.5" fill="url(#note-mineral)"/>' +
+                "</svg>" +
+              "</span>" +
+              "<span>" + escapeHtml(c.noteRing) + "</span>" +
+            "</li>" +
+            '<li class="reading-note-item">' +
+              '<span class="reading-note-mark" aria-hidden="true">' +
+                '<svg width="22" height="16" viewBox="0 0 22 16" fill="none">' +
+                  '<circle cx="7" cy="8" r="5" stroke="#615B52" stroke-width="1" stroke-dasharray="2.5 2"/>' +
+                  '<line x1="12.5" y1="8" x2="17.5" y2="8" stroke="#615B52" stroke-width="0.85"/>' +
+                  '<circle cx="18.5" cy="8" r="1.8" fill="#1A1815"/>' +
+                "</svg>" +
+              "</span>" +
+              "<span>" + escapeHtml(c.noteDash) + "</span>" +
+            "</li>" +
+          "</ul>"
+        );
+      }
+
+      function buildSpecimenHtml(cand, isExhibit, isMobileSheet) {
+        var c = C();
+        var name = getSafeDisplayName(cand);
+        var party = getSafeParty(cand);
+        var sealUri = getPortraitUri(cand);
+        var tierLabel = state.lang === "en" ? cand.supportTier.labelEn : cand.supportTier.labelFr;
+
+        var b = cand.consensusBreakdown || { high: 0, moderate: 0, contested: 0, insufficient: 0 };
+        var bSum = Math.max(1, b.high + b.moderate + b.contested + b.insufficient);
+        var pH = ((b.high / bSum) * 100).toFixed(1);
+        var pM = ((b.moderate / bSum) * 100).toFixed(1);
+        var pC = ((b.contested / bSum) * 100).toFixed(1);
+        var pI = ((b.insufficient / bSum) * 100).toFixed(1);
+
+        var claim = cand.sampleClaim || {};
+        var rawQuote = state.lang === "en" ? claim.quoteEn : claim.quoteFr;
+        var quote = typographize(rawQuote, state.lang);
+        var sourceMeta = claim.source === "official_program" ? c.sourceProgram : c.sourcePublic;
+        if (claim.isYoutube && claim.timestampLabel) {
+          sourceMeta += " · " + c.clipPrefix + " (" + claim.timestampLabel + ")";
+        }
+
+        var statusHtml = "";
+        if (cand.status === "withdrawn") {
+          statusHtml = '<span class="specimen-status-note">' + escapeHtml(c.statusWithdrawn) + "</span>";
+        } else if (cand.status === "below_threshold") {
+          statusHtml = '<span class="specimen-status-note">' + escapeHtml(c.statusBelow) + "</span>";
+        }
+
+        var closeBtnHtml = (isExhibit || isMobileSheet)
+          ? '<button type="button" class="specimen-close" data-action="close-exhibit">' + escapeHtml(c.closeLabel) + " ×</button>"
+          : "";
+
+        var exhibitHtml = "";
+        if (isExhibit) {
+          var propText = typographize(state.lang === "en" ? claim.neutralPropEn : claim.neutralPropFr, state.lang);
+          var claimSupportTier = engine ? engine.getSupportTier(claim.supportScore) : { labelFr: "", labelEn: "" };
+          var claimTierProse = state.lang === "en" ? claimSupportTier.labelEn : claimSupportTier.labelFr;
+          var citationLabel = typographize(claim.citationLabel || "", state.lang);
+          var pollFootnote = state.masked
+            ? c.maskedPollNote
+            : typographize(state.lang === "en" ? cand.pollNoteEn : cand.pollNoteFr, state.lang);
+
+          var colonSep = state.lang === "fr" ? '<span class="nnbsp">\u202F</span>: ' : ": ";
+          exhibitHtml =
+            '<div class="exhibit-section">' +
+              '<span class="exhibit-label">' + escapeHtml(c.neutralPropLabel) + "</span>" +
+              '<p class="exhibit-prop">' + escapeHtml(propText) + "</p>" +
+              '<div class="exhibit-facts-row tabular">' +
+                "<span>" + escapeHtml(c.supportLabel) + colonSep +
+                  "<strong>" + formatPctHtml(claim.supportScore, 0) + "</strong> (" + escapeHtml(claimTierProse) + ")</span>" +
+                "<span>" + escapeHtml(c.tierLabel) + colonSep +
+                  "<strong>" + escapeHtml(c.tierPrefix + " " + (claim.tier || 2)) + "</strong></span>" +
+              "</div>" +
+              '<span class="exhibit-label">' + escapeHtml(c.citationHeading) + "</span>" +
+              '<p class="exhibit-citation">' + escapeHtml(citationLabel) + "</p>" +
+              (claim.citationUrl
+                ? '<a class="exhibit-source-link" href="' + escapeHtml(claim.citationUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                    escapeHtml(c.sourceLinkText) + "</a>"
+                : "") +
+              '<p class="exhibit-poll-footnote">' + escapeHtml(pollFootnote) + "</p>" +
+            "</div>";
+        } else {
+          exhibitHtml = '<p class="specimen-pin-hint">' + escapeHtml(state.masked ? c.pinHintMasked : c.pinHint) + "</p>";
+        }
+
+        var footMaskLabel = state.masked ? c.marginMaskOn : c.marginMaskOff;
+
+        return (
+          '<div class="specimen-topbar">' +
+            '<span class="specimen-kicker' + (isExhibit ? " is-pinned" : "") + '">' +
+              escapeHtml(isExhibit ? c.exhibitKicker : c.previewKicker) +
+            "</span>" +
+            closeBtnHtml +
+          "</div>" +
+          '<div class="specimen-head">' +
+            '<div class="specimen-seal' + (cand.isArchived ? " is-archived" : "") + '" style="border-color:' + escapeHtml(cand.mineralRingColor) + '">' +
+              '<img src="' + escapeHtml(sealUri) + '" alt="' + escapeHtml(name) + '">' +
+            "</div>" +
+            '<div class="specimen-identity">' +
+              '<h2 class="specimen-name">' + escapeHtml(name) + "</h2>" +
+              '<p class="specimen-party">' + escapeHtml(party) + "</p>" +
+              statusHtml +
+            "</div>" +
+          "</div>" +
+          '<div class="specimen-metrics">' +
+            "<div>" +
+              '<span class="metric-label">' + escapeHtml(c.veracityLabel) + "</span>" +
+              '<span class="metric-figure tabular">' + escapeHtml(formatPct(cand.veracity, 0)) + "</span>" +
+              '<span class="metric-sub">' + escapeHtml(tierLabel) + " · " + escapeHtml(cand.claimCount + " " + c.claimsUnit) + "</span>" +
+            "</div>" +
+            "<div>" +
+              '<span class="metric-label">' + escapeHtml(c.pollingLabel) + "</span>" +
+              '<span class="metric-figure tabular">' + escapeHtml(formatPct(cand.pollingPct, 1)) + "</span>" +
+              '<span class="metric-coords tabular">' + escapeHtml(formatCoordPair(cand.x, cand.y)) + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="consensus-block">' +
+            '<div class="consensus-header">' +
+              "<span>" + escapeHtml(c.consensusTitle) + "</span>" +
+              '<span class="tabular">' + escapeHtml(cand.claimCount + " " + c.claimsUnit) + "</span>" +
+            "</div>" +
+            '<div class="consensus-bar" aria-hidden="true">' +
+              '<span class="consensus-seg--high" style="width:' + pH + '%"></span>' +
+              '<span class="consensus-seg--moderate" style="width:' + pM + '%"></span>' +
+              '<span class="consensus-seg--contested" style="width:' + pC + '%"></span>' +
+              '<span class="consensus-seg--insufficient" style="width:' + pI + '%"></span>' +
+            "</div>" +
+            '<div class="consensus-counts tabular">' +
+              '<span class="consensus-key"><i class="consensus-swatch" style="background:var(--cons-high)"></i>' + escapeHtml(c.consHigh) + " " + b.high + "</span>" +
+              '<span class="consensus-key"><i class="consensus-swatch" style="background:var(--cons-moderate)"></i>' + escapeHtml(c.consMod) + " " + b.moderate + "</span>" +
+              '<span class="consensus-key"><i class="consensus-swatch" style="background:var(--cons-contested)"></i>' + escapeHtml(c.consCont) + " " + b.contested + "</span>" +
+              '<span class="consensus-key"><i class="consensus-swatch" style="background:var(--cons-insufficient)"></i>' + escapeHtml(c.consInsuf) + " " + b.insufficient + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<blockquote class="specimen-quote-block' + (isExhibit ? " is-exhibit" : "") + '">' +
+            '<p class="specimen-quote">' + escapeHtml(quote) + "</p>" +
+            '<div class="specimen-quote-meta">' + escapeHtml(sourceMeta) + "</div>" +
+          "</blockquote>" +
+          exhibitHtml +
+          '<div class="margin-mask-foot">' +
+            '<button type="button" class="margin-mask-link" data-action="toggle-mask">' + escapeHtml(footMaskLabel) + "</button>" +
+          "</div>"
+        );
+      }
+
+      function renderMargin() {
+        // On mobile, the right column flows below and stays in serene editorial rest mode
+        // while candidate inspection happens in the dedicated mobile archival bottom sheet.
+        var activeId = isMobileLayout ? null : (state.pinnedId || state.hoveredId);
+        var cand = getCandidateById(activeId);
+        if (!cand) {
+          el.marginStage.innerHTML = buildRestHtml();
+          return;
+        }
+        var isExhibit = Boolean(state.pinnedId && state.pinnedId === cand.id);
+        el.marginStage.innerHTML = buildSpecimenHtml(cand, isExhibit, false);
+      }
+
+      /* --------------------------------------------------------------------
+       * Mobile Bottom Sheet (Apple/Vaul Curve, Strictly Scrubbed on Close!)
+       * -------------------------------------------------------------------- */
+      function openMobileSheet(candId) {
+        var cand = getCandidateById(candId);
+        if (!cand) return;
+        state.mobileSheetOpen = true;
+        el.mobileSheetBody.innerHTML = buildSpecimenHtml(cand, true, true);
+        el.sheetBackdrop.classList.add("is-open");
+        el.sheetBackdrop.setAttribute("aria-hidden", "false");
+        el.mobileSheet.classList.add("is-open");
+        el.mobileSheet.setAttribute("aria-hidden", "false");
+        el.mobileSheet.scrollTop = 0;
+      }
+
+      function closeMobileSheet() {
+        state.mobileSheetOpen = false;
+        state.pinnedId = null;
+        el.sheetBackdrop.classList.remove("is-open");
+        el.sheetBackdrop.setAttribute("aria-hidden", "true");
+        el.mobileSheet.classList.remove("is-open");
+        el.mobileSheet.setAttribute("aria-hidden", "true");
+        // Strictly scrub closed sheet DOM immediately so zero identity can ever leak in Mode Masqué!
+        el.mobileSheetBody.innerHTML = "";
+        renderActiveHalo();
+      }
+
+      /* --------------------------------------------------------------------
+       * Inline Filter Strip & Viewport-Clamped Archival Popovers
+       * -------------------------------------------------------------------- */
+      function getFilterOptions(kind) {
+        var data = global.FE_DATA;
+        if (!data) return [];
+        if (kind === "domain") return data.domains || [];
+        if (kind === "source") return data.sources || [];
+        if (kind === "claimType") return data.claimTypes || [];
+        return [];
+      }
+
+      function getOptionLabel(kind, id) {
+        var list = getFilterOptions(kind);
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            return state.lang === "en" ? list[i].labelEn : list[i].labelFr;
+          }
+        }
+        return id;
+      }
+
+      function renderControls() {
+        var c = C();
+        el.timelineSlider.value = String(state.timelineIndex);
+        el.timelineLabel.textContent = c.timelineLabels[state.timelineIndex] || "";
+
+        var ticks = el.timelineTicks.querySelectorAll(".timeline-tick");
+        for (var i = 0; i < ticks.length; i++) {
+          ticks[i].classList.toggle("is-current", i === state.timelineIndex);
+        }
+
+        // Inline filter triggers: whisper-quiet when default, crisp active name + carmine underline when filtered
+        el.triggerDomain.textContent = state.domain === "all" ? c.filterDomain : getOptionLabel("domain", state.domain);
+        el.triggerDomain.classList.toggle("is-filtered", state.domain !== "all");
+        el.triggerDomain.classList.toggle("is-open", state.openPopover === "domain");
+        el.triggerDomain.setAttribute("aria-expanded", state.openPopover === "domain" ? "true" : "false");
+
+        el.triggerSource.textContent = state.source === "all" ? c.filterSource : getOptionLabel("source", state.source);
+        el.triggerSource.classList.toggle("is-filtered", state.source !== "all");
+        el.triggerSource.classList.toggle("is-open", state.openPopover === "source");
+        el.triggerSource.setAttribute("aria-expanded", state.openPopover === "source" ? "true" : "false");
+
+        el.triggerClaimType.textContent = state.claimType === "all" ? c.filterType : getOptionLabel("claimType", state.claimType);
+        el.triggerClaimType.classList.toggle("is-filtered", state.claimType !== "all");
+        el.triggerClaimType.classList.toggle("is-open", state.openPopover === "claimType");
+        el.triggerClaimType.setAttribute("aria-expanded", state.openPopover === "claimType" ? "true" : "false");
+
+        el.triggerArchived.textContent = state.showArchived ? c.filterArchived + " (+2)" : c.filterArchived;
+        el.triggerArchived.classList.toggle("is-filtered", state.showArchived);
+        el.triggerArchived.setAttribute("aria-pressed", state.showArchived ? "true" : "false");
+
+        var isDirty =
+          state.domain !== "all" ||
+          state.source !== "all" ||
+          state.claimType !== "all" ||
+          state.timelineIndex !== 4 ||
+          state.showArchived;
+        el.btnReset.hidden = !isDirty;
+        el.btnReset.textContent = c.reset;
+      }
+
+      function clampPopoverPosition(triggerEl, popEl, preferAbove) {
+        var rect = triggerEl.getBoundingClientRect();
+        var margin = 12;
+        var vw = global.innerWidth;
+        var vh = global.innerHeight;
+
+        // Temporarily measure popover dimensions cleanly
+        popEl.style.left = "0px";
+        popEl.style.top = "0px";
+        var pw = popEl.offsetWidth || 240;
+        var ph = popEl.offsetHeight || 160;
+
+        var left = rect.left + rect.width / 2 - pw / 2;
+        left = Math.max(margin, Math.min(vw - pw - margin, left));
+
+        var top;
+        if (preferAbove && rect.top - ph - 8 >= margin) {
+          top = rect.top - ph - 8;
+          popEl.style.transformOrigin = "bottom center";
+        } else if (rect.bottom + ph + 8 <= vh - margin) {
+          top = rect.bottom + 8;
+          popEl.style.transformOrigin = "top center";
+        } else {
+          top = Math.max(margin, rect.top - ph - 8);
+          popEl.style.transformOrigin = "bottom center";
+        }
+
+        popEl.style.left = Math.round(left) + "px";
+        popEl.style.top = Math.round(top) + "px";
+      }
+
+      function openFilterPopover(kind, triggerEl) {
+        closeAxisPopover();
+        if (state.openPopover === kind) {
+          closeFilterPopover();
+          return;
+        }
+        state.openPopover = kind;
+        var options = getFilterOptions(kind);
+        var currentVal = state[kind];
+
+        var html = '<ul class="popover-list">';
+        for (var i = 0; i < options.length; i++) {
+          var opt = options[i];
+          var label = state.lang === "en" ? opt.labelEn : opt.labelFr;
+          var sel = opt.id === currentVal;
+          html +=
+            '<li><button type="button" class="popover-option' + (sel ? " is-selected" : "") + '" ' +
+            'role="option" aria-selected="' + (sel ? "true" : "false") + '" ' +
+            'data-pop-kind="' + escapeHtml(kind) + '" data-pop-value="' + escapeHtml(opt.id) + '">' +
+            escapeHtml(label) + "</button></li>";
+        }
+        html += "</ul>";
+
+        el.filterPopover.innerHTML = html;
+        el.filterPopover.setAttribute("aria-hidden", "false");
+        clampPopoverPosition(triggerEl, el.filterPopover, true);
+        el.filterPopover.classList.add("is-open");
+        renderControls();
+      }
+
+      function closeFilterPopover() {
+        if (!state.openPopover) return;
+        state.openPopover = null;
+        el.filterPopover.classList.remove("is-open");
+        el.filterPopover.setAttribute("aria-hidden", "true");
+        renderControls();
+      }
+
+      function openAxisPopover(axisKey, triggerEl, pinned) {
+        closeFilterPopover();
+        var data = global.FE_DATA;
+        if (!data || !data.axes || !data.axes[axisKey]) return;
+        var axis = data.axes[axisKey];
+        var title = state.lang === "en" ? axis.titleEn : axis.titleFr;
+        var def = typographize(state.lang === "en" ? axis.defEn : axis.defFr, state.lang);
+
+        state.openAxis = axisKey;
+        state.axisTriggerId = triggerEl.id;
+        if (typeof pinned === "boolean") {
+          state.axisPinned = pinned;
+        }
+        el.axisPopover.innerHTML =
+          '<h3 class="axis-popover-title">' + escapeHtml(title) + "</h3>" +
+          '<p class="axis-popover-body">' + escapeHtml(def) + "</p>";
+        el.axisPopover.setAttribute("aria-hidden", "false");
+
+        var preferAbove = triggerEl.classList.contains("axis-pole--bottom");
+        clampPopoverPosition(triggerEl, el.axisPopover, preferAbove);
+        el.axisPopover.classList.add("is-open");
+
+        [el.axisYMax, el.axisYMin, el.axisXMin, el.axisXMax].forEach(function (btn) {
+          var isMe = btn === triggerEl;
+          btn.classList.toggle("is-open", isMe);
+          btn.setAttribute("aria-expanded", isMe ? "true" : "false");
+        });
+      }
+
+      function closeAxisPopover() {
+        if (!state.openAxis) return;
+        state.openAxis = null;
+        state.axisPinned = false;
+        state.axisTriggerId = null;
+        el.axisPopover.classList.remove("is-open");
+        el.axisPopover.setAttribute("aria-hidden", "true");
+        [el.axisYMax, el.axisYMin, el.axisXMin, el.axisXMax].forEach(function (btn) {
+          btn.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      function closeAllPopovers() {
+        closeFilterPopover();
+        closeAxisPopover();
+      }
+
+      /* --------------------------------------------------------------------
+       * Mode Masqué Ritual Toggle (Zero Leaks Anywhere!)
+       * -------------------------------------------------------------------- */
+      function toggleMasked() {
+        state.masked = !state.masked;
+        doc.body.classList.toggle("is-masked", state.masked);
+        renderCompass(true);
+        renderMargin();
+        renderColophon();
+
+        // Update or strictly scrub mobile bottom sheet!
+        if (state.mobileSheetOpen && state.pinnedId) {
+          var cand = getCandidateById(state.pinnedId);
+          if (cand) {
+            el.mobileSheetBody.innerHTML = buildSpecimenHtml(cand, true, true);
+          }
+        } else {
+          el.mobileSheetBody.innerHTML = "";
+        }
+      }
+
+      /* --------------------------------------------------------------------
+       * Static Chrome, Axis Labels & Editorial Colophon Rendering
+       * -------------------------------------------------------------------- */
+      function renderEditorialChrome() {
+        var c = C();
+        doc.documentElement.lang = state.lang;
+        doc.title = state.lang === "en"
+          ? "Masks Off — France 2027 · La Revue"
+          : "Bas les masques — France 2027 · La Revue";
+
+        el.folioEdition.textContent = c.edition;
+        el.folioMaskWhisper.textContent = c.maskWhisper;
+        el.mastheadTitle.textContent = c.title;
+        el.mastheadSubtitle.textContent = c.subtitle;
+        el.compassSvg.setAttribute("aria-label", c.svgAria);
+
+        el.axisYMax.textContent = c.axes.yMax;
+        el.axisYMin.textContent = c.axes.yMin;
+        el.axisXMin.textContent = c.axes.xMin;
+        el.axisXMax.textContent = c.axes.xMax;
+
+        // Sync inline FR / EN buttons
+        var langBtns = doc.querySelectorAll(".lang-btn");
+        for (var i = 0; i < langBtns.length; i++) {
+          var active = langBtns[i].getAttribute("data-lang") === state.lang;
+          langBtns[i].classList.toggle("is-active", active);
+          langBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+
+      function renderColophon() {
+        var c = C();
+        var data = global.FE_DATA;
+        var v2 = global.FE_V2_DATA;
+        var v2Copy = v2 && typeof v2.getCopy === "function" ? v2.getCopy(state.lang) : null;
+        var portraits = global.FE_V2_PORTRAITS;
+
+        el.colophonMethodHeading.textContent = c.colophonMethodHeading;
+        el.colophonCreditsHeading.textContent = c.colophonCreditsHeading;
+        el.colophonIllustrative.textContent = (v2Copy && v2Copy.colophonIllustrative) || c.colophonIllustrative;
+        el.colophonMethod.textContent = (v2Copy && v2Copy.colophonMethod) || c.colophonMethod;
+
+        var pollNotice = (v2Copy && v2Copy.colophonPollLaw) ||
+          (data && data.meta
+            ? (state.lang === "en" ? data.meta.pollLawNoticeEn : data.meta.pollLawNoticeFr)
+            : "");
+        el.colophonPollLaw.textContent = typographize(pollNotice, state.lang);
+
+        // CRITICAL ZERO-LEAK RULE: Never print individual candidate names in colophon credits when Mode Masqué is active!
+        if (state.masked) {
+          el.colophonCredits.innerHTML =
+            "<li><em>" + escapeHtml(c.colophonCreditsMasked) + "</em></li>";
+          return;
+        }
+
+        if (portraits && Array.isArray(portraits.credits) && portraits.credits.length > 0) {
+          var items = [];
+          for (var i = 0; i < portraits.credits.length; i++) {
+            var cr = portraits.credits[i];
+            var label = typographize(cr.name + " (" + (cr.author || "Wikimedia") + ", " + (cr.license || "CC") + ")", state.lang);
+            if (cr.sourceUrl) {
+              items.push(
+                '<li><a href="' + escapeHtml(cr.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                escapeHtml(label) + "</a></li>"
+              );
+            } else {
+              items.push("<li>" + escapeHtml(label) + "</li>");
+            }
+          }
+          el.colophonCredits.innerHTML = items.join("");
+        } else {
+          el.colophonCredits.innerHTML = "<li>" + escapeHtml(c.colophonCreditsFallback) + "</li>";
+        }
+      }
+
+      function renderAll(veilPulse) {
+        isMobileLayout = global.innerWidth <= 920;
+        renderEditorialChrome();
+        renderControls();
+        renderCompass(Boolean(veilPulse));
+        renderMargin();
+        renderColophon();
+        if (state.mobileSheetOpen && state.pinnedId) {
+          var cand = getCandidateById(state.pinnedId);
+          if (cand) {
+            el.mobileSheetBody.innerHTML = buildSpecimenHtml(cand, true, true);
+          }
+        }
+      }
+
+      /* --------------------------------------------------------------------
+       * Event Wiring
+       * -------------------------------------------------------------------- */
+      function setLang(nextLang, broadcast) {
+        var norm = nextLang === "en" ? "en" : "fr";
+        if (state.lang === norm) return;
+        state.lang = norm;
+        try {
+          if (global.sessionStorage) global.sessionStorage.setItem("fe_lang", norm);
+        } catch (_) {}
+        closeAllPopovers();
+        renderAll(false);
+        if (broadcast) {
+          global.dispatchEvent(new CustomEvent("fe:langchange", { detail: { lang: norm } }));
+        }
+      }
+
+      // Inline FR / EN toggle in folio header
+      var langBtns = doc.querySelectorAll(".lang-btn");
+      for (var lb = 0; lb < langBtns.length; lb++) {
+        langBtns[lb].addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang"), true);
+        });
+      }
+
+      // Sync with shared switcher-v2.js
+      global.addEventListener("fe:langchange", function (ev) {
+        var next = ev && ev.detail && ev.detail.lang;
+        if (next === "fr" || next === "en") {
+          setLang(next, false);
+        }
+      });
+
+      // Timeline scrubber
+      el.timelineSlider.addEventListener("input", function () {
+        state.timelineIndex = Number(this.value) || 0;
+        renderControls();
+        renderCompass(false);
+        renderMargin();
+        if (state.mobileSheetOpen && state.pinnedId) {
+          var cand = getCandidateById(state.pinnedId);
+          if (cand) el.mobileSheetBody.innerHTML = buildSpecimenHtml(cand, true, true);
+        }
+      });
+
+      // Inline filter strip triggers
+      [
+        { btn: el.triggerDomain, kind: "domain" },
+        { btn: el.triggerSource, kind: "source" },
+        { btn: el.triggerClaimType, kind: "claimType" }
+      ].forEach(function (pair) {
+        pair.btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openFilterPopover(pair.kind, pair.btn);
+        });
+      });
+
+      el.triggerArchived.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        closeAllPopovers();
+        state.showArchived = !state.showArchived;
+        renderControls();
+        renderCompass(false);
+        renderMargin();
+      });
+
+      el.btnReset.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        closeAllPopovers();
+        state.domain = "all";
+        state.source = "all";
+        state.claimType = "all";
+        state.timelineIndex = 4;
+        state.showArchived = false;
+        renderControls();
+        renderCompass(false);
+        renderMargin();
+      });
+
+      // Filter popover selection
+      el.filterPopover.addEventListener("click", function (ev) {
+        var opt = ev.target.closest(".popover-option");
+        if (!opt) return;
+        ev.stopPropagation();
+        var kind = opt.getAttribute("data-pop-kind");
+        var val = opt.getAttribute("data-pop-value");
+        if (kind && val) {
+          state[kind] = val;
+          closeFilterPopover();
+          renderControls();
+          renderCompass(false);
+          renderMargin();
+          if (state.mobileSheetOpen && state.pinnedId) {
+            var cand = getCandidateById(state.pinnedId);
+            if (cand) el.mobileSheetBody.innerHTML = buildSpecimenHtml(cand, true, true);
+          }
+        }
+      });
+
+      // Axis-end labels: hover (desktop) & click (desktop/mobile) reveal marginalia definition
+      var axisButtons = [el.axisYMax, el.axisYMin, el.axisXMin, el.axisXMax];
+      var axisHoverTimer = null;
+      axisButtons.forEach(function (btn) {
+        var axisKey = btn.getAttribute("data-axis");
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (state.openAxis === axisKey && state.axisPinned && state.axisTriggerId === btn.id) {
+            closeAxisPopover();
+          } else {
+            openAxisPopover(axisKey, btn, true);
+          }
+        });
+        btn.addEventListener("pointerenter", function (ev) {
+          if (ev.pointerType === "touch") return;
+          if (state.axisPinned) return;
+          global.clearTimeout(axisHoverTimer);
+          openAxisPopover(axisKey, btn, false);
+        });
+        btn.addEventListener("pointerleave", function (ev) {
+          if (ev.pointerType === "touch") return;
+          if (state.axisPinned) return;
+          axisHoverTimer = global.setTimeout(function () {
+            if (!state.axisPinned && !el.axisPopover.matches(":hover")) {
+              closeAxisPopover();
+            }
+          }, 140);
+        });
+      });
+
+      el.axisPopover.addEventListener("pointerleave", function () {
+        if (!state.axisPinned) {
+          closeAxisPopover();
+        }
+      });
+
+      // Delegate Mode Masqué & Close clicks inside Tufte margin and Mobile bottom sheet
+      function handlePanelAction(ev) {
+        var actEl = ev.target.closest("[data-action]");
+        if (!actEl) return;
+        var action = actEl.getAttribute("data-action");
+        if (action === "toggle-mask") {
+          ev.stopPropagation();
+          toggleMasked();
+        } else if (action === "close-exhibit") {
+          ev.stopPropagation();
+          if (state.mobileSheetOpen) {
+            closeMobileSheet();
+          } else {
+            state.pinnedId = null;
+            renderActiveHalo();
+            renderMargin();
+          }
+        }
+      }
+
+      el.marginStage.addEventListener("click", handlePanelAction);
+      el.mobileSheetBody.addEventListener("click", handlePanelAction);
+      el.sheetBackdrop.addEventListener("click", closeMobileSheet);
+
+      // Click outside popovers / unpin on blank canvas click
+      doc.addEventListener("click", function (ev) {
+        if (!el.filterPopover.contains(ev.target)) {
+          closeFilterPopover();
+        }
+        if (!el.axisPopover.contains(ev.target) && !ev.target.closest(".axis-pole")) {
+          closeAxisPopover();
+        }
+      });
+
+      el.compassSvg.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".cand-node") && state.pinnedId && !isMobileLayout) {
+          state.pinnedId = null;
+          renderActiveHalo();
+          renderMargin();
+        }
+      });
+
+      doc.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") {
+          closeAllPopovers();
+          if (state.mobileSheetOpen) {
+            closeMobileSheet();
+          } else if (state.pinnedId) {
+            state.pinnedId = null;
+            renderActiveHalo();
+            renderMargin();
+          }
+        }
+      });
+
+      // Responsive resize handler (debounced)
+      var resizeTimer = null;
+      global.addEventListener("resize", function () {
+        global.clearTimeout(resizeTimer);
+        resizeTimer = global.setTimeout(function () {
+          closeAllPopovers();
+          var wasMobile = isMobileLayout;
+          isMobileLayout = global.innerWidth <= 920;
+          if (wasMobile && !isMobileLayout && state.mobileSheetOpen) {
+            var keepId = state.pinnedId;
+            closeMobileSheet();
+            state.pinnedId = keepId;
+          }
+          renderCompass(false);
+          renderMargin();
+        }, 90);
+      });
+
+      /* --------------------------------------------------------------------
+       * Initial Mount
+       * -------------------------------------------------------------------- */
+      renderAll(false);
+    })(window, document);
+  </script>
+</body>
+</html>

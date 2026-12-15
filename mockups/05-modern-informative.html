@@ -1,0 +1,3767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>France 2027 — Bas les masques · Direction 05 (Modern Informative)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='16' y1='7' x2='16' y2='25' stroke='%23fff' stroke-width='1.5' opacity='.6'/%3E%3Cline x1='7' y1='16' x2='25' y2='16' stroke='%23fff' stroke-width='1.5' opacity='.6'/%3E%3Ccircle cx='20' cy='12' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #EFF6FF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+
+      --mask-primary: #4338CA;
+      --mask-hover: #3730A3;
+      --mask-soft: #EEF2FF;
+      --mask-border: #C7D2FE;
+
+      --tier5-fg: #047857; --tier5-bg: #ECFDF5; --tier5-bd: #A7F3D0; --tier5-bar: #10B981;
+      --tier4-fg: #0F766E; --tier4-bg: #F0FDFA; --tier4-bd: #99F6E4; --tier4-bar: #14B8A6;
+      --tier3-fg: #B45309; --tier3-bg: #FFFBEB; --tier3-bd: #FDE68A; --tier3-bar: #F59E0B;
+      --tier2-fg: #C2410C; --tier2-bg: #FFF7ED; --tier2-bd: #FED7AA; --tier2-bar: #F97316;
+      --tier1-fg: #B91C1C; --tier1-bg: #FEF2F2; --tier1-bd: #FECACA; --tier1-bar: #EF4444;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -8px rgba(15, 23, 42, 0.07);
+      --shadow-float: 0 6px 16px -4px rgba(15, 23, 42, 0.09), 0 22px 44px -12px rgba(15, 23, 42, 0.16);
+
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding-top: var(--fe-switcher-height, 42px);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(ellipse 85% 320px at 50% 0%, rgba(37, 99, 235, 0.055), transparent 72%);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.is-masked {
+      background-image: radial-gradient(ellipse 85% 340px at 50% 0%, rgba(67, 56, 202, 0.075), transparent 72%);
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 20px 32px;
+    }
+
+    /* ============ HERO BAR ============ */
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 360px;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: background 240ms ease, box-shadow 240ms ease;
+    }
+
+    body.is-masked .brand-emblem {
+      background: linear-gradient(135deg, #4F46E5 0%, #312E81 100%);
+      box-shadow: 0 4px 14px rgba(67, 56, 202, 0.3);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.18;
+    }
+
+    .proto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .proto-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F59E0B;
+      flex-shrink: 0;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Prominent Mode Masque Pill Button */
+    .mask-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1.5px solid var(--mask-border);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mask-toggle-btn:hover {
+      border-color: var(--mask-primary);
+      background: var(--mask-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(67, 56, 202, 0.18);
+    }
+
+    .mask-toggle-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--mask-soft);
+      color: var(--mask-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .mask-toggle-state {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .mask-toggle-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #4338CA 0%, #312E81 100%);
+      border-color: #3730A3;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -4px rgba(67, 56, 202, 0.42);
+    }
+
+    .mask-toggle-btn[aria-pressed="true"]:hover {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+      transform: translateY(-1px);
+    }
+
+    .mask-toggle-btn[aria-pressed="true"] .mask-toggle-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .mask-toggle-btn[aria-pressed="true"] .mask-toggle-state {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Language Pill Switch */
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      transition: all 150ms ease;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ============ MODE MASQUE BANNER ============ */
+    .mask-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 16px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(95deg, #EEF2FF 0%, #EFF6FF 100%);
+      border: 1px solid var(--mask-border);
+      box-shadow: 0 4px 14px -6px rgba(67, 56, 202, 0.15);
+      animation: bannerSlide 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mask-banner.visible {
+      display: flex;
+    }
+
+    @keyframes bannerSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mask-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mask-banner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--mask-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mask-banner-text {
+      min-width: 0;
+    }
+
+    .mask-banner-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1E1B4B;
+      line-height: 1.3;
+    }
+
+    .mask-banner-desc {
+      font-size: 12.5px;
+      color: #4338CA;
+      line-height: 1.35;
+    }
+
+    .unmask-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--mask-primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+      transition: all 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .unmask-cta-btn:hover {
+      background: var(--mask-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ============ 3-ICON HOW-TO-READ STRIP ============ */
+    .guide-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      flex-wrap: wrap;
+    }
+
+    .guide-items {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .guide-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .guide-item strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .guide-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guide-icon-size { background: #EFF6FF; color: #2563EB; }
+    .guide-icon-ring { background: #F5F3FF; color: #7C3AED; }
+    .guide-icon-veracity { background: #ECFDF5; color: #059669; }
+
+    .micro-guide-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ============ FILTER BAR CARD ============ */
+    .filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row + .filter-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .domain-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2.5px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 8.5px;
+      border-radius: var(--radius-pill);
+      line-height: 1.2;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Timeline Control */
+    .timeline-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px 4px 6px;
+    }
+
+    .play-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: all 140ms ease;
+    }
+
+    .play-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .timeline-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 78px;
+      height: 5px;
+      border-radius: 99px;
+      background: #CBD5E1;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .timeline-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+      transition: transform 120ms ease;
+    }
+
+    .timeline-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .timeline-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+
+    .wave-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Switch Toggle (Show Archived) */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 3px 6px;
+      border-radius: var(--radius-pill);
+      transition: color 140ms ease;
+    }
+
+    .switch-label:hover {
+      color: var(--ink-primary);
+    }
+
+    .switch-track {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      border-radius: 99px;
+      background: #CBD5E1;
+      border: 0;
+      padding: 0;
+      transition: background 180ms ease;
+      flex-shrink: 0;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch-track[aria-checked="true"] {
+      background: var(--accent);
+    }
+
+    .switch-track[aria-checked="true"]::after {
+      transform: translateX(14px);
+    }
+
+    .archived-count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .reset-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .reset-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .reset-btn.visible {
+      display: inline-flex;
+    }
+
+    /* ============ COMPASS CARD ============ */
+    .compass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 12px 18px 13px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .compass-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .slice-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+
+    body.is-masked .status-live-dot {
+      background: var(--mask-primary);
+    }
+
+    .tether-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Compass Layout Grid (Axis Pills outside SVG so zero overlap!) */
+    .compass-stage {
+      display: grid;
+      grid-template-columns: minmax(150px, 195px) minmax(0, 1fr) minmax(150px, 195px);
+      grid-template-rows: auto auto auto;
+      grid-template-areas:
+        ". axis-top ."
+        "axis-left svg-wrap axis-right"
+        ". axis-bottom .";
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .axis-slot-top { grid-area: axis-top; display: flex; justify-content: center; }
+    .axis-slot-bottom { grid-area: axis-bottom; display: flex; justify-content: center; }
+    .axis-slot-left { grid-area: axis-left; display: flex; justify-content: flex-end; }
+    .axis-slot-right { grid-area: axis-right; display: flex; justify-content: flex-start; }
+
+    .axis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px 6px 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: all 150ms ease;
+      max-width: 100%;
+    }
+
+    .axis-slot-left .axis-pill {
+      text-align: right;
+    }
+
+    .axis-slot-right .axis-pill {
+      text-align: left;
+    }
+
+    .axis-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .axis-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .axis-pill-text {
+      min-width: 0;
+    }
+
+    .axis-info-btn {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: all 140ms ease;
+    }
+
+    .axis-info-btn:hover,
+    .axis-info-btn[aria-expanded="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .svg-wrap {
+      grid-area: svg-wrap;
+      width: 100%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    #compass-svg {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+      user-select: none;
+      overflow: visible;
+    }
+
+    /* SVG Interactive Styling */
+    .candidate-node {
+      cursor: pointer;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      outline: none;
+    }
+
+    .candidate-node .node-inner {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .candidate-node:hover .node-inner,
+    .candidate-node:focus-visible .node-inner,
+    .candidate-node.is-active .node-inner {
+      transform: scale(1.09);
+    }
+
+    .candidate-node .hover-halo {
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .candidate-node:hover .hover-halo,
+    .candidate-node:focus-visible .hover-halo,
+    .candidate-node.is-active .hover-halo {
+      opacity: 1;
+    }
+
+    #compass-svg.has-hover .candidate-node:not(.is-hovered) {
+      opacity: 0.74;
+    }
+
+    .candidate-node.is-archived {
+      opacity: 0.84;
+    }
+
+    .candidate-node.is-archived:hover,
+    .candidate-node.is-archived.is-hovered {
+      opacity: 1;
+    }
+
+    .tether-group {
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    .tether-line {
+      transition: stroke 160ms ease, stroke-width 160ms ease, opacity 160ms ease;
+    }
+
+    .tether-group.is-highlighted .tether-line {
+      stroke-width: 2;
+      opacity: 1;
+    }
+
+    @keyframes unmaskReveal {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .candidate-node.just-unmasked .node-inner {
+      animation: unmaskReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    /* ============ AXIS DEFINITION POPOVER ============ */
+    .axis-popover {
+      position: fixed;
+      z-index: 950;
+      width: 310px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 14px 15px;
+      display: none;
+      animation: popFade 160ms ease;
+    }
+
+    .axis-popover.open {
+      display: block;
+    }
+
+    @keyframes popFade {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .axis-popover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .axis-popover-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .icon-close-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .icon-close-btn:hover {
+      background: #E2E8F0;
+      color: var(--ink-primary);
+    }
+
+    .axis-popover-poles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .axis-popover-body {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* ============ HOVER TOOLTIP CARD (DESKTOP) + BOTTOM SHEET (MOBILE) ============ */
+    .tooltip-card {
+      position: fixed;
+      z-index: 900;
+      width: 342px;
+      max-width: calc(100vw - 24px);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 14px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px) scale(0.99);
+      transition: opacity 100ms ease, transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+
+    .tooltip-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+    }
+
+    .tooltip-card.mobile-sheet {
+      pointer-events: auto;
+      left: 12px !important;
+      right: 12px !important;
+      top: auto !important;
+      bottom: 12px !important;
+      width: auto;
+      max-width: none;
+      border-radius: 18px;
+      box-shadow: 0 -4px 28px rgba(15, 23, 42, 0.16), 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    .tt-mobile-close {
+      display: none;
+    }
+
+    .tooltip-card.mobile-sheet .tt-mobile-close {
+      display: inline-flex;
+    }
+
+    .tt-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .tt-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      border: 2.5px solid var(--accent);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tt-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tt-id-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tt-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tt-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .tt-party {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .status-active { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .status-below_threshold { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .status-withdrawn { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    /* Veracity Box inside Tooltip */
+    .tt-veracity-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      margin-bottom: 9px;
+    }
+
+    .tt-veracity-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tt-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tier-5 { color: var(--tier5-fg); background: var(--tier5-bg); border-color: var(--tier5-bd); }
+    .tier-4 { color: var(--tier4-fg); background: var(--tier4-bg); border-color: var(--tier4-bd); }
+    .tier-3 { color: var(--tier3-fg); background: var(--tier3-bg); border-color: var(--tier3-bd); }
+    .tier-2 { color: var(--tier2-fg); background: var(--tier2-bg); border-color: var(--tier2-bd); }
+    .tier-1 { color: var(--tier1-fg); background: var(--tier1-bg); border-color: var(--tier1-bd); }
+
+    .tt-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tt-score-big {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .tt-claim-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 260ms ease;
+    }
+
+    .consensus-bar {
+      display: flex;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      overflow: hidden;
+      gap: 1.5px;
+      margin-bottom: 5px;
+    }
+
+    .c-seg-high { background: #10B981; }
+    .c-seg-mod { background: #3B82F6; }
+    .c-seg-cont { background: #F59E0B; }
+    .c-seg-insuff { background: #CBD5E1; }
+
+    .consensus-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      flex-wrap: wrap;
+    }
+
+    .c-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    /* Polling + Coordinates Grid */
+    .tt-metrics-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tt-metric-cell {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      min-width: 0;
+    }
+
+    .tt-metric-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .tt-metric-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .tt-action-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 600;
+      width: 100%;
+      text-align: left;
+    }
+
+    /* ============ CLAIM INSPECTION DRAWER ============ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .claim-drawer {
+      position: fixed;
+      top: var(--fe-switcher-height, 42px);
+      right: 0;
+      bottom: 0;
+      z-index: 1010;
+      width: 450px;
+      max-width: 100vw;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 260ms;
+    }
+
+    .claim-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-canvas);
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-masked-nudge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--mask-soft);
+      border: 1px solid var(--mask-border);
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #312E81;
+    }
+
+    .drawer-unmask-mini {
+      border: 0;
+      background: var(--mask-primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .drawer-unmask-mini:hover {
+      background: var(--mask-hover);
+    }
+
+    .drawer-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .drawer-kpi {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .drawer-kpi-num {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .claim-card-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .claim-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .meta-tag-tier {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+
+    .prop-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    .prop-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .prop-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.48;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--border-strong);
+      padding: 6px 0 6px 12px;
+      margin: 0 0 14px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .citation-card {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .citation-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      word-break: break-word;
+    }
+
+    .citation-link:hover {
+      text-decoration: underline;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 11.5px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .drawer-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .drawer-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      transition: all 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* ============ LEGEND & 1977 LAW FOOTER CARD ============ */
+    .footer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 14px 18px;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
+      margin-bottom: 12px;
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--ink-muted);
+    }
+
+    .size-legend {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .size-sample {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .size-circle {
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+    }
+
+    .spectrum-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .spectrum-gradient {
+      width: 118px;
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #C5304F 0%, #DE6456 25%, #CE9634 50%, #44919C 67.5%, #2B6CB0 85%, #1E3A8A 100%);
+    }
+
+    .ring-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .ring-swatch-dashed {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px dashed #64748B;
+      display: inline-block;
+    }
+
+    .tether-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tether-swatch-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tether-swatch-line {
+      width: 12px;
+      border-top: 1.5px dashed #94A3B8;
+    }
+
+    .notices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .notice-block {
+      background: var(--bg-canvas);
+      border: 1px solid #EEF2F6;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .notice-heading {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-text {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    /* ============ TOAST FEEDBACK ============ */
+    .reveal-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 1050;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reveal-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1040px) {
+      .compass-stage {
+        grid-template-columns: minmax(125px, 160px) minmax(0, 1fr) minmax(125px, 160px);
+      }
+
+      .notices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-shell {
+        padding: 10px 12px 28px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .mask-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .unmask-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .guide-strip {
+        padding: 9px 12px;
+      }
+
+      .guide-items {
+        gap: 8px 14px;
+      }
+
+      .filter-card {
+        padding: 10px 12px;
+      }
+
+      .filter-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .filter-row + .filter-row {
+        gap: 10px;
+      }
+
+      .filter-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+
+      .segmented-group {
+        border-radius: 12px;
+        padding: 4px;
+        width: 100%;
+      }
+
+      .seg-btn {
+        border-radius: 8px;
+      }
+
+      .timeline-control {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .timeline-range {
+        flex: 1;
+        width: auto;
+      }
+
+      .compass-card {
+        padding: 12px 10px 14px;
+      }
+
+      .compass-stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+          "axis-top axis-top"
+          "svg-wrap svg-wrap"
+          "axis-left axis-right"
+          "axis-bottom axis-bottom";
+        gap: 8px;
+      }
+
+      .axis-slot-left {
+        justify-content: flex-start;
+      }
+
+      .axis-slot-right {
+        justify-content: flex-end;
+      }
+
+      .axis-slot-left .axis-pill {
+        text-align: left;
+      }
+
+      .axis-pill {
+        font-size: 11px;
+        padding: 5px 8px;
+        gap: 5px;
+      }
+
+      .claim-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 86vh;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 20px 20px 0 0;
+        transform: translateY(102%);
+      }
+
+      .claim-drawer.open {
+        transform: translateY(0);
+      }
+
+      .drawer-kpi-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body data-mockup-id="05" data-switcher-theme="light">
+  <div class="page-shell">
+    <!-- ============ HERO HEADER ============ -->
+    <header class="hero-bar">
+      <div class="hero-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="3" x2="12" y2="21" opacity="0.55"></line>
+            <line x1="3" y1="12" x2="21" y2="12" opacity="0.55"></line>
+            <circle cx="15" cy="9" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title" id="brand-title">France 2027 — Bas les masques</h1>
+            <span class="proto-badge" id="proto-badge">
+              <span class="proto-dot" aria-hidden="true"></span>
+              <span id="proto-badge-text">Données illustratives · Phase 0</span>
+            </span>
+          </div>
+          <p class="brand-subtitle" id="brand-subtitle">
+            Explorez les positions 2027 sur deux axes neutres et vérifiez chaque affirmation face à la recherche scientifique.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="mask-toggle-btn" id="mask-toggle-btn" aria-pressed="false">
+          <span class="mask-toggle-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 10c0-2.5 3-4 10-4s10 1.5 10 4c0 4.5-3 7-6.5 7-2 0-2.7-1.2-3.5-2.2-.8 1-1.5 2.2-3.5 2.2C5 17 2 14.5 2 10z"></path>
+              <circle cx="8.2" cy="11" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.8" cy="11" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <span id="mask-toggle-label">Mode Masqué</span>
+          <span class="mask-toggle-state" id="mask-toggle-state">OFF</span>
+        </button>
+
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="lang-fr" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MODE MASQUE BANNER ============ -->
+    <section class="mask-banner" id="mask-banner" aria-live="polite">
+      <div class="mask-banner-left">
+        <div class="mask-banner-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 10c0-2.5 3-4 10-4s10 1.5 10 4c0 4.5-3 7-6.5 7-2 0-2.7-1.2-3.5-2.2-.8 1-1.5 2.2-3.5 2.2C5 17 2 14.5 2 10z"></path>
+            <circle cx="8.2" cy="11" r="1.5" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.8" cy="11" r="1.5" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div class="mask-banner-text">
+          <div class="mask-banner-title" id="mask-banner-title">Mode Masqué actif — Évaluation scientifique à l'aveugle</div>
+          <div class="mask-banner-desc" id="mask-banner-desc">Portraits, noms et partis sont masqués (Candidat A à L) pour juger les positions et la véracité sans biais partisan.</div>
+        </div>
+      </div>
+      <button type="button" class="unmask-cta-btn" id="banner-unmask-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="banner-unmask-label">Bas les masques !</span>
+      </button>
+    </section>
+
+    <!-- ============ 3-ICON HOW TO READ STRIP ============ -->
+    <div class="guide-strip" aria-label="Guide de lecture">
+      <div class="guide-items">
+        <div class="guide-item">
+          <span class="guide-icon guide-icon-size" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+          </span>
+          <span id="guide-size"><strong>Taille</strong> = Sondages (%)</span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon guide-icon-ring" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M4 12h16" stroke-dasharray="2 2"></path>
+            </svg>
+          </span>
+          <span id="guide-ring"><strong>Anneau</strong> = Axe économique</span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon guide-icon-veracity" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </span>
+          <span id="guide-veracity"><strong>Survol</strong> = Véracité (%)</span>
+        </div>
+      </div>
+
+      <span class="micro-guide-pill" id="micro-guide-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="M12 5l7 7-7 7"></path>
+        </svg>
+        <span id="micro-guide-text">Survoler un portrait · Cliquer pour inspecter</span>
+      </span>
+    </div>
+
+    <!-- ============ CLEAN PILL FILTER BAR (5 LENSES) ============ -->
+    <section class="filter-card" aria-label="Filtres de la boussole">
+      <div class="filter-row">
+        <span class="filter-label" id="lbl-domain">Thème</span>
+        <div class="domain-pills" id="domain-pills" role="group" aria-label="Policy domain"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-source">Source</span>
+          <div class="segmented-group" id="source-tabs" role="group" aria-label="Claim source"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-claim-type">Type</span>
+          <div class="segmented-group" id="claim-type-tabs" role="group" aria-label="Claim type"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-timeline">Chronologie</span>
+          <div class="timeline-control">
+            <button type="button" class="play-btn" id="timeline-play-btn" title="Play timeline" aria-label="Play timeline">
+              <svg id="play-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
+            <input type="range" class="timeline-range" id="timeline-slider" min="0" max="4" step="1" value="4" aria-label="Campaign timeline wave" />
+            <span class="wave-badge" id="timeline-wave-badge">2027-Q1</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="switch-label" for="archived-switch">
+            <button type="button" class="switch-track" id="archived-switch" role="switch" aria-checked="false" aria-label="Show withdrawn or archived candidates"></button>
+            <span id="lbl-archived">Archivés</span>
+            <span class="archived-count-pill" id="archived-count-pill">+2</span>
+          </label>
+          <button type="button" class="reset-btn" id="reset-filters-btn">↺ <span id="lbl-reset">Réinitialiser</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE 2D CARTESIAN COMPASS CARD ============ -->
+    <main class="compass-card">
+      <div class="compass-meta-bar">
+        <div class="slice-status-pill">
+          <span class="status-live-dot" aria-hidden="true"></span>
+          <span id="slice-status-text">10 candidats actifs · Tous thèmes · 2027-Q1</span>
+        </div>
+        <div class="tether-hint" id="tether-hint">
+          <span class="tether-swatch" aria-hidden="true">
+            <span class="tether-swatch-dot"></span>
+            <span class="tether-swatch-line"></span>
+          </span>
+          <span id="tether-hint-text">Point d'ancrage = coordonnée exacte en cas de proximité</span>
+        </div>
+      </div>
+
+      <div class="compass-stage">
+        <!-- Y+ Neutral Axis Pole -->
+        <div class="axis-slot-top">
+          <div class="axis-pill">
+            <span class="axis-arrow" aria-hidden="true">↑</span>
+            <span class="axis-pill-text" id="axis-y-max">Libéralisme culturel & autonomie</span>
+            <button type="button" class="axis-info-btn" data-axis="y" aria-expanded="false" aria-label="Explication axe culturel">?</button>
+          </div>
+        </div>
+
+        <!-- X- Neutral Axis Pole -->
+        <div class="axis-slot-left">
+          <div class="axis-pill">
+            <span class="axis-arrow" aria-hidden="true">←</span>
+            <span class="axis-pill-text" id="axis-x-min">Interventionnisme & redistribution</span>
+            <button type="button" class="axis-info-btn" data-axis="x" aria-expanded="false" aria-label="Explication axe économique">?</button>
+          </div>
+        </div>
+
+        <!-- Cartesian SVG Plane -->
+        <div class="svg-wrap">
+          <svg id="compass-svg" viewBox="0 0 700 430" role="img" aria-label="Boussole politique interactive France 2027">
+            <defs>
+              <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.13" />
+              </filter>
+              <filter id="node-shadow-hover" x="-35%" y="-35%" width="170%" height="170%">
+                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1E3A8A" flood-opacity="0.22" />
+              </filter>
+              <linearGradient id="x-spectrum-strip" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#C5304F" />
+                <stop offset="25%" stop-color="#DE6456" />
+                <stop offset="50%" stop-color="#CE9634" />
+                <stop offset="67.5%" stop-color="#44919C" />
+                <stop offset="85%" stop-color="#2B6CB0" />
+                <stop offset="100%" stop-color="#1E3A8A" />
+              </linearGradient>
+              <g id="portrait-clip-defs"></g>
+            </defs>
+
+            <!-- Soft Plane Frame -->
+            <rect x="18" y="10" width="664" height="410" rx="18" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1.2" />
+
+            <!-- Gridlines Layer -->
+            <g id="grid-layer"></g>
+
+            <!-- Subtle Economic Spectrum Accent Hairline along Bottom Inner Edge -->
+            <rect x="64" y="410" width="572" height="3" rx="1.5" fill="url(#x-spectrum-strip)" opacity="0.5" />
+
+            <!-- Collision Tethers & Anchor Dots Layer -->
+            <g id="tethers-layer"></g>
+
+            <!-- Candidate Portrait Nodes Layer -->
+            <g id="nodes-layer"></g>
+
+            <!-- Exact-Coordinate Anchor Dots Top Layer (never buried by adjacent circles) -->
+            <g id="anchors-top-layer" style="pointer-events: none;"></g>
+          </svg>
+        </div>
+
+        <!-- X+ Neutral Axis Pole -->
+        <div class="axis-slot-right">
+          <div class="axis-pill">
+            <span class="axis-pill-text" id="axis-x-max">Économie de marché & dérégulation</span>
+            <span class="axis-arrow" aria-hidden="true">→</span>
+            <button type="button" class="axis-info-btn" data-axis="x" aria-expanded="false" aria-label="Explication axe économique">?</button>
+          </div>
+        </div>
+
+        <!-- Y- Neutral Axis Pole -->
+        <div class="axis-slot-bottom">
+          <div class="axis-pill">
+            <span class="axis-arrow" aria-hidden="true">↓</span>
+            <span class="axis-pill-text" id="axis-y-min">Traditionalisme & autorité</span>
+            <button type="button" class="axis-info-btn" data-axis="y" aria-expanded="false" aria-label="Explication axe culturel">?</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ LEGEND & 1977 POLLING LAW FOOTER ============ -->
+    <footer class="footer-card">
+      <div class="legend-bar">
+        <div class="legend-group">
+          <span class="legend-title" id="leg-size-title">Sondages</span>
+          <div class="size-legend">
+            <span class="size-sample"><span class="size-circle" style="width: 11px; height: 11px;"></span>5%</span>
+            <span class="size-sample"><span class="size-circle" style="width: 16px; height: 16px;"></span>15%</span>
+            <span class="size-sample"><span class="size-circle" style="width: 22px; height: 22px;"></span>30%</span>
+          </div>
+        </div>
+
+        <div class="legend-group">
+          <span class="legend-title" id="leg-ring-title">Anneau (Axe X)</span>
+          <div class="spectrum-bar-wrap">
+            <span id="leg-spec-left">Intervention</span>
+            <span class="spectrum-gradient" aria-hidden="true"></span>
+            <span id="leg-spec-right">Marché</span>
+          </div>
+        </div>
+
+        <div class="legend-group">
+          <span class="ring-legend-item">
+            <span class="ring-swatch-dashed" aria-hidden="true"></span>
+            <span id="leg-archived">Pointillés = Archivé / Retiré</span>
+          </span>
+          <span class="ring-legend-item">
+            <span class="tether-swatch" aria-hidden="true">
+              <span class="tether-swatch-dot"></span>
+              <span class="tether-swatch-line"></span>
+            </span>
+            <span id="leg-anchor">Ancre = Coordonnée exacte</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="notices-grid">
+        <div class="notice-block">
+          <h2 class="notice-heading" id="notice-proto-title">Prototype Phase 0 — Données illustratives</h2>
+          <p class="notice-text" id="notice-proto-text">
+            Les positions, scores de véracité et intentions de vote affichés sont des données illustratives conçues pour valider l'interface avant l'ingestion certifiée de Phase 1.
+          </p>
+        </div>
+
+        <div class="notice-block">
+          <h2 class="notice-heading" id="notice-law-title">Transparence sondagière (Loi du 19 juillet 1977)</h2>
+          <p class="notice-text" id="notice-law-text">
+            Agrégation pondérée par récence d'instituts certifiés par la Commission des sondages (≥ 2 % sur ≥ 3 vagues / ≥ 2 instituts sur 90 jours), avec dates de terrain, tailles d'échantillon et marges d'erreur.
+          </p>
+        </div>
+
+        <div class="notice-block">
+          <h2 class="notice-heading" id="notice-method-title">Véracité pondérée par le consensus scientifique</h2>
+          <p class="notice-text" id="notice-method-text">
+            Moyenne pondérée par force de consensus (Élevé = 1,0 · Modéré = 0,6 · Contesté = 0,25 · Données insuffisantes exclues), évaluée à l'aveugle sur sources académiques et institutionnelles (Tiers 1–4).
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ AXIS DEFINITION POPOVER ============ -->
+  <div class="axis-popover" id="axis-popover" role="dialog" aria-modal="false">
+    <div class="axis-popover-head">
+      <h3 class="axis-popover-title" id="axis-pop-title"></h3>
+      <button type="button" class="icon-close-btn" id="axis-pop-close" aria-label="Close">×</button>
+    </div>
+    <div class="axis-popover-poles">
+      <span id="axis-pop-min"></span>
+      <span aria-hidden="true">↔</span>
+      <span id="axis-pop-max"></span>
+    </div>
+    <p class="axis-popover-body" id="axis-pop-def"></p>
+  </div>
+
+  <!-- ============ HOVER TOOLTIP / MOBILE BOTTOM SHEET ============ -->
+  <aside class="tooltip-card" id="tooltip-card" role="status" aria-live="polite" aria-hidden="true">
+    <div class="tt-head">
+      <div class="tt-avatar" id="tt-avatar-wrap">
+        <img id="tt-avatar-img" alt="" />
+      </div>
+      <div class="tt-id-block">
+        <div class="tt-name-row">
+          <span class="tt-name" id="tt-name"></span>
+          <span class="status-pill" id="tt-status"></span>
+        </div>
+        <div class="tt-party" id="tt-party"></div>
+      </div>
+      <button type="button" class="icon-close-btn tt-mobile-close" id="tt-mobile-close" aria-label="Close">×</button>
+    </div>
+
+    <div class="tt-veracity-box">
+      <div class="tt-veracity-top">
+        <span class="tt-section-label" id="tt-veracity-lbl">Véracité scientifique</span>
+        <span class="tier-pill" id="tt-tier-pill"></span>
+      </div>
+      <div class="tt-score-row">
+        <span class="tt-score-big" id="tt-veracity-pct">—</span>
+        <span class="tt-claim-count" id="tt-claim-count">—</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="tt-progress-fill" style="width: 0%;"></div>
+      </div>
+      <div class="consensus-bar" id="tt-consensus-bar"></div>
+      <div class="consensus-legend" id="tt-consensus-legend"></div>
+    </div>
+
+    <div class="tt-metrics-grid">
+      <div class="tt-metric-cell">
+        <div class="tt-section-label" id="tt-poll-lbl">Sondages</div>
+        <div class="tt-metric-val" id="tt-poll-val">—</div>
+        <div class="tt-metric-sub" id="tt-poll-note"></div>
+      </div>
+      <div class="tt-metric-cell">
+        <div class="tt-section-label" id="tt-coords-lbl">Coordonnées</div>
+        <div class="tt-metric-val" id="tt-coords-val">—</div>
+        <div class="tt-metric-sub" id="tt-coords-sub">X (Éco) · Y (Cult)</div>
+      </div>
+    </div>
+
+    <button type="button" class="tt-action-hint" id="tt-inspect-btn">
+      <span id="tt-action-text">Cliquer pour inspecter un exemple d'affirmation</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </aside>
+
+  <!-- ============ SAMPLE CLAIM INSPECTION DRAWER ============ -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="claim-drawer" id="claim-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-cand-name">
+    <div class="drawer-header">
+      <div class="tt-head" style="margin-bottom: 0; flex: 1; min-width: 0;">
+        <div class="tt-avatar" id="drawer-avatar-wrap">
+          <img id="drawer-avatar-img" alt="" />
+        </div>
+        <div class="tt-id-block">
+          <div class="tt-name-row">
+            <span class="tt-name" id="drawer-cand-name"></span>
+            <span class="status-pill" id="drawer-cand-status"></span>
+          </div>
+          <div class="tt-party" id="drawer-cand-party"></div>
+        </div>
+      </div>
+      <button type="button" class="icon-close-btn" id="drawer-close-btn" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-masked-nudge" id="drawer-masked-nudge" style="display: none;">
+        <span id="drawer-masked-nudge-text">Évaluation à l'aveugle active. Prêt à découvrir qui a formulé cette affirmation ?</span>
+        <button type="button" class="drawer-unmask-mini" id="drawer-unmask-btn">Bas les masques !</button>
+      </div>
+
+      <div class="drawer-kpi-row">
+        <div class="drawer-kpi">
+          <div class="tt-section-label" id="dr-kpi-ver-lbl">Véracité</div>
+          <div class="drawer-kpi-num" id="dr-kpi-ver">—</div>
+        </div>
+        <div class="drawer-kpi">
+          <div class="tt-section-label" id="dr-kpi-poll-lbl">Sondages</div>
+          <div class="drawer-kpi-num" id="dr-kpi-poll">—</div>
+        </div>
+        <div class="drawer-kpi">
+          <div class="tt-section-label" id="dr-kpi-coord-lbl">Position</div>
+          <div class="drawer-kpi-num" id="dr-kpi-coord" style="font-size: 13.5px; padding-top: 3px;">—</div>
+        </div>
+      </div>
+
+      <div class="claim-card-section">
+        <div class="tt-section-label" id="dr-sample-title" style="margin-bottom: 8px;">Exemple d'affirmation évaluée</div>
+        <div class="claim-tags" id="dr-claim-tags"></div>
+
+        <div class="prop-box">
+          <div class="prop-box-label" id="dr-prop-lbl">Proposition neutre évaluée à l'aveugle</div>
+          <p class="prop-text" id="dr-prop-text"></p>
+        </div>
+
+        <blockquote class="quote-box" id="dr-quote-text"></blockquote>
+
+        <div class="verdict-row">
+          <span class="tt-section-label" id="dr-verdict-lbl">Score d'étayage empirique</span>
+          <span class="tier-pill" id="dr-claim-tier-pill"></span>
+        </div>
+        <div class="tt-score-row" style="margin-bottom: 6px;">
+          <span class="tt-score-big" id="dr-claim-score" style="font-size: 20px;">—</span>
+          <span class="meta-tag" id="dr-claim-consensus"></span>
+        </div>
+        <div class="progress-track" style="margin-bottom: 0;">
+          <div class="progress-fill" id="dr-claim-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="citation-card">
+          <div class="tt-section-label" id="dr-cite-lbl">Source scientifique / institutionnelle</div>
+          <a class="citation-link" id="dr-cite-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <div class="yt-pill" id="dr-yt-pill" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <span class="drawer-note" id="dr-poll-law-note"></span>
+      <button type="button" class="btn-secondary" id="drawer-done-btn">Fermer</button>
+    </div>
+  </aside>
+
+  <!-- ============ REVEAL TOAST ============ -->
+  <div class="reveal-toast" id="reveal-toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ SHARED SCRIPTS (FROZEN CONTRACT) ============ -->
+  <script src="./shared/data.js"></script>
+  <script src="./shared/portraits.js"></script>
+  <script src="./shared/engine.js"></script>
+  <script src="./shared/switcher.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (!window.FE_DATA || !window.FE_PORTRAITS || !window.FE_ENGINE) {
+        console.error("Missing required shared modules (FE_DATA, FE_PORTRAITS, FE_ENGINE).");
+        return;
+      }
+
+      const DATA = window.FE_DATA;
+      const PORTRAITS = window.FE_PORTRAITS;
+      const ENGINE = window.FE_ENGINE;
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const SVG_W = 700;
+      const SVG_H = 430;
+      const PLOT = { left: 56, right: 644, top: 38, bottom: 388 };
+      const PLOT_W = PLOT.right - PLOT.left;
+      const PLOT_H = PLOT.bottom - PLOT.top;
+
+      // Localized copy specific to Direction 05 (supplements FE_DATA.ui cleanly)
+      const COPY = {
+        fr: {
+          subtitle: "Explorez les positions 2027 sur deux axes neutres et vérifiez chaque affirmation face à la recherche scientifique.",
+          protoBadge: "Données illustratives · Phase 0",
+          maskBtnOff: "Mode Masqué",
+          maskBtnOn: "Bas les masques !",
+          maskBannerTitle: "Mode Masqué actif — Évaluation scientifique à l'aveugle",
+          maskBannerDesc: "Portraits, noms et partis sont masqués (Candidat A à L) pour juger les positions et la véracité sans biais partisan.",
+          unmaskCta: "Bas les masques !",
+          guideSize: "<strong>Taille</strong> = Sondages (%)",
+          guideRing: "<strong>Anneau</strong> = Axe économique",
+          guideVeracity: "<strong>Survol</strong> = Véracité (%)",
+          microDesktop: "Survoler un portrait · Cliquer pour inspecter",
+          microMobile: "Toucher un portrait pour inspecter",
+          domain: "Thème",
+          source: "Source",
+          claimType: "Type",
+          timeline: "Chronologie",
+          archived: "Archivés",
+          reset: "Réinitialiser",
+          tetherHint: "Point d'ancrage = coordonnée exacte en cas de proximité",
+          activeCandidates: (n) => `${n} candidat${n > 1 ? "s" : ""} actif${n > 1 ? "s" : ""}`,
+          totalWithArchived: (n, arch) => `${n} candidats (dont ${arch} archivé${arch > 1 ? "s" : ""})`,
+          veracityLbl: "Véracité scientifique",
+          claimsN: (n) => `N = ${n} affirmations`,
+          pollLbl: "Sondages (pondérés)",
+          coordsLbl: "Coordonnées",
+          coordsSub: "X (Éco) · Y (Cult)",
+          clickHint: "Cliquer pour inspecter un exemple d'affirmation",
+          tapHint: "Inspecter un exemple d'affirmation",
+          maskedIdentity: "Identité masquée · Mode aveugle",
+          maskedPollNote: "Moyenne pondérée · Loi 1977 (identité masquée)",
+          statusMap: {
+            active: "Actif",
+            below_threshold: "Sous le seuil",
+            withdrawn: "Retiré",
+            non_qualified: "Non qualifié"
+          },
+          consensusShort: { high: "Élevé", moderate: "Modéré", contested: "Contesté", insufficient: "Insuff." },
+          consensusFull: {
+            high: "Consensus élevé",
+            moderate: "Consensus modéré",
+            contested: "Débat scientifique contesté",
+            insufficient: "Données insuffisantes"
+          },
+          drawerSampleTitle: "Exemple d'affirmation évaluée",
+          drawerPropLbl: "Proposition neutre évaluée à l'aveugle",
+          drawerVerdictLbl: "Score d'étayage empirique",
+          drawerCiteLbl: "Source scientifique / institutionnelle",
+          drawerMaskedNudge: "Évaluation à l'aveugle active. Prêt à découvrir qui a formulé cette affirmation ?",
+          drawerKpiVer: "Véracité",
+          drawerKpiPoll: "Sondages",
+          drawerKpiCoord: "Position",
+          close: "Fermer",
+          legSizeTitle: "Sondages",
+          legRingTitle: "Anneau (Axe X)",
+          legSpecLeft: "Intervention",
+          legSpecRight: "Marché",
+          legArchived: "Pointillés = Archivé / Retiré",
+          legAnchor: "Ancre = Coordonnée exacte",
+          noticeProtoTitle: "Prototype Phase 0 — Données illustratives",
+          noticeLawTitle: "Transparence sondagière (Loi du 19 juillet 1977)",
+          noticeMethodTitle: "Véracité pondérée par le consensus scientifique",
+          noticeMethodText: "Moyenne pondérée par force de consensus (Élevé = 1,0 · Modéré = 0,6 · Contesté = 0,25 · Données insuffisantes exclues), évaluée à l'aveugle sur sources Tiers 1–4.",
+          toastUnmasked: "Bas les masques ! Identités et portraits révélés.",
+          toastMasked: "Mode Masqué activé — évaluation à l'aveugle.",
+          ytLabel: (ts) => `Extrait vidéo horodaté · ${ts}`,
+          maskedQuoteNotice: "Citation originale masquée en Mode Masqué pour préserver l'anonymat ; évaluez la proposition neutre ci-dessus."
+        },
+        en: {
+          subtitle: "Compare 2027 candidates on two neutral axes and check every claim against peer-reviewed scientific evidence.",
+          protoBadge: "Phase-0 Illustrative Data",
+          maskBtnOff: "Masked Mode",
+          maskBtnOn: "Masks Off!",
+          maskBannerTitle: "Masked Mode Active — Blind Scientific Evaluation",
+          maskBannerDesc: "Portraits, names, and parties are hidden (Candidate A–L) so you can judge positions and veracity without partisan bias.",
+          unmaskCta: "Masks Off!",
+          guideSize: "<strong>Size</strong> = Polls (%)",
+          guideRing: "<strong>Ring</strong> = Economic Axis",
+          guideVeracity: "<strong>Hover</strong> = Veracity (%)",
+          microDesktop: "Hover a portrait · Click to inspect",
+          microMobile: "Tap a portrait to inspect",
+          domain: "Domain",
+          source: "Source",
+          claimType: "Type",
+          timeline: "Timeline",
+          archived: "Archived",
+          reset: "Reset",
+          tetherHint: "Anchor dot = exact coordinate when nodes cluster",
+          activeCandidates: (n) => `${n} active candidate${n > 1 ? "s" : ""}`,
+          totalWithArchived: (n, arch) => `${n} candidates (${arch} archived)`,
+          veracityLbl: "Scientific Veracity",
+          claimsN: (n) => `N = ${n} claims`,
+          pollLbl: "Polls (weighted)",
+          coordsLbl: "Coordinates",
+          coordsSub: "X (Econ) · Y (Cult)",
+          clickHint: "Click to inspect a sample verified claim",
+          tapHint: "Inspect sample verified claim",
+          maskedIdentity: "Identity hidden · Blind evaluation",
+          maskedPollNote: "Recency-weighted · 1977 Law (identity masked)",
+          statusMap: {
+            active: "Active",
+            below_threshold: "Below threshold",
+            withdrawn: "Withdrawn",
+            non_qualified: "Non-qualified"
+          },
+          consensusShort: { high: "High", moderate: "Mod.", contested: "Cont.", insufficient: "Insuff." },
+          consensusFull: {
+            high: "High consensus",
+            moderate: "Moderate consensus",
+            contested: "Contested literature",
+            insufficient: "Insufficient data"
+          },
+          drawerSampleTitle: "Sample Evaluated Claim",
+          drawerPropLbl: "Blind-evaluated neutral proposition",
+          drawerVerdictLbl: "Empirical support score",
+          drawerCiteLbl: "Scientific / institutional citation",
+          drawerMaskedNudge: "Blind evaluation is active. Ready to reveal who made this claim?",
+          drawerKpiVer: "Veracity",
+          drawerKpiPoll: "Polling",
+          drawerKpiCoord: "Position",
+          close: "Close",
+          legSizeTitle: "Polling %",
+          legRingTitle: "Ring (X-Axis)",
+          legSpecLeft: "Intervention",
+          legSpecRight: "Free Market",
+          legArchived: "Dashed = Archived / Withdrawn",
+          legAnchor: "Anchor = Exact coordinate",
+          noticeProtoTitle: "Phase-0 Prototype — Illustrative Data",
+          noticeLawTitle: "Polling Transparency (French Law of 19 July 1977)",
+          noticeMethodTitle: "Consensus-Weighted Scientific Veracity",
+          noticeMethodText: "Consensus-weighted mean across verifiable claims (High = 1.0 · Moderate = 0.6 · Contested = 0.25 · Insufficient excluded), evaluated blind on Tier 1–4 sources.",
+          toastUnmasked: "Masks off! Candidate portraits and identities revealed.",
+          toastMasked: "Masked Mode enabled — blind scientific evaluation.",
+          ytLabel: (ts) => `Timestamped video clip · ${ts}`,
+          maskedQuoteNotice: "Verbatim quote hidden in Masked Mode to preserve blindness; evaluate the neutral proposition above."
+        }
+      };
+
+      // Initial state synced with switcher / URL / sessionStorage
+      const state = Object.assign({}, ENGINE.defaultState());
+      (function detectInitialLang() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get("lang");
+          if (urlLang === "fr" || urlLang === "en") { state.lang = urlLang; return; }
+          const stored = sessionStorage.getItem("fe_lang") || sessionStorage.getItem("fe-lang");
+          if (stored === "fr" || stored === "en") { state.lang = stored; }
+        } catch (_) {}
+      })();
+
+      let computedList = [];
+      let positionedMap = new Map();
+      let hoveredId = null;
+      let selectedId = null;
+      let mobileTooltipId = null;
+      let playTimer = null;
+      let toastTimer = null;
+      let unmaskPulse = false;
+
+      // DOM refs
+      const els = {
+        brandTitle: document.getElementById("brand-title"),
+        brandSubtitle: document.getElementById("brand-subtitle"),
+        protoBadgeText: document.getElementById("proto-badge-text"),
+        maskToggleBtn: document.getElementById("mask-toggle-btn"),
+        maskToggleLabel: document.getElementById("mask-toggle-label"),
+        maskToggleState: document.getElementById("mask-toggle-state"),
+        maskBanner: document.getElementById("mask-banner"),
+        maskBannerTitle: document.getElementById("mask-banner-title"),
+        maskBannerDesc: document.getElementById("mask-banner-desc"),
+        bannerUnmaskBtn: document.getElementById("banner-unmask-btn"),
+        bannerUnmaskLabel: document.getElementById("banner-unmask-label"),
+        langFr: document.getElementById("lang-fr"),
+        langEn: document.getElementById("lang-en"),
+        guideSize: document.getElementById("guide-size"),
+        guideRing: document.getElementById("guide-ring"),
+        guideVeracity: document.getElementById("guide-veracity"),
+        microGuideText: document.getElementById("micro-guide-text"),
+        lblDomain: document.getElementById("lbl-domain"),
+        lblSource: document.getElementById("lbl-source"),
+        lblClaimType: document.getElementById("lbl-claim-type"),
+        lblTimeline: document.getElementById("lbl-timeline"),
+        lblArchived: document.getElementById("lbl-archived"),
+        lblReset: document.getElementById("lbl-reset"),
+        domainPills: document.getElementById("domain-pills"),
+        sourceTabs: document.getElementById("source-tabs"),
+        claimTypeTabs: document.getElementById("claim-type-tabs"),
+        timelinePlayBtn: document.getElementById("timeline-play-btn"),
+        playIcon: document.getElementById("play-icon"),
+        timelineSlider: document.getElementById("timeline-slider"),
+        timelineWaveBadge: document.getElementById("timeline-wave-badge"),
+        archivedSwitch: document.getElementById("archived-switch"),
+        archivedCountPill: document.getElementById("archived-count-pill"),
+        resetBtn: document.getElementById("reset-filters-btn"),
+        sliceStatusText: document.getElementById("slice-status-text"),
+        tetherHintText: document.getElementById("tether-hint-text"),
+        axisYMax: document.getElementById("axis-y-max"),
+        axisYMin: document.getElementById("axis-y-min"),
+        axisXMin: document.getElementById("axis-x-min"),
+        axisXMax: document.getElementById("axis-x-max"),
+        svg: document.getElementById("compass-svg"),
+        clipDefs: document.getElementById("portrait-clip-defs"),
+        gridLayer: document.getElementById("grid-layer"),
+        tethersLayer: document.getElementById("tethers-layer"),
+        nodesLayer: document.getElementById("nodes-layer"),
+        anchorsTopLayer: document.getElementById("anchors-top-layer"),
+        axisPopover: document.getElementById("axis-popover"),
+        axisPopTitle: document.getElementById("axis-pop-title"),
+        axisPopMin: document.getElementById("axis-pop-min"),
+        axisPopMax: document.getElementById("axis-pop-max"),
+        axisPopDef: document.getElementById("axis-pop-def"),
+        axisPopClose: document.getElementById("axis-pop-close"),
+        tooltip: document.getElementById("tooltip-card"),
+        ttAvatarWrap: document.getElementById("tt-avatar-wrap"),
+        ttAvatarImg: document.getElementById("tt-avatar-img"),
+        ttName: document.getElementById("tt-name"),
+        ttStatus: document.getElementById("tt-status"),
+        ttParty: document.getElementById("tt-party"),
+        ttMobileClose: document.getElementById("tt-mobile-close"),
+        ttVeracityLbl: document.getElementById("tt-veracity-lbl"),
+        ttTierPill: document.getElementById("tt-tier-pill"),
+        ttVeracityPct: document.getElementById("tt-veracity-pct"),
+        ttClaimCount: document.getElementById("tt-claim-count"),
+        ttProgressFill: document.getElementById("tt-progress-fill"),
+        ttConsensusBar: document.getElementById("tt-consensus-bar"),
+        ttConsensusLegend: document.getElementById("tt-consensus-legend"),
+        ttPollLbl: document.getElementById("tt-poll-lbl"),
+        ttPollVal: document.getElementById("tt-poll-val"),
+        ttPollNote: document.getElementById("tt-poll-note"),
+        ttCoordsLbl: document.getElementById("tt-coords-lbl"),
+        ttCoordsVal: document.getElementById("tt-coords-val"),
+        ttCoordsSub: document.getElementById("tt-coords-sub"),
+        ttInspectBtn: document.getElementById("tt-inspect-btn"),
+        ttActionText: document.getElementById("tt-action-text"),
+        drawerBackdrop: document.getElementById("drawer-backdrop"),
+        claimDrawer: document.getElementById("claim-drawer"),
+        drawerCloseBtn: document.getElementById("drawer-close-btn"),
+        drawerDoneBtn: document.getElementById("drawer-done-btn"),
+        drawerAvatarWrap: document.getElementById("drawer-avatar-wrap"),
+        drawerAvatarImg: document.getElementById("drawer-avatar-img"),
+        drawerCandName: document.getElementById("drawer-cand-name"),
+        drawerCandStatus: document.getElementById("drawer-cand-status"),
+        drawerCandParty: document.getElementById("drawer-cand-party"),
+        drawerMaskedNudge: document.getElementById("drawer-masked-nudge"),
+        drawerMaskedNudgeText: document.getElementById("drawer-masked-nudge-text"),
+        drawerUnmaskBtn: document.getElementById("drawer-unmask-btn"),
+        drKpiVerLbl: document.getElementById("dr-kpi-ver-lbl"),
+        drKpiVer: document.getElementById("dr-kpi-ver"),
+        drKpiPollLbl: document.getElementById("dr-kpi-poll-lbl"),
+        drKpiPoll: document.getElementById("dr-kpi-poll"),
+        drKpiCoordLbl: document.getElementById("dr-kpi-coord-lbl"),
+        drKpiCoord: document.getElementById("dr-kpi-coord"),
+        drSampleTitle: document.getElementById("dr-sample-title"),
+        drClaimTags: document.getElementById("dr-claim-tags"),
+        drPropLbl: document.getElementById("dr-prop-lbl"),
+        drPropText: document.getElementById("dr-prop-text"),
+        drQuoteText: document.getElementById("dr-quote-text"),
+        drVerdictLbl: document.getElementById("dr-verdict-lbl"),
+        drClaimTierPill: document.getElementById("dr-claim-tier-pill"),
+        drClaimScore: document.getElementById("dr-claim-score"),
+        drClaimConsensus: document.getElementById("dr-claim-consensus"),
+        drClaimBar: document.getElementById("dr-claim-bar"),
+        drCiteLbl: document.getElementById("dr-cite-lbl"),
+        drCiteLink: document.getElementById("dr-cite-link"),
+        drYtPill: document.getElementById("dr-yt-pill"),
+        drPollLawNote: document.getElementById("dr-poll-law-note"),
+        legSizeTitle: document.getElementById("leg-size-title"),
+        legRingTitle: document.getElementById("leg-ring-title"),
+        legSpecLeft: document.getElementById("leg-spec-left"),
+        legSpecRight: document.getElementById("leg-spec-right"),
+        legArchived: document.getElementById("leg-archived"),
+        legAnchor: document.getElementById("leg-anchor"),
+        noticeProtoTitle: document.getElementById("notice-proto-title"),
+        noticeProtoText: document.getElementById("notice-proto-text"),
+        noticeLawTitle: document.getElementById("notice-law-title"),
+        noticeLawText: document.getElementById("notice-law-text"),
+        noticeMethodTitle: document.getElementById("notice-method-title"),
+        noticeMethodText: document.getElementById("notice-method-text"),
+        revealToast: document.getElementById("reveal-toast")
+      };
+
+      function C() {
+        return COPY[state.lang] || COPY.fr;
+      }
+
+      function isMobileViewport() {
+        return window.matchMedia("(max-width: 768px)").matches;
+      }
+
+      function fmtSigned(val) {
+        const n = Number(val || 0);
+        return (n >= 0 ? "+" : "") + n.toFixed(2);
+      }
+
+      function fmtPoll(val) {
+        const n = Number(val || 0);
+        return state.lang === "fr" ? `${n.toFixed(1).replace(".", ",")} %` : `${n.toFixed(1)}%`;
+      }
+
+      function tierBarColor(level) {
+        const map = {
+          5: "var(--tier5-bar)",
+          4: "var(--tier4-bar)",
+          3: "var(--tier3-bar)",
+          2: "var(--tier2-bar)",
+          1: "var(--tier1-bar)"
+        };
+        return map[level] || "var(--tier3-bar)";
+      }
+
+      function scoreToTier(score) {
+        if (score >= 80) return { level: 5, labelFr: "Étayé par la recherche", labelEn: "Supported" };
+        if (score >= 60) return { level: 4, labelFr: "Plutôt étayé", labelEn: "Mostly Supported" };
+        if (score >= 40) return { level: 3, labelFr: "Mitigé / Nuancé", labelEn: "Mixed / Nuanced" };
+        if (score >= 20) return { level: 2, labelFr: "Plutôt contredit", labelEn: "Mostly Contradicted" };
+        return { level: 1, labelFr: "Contredit par les données", labelEn: "Contradicted" };
+      }
+
+      function displayMaskedName(cand) {
+        const letter = cand.maskedLetter || (cand.maskedCode ? cand.maskedCode.slice(-1) : "?");
+        return state.lang === "fr" ? `Candidat ${letter}` : `Candidate ${letter}`;
+      }
+
+      function getAvatarUri(cand) {
+        if (state.masked) {
+          return PORTRAITS.getMaskedDataUri(cand.maskedLetter || "A", "light");
+        }
+        return PORTRAITS.getPortraitDataUri(cand.id);
+      }
+
+      function showToast(msg) {
+        els.revealToast.textContent = msg;
+        els.revealToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.revealToast.classList.remove("show");
+        }, 2500);
+      }
+
+      function mapX(x) {
+        return PLOT.left + ((x + 1) / 2) * PLOT_W;
+      }
+
+      function mapY(y) {
+        return PLOT.bottom - ((y + 1) / 2) * PLOT_H;
+      }
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+        }
+        return el;
+      }
+
+      function buildStaticGrid() {
+        els.gridLayer.innerHTML = "";
+        const ticks = [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75];
+
+        ticks.forEach((v) => {
+          const isHalf = Math.abs(v) === 0.5;
+          const x = mapX(v);
+          const y = mapY(v);
+          const stroke = isHalf ? "#E2E8F0" : "#EEF2F6";
+          const dash = isHalf ? "" : "3 4";
+
+          const vLine = svgEl("line", {
+            x1: x, y1: PLOT.top, x2: x, y2: PLOT.bottom,
+            stroke, "stroke-width": 1
+          });
+          if (dash) vLine.setAttribute("stroke-dasharray", dash);
+          els.gridLayer.appendChild(vLine);
+
+          const hLine = svgEl("line", {
+            x1: PLOT.left, y1: y, x2: PLOT.right, y2: y,
+            stroke, "stroke-width": 1
+          });
+          if (dash) hLine.setAttribute("stroke-dasharray", dash);
+          els.gridLayer.appendChild(hLine);
+        });
+
+        // Outer subtle plot border
+        els.gridLayer.appendChild(svgEl("rect", {
+          x: PLOT.left, y: PLOT.top, width: PLOT_W, height: PLOT_H,
+          rx: 10, fill: "none", stroke: "#E2E8F0", "stroke-width": 1
+        }));
+
+        // Central 0-axes
+        const cx = mapX(0);
+        const cy = mapY(0);
+
+        els.gridLayer.appendChild(svgEl("line", {
+          x1: PLOT.left - 8, y1: cy, x2: PLOT.right + 8, y2: cy,
+          stroke: "#CBD5E1", "stroke-width": 1.6
+        }));
+        els.gridLayer.appendChild(svgEl("line", {
+          x1: cx, y1: PLOT.top - 8, x2: cx, y2: PLOT.bottom + 8,
+          stroke: "#CBD5E1", "stroke-width": 1.6
+        }));
+
+        // Subtle directional arrowheads on central axes
+        const arrows = [
+          `${PLOT.right + 11},${cy} ${PLOT.right + 4},${cy - 4} ${PLOT.right + 4},${cy + 4}`,
+          `${PLOT.left - 11},${cy} ${PLOT.left - 4},${cy - 4} ${PLOT.left - 4},${cy + 4}`,
+          `${cx},${PLOT.top - 11} ${cx - 4},${PLOT.top - 4} ${cx + 4},${PLOT.top - 4}`,
+          `${cx},${PLOT.bottom + 11} ${cx - 4},${PLOT.bottom + 4} ${cx + 4},${PLOT.bottom + 4}`
+        ];
+        arrows.forEach((pts) => {
+          els.gridLayer.appendChild(svgEl("polygon", { points: pts, fill: "#94A3B8" }));
+        });
+
+        // Numeric tabular tick labels (-1, -0.5, 0, +0.5, +1)
+        const numTicks = [-1, -0.5, 0.5, 1];
+        numTicks.forEach((v) => {
+          const x = mapX(v);
+          const lblX = svgEl("text", {
+            x, y: PLOT.bottom + 15,
+            "text-anchor": "middle",
+            fill: "#94A3B8",
+            "font-family": "var(--font-mono)",
+            "font-size": "10",
+            "font-weight": "500"
+          });
+          lblX.textContent = v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1);
+          els.gridLayer.appendChild(lblX);
+
+          const y = mapY(v);
+          const lblY = svgEl("text", {
+            x: PLOT.left - 10, y: y + 3.5,
+            "text-anchor": "end",
+            fill: "#94A3B8",
+            "font-family": "var(--font-mono)",
+            "font-size": "10",
+            "font-weight": "500"
+          });
+          lblY.textContent = v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1);
+          els.gridLayer.appendChild(lblY);
+        });
+
+        // Origin "0" badge
+        const orig = svgEl("text", {
+          x: cx + 6, y: cy + 13,
+          fill: "#94A3B8",
+          "font-family": "var(--font-mono)",
+          "font-size": "10",
+          "font-weight": "600"
+        });
+        orig.textContent = "0";
+        els.gridLayer.appendChild(orig);
+      }
+
+      function renderControls() {
+        const lang = state.lang;
+        const copy = C();
+
+        // Hero & Banner copy
+        els.brandTitle.textContent = lang === "fr" ? DATA.meta.brandFr : DATA.meta.brandEn;
+        els.brandSubtitle.textContent = copy.subtitle;
+        els.protoBadgeText.textContent = (lang === "fr" ? DATA.meta.illustrativeBadgeFr : DATA.meta.illustrativeBadgeEn) || copy.protoBadge;
+
+        document.documentElement.lang = lang;
+        els.langFr.classList.toggle("active", lang === "fr");
+        els.langEn.classList.toggle("active", lang === "en");
+
+        // Mode Masque button & banner
+        document.body.classList.toggle("is-masked", state.masked);
+        els.maskToggleBtn.setAttribute("aria-pressed", String(state.masked));
+        els.maskToggleLabel.textContent = state.masked ? copy.maskBtnOn : copy.maskBtnOff;
+        els.maskToggleState.textContent = state.masked ? "ON" : "OFF";
+        els.maskBanner.classList.toggle("visible", state.masked);
+        els.maskBannerTitle.textContent = copy.maskBannerTitle;
+        els.maskBannerDesc.textContent = copy.maskBannerDesc;
+        els.bannerUnmaskLabel.textContent = copy.unmaskCta;
+
+        // 3-icon strip
+        els.guideSize.innerHTML = copy.guideSize;
+        els.guideRing.innerHTML = copy.guideRing;
+        els.guideVeracity.innerHTML = copy.guideVeracity;
+        els.microGuideText.textContent = isMobileViewport() ? copy.microMobile : copy.microDesktop;
+
+        // Filter labels
+        els.lblDomain.textContent = copy.domain;
+        els.lblSource.textContent = copy.source;
+        els.lblClaimType.textContent = copy.claimType;
+        els.lblTimeline.textContent = copy.timeline;
+        els.lblArchived.textContent = copy.archived;
+        els.lblReset.textContent = copy.reset;
+        els.tetherHintText.textContent = copy.tetherHint;
+
+        // Domain pills
+        els.domainPills.innerHTML = "";
+        (DATA.domains || []).forEach((d) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (state.domain === d.id ? " active" : "");
+          btn.textContent = lang === "fr" ? d.labelFr : d.labelEn;
+          btn.setAttribute("aria-pressed", String(state.domain === d.id));
+          btn.addEventListener("click", () => {
+            state.domain = d.id;
+            renderAll();
+          });
+          els.domainPills.appendChild(btn);
+        });
+
+        // Claim Source tabs
+        els.sourceTabs.innerHTML = "";
+        (DATA.sources || []).forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn" + (state.source === s.id ? " active" : "");
+          btn.textContent = lang === "fr" ? s.labelFr : s.labelEn;
+          btn.setAttribute("aria-pressed", String(state.source === s.id));
+          btn.addEventListener("click", () => {
+            state.source = s.id;
+            renderAll();
+          });
+          els.sourceTabs.appendChild(btn);
+        });
+
+        // Claim Type tabs
+        els.claimTypeTabs.innerHTML = "";
+        (DATA.claimTypes || []).forEach((ct) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn" + (state.claimType === ct.id ? " active" : "");
+          btn.textContent = lang === "fr" ? ct.labelFr : ct.labelEn;
+          btn.setAttribute("aria-pressed", String(state.claimType === ct.id));
+          btn.addEventListener("click", () => {
+            state.claimType = ct.id;
+            renderAll();
+          });
+          els.claimTypeTabs.appendChild(btn);
+        });
+
+        // Timeline slider
+        const timelines = DATA.timelines || [];
+        els.timelineSlider.max = String(Math.max(0, timelines.length - 1));
+        els.timelineSlider.value = String(state.timelineIndex);
+        const activeWave = timelines[state.timelineIndex] || timelines[timelines.length - 1];
+        if (activeWave) {
+          const wLbl = lang === "fr" ? activeWave.labelFr : activeWave.labelEn;
+          els.timelineWaveBadge.textContent = activeWave.dateLabel || wLbl || activeWave.id;
+          els.timelineWaveBadge.title = wLbl || "";
+        }
+
+        // Archived switch & count
+        els.archivedSwitch.setAttribute("aria-checked", String(state.showArchived));
+        const totalArchived = (DATA.candidates || []).filter((c) => {
+          const tEntry = c.timelineData && c.timelineData[state.timelineIndex];
+          const st = (tEntry && tEntry.status) || c.status;
+          return st !== "active";
+        }).length;
+        els.archivedCountPill.textContent = `+${totalArchived}`;
+
+        // Reset button visibility
+        const def = ENGINE.defaultState();
+        const isDirty =
+          state.domain !== def.domain ||
+          state.source !== def.source ||
+          state.claimType !== def.claimType ||
+          state.timelineIndex !== def.timelineIndex ||
+          state.showArchived !== def.showArchived;
+        els.resetBtn.classList.toggle("visible", isDirty);
+
+        // Neutral Axis-End Labels (D21)
+        els.axisYMax.textContent = lang === "fr" ? DATA.axes.y.maxLabelFr : DATA.axes.y.maxLabelEn;
+        els.axisYMin.textContent = lang === "fr" ? DATA.axes.y.minLabelFr : DATA.axes.y.minLabelEn;
+        els.axisXMin.textContent = lang === "fr" ? DATA.axes.x.minLabelFr : DATA.axes.x.minLabelEn;
+        els.axisXMax.textContent = lang === "fr" ? DATA.axes.x.maxLabelFr : DATA.axes.x.maxLabelEn;
+
+        // Footer & Legend text
+        els.legSizeTitle.textContent = copy.legSizeTitle;
+        els.legRingTitle.textContent = copy.legRingTitle;
+        els.legSpecLeft.textContent = copy.legSpecLeft;
+        els.legSpecRight.textContent = copy.legSpecRight;
+        els.legArchived.textContent = copy.legArchived;
+        els.legAnchor.textContent = copy.legAnchor;
+        els.noticeProtoTitle.textContent = copy.noticeProtoTitle;
+        els.noticeProtoText.textContent = (lang === "fr" ? DATA.meta.illustrativeBadgeFr : DATA.meta.illustrativeBadgeEn) + " — " + (lang === "fr"
+          ? "Positions, véracité et sondages présentés à titre illustratif pour valider la direction visuelle avant l'ingestion certifiée de Phase 1."
+          : "Positions, veracity scores, and polling figures are illustrative prototype data for Phase-0 visual validation prior to Phase-1 certified data ingestion.");
+        els.noticeLawTitle.textContent = copy.noticeLawTitle;
+        // Use FE_ENGINE.t() for key contract strings when available
+        els.noticeLawText.textContent = (lang === "fr" ? DATA.meta.pollLawNoticeFr : DATA.meta.pollLawNoticeEn) || ENGINE.t("pollLawNotice", lang);
+        els.noticeMethodTitle.textContent = copy.noticeMethodTitle;
+        els.noticeMethodText.textContent = copy.noticeMethodText;
+      }
+
+      function computeLayout() {
+        const raw = ENGINE.computeCandidates(state) || [];
+        computedList = raw;
+
+        const minR = 17;
+        const maxR = 34;
+
+        const nodesIn = raw.map((c) => {
+          const anchorX = mapX(c.x);
+          const anchorY = mapY(c.y);
+          const r = ENGINE.computeRadius(c.pollingPct, minR, maxR);
+          return {
+            id: c.id,
+            x: anchorX,
+            y: anchorY,
+            anchorX,
+            anchorY,
+            r
+          };
+        });
+
+        // Support both { minX, maxX, minY, maxY } and { left, right, top, bottom } bounds conventions
+        const bounds = {
+          minX: 24,
+          maxX: SVG_W - 24,
+          minY: 16,
+          maxY: SVG_H - 18,
+          left: 24,
+          right: SVG_W - 24,
+          top: 16,
+          bottom: SVG_H - 18,
+          width: SVG_W,
+          height: SVG_H
+        };
+
+        const resolved = ENGINE.resolveCollisions(nodesIn, bounds, 24) || nodesIn;
+        positionedMap = new Map();
+        const candById = new Map(raw.map((c) => [c.id, c]));
+
+        resolved.forEach((pos) => {
+          const cand = candById.get(pos.id);
+          if (!cand) return;
+          const ringColor = cand.ringColor || ENGINE.computeSpectrumColor(cand.x, "light");
+          positionedMap.set(pos.id, {
+            cand,
+            x: pos.x,
+            y: pos.y,
+            anchorX: pos.anchorX !== undefined ? pos.anchorX : mapX(cand.x),
+            anchorY: pos.anchorY !== undefined ? pos.anchorY : mapY(cand.y),
+            r: pos.r,
+            displaced: Boolean(pos.displaced || (pos.dist && pos.dist > 1.8)),
+            dist: pos.dist || Math.hypot(pos.x - (pos.anchorX || pos.x), pos.y - (pos.anchorY || pos.y)),
+            ringColor
+          });
+        });
+
+        // Update slice status summary pill
+        const copy = C();
+        const archivedShown = raw.filter((c) => c.isArchived || c.status !== "active").length;
+        const domObj = (DATA.domains || []).find((d) => d.id === state.domain);
+        const domLabel = domObj ? (state.lang === "fr" ? domObj.labelFr : domObj.labelEn) : "";
+        const waveObj = (DATA.timelines || [])[state.timelineIndex];
+        const waveLabel = waveObj ? (waveObj.dateLabel || waveObj.id) : "";
+        const countStr = archivedShown > 0
+          ? copy.totalWithArchived(raw.length, archivedShown)
+          : copy.activeCandidates(raw.length);
+        els.sliceStatusText.textContent = `${countStr} · ${domLabel} · ${waveLabel}`;
+      }
+
+      function renderCompass() {
+        computeLayout();
+
+        // Sort larger radius first so smaller candidates render on top & remain effortless to hover/click
+        const items = Array.from(positionedMap.values()).sort((a, b) => b.r - a.r);
+
+        // Update clipPaths
+        els.clipDefs.innerHTML = "";
+        items.forEach((item) => {
+          const cp = svgEl("clipPath", { id: `clip-${item.cand.id}` });
+          cp.appendChild(svgEl("circle", { cx: 0, cy: 0, r: Math.max(8, item.r - 3.5) }));
+          els.clipDefs.appendChild(cp);
+        });
+
+        // Render Collision Tethers & Anchor Dots (never draw an anchor pin over a portrait face)
+        els.tethersLayer.innerHTML = "";
+        els.anchorsTopLayer.innerHTML = "";
+        items.forEach((item) => {
+          if (item.dist > 2.0) {
+            const isHi = hoveredId === item.cand.id;
+            const tg = svgEl("g", {
+              class: "tether-group" + (isHi ? " is-highlighted" : ""),
+              "data-tether-id": item.cand.id
+            });
+
+            tg.appendChild(svgEl("line", {
+              class: "tether-line",
+              x1: item.anchorX.toFixed(1),
+              y1: item.anchorY.toFixed(1),
+              x2: item.x.toFixed(1),
+              y2: item.y.toFixed(1),
+              stroke: isHi ? item.ringColor : "#64748B",
+              "stroke-width": isHi ? "2.1" : "1.5",
+              "stroke-dasharray": "3 2.5",
+              opacity: isHi ? "1" : "0.78"
+            }));
+
+            els.tethersLayer.appendChild(tg);
+
+            const anchorOverlapsAnyFace = items.some(
+              (other) => Math.hypot(item.anchorX - other.x, item.anchorY - other.y) < other.r + 1
+            );
+            const ag = svgEl("g", { "data-anchor-id": item.cand.id });
+            ag.appendChild(svgEl("circle", {
+              cx: item.anchorX.toFixed(1),
+              cy: item.anchorY.toFixed(1),
+              r: "5.2",
+              fill: "#FFFFFF",
+              opacity: "0.96"
+            }));
+            ag.appendChild(svgEl("circle", {
+              cx: item.anchorX.toFixed(1),
+              cy: item.anchorY.toFixed(1),
+              r: "3.4",
+              fill: item.ringColor
+            }));
+
+            if (anchorOverlapsAnyFace) {
+              tg.appendChild(ag);
+              // Subtle directional rim pin pointing toward the exact coordinate on close nudges
+              const vx = item.anchorX - item.x;
+              const vy = item.anchorY - item.y;
+              const vLen = Math.hypot(vx, vy) || 1;
+              const rimX = item.x + (vx / vLen) * (item.r + 4.5);
+              const rimY = item.y + (vy / vLen) * (item.r + 4.5);
+              const rimPin = svgEl("circle", {
+                cx: rimX.toFixed(1),
+                cy: rimY.toFixed(1),
+                r: "2.3",
+                fill: item.ringColor,
+                stroke: "#FFFFFF",
+                "stroke-width": "1.2",
+                opacity: "0.85"
+              });
+              els.anchorsTopLayer.appendChild(rimPin);
+            } else {
+              els.anchorsTopLayer.appendChild(ag);
+            }
+          }
+        });
+
+        // Reconcile candidate node elements smoothly so CSS transform transitions animate!
+        const activeIds = new Set(items.map((it) => it.cand.id));
+        Array.from(els.nodesLayer.children).forEach((el) => {
+          if (!activeIds.has(el.getAttribute("data-id"))) {
+            el.remove();
+          }
+        });
+
+        items.forEach((item, idx) => {
+          const c = item.cand;
+          const isArch = Boolean(c.isArchived || c.status !== "active");
+          let g = els.nodesLayer.querySelector(`g[data-id="${c.id}"]`);
+
+          if (!g) {
+            g = svgEl("g", {
+              class: "candidate-node",
+              "data-id": c.id,
+              tabindex: "0",
+              role: "button"
+            });
+
+            const inner = svgEl("g", { class: "node-inner" });
+            inner.appendChild(svgEl("circle", { class: "hover-halo", cx: 0, cy: 0 }));
+            inner.appendChild(svgEl("circle", { class: "node-bg", cx: 0, cy: 0, fill: "#FFFFFF", filter: "url(#node-shadow)" }));
+            inner.appendChild(svgEl("image", {
+              class: "node-img",
+              preserveAspectRatio: "xMidYMid slice",
+              "clip-path": `url(#clip-${c.id})`
+            }));
+            inner.appendChild(svgEl("circle", { class: "node-inner-sep", cx: 0, cy: 0, fill: "none", stroke: "#FFFFFF", "stroke-width": 2.4 }));
+            inner.appendChild(svgEl("circle", { class: "node-ring", cx: 0, cy: 0, fill: "none" }));
+            g.appendChild(inner);
+
+            // Pointer & keyboard interactions
+            g.addEventListener("mouseenter", () => handleNodeEnter(c.id, g));
+            g.addEventListener("mouseleave", () => handleNodeLeave(c.id));
+            g.addEventListener("focus", () => handleNodeEnter(c.id, g));
+            g.addEventListener("blur", () => handleNodeLeave(c.id));
+            g.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              handleNodeClick(c.id, g);
+            });
+            g.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                openDrawer(c.id);
+              }
+            });
+
+            els.nodesLayer.appendChild(g);
+          }
+
+          // Maintain larger-behind-smaller DOM order without jitter during hover
+          if (!hoveredId) {
+            els.nodesLayer.appendChild(g);
+          }
+
+          g.style.transform = `translate(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px)`;
+          g.classList.toggle("is-archived", isArch);
+          g.classList.toggle("is-active", selectedId === c.id || mobileTooltipId === c.id);
+          g.classList.toggle("is-hovered", hoveredId === c.id);
+
+          // Strict Mode Masque aria-label (never leak real name when masked!)
+          const accessibleLabel = state.masked
+            ? `${displayMaskedName(c)} — ${Math.round(c.veracityPct ?? c.baseVeracity)}%`
+            : `${c.name} (${c.partyShort || c.party}) — ${Math.round(c.veracityPct ?? c.baseVeracity)}%`;
+          g.setAttribute("aria-label", accessibleLabel);
+
+          if (unmaskPulse) {
+            g.style.setProperty("--reveal-delay", `${idx * 28}ms`);
+            g.classList.remove("just-unmasked");
+            void g.offsetWidth;
+            g.classList.add("just-unmasked");
+          }
+
+          const inner = g.querySelector(".node-inner");
+          const halo = inner.querySelector(".hover-halo");
+          const bg = inner.querySelector(".node-bg");
+          const img = inner.querySelector(".node-img");
+          const sep = inner.querySelector(".node-inner-sep");
+          const ring = inner.querySelector(".node-ring");
+
+          const imgR = Math.max(8, item.r - 3.5);
+          halo.setAttribute("r", (item.r + 5.5).toFixed(1));
+          halo.setAttribute("fill", item.ringColor);
+          halo.setAttribute("opacity", "0.18");
+
+          bg.setAttribute("r", item.r.toFixed(1));
+
+          img.setAttribute("x", (-imgR).toFixed(1));
+          img.setAttribute("y", (-imgR).toFixed(1));
+          img.setAttribute("width", (imgR * 2).toFixed(1));
+          img.setAttribute("height", (imgR * 2).toFixed(1));
+          img.setAttribute("href", getAvatarUri(c));
+
+          sep.setAttribute("r", (item.r - 2.3).toFixed(1));
+
+          ring.setAttribute("r", (item.r - 0.6).toFixed(1));
+          ring.setAttribute("stroke", item.ringColor);
+          ring.setAttribute("stroke-width", isArch ? "2.8" : "3.4");
+          if (isArch) {
+            ring.setAttribute("stroke-dasharray", "5 3.5");
+          } else {
+            ring.removeAttribute("stroke-dasharray");
+          }
+        });
+
+        unmaskPulse = false;
+
+        // Refresh open tooltip or drawer if active candidate still visible
+        if (hoveredId && positionedMap.has(hoveredId)) {
+          const nodeEl = els.nodesLayer.querySelector(`g[data-id="${hoveredId}"]`);
+          renderTooltip(hoveredId, nodeEl);
+        } else if (mobileTooltipId && positionedMap.has(mobileTooltipId)) {
+          renderTooltip(mobileTooltipId, null, true);
+        } else if (hoveredId || mobileTooltipId) {
+          hideTooltip();
+        }
+
+        if (selectedId && positionedMap.has(selectedId)) {
+          renderDrawerContent(selectedId);
+        } else if (selectedId && !positionedMap.has(selectedId)) {
+          closeDrawer();
+        }
+      }
+
+      /* ============ TOOLTIP LOGIC ============ */
+      function handleNodeEnter(id, nodeEl) {
+        if (isMobileViewport()) return;
+        hoveredId = id;
+        els.svg.classList.add("has-hover");
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.toggle("is-hovered", el.getAttribute("data-id") === id);
+        });
+        els.tethersLayer.querySelectorAll(".tether-group").forEach((tg) => {
+          const match = tg.getAttribute("data-tether-id") === id;
+          tg.classList.toggle("is-highlighted", match);
+          const line = tg.querySelector(".tether-line");
+          const item = positionedMap.get(id);
+          if (line && match && item) {
+            line.setAttribute("stroke", item.ringColor);
+          }
+        });
+        renderTooltip(id, nodeEl, false);
+      }
+
+      function handleNodeLeave(id) {
+        if (isMobileViewport()) return;
+        if (hoveredId !== id) return;
+        hoveredId = null;
+        els.svg.classList.remove("has-hover");
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => el.classList.remove("is-hovered"));
+        els.tethersLayer.querySelectorAll(".tether-group").forEach((tg) => {
+          tg.classList.remove("is-highlighted");
+          const line = tg.querySelector(".tether-line");
+          if (line) line.setAttribute("stroke", "#94A3B8");
+        });
+        hideTooltip();
+      }
+
+      function handleNodeClick(id, nodeEl) {
+        if (isMobileViewport()) {
+          mobileTooltipId = id;
+          renderTooltip(id, nodeEl, true);
+          els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => {
+            el.classList.toggle("is-active", el.getAttribute("data-id") === id);
+          });
+        } else {
+          openDrawer(id);
+        }
+      }
+
+      function renderTooltip(id, nodeEl, asMobileSheet) {
+        const item = positionedMap.get(id);
+        if (!item) return;
+        const c = item.cand;
+        const copy = C();
+        const lang = state.lang;
+
+        const verScore = Math.round(c.veracityPct !== undefined ? c.veracityPct : c.veracity ?? c.baseVeracity);
+        const claimN = c.claimCount !== undefined ? c.claimCount : c.baseClaimCount;
+        const tierObj = c.supportTier || scoreToTier(verScore);
+        const tierLevel = tierObj.level || 3;
+        const tierLabel = lang === "fr" ? tierObj.labelFr : tierObj.labelEn;
+
+        els.ttAvatarWrap.style.borderColor = item.ringColor;
+        els.ttAvatarImg.src = getAvatarUri(c);
+        els.ttAvatarImg.alt = state.masked ? displayMaskedName(c) : c.name;
+
+        els.ttName.textContent = state.masked ? displayMaskedName(c) : c.name;
+        els.ttParty.textContent = state.masked ? copy.maskedIdentity : (c.party || c.partyShort || "");
+
+        const stKey = c.status || "active";
+        els.ttStatus.className = `status-pill status-${stKey}`;
+        els.ttStatus.textContent = copy.statusMap[stKey] || stKey;
+
+        els.ttVeracityLbl.textContent = copy.veracityLbl;
+        els.ttTierPill.className = `tier-pill tier-${tierLevel}`;
+        els.ttTierPill.textContent = tierLabel;
+
+        els.ttVeracityPct.textContent = `${verScore}%`;
+        els.ttClaimCount.textContent = copy.claimsN(claimN);
+
+        els.ttProgressFill.style.width = `${Math.max(0, Math.min(100, verScore))}%`;
+        els.ttProgressFill.style.background = tierBarColor(tierLevel);
+
+        // Consensus Breakdown bar & counts
+        const cb = c.consensusBreakdown || { high: 10, moderate: 8, contested: 4, insufficient: 2 };
+        const totalCb = Math.max(1, (cb.high || 0) + (cb.moderate || 0) + (cb.contested || 0) + (cb.insufficient || 0));
+        els.ttConsensusBar.innerHTML = `
+          <span class="c-seg-high" style="width: ${((cb.high || 0) / totalCb) * 100}%"></span>
+          <span class="c-seg-mod" style="width: ${((cb.moderate || 0) / totalCb) * 100}%"></span>
+          <span class="c-seg-cont" style="width: ${((cb.contested || 0) / totalCb) * 100}%"></span>
+          <span class="c-seg-insuff" style="width: ${((cb.insufficient || 0) / totalCb) * 100}%"></span>
+        `;
+        els.ttConsensusLegend.innerHTML = `
+          <span><i class="c-dot" style="background:#10B981"></i>${copy.consensusShort.high} ${cb.high || 0}</span>
+          <span><i class="c-dot" style="background:#3B82F6"></i>${copy.consensusShort.moderate} ${cb.moderate || 0}</span>
+          <span><i class="c-dot" style="background:#F59E0B"></i>${copy.consensusShort.contested} ${cb.contested || 0}</span>
+          <span><i class="c-dot" style="background:#CBD5E1"></i>${copy.consensusShort.insufficient} ${cb.insufficient || 0}</span>
+        `;
+
+        // Polling & Coords
+        els.ttPollLbl.textContent = copy.pollLbl;
+        els.ttPollVal.textContent = fmtPoll(c.pollingPct);
+        els.ttPollNote.textContent = state.masked
+          ? copy.maskedPollNote
+          : (lang === "fr" ? c.pollNoteFr : c.pollNoteEn) || "";
+
+        els.ttCoordsLbl.textContent = copy.coordsLbl;
+        els.ttCoordsVal.textContent = `${fmtSigned(c.x)}, ${fmtSigned(c.y)}`;
+        els.ttCoordsSub.textContent = copy.coordsSub;
+
+        els.ttActionText.textContent = asMobileSheet ? copy.tapHint : copy.clickHint;
+        els.ttInspectBtn.onclick = () => {
+          hideTooltip();
+          openDrawer(id);
+        };
+
+        els.tooltip.classList.toggle("mobile-sheet", Boolean(asMobileSheet));
+        els.tooltip.classList.add("visible");
+        els.tooltip.setAttribute("aria-hidden", "false");
+
+        if (!asMobileSheet && nodeEl) {
+          positionTooltip(nodeEl);
+        }
+      }
+
+      function positionTooltip(nodeEl) {
+        const rect = nodeEl.getBoundingClientRect();
+        const tt = els.tooltip;
+        const ttW = tt.offsetWidth || 332;
+        const ttH = tt.offsetHeight || 295;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const switcherH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fe-switcher-height"), 10) || 42;
+        const pad = 12;
+        const gap = 14;
+
+        let left = rect.right + gap;
+        if (left + ttW > vw - pad) {
+          left = rect.left - ttW - gap;
+        }
+        left = Math.max(pad, Math.min(vw - ttW - pad, left));
+
+        let top = rect.top + rect.height / 2 - ttH / 2;
+        top = Math.max(switcherH + pad, Math.min(vh - ttH - pad, top));
+
+        tt.style.left = `${Math.round(left)}px`;
+        tt.style.top = `${Math.round(top)}px`;
+      }
+
+      function clearClosedTooltipDom() {
+        els.ttName.textContent = "";
+        els.ttParty.textContent = "";
+        els.ttPollNote.textContent = "";
+        els.ttAvatarImg.alt = "";
+        els.ttAvatarImg.removeAttribute("src");
+      }
+
+      function clearClosedDrawerDom() {
+        els.drawerCandName.textContent = "";
+        els.drawerCandParty.textContent = "";
+        els.drawerCandStatus.textContent = "";
+        els.drPollLawNote.textContent = "";
+        els.drQuoteText.textContent = "";
+        els.drPropText.textContent = "";
+        els.drawerAvatarImg.alt = "";
+        els.drawerAvatarImg.removeAttribute("src");
+      }
+
+      function hideTooltip() {
+        mobileTooltipId = null;
+        els.tooltip.classList.remove("visible", "mobile-sheet");
+        els.tooltip.setAttribute("aria-hidden", "true");
+        if (state.masked) {
+          clearClosedTooltipDom();
+        }
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.toggle("is-active", selectedId === el.getAttribute("data-id"));
+        });
+      }
+
+      /* ============ SAMPLE CLAIM DRAWER ============ */
+      function openDrawer(id) {
+        if (!positionedMap.has(id)) return;
+        selectedId = id;
+        hoveredId = null;
+        els.svg.classList.remove("has-hover");
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => el.classList.remove("is-hovered"));
+        hideTooltip();
+        renderDrawerContent(id);
+        els.drawerBackdrop.classList.add("open");
+        els.drawerBackdrop.setAttribute("aria-hidden", "false");
+        els.claimDrawer.classList.add("open");
+        els.claimDrawer.setAttribute("aria-hidden", "false");
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.toggle("is-active", el.getAttribute("data-id") === id);
+        });
+      }
+
+      function closeDrawer() {
+        selectedId = null;
+        els.drawerBackdrop.classList.remove("open");
+        els.drawerBackdrop.setAttribute("aria-hidden", "true");
+        els.claimDrawer.classList.remove("open");
+        els.claimDrawer.setAttribute("aria-hidden", "true");
+        clearClosedDrawerDom();
+        els.nodesLayer.querySelectorAll(".candidate-node").forEach((el) => el.classList.remove("is-active"));
+      }
+
+      function renderDrawerContent(id) {
+        const item = positionedMap.get(id);
+        if (!item) return;
+        const c = item.cand;
+        const sc = c.sampleClaim || {};
+        const copy = C();
+        const lang = state.lang;
+
+        const verScore = Math.round(c.veracityPct !== undefined ? c.veracityPct : c.veracity ?? c.baseVeracity);
+        els.drawerAvatarWrap.style.borderColor = item.ringColor;
+        els.drawerAvatarImg.src = getAvatarUri(c);
+        els.drawerAvatarImg.alt = state.masked ? displayMaskedName(c) : c.name;
+
+        els.drawerCandName.textContent = state.masked ? displayMaskedName(c) : c.name;
+        els.drawerCandParty.textContent = state.masked ? copy.maskedIdentity : (c.party || "");
+        const stKey = c.status || "active";
+        els.drawerCandStatus.className = `status-pill status-${stKey}`;
+        els.drawerCandStatus.textContent = copy.statusMap[stKey] || stKey;
+
+        // Masked inline unmask CTA
+        els.drawerMaskedNudge.style.display = state.masked ? "flex" : "none";
+        els.drawerMaskedNudgeText.textContent = copy.drawerMaskedNudge;
+        els.drawerUnmaskBtn.textContent = copy.unmaskCta;
+
+        // KPIs
+        els.drKpiVerLbl.textContent = copy.drawerKpiVer;
+        els.drKpiVer.textContent = `${verScore}%`;
+        els.drKpiPollLbl.textContent = copy.drawerKpiPoll;
+        els.drKpiPoll.textContent = fmtPoll(c.pollingPct);
+        els.drKpiCoordLbl.textContent = copy.drawerKpiCoord;
+        els.drKpiCoord.textContent = `${fmtSigned(c.x)}, ${fmtSigned(c.y)}`;
+
+        // Tags
+        els.drSampleTitle.textContent = copy.drawerSampleTitle;
+        const domObj = (DATA.domains || []).find((d) => d.id === sc.domain);
+        const srcObj = (DATA.sources || []).find((s) => s.id === sc.source);
+        const ctObj = (DATA.claimTypes || []).find((t) => t.id === sc.claimType);
+
+        const tagsHtml = [];
+        if (domObj) tagsHtml.push(`<span class="meta-tag">${lang === "fr" ? domObj.labelFr : domObj.labelEn}</span>`);
+        if (srcObj) tagsHtml.push(`<span class="meta-tag">${lang === "fr" ? srcObj.labelFr : srcObj.labelEn}</span>`);
+        if (ctObj) tagsHtml.push(`<span class="meta-tag">${lang === "fr" ? ctObj.labelFr : ctObj.labelEn}</span>`);
+        if (sc.tier) tagsHtml.push(`<span class="meta-tag meta-tag-tier">Tier ${sc.tier}</span>`);
+        els.drClaimTags.innerHTML = tagsHtml.join("");
+
+        // Neutral proposition & quote (strictly safe in Mode Masque!)
+        els.drPropLbl.textContent = copy.drawerPropLbl;
+        els.drPropText.textContent = (lang === "fr" ? sc.neutralPropFr : sc.neutralPropEn) || "";
+
+        const rawQuote = ((lang === "fr" ? sc.quoteFr : sc.quoteEn) || "").trim();
+        function formatQuote(q) {
+          if (!q) return "";
+          if (/^[«"“]/.test(q)) return q;
+          return lang === "fr" ? `« ${q} »` : `"${q}"`;
+        }
+        if (state.masked) {
+          // Ensure no candidate name/party can leak inside verbatim quotes when masked
+          const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          let safeQuote = rawQuote;
+          (DATA.candidates || []).forEach((candItem) => {
+            [candItem.name, candItem.shortName, candItem.party, candItem.partyShort].filter(Boolean).forEach((tok) => {
+              if (tok.length >= 3) {
+                safeQuote = safeQuote.replace(new RegExp(escapeRe(tok), "gi"), "███");
+              }
+            });
+          });
+          els.drQuoteText.textContent = safeQuote ? formatQuote(safeQuote) : copy.maskedQuoteNotice;
+        } else {
+          els.drQuoteText.textContent = formatQuote(rawQuote);
+        }
+
+        // Claim 2D verdict
+        const cScore = sc.supportScore !== undefined ? sc.supportScore : verScore;
+        const cTier = scoreToTier(cScore);
+        els.drVerdictLbl.textContent = copy.drawerVerdictLbl;
+        els.drClaimTierPill.className = `tier-pill tier-${cTier.level}`;
+        els.drClaimTierPill.textContent = lang === "fr" ? cTier.labelFr : cTier.labelEn;
+        els.drClaimScore.textContent = `${cScore}%`;
+        els.drClaimConsensus.textContent = copy.consensusFull[sc.consensus] || sc.consensus || "";
+        els.drClaimBar.style.width = `${Math.max(0, Math.min(100, cScore))}%`;
+        els.drClaimBar.style.background = tierBarColor(cTier.level);
+
+        // Citation & YouTube timestamp
+        els.drCiteLbl.textContent = copy.drawerCiteLbl;
+        els.drCiteLink.textContent = (sc.citationLabel || "Source") + " ↗";
+        els.drCiteLink.href = sc.citationUrl || "#";
+
+        if (sc.isYoutube && sc.timestampLabel) {
+          els.drYtPill.style.display = "inline-flex";
+          els.drYtPill.textContent = `▶ ${copy.ytLabel(sc.timestampLabel)}`;
+        } else {
+          els.drYtPill.style.display = "none";
+        }
+
+        els.drPollLawNote.textContent = state.masked
+          ? copy.maskedPollNote
+          : (lang === "fr" ? c.pollNoteFr : c.pollNoteEn) || "";
+        els.drawerDoneBtn.textContent = copy.close;
+      }
+
+      /* ============ AXIS DEFINITION POPOVER ============ */
+      let openAxisKey = null;
+      let axisPinned = false;
+      let axisCloseTimer = null;
+
+      function openAxisPopover(axisKey, triggerBtn, pinned) {
+        const ax = DATA.axes && DATA.axes[axisKey];
+        if (!ax) return;
+        const lang = state.lang;
+        clearTimeout(axisCloseTimer);
+
+        if (pinned && axisPinned && openAxisKey === axisKey && els.axisPopover.classList.contains("open")) {
+          closeAxisPopover();
+          return;
+        }
+
+        openAxisKey = axisKey;
+        if (pinned) axisPinned = true;
+        document.querySelectorAll(".axis-info-btn").forEach((b) => {
+          b.setAttribute("aria-expanded", String(b === triggerBtn));
+        });
+
+        els.axisPopTitle.textContent = lang === "fr" ? ax.titleFr : ax.titleEn;
+        els.axisPopMin.textContent = lang === "fr" ? ax.minLabelFr : ax.minLabelEn;
+        els.axisPopMax.textContent = lang === "fr" ? ax.maxLabelFr : ax.maxLabelEn;
+        els.axisPopDef.textContent = lang === "fr" ? ax.defFr : ax.defEn;
+
+        els.axisPopover.classList.add("open");
+
+        const rect = triggerBtn.getBoundingClientRect();
+        const popW = els.axisPopover.offsetWidth || 310;
+        const popH = els.axisPopover.offsetHeight || 160;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const switcherH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fe-switcher-height"), 10) || 42;
+
+        let left = rect.left + rect.width / 2 - popW / 2;
+        left = Math.max(12, Math.min(vw - popW - 12, left));
+
+        let top = rect.bottom + 8;
+        if (top + popH > vh - 12) {
+          top = rect.top - popH - 8;
+        }
+        top = Math.max(switcherH + 10, Math.min(vh - popH - 12, top));
+
+        els.axisPopover.style.left = `${Math.round(left)}px`;
+        els.axisPopover.style.top = `${Math.round(top)}px`;
+      }
+
+      function scheduleAxisClose() {
+        if (axisPinned) return;
+        clearTimeout(axisCloseTimer);
+        axisCloseTimer = setTimeout(() => {
+          if (!axisPinned) closeAxisPopover();
+        }, 180);
+      }
+
+      function closeAxisPopover() {
+        clearTimeout(axisCloseTimer);
+        openAxisKey = null;
+        axisPinned = false;
+        els.axisPopover.classList.remove("open");
+        document.querySelectorAll(".axis-info-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+      }
+
+      /* ============ TIMELINE PLAYBACK ============ */
+      function stopTimelinePlayback() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          els.playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+        }
+      }
+
+      function toggleTimelinePlayback() {
+        if (playTimer) {
+          stopTimelinePlayback();
+          return;
+        }
+        const maxIdx = Math.max(0, (DATA.timelines || []).length - 1);
+        if (state.timelineIndex >= maxIdx) {
+          state.timelineIndex = 0;
+          renderAll();
+        }
+        els.playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>';
+        playTimer = setInterval(() => {
+          if (state.timelineIndex >= maxIdx) {
+            stopTimelinePlayback();
+            return;
+          }
+          state.timelineIndex += 1;
+          renderAll();
+        }, 1050);
+      }
+
+      /* ============ MODE MASQUE TOGGLE ============ */
+      function setMasked(nextMasked) {
+        if (state.masked === nextMasked) return;
+        const wasMasked = state.masked;
+        state.masked = nextMasked;
+        if (wasMasked && !nextMasked) {
+          unmaskPulse = true;
+          showToast(C().toastUnmasked);
+        } else if (!wasMasked && nextMasked) {
+          // Scrub any stale unmasked DOM content from closed tooltip or drawer
+          if (!hoveredId && !mobileTooltipId) clearClosedTooltipDom();
+          if (!selectedId) clearClosedDrawerDom();
+          showToast(C().toastMasked);
+        }
+        renderAll();
+      }
+
+      /* ============ LANGUAGE SYNC ============ */
+      function setLang(lang, broadcast) {
+        if (lang !== "fr" && lang !== "en") return;
+        if (state.lang === lang) return;
+        state.lang = lang;
+        try { sessionStorage.setItem("fe_lang", lang); } catch (_) {}
+        clearTimeout(toastTimer);
+        els.revealToast.classList.remove("show");
+        els.revealToast.textContent = "";
+        renderAll();
+        if (openAxisKey && els.axisPopover.classList.contains("open")) {
+          const ax = DATA.axes[openAxisKey];
+          els.axisPopTitle.textContent = lang === "fr" ? ax.titleFr : ax.titleEn;
+          els.axisPopMin.textContent = lang === "fr" ? ax.minLabelFr : ax.minLabelEn;
+          els.axisPopMax.textContent = lang === "fr" ? ax.maxLabelFr : ax.maxLabelEn;
+          els.axisPopDef.textContent = lang === "fr" ? ax.defFr : ax.defEn;
+        }
+        if (broadcast) {
+          window.dispatchEvent(new CustomEvent("fe:langchange", { detail: { lang } }));
+        }
+      }
+
+      function renderAll() {
+        renderControls();
+        renderCompass();
+      }
+
+      /* ============ EVENT WIRING ============ */
+      els.maskToggleBtn.addEventListener("click", () => setMasked(!state.masked));
+      els.bannerUnmaskBtn.addEventListener("click", () => setMasked(false));
+      els.drawerUnmaskBtn.addEventListener("click", () => setMasked(false));
+
+      els.langFr.addEventListener("click", () => setLang("fr", true));
+      els.langEn.addEventListener("click", () => setLang("en", true));
+
+      window.addEventListener("fe:langchange", (ev) => {
+        const nextLang = ev && ev.detail && ev.detail.lang;
+        if (nextLang === "fr" || nextLang === "en") {
+          setLang(nextLang, false);
+        }
+      });
+
+      els.timelineSlider.addEventListener("input", (ev) => {
+        stopTimelinePlayback();
+        state.timelineIndex = Number(ev.target.value);
+        renderAll();
+      });
+
+      els.timelinePlayBtn.addEventListener("click", toggleTimelinePlayback);
+
+      els.archivedSwitch.addEventListener("click", () => {
+        state.showArchived = !state.showArchived;
+        renderAll();
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        stopTimelinePlayback();
+        const def = ENGINE.defaultState();
+        state.domain = def.domain;
+        state.source = def.source;
+        state.claimType = def.claimType;
+        state.timelineIndex = def.timelineIndex;
+        state.showArchived = def.showArchived;
+        renderAll();
+      });
+
+      document.querySelectorAll(".axis-info-btn").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openAxisPopover(btn.getAttribute("data-axis"), btn, true);
+        });
+        btn.addEventListener("mouseenter", () => {
+          if (!isMobileViewport() && !axisPinned) {
+            openAxisPopover(btn.getAttribute("data-axis"), btn, false);
+          }
+        });
+        btn.addEventListener("mouseleave", scheduleAxisClose);
+      });
+
+      els.axisPopover.addEventListener("mouseenter", () => clearTimeout(axisCloseTimer));
+      els.axisPopover.addEventListener("mouseleave", scheduleAxisClose);
+
+      els.axisPopClose.addEventListener("click", closeAxisPopover);
+      els.ttMobileClose.addEventListener("click", hideTooltip);
+      els.drawerCloseBtn.addEventListener("click", closeDrawer);
+      els.drawerDoneBtn.addEventListener("click", closeDrawer);
+      els.drawerBackdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("click", (ev) => {
+        if (els.axisPopover.classList.contains("open") && !els.axisPopover.contains(ev.target)) {
+          closeAxisPopover();
+        }
+        if (mobileTooltipId && !els.tooltip.contains(ev.target)) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          closeAxisPopover();
+          closeDrawer();
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        els.microGuideText.textContent = isMobileViewport() ? C().microMobile : C().microDesktop;
+        if (els.axisPopover.classList.contains("open")) closeAxisPopover();
+      });
+
+      // Boot
+      buildStaticGrid();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

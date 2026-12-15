@@ -1,0 +1,3757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France 2027 — Bas les masques · L’Instrument</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAFAF8'/%3E%3Cline x1='16' y1='5' x2='16' y2='27' stroke='%23141413' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cline x1='5' y1='16' x2='27' y2='16' stroke='%23141413' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%231D4A8A' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23141413'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       Direction III — L’Instrument
+       Apple Deference × Dieter Rams × Bret Victor (Magic Ink) × Linear Craft
+       ======================================================================== */
+    :root {
+      /* Paper & Ink — Gallery Alabaster + Radix Sand + Graphite */
+      --paper: #FAFAF8;
+      --paper-masked: #F4F3EE;
+      --paper-recess: #F1F0EC;
+      --paper-elevated: #FFFFFF;
+      --dock-bg: rgba(250, 250, 248, 0.88);
+      --dock-bg-masked: rgba(244, 243, 238, 0.90);
+
+      --ink: #141413;
+      --ink-secondary: #3A3936;
+      --ink-muted: #64625C;
+      --ink-faint: #8C8981;
+
+      --rule: rgba(20, 20, 19, 0.08);
+      --rule-axis: rgba(20, 20, 19, 0.16);
+      --rule-strong: rgba(20, 20, 19, 0.28);
+
+      /* Singular sovereign cobalt accent (focus states & Mode Masqué) */
+      --accent: #1D4A8A;
+      --accent-hover: #163A6E;
+      --accent-soft: rgba(29, 74, 138, 0.09);
+
+      /* Restrained mineral consensus bar tones */
+      --cons-high: #1D4A8A;
+      --cons-mod: #5C7C99;
+      --cons-cont: #B88A44;
+      --cons-insuff: #D9D6CE;
+
+      /* Typography — Newsreader optical serif + Source Sans 3 */
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+
+      /* Layout & Measure */
+      --fe-switcher-height: 34px;
+      --gutter: clamp(20px, 4.4vw, 68px);
+
+      /* Motion — Apple WWDC / Emil Kowalski / Rauno Freiberg */
+      --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-top: var(--fe-switcher-height, 34px);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1;
+      overflow-x: hidden;
+      transition: background-color 260ms var(--ease-ui);
+    }
+
+    body.is-masked {
+      background-color: var(--paper-masked);
+    }
+
+    ::selection {
+      background: rgba(29, 74, 138, 0.14);
+      color: var(--ink);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "kern" 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ========================================================================
+       FULL-VIEWPORT STAGE — MAXIMUM DEFERENCE TO THE POLITICAL PLANE
+       ======================================================================== */
+    .instrument-stage {
+      min-height: calc(100svh - var(--fe-switcher-height, 34px));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 721px) {
+      .instrument-stage {
+        height: calc(100svh - var(--fe-switcher-height, 34px));
+        min-height: 640px;
+        max-height: 1080px;
+      }
+    }
+
+    /* Whisper-Thin Asymmetrical Header — Zero Boxed Chrome, Zero Meta Pills */
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px var(--gutter) 6px;
+      flex-shrink: 0;
+    }
+
+    .masthead-lead {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-optical-sizing: auto;
+      font-size: clamp(2.25rem, 3.6vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .masthead-subline {
+      margin: 6px 0 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 86ch;
+      text-wrap: pretty;
+      min-height: 22px;
+    }
+
+    .masthead-subline.is-masked {
+      color: var(--ink-secondary);
+    }
+
+    .unmask-inline {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0 2px;
+      margin-left: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(29, 74, 138, 0.45);
+      transition: color 140ms var(--ease-ui), text-decoration-color 140ms var(--ease-ui), transform 100ms ease-out;
+      display: inline-block;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .unmask-inline:hover {
+        color: var(--accent-hover);
+        text-decoration-color: var(--accent-hover);
+      }
+    }
+
+    .unmask-inline:active {
+      transform: scale(0.97);
+    }
+
+    /* Right Controls: Sculptural Tactile Segmented Switch + Quiet FR/EN */
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+      padding-bottom: 3px;
+    }
+
+    /* Apple-grade sculptural segmented switch (R_out = 10px, pad = 3px, R_in = 7px) */
+    .mode-switch {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      align-items: center;
+      padding: 3px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--paper-recess);
+      border: 1px solid rgba(20, 20, 19, 0.07);
+      user-select: none;
+    }
+
+    .mode-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      width: 0;
+      border-radius: 7px;
+      background: var(--paper-elevated);
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.09), 0 0 0 0.5px rgba(20, 20, 19, 0.05);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 220ms var(--ease-ui),
+        width 220ms var(--ease-ui),
+        background-color 220ms var(--ease-ui),
+        box-shadow 220ms var(--ease-ui);
+    }
+
+    .mode-switch.is-masked .mode-switch-thumb {
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(29, 74, 138, 0.24);
+    }
+
+    .mode-switch-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-ui), transform 100ms ease-out;
+    }
+
+    .mode-switch-btn.is-active {
+      color: var(--ink);
+    }
+
+    .mode-switch.is-masked .mode-switch-btn.is-active {
+      color: #FAFAF8;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mode-switch-btn:not(.is-active):hover {
+        color: var(--ink);
+      }
+    }
+
+    .mode-switch-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Quiet typographic FR / EN toggle — zero boxes, zero layout shift */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 6px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 140ms var(--ease-ui), transform 100ms ease-out;
+    }
+
+    .lang-btn::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0;
+      transform: scaleX(0.5);
+      transition: opacity 150ms var(--ease-ui), transform 150ms var(--ease-ui);
+    }
+
+    .lang-btn.is-active {
+      color: var(--ink);
+    }
+
+    .lang-btn.is-active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lang-btn:not(.is-active):hover {
+        color: var(--ink);
+      }
+    }
+
+    .lang-btn:active {
+      transform: scale(0.97);
+    }
+
+    .lang-slash {
+      user-select: none;
+      opacity: 0.45;
+    }
+
+    /* ========================================================================
+       GALLERY-OPEN CARTESIAN PLANE
+       ======================================================================== */
+    .canvas-stage {
+      flex: 1 1 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 2px var(--gutter) 72px;
+      min-height: 0;
+    }
+
+    .compass-plane {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .compass-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      user-select: none;
+    }
+
+    /* SVG Layers */
+    .grid-hairline {
+      stroke: rgba(20, 20, 19, 0.06);
+      stroke-width: 1;
+      shape-rendering: crispEdges;
+    }
+
+    .axis-line {
+      stroke: var(--rule-axis);
+      stroke-width: 1;
+      shape-rendering: crispEdges;
+    }
+
+    .axis-tick {
+      stroke: rgba(20, 20, 19, 0.24);
+      stroke-width: 1;
+      shape-rendering: crispEdges;
+    }
+
+    .origin-mark {
+      stroke: rgba(20, 20, 19, 0.34);
+      stroke-width: 1;
+      shape-rendering: crispEdges;
+    }
+
+    /* Orthogonal Crosshair Guides (active on candidate hover/focus) */
+    .layer-crosshair {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 150ms var(--ease-ui);
+    }
+
+    .layer-crosshair.is-visible {
+      opacity: 1;
+    }
+
+    .crosshair-line {
+      stroke: rgba(20, 20, 19, 0.28);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
+      shape-rendering: crispEdges;
+    }
+
+    .crosshair-pin-ring {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1;
+      opacity: 0.45;
+    }
+
+    .crosshair-readout-bg {
+      fill: var(--paper);
+      stroke: var(--rule);
+      stroke-width: 1;
+      rx: 4;
+      ry: 4;
+    }
+
+    body.is-masked .crosshair-readout-bg {
+      fill: var(--paper-masked);
+    }
+
+    .crosshair-readout-text {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--ink);
+      font-variant-numeric: tabular-nums;
+      dominant-baseline: central;
+      text-anchor: middle;
+    }
+
+    /* Exact-coordinate collision anchors & hairline leaders (visible at rest on clusters) */
+    .anchor-group {
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-ui);
+    }
+
+    .anchor-group.is-dimmed {
+      opacity: 0.25;
+    }
+
+    .anchor-leader {
+      stroke: rgba(20, 20, 19, 0.30);
+      stroke-width: 1;
+      stroke-linecap: round;
+      transition: stroke 160ms var(--ease-ui), stroke-width 160ms var(--ease-ui);
+    }
+
+    .anchor-group.is-active .anchor-leader {
+      stroke: rgba(20, 20, 19, 0.65);
+      stroke-width: 1.25;
+    }
+
+    .anchor-pin-halo {
+      fill: var(--paper);
+      transition: fill 260ms var(--ease-ui);
+    }
+
+    body.is-masked .anchor-pin-halo {
+      fill: var(--paper-masked);
+    }
+
+    .anchor-pin {
+      transition: r 150ms var(--ease-ui);
+    }
+
+    /* Candidate Medallion Nodes */
+    .cand-node {
+      cursor: pointer;
+      outline: none;
+      transition:
+        transform 380ms var(--ease-glide),
+        opacity 180ms var(--ease-ui);
+    }
+
+    .compass-svg.no-glide .cand-node {
+      transition: opacity 180ms var(--ease-ui);
+    }
+
+    .cand-node.is-dimmed {
+      opacity: 0.35;
+    }
+
+    .cand-node.is-archived {
+      opacity: 0.80;
+    }
+
+    .cand-node.is-archived.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .cand-node.is-archived.is-active,
+    .cand-node.is-active {
+      opacity: 1;
+    }
+
+    .cand-node-scale {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 180ms var(--ease-ui);
+    }
+
+    .cand-node.is-active .cand-node-scale {
+      transform: scale(1.06);
+    }
+
+    .cand-node:active .cand-node-scale {
+      transform: scale(0.97);
+    }
+
+    .cand-node.is-unmasking .cand-node-scale {
+      animation: nodeSettle 280ms var(--ease-ui) both;
+    }
+
+    @keyframes nodeSettle {
+      0% { transform: scale(0.94); opacity: 0.72; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .cand-halo {
+      fill: var(--paper);
+      stroke: var(--paper);
+      stroke-width: 4;
+      transition: fill 260ms var(--ease-ui), stroke 260ms var(--ease-ui);
+    }
+
+    body.is-masked .cand-halo {
+      fill: var(--paper-masked);
+      stroke: var(--paper-masked);
+    }
+
+    .cand-ring {
+      fill: none;
+      stroke-width: 2;
+      transition: stroke-width 150ms var(--ease-ui), stroke 260ms var(--ease-ui);
+    }
+
+    .cand-node.is-archived .cand-ring {
+      stroke-dasharray: 4 3;
+    }
+
+    .cand-node.is-active .cand-ring {
+      stroke-width: 2.5;
+    }
+
+    .cand-focus-ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms var(--ease-ui);
+    }
+
+    .cand-node:focus-visible .cand-focus-ring,
+    .cand-node.is-selected .cand-focus-ring {
+      opacity: 1;
+    }
+
+    .cand-hit {
+      fill: transparent;
+    }
+
+    /* 4 Compass Pole Neutral Axis Labels — Pure Open-Paper Typography, Zero Boxes/Icons */
+    .axis-pole {
+      position: absolute;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: 0.005em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 6px;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(20, 20, 19, 0.18);
+      transition: color 140ms var(--ease-ui), text-decoration-color 140ms var(--ease-ui), transform 100ms ease-out;
+      z-index: 5;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .axis-pole:hover {
+        color: var(--ink);
+        text-decoration-color: rgba(20, 20, 19, 0.55);
+      }
+    }
+
+    .axis-pole.is-open {
+      color: var(--ink);
+      text-decoration-style: solid;
+      text-decoration-color: var(--ink);
+    }
+
+    .axis-pole:active {
+      transform: scale(0.97);
+    }
+
+    .axis-pole--top {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .axis-pole--top:active { transform: translateX(-50%) scale(0.97); }
+
+    .axis-pole--bottom {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .axis-pole--bottom:active { transform: translateX(-50%) scale(0.97); }
+
+    .axis-pole--left {
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: left;
+      max-width: 158px;
+    }
+    .axis-pole--left:active { transform: translateY(-50%) scale(0.97); }
+
+    .axis-pole--right {
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: right;
+      max-width: 158px;
+    }
+    .axis-pole--right:active { transform: translateY(-50%) scale(0.97); }
+
+    /* ========================================================================
+       BRET VICTOR / APPLE FLOATING BOTTOM INSTRUMENT DOCK (≤46px)
+       ======================================================================== */
+    .instrument-dock {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      height: 44px;
+      max-width: calc(100% - 24px);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(20, 20, 19, 0.085);
+      box-shadow:
+        0 8px 24px -6px rgba(20, 20, 19, 0.08),
+        0 1px 2px rgba(20, 20, 19, 0.04);
+      transition: background-color 260ms var(--ease-ui);
+    }
+
+    body.is-masked .instrument-dock {
+      background: var(--dock-bg-masked);
+    }
+
+    /* Concentric inner radius: R_in = 14 - 4 = 10px */
+    .dock-trigger {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease-ui), color 140ms var(--ease-ui), transform 100ms ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dock-trigger:hover {
+        background: rgba(20, 20, 19, 0.045);
+        color: var(--ink);
+      }
+    }
+
+    .dock-trigger.is-open,
+    .dock-trigger.has-active {
+      color: var(--ink);
+    }
+
+    .dock-trigger.is-open {
+      background: rgba(20, 20, 19, 0.06);
+    }
+
+    .dock-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .dock-trigger-label {
+      max-width: 148px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-chevron {
+      width: 12px;
+      height: 12px;
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease-ui), opacity 160ms var(--ease-ui);
+    }
+
+    .dock-trigger.is-open .dock-chevron {
+      transform: rotate(180deg);
+      opacity: 0.9;
+    }
+
+    /* Subtle sovereign cobalt active dot — ONLY visible when a filter is modified */
+    .dock-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .dock-trigger.has-active .dock-dot {
+      display: inline-block;
+    }
+
+    .dock-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      display: none;
+    }
+
+    .dock-trigger.has-active .dock-count {
+      display: inline;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--rule);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    /* Inline Scrubbable 5-Wave Campaign Timeline Rail */
+    .dock-timeline {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 34px;
+      padding: 0 10px 0 8px;
+      border-radius: 10px;
+    }
+
+    .timeline-bound {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      user-select: none;
+      letter-spacing: 0.01em;
+    }
+
+    .timeline-rail-wrap {
+      position: relative;
+      width: 112px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .timeline-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: rgba(20, 20, 19, 0.14);
+      border-radius: 1px;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: var(--ink);
+      border-radius: 1px;
+      width: 100%;
+      transition: width 160ms var(--ease-ui);
+    }
+
+    .timeline-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .timeline-tick {
+      width: 1px;
+      height: 7px;
+      background: rgba(20, 20, 19, 0.22);
+    }
+
+    .timeline-thumb {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--paper-elevated);
+      border: 2px solid var(--ink);
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.16);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: left 160ms var(--ease-ui), transform 120ms var(--ease-ui), border-color 140ms var(--ease-ui);
+    }
+
+    .timeline-input {
+      position: absolute;
+      inset: -4px -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 8px);
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 2;
+    }
+
+    .timeline-input:focus-visible + .timeline-track .timeline-thumb {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .timeline-rail-wrap:hover .timeline-thumb {
+        transform: translate(-50%, -50%) scale(1.14);
+      }
+    }
+
+    .timeline-wave-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 56px;
+      text-align: right;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* ========================================================================
+       ORIGIN-AWARE POPOVERS (Domaine, Filtres, Axis Definitions)
+       ======================================================================== */
+    .popover {
+      position: fixed;
+      z-index: 60;
+      background: var(--paper-elevated);
+      border: 1px solid rgba(20, 20, 19, 0.09);
+      border-radius: 12px;
+      box-shadow:
+        0 14px 36px -8px rgba(20, 20, 19, 0.13),
+        0 2px 6px rgba(20, 20, 19, 0.04);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition:
+        opacity 150ms var(--ease-ui),
+        transform 150ms var(--ease-ui),
+        visibility 150ms;
+    }
+
+    .popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Domain Menu Popover (R_out = 12, pad = 4, R_in = 8) */
+    .popover-domain {
+      width: 248px;
+      padding: 4px;
+    }
+
+    .menu-item {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-ui), color 120ms var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .menu-item:hover {
+        background: var(--paper-recess);
+        color: var(--ink);
+      }
+    }
+
+    .menu-item.is-selected {
+      background: var(--paper-recess);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .menu-check {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+      opacity: 0;
+    }
+
+    .menu-item.is-selected .menu-check {
+      opacity: 1;
+    }
+
+    /* Filters Popover */
+    .popover-filters {
+      width: min(328px, calc(100vw - 24px));
+      padding: 14px 16px;
+    }
+
+    .filter-section + .filter-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .filter-heading {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .filter-opt {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 7px 9px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-ui), color 120ms var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-opt:hover {
+        background: var(--paper-recess);
+        color: var(--ink);
+      }
+    }
+
+    .filter-opt.is-selected {
+      background: var(--paper-recess);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .filter-opt-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+    }
+
+    .filter-opt.is-selected .filter-opt-dot {
+      opacity: 1;
+    }
+
+    /* Tactile Apple Switch for Archived Candidates */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-text {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .toggle-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .apple-toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(20, 20, 19, 0.16);
+      border: 0;
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-ui);
+    }
+
+    .apple-toggle[aria-checked="true"] {
+      background: var(--accent);
+    }
+
+    .apple-toggle-knob {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.22);
+      transform: translateX(0);
+      transition: transform 180ms var(--ease-ui);
+    }
+
+    .apple-toggle[aria-checked="true"] .apple-toggle-knob {
+      transform: translateX(16px);
+    }
+
+    .filter-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .filter-reset-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-ui), opacity 140ms var(--ease-ui);
+    }
+
+    .filter-reset-btn:disabled {
+      color: var(--ink-faint);
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-reset-btn:not(:disabled):hover {
+        background: var(--accent-soft);
+      }
+    }
+
+    /* Axis Definition Popover */
+    .popover-axis {
+      width: min(332px, calc(100vw - 24px));
+      padding: 14px 16px;
+    }
+
+    .axis-pop-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .axis-pop-poles {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .axis-pop-body {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* ========================================================================
+       WHISPER-CLEAN FLOATING INSPECTION CARD (HOVER TOOLTIP)
+       ======================================================================== */
+    .inspect-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 276px;
+      padding: 14px 16px;
+      background: var(--paper-elevated);
+      border: 1px solid rgba(20, 20, 19, 0.085);
+      border-radius: 12px;
+      box-shadow:
+        0 14px 36px -10px rgba(20, 20, 19, 0.14),
+        0 2px 6px rgba(20, 20, 19, 0.04);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 0, 0) scale(0.96);
+      transition:
+        opacity 150ms var(--ease-ui),
+        transform 150ms var(--ease-ui),
+        visibility 150ms;
+    }
+
+    .inspect-card.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .inspect-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .inspect-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .inspect-party {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .inspect-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .inspect-rule {
+      height: 1px;
+      background: var(--rule);
+      margin: 10px 0;
+    }
+
+    .inspect-veracity-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inspect-veracity-val {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .inspect-veracity-meta {
+      text-align: right;
+    }
+
+    .inspect-tier {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      line-height: 1.25;
+    }
+
+    .inspect-claims {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* Minimal 4-segment consensus hairline bar */
+    .consensus-bar {
+      display: flex;
+      height: 3px;
+      width: 100%;
+      border-radius: 2px;
+      overflow: hidden;
+      gap: 1.5px;
+      margin: 10px 0 6px;
+      background: transparent;
+    }
+
+    .consensus-seg {
+      height: 100%;
+      border-radius: 1px;
+    }
+
+    .consensus-seg--high { background: var(--cons-high); }
+    .consensus-seg--mod { background: var(--cons-mod); }
+    .consensus-seg--cont { background: var(--cons-cont); }
+    .consensus-seg--insuff { background: var(--cons-insuff); }
+
+    .consensus-micro {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .inspect-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .inspect-stat-label {
+      color: var(--ink-muted);
+      margin-right: 5px;
+    }
+
+    .inspect-stat-val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inspect-hint {
+      margin: 9px 0 0;
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      line-height: 1.3;
+    }
+
+    /* ========================================================================
+       APPLE iOS-CURVE EDITORIAL CLAIM SHEET (CLICK / MOBILE TAP)
+       ======================================================================== */
+    .sheet-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(20, 20, 19, 0.16);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-sheet), visibility 280ms;
+    }
+
+    .sheet-scrim.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .claim-sheet {
+      position: fixed;
+      top: calc(var(--fe-switcher-height, 34px) + 12px);
+      right: 12px;
+      bottom: 12px;
+      z-index: 80;
+      width: min(448px, calc(100vw - 24px));
+      background: var(--paper-elevated);
+      border: 1px solid rgba(20, 20, 19, 0.085);
+      border-radius: 16px;
+      box-shadow:
+        0 24px 56px -12px rgba(20, 20, 19, 0.18),
+        0 4px 12px rgba(20, 20, 19, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(calc(100% + 20px), 0, 0);
+      transition:
+        transform 380ms var(--ease-sheet),
+        visibility 380ms;
+    }
+
+    .claim-sheet.is-open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .sheet-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 22px 24px 28px;
+      overscroll-behavior: contain;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sheet-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .sheet-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--paper-recess);
+      border: 2px solid var(--ink-faint);
+    }
+
+    .sheet-avatar.is-archived {
+      border-style: dashed;
+    }
+
+    .sheet-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sheet-party {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .sheet-close {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      width: 44px;
+      height: 44px;
+      margin: -8px -10px -8px 0;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease-ui), color 140ms var(--ease-ui), transform 100ms ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sheet-close:hover {
+        background: var(--paper-recess);
+        color: var(--ink);
+      }
+    }
+
+    .sheet-close:active {
+      transform: scale(0.95);
+    }
+
+    /* Sheet Metrics Strip — Quiet Typographic Hairlines */
+    .sheet-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sheet-metric-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .sheet-metric-val {
+      display: block;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sheet-metric-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .sheet-consensus-block {
+      padding: 14px 0 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sheet-kicker {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .sheet-claim-section {
+      padding-top: 18px;
+    }
+
+    .sheet-claim-meta {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .sheet-quote {
+      margin: 0 0 16px;
+      padding: 2px 0 2px 15px;
+      border-left: 2px solid var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .sheet-timestamp {
+      display: inline-block;
+      margin: -8px 0 14px 17px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .sheet-prop-block {
+      margin-bottom: 16px;
+    }
+
+    .sheet-prop-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .sheet-verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .sheet-verdict-row strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sheet-citation-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(29, 74, 138, 0.35);
+      transition: color 140ms var(--ease-ui), text-decoration-color 140ms var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sheet-citation-link:hover {
+        color: var(--accent-hover);
+        text-decoration-color: var(--accent-hover);
+      }
+    }
+
+    .sheet-poll-note {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* ========================================================================
+       QUIET EDITORIAL COLOPHON (BELOW THE FOLD)
+       ======================================================================== */
+    .colophon {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 44px var(--gutter) 64px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.15fr);
+      gap: 36px 48px;
+    }
+
+    .colophon-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .colophon-text {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    .colophon-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .key-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .key-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .key-glyph {
+      width: 28px;
+      height: 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .credits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 18px;
+    }
+
+    .credits-item {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .credits-item a {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(20, 20, 19, 0.22);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .credits-item a:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+    }
+
+    /* ========================================================================
+       RESPONSIVE MOBILE LAYOUT (390×844 ZERO OVERFLOW)
+       ======================================================================== */
+    @media (max-width: 900px) {
+      .colophon-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --gutter: 16px;
+      }
+
+      .instrument-stage {
+        min-height: auto;
+      }
+
+      .masthead {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px var(--gutter) 8px;
+      }
+
+      .masthead-title {
+        font-size: clamp(1.9rem, 7.6vw, 2.35rem);
+      }
+
+      .masthead-subline {
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      .masthead-actions {
+        justify-content: space-between;
+        padding-bottom: 0;
+        gap: 12px;
+      }
+
+      .canvas-stage {
+        padding: 4px var(--gutter) 18px;
+        min-height: auto;
+      }
+
+      .compass-plane {
+        height: 472px;
+        min-height: 460px;
+        padding-bottom: 42px;
+        flex: 0 0 auto;
+      }
+
+      .axis-pole {
+        font-size: 11px;
+        padding: 3px 4px;
+      }
+
+      .axis-pole--bottom {
+        bottom: 42px;
+      }
+
+      .axis-pole--left,
+      .axis-pole--right {
+        top: auto;
+        bottom: 2px;
+        transform: none;
+        max-width: 48%;
+        line-height: 1.25;
+      }
+
+      .axis-pole--left::before {
+        content: "← ";
+        opacity: 0.6;
+      }
+
+      .axis-pole--right::after {
+        content: " →";
+        opacity: 0.6;
+      }
+
+      .axis-pole--left:active,
+      .axis-pole--right:active {
+        transform: scale(0.97);
+      }
+
+      /* Single-row compact floating dock tucked cleanly beneath the compass */
+      .instrument-dock {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin: 12px auto 0;
+        width: fit-content;
+        max-width: 100%;
+        height: 44px;
+        gap: 2px;
+        padding: 4px;
+      }
+
+      .dock-trigger {
+        padding: 0 8px;
+        font-size: 12.5px;
+        gap: 4px;
+      }
+
+      .dock-trigger-label {
+        max-width: 76px;
+      }
+
+      .dock-timeline {
+        padding: 0 6px 0 5px;
+        gap: 6px;
+      }
+
+      .timeline-bound {
+        display: none;
+      }
+
+      .timeline-rail-wrap {
+        width: 68px;
+      }
+
+      .timeline-wave-label {
+        font-size: 11.5px;
+        min-width: 48px;
+      }
+
+      /* Mobile bottom sheet */
+      .claim-sheet {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 85svh;
+        border-radius: 18px 18px 0 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        transform: translate3d(0, 100%, 0);
+      }
+
+      .sheet-scroll {
+        padding: 18px 18px 28px;
+      }
+
+      .sheet-metrics {
+        gap: 8px;
+      }
+
+      .sheet-metric-val {
+        font-size: 18px;
+      }
+
+      .credits-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-v2-id="03" data-v2-paper="#FAFAF8">
+  <div class="instrument-stage">
+    <!-- Whisper-Thin Asymmetrical Header -->
+    <header class="masthead">
+      <div class="masthead-lead">
+        <h1 class="masthead-title" id="masthead-title">France 2027 — Bas les masques</h1>
+        <p class="masthead-subline" id="masthead-subline"></p>
+      </div>
+      <div class="masthead-actions">
+        <div class="mode-switch" id="mode-switch" role="group" aria-label="Mode d’affichage">
+          <div class="mode-switch-thumb" id="mode-switch-thumb" aria-hidden="true"></div>
+          <button type="button" class="mode-switch-btn is-active" id="btn-mode-faces" data-mode="faces" aria-pressed="true">Visages</button>
+          <button type="button" class="mode-switch-btn" id="btn-mode-blind" data-mode="blind" aria-pressed="false">À l’aveugle</button>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn is-active" id="btn-lang-fr" data-lang="fr" aria-pressed="true">FR</button>
+          <span class="lang-slash" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Canvas Gallery Cartesian Plane -->
+    <main class="canvas-stage" id="canvas-stage">
+      <div class="compass-plane" id="compass-plane">
+        <svg id="compass-svg" class="compass-svg" role="img" aria-label="Boussole politique 2027">
+          <defs id="compass-defs"></defs>
+          <g class="layer-grid" id="layer-grid"></g>
+          <g class="layer-crosshair" id="layer-crosshair"></g>
+          <g class="layer-anchors" id="layer-anchors"></g>
+          <g class="layer-nodes" id="layer-nodes"></g>
+          <g class="layer-anchors-rim" id="layer-anchors-rim"></g>
+        </svg>
+
+        <!-- 4 Compass Pole Neutral Labels (no boxed chrome, no (i) icons) -->
+        <button type="button" class="axis-pole axis-pole--top" id="pole-y-max" data-axis="y" aria-haspopup="dialog" aria-expanded="false"></button>
+        <button type="button" class="axis-pole axis-pole--bottom" id="pole-y-min" data-axis="y" aria-haspopup="dialog" aria-expanded="false"></button>
+        <button type="button" class="axis-pole axis-pole--left" id="pole-x-min" data-axis="x" aria-haspopup="dialog" aria-expanded="false"></button>
+        <button type="button" class="axis-pole axis-pole--right" id="pole-x-max" data-axis="x" aria-haspopup="dialog" aria-expanded="false"></button>
+      </div>
+
+      <!-- Bret Victor / Apple Floating Bottom Instrument Dock -->
+      <nav class="instrument-dock" id="instrument-dock" aria-label="Lentilles d’analyse">
+        <button type="button" class="dock-trigger" id="btn-domain" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dock-dot" aria-hidden="true"></span>
+          <span class="dock-trigger-label" id="domain-btn-label">Domaine</span>
+          <svg class="dock-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button type="button" class="dock-trigger" id="btn-filters" aria-haspopup="dialog" aria-expanded="false">
+          <span class="dock-dot" aria-hidden="true"></span>
+          <span class="dock-trigger-label" id="filters-btn-label">Filtres</span>
+          <span class="dock-count tabular" id="filters-active-count"></span>
+          <svg class="dock-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <div class="dock-timeline">
+          <span class="timeline-bound tabular" aria-hidden="true">2026</span>
+          <div class="timeline-rail-wrap">
+            <input type="range" id="timeline-range" class="timeline-input" min="0" max="4" step="1" value="4" aria-label="Chronologie de campagne">
+            <div class="timeline-track" aria-hidden="true">
+              <div class="timeline-fill" id="timeline-fill"></div>
+              <div class="timeline-ticks">
+                <span class="timeline-tick"></span>
+                <span class="timeline-tick"></span>
+                <span class="timeline-tick"></span>
+                <span class="timeline-tick"></span>
+                <span class="timeline-tick"></span>
+              </div>
+              <div class="timeline-thumb" id="timeline-thumb"></div>
+            </div>
+          </div>
+          <span class="timeline-wave-label tabular" id="timeline-wave-label">T1 2027</span>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Quiet Editorial Colophon (Below the Fold) -->
+  <footer class="colophon" id="colophon">
+    <div class="colophon-grid">
+      <div>
+        <h2 class="colophon-heading" id="colophon-key-heading">Clé de lecture</h2>
+        <ul class="key-list" id="colophon-key-list"></ul>
+      </div>
+      <div>
+        <h2 class="colophon-heading" id="colophon-method-heading">Méthodologie &amp; transparence</h2>
+        <p class="colophon-text" id="colophon-illustrative"></p>
+        <p class="colophon-text" id="colophon-poll-law"></p>
+        <p class="colophon-text" id="colophon-method"></p>
+      </div>
+      <div>
+        <h2 class="colophon-heading" id="colophon-credits-heading">Crédits photographiques</h2>
+        <div id="colophon-credits-body"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Popovers -->
+  <div class="popover popover-domain" id="popover-domain" role="listbox" aria-hidden="true"></div>
+  <div class="popover popover-filters" id="popover-filters" role="dialog" aria-hidden="true"></div>
+  <div class="popover popover-axis" id="popover-axis" role="dialog" aria-hidden="true"></div>
+
+  <!-- Whisper-Clean Hover Inspection Card -->
+  <div class="inspect-card" id="inspect-card" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Apple iOS-Curve Editorial Claim Sheet -->
+  <div class="sheet-scrim" id="sheet-scrim" aria-hidden="true"></div>
+  <aside class="claim-sheet" id="claim-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-scroll" id="sheet-content"></div>
+  </aside>
+
+  <!-- Frozen Shared Scripts -->
+  <script src="../shared/data.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script src="./shared/data-v2.js"></script>
+  <script src="./shared/portraits-v2.js"></script>
+  <script src="./shared/switcher-v2.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      /* ======================================================================
+         LOCALIZED INSTRUMENT COPY (authentic French micro-typography)
+         ====================================================================== */
+      var COPY = {
+        fr: {
+          pageTitle: "France 2027 — Bas les masques · L’Instrument",
+          title: "France 2027 — Bas les masques",
+          deck: "Comparer les programmes sur deux axes neutres, puis juger les faits sans les visages.",
+          maskedDeck: "Visages et partis sont masqués — jugez les positions et les faits d’abord.",
+          unmaskAction: "«\u202FBas les masques\u202F»",
+          modeFaces: "Visages",
+          modeBlind: "À l’aveugle",
+          modeAria: "Mode d’affichage des candidats",
+          langAria: "Choisir la langue",
+          canvasAria: "Boussole politique des candidatures présidentielles 2027",
+          dockAria: "Lentilles d’analyse",
+          domainDefault: "Domaine",
+          filtersLabel: "Filtres",
+          timelineAria: "Vague chronologique de campagne",
+          waveShorts: ["T1 2026", "T2 2026", "T3 2026", "T4 2026", "T1 2027"],
+          sourceHeading: "Source des affirmations",
+          claimTypeHeading: "Type d’affirmation",
+          archivedHeading: "Cohorte",
+          archivedToggle: "Candidats archivés ou retirés",
+          archivedSub: "Afficher les profils retirés ou sous 2\u202F% (anneau pointillé)",
+          candidatesShown: function (n) { return n + " profils visibles"; },
+          resetLabel: "Réinitialiser",
+          veracityLabel: "Véracité",
+          pollingLabel: "Sondages",
+          positionLabel: "Position",
+          claimsCount: function (n) { return n + "\u00A0affirmations"; },
+          consHigh: "Fort",
+          consMod: "Mod.",
+          consCont: "Déb.",
+          consInsuff: "Insuff.",
+          clickCue: "Cliquer pour lire un exemple vérifié",
+          maskedParty: "Identité et parti masqués",
+          maskedPollNote: "Note méthodologique de sondage masquée pendant l’examen à l’aveugle afin d’éviter tout indice partisan.",
+          statusArchivedBelow: "Sous le seuil de 2\u202F%",
+          statusWithdrawn: "Candidature retirée",
+          consensusHeading: "Répartition du consensus scientifique",
+          sampleHeading: "Exemple d’affirmation vérifiée",
+          propHeading: "Proposition neutre évaluée à l’aveugle",
+          supportLabel: "Soutien empirique",
+          tierLabel: "Preuve",
+          tierPrefix: "Niveau",
+          consensusWord: "Consensus",
+          consensusFull: { high: "fort", moderate: "modéré", contested: "débattu", insufficient: "insuffisant" },
+          videoClip: "Extrait vidéo vérifié",
+          citationHeading: "Référence principale",
+          closeAria: "Fermer la fiche",
+          keyHeading: "Clé de lecture",
+          keySize: "Surface du cercle proportionnelle aux intentions de vote (échelle √).",
+          keyRing: "Teinte de l’anneau continue le long de l’axe économique (gauche → droite).",
+          keyArchived: "Anneau pointillé pour les candidatures retirées ou sous le seuil de 2\u202F%.",
+          keyAnchor: "Point et trait fin indiquant la coordonnée exacte des profils rapprochés.",
+          methodHeading: "Méthodologie & transparence",
+          creditsHeading: "Crédits photographiques",
+          creditsMaskedNote: "Attributions photographiques masquées pendant l’examen à l’aveugle (Wikimedia Commons, licences libres CC BY / CC BY-SA).",
+          creditsFallbackNote: "Médaillons gravés monochromes sur papier albâtre."
+        },
+        en: {
+          pageTitle: "France 2027 — Masks Off · The Instrument",
+          title: "France 2027 — Masks Off",
+          deck: "Compare platforms on two neutral axes, then judge the evidence without the faces.",
+          maskedDeck: "Faces and parties are concealed — evaluate positions and evidence first.",
+          unmaskAction: "“Masks Off”",
+          modeFaces: "Faces",
+          modeBlind: "Blind",
+          modeAria: "Candidate display mode",
+          langAria: "Choose language",
+          canvasAria: "2027 French presidential political compass",
+          dockAria: "Analytical lenses",
+          domainDefault: "Domain",
+          filtersLabel: "Filters",
+          timelineAria: "Campaign wave timeline",
+          waveShorts: ["2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4", "2027 Q1"],
+          sourceHeading: "Claim Source",
+          claimTypeHeading: "Claim Type",
+          archivedHeading: "Cohort",
+          archivedToggle: "Archived or withdrawn candidates",
+          archivedSub: "Reveal withdrawn or below-2% profiles (dashed ring)",
+          candidatesShown: function (n) { return n + " profiles shown"; },
+          resetLabel: "Reset",
+          veracityLabel: "Veracity",
+          pollingLabel: "Polling",
+          positionLabel: "Position",
+          claimsCount: function (n) { return n + " claims"; },
+          consHigh: "High",
+          consMod: "Mod.",
+          consCont: "Cont.",
+          consInsuff: "Insuff.",
+          clickCue: "Click to inspect a verified claim",
+          maskedParty: "Identity & party concealed",
+          maskedPollNote: "Polling hypothesis note concealed during blind inspection to prevent partisan cues.",
+          statusArchivedBelow: "Below 2% threshold",
+          statusWithdrawn: "Withdrawn",
+          consensusHeading: "Scientific consensus breakdown",
+          sampleHeading: "Sample verified claim",
+          propHeading: "Neutral proposition evaluated blind",
+          supportLabel: "Empirical support",
+          tierLabel: "Evidence",
+          tierPrefix: "Tier",
+          consensusWord: "Consensus",
+          consensusFull: { high: "high", moderate: "moderate", contested: "contested", insufficient: "insufficient" },
+          videoClip: "Verified video excerpt",
+          citationHeading: "Primary reference",
+          closeAria: "Close dossier",
+          keyHeading: "Reading Key",
+          keySize: "Circle area scales proportionally with voting intentions (√ scale).",
+          keyRing: "Ring pigment tracks the continuous economic axis (left → right).",
+          keyArchived: "Dashed ring denotes withdrawn candidates or profiles below 2%.",
+          keyAnchor: "Pinpoint and hairline leader mark exact coordinates in close clusters.",
+          methodHeading: "Methodology & Disclosure",
+          creditsHeading: "Portrait Attributions",
+          creditsMaskedNote: "Portrait attributions are concealed during blind inspection (Wikimedia Commons, open CC BY / CC BY-SA licenses).",
+          creditsFallbackNote: "Monochrome engraved medallions on gallery alabaster."
+        }
+      };
+
+      /* ======================================================================
+         STATE & RUNTIME REGISTRIES
+         ====================================================================== */
+      var initialLang = "fr";
+      if (window.FE_V2_SWITCHER && typeof window.FE_V2_SWITCHER.getLang === "function") {
+        initialLang = window.FE_V2_SWITCHER.getLang();
+      } else if (window.FE_ENGINE && typeof window.FE_ENGINE.defaultState === "function") {
+        initialLang = window.FE_ENGINE.defaultState().lang;
+      }
+
+      var state = {
+        lang: initialLang === "en" ? "en" : "fr",
+        domain: "all",
+        source: "all",
+        claimType: "all",
+        timelineIndex: 4,
+        showArchived: false,
+        masked: false
+      };
+
+      var computedCandidates = [];
+      var slotToCandidate = {};
+      var slotToPosition = {};
+      var hoveredSlot = null;
+      var selectedSlot = null;
+      var activePopover = null; // "domain" | "filters" | "axis" | null
+      var activeAxisKey = null; // "x" | "y" | null
+      var activeAxisTrigger = null;
+      var axisPopoverPinned = false;
+      var axisLeaveTimer = null;
+
+      var hoverEnterTimer = null;
+      var lastTooltipHideTs = 0;
+      var isResizing = false;
+      var resizeTimer = null;
+      var layoutMetrics = { width: 960, height: 560, minX: 160, maxX: 800, minY: 42, maxY: 518, xZero: 480, yZero: 280 };
+
+      /* DOM Refs */
+      var elTitle = document.getElementById("masthead-title");
+      var elSubline = document.getElementById("masthead-subline");
+      var elModeSwitch = document.getElementById("mode-switch");
+      var elModeThumb = document.getElementById("mode-switch-thumb");
+      var elBtnFaces = document.getElementById("btn-mode-faces");
+      var elBtnBlind = document.getElementById("btn-mode-blind");
+      var elBtnFr = document.getElementById("btn-lang-fr");
+      var elBtnEn = document.getElementById("btn-lang-en");
+
+      var elPlane = document.getElementById("compass-plane");
+      var elSvg = document.getElementById("compass-svg");
+      var elDefs = document.getElementById("compass-defs");
+      var elLayerGrid = document.getElementById("layer-grid");
+      var elLayerCrosshair = document.getElementById("layer-crosshair");
+      var elLayerAnchors = document.getElementById("layer-anchors");
+      var elLayerNodes = document.getElementById("layer-nodes");
+      var elLayerAnchorsRim = document.getElementById("layer-anchors-rim");
+
+      var elPoleYMax = document.getElementById("pole-y-max");
+      var elPoleYMin = document.getElementById("pole-y-min");
+      var elPoleXMin = document.getElementById("pole-x-min");
+      var elPoleXMax = document.getElementById("pole-x-max");
+
+      var elDock = document.getElementById("instrument-dock");
+      var elBtnDomain = document.getElementById("btn-domain");
+      var elDomainBtnLabel = document.getElementById("domain-btn-label");
+      var elBtnFilters = document.getElementById("btn-filters");
+      var elFiltersBtnLabel = document.getElementById("filters-btn-label");
+      var elFiltersCount = document.getElementById("filters-active-count");
+      var elTimelineRange = document.getElementById("timeline-range");
+      var elTimelineFill = document.getElementById("timeline-fill");
+      var elTimelineThumb = document.getElementById("timeline-thumb");
+      var elTimelineWave = document.getElementById("timeline-wave-label");
+
+      var elPopDomain = document.getElementById("popover-domain");
+      var elPopFilters = document.getElementById("popover-filters");
+      var elPopAxis = document.getElementById("popover-axis");
+      var elInspectCard = document.getElementById("inspect-card");
+      var elSheetScrim = document.getElementById("sheet-scrim");
+      var elClaimSheet = document.getElementById("claim-sheet");
+      var elSheetContent = document.getElementById("sheet-content");
+
+      var elColKeyHeading = document.getElementById("colophon-key-heading");
+      var elColKeyList = document.getElementById("colophon-key-list");
+      var elColMethodHeading = document.getElementById("colophon-method-heading");
+      var elColIllustrative = document.getElementById("colophon-illustrative");
+      var elColPollLaw = document.getElementById("colophon-poll-law");
+      var elColMethod = document.getElementById("colophon-method");
+      var elColCreditsHeading = document.getElementById("colophon-credits-heading");
+      var elColCreditsBody = document.getElementById("colophon-credits-body");
+
+      /* ======================================================================
+         TYPOGRAPHY & FORMATTING HELPERS
+         ====================================================================== */
+      function C() {
+        return COPY[state.lang] || COPY.fr;
+      }
+
+      function formatFrText(str) {
+        if (!str || state.lang !== "fr") return str || "";
+        return String(str)
+          .replace(/'/g, "\u2019")
+          .replace(/«\s+/g, "«\u202F")
+          .replace(/\s+»/g, "\u202F»")
+          .replace(/\s+([;:!?%])/g, "\u202F$1");
+      }
+
+      function formatEnText(str) {
+        if (!str) return "";
+        return String(str).replace(/'/g, "\u2019");
+      }
+
+      function typo(str) {
+        return state.lang === "fr" ? formatFrText(str) : formatEnText(str);
+      }
+
+      function fmtCoord(v) {
+        var num = Number(v) || 0;
+        var sign = num > 0.004 ? "+" : num < -0.004 ? "\u2212" : "";
+        var abs = Math.abs(num).toFixed(2);
+        if (state.lang === "fr") abs = abs.replace(".", ",");
+        return sign + abs;
+      }
+
+      function fmtPct(v, decimals) {
+        var d = typeof decimals === "number" ? decimals : 0;
+        var s = (Number(v) || 0).toFixed(d);
+        if (state.lang === "fr") {
+          return s.replace(".", ",") + "\u202F%";
+        }
+        return s + "%";
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getMineralColor(c) {
+        if (c && c.mineralRingColor) return c.mineralRingColor;
+        if (window.FE_V2_DATA && typeof window.FE_V2_DATA.mineralSpectrum === "function") {
+          return window.FE_V2_DATA.mineralSpectrum(c.x);
+        }
+        return c.ringColor || "#1D4A8A";
+      }
+
+      function getPortraitUri(c) {
+        if (window.FE_V2_PORTRAITS) {
+          if (state.masked && typeof window.FE_V2_PORTRAITS.getMaskedDataUri === "function") {
+            return window.FE_V2_PORTRAITS.getMaskedDataUri(c.maskedLetter, "alabaster");
+          }
+          if (!state.masked && typeof window.FE_V2_PORTRAITS.getPortraitDataUri === "function") {
+            return window.FE_V2_PORTRAITS.getPortraitDataUri(c.id);
+          }
+        }
+        return "";
+      }
+
+      function getDisplayName(c) {
+        if (state.masked) {
+          return state.lang === "en" ? "Candidate " + c.maskedLetter : "Candidat " + c.maskedLetter;
+        }
+        return c.name;
+      }
+
+      function getDisplayParty(c) {
+        if (state.masked) {
+          return C().maskedParty;
+        }
+        var extra = "";
+        if (c.status === "withdrawn") {
+          extra = " · " + C().statusWithdrawn;
+        } else if (c.status === "below_threshold") {
+          extra = " · " + C().statusArchivedBelow;
+        }
+        return typo(c.party) + extra;
+      }
+
+      function getDomainLabel(id) {
+        var list = (window.FE_DATA && window.FE_DATA.domains) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            return typo(state.lang === "en" ? list[i].labelEn : list[i].labelFr);
+          }
+        }
+        return C().domainDefault;
+      }
+
+      function getSourceLabel(id) {
+        var list = (window.FE_DATA && window.FE_DATA.sources) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            return typo(state.lang === "en" ? list[i].labelEn : list[i].labelFr);
+          }
+        }
+        return "";
+      }
+
+      function getClaimTypeLabel(id) {
+        var list = (window.FE_DATA && window.FE_DATA.claimTypes) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            return typo(state.lang === "en" ? list[i].labelEn : list[i].labelFr);
+          }
+        }
+        return "";
+      }
+
+      function getV2Copy(key, fallback) {
+        var v2 = window.FE_V2_DATA && window.FE_V2_DATA.copy && window.FE_V2_DATA.copy[state.lang];
+        if (v2 && typeof v2[key] === "string" && v2[key].length > 0) {
+          return typo(v2[key]);
+        }
+        return typo(fallback || "");
+      }
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+              el.setAttribute(k, attrs[k]);
+            }
+          }
+        }
+        return el;
+      }
+
+      /* ======================================================================
+         COMPUTATION WRAPPER
+         ====================================================================== */
+      function computeCurrentCandidates() {
+        if (window.FE_V2_DATA && typeof window.FE_V2_DATA.computeV2Candidates === "function") {
+          return window.FE_V2_DATA.computeV2Candidates(state);
+        }
+        if (window.FE_ENGINE && typeof window.FE_ENGINE.computeCandidates === "function") {
+          return window.FE_ENGINE.computeCandidates(state);
+        }
+        return [];
+      }
+
+      /* ======================================================================
+         HEADER & SCULPTURAL SEGMENTED SWITCH
+         ====================================================================== */
+      function positionModeThumb() {
+        var activeBtn = state.masked ? elBtnBlind : elBtnFaces;
+        if (!activeBtn || !elModeThumb) return;
+        var left = activeBtn.offsetLeft - 3;
+        var width = activeBtn.offsetWidth;
+        elModeThumb.style.width = width + "px";
+        elModeThumb.style.transform = "translate3d(" + left + "px, 0, 0)";
+      }
+
+      function renderHeader() {
+        var c = C();
+        document.documentElement.lang = state.lang;
+        document.title = c.pageTitle;
+        elTitle.textContent = c.title;
+
+        elModeSwitch.setAttribute("aria-label", c.modeAria);
+        elModeSwitch.classList.toggle("is-masked", state.masked);
+        elBtnFaces.textContent = c.modeFaces;
+        elBtnBlind.textContent = c.modeBlind;
+        elBtnFaces.classList.toggle("is-active", !state.masked);
+        elBtnBlind.classList.toggle("is-active", state.masked);
+        elBtnFaces.setAttribute("aria-pressed", state.masked ? "false" : "true");
+        elBtnBlind.setAttribute("aria-pressed", state.masked ? "true" : "false");
+
+        elBtnFr.classList.toggle("is-active", state.lang === "fr");
+        elBtnEn.classList.toggle("is-active", state.lang === "en");
+        elBtnFr.setAttribute("aria-pressed", state.lang === "fr" ? "true" : "false");
+        elBtnEn.setAttribute("aria-pressed", state.lang === "en" ? "true" : "false");
+
+        elSubline.classList.toggle("is-masked", state.masked);
+        if (state.masked) {
+          elSubline.innerHTML =
+            escapeHtml(c.maskedDeck) +
+            ' <button type="button" class="unmask-inline" id="inline-unmask-btn">' +
+            escapeHtml(c.unmaskAction) +
+            "</button>";
+          var unmaskBtn = document.getElementById("inline-unmask-btn");
+          if (unmaskBtn) {
+            unmaskBtn.addEventListener("click", function () {
+              setMasked(false, true);
+            });
+          }
+        } else {
+          elSubline.textContent = c.deck;
+        }
+
+        document.body.classList.toggle("is-masked", state.masked);
+        requestAnimationFrame(positionModeThumb);
+      }
+
+      /* ======================================================================
+         AXIS LABELS & FLOATING DOCK
+         ====================================================================== */
+      function renderAxisLabels() {
+        var axes = window.FE_DATA && window.FE_DATA.axes;
+        if (!axes) return;
+        var isEn = state.lang === "en";
+        elPoleYMax.textContent = typo(isEn ? axes.y.maxLabelEn : axes.y.maxLabelFr);
+        elPoleYMin.textContent = typo(isEn ? axes.y.minLabelEn : axes.y.minLabelFr);
+        elPoleXMin.textContent = typo(isEn ? axes.x.minLabelEn : axes.x.minLabelFr);
+        elPoleXMax.textContent = typo(isEn ? axes.x.maxLabelEn : axes.x.maxLabelFr);
+        elSvg.setAttribute("aria-label", C().canvasAria);
+      }
+
+      function renderDock() {
+        var c = C();
+        elDock.setAttribute("aria-label", c.dockAria);
+        elTimelineRange.setAttribute("aria-label", c.timelineAria);
+
+        // Domain trigger
+        var domainActive = state.domain !== "all";
+        elBtnDomain.classList.toggle("has-active", domainActive);
+        elDomainBtnLabel.textContent = domainActive ? getDomainLabel(state.domain) : c.domainDefault;
+
+        // Filters trigger
+        var activeFilterCount = 0;
+        if (state.source !== "all") activeFilterCount++;
+        if (state.claimType !== "all") activeFilterCount++;
+        if (state.showArchived) activeFilterCount++;
+
+        elBtnFilters.classList.toggle("has-active", activeFilterCount > 0);
+        elFiltersBtnLabel.textContent = c.filtersLabel;
+        elFiltersCount.textContent = activeFilterCount > 0 ? String(activeFilterCount) : "";
+
+        // Timeline scrubber
+        var idx = state.timelineIndex;
+        var pct = (idx / 4) * 100;
+        elTimelineRange.value = String(idx);
+        elTimelineFill.style.width = pct + "%";
+        elTimelineThumb.style.left = pct + "%";
+        elTimelineWave.textContent = c.waveShorts[idx] || c.waveShorts[4];
+      }
+
+      /* ======================================================================
+         CARTESIAN PLANE GEOMETRY & SVG RENDERING
+         ====================================================================== */
+      function measurePlane() {
+        var rect = elSvg.getBoundingClientRect();
+        var w = Math.max(300, Math.round(rect.width));
+        var h = Math.max(340, Math.round(rect.height));
+        var isMobile = window.innerWidth <= 720;
+
+        var padL = isMobile ? 22 : Math.min(182, Math.max(148, Math.round(w * 0.14)));
+        var padR = padL;
+        var padT = isMobile ? 34 : 38;
+        var padB = isMobile ? 34 : 36;
+
+        layoutMetrics = {
+          width: w,
+          height: h,
+          minX: padL,
+          maxX: w - padR,
+          minY: padT,
+          maxY: h - padB,
+          xZero: Math.round(padL + (w - padL - padR) * 0.5) + 0.5,
+          yZero: Math.round(padT + (h - padT - padB) * 0.5) + 0.5,
+          isMobile: isMobile
+        };
+
+        elSvg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      }
+
+      function coordToPx(x, y) {
+        var m = layoutMetrics;
+        var px = m.minX + ((x + 1) / 2) * (m.maxX - m.minX);
+        var py = m.maxY - ((y + 1) / 2) * (m.maxY - m.minY);
+        return { x: px, y: py };
+      }
+
+      function renderGrid() {
+        var m = layoutMetrics;
+        elLayerGrid.innerHTML = "";
+
+        var xMidL = Math.round(m.minX + (m.maxX - m.minX) * 0.25) + 0.5;
+        var xMidR = Math.round(m.minX + (m.maxX - m.minX) * 0.75) + 0.5;
+        var yMidT = Math.round(m.minY + (m.maxY - m.minY) * 0.25) + 0.5;
+        var yMidB = Math.round(m.minY + (m.maxY - m.minY) * 0.75) + 0.5;
+
+        // Observable-Plot-grade whisper interior reference hairlines at ±0.5
+        [xMidL, xMidR].forEach(function (vx) {
+          elLayerGrid.appendChild(svgEl("line", { x1: vx, y1: m.minY, x2: vx, y2: m.maxY, class: "grid-hairline" }));
+        });
+        [yMidT, yMidB].forEach(function (hy) {
+          elLayerGrid.appendChild(svgEl("line", { x1: m.minX, y1: hy, x2: m.maxX, y2: hy, class: "grid-hairline" }));
+        });
+
+        // Crisp central 0-axes
+        elLayerGrid.appendChild(svgEl("line", { x1: m.minX, y1: m.yZero, x2: m.maxX, y2: m.yZero, class: "axis-line" }));
+        elLayerGrid.appendChild(svgEl("line", { x1: m.xZero, y1: m.minY, x2: m.xZero, y2: m.maxY, class: "axis-line" }));
+
+        // Subtle Dieter Rams calibration micro-ticks at ±1 and ±0.5 on central axes
+        [m.minX, xMidL, xMidR, m.maxX].forEach(function (tx) {
+          var sx = Math.round(tx) + 0.5;
+          elLayerGrid.appendChild(svgEl("line", { x1: sx, y1: m.yZero - 3, x2: sx, y2: m.yZero + 3, class: "axis-tick" }));
+        });
+        [m.minY, yMidT, yMidB, m.maxY].forEach(function (ty) {
+          var sy = Math.round(ty) + 0.5;
+          elLayerGrid.appendChild(svgEl("line", { x1: m.xZero - 3, y1: sy, x2: m.xZero + 3, y2: sy, class: "axis-tick" }));
+        });
+
+        // Delicate center origin cross
+        elLayerGrid.appendChild(svgEl("line", { x1: m.xZero - 5, y1: m.yZero, x2: m.xZero + 5, y2: m.yZero, class: "origin-mark" }));
+        elLayerGrid.appendChild(svgEl("line", { x1: m.xZero, y1: m.yZero - 5, x2: m.xZero, y2: m.yZero + 5, class: "origin-mark" }));
+      }
+
+      function renderCandidates(unmaskReveal) {
+        computedCandidates = computeCurrentCandidates();
+        slotToCandidate = {};
+        slotToPosition = {};
+
+        var m = layoutMetrics;
+        var minR = m.isMobile ? 15 : 19;
+        var maxR = m.isMobile ? 29 : 39;
+        var pad = m.isMobile ? 16 : 30;
+
+        // Map candidates to anchor pixels
+        var rawNodes = computedCandidates.map(function (c) {
+          var pt = coordToPx(c.x, c.y);
+          var r = window.FE_ENGINE.computeRadius(c.pollingPct, minR, maxR);
+          slotToCandidate[c.maskedLetter] = c;
+          return {
+            id: c.maskedLetter,
+            anchorX: pt.x,
+            anchorY: pt.y,
+            r: r
+          };
+        });
+
+        var resolved = window.FE_ENGINE.resolveCollisions(
+          rawNodes,
+          { minX: m.minX + 4, maxX: m.maxX - 4, minY: m.minY + 4, maxY: m.maxY - 4 },
+          pad
+        );
+
+        resolved.forEach(function (pos) {
+          slotToPosition[pos.id] = pos;
+        });
+
+        // Sort largest-first so smaller medallions sit comfortably on top in paint order
+        var ordered = computedCandidates.slice().sort(function (a, b) {
+          var pa = slotToPosition[a.maskedLetter];
+          var pb = slotToPosition[b.maskedLetter];
+          return (pb ? pb.r : 20) - (pa ? pa.r : 20);
+        });
+
+        // Render exact-coordinate anchor pinpoints + hairline leaders visible at rest on clusters without occluding faces
+        elLayerAnchors.innerHTML = "";
+        elLayerAnchorsRim.innerHTML = "";
+        ordered.forEach(function (c) {
+          var pos = slotToPosition[c.maskedLetter];
+          if (!pos || !pos.displaced) return;
+
+          var dx = pos.anchorX - pos.x;
+          var dy = pos.anchorY - pos.y;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          var ux = dx / dist;
+          var uy = dy / dist;
+          var color = getMineralColor(c);
+
+          if (dist > pos.r + 2.5) {
+            // Exact anchor sits cleanly outside the medallion rim
+            var gUnder = svgEl("g", { class: "anchor-group", "data-anchor-slot": c.maskedLetter });
+            gUnder.appendChild(svgEl("line", {
+              x1: (pos.x + ux * (pos.r + 2)).toFixed(1),
+              y1: (pos.y + uy * (pos.r + 2)).toFixed(1),
+              x2: pos.anchorX.toFixed(1),
+              y2: pos.anchorY.toFixed(1),
+              class: "anchor-leader"
+            }));
+            elLayerAnchors.appendChild(gUnder);
+
+            var gTop = svgEl("g", { class: "anchor-group", "data-anchor-slot": c.maskedLetter });
+            gTop.appendChild(svgEl("circle", {
+              cx: pos.anchorX.toFixed(1),
+              cy: pos.anchorY.toFixed(1),
+              r: "4.6",
+              class: "anchor-pin-halo"
+            }));
+            gTop.appendChild(svgEl("circle", {
+              cx: pos.anchorX.toFixed(1),
+              cy: pos.anchorY.toFixed(1),
+              r: "2.8",
+              fill: color,
+              class: "anchor-pin"
+            }));
+            elLayerAnchorsRim.appendChild(gTop);
+          } else if (dist >= pos.r * 0.74) {
+            // Tight cluster: exact coordinate kisses the outer rim (never occludes face)
+            var rimX = pos.x + ux * (pos.r + 1.5);
+            var rimY = pos.y + uy * (pos.r + 1.5);
+            var gRim = svgEl("g", { class: "anchor-group", "data-anchor-slot": c.maskedLetter });
+            gRim.appendChild(svgEl("line", {
+              x1: rimX.toFixed(1),
+              y1: rimY.toFixed(1),
+              x2: (pos.x + ux * (pos.r + 7)).toFixed(1),
+              y2: (pos.y + uy * (pos.r + 7)).toFixed(1),
+              class: "anchor-leader"
+            }));
+            gRim.appendChild(svgEl("circle", {
+              cx: pos.anchorX.toFixed(1),
+              cy: pos.anchorY.toFixed(1),
+              r: "4.4",
+              class: "anchor-pin-halo"
+            }));
+            gRim.appendChild(svgEl("circle", {
+              cx: pos.anchorX.toFixed(1),
+              cy: pos.anchorY.toFixed(1),
+              r: "2.6",
+              fill: color,
+              class: "anchor-pin"
+            }));
+            elLayerAnchorsRim.appendChild(gRim);
+          } else {
+            // Subtle nudge: whisper-fine outer directional tick only (zero face occlusion)
+            var gTick = svgEl("g", { class: "anchor-group", "data-anchor-slot": c.maskedLetter });
+            gTick.appendChild(svgEl("line", {
+              x1: (pos.x + ux * (pos.r + 2.5)).toFixed(1),
+              y1: (pos.y + uy * (pos.r + 2.5)).toFixed(1),
+              x2: (pos.x + ux * (pos.r + 7.5)).toFixed(1),
+              y2: (pos.y + uy * (pos.r + 7.5)).toFixed(1),
+              class: "anchor-leader"
+            }));
+            gTick.appendChild(svgEl("circle", {
+              cx: (pos.x + ux * (pos.r + 8.5)).toFixed(1),
+              cy: (pos.y + uy * (pos.r + 8.5)).toFixed(1),
+              r: "2.0",
+              fill: color,
+              class: "anchor-pin"
+            }));
+            elLayerAnchorsRim.appendChild(gTick);
+          }
+        });
+
+        // Persist node <g> elements keyed strictly by maskedLetter (A–L) for smooth CSS glide & zero DOM identity leaks
+        var existingBySlot = {};
+        var children = elLayerNodes.querySelectorAll(".cand-node");
+        for (var i = 0; i < children.length; i++) {
+          existingBySlot[children[i].getAttribute("data-slot")] = children[i];
+        }
+
+        var visibleSlots = {};
+        ordered.forEach(function (c, idx) {
+          var slot = c.maskedLetter;
+          visibleSlots[slot] = true;
+          var pos = slotToPosition[slot];
+          if (!pos) return;
+
+          var ringColor = getMineralColor(c);
+          var portraitUri = getPortraitUri(c);
+          var clipId = "clip-slot-" + slot;
+
+          // Update or create circular clipPath
+          var clipEl = document.getElementById(clipId);
+          if (!clipEl) {
+            clipEl = svgEl("clipPath", { id: clipId });
+            clipEl.appendChild(svgEl("circle", { cx: "0", cy: "0", r: pos.r.toFixed(1) }));
+            elDefs.appendChild(clipEl);
+          } else {
+            clipEl.firstChild.setAttribute("r", pos.r.toFixed(1));
+          }
+
+          var nodeG = existingBySlot[slot];
+          if (!nodeG) {
+            nodeG = buildCandidateNode(slot);
+            elLayerNodes.appendChild(nodeG);
+          }
+
+          // Update coordinates via CSS transform for smooth --ease-glide motion
+          nodeG.style.transform = "translate(" + pos.x.toFixed(1) + "px, " + pos.y.toFixed(1) + "px)";
+          nodeG.classList.toggle("is-archived", Boolean(c.isArchived));
+          nodeG.classList.toggle("is-selected", selectedSlot === slot);
+
+          // Zero-leak ARIA label
+          var labelName = getDisplayName(c);
+          var ariaSummary =
+            labelName +
+            " — " +
+            C().veracityLabel +
+            " " +
+            fmtPct(c.veracity, 0) +
+            ", " +
+            C().pollingLabel +
+            " " +
+            fmtPct(c.pollingPct, 1);
+          nodeG.setAttribute("aria-label", ariaSummary);
+
+          // Update inner geometry
+          var rStr = pos.r.toFixed(1);
+          var halo = nodeG.querySelector(".cand-halo");
+          var img = nodeG.querySelector(".cand-img");
+          var ring = nodeG.querySelector(".cand-ring");
+          var focusRing = nodeG.querySelector(".cand-focus-ring");
+          var hit = nodeG.querySelector(".cand-hit");
+
+          halo.setAttribute("r", (pos.r + 0.5).toFixed(1));
+          img.setAttribute("x", (-pos.r).toFixed(1));
+          img.setAttribute("y", (-pos.r).toFixed(1));
+          img.setAttribute("width", (pos.r * 2).toFixed(1));
+          img.setAttribute("height", (pos.r * 2).toFixed(1));
+          img.setAttribute("clip-path", "url(#" + clipId + ")");
+          if (portraitUri) {
+            img.setAttribute("href", portraitUri);
+          }
+          ring.setAttribute("r", rStr);
+          ring.setAttribute("stroke", ringColor);
+          focusRing.setAttribute("r", (pos.r + 5).toFixed(1));
+          hit.setAttribute("r", Math.max(22, pos.r + 4).toFixed(1));
+
+          if (unmaskReveal) {
+            nodeG.classList.remove("is-unmasking");
+            var scaleEl = nodeG.querySelector(".cand-node-scale");
+            if (scaleEl) {
+              scaleEl.style.animationDelay = (idx * 16) + "ms";
+            }
+            void nodeG.offsetWidth;
+            nodeG.classList.add("is-unmasking");
+          }
+        });
+
+        // Remove nodes no longer in current cohort (e.g., archived toggled off)
+        for (var oldSlot in existingBySlot) {
+          if (Object.prototype.hasOwnProperty.call(existingBySlot, oldSlot) && !visibleSlots[oldSlot]) {
+            existingBySlot[oldSlot].remove();
+            var oldClip = document.getElementById("clip-slot-" + oldSlot);
+            if (oldClip) oldClip.remove();
+            if (hoveredSlot === oldSlot) clearHover();
+            if (selectedSlot === oldSlot) closeSheet();
+          }
+        }
+
+        // Re-apply focus dimming if hovering
+        if (hoveredSlot && slotToCandidate[hoveredSlot]) {
+          applySpatialFocus(hoveredSlot);
+          updateInspectCard(hoveredSlot);
+        } else {
+          applySpatialFocus(null);
+        }
+      }
+
+      function buildCandidateNode(slot) {
+        var g = svgEl("g", {
+          class: "cand-node",
+          "data-slot": slot,
+          tabindex: "0",
+          role: "button"
+        });
+
+        var scaleG = svgEl("g", { class: "cand-node-scale" });
+        scaleG.appendChild(svgEl("circle", { cx: "0", cy: "0", r: "22", class: "cand-halo" }));
+        scaleG.appendChild(svgEl("image", {
+          x: "-22",
+          y: "-22",
+          width: "44",
+          height: "44",
+          preserveAspectRatio: "xMidYMid slice",
+          class: "cand-img"
+        }));
+        scaleG.appendChild(svgEl("circle", { cx: "0", cy: "0", r: "22", class: "cand-ring" }));
+        scaleG.appendChild(svgEl("circle", { cx: "0", cy: "0", r: "27", class: "cand-focus-ring" }));
+        g.appendChild(scaleG);
+
+        // Non-scaling generous hit circle prevents pointerenter flicker storms
+        g.appendChild(svgEl("circle", { cx: "0", cy: "0", r: "26", class: "cand-hit" }));
+
+        g.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "touch") return;
+          if (hoveredSlot === slot) return;
+          scheduleHover(slot);
+        });
+
+        g.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "touch") return;
+          if (hoveredSlot === slot) {
+            clearHover();
+          } else if (hoverEnterTimer) {
+            clearTimeout(hoverEnterTimer);
+            hoverEnterTimer = null;
+          }
+        });
+
+        g.addEventListener("focus", function () {
+          // Never call appendChild here! Pure visual state only.
+          if (document.activeElement === g) {
+            activateHoverImmediate(slot);
+          }
+        });
+
+        g.addEventListener("blur", function () {
+          if (hoveredSlot === slot) {
+            clearHover();
+          }
+        });
+
+        g.addEventListener("click", function (e) {
+          e.stopPropagation();
+          closeAllPopovers();
+          openSheet(slot);
+        });
+
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            closeAllPopovers();
+            openSheet(slot);
+          }
+        });
+
+        return g;
+      }
+
+      /* ======================================================================
+         APPLE DEPTH, ORTHOGONAL CROSSHAIR GUIDES & HOVER INSPECTION CARD
+         ====================================================================== */
+      function scheduleHover(slot) {
+        if (hoverEnterTimer) {
+          clearTimeout(hoverEnterTimer);
+          hoverEnterTimer = null;
+        }
+        // Rauno / Emil discipline: 0ms delay when gliding between candidates, brief 45ms grace from rest
+        var sinceLast = Date.now() - lastTooltipHideTs;
+        if (hoveredSlot !== null || sinceLast < 320) {
+          activateHoverImmediate(slot);
+        } else {
+          hoverEnterTimer = setTimeout(function () {
+            hoverEnterTimer = null;
+            activateHoverImmediate(slot);
+          }, 45);
+        }
+      }
+
+      function activateHoverImmediate(slot) {
+        if (!slotToCandidate[slot]) return;
+        hoveredSlot = slot;
+        applySpatialFocus(slot);
+        updateCrosshairs(slot);
+        updateInspectCard(slot);
+      }
+
+      function clearHover() {
+        if (hoverEnterTimer) {
+          clearTimeout(hoverEnterTimer);
+          hoverEnterTimer = null;
+        }
+        if (hoveredSlot !== null) {
+          lastTooltipHideTs = Date.now();
+        }
+        hoveredSlot = null;
+        applySpatialFocus(null);
+        elLayerCrosshair.classList.remove("is-visible");
+        elLayerCrosshair.innerHTML = "";
+        hideInspectCard();
+      }
+
+      function applySpatialFocus(activeSlot) {
+        var nodes = elLayerNodes.querySelectorAll(".cand-node");
+        for (var i = 0; i < nodes.length; i++) {
+          var s = nodes[i].getAttribute("data-slot");
+          nodes[i].classList.toggle("is-active", activeSlot === s);
+          nodes[i].classList.toggle("is-dimmed", activeSlot !== null && activeSlot !== s);
+        }
+        var anchors = elSvg.querySelectorAll(".anchor-group");
+        for (var j = 0; j < anchors.length; j++) {
+          var as = anchors[j].getAttribute("data-anchor-slot");
+          anchors[j].classList.toggle("is-active", activeSlot === as);
+          anchors[j].classList.toggle("is-dimmed", activeSlot !== null && activeSlot !== as);
+        }
+      }
+
+      function updateCrosshairs(slot) {
+        var c = slotToCandidate[slot];
+        var pos = slotToPosition[slot];
+        if (!c || !pos) return;
+        var m = layoutMetrics;
+
+        var ax = Math.round(pos.anchorX) + 0.5;
+        var ay = Math.round(pos.anchorY) + 0.5;
+
+        elLayerCrosshair.innerHTML = "";
+
+        // Orthogonal guides snapping exact (anchorX, anchorY) directly onto the 0-axes
+        elLayerCrosshair.appendChild(svgEl("line", {
+          x1: ax, y1: ay, x2: ax, y2: m.yZero, class: "crosshair-line"
+        }));
+        elLayerCrosshair.appendChild(svgEl("line", {
+          x1: ax, y1: ay, x2: m.xZero, y2: ay, class: "crosshair-line"
+        }));
+
+        // Precision pinpoint ring at exact (anchorX, anchorY)
+        elLayerCrosshair.appendChild(svgEl("circle", {
+          cx: pos.anchorX.toFixed(1),
+          cy: pos.anchorY.toFixed(1),
+          r: "5.5",
+          class: "crosshair-pin-ring"
+        }));
+
+        // Crisp live tabular coordinate tick on X-axis (at ax, m.yZero)
+        var xLabel = fmtCoord(c.x);
+        var xBoxW = 42;
+        var xBoxY = pos.anchorY > m.yZero ? m.yZero - 21 : m.yZero + 5;
+        elLayerCrosshair.appendChild(svgEl("rect", {
+          x: (ax - xBoxW / 2).toFixed(1),
+          y: xBoxY.toFixed(1),
+          width: xBoxW,
+          height: 17,
+          class: "crosshair-readout-bg"
+        }));
+        var xTxt = svgEl("text", {
+          x: ax.toFixed(1),
+          y: (xBoxY + 8.5).toFixed(1),
+          class: "crosshair-readout-text"
+        });
+        xTxt.textContent = xLabel;
+        elLayerCrosshair.appendChild(xTxt);
+
+        // Crisp live tabular coordinate tick on Y-axis (at m.xZero, ay)
+        var yLabel = fmtCoord(c.y);
+        var yBoxW = 42;
+        var yBoxX = pos.anchorX > m.xZero ? m.xZero - yBoxW - 6 : m.xZero + 6;
+        elLayerCrosshair.appendChild(svgEl("rect", {
+          x: yBoxX.toFixed(1),
+          y: (ay - 8.5).toFixed(1),
+          width: yBoxW,
+          height: 17,
+          class: "crosshair-readout-bg"
+        }));
+        var yTxt = svgEl("text", {
+          x: (yBoxX + yBoxW / 2).toFixed(1),
+          y: ay.toFixed(1),
+          class: "crosshair-readout-text"
+        });
+        yTxt.textContent = yLabel;
+        elLayerCrosshair.appendChild(yTxt);
+
+        elLayerCrosshair.classList.add("is-visible");
+      }
+
+      function buildConsensusBarHtml(breakdown) {
+        var total = (breakdown.high + breakdown.moderate + breakdown.contested + breakdown.insufficient) || 1;
+        var pH = ((breakdown.high / total) * 100).toFixed(1);
+        var pM = ((breakdown.moderate / total) * 100).toFixed(1);
+        var pC = ((breakdown.contested / total) * 100).toFixed(1);
+        var pI = ((breakdown.insufficient / total) * 100).toFixed(1);
+        var c = C();
+
+        return (
+          '<div class="consensus-bar" aria-hidden="true">' +
+            (breakdown.high > 0 ? '<span class="consensus-seg consensus-seg--high" style="width:' + pH + '%"></span>' : "") +
+            (breakdown.moderate > 0 ? '<span class="consensus-seg consensus-seg--mod" style="width:' + pM + '%"></span>' : "") +
+            (breakdown.contested > 0 ? '<span class="consensus-seg consensus-seg--cont" style="width:' + pC + '%"></span>' : "") +
+            (breakdown.insufficient > 0 ? '<span class="consensus-seg consensus-seg--insuff" style="width:' + pI + '%"></span>' : "") +
+          "</div>" +
+          '<div class="consensus-micro tabular">' +
+            "<span>" + escapeHtml(c.consHigh) + "\u00A0" + breakdown.high + "</span>" +
+            "<span>" + escapeHtml(c.consMod) + "\u00A0" + breakdown.moderate + "</span>" +
+            "<span>" + escapeHtml(c.consCont) + "\u00A0" + breakdown.contested + "</span>" +
+            "<span>" + escapeHtml(c.consInsuff) + "\u00A0" + breakdown.insufficient + "</span>" +
+          "</div>"
+        );
+      }
+
+      function updateInspectCard(slot) {
+        if (selectedSlot) {
+          hideInspectCard();
+          return;
+        }
+        var c = slotToCandidate[slot];
+        var pos = slotToPosition[slot];
+        if (!c || !pos) return;
+
+        var cp = C();
+        var tierLabel = typo(state.lang === "en" ? c.supportTier.labelEn : c.supportTier.labelFr);
+
+        elInspectCard.innerHTML =
+          '<div class="inspect-head">' +
+            '<div>' +
+              '<h3 class="inspect-name">' + escapeHtml(getDisplayName(c)) + "</h3>" +
+              '<p class="inspect-party">' + escapeHtml(getDisplayParty(c)) + "</p>" +
+            "</div>" +
+            '<span class="inspect-swatch" style="background:' + escapeHtml(getMineralColor(c)) + '"></span>' +
+          "</div>" +
+          '<div class="inspect-rule"></div>' +
+          '<div class="inspect-veracity-row">' +
+            '<span class="inspect-veracity-val tabular">' + escapeHtml(fmtPct(c.veracity, 0)) + "</span>" +
+            '<div class="inspect-veracity-meta">' +
+              '<span class="inspect-tier">' + escapeHtml(tierLabel) + "</span>" +
+              '<span class="inspect-claims tabular">' + escapeHtml(cp.claimsCount(c.claimCount)) + "</span>" +
+            "</div>" +
+          "</div>" +
+          buildConsensusBarHtml(c.consensusBreakdown) +
+          '<div class="inspect-rule"></div>' +
+          '<div class="inspect-stats tabular">' +
+            '<span><span class="inspect-stat-label">' + escapeHtml(cp.pollingLabel) + '</span> <span class="inspect-stat-val">' + escapeHtml(fmtPct(c.pollingPct, 1)) + "</span></span>" +
+            '<span><span class="inspect-stat-val">(' + escapeHtml(fmtCoord(c.x)) + "\u00A0;\u00A0" + escapeHtml(fmtCoord(c.y)) + ")</span></span>" +
+          "</div>" +
+          '<p class="inspect-hint">' + escapeHtml(cp.clickCue) + "</p>";
+
+        // Compute viewport-clamped floating position anchored cleanly beside the node
+        var svgRect = elSvg.getBoundingClientRect();
+        var nodeScreenX = svgRect.left + pos.x;
+        var nodeScreenY = svgRect.top + pos.y;
+        var cardW = 276;
+        var cardH = elInspectCard.offsetHeight || 198;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var topSafe = 46;
+        var botSafe = 74;
+        var gap = pos.r + 16;
+
+        var left = nodeScreenX + gap;
+        var originX = "left";
+        if (left + cardW > vw - 14) {
+          left = nodeScreenX - gap - cardW;
+          originX = "right";
+        }
+        left = Math.max(12, Math.min(vw - cardW - 12, left));
+
+        var top = nodeScreenY - cardH * 0.45;
+        top = Math.max(topSafe, Math.min(vh - botSafe - cardH, top));
+
+        elInspectCard.style.transformOrigin = originX + " center";
+        elInspectCard.style.left = Math.round(left) + "px";
+        elInspectCard.style.top = Math.round(top) + "px";
+        elInspectCard.setAttribute("aria-hidden", "false");
+        elInspectCard.classList.add("is-visible");
+      }
+
+      function hideInspectCard() {
+        elInspectCard.classList.remove("is-visible");
+        elInspectCard.setAttribute("aria-hidden", "true");
+        // Scrub tooltip DOM immediately to guarantee zero Mode Masqué leakage
+        elInspectCard.textContent = "";
+      }
+
+      /* ======================================================================
+         APPLE iOS-CURVE EDITORIAL CLAIM SHEET (ZERO-LEAK SCRUB ON CLOSE)
+         ====================================================================== */
+      function openSheet(slot) {
+        var c = slotToCandidate[slot];
+        if (!c) return;
+        selectedSlot = slot;
+        hideInspectCard();
+
+        // Mark selected node ring
+        var nodes = elLayerNodes.querySelectorAll(".cand-node");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.toggle("is-selected", nodes[i].getAttribute("data-slot") === slot);
+        }
+
+        renderSheetContent(c);
+        elSheetScrim.classList.add("is-open");
+        elSheetScrim.setAttribute("aria-hidden", "false");
+        elClaimSheet.classList.add("is-open");
+        elClaimSheet.setAttribute("aria-hidden", "false");
+
+        var closeBtn = elClaimSheet.querySelector(".sheet-close");
+        if (closeBtn) {
+          closeBtn.focus({ preventScroll: true });
+        }
+      }
+
+      function renderSheetContent(c) {
+        var cp = C();
+        var sc = c.sampleClaim;
+        var isEn = state.lang === "en";
+        var tierLabel = typo(isEn ? c.supportTier.labelEn : c.supportTier.labelFr);
+        var quoteText = typo(isEn ? sc.quoteEn : sc.quoteFr);
+        var propText = typo(isEn ? sc.neutralPropEn : sc.neutralPropFr);
+        var citationText = typo(sc.citationLabel);
+        var pollNoteText = state.masked
+          ? cp.maskedPollNote
+          : typo(isEn ? c.pollNoteEn : c.pollNoteFr);
+
+        var metaParts = [
+          getDomainLabel(sc.domain),
+          getSourceLabel(sc.source),
+          getClaimTypeLabel(sc.claimType)
+        ].filter(Boolean).join(" · ");
+
+        var portraitUri = getPortraitUri(c);
+        var ringColor = getMineralColor(c);
+
+        elSheetContent.innerHTML =
+          '<div class="sheet-header">' +
+            '<div class="sheet-identity">' +
+              '<img class="sheet-avatar' + (c.isArchived ? " is-archived" : "") + '" src="' + escapeHtml(portraitUri) + '" alt="" style="border-color:' + escapeHtml(ringColor) + '">' +
+              '<div>' +
+                '<h2 class="sheet-name">' + escapeHtml(getDisplayName(c)) + "</h2>" +
+                '<p class="sheet-party">' + escapeHtml(getDisplayParty(c)) + "</p>" +
+              "</div>" +
+            "</div>" +
+            '<button type="button" class="sheet-close" id="sheet-close-btn" aria-label="' + escapeHtml(cp.closeAria) + '">' +
+              '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">' +
+                '<path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+              "</svg>" +
+            "</button>" +
+          "</div>" +
+
+          '<div class="sheet-metrics tabular">' +
+            '<div>' +
+              '<span class="sheet-metric-label">' + escapeHtml(cp.veracityLabel) + "</span>" +
+              '<span class="sheet-metric-val">' + escapeHtml(fmtPct(c.veracity, 0)) + "</span>" +
+              '<span class="sheet-metric-sub">' + escapeHtml(tierLabel) + "</span>" +
+            "</div>" +
+            '<div>' +
+              '<span class="sheet-metric-label">' + escapeHtml(cp.pollingLabel) + "</span>" +
+              '<span class="sheet-metric-val">' + escapeHtml(fmtPct(c.pollingPct, 1)) + "</span>" +
+              '<span class="sheet-metric-sub">' + escapeHtml(cp.claimsCount(c.claimCount)) + "</span>" +
+            "</div>" +
+            '<div>' +
+              '<span class="sheet-metric-label">' + escapeHtml(cp.positionLabel) + "</span>" +
+              '<span class="sheet-metric-val">' + escapeHtml(fmtCoord(c.x)) + "</span>" +
+              '<span class="sheet-metric-sub">Y\u00A0' + escapeHtml(fmtCoord(c.y)) + "</span>" +
+            "</div>" +
+          "</div>" +
+
+          '<div class="sheet-consensus-block">' +
+            '<p class="sheet-kicker">' + escapeHtml(cp.consensusHeading) + "</p>" +
+            buildConsensusBarHtml(c.consensusBreakdown) +
+          "</div>" +
+
+          '<div class="sheet-claim-section">' +
+            '<p class="sheet-kicker">' + escapeHtml(cp.sampleHeading) + "</p>" +
+            '<p class="sheet-claim-meta">' + escapeHtml(metaParts) + "</p>" +
+            '<blockquote class="sheet-quote">' + escapeHtml(quoteText) + "</blockquote>" +
+            (sc.isYoutube && sc.timestampLabel
+              ? '<span class="sheet-timestamp tabular">' + escapeHtml(cp.videoClip) + " · " + escapeHtml(sc.timestampLabel) + "</span>"
+              : "") +
+            '<div class="sheet-prop-block">' +
+              '<p class="sheet-kicker">' + escapeHtml(cp.propHeading) + "</p>" +
+              '<p class="sheet-prop-text">' + escapeHtml(propText) + "</p>" +
+            "</div>" +
+            '<div class="sheet-verdict-row tabular">' +
+              "<span>" + escapeHtml(cp.supportLabel) + (isEn ? ": " : "\u202F: ") + "<strong>" + escapeHtml(fmtPct(sc.supportScore, 0)) + "</strong></span>" +
+              "<span>" + escapeHtml(cp.tierLabel) + (isEn ? ": " : "\u202F: ") + "<strong>" + escapeHtml(cp.tierPrefix + " " + sc.tier) + "</strong></span>" +
+              "<span>" + escapeHtml(cp.consensusWord) + (isEn ? ": " : "\u202F: ") + "<strong>" + escapeHtml(cp.consensusFull[sc.consensus] || sc.consensus) + "</strong></span>" +
+            "</div>" +
+            '<p class="sheet-kicker">' + escapeHtml(cp.citationHeading) + "</p>" +
+            '<a class="sheet-citation-link" href="' + escapeHtml(sc.citationUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              escapeHtml(citationText) + ' <span aria-hidden="true">↗</span>' +
+            "</a>" +
+            '<p class="sheet-poll-note">' + escapeHtml(pollNoteText) + "</p>" +
+          "</div>";
+
+        var closeBtn = document.getElementById("sheet-close-btn");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeSheet);
+        }
+      }
+
+      function closeSheet() {
+        var wasOpen = selectedSlot !== null;
+        selectedSlot = null;
+        elSheetScrim.classList.remove("is-open");
+        elSheetScrim.setAttribute("aria-hidden", "true");
+        elClaimSheet.classList.remove("is-open");
+        elClaimSheet.setAttribute("aria-hidden", "true");
+        // Immediately scrub DOM when closed so ZERO candidate strings linger in hidden sheet DOM
+        elSheetContent.textContent = "";
+
+        var nodes = elLayerNodes.querySelectorAll(".cand-node");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove("is-selected");
+        }
+        if (wasOpen) {
+          applySpatialFocus(null);
+        }
+      }
+
+      /* ======================================================================
+         ORIGIN-AWARE VIEWPORT-CLAMPED POPOVERS (Domaine, Filtres, Axes)
+         ====================================================================== */
+      function positionPopover(popEl, triggerEl, preferAbove) {
+        var tr = triggerEl.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var topSafe = 44;
+
+        // Ensure dimensions are measurable
+        popEl.style.left = "0px";
+        popEl.style.top = "0px";
+        var pw = popEl.offsetWidth || 260;
+        var ph = popEl.offsetHeight || 200;
+
+        var left = tr.left + tr.width / 2 - pw / 2;
+        left = Math.max(12, Math.min(vw - pw - 12, left));
+
+        var top;
+        var originY;
+        if (preferAbove && tr.top - ph - 10 >= topSafe) {
+          top = tr.top - ph - 10;
+          originY = "bottom";
+        } else if (!preferAbove && tr.bottom + ph + 10 <= vh - 12) {
+          top = tr.bottom + 10;
+          originY = "top";
+        } else if (tr.top - ph - 10 >= topSafe) {
+          top = tr.top - ph - 10;
+          originY = "bottom";
+        } else {
+          top = Math.max(topSafe, Math.min(vh - ph - 12, tr.bottom + 8));
+          originY = "top";
+        }
+
+        var originX = Math.max(12, Math.min(pw - 12, tr.left + tr.width / 2 - left));
+        popEl.style.transformOrigin = Math.round(originX) + "px " + originY;
+        popEl.style.left = Math.round(left) + "px";
+        popEl.style.top = Math.round(top) + "px";
+      }
+
+      function closeAllPopovers() {
+        if (axisLeaveTimer) {
+          clearTimeout(axisLeaveTimer);
+          axisLeaveTimer = null;
+        }
+        activePopover = null;
+        activeAxisKey = null;
+        activeAxisTrigger = null;
+        axisPopoverPinned = false;
+
+        [elPopDomain, elPopFilters, elPopAxis].forEach(function (p) {
+          p.classList.remove("is-open");
+          p.setAttribute("aria-hidden", "true");
+        });
+        elBtnDomain.classList.remove("is-open");
+        elBtnDomain.setAttribute("aria-expanded", "false");
+        elBtnFilters.classList.remove("is-open");
+        elBtnFilters.setAttribute("aria-expanded", "false");
+        [elPoleYMax, elPoleYMin, elPoleXMin, elPoleXMax].forEach(function (pole) {
+          pole.classList.remove("is-open");
+          pole.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      function renderDomainPopover() {
+        var domains = (window.FE_DATA && window.FE_DATA.domains) || [];
+        var isEn = state.lang === "en";
+        elPopDomain.innerHTML = domains.map(function (d) {
+          var selected = d.id === state.domain;
+          var lbl = typo(isEn ? d.labelEn : d.labelFr);
+          return (
+            '<button type="button" class="menu-item' + (selected ? " is-selected" : "") + '" role="option" aria-selected="' + (selected ? "true" : "false") + '" data-domain="' + escapeHtml(d.id) + '">' +
+              "<span>" + escapeHtml(lbl) + "</span>" +
+              '<svg class="menu-check" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7.2L5.8 10L11.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            "</button>"
+          );
+        }).join("");
+
+        var items = elPopDomain.querySelectorAll(".menu-item");
+        for (var i = 0; i < items.length; i++) {
+          items[i].addEventListener("click", function () {
+            state.domain = this.getAttribute("data-domain");
+            closeAllPopovers();
+            renderDock();
+            renderCandidates(false);
+            if (selectedSlot && slotToCandidate[selectedSlot]) {
+              renderSheetContent(slotToCandidate[selectedSlot]);
+            }
+          });
+        }
+      }
+
+      function renderFiltersPopover() {
+        var cp = C();
+        var isEn = state.lang === "en";
+        var sources = (window.FE_DATA && window.FE_DATA.sources) || [];
+        var types = (window.FE_DATA && window.FE_DATA.claimTypes) || [];
+        var anyModified = state.domain !== "all" || state.source !== "all" || state.claimType !== "all" || state.showArchived || state.timelineIndex !== 4;
+
+        var srcHtml = sources.map(function (s) {
+          var sel = s.id === state.source;
+          return (
+            '<button type="button" class="filter-opt' + (sel ? " is-selected" : "") + '" data-source="' + escapeHtml(s.id) + '">' +
+              "<span>" + escapeHtml(typo(isEn ? s.labelEn : s.labelFr)) + "</span>" +
+              '<span class="filter-opt-dot" aria-hidden="true"></span>' +
+            "</button>"
+          );
+        }).join("");
+
+        var typeHtml = types.map(function (t) {
+          var sel = t.id === state.claimType;
+          return (
+            '<button type="button" class="filter-opt' + (sel ? " is-selected" : "") + '" data-claim-type="' + escapeHtml(t.id) + '">' +
+              "<span>" + escapeHtml(typo(isEn ? t.labelEn : t.labelFr)) + "</span>" +
+              '<span class="filter-opt-dot" aria-hidden="true"></span>' +
+            "</button>"
+          );
+        }).join("");
+
+        elPopFilters.innerHTML =
+          '<div class="filter-section">' +
+            '<p class="filter-heading">' + escapeHtml(cp.sourceHeading) + "</p>" +
+            '<div class="filter-options">' + srcHtml + "</div>" +
+          "</div>" +
+          '<div class="filter-section">' +
+            '<p class="filter-heading">' + escapeHtml(cp.claimTypeHeading) + "</p>" +
+            '<div class="filter-options">' + typeHtml + "</div>" +
+          "</div>" +
+          '<div class="filter-section">' +
+            '<div class="toggle-row" id="archived-toggle-row">' +
+              '<div>' +
+                '<span class="toggle-text">' + escapeHtml(cp.archivedToggle) + "</span>" +
+                '<span class="toggle-sub">' + escapeHtml(cp.archivedSub) + "</span>" +
+              "</div>" +
+              '<button type="button" class="apple-toggle" id="btn-toggle-archived" role="switch" aria-checked="' + (state.showArchived ? "true" : "false") + '" aria-label="' + escapeHtml(cp.archivedToggle) + '">' +
+                '<span class="apple-toggle-knob"></span>' +
+              "</button>" +
+            "</div>" +
+          "</div>" +
+          '<div class="filter-footer tabular">' +
+            "<span>" + escapeHtml(cp.candidatesShown(computedCandidates.length)) + "</span>" +
+            '<button type="button" class="filter-reset-btn" id="btn-reset-filters"' + (anyModified ? "" : " disabled") + ">" + escapeHtml(cp.resetLabel) + "</button>" +
+          "</div>";
+
+        var srcBtns = elPopFilters.querySelectorAll("[data-source]");
+        for (var i = 0; i < srcBtns.length; i++) {
+          srcBtns[i].addEventListener("click", function (e) {
+            e.stopPropagation();
+            state.source = this.getAttribute("data-source");
+            renderDock();
+            renderCandidates(false);
+            renderFiltersPopover();
+            if (selectedSlot && slotToCandidate[selectedSlot]) {
+              renderSheetContent(slotToCandidate[selectedSlot]);
+            }
+          });
+        }
+
+        var typeBtns = elPopFilters.querySelectorAll("[data-claim-type]");
+        for (var j = 0; j < typeBtns.length; j++) {
+          typeBtns[j].addEventListener("click", function (e) {
+            e.stopPropagation();
+            state.claimType = this.getAttribute("data-claim-type");
+            renderDock();
+            renderCandidates(false);
+            renderFiltersPopover();
+            if (selectedSlot && slotToCandidate[selectedSlot]) {
+              renderSheetContent(slotToCandidate[selectedSlot]);
+            }
+          });
+        }
+
+        var archRow = document.getElementById("archived-toggle-row");
+        if (archRow) {
+          archRow.addEventListener("click", function (e) {
+            e.stopPropagation();
+            state.showArchived = !state.showArchived;
+            renderDock();
+            renderCandidates(false);
+            renderFiltersPopover();
+          });
+        }
+
+        var resetBtn = document.getElementById("btn-reset-filters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            state.domain = "all";
+            state.source = "all";
+            state.claimType = "all";
+            state.showArchived = false;
+            state.timelineIndex = 4;
+            renderDock();
+            renderCandidates(false);
+            renderFiltersPopover();
+          });
+        }
+      }
+
+      function openAxisPopover(axisKey, triggerEl, pinned) {
+        var axes = window.FE_DATA && window.FE_DATA.axes;
+        if (!axes || !axes[axisKey]) return;
+        var isEn = state.lang === "en";
+        var ax = axes[axisKey];
+
+        closeAllPopovers();
+        activePopover = "axis";
+        activeAxisKey = axisKey;
+        activeAxisTrigger = triggerEl;
+        axisPopoverPinned = Boolean(pinned);
+
+        var title = typo(isEn ? ax.titleEn : ax.titleFr).replace(/\s*\([XY]\)\s*$/i, "");
+        var poles = typo(isEn ? ax.minLabelEn : ax.minLabelFr) + "  ↔  " + typo(isEn ? ax.maxLabelEn : ax.maxLabelFr);
+        var def = typo(isEn ? ax.defEn : ax.defFr);
+
+        elPopAxis.innerHTML =
+          '<h3 class="axis-pop-title">' + escapeHtml(title) + "</h3>" +
+          '<p class="axis-pop-poles">' + escapeHtml(poles) + "</p>" +
+          '<p class="axis-pop-body">' + escapeHtml(def) + "</p>";
+
+        triggerEl.classList.add("is-open");
+        triggerEl.setAttribute("aria-expanded", "true");
+        positionPopover(elPopAxis, triggerEl, triggerEl === elPoleYMin);
+        elPopAxis.setAttribute("aria-hidden", "false");
+        elPopAxis.classList.add("is-open");
+      }
+
+      function toggleDomainPopover() {
+        if (activePopover === "domain") {
+          closeAllPopovers();
+          return;
+        }
+        closeAllPopovers();
+        activePopover = "domain";
+        renderDomainPopover();
+        elBtnDomain.classList.add("is-open");
+        elBtnDomain.setAttribute("aria-expanded", "true");
+        positionPopover(elPopDomain, elBtnDomain, true);
+        elPopDomain.setAttribute("aria-hidden", "false");
+        elPopDomain.classList.add("is-open");
+      }
+
+      function toggleFiltersPopover() {
+        if (activePopover === "filters") {
+          closeAllPopovers();
+          return;
+        }
+        closeAllPopovers();
+        activePopover = "filters";
+        renderFiltersPopover();
+        elBtnFilters.classList.add("is-open");
+        elBtnFilters.setAttribute("aria-expanded", "true");
+        positionPopover(elPopFilters, elBtnFilters, true);
+        elPopFilters.setAttribute("aria-hidden", "false");
+        elPopFilters.classList.add("is-open");
+      }
+
+      /* ======================================================================
+         QUIET EDITORIAL COLOPHON (BELOW THE FOLD)
+         ====================================================================== */
+      function renderColophon() {
+        var cp = C();
+        elColKeyHeading.textContent = cp.keyHeading;
+        elColMethodHeading.textContent = cp.methodHeading;
+        elColCreditsHeading.textContent = cp.creditsHeading;
+
+        // Concise Scale Key with crisp inline vector glyphs
+        elColKeyList.innerHTML =
+          '<li class="key-item">' +
+            '<span class="key-glyph" aria-hidden="true">' +
+              '<svg width="26" height="18" viewBox="0 0 26 18"><circle cx="7" cy="11" r="4" fill="none" stroke="#64625C" stroke-width="1.3"/><circle cx="18" cy="9" r="7" fill="none" stroke="#141413" stroke-width="1.3"/></svg>' +
+            "</span>" +
+            "<span>" + escapeHtml(cp.keySize) + "</span>" +
+          "</li>" +
+          '<li class="key-item">' +
+            '<span class="key-glyph" aria-hidden="true">' +
+              '<svg width="26" height="10" viewBox="0 0 26 10"><defs><linearGradient id="keySpec" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A3434"/><stop offset="50%" stop-color="#7B7263"/><stop offset="100%" stop-color="#1E4B7A"/></linearGradient></defs><rect x="1" y="3.5" width="24" height="3" rx="1.5" fill="url(#keySpec)"/></svg>' +
+            "</span>" +
+            "<span>" + escapeHtml(cp.keyRing) + "</span>" +
+          "</li>" +
+          '<li class="key-item">' +
+            '<span class="key-glyph" aria-hidden="true">' +
+              '<svg width="26" height="18" viewBox="0 0 26 18"><circle cx="13" cy="9" r="6.5" fill="none" stroke="#64625C" stroke-width="1.5" stroke-dasharray="3 2.2"/></svg>' +
+            "</span>" +
+            "<span>" + escapeHtml(cp.keyArchived) + "</span>" +
+          "</li>" +
+          '<li class="key-item">' +
+            '<span class="key-glyph" aria-hidden="true">' +
+              '<svg width="26" height="18" viewBox="0 0 26 18"><circle cx="6" cy="12" r="2.2" fill="#1D4A8A"/><line x1="8.2" y1="10.8" x2="15" y2="7.5" stroke="#64625C" stroke-width="1"/><circle cx="18.5" cy="6" r="4" fill="none" stroke="#141413" stroke-width="1.2"/></svg>' +
+            "</span>" +
+            "<span>" + escapeHtml(cp.keyAnchor) + "</span>" +
+          "</li>";
+
+        // Methodology, Illustrative Phase-0 Notice & 1977 French Polling Law
+        var fallbackPoll = window.FE_DATA && window.FE_DATA.meta
+          ? (state.lang === "en" ? window.FE_DATA.meta.pollLawNoticeEn : window.FE_DATA.meta.pollLawNoticeFr)
+          : "";
+        var fallbackIllust = state.lang === "en"
+          ? "Illustrative Phase 0 figures: positions, polling averages, and consensus-weighted veracity scores demonstrate the editorial instrument prior to live pipeline ingestion."
+          : "Données illustratives de maquette : les coordonnées, moyennes de sondages et scores de véracité pondérés par le consensus illustrent le fonctionnement de l’instrument avant l’alimentation en continu.";
+        var fallbackMethod = state.lang === "en"
+          ? "Both axes are neutral continua calibrated against CHES / MARPOR with no partisan quadrant labels. Veracity scores weight each claim by scientific consensus strength (high 1.0, moderate 0.6, contested 0.25; insufficient evidence excluded)."
+          : "Les deux axes forment des continuums neutres étalonnés sur CHES / MARPOR, sans étiquette idéologique sur les quadrants. La véracité pondère chaque affirmation selon le consensus scientifique (fort 1,0, modéré 0,6, débattu 0,25 ; preuves insuffisantes exclues).";
+
+        elColIllustrative.textContent = getV2Copy("colophonIllustrative", fallbackIllust);
+        elColPollLaw.textContent = getV2Copy("colophonPollLaw", fallbackPoll);
+        elColMethod.textContent = getV2Copy("colophonMethod", fallbackMethod);
+
+        // Portrait Credits — Strictly Redacted in Mode Masqué (zero candidate-name leak in body.innerText!)
+        if (state.masked) {
+          elColCreditsBody.innerHTML = '<p class="colophon-text">' + escapeHtml(cp.creditsMaskedNote) + "</p>";
+          return;
+        }
+
+        var credits = window.FE_V2_PORTRAITS && Array.isArray(window.FE_V2_PORTRAITS.credits)
+          ? window.FE_V2_PORTRAITS.credits
+          : [];
+
+        if (credits.length === 0) {
+          elColCreditsBody.innerHTML = '<p class="colophon-text">' + escapeHtml(cp.creditsFallbackNote) + "</p>";
+          return;
+        }
+
+        elColCreditsBody.innerHTML =
+          '<ul class="credits-list">' +
+          credits.map(function (cr) {
+            var name = escapeHtml(cr.name || cr.candidateId || "");
+            var meta = [cr.author, cr.license].filter(Boolean).join(", ");
+            if (cr.sourceUrl) {
+              return (
+                '<li class="credits-item">' +
+                  '<a href="' + escapeHtml(cr.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + name + "</a>" +
+                  (meta ? " · " + escapeHtml(meta) : "") +
+                "</li>"
+              );
+            }
+            return '<li class="credits-item">' + name + (meta ? " · " + escapeHtml(meta) : "") + "</li>";
+          }).join("") +
+          "</ul>";
+      }
+
+      /* ======================================================================
+         STATE TRANSITIONS (MODE MASQUÉ & LANGUAGE SYNC)
+         ====================================================================== */
+      function setMasked(nextMasked, triggerUnmaskAnim) {
+        var next = Boolean(nextMasked);
+        if (state.masked === next) return;
+        state.masked = next;
+
+        // Scrub any visible tooltip immediately so zero previous-mode strings linger
+        hideInspectCard();
+        renderHeader();
+        renderCandidates(Boolean(triggerUnmaskAnim && !next));
+        renderColophon();
+
+        if (selectedSlot && slotToCandidate[selectedSlot]) {
+          renderSheetContent(slotToCandidate[selectedSlot]);
+        }
+      }
+
+      function applyLanguage(lang, broadcast) {
+        var next = lang === "en" ? "en" : "fr";
+        state.lang = next;
+
+        if (broadcast) {
+          if (window.FE_V2_SWITCHER && typeof window.FE_V2_SWITCHER.setLang === "function") {
+            window.FE_V2_SWITCHER.setLang(next);
+          } else {
+            try { sessionStorage.setItem("fe_lang", next); } catch (_) {}
+            window.dispatchEvent(new CustomEvent("fe:langchange", { detail: { lang: next } }));
+          }
+        }
+
+        renderHeader();
+        renderAxisLabels();
+        renderDock();
+        renderCandidates(false);
+        renderColophon();
+
+        if (activePopover === "domain") {
+          renderDomainPopover();
+          positionPopover(elPopDomain, elBtnDomain, true);
+        } else if (activePopover === "filters") {
+          renderFiltersPopover();
+          positionPopover(elPopFilters, elBtnFilters, true);
+        } else if (activePopover === "axis" && activeAxisKey && activeAxisTrigger) {
+          openAxisPopover(activeAxisKey, activeAxisTrigger, axisPopoverPinned);
+        }
+
+        if (selectedSlot && slotToCandidate[selectedSlot]) {
+          renderSheetContent(slotToCandidate[selectedSlot]);
+        }
+      }
+
+      /* ======================================================================
+         EVENT WIRING
+         ====================================================================== */
+      elBtnFaces.addEventListener("click", function () { setMasked(false, true); });
+      elBtnBlind.addEventListener("click", function () { setMasked(true, false); });
+      elBtnFr.addEventListener("click", function () { if (state.lang !== "fr") applyLanguage("fr", true); });
+      elBtnEn.addEventListener("click", function () { if (state.lang !== "en") applyLanguage("en", true); });
+
+      elBtnDomain.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleDomainPopover();
+      });
+
+      elBtnFilters.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleFiltersPopover();
+      });
+
+      elTimelineRange.addEventListener("input", function () {
+        var val = parseInt(this.value, 10);
+        if (isNaN(val)) return;
+        state.timelineIndex = Math.max(0, Math.min(4, val));
+        renderDock();
+        renderCandidates(false);
+        if (selectedSlot && slotToCandidate[selectedSlot]) {
+          renderSheetContent(slotToCandidate[selectedSlot]);
+        }
+      });
+
+      // Keep clicks inside popovers from bubbling to outside-click dismissal (even when innerHTML re-renders)
+      elPopFilters.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+      elPopAxis.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      // Axis-end labels open origin-aware definition popover on desktop hover and pin on click
+      [elPoleYMax, elPoleYMin, elPoleXMin, elPoleXMax].forEach(function (pole) {
+        var key = pole.getAttribute("data-axis");
+        pole.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (activePopover === "axis" && activeAxisTrigger === pole && axisPopoverPinned) {
+            closeAllPopovers();
+          } else {
+            openAxisPopover(key, pole, true);
+          }
+        });
+        pole.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "touch") return;
+          if (axisLeaveTimer) { clearTimeout(axisLeaveTimer); axisLeaveTimer = null; }
+          if (activePopover !== "domain" && activePopover !== "filters" && !axisPopoverPinned) {
+            openAxisPopover(key, pole, false);
+          }
+        });
+        pole.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "touch" || axisPopoverPinned) return;
+          axisLeaveTimer = setTimeout(function () {
+            if (!axisPopoverPinned && activePopover === "axis" && activeAxisTrigger === pole) {
+              closeAllPopovers();
+            }
+          }, 180);
+        });
+      });
+
+      elPopAxis.addEventListener("pointerenter", function () {
+        if (axisLeaveTimer) { clearTimeout(axisLeaveTimer); axisLeaveTimer = null; }
+      });
+      elPopAxis.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "touch" || axisPopoverPinned) return;
+        axisLeaveTimer = setTimeout(function () {
+          if (!axisPopoverPinned && activePopover === "axis") closeAllPopovers();
+        }, 160);
+      });
+
+      elSheetScrim.addEventListener("click", closeSheet);
+
+      document.addEventListener("click", function (e) {
+        if (!activePopover) return;
+        var target = e.target;
+        if (
+          elPopDomain.contains(target) ||
+          elPopFilters.contains(target) ||
+          elPopAxis.contains(target) ||
+          elBtnDomain.contains(target) ||
+          elBtnFilters.contains(target)
+        ) {
+          return;
+        }
+        closeAllPopovers();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (selectedSlot) {
+            closeSheet();
+          } else if (activePopover) {
+            closeAllPopovers();
+          }
+        }
+      });
+
+      // Listen to language broadcasts from switcher-v2.js
+      window.addEventListener("fe:langchange", function (e) {
+        var next = e && e.detail && e.detail.lang;
+        if ((next === "fr" || next === "en") && next !== state.lang) {
+          applyLanguage(next, false);
+        }
+      });
+
+      // Responsive SVG coordinate reflow (instant without glide lag during resize)
+      function handleResize() {
+        isResizing = true;
+        elSvg.classList.add("no-glide");
+        measurePlane();
+        renderGrid();
+        renderCandidates(false);
+        positionModeThumb();
+        if (activePopover) closeAllPopovers();
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          isResizing = false;
+          elSvg.classList.remove("no-glide");
+        }, 120);
+      }
+
+      window.addEventListener("resize", handleResize);
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(function () {
+          if (!isResizing) {
+            elSvg.classList.add("no-glide");
+            measurePlane();
+            renderGrid();
+            renderCandidates(false);
+            requestAnimationFrame(function () {
+              elSvg.classList.remove("no-glide");
+            });
+          }
+        });
+        ro.observe(elPlane);
+      }
+
+      /* ======================================================================
+         BOOT
+         ====================================================================== */
+      function init() {
+        if (window.FE_V2_SWITCHER && typeof window.FE_V2_SWITCHER.getLang === "function") {
+          state.lang = window.FE_V2_SWITCHER.getLang() === "en" ? "en" : "fr";
+        }
+        renderHeader();
+        renderAxisLabels();
+        renderDock();
+        measurePlane();
+        renderGrid();
+        elSvg.classList.add("no-glide");
+        renderCandidates(false);
+        renderColophon();
+
+        requestAnimationFrame(function () {
+          elSvg.classList.remove("no-glide");
+          positionModeThumb();
+        });
+
+        // Re-align segmented switch thumb once web fonts finish loading
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(positionModeThumb);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

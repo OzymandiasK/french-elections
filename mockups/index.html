@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>France 2027 — Bas les masques · Phase-0 Visual Directions Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23182233'/%3E%3Cpath d='M6 13c2.8-2.8 6.8-2.2 10-.4 3.2-1.8 7.2-2.4 10 .4.4 3.2-2.1 5.8-5.3 5.8-2.1 0-3.4-1.1-4.7-2.4-1.3 1.3-2.6 2.4-4.7 2.4C8.1 18.8 5.6 16.2 6 13z' fill='%23FAF8F3'/%3E%3Ccircle cx='11.5' cy='14.6' r='1.7' fill='%23182233'/%3E%3Ccircle cx='20.5' cy='14.6' r='1.7' fill='%23182233'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --ink: #171B24;
+      --muted: #5A606D;
+      --line: rgba(23, 27, 36, 0.11);
+      --line-strong: rgba(23, 27, 36, 0.22);
+      --accent: #1F3A5F;
+      --accent-warm: #B83B2A;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 18px 36px rgba(15, 23, 42, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-top: var(--fe-switcher-height, 42px);
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-phase {
+      background: #182233;
+      color: #FFFFFF;
+    }
+
+    .pill-demo {
+      background: rgba(184, 59, 42, 0.1);
+      color: #9A2C1D;
+      border: 1px solid rgba(184, 59, 42, 0.22);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: Newsreader, Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-deck {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Portrait preview card */
+    .roster-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .roster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .roster-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .mask-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .mask-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .mask-btn.is-masked {
+      background: #141526;
+      color: #F6F1E7;
+      border-color: #D99B26;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .roster-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .roster-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ring, #888);
+      overflow: hidden;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    .roster-avatar.is-archived {
+      border-style: dashed;
+      opacity: 0.72;
+    }
+
+    .roster-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .roster-name {
+      font-size: 10.5px;
+      line-height: 1.2;
+      color: var(--muted);
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .roster-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: Newsreader, Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .dir-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--line-strong);
+    }
+
+    /* Miniature bespoke aesthetic preview */
+    .preview-stage {
+      height: 162px;
+      position: relative;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dir-num {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .mini-compass {
+      position: relative;
+      height: 92px;
+      width: 100%;
+      border-radius: 8px;
+      z-index: 2;
+    }
+
+    /* Per-direction preview styling */
+    .theme-01 {
+      background: linear-gradient(180deg, #FAF8F3 0%, #F3EFE6 100%);
+      color: #191919;
+    }
+    .theme-01 .dir-num { background: #1F3A5F; color: #FAF8F3; }
+
+    .theme-02 {
+      background: radial-gradient(circle at 75% 25%, #162238 0%, #090D16 72%);
+      color: #F1F5F9;
+      border-bottom-color: rgba(148, 163, 184, 0.2);
+    }
+    .theme-02 .dir-num { background: rgba(56, 189, 248, 0.18); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .theme-03 {
+      background: #FFFFFF;
+      color: #111111;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .theme-03 .dir-num { background: #111111; color: #FFFFFF; border-radius: 2px; }
+
+    .theme-04 {
+      background: linear-gradient(135deg, #141526 0%, #1E203B 52%, #F6F1E7 52.4%, #EFE6D5 100%);
+      color: #F6F1E7;
+    }
+    .theme-04 .dir-num { background: #D99B26; color: #141526; }
+
+    .theme-05 {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 100%);
+      color: #0F172A;
+    }
+    .theme-05 .dir-num { background: #2563EB; color: #FFFFFF; }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .trait-list {
+      margin: 2px 0 6px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #363C49;
+    }
+
+    .trait-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.38;
+    }
+
+    .trait-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .card-cta:hover {
+      background: #182233;
+      color: #FFFFFF;
+      border-color: #182233;
+    }
+
+    /* Comparison / Shared Contract Matrix */
+    .matrix-card {
+      margin-top: 30px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .matrix-item {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .matrix-code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .matrix-item h3 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-item p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 20px 14px 44px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: 1fr; }
+      .roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .roster-avatar { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body data-mockup-id="index" data-switcher-theme="light">
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow-row">
+          <span class="pill pill-phase" data-i18n="phasePill">Phase 0 · Exploration visuelle</span>
+          <span class="pill pill-demo" data-i18n="demoPill">Prototype Phase 0 · Données illustratives</span>
+        </div>
+        <h1 data-i18n="heroTitle">France 2027 — Bas les masques</h1>
+        <p class="hero-deck" data-i18n="heroDeck">
+          Comparez 5 directions esthétiques vivantes pour la boussole politique interactive et la vérification scientifique aveugle. Toutes partagent exactement le même moteur mathématique, les mêmes portraits éditoriaux et les mêmes 5 lentilles analytiques.
+        </p>
+        <div class="hero-meta">
+          <span><strong data-i18n="metaDirectionsNum">5</strong> <span data-i18n="metaDirectionsLbl">prototypes interactifs</span></span>
+          <span><strong>12</strong> <span data-i18n="metaCandidatesLbl">candidats illustratifs (10 actifs + 2 archivés)</span></span>
+          <span><strong>FR / EN</strong> <span data-i18n="metaBilingualLbl">synchronisé dans toute la galerie</span></span>
+        </div>
+      </div>
+
+      <aside class="roster-card" aria-label="Portrait & Mode Masqué Preview">
+        <div class="roster-head">
+          <span class="roster-title" data-i18n="rosterTitle">Portraits éditoriaux uniformes (D19)</span>
+          <button type="button" id="gallery-mask-btn" class="mask-btn" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span id="gallery-mask-label">Mode Masqué</span>
+          </button>
+        </div>
+        <div class="roster-grid" id="roster-grid"></div>
+        <div class="roster-foot">
+          <span data-i18n="rosterFootLeft">Anneau = axe économique (gauche → droite)</span>
+          <span data-i18n="rosterFootRight">Pointillé = archivé / retiré</span>
+        </div>
+      </aside>
+    </section>
+
+    <header class="section-head">
+      <h2 data-i18n="directionsHeading">Choisir une direction visuelle</h2>
+      <p data-i18n="directionsSub">Chaque maquette implémente la boussole complète, le Mode Masqué, les infobulles et l'aperçu d'affirmation vérifiée.</p>
+    </header>
+
+    <section class="cards-grid" id="cards-grid"></section>
+
+    <section class="matrix-card" aria-labelledby="shared-heading">
+      <div class="section-head" style="margin: 0;">
+        <h2 id="shared-heading" style="font-size: 20px;" data-i18n="sharedHeading">Socle commun aux 5 prototypes</h2>
+        <p data-i18n="sharedSub">Contrat gelé (`FE_DATA`, `FE_PORTRAITS`, `FE_ENGINE`, `FE_SWITCHER`) prêt pour la sélection du design system.</p>
+      </div>
+      <div class="matrix-grid" id="matrix-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-row">
+        <strong data-i18n="footerBrand">France 2027 — Bas les masques (`french-elections`)</strong>
+        <span data-i18n="footerVersion">Version 0.2.0-phase0 · Aucun cadre serveur requis (http:// ou file://)</span>
+      </div>
+      <div id="footer-poll-notice"></div>
+    </footer>
+  </main>
+
+  <script src="./shared/data.js"></script>
+  <script src="./shared/portraits.js"></script>
+  <script src="./shared/engine.js"></script>
+  <script src="./shared/switcher.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var COPY = {
+        fr: {
+          phasePill: "Phase 0 · Exploration visuelle",
+          demoPill: "Prototype Phase 0 · Données illustratives",
+          heroTitle: "France 2027 — Bas les masques",
+          heroDeck:
+            "Comparez 5 directions esthétiques vivantes pour la boussole politique interactive et la vérification scientifique aveugle. Toutes partagent exactement le même moteur mathématique, les mêmes portraits éditoriaux et les mêmes 5 lentilles analytiques.",
+          metaDirectionsNum: "5",
+          metaDirectionsLbl: "prototypes interactifs",
+          metaCandidatesLbl: "candidats illustratifs (10 actifs + 2 archivés)",
+          metaBilingualLbl: "synchronisé dans toute la galerie",
+          rosterTitle: "Portraits éditoriaux uniformes (D19)",
+          rosterFootLeft: "Anneau = axe économique (gauche → droite)",
+          rosterFootRight: "Pointillé = archivé / retiré",
+          directionsHeading: "Choisir une direction visuelle",
+          directionsSub: "Chaque maquette implémente la boussole complète, le Mode Masqué, les infobulles et l'aperçu d'affirmation vérifiée.",
+          sharedHeading: "Socle commun aux 5 prototypes",
+          sharedSub: "Même contrat technique (FE_DATA, FE_PORTRAITS, FE_ENGINE, FE_SWITCHER) et mêmes règles méthodologiques.",
+          footerBrand: "France 2027 — Bas les masques (french-elections)",
+          footerVersion: "Phase 0 · Fonctionne en direct sur http:// et file://",
+          openCta: "Ouvrir la maquette",
+          maskOn: "Bas les masques !",
+          maskOff: "Tester le Mode Masqué"
+        },
+        en: {
+          phasePill: "Phase 0 · Visual Exploration",
+          demoPill: "Phase 0 Prototype · Illustrative Data",
+          heroTitle: "France 2027 — Masks Off",
+          heroDeck:
+            "Compare 5 live aesthetic directions for the interactive political compass and blinded scientific fact-checking platform. Every prototype runs on the exact same math engine, stylized portraits, and 5 analytical lenses.",
+          metaDirectionsNum: "5",
+          metaDirectionsLbl: "interactive prototypes",
+          metaCandidatesLbl: "illustrative candidates (10 active + 2 archived)",
+          metaBilingualLbl: "synced across the entire gallery",
+          rosterTitle: "Uniform Editorial Portraits (D19)",
+          rosterFootLeft: "Ring = economic axis (left → right)",
+          rosterFootRight: "Dashed = archived / withdrawn",
+          directionsHeading: "Select a Visual Direction",
+          directionsSub: "Each mockup implements the full compass, Masked Mode, smart tooltips, and sample verified-claim drawer.",
+          sharedHeading: "Shared Foundation Across All 5 Prototypes",
+          sharedSub: "Identical contract (FE_DATA, FE_PORTRAITS, FE_ENGINE, FE_SWITCHER) and epistemic methodology.",
+          footerBrand: "France 2027 — Masks Off (french-elections)",
+          footerVersion: "Phase 0 · Zero-build static preview over http:// or file://",
+          openCta: "Open Mockup",
+          maskOn: "Masks Off!",
+          maskOff: "Preview Masked Mode"
+        }
+      };
+
+      var DIRECTIONS = [
+        {
+          id: "01",
+          href: "./01-scientific-editorial.html",
+          themeClass: "theme-01",
+          swatches: ["#FAF8F3", "#191919", "#1F3A5F", "#B83B2A"],
+          kickerFr: "Our World in Data × Le Monde × The Pudding",
+          kickerEn: "Our World in Data × Le Monde × The Pudding",
+          titleFr: "Éditorial Scientifique",
+          titleEn: "Scientific Editorial",
+          descFr: "Papier chaud d'archive, typographie serif sereine et cadrage de figure journalistique pour une crédibilité immédiate.",
+          descEn: "Warm archival paper ground, serene serif masthead, and broadsheet figure framing built for immediate scholarly trust.",
+          traitsFr: [
+            "Fond papier crème (#FAF8F3) et filets 1px précis",
+            "Infobulle éditoriale claire + volet d'affirmation latéral",
+            "Révélation « Bas les masques ! » fluide et sobre"
+          ],
+          traitsEn: [
+            "Warm editorial paper (#FAF8F3) with crisp 1px hairlines",
+            "Refined editorial tooltip + side-sheet claim dossier",
+            "Calm, dignified staggered unmasking reveal"
+          ],
+          miniBg: "#FAF8F3",
+          miniGrid: "rgba(25,25,25,0.12)",
+          miniAxis: "rgba(31,58,95,0.45)",
+          miniMode: "light"
+        },
+        {
+          id: "02",
+          href: "./02-modern-datalab.html",
+          themeClass: "theme-02",
+          swatches: ["#090D16", "#1E293B", "#38BDF8", "#F5B942"],
+          kickerFr: "Observable × Bloomberg × Télémétrie CERN",
+          kickerEn: "Observable × Bloomberg × CERN Telemetry",
+          titleFr: "Data-Lab Moderne (Sombre)",
+          titleEn: "Modern Interactive Data-Lab",
+          descFr: "Instrument scientifique dark-first en obsidienne, coordonnées en direct au curseur et anneaux spectraux lumineux.",
+          descEn: "Dark-first obsidian precision instrument with live crosshair telemetry, glass HUD controls, and luminous spectrum rings.",
+          traitsFr: [
+            "Canvas sombre calibré (#090D16) & HUD verre dépoli",
+            "Réticule de coordonnées (X, Y) en temps réel",
+            "Avatars blind-audit sombres avec scan de révélation"
+          ],
+          traitsEn: [
+            "Calibrated obsidian canvas (#090D16) & frosted glass HUD",
+            "Live cursor crosshair coordinates readout",
+            "Dark blind-audit mask emblems with scan reveal"
+          ],
+          miniBg: "rgba(15,22,36,0.75)",
+          miniGrid: "rgba(148,163,184,0.15)",
+          miniAxis: "rgba(56,189,248,0.45)",
+          miniMode: "dark"
+        },
+        {
+          id: "03",
+          href: "./03-swiss-monograph.html",
+          themeClass: "theme-03",
+          swatches: ["#FFFFFF", "#111111", "#F6F6F3", "#D92323"],
+          kickerFr: "Nature × ETH Zürich × Style Suisse",
+          kickerEn: "Nature × ETH Zürich × Swiss International Style",
+          titleFr: "Monographe Suisse Académique",
+          titleEn: "Academic Swiss Monograph",
+          descFr: "Grille typographique rigoureuse, blanc pur d'archive, numérotation de figures (FIG. 01) et neutralité absolue.",
+          descEn: "Uncompromising museum-grade Swiss grid on pure archival white with academic figure numbering (FIG. 01) and zero clutter.",
+          traitsFr: [
+            "Zéro ombre décorative : chaque pixel justifié par la donnée",
+            "Matrice de paramètres structurée & accent rouge signal",
+            "Fiche spécimen encadrée 1px noir (#111) + repères en croix"
+          ],
+          traitsEn: [
+            "Zero decorative shadows — every pixel justified by data",
+            "Structured parameter matrix & restrained Swiss signal red",
+            "1px black specimen tooltip card & crosshair anchor marks"
+          ],
+          miniBg: "#FFFFFF",
+          miniGrid: "rgba(17,17,17,0.1)",
+          miniAxis: "#111111",
+          miniMode: "light"
+        },
+        {
+          id: "04",
+          href: "./04-wildly-creative.html",
+          themeClass: "theme-04",
+          swatches: ["#F6F1E7", "#141526", "#2347E8", "#D99B26"],
+          kickerFr: "The Pudding × Affiche civique française",
+          kickerEn: "The Pudding × French Civic Poster Art",
+          titleFr: "Créatif Théâtral « Bas les masques »",
+          titleEn: "Wildly Creative Theatrical Editorial",
+          descFr: "Cartographie cinétique audacieuse qui met en scène la métaphore « Bas les masques » sans jamais sacrifier la lisibilité.",
+          descEn: "Audacious kinetic cartography bringing the \"Masks Off\" metaphor to life while keeping 100% accurate linear Cartesian rigor.",
+          traitsFr: [
+            "Contraste lin chaud & scène nocturne indigo/or",
+            "Révélation chorégraphiée des médaillons masqués",
+            "Contours topographiques fins & tampons de véracité"
+          ],
+          traitsEn: [
+            "Warm linen ground paired with midnight-indigo & ochre stage",
+            "Choreographed shutter/flip reveal of theatrical medallions",
+            "Etched compass-rose contours & editorial veracity stamps"
+          ],
+          miniBg: "rgba(246,241,231,0.92)",
+          miniGrid: "rgba(20,21,38,0.12)",
+          miniAxis: "rgba(217,155,38,0.7)",
+          miniMode: "light"
+        },
+        {
+          id: "05",
+          href: "./05-modern-informative.html",
+          themeClass: "theme-05",
+          swatches: ["#F8FAFC", "#FFFFFF", "#2563EB", "#0F172A"],
+          kickerFr: "Stripe × Economist Interactive × Civic Tech",
+          kickerEn: "Stripe × Economist Interactive × Civic Tech",
+          titleFr: "Moderne & Informatif Grand Public",
+          titleEn: "Modern Informative Crowd-Pleaser",
+          descFr: "Compréhension immédiate en 3 secondes, cartes lumineuses, pilules de filtres accueillantes et micro-guides pédagogiques.",
+          descEn: "Effortless 3-second comprehension with airy elevated cards, approachable filter pills, and welcoming reading guides.",
+          traitsFr: [
+            "Bandeau pédagogique « 3 clés de lecture » d'entrée",
+            "Cartes blanches aérées et badges de véracité sémantiques",
+            "Expérience tactile mobile soignée & zéro friction"
+          ],
+          traitsEn: [
+            "Friendly 3-icon \"How to read this compass\" onboarding strip",
+            "Elevated crisp cards with semantic veracity progress bars",
+            "Polished mobile tap-to-inspect flow with zero intimidation"
+          ],
+          miniBg: "#FFFFFF",
+          miniGrid: "rgba(15,23,42,0.08)",
+          miniAxis: "rgba(37,99,235,0.35)",
+          miniMode: "light"
+        }
+      ];
+
+      var MATRIX_ITEMS = [
+        {
+          code: "D21 · D22",
+          titleFr: "Boussole neutre & anti-chevauchement",
+          titleEn: "Neutral Compass & Collision Anchors",
+          descFr: "Axes de science politique sans quadrants biaisés, taille √ sondages, anneau spectral X et points d'ancrage exacts.",
+          descEn: "Neutral axis-end labels only, √ polling radius, smooth X-axis ring gradient, and exact coordinate anchor tethers."
+        },
+        {
+          code: "D07 · D08",
+          titleFr: "Véracité 2D pondérée par consensus",
+          titleEn: "2D Consensus-Weighted Veracity",
+          descFr: "Moyenne pondérée (Fort 1,0 · Modéré 0,6 · Débattu 0,25 · Insuff. exclu) avec niveau d'étayage 1–5 et total N.",
+          descEn: "Weighted score (High 1.0 · Mod 0.6 · Contested 0.25 · Insuff. excluded) with 5-tier support label and claim count N."
+        },
+        {
+          code: "D23",
+          titleFr: "5 lentilles analytiques temps réel",
+          titleEn: "All 5 Live Analytical Lenses",
+          descFr: "Domaine, Source (Programme vs Déclarations/TV), Type d'affirmation, Chronologie 2026–2027 et candidats archivés.",
+          descEn: "Policy Domain, Claim Source (Program vs Public/TV), Claim Type, 2026–2027 Timeline scrubber, and Archived toggle."
+        },
+        {
+          code: "D39 · D01",
+          titleFr: "Mode Masqué & Bilingue FR / EN",
+          titleEn: "Masked Mode & Bilingual FR / EN",
+          descFr: "Examen scientifique aveugle (Candidat A–L) puis révélation « Bas les masques ! », intégralement traduit FR/EN.",
+          descEn: "Blind scientific inspection (Candidate A–L) followed by \"Masks Off!\" reveal, fully synchronized in FR and EN."
+        }
+      ];
+
+      var lang = window.FE_SWITCHER ? window.FE_SWITCHER.getLang() : window.FE_ENGINE.defaultState().lang;
+      var masked = false;
+
+      function buildMiniCompassSvg(dir) {
+        var cands = window.FE_ENGINE.computeCandidates({
+          lang: lang,
+          domain: "all",
+          source: "all",
+          claimType: "all",
+          timelineIndex: 4,
+          showArchived: false,
+          masked: false
+        });
+        var dots = cands
+          .map(function (c) {
+            var cx = (110 + c.x * 84).toFixed(1);
+            var cy = (46 - c.y * 34).toFixed(1);
+            var r = (window.FE_ENGINE.computeRadius(c.pollingPct, 4.2, 9.5)).toFixed(1);
+            var col = window.FE_ENGINE.computeSpectrumColor(c.x, dir.miniMode);
+            return (
+              '<circle cx="' +
+              cx +
+              '" cy="' +
+              cy +
+              '" r="' +
+              r +
+              '" fill="' +
+              (dir.miniMode === "dark" ? "#1E293B" : "#F2EDE3") +
+              '" stroke="' +
+              col +
+              '" stroke-width="2"/>'
+            );
+          })
+          .join("");
+
+        return (
+          '<svg class="mini-compass" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+          '<rect x="0" y="0" width="220" height="92" rx="7" fill="' +
+          dir.miniBg +
+          '" stroke="' +
+          dir.miniGrid +
+          '"/>' +
+          '<line x1="110" y1="6" x2="110" y2="86" stroke="' +
+          dir.miniAxis +
+          '" stroke-width="1"/>' +
+          '<line x1="10" y1="46" x2="210" y2="46" stroke="' +
+          dir.miniAxis +
+          '" stroke-width="1"/>' +
+          '<line x1="55" y1="6" x2="55" y2="86" stroke="' +
+          dir.miniGrid +
+          '" stroke-dasharray="2 3"/>' +
+          '<line x1="165" y1="6" x2="165" y2="86" stroke="' +
+          dir.miniGrid +
+          '" stroke-dasharray="2 3"/>' +
+          dots +
+          "</svg>"
+        );
+      }
+
+      function renderRoster() {
+        var grid = document.getElementById("roster-grid");
+        var allCands = window.FE_ENGINE.computeCandidates({
+          lang: lang,
+          domain: "all",
+          source: "all",
+          claimType: "all",
+          timelineIndex: 4,
+          showArchived: true,
+          masked: masked
+        });
+
+        grid.innerHTML = allCands
+          .map(function (c) {
+            var src = masked
+              ? window.FE_PORTRAITS.getMaskedDataUri(c.maskedLetter, "light")
+              : window.FE_PORTRAITS.getPortraitDataUri(c.id);
+            var maskedLabel = lang === "en" ? "Candidate " + c.maskedLetter : c.maskedCode;
+            var label = masked ? maskedLabel : c.shortName;
+            return (
+              '<div class="roster-item">' +
+              '<div class="roster-avatar' +
+              (c.isArchived ? " is-archived" : "") +
+              '" style="--ring:' +
+              c.ringColor +
+              '">' +
+              '<img src="' +
+              src +
+              '" alt="' +
+              label +
+              '"/>' +
+              "</div>" +
+              '<span class="roster-name" title="' +
+              (masked ? maskedLabel : c.name) +
+              '">' +
+              label +
+              "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        var btn = document.getElementById("gallery-mask-btn");
+        var btnLbl = document.getElementById("gallery-mask-label");
+        btn.classList.toggle("is-masked", masked);
+        btn.setAttribute("aria-pressed", masked ? "true" : "false");
+        btnLbl.textContent = masked ? COPY[lang].maskOn : COPY[lang].maskOff;
+      }
+
+      function renderCards() {
+        var container = document.getElementById("cards-grid");
+        var dict = COPY[lang];
+
+        container.innerHTML = DIRECTIONS.map(function (d) {
+          var swatchesHtml = d.swatches
+            .map(function (hex) {
+              return '<span class="swatch" style="background:' + hex + '"></span>';
+            })
+            .join("");
+          var traits = (lang === "en" ? d.traitsEn : d.traitsFr)
+            .map(function (tr) {
+              return '<li><span class="trait-dot"></span><span>' + tr + "</span></li>";
+            })
+            .join("");
+
+          return (
+            '<article class="dir-card">' +
+            '<div class="preview-stage ' +
+            d.themeClass +
+            '">' +
+            '<div class="preview-top">' +
+            '<span class="dir-num">' +
+            d.id +
+            "</span>" +
+            '<div class="swatches">' +
+            swatchesHtml +
+            "</div>" +
+            "</div>" +
+            buildMiniCompassSvg(d) +
+            "</div>" +
+            '<div class="card-body">' +
+            '<div class="card-kicker">' +
+            (lang === "en" ? d.kickerEn : d.kickerFr) +
+            "</div>" +
+            '<h3 class="card-title">' +
+            (lang === "en" ? d.titleEn : d.titleFr) +
+            "</h3>" +
+            '<p class="card-desc">' +
+            (lang === "en" ? d.descEn : d.descFr) +
+            "</p>" +
+            '<ul class="trait-list">' +
+            traits +
+            "</ul>" +
+            '<a class="card-cta" href="' +
+            d.href +
+            "?lang=" +
+            lang +
+            '">' +
+            "<span>" +
+            dict.openCta +
+            " " +
+            d.id +
+            "</span>" +
+            '<span aria-hidden="true">→</span>' +
+            "</a>" +
+            "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderMatrix() {
+        var el = document.getElementById("matrix-grid");
+        el.innerHTML = MATRIX_ITEMS.map(function (item) {
+          return (
+            '<div class="matrix-item">' +
+            '<div class="matrix-code">' +
+            item.code +
+            "</div>" +
+            "<h3>" +
+            (lang === "en" ? item.titleEn : item.titleFr) +
+            "</h3>" +
+            "<p>" +
+            (lang === "en" ? item.descEn : item.descFr) +
+            "</p>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderPage() {
+        var dict = COPY[lang] || COPY.fr;
+        document.documentElement.lang = lang;
+        document.title =
+          (lang === "en" ? window.FE_DATA.meta.brandEn : window.FE_DATA.meta.brandFr) +
+          " · " +
+          (lang === "en" ? "Phase-0 Gallery" : "Galerie Phase 0");
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key]) nodes[i].textContent = dict[key];
+        }
+
+        document.getElementById("footer-poll-notice").textContent =
+          lang === "en" ? window.FE_DATA.meta.pollLawNoticeEn : window.FE_DATA.meta.pollLawNoticeFr;
+
+        renderRoster();
+        renderCards();
+        renderMatrix();
+      }
+
+      document.getElementById("gallery-mask-btn").addEventListener("click", function () {
+        masked = !masked;
+        renderRoster();
+      });
+
+      window.addEventListener("fe:langchange", function (e) {
+        var next = e && e.detail && e.detail.lang;
+        if (next === "fr" || next === "en") {
+          lang = next;
+          renderPage();
+        }
+      });
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

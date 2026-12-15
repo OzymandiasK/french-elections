@@ -1,0 +1,4368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>France 2027 — Bas les masques · Direction 04 (Theatrical Kinetic Editorial)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141526'/%3E%3Cpath d='M4 12c3-4 8-4 12-1 4-3 9-3 12 1 0 6-4 10-8 10-2 0-3-2-4-3-1 1-2 3-4 3-4 0-8-4-8-10z' fill='%23F6F1E7' stroke='%23D99B26' stroke-width='1.5'/%3E%3Ccircle cx='11.5' cy='15.5' r='2' fill='%23141526'/%3E%3Ccircle cx='20.5' cy='15.5' r='2' fill='%23141526'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Core Palette — Theatrical Kinetic Editorial */
+      --linen: #F6F1E7;
+      --linen-deep: #EDE5D5;
+      --card-cream: #FCF9F2;
+      --ink: #141526;
+      --ink-elevated: #1E2038;
+      --ink-soft: #4A4A5C;
+      --ink-muted: #76736A;
+      --cobalt: #2347E8;
+      --cobalt-soft: rgba(35, 71, 232, 0.11);
+      --vermilion: #E34234;
+      --vermilion-soft: rgba(227, 66, 52, 0.12);
+      --ochre: #D99B26;
+      --ochre-bright: #F2C96B;
+      --ochre-soft: rgba(217, 155, 38, 0.16);
+      --emerald: #116B4E;
+      --terracotta: #C85525;
+
+      --border-ink: 1.5px solid #141526;
+      --hairline: rgba(20, 21, 38, 0.14);
+      --shadow-poster: 5px 5px 0 rgba(20, 21, 38, 0.92);
+      --shadow-soft: 0 14px 36px rgba(20, 21, 38, 0.16);
+
+      /* Typography */
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --fe-switcher-height: 42px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding-top: var(--fe-switcher-height, 42px);
+      background-color: var(--linen);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+      /* Subtle tactile cream-linen editorial dot weave */
+      background-image:
+        radial-gradient(rgba(20, 21, 38, 0.045) 0.75px, transparent 0.75px),
+        linear-gradient(180deg, rgba(252, 249, 242, 0.65) 0%, rgba(237, 229, 213, 0.4) 100%);
+      background-size: 18px 18px, 100% 100%;
+      transition: background-color 0.45s ease;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 10px 18px 36px;
+    }
+
+    /* =====================================================================
+       1. EDITORIAL POSTER MASTHEAD
+       ===================================================================== */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px 20px;
+      align-items: center;
+      padding: 12px 20px 12px;
+      background: var(--card-cream);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-poster);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    /* Subtle tricolor civic poster accent along top edge */
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--cobalt) 0%,
+        var(--cobalt) 33.3%,
+        var(--linen) 33.3%,
+        var(--linen) 66.6%,
+        var(--vermilion) 66.6%,
+        var(--vermilion) 100%
+      );
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .masthead-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 4px;
+      padding-top: 2px;
+    }
+
+    .kicker-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      display: inline-block;
+    }
+
+    .phase0-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #825606;
+      background: var(--ochre-soft);
+      border: 1.5px dashed var(--ochre);
+      border-radius: 4px;
+      transform: rotate(-0.8deg);
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-variation-settings: "opsz" 72, "SOFT" 45;
+    }
+
+    .masthead-title .title-italic {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--vermilion);
+      position: relative;
+      display: inline-block;
+    }
+
+    .masthead-title .title-italic::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      background: var(--ochre);
+      opacity: 0.7;
+      border-radius: 2px;
+    }
+
+    .masthead-deck {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      max-width: 78ch;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Bilingual FR / EN toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--linen-deep);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--card-cream);
+    }
+
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      color: var(--ink);
+      background: rgba(20, 21, 38, 0.08);
+    }
+
+    /* Hero Theatrical "Mode Masqué / Bas les masques!" Lever Button */
+    .mask-hero-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--card-cream);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ochre);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.28s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .mask-hero-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 5px 0 var(--ochre);
+    }
+
+    .mask-hero-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ochre);
+    }
+
+    .mask-hero-btn.is-masked {
+      background: var(--vermilion);
+      color: #FFFDF8;
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      animation: ctaBreath 2.4s ease-in-out infinite;
+    }
+
+    .mask-hero-btn.is-masked:hover {
+      background: #D03224;
+      box-shadow: 4px 5px 0 var(--ink);
+    }
+
+    @keyframes ctaBreath {
+      0%, 100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(227, 66, 52, 0.35); }
+      50% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 8px rgba(227, 66, 52, 0); }
+    }
+
+    .mask-hero-icon {
+      width: 22px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mask-hero-btn.is-masked .mask-hero-icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .mask-lever-pill {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--ochre-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mask-hero-btn.is-masked .mask-lever-pill {
+      background: rgba(20, 21, 38, 0.28);
+      color: #FFF6DC;
+    }
+
+    /* =====================================================================
+       2. COMPACT TACTILE CONTROL RIBBON (ALL 5 LENSES FROM D23)
+       ===================================================================== */
+    .control-ribbon {
+      background: var(--card-cream);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: minmax(175px, 1.1fr) auto auto minmax(215px, 1.35fr) auto;
+      gap: 8px 14px;
+      align-items: end;
+      box-shadow: 3px 3px 0 rgba(20, 21, 38, 0.12);
+    }
+
+    .lens-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .lens-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lens-select-wrap {
+      position: relative;
+    }
+
+    .lens-select {
+      width: 100%;
+      appearance: none;
+      background: var(--linen);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 7px 30px 7px 11px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      text-overflow: ellipsis;
+    }
+
+    .lens-select:hover, .lens-select:focus {
+      background: #FFFDF8;
+      border-color: var(--cobalt);
+      outline: none;
+    }
+
+    .lens-select-arrow {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      color: var(--ink);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      background: var(--linen);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .seg-control::-webkit-scrollbar { display: none; }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--ink);
+      background: rgba(20, 21, 38, 0.07);
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--card-cream);
+    }
+
+    /* Timeline scrubber */
+    .timeline-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--linen);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px 4px 6px;
+      min-height: 34px;
+    }
+
+    .play-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--card-cream);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
+    }
+
+    .play-btn:hover {
+      background: var(--cobalt);
+      color: #FFF;
+      border-color: var(--cobalt);
+    }
+
+    .play-btn.is-playing {
+      background: var(--vermilion);
+      color: #FFF;
+      border-color: var(--vermilion);
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      flex: 1;
+      position: relative;
+      align-items: center;
+    }
+
+    .timeline-steps::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 50%;
+      height: 2px;
+      background: rgba(20, 21, 38, 0.22);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .tl-notch {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card-cream);
+      border: 2px solid var(--ink-soft);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tl-notch:hover .tl-dot {
+      transform: scale(1.25);
+      border-color: var(--cobalt);
+    }
+
+    .tl-notch.active .tl-dot {
+      width: 13px;
+      height: 13px;
+      background: var(--vermilion);
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(227, 66, 52, 0.22);
+    }
+
+    .tl-date-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      white-space: nowrap;
+      min-width: 56px;
+      text-align: right;
+    }
+
+    /* Archived toggle */
+    .archive-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--linen);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .archive-toggle:hover {
+      background: #FFFDF8;
+    }
+
+    .archive-toggle[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--card-cream);
+    }
+
+    .archive-ring-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px dashed currentColor;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .archive-count-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(20, 21, 38, 0.1);
+    }
+
+    .archive-toggle[aria-pressed="true"] .archive-count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--ochre-bright);
+    }
+
+    /* =====================================================================
+       3. THEATRICAL CARTESIAN COMPASS STAGE
+       ===================================================================== */
+    .stage-frame {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      background: var(--card-cream);
+      box-shadow: var(--shadow-poster);
+      overflow: hidden;
+      transition: background-color 0.52s ease, border-color 0.45s ease;
+    }
+
+    /* Deep theatrical midnight-ink proscenium header bar */
+    .stage-proscenium {
+      background: var(--ink);
+      color: var(--linen);
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      border-bottom: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+
+    .proscenium-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .plate-code {
+      color: var(--ochre-bright);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .telemetry-sep {
+      color: rgba(246, 241, 231, 0.3);
+    }
+
+    .telemetry-stat {
+      color: rgba(246, 241, 231, 0.88);
+    }
+
+    .proscenium-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cursor-coords {
+      color: rgba(246, 241, 231, 0.75);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      min-width: 146px;
+      text-align: center;
+    }
+
+    .reset-lenses-btn {
+      border: 1px solid rgba(242, 201, 107, 0.55);
+      background: transparent;
+      color: var(--ochre-bright);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .reset-lenses-btn:hover {
+      background: var(--ochre);
+      color: var(--ink);
+      border-color: var(--ochre);
+    }
+
+    .reset-lenses-btn[hidden] {
+      display: none;
+    }
+
+    /* Theatrical Masked Banner inside Stage */
+    .masked-curtain-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 12px;
+      padding: 0 16px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      background: linear-gradient(90deg, #1E1F38 0%, #281B33 55%, #1E1F38 100%);
+      color: #FBF4E4;
+      border-bottom: 0 solid rgba(217, 155, 38, 0.4);
+      transition: max-height 0.42s ease, opacity 0.35s ease, padding 0.42s ease, border-bottom-width 0.35s ease;
+    }
+
+    .stage-frame.is-masked .masked-curtain-banner {
+      max-height: 92px;
+      opacity: 1;
+      padding: 7px 16px;
+      border-bottom-width: 1px;
+    }
+
+    .curtain-banner-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .curtain-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--ochre-bright);
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .curtain-unmask-cta {
+      border: 1.5px solid var(--ochre-bright);
+      background: var(--vermilion);
+      color: #FFFDF8;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .curtain-unmask-cta:hover {
+      background: #CA3123;
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Canvas Container — Smooth Light Linen ↔ Velvet Midnight-Ink Curtain */
+    .stage-canvas-wrap {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 50%, #FFFDF8 0%, #F7F2E8 62%, #EFE7D8 100%);
+      transition: background 0.55s ease;
+      padding: 10px 14px 10px;
+      user-select: none;
+    }
+
+    .stage-frame.is-masked .stage-canvas-wrap {
+      background:
+        radial-gradient(circle at 50% 50%, #242646 0%, #16172B 58%, #0E0F1D 100%);
+    }
+
+    /* Subtle theatrical vignette corner ornament when masked */
+    .stage-canvas-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 7, 15, 0.52) 100%);
+      transition: opacity 0.55s ease;
+    }
+
+    .stage-frame.is-masked .stage-canvas-wrap::after {
+      opacity: 1;
+    }
+
+    /* Axis edge bar rows (Top Y+, Main SVG with Left/Right X rails, Bottom Y-) */
+    .axis-row-top, .axis-row-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .axis-row-top {
+      margin-bottom: 4px;
+    }
+
+    .axis-row-bottom {
+      margin-top: 4px;
+    }
+
+    .axis-pill {
+      appearance: none;
+      border: 1.5px solid rgba(20, 21, 38, 0.24);
+      background: rgba(252, 249, 242, 0.92);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .axis-pill:hover, .axis-pill:focus-visible, .axis-pill.is-open {
+      border-color: var(--cobalt);
+      background: #FFFDF8;
+      color: var(--cobalt);
+      box-shadow: 0 4px 14px rgba(35, 71, 232, 0.16);
+      outline: none;
+    }
+
+    .stage-frame.is-masked .axis-pill {
+      background: rgba(28, 30, 53, 0.88);
+      border-color: rgba(217, 155, 38, 0.42);
+      color: #F6F1E7;
+    }
+
+    .stage-frame.is-masked .axis-pill:hover,
+    .stage-frame.is-masked .axis-pill:focus-visible,
+    .stage-frame.is-masked .axis-pill.is-open {
+      border-color: var(--ochre-bright);
+      color: var(--ochre-bright);
+      background: rgba(36, 38, 70, 0.96);
+    }
+
+    .axis-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--vermilion);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stage-frame.is-masked .axis-arrow {
+      color: var(--ochre-bright);
+    }
+
+    .axis-info-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.68;
+      flex-shrink: 0;
+    }
+
+    /* Main SVG container + desktop side-anchored X axis pills */
+    .compass-svg-stage {
+      position: relative;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .axis-side-pill {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      max-width: 158px;
+      border-radius: 10px;
+      padding: 7px 11px;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .axis-side-pill.axis-left {
+      left: 10px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .axis-side-pill.axis-right {
+      right: 10px;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .axis-side-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* Mobile X-axis bar (hidden on desktop, visible <= 760px) */
+    .axis-row-mobile-x {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .axis-row-mobile-x .axis-pill {
+      border-radius: 8px;
+      justify-content: center;
+      font-size: 0.7rem;
+      padding: 6px 8px;
+    }
+
+    #compass-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: clamp(390px, calc(100vh - 378px), 472px);
+      overflow: visible;
+      touch-action: manipulation;
+    }
+
+    /* SVG Cartographic Elements */
+    .contour-ring {
+      fill: none;
+      stroke: rgba(20, 21, 38, 0.11);
+      stroke-width: 1;
+      stroke-dasharray: 3 5;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .contour-ring {
+      stroke: rgba(217, 155, 38, 0.19);
+    }
+
+    .grid-line {
+      stroke: rgba(20, 21, 38, 0.08);
+      stroke-width: 1;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .grid-line {
+      stroke: rgba(246, 241, 231, 0.09);
+    }
+
+    .plot-frame-rect {
+      fill: none;
+      stroke: rgba(20, 21, 38, 0.18);
+      stroke-width: 1;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .plot-frame-rect {
+      stroke: rgba(217, 155, 38, 0.28);
+    }
+
+    .axis-main-line {
+      stroke: rgba(20, 21, 38, 0.42);
+      stroke-width: 1.4;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .axis-main-line {
+      stroke: rgba(242, 201, 107, 0.45);
+    }
+
+    .axis-tick {
+      stroke: rgba(20, 21, 38, 0.36);
+      stroke-width: 1;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .axis-tick {
+      stroke: rgba(242, 201, 107, 0.4);
+    }
+
+    .axis-tick-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      fill: rgba(20, 21, 38, 0.52);
+      transition: fill 0.5s ease;
+    }
+
+    .stage-frame.is-masked .axis-tick-label {
+      fill: rgba(246, 241, 231, 0.52);
+    }
+
+    .rosette-mark {
+      fill: none;
+      stroke: rgba(20, 21, 38, 0.3);
+      stroke-width: 1.1;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .rosette-mark {
+      stroke: rgba(242, 201, 107, 0.55);
+    }
+
+    .rosette-core {
+      fill: var(--ochre);
+      stroke: var(--ink);
+      stroke-width: 1;
+    }
+
+    .corner-crop {
+      stroke: rgba(20, 21, 38, 0.32);
+      stroke-width: 1.25;
+      fill: none;
+      transition: stroke 0.5s ease;
+    }
+
+    .stage-frame.is-masked .corner-crop {
+      stroke: rgba(242, 201, 107, 0.48);
+    }
+
+    /* Magnetic Crosshairs */
+    .crosshair-group {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .crosshair-group.is-visible {
+      opacity: 1;
+    }
+
+    .crosshair-line {
+      stroke: var(--vermilion);
+      stroke-width: 1.35;
+      stroke-dasharray: 4 4;
+    }
+
+    .stage-frame.is-masked .crosshair-line {
+      stroke: var(--ochre-bright);
+    }
+
+    .crosshair-pill-bg {
+      fill: var(--ink);
+      stroke: var(--ochre-bright);
+      stroke-width: 1;
+    }
+
+    .crosshair-pill-text {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: #FFFDF8;
+    }
+
+    /* Unmasking Shockwave */
+    .reveal-wave {
+      fill: none;
+      stroke: var(--ochre);
+      stroke-width: 3;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal-wave.is-pulsing {
+      animation: stageUnmaskWave 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes stageUnmaskWave {
+      0% { r: 12; opacity: 0.9; stroke-width: 5; stroke: var(--vermilion); }
+      45% { opacity: 0.65; stroke: var(--ochre); }
+      100% { r: 440; opacity: 0; stroke-width: 0.8; stroke: var(--cobalt); }
+    }
+
+    /* Anti-Overlap Anchor Pins & Tethers */
+    .tether-path {
+      fill: none;
+      stroke: rgba(20, 21, 38, 0.56);
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.35s ease;
+    }
+
+    .stage-frame.is-masked .tether-path {
+      stroke: rgba(242, 201, 107, 0.65);
+    }
+
+    .tether-path.is-active {
+      stroke: var(--vermilion);
+      stroke-width: 2.4;
+    }
+
+    .stage-frame.is-masked .tether-path.is-active {
+      stroke: var(--ochre-bright);
+    }
+
+    .anchor-pin-outer {
+      fill: var(--card-cream);
+      stroke-width: 2;
+      transition: r 0.22s ease, opacity 0.3s ease;
+    }
+
+    .stage-frame.is-masked .anchor-pin-outer {
+      fill: var(--ink);
+    }
+
+    .anchor-pin-core {
+      transition: r 0.22s ease;
+    }
+
+    /* Candidate Nodes */
+    .candidate-node {
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .candidate-node .node-scale-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .candidate-node:hover .node-scale-wrap,
+    .candidate-node:focus-visible .node-scale-wrap,
+    .candidate-node.is-active .node-scale-wrap {
+      transform: scale(1.15);
+    }
+
+    .candidate-node .node-flip-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .candidate-node.is-flipping .node-flip-wrap {
+      animation: maskShutterFlip 0.46s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    @keyframes maskShutterFlip {
+      0% { transform: scaleX(1) scaleY(1); }
+      46% { transform: scaleX(0.03) scaleY(1.07); }
+      54% { transform: scaleX(0.03) scaleY(1.07); }
+      100% { transform: scaleX(1) scaleY(1); }
+    }
+
+    .node-shadow {
+      fill: rgba(20, 21, 38, 0.18);
+      transition: opacity 0.25s ease, fill 0.45s ease;
+    }
+
+    .stage-frame.is-masked .node-shadow {
+      fill: rgba(0, 0, 0, 0.48);
+    }
+
+    .node-halo {
+      fill: none;
+      stroke-width: 2;
+      opacity: 0;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .candidate-node:hover .node-halo,
+    .candidate-node:focus-visible .node-halo,
+    .candidate-node.is-active .node-halo {
+      opacity: 0.72;
+      animation: haloPulse 1.6s ease-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .node-mat {
+      fill: var(--card-cream);
+      stroke: var(--card-cream);
+      stroke-width: 2.2;
+      transition: stroke 0.45s ease, fill 0.45s ease;
+    }
+
+    .stage-frame.is-masked .node-mat {
+      fill: #1A1C33;
+      stroke: #F6F1E7;
+      stroke-width: 1.8;
+    }
+
+    .node-ring {
+      fill: none;
+      stroke-width: 4;
+      transition: stroke 0.4s ease, stroke-width 0.2s ease;
+    }
+
+    .candidate-node.is-archived .node-ring {
+      stroke-dasharray: 5.5 3.5;
+      stroke-width: 3.4;
+    }
+
+    .candidate-node.is-archived .node-portrait-img {
+      opacity: 0.8;
+      filter: saturate(0.72);
+    }
+
+    .candidate-node:focus-visible .node-focus-ring {
+      opacity: 1;
+    }
+
+    .node-focus-ring {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 2.5;
+      stroke-dasharray: 3 2;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stage-frame.is-masked .node-focus-ring {
+      stroke: var(--ochre-bright);
+    }
+
+    .node-archived-pip {
+      fill: var(--ink);
+      stroke: var(--card-cream);
+      stroke-width: 1.5;
+    }
+
+    .stage-frame.is-masked .node-archived-pip {
+      fill: var(--ochre-bright);
+      stroke: var(--ink);
+    }
+
+    /* Empty filter notice */
+    .stage-empty-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .stage-empty-overlay[hidden] {
+      display: none;
+    }
+
+    .stage-empty-card {
+      pointer-events: auto;
+      background: var(--card-cream);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-poster);
+      max-width: 320px;
+    }
+
+    /* =====================================================================
+       4. AXIS DEFINITION POPOVER
+       ===================================================================== */
+    .axis-popover {
+      position: fixed;
+      z-index: 960;
+      width: min(320px, calc(100vw - 24px));
+      background: var(--ink);
+      color: var(--linen);
+      border: 2px solid var(--ochre);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: 0 16px 38px rgba(10, 11, 22, 0.34);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+
+    .axis-popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .axis-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .axis-popover-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ochre-bright);
+    }
+
+    .axis-popover-close {
+      border: none;
+      background: transparent;
+      color: rgba(246, 241, 231, 0.72);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .axis-popover-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #FFFDF8;
+    }
+
+    .axis-popover-body {
+      margin: 0;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: rgba(246, 241, 231, 0.88);
+    }
+
+    .axis-popover-poles {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(246, 241, 231, 0.16);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ochre-bright);
+    }
+
+    /* =====================================================================
+       5. EXPRESSIVE EDITORIAL HOVER TOOLTIP (DESKTOP)
+       ===================================================================== */
+    .editorial-tooltip {
+      position: fixed;
+      z-index: 980;
+      width: min(352px, calc(100vw - 24px));
+      background: var(--card-cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 rgba(20, 21, 38, 0.92), 0 18px 42px rgba(20, 21, 38, 0.22);
+      padding: 14px 15px 12px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px) scale(0.985);
+      transition: opacity 0.11s ease, transform 0.11s ease, visibility 0.11s ease;
+    }
+
+    .editorial-tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .editorial-tooltip.is-masked-theme {
+      background: #1A1C33;
+      color: #F6F1E7;
+      border-color: var(--ochre);
+      box-shadow: 6px 6px 0 rgba(217, 155, 38, 0.75), 0 18px 42px rgba(6, 7, 16, 0.55);
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-header {
+      border-bottom-color: rgba(246, 241, 231, 0.14);
+    }
+
+    .tip-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2.5px solid var(--ink);
+      background: var(--linen);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tip-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tip-id-col {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tip-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tip-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tip-party {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-party {
+      color: var(--ochre-bright);
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+    }
+
+    .status-pill.is-active {
+      color: var(--emerald);
+      background: rgba(17, 107, 78, 0.1);
+    }
+
+    .editorial-tooltip.is-masked-theme .status-pill.is-active {
+      color: #6CE0B3;
+      background: rgba(108, 224, 179, 0.12);
+    }
+
+    .status-pill.is-archived {
+      color: #825606;
+      background: var(--ochre-soft);
+      border-style: dashed;
+    }
+
+    .editorial-tooltip.is-masked-theme .status-pill.is-archived {
+      color: var(--ochre-bright);
+      background: rgba(217, 155, 38, 0.16);
+    }
+
+    /* Veracity hero row */
+    .tip-veracity-block {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-veracity-block {
+      border-bottom-color: rgba(246, 241, 231, 0.14);
+    }
+
+    .tip-veracity-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .tip-veracity-score-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .tip-veracity-num {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .tip-veracity-sub {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-veracity-sub {
+      color: rgba(246, 241, 231, 0.72);
+    }
+
+    /* Expressive Editorial 2D Veracity Rubber Stamp */
+    .veracity-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.8px solid currentColor;
+      border-radius: 4px;
+      transform: rotate(-2.2deg);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      line-height: 1.15;
+      text-align: right;
+    }
+
+    .veracity-stamp.tier-5 { color: #116B4E; background: rgba(17, 107, 78, 0.11); }
+    .veracity-stamp.tier-4 { color: #2347E8; background: rgba(35, 71, 232, 0.1); }
+    .veracity-stamp.tier-3 { color: #9E680C; background: rgba(217, 155, 38, 0.17); }
+    .veracity-stamp.tier-2 { color: #C24B1E; background: rgba(200, 85, 37, 0.13); }
+    .veracity-stamp.tier-1 { color: #C92A22; background: rgba(227, 66, 52, 0.13); }
+
+    .editorial-tooltip.is-masked-theme .veracity-stamp.tier-5,
+    .spotlight-card.is-masked-theme .veracity-stamp.tier-5 { color: #6BE3B5; background: rgba(17, 107, 78, 0.28); }
+    .editorial-tooltip.is-masked-theme .veracity-stamp.tier-4,
+    .spotlight-card.is-masked-theme .veracity-stamp.tier-4 { color: #8BA5FF; background: rgba(35, 71, 232, 0.28); }
+    .editorial-tooltip.is-masked-theme .veracity-stamp.tier-3,
+    .spotlight-card.is-masked-theme .veracity-stamp.tier-3 { color: #F5CE75; background: rgba(217, 155, 38, 0.24); }
+    .editorial-tooltip.is-masked-theme .veracity-stamp.tier-2,
+    .spotlight-card.is-masked-theme .veracity-stamp.tier-2 { color: #FF9C73; background: rgba(200, 85, 37, 0.28); }
+    .editorial-tooltip.is-masked-theme .veracity-stamp.tier-1,
+    .spotlight-card.is-masked-theme .veracity-stamp.tier-1 { color: #FF857B; background: rgba(227, 66, 52, 0.28); }
+
+    /* Consensus breakdown stacked bar */
+    .consensus-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(20, 21, 38, 0.1);
+      gap: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .editorial-tooltip.is-masked-theme .consensus-bar {
+      background: rgba(246, 241, 231, 0.14);
+    }
+
+    .cb-seg-high { background: #177E5C; }
+    .cb-seg-mod { background: #2347E8; }
+    .cb-seg-cont { background: #D99B26; }
+    .cb-seg-insuff { background: #9A968C; }
+
+    .consensus-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-soft);
+    }
+
+    .editorial-tooltip.is-masked-theme .consensus-counts {
+      color: rgba(246, 241, 231, 0.78);
+    }
+
+    .cb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Polling & Coordinates Grid */
+    .tip-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+      padding: 9px 0 6px;
+      align-items: start;
+    }
+
+    .tip-metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-metric-label {
+      color: rgba(246, 241, 231, 0.56);
+    }
+
+    .tip-polling-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tip-poll-note {
+      font-size: 0.69rem;
+      line-height: 1.35;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-poll-note {
+      color: rgba(246, 241, 231, 0.72);
+    }
+
+    .tip-coords-box {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px solid rgba(20, 21, 38, 0.16);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-coords-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(242, 201, 107, 0.3);
+      color: var(--ochre-bright);
+    }
+
+    .tip-cta-hint {
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(20, 21, 38, 0.18);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .editorial-tooltip.is-masked-theme .tip-cta-hint {
+      border-top-color: rgba(242, 201, 107, 0.25);
+      color: var(--ochre-bright);
+    }
+
+    /* =====================================================================
+       6. CLICK-TO-INSPECT SAMPLE CLAIM SPOTLIGHT MODAL / MOBILE SHEET
+       ===================================================================== */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1020;
+      background: rgba(14, 15, 29, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .spotlight-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .spotlight-card {
+      width: min(600px, 100%);
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+      background: var(--card-cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 var(--ink), 0 24px 60px rgba(10, 11, 22, 0.38);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .spotlight-backdrop.is-open .spotlight-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .spotlight-card.is-masked-theme {
+      background: #1A1C33;
+      color: #F6F1E7;
+      border-color: var(--ochre);
+      box-shadow: 8px 8px 0 rgba(217, 155, 38, 0.7), 0 24px 60px rgba(4, 5, 12, 0.65);
+    }
+
+    .spotlight-top-bar {
+      background: var(--ink);
+      color: var(--linen);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1.5px solid rgba(217, 155, 38, 0.4);
+    }
+
+    .spotlight-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre-bright);
+    }
+
+    .spotlight-close {
+      border: 1px solid rgba(246, 241, 231, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFDF8;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease;
+    }
+
+    .spotlight-close:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    .spotlight-body {
+      padding: 18px 20px 20px;
+    }
+
+    .spotlight-hero {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .spotlight-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--linen);
+    }
+
+    .spotlight-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .spotlight-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.12;
+    }
+
+    .spotlight-party {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .spotlight-card.is-masked-theme .spotlight-party {
+      color: var(--ochre-bright);
+    }
+
+    .spotlight-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--linen);
+      border: 1px solid rgba(20, 21, 38, 0.16);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .spotlight-card.is-masked-theme .stat-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(242, 201, 107, 0.24);
+    }
+
+    .stat-tile-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .spotlight-card.is-masked-theme .stat-tile-lbl {
+      color: rgba(246, 241, 231, 0.62);
+    }
+
+    .stat-tile-val {
+      font-family: var(--font-mono);
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .stat-tile-sub {
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .spotlight-card.is-masked-theme .stat-tile-sub {
+      color: rgba(246, 241, 231, 0.72);
+    }
+
+    .claim-box {
+      background: #FFFDF8;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-top: 12px;
+    }
+
+    .spotlight-card.is-masked-theme .claim-box {
+      background: rgba(14, 15, 29, 0.72);
+      border-color: rgba(242, 201, 107, 0.45);
+    }
+
+    .claim-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .claim-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--linen-deep);
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spotlight-card.is-masked-theme .claim-tag {
+      background: rgba(246, 241, 231, 0.12);
+      color: #F6F1E7;
+    }
+
+    .claim-tag.is-tier {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .spotlight-card.is-masked-theme .claim-tag.is-tier {
+      background: rgba(35, 71, 232, 0.35);
+      color: #A6BBFF;
+    }
+
+    .claim-section-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .spotlight-card.is-masked-theme .claim-section-lbl {
+      color: var(--ochre-bright);
+    }
+
+    .claim-prop {
+      margin: 0 0 11px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .claim-quote {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--vermilion);
+      background: rgba(227, 66, 52, 0.05);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .spotlight-card.is-masked-theme .claim-quote {
+      border-left-color: var(--ochre-bright);
+      background: rgba(217, 155, 38, 0.09);
+    }
+
+    .claim-quote-trans {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-ui);
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .spotlight-card.is-masked-theme .claim-quote-trans {
+      color: rgba(246, 241, 231, 0.74);
+    }
+
+    .claim-verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spotlight-card.is-masked-theme .claim-verdict-row {
+      border-top-color: rgba(246, 241, 231, 0.14);
+    }
+
+    .claim-citation-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(35, 71, 232, 0.35);
+      padding-bottom: 1px;
+    }
+
+    .claim-citation-link:hover {
+      border-bottom-color: var(--cobalt);
+    }
+
+    .spotlight-card.is-masked-theme .claim-citation-link {
+      color: var(--ochre-bright);
+      border-bottom-color: rgba(242, 201, 107, 0.45);
+    }
+
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(227, 66, 52, 0.12);
+      color: var(--vermilion);
+      border: 1px solid rgba(227, 66, 52, 0.35);
+    }
+
+    .spotlight-unmask-bar {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(217, 155, 38, 0.14);
+      border: 1px dashed var(--ochre-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+    }
+
+    .spotlight-poll-footer {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .spotlight-card.is-masked-theme .spotlight-poll-footer {
+      color: rgba(246, 241, 231, 0.72);
+    }
+
+    /* =====================================================================
+       7. COMPACT LEGEND & 1977 POLLING-LAW / ILLUSTRATIVE COLOPHON FOOTER
+       ===================================================================== */
+    .colophon-footer {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .colophon-card {
+      background: var(--card-cream);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: 3px 3px 0 rgba(20, 21, 38, 0.1);
+    }
+
+    .colophon-title {
+      margin: 0 0 9px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .colophon-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--cobalt);
+      display: inline-block;
+    }
+
+    .colophon-card:nth-child(2) .colophon-title::before { background: var(--ochre); }
+    .colophon-card:nth-child(3) .colophon-title::before { background: var(--vermilion); }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legend-circles {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+      width: 48px;
+      justify-content: center;
+    }
+
+    .legend-circles span {
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--linen-deep);
+      display: inline-block;
+    }
+
+    .legend-spectrum-bar {
+      width: 48px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #C5304F 0%, #DE6456 25%, #CE9634 50%, #44919C 67.5%, #2B6CB0 85%, #1E3A8A 100%);
+    }
+
+    .legend-dashed-swatch {
+      width: 48px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .legend-dashed-swatch span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px dashed var(--ink);
+      background: rgba(20, 21, 38, 0.06);
+      display: inline-block;
+    }
+
+    .legend-tether-swatch {
+      width: 48px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .weight-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px solid rgba(20, 21, 38, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+    }
+
+    .colophon-note {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .colophon-note + .colophon-note {
+      margin-top: 7px;
+    }
+
+    /* =====================================================================
+       8. RESPONSIVE DESIGN (1440×900 DESKTOP -> 390×844 MOBILE, ZERO OVERFLOW)
+       ===================================================================== */
+    @media (max-width: 1120px) {
+      .control-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lens-group.lens-timeline {
+        grid-column: span 2;
+      }
+      .colophon-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell {
+        padding: 12px 10px 34px;
+      }
+
+      .masthead {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 14px;
+        box-shadow: 3px 3px 0 rgba(20, 21, 38, 0.9);
+        gap: 12px;
+      }
+
+      .masthead-title {
+        font-size: 1.52rem;
+      }
+
+      .masthead-deck {
+        font-size: 0.83rem;
+      }
+
+      .masthead-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .mask-hero-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 0.81rem;
+      }
+
+      .control-ribbon {
+        grid-template-columns: 1fr;
+        padding: 11px 12px;
+        gap: 10px;
+      }
+
+      .lens-group.lens-timeline {
+        grid-column: span 1;
+      }
+
+      .seg-control {
+        width: 100%;
+      }
+
+      .seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 6px;
+        font-size: 0.72rem;
+      }
+
+      .archive-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stage-frame {
+        box-shadow: 3px 3px 0 rgba(20, 21, 38, 0.9);
+        border-radius: 14px;
+      }
+
+      .stage-proscenium {
+        padding: 8px 12px;
+        font-size: 0.65rem;
+      }
+
+      .cursor-coords {
+        display: none;
+      }
+
+      .stage-canvas-wrap {
+        padding: 10px 8px 10px;
+      }
+
+      .masked-curtain-banner {
+        flex-wrap: wrap;
+      }
+
+      .stage-frame.is-masked .masked-curtain-banner {
+        max-height: 180px;
+        padding: 10px 12px;
+      }
+
+      .curtain-banner-copy {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      #compass-svg {
+        max-height: none;
+      }
+
+      /* Hide desktop side pills and show crisp 2-col mobile X-axis bar */
+      .axis-side-pill {
+        display: none;
+      }
+
+      .axis-row-mobile-x {
+        display: grid;
+      }
+
+      .axis-pill {
+        font-size: 0.71rem;
+        padding: 5px 9px;
+      }
+
+      /* Hide desktop hover tooltip on mobile — tap opens full spotlight sheet! */
+      .editorial-tooltip {
+        display: none !important;
+      }
+
+      /* Mobile bottom sheet styling for Spotlight Card */
+      .spotlight-backdrop {
+        align-items: flex-end;
+        padding: 46px 0 0;
+      }
+
+      .spotlight-card {
+        width: 100%;
+        max-height: calc(100vh - 54px);
+        border-radius: 18px 18px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        box-shadow: 0 -10px 36px rgba(10, 11, 22, 0.35);
+      }
+
+      .spotlight-body {
+        padding: 14px 14px 22px;
+      }
+
+      .spotlight-stat-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .stat-tile {
+        padding: 7px 7px;
+      }
+
+      .stat-tile-val {
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-mockup-id="04" data-switcher-theme="light">
+
+  <div class="page-shell">
+    <!-- 1. EDITORIAL POSTER MASTHEAD -->
+    <header class="masthead" role="banner">
+      <div>
+        <div class="masthead-kicker-row">
+          <span class="kicker-tag">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span id="ui-kicker">OBSERVATOIRE SCIENTIFIQUE · PRÉSIDENTIELLE 2027</span>
+          </span>
+          <span class="phase0-stamp" id="ui-phase0-stamp">
+            <span aria-hidden="true">✦</span>
+            <span id="ui-phase0-text">Données illustratives · Phase 0</span>
+          </span>
+        </div>
+        <h1 class="masthead-title" id="ui-brand-title">
+          France 2027 — <span class="title-italic">Bas les masques</span>
+        </h1>
+        <p class="masthead-deck" id="ui-brand-deck">
+          Boussole politique cartésienne et véracité scientifique évaluée à l'aveugle — survolez un portrait ou activez le Mode Masqué pour juger sans biais partisan.
+        </p>
+      </div>
+
+      <div class="masthead-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="hero-mask-btn" class="mask-hero-btn" aria-pressed="false">
+          <svg class="mask-hero-icon" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+            <path d="M2 5.5C5.2 2.5 10.6 2.5 14 5.2C17.4 2.5 22.8 2.5 26 5.5C26 12.2 22.4 17.2 17.5 17.2C15.7 17.2 14.8 15.2 14 14.2C13.2 15.2 12.3 17.2 10.5 17.2C5.6 17.2 2 12.2 2 5.5Z" stroke="currentColor" stroke-width="2" fill="rgba(217,155,38,0.22)"/>
+            <ellipse cx="9.2" cy="9.6" rx="2.6" ry="1.6" fill="currentColor"/>
+            <ellipse cx="18.8" cy="9.6" rx="2.6" ry="1.6" fill="currentColor"/>
+          </svg>
+          <span id="hero-mask-label">Mode Masqué</span>
+          <span class="mask-lever-pill" id="hero-mask-state">OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. COMPACT TACTILE CONTROL RIBBON (ALL 5 LENSES FROM D23) -->
+    <section class="control-ribbon" aria-label="Interactive Lenses">
+      <!-- Lens 1: Policy Domain -->
+      <div class="lens-group">
+        <label class="lens-label" for="domain-select" id="lbl-domain">Domaine politique</label>
+        <div class="lens-select-wrap">
+          <select id="domain-select" class="lens-select"></select>
+          <svg class="lens-select-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lens 2: Claim Source -->
+      <div class="lens-group">
+        <span class="lens-label" id="lbl-source">Source</span>
+        <div id="source-seg" class="seg-control" role="group"></div>
+      </div>
+
+      <!-- Lens 3: Claim Type -->
+      <div class="lens-group">
+        <span class="lens-label" id="lbl-claim-type">Type d'affirmation</span>
+        <div id="claim-type-seg" class="seg-control" role="group"></div>
+      </div>
+
+      <!-- Lens 4: Campaign Timeline Scrubber -->
+      <div class="lens-group lens-timeline">
+        <span class="lens-label">
+          <span id="lbl-timeline">Chronologie de campagne</span>
+          <span class="tl-date-badge" id="tl-date-badge">2027-Q1</span>
+        </span>
+        <div class="timeline-bar">
+          <button type="button" id="tl-play-btn" class="play-btn" aria-label="Play timeline">
+            <svg id="tl-play-icon" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+              <path d="M2 1.2L8.8 5L2 8.8V1.2Z"/>
+            </svg>
+          </button>
+          <div id="tl-steps" class="timeline-steps" role="radiogroup"></div>
+        </div>
+      </div>
+
+      <!-- Lens 5: Show Withdrawn / Archived -->
+      <div class="lens-group">
+        <span class="lens-label" id="lbl-archived">Candidatures</span>
+        <button type="button" id="archived-toggle" class="archive-toggle" aria-pressed="false">
+          <span class="archive-ring-icon" aria-hidden="true"></span>
+          <span id="archived-toggle-text">Archivés</span>
+          <span class="archive-count-pill" id="archived-count-pill">+2</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. THEATRICAL CARTESIAN COMPASS STAGE -->
+    <main class="stage-frame" id="stage-frame">
+      <div class="stage-proscenium">
+        <div class="proscenium-left">
+          <span class="plate-code" id="plate-code">PLANCHE I · BOUSSOLE CARTÉSIENNE</span>
+          <span class="telemetry-sep" aria-hidden="true">|</span>
+          <span class="telemetry-stat" id="telemetry-summary">—</span>
+        </div>
+        <div class="proscenium-right">
+          <span class="cursor-coords" id="cursor-coords">X: +0.00 · Y: +0.00</span>
+          <button type="button" class="reset-lenses-btn" id="reset-lenses-btn" hidden>Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Blind Inspection Banner (revealed smoothly in Mode Masqué) -->
+      <div class="masked-curtain-banner" id="masked-curtain-banner" aria-live="polite">
+        <div class="curtain-banner-copy">
+          <span class="curtain-badge" id="curtain-badge">RIDEAU TIRÉ · AVEUGLE</span>
+          <span id="curtain-text">Identités et partis masqués (Candidat A–L). Évaluez les positions et la véracité scientifique sans biais, puis levez le rideau.</span>
+        </div>
+        <button type="button" class="curtain-unmask-cta" id="curtain-unmask-cta">
+          <span aria-hidden="true">✦</span>
+          <span id="curtain-unmask-label">Bas les masques !</span>
+        </button>
+      </div>
+
+      <div class="stage-canvas-wrap" id="stage-canvas-wrap">
+        <!-- Y-Max Axis Pole (Top) -->
+        <div class="axis-row-top">
+          <button type="button" class="axis-pill" data-axis="y" data-pole="max" id="axis-btn-ymax">
+            <span class="axis-arrow" aria-hidden="true">↑</span>
+            <span class="axis-text">Libéralisme culturel &amp; autonomie</span>
+            <span class="axis-info-dot" aria-hidden="true">i</span>
+          </button>
+        </div>
+
+        <!-- SVG Cartesian Compass + Side X-Axis Poles (Desktop) -->
+        <div class="compass-svg-stage" id="compass-svg-stage">
+          <button type="button" class="axis-pill axis-side-pill axis-left" data-axis="x" data-pole="min" id="axis-btn-xmin-desk">
+            <span class="axis-side-meta"><span class="axis-arrow" aria-hidden="true">←</span><span>X = −1</span><span class="axis-info-dot" aria-hidden="true">i</span></span>
+            <span class="axis-text">Interventionnisme &amp; redistribution</span>
+          </button>
+
+          <button type="button" class="axis-pill axis-side-pill axis-right" data-axis="x" data-pole="max" id="axis-btn-xmax-desk">
+            <span class="axis-side-meta"><span class="axis-info-dot" aria-hidden="true">i</span><span>X = +1</span><span class="axis-arrow" aria-hidden="true">→</span></span>
+            <span class="axis-text">Économie de marché &amp; dérégulation</span>
+          </button>
+
+          <svg id="compass-svg" viewBox="0 0 1080 510" role="img" aria-label="2D Cartesian Political Compass">
+            <defs id="svg-defs"></defs>
+            <g id="layer-backdrop"></g>
+            <g id="layer-cartography"></g>
+            <g id="layer-wave">
+              <circle id="reveal-wave-circle" class="reveal-wave" cx="540" cy="255" r="10"></circle>
+            </g>
+            <g id="layer-crosshair" class="crosshair-group"></g>
+            <g id="layer-nodes"></g>
+            <g id="layer-tethers" style="pointer-events:none;"></g>
+            <g id="layer-active-pin" style="pointer-events:none;"></g>
+          </svg>
+
+          <div class="stage-empty-overlay" id="stage-empty-overlay" hidden>
+            <div class="stage-empty-card">
+              <strong id="empty-title">Aucun candidat affiché</strong>
+              <p id="empty-desc" style="margin:6px 0 12px; font-size:0.8rem; color:var(--ink-soft);"></p>
+              <button type="button" id="empty-reset-btn" class="curtain-unmask-cta" style="background:var(--ink); border-color:var(--ink);">Réinitialiser</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile X-Axis Poles (Visible <= 760px) -->
+        <div class="axis-row-mobile-x">
+          <button type="button" class="axis-pill" data-axis="x" data-pole="min" id="axis-btn-xmin-mob">
+            <span class="axis-arrow" aria-hidden="true">←</span>
+            <span class="axis-text">Interventionnisme</span>
+            <span class="axis-info-dot" aria-hidden="true">i</span>
+          </button>
+          <button type="button" class="axis-pill" data-axis="x" data-pole="max" id="axis-btn-xmax-mob">
+            <span class="axis-text">Économie de marché</span>
+            <span class="axis-arrow" aria-hidden="true">→</span>
+            <span class="axis-info-dot" aria-hidden="true">i</span>
+          </button>
+        </div>
+
+        <!-- Y-Min Axis Pole (Bottom) -->
+        <div class="axis-row-bottom">
+          <button type="button" class="axis-pill" data-axis="y" data-pole="min" id="axis-btn-ymin">
+            <span class="axis-arrow" aria-hidden="true">↓</span>
+            <span class="axis-text">Traditionalisme &amp; autorité</span>
+            <span class="axis-info-dot" aria-hidden="true">i</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 7. COMPACT LEGEND & 1977 POLLING-LAW / ILLUSTRATIVE COLOPHON FOOTER -->
+    <footer class="colophon-footer" role="contentinfo">
+      <div class="colophon-card">
+        <h2 class="colophon-title" id="foot-legend-title">Encodage visuel de la boussole</h2>
+        <div class="legend-list">
+          <div class="legend-row">
+            <span class="legend-circles" aria-hidden="true">
+              <span style="width:9px;height:9px;"></span>
+              <span style="width:14px;height:14px;"></span>
+              <span style="width:20px;height:20px;"></span>
+            </span>
+            <span id="leg-size">Diamètre proportionnel à √(% sondages pondéré par récence)</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-spectrum-bar" aria-hidden="true"></span>
+            <span id="leg-ring">Anneau coloré continu selon l'inclinaison économique (axe X)</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-dashed-swatch" aria-hidden="true"><span></span></span>
+            <span id="leg-dashed">Contour pointillé : candidat retiré ou sous le seuil d'éligibilité</span>
+          </div>
+          <div class="legend-row">
+            <svg class="legend-tether-swatch" viewBox="0 0 48 16" aria-hidden="true">
+              <circle cx="8" cy="11" r="3" fill="#2347E8" stroke="#FCF9F2" stroke-width="1.2"/>
+              <path d="M10 10 Q24 2 38 7" fill="none" stroke="#141526" stroke-width="1.4"/>
+              <circle cx="40" cy="8" r="5" fill="#EDE5D5" stroke="#2347E8" stroke-width="2"/>
+            </svg>
+            <span id="leg-tether">Point d'ancrage + filin : coordonnée exacte en cas de regroupement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon-card">
+        <h2 class="colophon-title" id="foot-method-title">Rubrique 2D &amp; pondération du consensus</h2>
+        <div class="weights-grid" id="weights-grid">
+          <div class="weight-pill"><span class="cb-item"><span class="cb-dot cb-seg-high"></span><span id="w-high-lbl">Fort</span></span><strong>1.00×</strong></div>
+          <div class="weight-pill"><span class="cb-item"><span class="cb-dot cb-seg-mod"></span><span id="w-mod-lbl">Modéré</span></span><strong>0.60×</strong></div>
+          <div class="weight-pill"><span class="cb-item"><span class="cb-dot cb-seg-cont"></span><span id="w-cont-lbl">Débattu</span></span><strong>0.25×</strong></div>
+          <div class="weight-pill"><span class="cb-item"><span class="cb-dot cb-seg-insuff"></span><span id="w-insuff-lbl">Insuffisant</span></span><strong id="w-excl-lbl">excl.</strong></div>
+        </div>
+        <p class="colophon-note" id="foot-method-note">
+          Chaque affirmation vérifiable reçoit un score d'étayage empirique (5 paliers) et un niveau de consensus scientifique, évalués à l'aveugle sans nom de candidat.
+        </p>
+      </div>
+
+      <div class="colophon-card">
+        <h2 class="colophon-title" id="foot-legal-title">Loi du 19 juillet 1977 &amp; statut Phase 0</h2>
+        <p class="colophon-note" id="foot-poll-law"></p>
+        <p class="colophon-note" id="foot-illustrative" style="font-weight:600; color:var(--ink);"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AXIS DEFINITION POPOVER -->
+  <div id="axis-popover" class="axis-popover" role="dialog" aria-modal="false" aria-hidden="true">
+    <div class="axis-popover-head">
+      <span class="axis-popover-kicker" id="axis-pop-kicker">AXE CARTÉSIEN</span>
+      <button type="button" class="axis-popover-close" id="axis-pop-close" aria-label="Close">×</button>
+    </div>
+    <h3 class="axis-popover-title" id="axis-pop-title"></h3>
+    <p class="axis-popover-body" id="axis-pop-body"></p>
+    <div class="axis-popover-poles">
+      <span id="axis-pop-min"></span>
+      <span id="axis-pop-max"></span>
+    </div>
+  </div>
+
+  <!-- EXPRESSIVE EDITORIAL HOVER TOOLTIP (DESKTOP) -->
+  <div id="editorial-tooltip" class="editorial-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- CLICK-TO-INSPECT SAMPLE CLAIM SPOTLIGHT CARD / MOBILE BOTTOM SHEET -->
+  <div id="spotlight-backdrop" class="spotlight-backdrop" aria-hidden="true">
+    <div id="spotlight-card" class="spotlight-card" role="dialog" aria-modal="true" aria-labelledby="spotlight-title">
+      <div class="spotlight-top-bar">
+        <span class="spotlight-kicker" id="spotlight-kicker">DOSSIER · EXEMPLE D'AFFIRMATION</span>
+        <button type="button" class="spotlight-close" id="spotlight-close" aria-label="Close">×</button>
+      </div>
+      <div class="spotlight-body" id="spotlight-body"></div>
+    </div>
+  </div>
+
+  <!-- REQUIRED SHARED PHASE-0 SCRIPTS -->
+  <script src="./shared/data.js"></script>
+  <script src="./shared/portraits.js"></script>
+  <script src="./shared/engine.js"></script>
+  <script src="./shared/switcher.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (!window.FE_DATA || !window.FE_ENGINE || !window.FE_PORTRAITS) {
+        console.error("[04-wildly-creative] Missing shared FE_* scripts.");
+        return;
+      }
+
+      const DATA = window.FE_DATA;
+      const ENGINE = window.FE_ENGINE;
+      const PORTRAITS = window.FE_PORTRAITS;
+
+      /* -------------------------------------------------------------------
+         LOCALIZED COPY & FALLBACK HELPER
+         ------------------------------------------------------------------- */
+      const LOCAL_COPY = {
+        fr: {
+          kicker: "OBSERVATOIRE SCIENTIFIQUE · PRÉSIDENTIELLE 2027",
+          titlePrefix: "France 2027 — ",
+          titleItalic: "Bas les masques",
+          deck: "Boussole politique cartésienne et véracité scientifique évaluée à l'aveugle — survolez un portrait ou tirez le rideau pour juger sans biais partisan.",
+          maskBtnOff: "Mode Masqué",
+          maskBtnOn: "Bas les masques !",
+          maskPillOff: "DÉVOILÉ",
+          maskPillOn: "RÉVÉLER",
+          domainLbl: "Domaine politique",
+          sourceLbl: "Source",
+          claimTypeLbl: "Type d'affirmation",
+          timelineLbl: "Chronologie de campagne",
+          archivedLbl: "Candidatures",
+          archivedToggle: "Retirés / Archivés",
+          plateCode: "PLANCHE I · BOUSSOLE CARTÉSIENNE",
+          resetBtn: "Réinitialiser",
+          curtainBadge: "RIDEAU TIRÉ · ÉVALUATION À L'AVEUGLE",
+          curtainText: "Portraits, noms et partis masqués (Candidat A–L). Inspectez positions et véracité scientifique sans biais partisan, puis révélez qui est qui.",
+          curtainCta: "Bas les masques !",
+          emptyTitle: "Aucun candidat visible",
+          emptyDesc: "Aucun profil ne correspond aux filtres actifs. Réinitialisez ou affichez les profils archivés.",
+          footLegendTitle: "Encodage visuel de la boussole",
+          legSize: "Diamètre proportionnel à √(% sondages pondéré par récence)",
+          legRing: "Anneau continu selon l'inclinaison économique (axe X, sans étiquette partisane)",
+          legDashed: "Anneau pointillé : candidat retiré ou sous le seuil d'éligibilité",
+          legTether: "Point d'ancrage + filin courbe : coordonnée exacte si un cluster est espacé",
+          footMethodTitle: "Rubrique 2D & pondération du consensus",
+          wHigh: "Fort",
+          wMod: "Modéré",
+          wCont: "Débattu",
+          wInsuff: "Insuff.",
+          wExcl: "excl.",
+          footMethodNote: "Chaque affirmation vérifiable reçoit un score d'étayage empirique (5 paliers) et un degré de consensus scientifique, évalués à l'aveugle sans identité.",
+          footLegalTitle: "Loi du 19 juillet 1977 & statut Phase 0",
+          activeCandidates: (n, arch) => `${n} affichés${arch > 0 ? ` (${arch} archivé${arch > 1 ? "s" : ""})` : ""}`,
+          maskedIdentity: "Identité masquée · Mode aveugle",
+          maskedPollNote: "Moyenne pondérée par récence (données illustratives · loi 1977, hypothèses partisanes masquées en Mode Masqué).",
+          statusActive: "Actif",
+          statusWithdrawn: "Retiré",
+          statusBelow: "Sous le seuil",
+          statusNonQual: "Non qualifié",
+          claimsAnalyzed: (n) => `${n} affirmations`,
+          pollingLabel: "Intentions (pondérées)",
+          coordsLabel: "Coordonnées",
+          clickHint: "Cliquer pour inspecter une affirmation →",
+          spotlightKicker: "DOSSIER · EXEMPLE D'AFFIRMATION VÉRIFIÉE",
+          spotlightVeracity: "Véracité pondérée",
+          spotlightPolling: "Sondages (récence)",
+          spotlightCoords: "Position (X, Y)",
+          neutralPropLbl: "Proposition neutre évaluée à l'aveugle",
+          verbatimLbl: "Citation source",
+          tierLabel: (t) => `Preuve · Niveau ${t}`,
+          consensusLbl: {
+            high: "Consensus fort (1.0×)",
+            moderate: "Consensus modéré (0.6×)",
+            contested: "Débattu (0.25×)",
+            insufficient: "Données insuffisantes",
+            insufficient_data: "Données insuffisantes"
+          },
+          spotlightUnmaskPrompt: "Vous inspectez cette affirmation à l'aveugle. Prêt·e à découvrir son auteur ?",
+          spotlightUnmaskBtn: "Bas les masques !",
+          axisKickerX: "AXE HORIZONTAL (X ∈ [−1, +1])",
+          axisKickerY: "AXE VERTICAL (Y ∈ [−1, +1])",
+          playLabel: "Animer la chronologie",
+          pauseLabel: "Mettre en pause",
+          youtubeClip: "Extrait YouTube",
+          shortSources: {
+            all: "Toutes",
+            official_program: "Programme",
+            public_statement: "Déclarations"
+          },
+          shortTypes: {
+            all: "Tous",
+            empirical_fact: "Faits",
+            causal_policy: "Causalité",
+            fiscal_legal_feasibility: "Budget / Droit"
+          }
+        },
+        en: {
+          kicker: "SCIENTIFIC OBSERVATORY · FRENCH PRESIDENTIAL 2027",
+          titlePrefix: "France 2027 — ",
+          titleItalic: "Masks Off",
+          deck: "Cartesian political compass & blinded scientific veracity — hover any portrait or draw the blind curtain to evaluate claims without partisan bias.",
+          maskBtnOff: "Masked Mode",
+          maskBtnOn: "Masks Off!",
+          maskPillOff: "REVEALED",
+          maskPillOn: "UNMASK",
+          domainLbl: "Policy Domain",
+          sourceLbl: "Claim Source",
+          claimTypeLbl: "Claim Type",
+          timelineLbl: "Campaign Timeline",
+          archivedLbl: "Lifecycle",
+          archivedToggle: "Archived",
+          plateCode: "PLATE I · CARTESIAN COMPASS",
+          resetBtn: "Reset",
+          curtainBadge: "CURTAIN DRAWN · BLIND EVALUATION",
+          curtainText: "Portraits, names, and parties hidden (Candidat A–L). Inspect positions and scientific veracity blind, then lift the curtain to reveal who said what.",
+          curtainCta: "Masks Off!",
+          emptyTitle: "No candidates visible",
+          emptyDesc: "No candidate matches the current lens combination. Reset filters or include archived profiles.",
+          footLegendTitle: "Compass Visual Encoding",
+          legSize: "Circle diameter scales by √(recency-weighted polling %)",
+          legRing: "Continuous ring hue tracks economic inclination (X-axis, no partisan labels)",
+          legDashed: "Dashed border: withdrawn or below rolling eligibility threshold",
+          legTether: "Anchor pin + hairline tether: exact coordinate when clusters are nudged",
+          footMethodTitle: "2D Rubric & Consensus Weighting",
+          wHigh: "High",
+          wMod: "Moderate",
+          wCont: "Contested",
+          wInsuff: "Insuff.",
+          wExcl: "excl.",
+          footMethodNote: "Every verifiable claim receives an empirical support score (5 tiers) and a scientific consensus weight, scored blind without candidate names.",
+          footLegalTitle: "1977 French Polling Law & Phase-0 Status",
+          activeCandidates: (n, arch) => `${n} shown${arch > 0 ? ` (${arch} archived)` : ""}`,
+          maskedIdentity: "Identity hidden · Blind mode",
+          maskedPollNote: "Recency-weighted illustrative average (1977 Law · party/candidate hypotheses concealed in Masked Mode).",
+          statusActive: "Active",
+          statusWithdrawn: "Withdrawn",
+          statusBelow: "Below threshold",
+          statusNonQual: "Non-qualified",
+          claimsAnalyzed: (n) => `${n} claims`,
+          pollingLabel: "Polling (weighted)",
+          coordsLabel: "Coordinates",
+          clickHint: "Click to inspect sample claim →",
+          spotlightKicker: "DOSSIER · SAMPLE VERIFIED CLAIM",
+          spotlightVeracity: "Weighted Veracity",
+          spotlightPolling: "Polling (recency)",
+          spotlightCoords: "Position (X, Y)",
+          neutralPropLbl: "Blinded neutral empirical proposition",
+          verbatimLbl: "Source quote",
+          tierLabel: (t) => `Evidence · Tier ${t}`,
+          consensusLbl: {
+            high: "High consensus (1.0×)",
+            moderate: "Moderate consensus (0.6×)",
+            contested: "Contested (0.25×)",
+            insufficient: "Insufficient data",
+            insufficient_data: "Insufficient data"
+          },
+          spotlightUnmaskPrompt: "You are inspecting this claim blind. Ready to reveal who said it?",
+          spotlightUnmaskBtn: "Masks Off!",
+          axisKickerX: "HORIZONTAL AXIS (X ∈ [−1, +1])",
+          axisKickerY: "VERTICAL AXIS (Y ∈ [−1, +1])",
+          playLabel: "Play campaign timeline",
+          pauseLabel: "Pause timeline",
+          youtubeClip: "YouTube Clip",
+          shortSources: {
+            all: "All",
+            official_program: "Program",
+            public_statement: "Public & TV"
+          },
+          shortTypes: {
+            all: "All",
+            empirical_fact: "Facts",
+            causal_policy: "Causal",
+            fiscal_legal_feasibility: "Fiscal / Legal"
+          }
+        }
+      };
+
+      function getInitialLang() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get("lang");
+          if (urlLang === "fr" || urlLang === "en") return urlLang;
+          const stored = sessionStorage.getItem("fe_lang") || sessionStorage.getItem("fe-lang");
+          if (stored === "fr" || stored === "en") return stored;
+        } catch (_) {}
+        return (ENGINE.defaultState && ENGINE.defaultState().lang) || "fr";
+      }
+
+      const state = Object.assign(
+        {
+          lang: "fr",
+          domain: "all",
+          source: "all",
+          claimType: "all",
+          timelineIndex: Math.max(0, (DATA.timelines ? DATA.timelines.length - 1 : 4)),
+          showArchived: false,
+          masked: false
+        },
+        ENGINE.defaultState ? ENGINE.defaultState() : {},
+        { lang: getInitialLang() }
+      );
+
+      let hoveredId = null;
+      let inspectedId = null;
+      let openAxisKey = null;
+      let axisPopoverPinned = false;
+      let playTimer = null;
+      let currentViewCandidates = [];
+      let currentPlaced = [];
+      let layoutMode = window.innerWidth <= 760 ? "mobile" : "desktop";
+
+      /* -------------------------------------------------------------------
+         DOM REFERENCES
+         ------------------------------------------------------------------- */
+      const els = {
+        stageFrame: document.getElementById("stage-frame"),
+        stageWrap: document.getElementById("stage-canvas-wrap"),
+        svg: document.getElementById("compass-svg"),
+        svgDefs: document.getElementById("svg-defs"),
+        layerBackdrop: document.getElementById("layer-backdrop"),
+        layerCartography: document.getElementById("layer-cartography"),
+        revealWave: document.getElementById("reveal-wave-circle"),
+        layerCrosshair: document.getElementById("layer-crosshair"),
+        layerTethers: document.getElementById("layer-tethers"),
+        layerNodes: document.getElementById("layer-nodes"),
+        layerActivePin: document.getElementById("layer-active-pin"),
+        domainSelect: document.getElementById("domain-select"),
+        sourceSeg: document.getElementById("source-seg"),
+        claimTypeSeg: document.getElementById("claim-type-seg"),
+        tlSteps: document.getElementById("tl-steps"),
+        tlDateBadge: document.getElementById("tl-date-badge"),
+        tlPlayBtn: document.getElementById("tl-play-btn"),
+        tlPlayIcon: document.getElementById("tl-play-icon"),
+        archivedToggle: document.getElementById("archived-toggle"),
+        archivedCountPill: document.getElementById("archived-count-pill"),
+        heroMaskBtn: document.getElementById("hero-mask-btn"),
+        heroMaskLabel: document.getElementById("hero-mask-label"),
+        heroMaskState: document.getElementById("hero-mask-state"),
+        curtainUnmaskCta: document.getElementById("curtain-unmask-cta"),
+        telemetrySummary: document.getElementById("telemetry-summary"),
+        cursorCoords: document.getElementById("cursor-coords"),
+        resetBtn: document.getElementById("reset-lenses-btn"),
+        emptyOverlay: document.getElementById("stage-empty-overlay"),
+        emptyResetBtn: document.getElementById("empty-reset-btn"),
+        tooltip: document.getElementById("editorial-tooltip"),
+        axisPopover: document.getElementById("axis-popover"),
+        axisPopClose: document.getElementById("axis-pop-close"),
+        spotlightBackdrop: document.getElementById("spotlight-backdrop"),
+        spotlightCard: document.getElementById("spotlight-card"),
+        spotlightBody: document.getElementById("spotlight-body"),
+        spotlightClose: document.getElementById("spotlight-close")
+      };
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      function svgEl(tag, attrs, parent) {
+        const el = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+          }
+        }
+        if (parent) parent.appendChild(el);
+        return el;
+      }
+
+      function loc(obj, frKey, enKey) {
+        if (!obj) return "";
+        return state.lang === "en" ? (obj[enKey] || obj[frKey] || "") : (obj[frKey] || obj[enKey] || "");
+      }
+
+      function L() {
+        return LOCAL_COPY[state.lang] || LOCAL_COPY.fr;
+      }
+
+      function fmtCoord(v) {
+        const n = Number(v) || 0;
+        return (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* -------------------------------------------------------------------
+         RESPONSIVE CARTESIAN GEOMETRY
+         ------------------------------------------------------------------- */
+      function getPlotGeometry() {
+        if (layoutMode === "mobile") {
+          return {
+            vbW: 420,
+            vbH: 420,
+            left: 34,
+            right: 386,
+            top: 34,
+            bottom: 386,
+            minR: 14,
+            maxR: 28,
+            padding: 11
+          };
+        }
+        return {
+          vbW: 1080,
+          vbH: 510,
+          left: 190,
+          right: 890,
+          top: 34,
+          bottom: 476,
+          minR: 16,
+          maxR: 35,
+          padding: 15
+        };
+      }
+
+      function dataToSvg(x, y, geo) {
+        const clampedX = Math.max(-1, Math.min(1, Number(x) || 0));
+        const clampedY = Math.max(-1, Math.min(1, Number(y) || 0));
+        const plotW = geo.right - geo.left;
+        const plotH = geo.bottom - geo.top;
+        return {
+          sx: geo.left + ((clampedX + 1) / 2) * plotW,
+          sy: geo.bottom - ((clampedY + 1) / 2) * plotH
+        };
+      }
+
+      function svgToData(sx, sy, geo) {
+        const plotW = geo.right - geo.left;
+        const plotH = geo.bottom - geo.top;
+        const x = ((sx - geo.left) / plotW) * 2 - 1;
+        const y = ((geo.bottom - sy) / plotH) * 2 - 1;
+        return {
+          x: Math.max(-1, Math.min(1, x)),
+          y: Math.max(-1, Math.min(1, y))
+        };
+      }
+
+      /* -------------------------------------------------------------------
+         BUILD STATIC CARTOGRAPHY LAYER (CONTOURS, GRID, ETCHED TICKS, ROSETTE)
+         ------------------------------------------------------------------- */
+      function drawCartography() {
+        const geo = getPlotGeometry();
+        els.svg.setAttribute("viewBox", `0 0 ${geo.vbW} ${geo.vbH}`);
+        els.layerCartography.innerHTML = "";
+
+        const cx = (geo.left + geo.right) / 2;
+        const cy = (geo.top + geo.bottom) / 2;
+        const plotW = geo.right - geo.left;
+        const plotH = geo.bottom - geo.top;
+        const maxRingR = Math.min(plotW, plotH) * 0.49;
+
+        els.revealWave.setAttribute("cx", cx);
+        els.revealWave.setAttribute("cy", cy);
+
+        // Outer fine Cartesian bounding frame
+        svgEl("rect", {
+          x: geo.left,
+          y: geo.top,
+          width: plotW,
+          height: plotH,
+          rx: 8,
+          class: "plot-frame-rect"
+        }, els.layerCartography);
+
+        // Archival corner registration crossmarks
+        const cropLen = 10;
+        const corners = [
+          [geo.left, geo.top, 1, 1],
+          [geo.right, geo.top, -1, 1],
+          [geo.left, geo.bottom, 1, -1],
+          [geo.right, geo.bottom, -1, -1]
+        ];
+        corners.forEach(([x, y, dx, dy]) => {
+          svgEl("path", {
+            d: `M ${x} ${y + dy * cropLen} L ${x} ${y} L ${x + dx * cropLen} ${y}`,
+            class: "corner-crop"
+          }, els.layerCartography);
+        });
+
+        // Subtle linear Cartesian gridlines at -0.5 and +0.5
+        [-0.5, 0.5].forEach((val) => {
+          const px = dataToSvg(val, 0, geo).sx;
+          const py = dataToSvg(0, val, geo).sy;
+          svgEl("line", { x1: px, y1: geo.top, x2: px, y2: geo.bottom, class: "grid-line" }, els.layerCartography);
+          svgEl("line", { x1: geo.left, y1: py, x2: geo.right, y2: py, class: "grid-line" }, els.layerCartography);
+        });
+
+        // Topographic / Magnetic concentric contour rings radiating from (0,0)
+        [0.25, 0.5, 0.75, 1.0].forEach((frac, idx) => {
+          svgEl("circle", {
+            cx,
+            cy,
+            r: (maxRingR * frac).toFixed(1),
+            class: "contour-ring",
+            "stroke-dasharray": idx % 2 === 0 ? "3 5" : "1.5 6"
+          }, els.layerCartography);
+        });
+
+        // Subtle diagonal 45° compass bearing hairlines inside inner contour
+        [45, 135, 225, 315].forEach((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          const r1 = 16;
+          const r2 = maxRingR * 0.52;
+          svgEl("line", {
+            x1: (cx + Math.cos(rad) * r1).toFixed(1),
+            y1: (cy + Math.sin(rad) * r1).toFixed(1),
+            x2: (cx + Math.cos(rad) * r2).toFixed(1),
+            y2: (cy + Math.sin(rad) * r2).toFixed(1),
+            class: "grid-line",
+            "stroke-dasharray": "2 5",
+            opacity: "0.7"
+          }, els.layerCartography);
+        });
+
+        // Main central linear axes (X=0 and Y=0)
+        svgEl("line", { x1: geo.left, y1: cy, x2: geo.right, y2: cy, class: "axis-main-line" }, els.layerCartography);
+        svgEl("line", { x1: cx, y1: geo.top, x2: cx, y2: geo.bottom, class: "axis-main-line" }, els.layerCartography);
+
+        // Finely etched compass ticks along X and Y axes (every 0.1 minor, 0.5 labeled)
+        for (let i = -10; i <= 10; i++) {
+          if (i === 0) continue;
+          const v = i / 10;
+          const isMajor = i % 5 === 0;
+          const tickHalf = isMajor ? 6 : 3;
+
+          // X ticks
+          const ptX = dataToSvg(v, 0, geo);
+          svgEl("line", {
+            x1: ptX.sx.toFixed(1),
+            y1: (cy - tickHalf).toFixed(1),
+            x2: ptX.sx.toFixed(1),
+            y2: (cy + tickHalf).toFixed(1),
+            class: "axis-tick"
+          }, els.layerCartography);
+
+          if (isMajor && Math.abs(i) === 5) {
+            const lbl = svgEl("text", {
+              x: ptX.sx.toFixed(1),
+              y: (cy + 18).toFixed(1),
+              "text-anchor": "middle",
+              class: "axis-tick-label"
+            }, els.layerCartography);
+            lbl.textContent = v > 0 ? "+0.5" : "−0.5";
+          }
+
+          // Y ticks
+          const ptY = dataToSvg(0, v, geo);
+          svgEl("line", {
+            x1: (cx - tickHalf).toFixed(1),
+            y1: ptY.sy.toFixed(1),
+            x2: (cx + tickHalf).toFixed(1),
+            y2: ptY.sy.toFixed(1),
+            class: "axis-tick"
+          }, els.layerCartography);
+
+          if (isMajor && Math.abs(i) === 5) {
+            const lbl = svgEl("text", {
+              x: (cx + 10).toFixed(1),
+              y: (ptY.sy + 3.5).toFixed(1),
+              "text-anchor": "start",
+              class: "axis-tick-label"
+            }, els.layerCartography);
+            lbl.textContent = v > 0 ? "+0.5" : "−0.5";
+          }
+        }
+
+        // Etched compass rose emblem right at origin (0, 0)
+        const rose = svgEl("g", { transform: `translate(${cx},${cy})` }, els.layerCartography);
+        svgEl("polygon", {
+          points: "0,-12 3.2,-3.2 12,0 3.2,3.2 0,12 -3.2,3.2 -12,0 -3.2,-3.2",
+          class: "rosette-mark"
+        }, rose);
+        svgEl("circle", { cx: 0, cy: 0, r: 3, class: "rosette-core" }, rose);
+      }
+
+      /* -------------------------------------------------------------------
+         CONTROLS RENDERING (ALL 5 LENSES)
+         ------------------------------------------------------------------- */
+      function renderControls() {
+        const copy = L();
+
+        // 1. Policy Domains dropdown
+        els.domainSelect.innerHTML = "";
+        (DATA.domains || []).forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = loc(d, "labelFr", "labelEn");
+          if (d.id === state.domain) opt.selected = true;
+          els.domainSelect.appendChild(opt);
+        });
+
+        // 2. Claim Source segmented buttons
+        els.sourceSeg.innerHTML = "";
+        (DATA.sources || []).forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn" + (s.id === state.source ? " active" : "");
+          btn.dataset.value = s.id;
+          btn.textContent = copy.shortSources[s.id] || loc(s, "labelFr", "labelEn");
+          btn.title = loc(s, "labelFr", "labelEn");
+          btn.setAttribute("aria-pressed", String(s.id === state.source));
+          btn.addEventListener("click", () => {
+            if (state.source === s.id) return;
+            state.source = s.id;
+            renderControls();
+            renderCompass();
+          });
+          els.sourceSeg.appendChild(btn);
+        });
+
+        // 3. Claim Type segmented buttons
+        els.claimTypeSeg.innerHTML = "";
+        (DATA.claimTypes || []).forEach((ct) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn" + (ct.id === state.claimType ? " active" : "");
+          btn.dataset.value = ct.id;
+          btn.textContent = copy.shortTypes[ct.id] || loc(ct, "labelFr", "labelEn");
+          btn.title = loc(ct, "labelFr", "labelEn");
+          btn.setAttribute("aria-pressed", String(ct.id === state.claimType));
+          btn.addEventListener("click", () => {
+            if (state.claimType === ct.id) return;
+            state.claimType = ct.id;
+            renderControls();
+            renderCompass();
+          });
+          els.claimTypeSeg.appendChild(btn);
+        });
+
+        // 4. Campaign Timeline scrubber
+        const timelines = DATA.timelines || [];
+        els.tlSteps.innerHTML = "";
+        timelines.forEach((tl, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tl-notch" + (idx === state.timelineIndex ? " active" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(idx === state.timelineIndex));
+          btn.setAttribute("aria-label", `${tl.dateLabel || tl.id} — ${loc(tl, "labelFr", "labelEn")}`);
+          btn.title = `${tl.dateLabel || tl.id} · ${loc(tl, "labelFr", "labelEn")}`;
+          btn.innerHTML = '<span class="tl-dot"></span>';
+          btn.addEventListener("click", () => {
+            stopTimelinePlayback();
+            state.timelineIndex = idx;
+            renderControls();
+            renderCompass();
+          });
+          els.tlSteps.appendChild(btn);
+        });
+        const activeTl = timelines[state.timelineIndex] || timelines[timelines.length - 1];
+        els.tlDateBadge.textContent = activeTl ? (activeTl.dateLabel || activeTl.id) : "2027-Q1";
+        els.tlPlayBtn.setAttribute("aria-label", playTimer ? copy.pauseLabel : copy.playLabel);
+        els.tlPlayBtn.title = playTimer ? copy.pauseLabel : copy.playLabel;
+
+        // 5. Archived toggle
+        els.archivedToggle.setAttribute("aria-pressed", String(state.showArchived));
+        document.getElementById("archived-toggle-text").textContent = copy.archivedToggle;
+
+        // Compute archived count at current timeline
+        const allWithArchived = ENGINE.computeCandidates(Object.assign({}, state, { showArchived: true })) || [];
+        const archivedCount = allWithArchived.filter((c) => c.isArchived || c.status !== "active").length;
+        els.archivedCountPill.textContent = archivedCount > 0 ? `+${archivedCount}` : "0";
+
+        // Show reset button if any lens is non-default
+        const defaultTl = Math.max(0, timelines.length - 1);
+        const isDirty =
+          state.domain !== "all" ||
+          state.source !== "all" ||
+          state.claimType !== "all" ||
+          state.timelineIndex !== defaultTl ||
+          state.showArchived !== false;
+        els.resetBtn.hidden = !isDirty;
+      }
+
+      /* -------------------------------------------------------------------
+         TRANSLATE STATIC UI CHROME
+         ------------------------------------------------------------------- */
+      function tShared(key, fallback) {
+        if (ENGINE.t) {
+          const val = ENGINE.t(key, state.lang);
+          if (val && val !== key) return val;
+        }
+        return fallback;
+      }
+
+      function renderLocalization() {
+        const copy = L();
+        document.documentElement.lang = state.lang;
+
+        // Language buttons
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
+        });
+
+        // Masthead
+        document.getElementById("ui-kicker").textContent = copy.kicker;
+        document.getElementById("ui-phase0-text").textContent = tShared(
+          "illustrativeBadge",
+          loc(DATA.meta, "illustrativeBadgeFr", "illustrativeBadgeEn")
+        );
+
+        const titleEl = document.getElementById("ui-brand-title");
+        titleEl.innerHTML = `${escapeHtml(copy.titlePrefix)}<span class="title-italic">${escapeHtml(copy.titleItalic)}</span>`;
+        document.getElementById("ui-brand-deck").textContent = copy.deck;
+
+        // Mask button & banner
+        updateMaskChrome();
+
+        // Lens labels
+        document.getElementById("lbl-domain").textContent = tShared("domainLabel", copy.domainLbl);
+        document.getElementById("lbl-source").textContent = tShared("sourceLabel", copy.sourceLbl);
+        document.getElementById("lbl-claim-type").textContent = tShared("claimTypeLabel", copy.claimTypeLbl);
+        document.getElementById("lbl-timeline").textContent = tShared("timelineLabel", copy.timelineLbl);
+        document.getElementById("lbl-archived").textContent = copy.archivedLbl;
+        document.getElementById("plate-code").textContent = copy.plateCode;
+        els.resetBtn.textContent = tShared("resetFilters", copy.resetBtn);
+        document.getElementById("curtain-badge").textContent = copy.curtainBadge;
+        document.getElementById("curtain-text").textContent = tShared("maskedBannerDesc", copy.curtainText);
+        document.getElementById("curtain-unmask-label").textContent = tShared("basLesMasques", copy.curtainCta);
+        document.getElementById("empty-title").textContent = copy.emptyTitle;
+        document.getElementById("empty-desc").textContent = copy.emptyDesc;
+        els.emptyResetBtn.textContent = tShared("resetFilters", copy.resetBtn);
+
+        // Axis-end labels (neutral political-science terms ONLY — D21)
+        const axX = DATA.axes && DATA.axes.x ? DATA.axes.x : {};
+        const axY = DATA.axes && DATA.axes.y ? DATA.axes.y : {};
+        const yMaxTxt = loc(axY, "maxLabelFr", "maxLabelEn");
+        const yMinTxt = loc(axY, "minLabelFr", "minLabelEn");
+        const xMinTxt = loc(axX, "minLabelFr", "minLabelEn");
+        const xMaxTxt = loc(axX, "maxLabelFr", "maxLabelEn");
+
+        document.querySelector("#axis-btn-ymax .axis-text").textContent = yMaxTxt;
+        document.querySelector("#axis-btn-ymin .axis-text").textContent = yMinTxt;
+        document.querySelector("#axis-btn-xmin-desk .axis-text").textContent = xMinTxt;
+        document.querySelector("#axis-btn-xmax-desk .axis-text").textContent = xMaxTxt;
+        document.querySelector("#axis-btn-xmin-mob .axis-text").textContent = xMinTxt;
+        document.querySelector("#axis-btn-xmax-mob .axis-text").textContent = xMaxTxt;
+
+        // Colophon footer
+        document.getElementById("foot-legend-title").textContent = copy.footLegendTitle;
+        document.getElementById("leg-size").textContent = copy.legSize;
+        document.getElementById("leg-ring").textContent = copy.legRing;
+        document.getElementById("leg-dashed").textContent = copy.legDashed;
+        document.getElementById("leg-tether").textContent = copy.legTether;
+        document.getElementById("foot-method-title").textContent = copy.footMethodTitle;
+        document.getElementById("w-high-lbl").textContent = tShared("consensusHigh", copy.wHigh);
+        document.getElementById("w-mod-lbl").textContent = tShared("consensusModerate", copy.wMod);
+        document.getElementById("w-cont-lbl").textContent = tShared("consensusContested", copy.wCont);
+        document.getElementById("w-insuff-lbl").textContent = tShared("consensusInsufficient", copy.wInsuff);
+        document.getElementById("w-excl-lbl").textContent = copy.wExcl;
+        document.getElementById("foot-method-note").textContent = copy.footMethodNote;
+        document.getElementById("foot-legal-title").textContent = copy.footLegalTitle;
+        document.getElementById("foot-poll-law").textContent = loc(DATA.meta, "pollLawNoticeFr", "pollLawNoticeEn");
+        document.getElementById("foot-illustrative").textContent = tShared(
+          "noQuadrantNote",
+          state.lang === "en"
+            ? "No loaded ideological quadrant labels (D21)."
+            : "Aucun quadrant n'est étiqueté idéologiquement (D21)."
+        );
+
+        if (openAxisKey) {
+          populateAxisPopover(openAxisKey);
+        }
+      }
+
+      function updateMaskChrome() {
+        const copy = L();
+        els.stageFrame.classList.toggle("is-masked", state.masked);
+        els.heroMaskBtn.classList.toggle("is-masked", state.masked);
+        els.heroMaskBtn.setAttribute("aria-pressed", String(state.masked));
+        els.heroMaskLabel.textContent = state.masked ? copy.maskBtnOn : copy.maskBtnOff;
+        els.heroMaskState.textContent = state.masked ? copy.maskPillOn : copy.maskPillOff;
+      }
+
+      /* -------------------------------------------------------------------
+         PORTRAIT URI HELPER (MASKED THEATRICAL vs EDITORIAL PORTRAIT)
+         ------------------------------------------------------------------- */
+      function getAvatarUri(c, masked) {
+        if (masked) {
+          return PORTRAITS.getMaskedDataUri(c.maskedLetter || "A", "theatrical");
+        }
+        return PORTRAITS.getPortraitDataUri(c.id);
+      }
+
+      function getDisplayName(c) {
+        if (!state.masked) return c.name;
+        const letter = c.maskedLetter || "?";
+        return state.lang === "en" ? `Candidate ${letter}` : (c.maskedCode || `Candidat ${letter}`);
+      }
+
+      function getDisplayParty(c) {
+        return state.masked ? L().maskedIdentity : `${c.party}${c.partyShort ? ` (${c.partyShort})` : ""}`;
+      }
+
+      function getDisplayPollNote(c) {
+        return state.masked ? L().maskedPollNote : loc(c, "pollNoteFr", "pollNoteEn");
+      }
+
+      function getStatusLabel(c) {
+        const copy = L();
+        if (c.status === "withdrawn") return copy.statusWithdrawn;
+        if (c.status === "below_threshold") return copy.statusBelow;
+        if (c.status === "non_qualified") return copy.statusNonQual;
+        return copy.statusActive;
+      }
+
+      function getVeracityTier(c) {
+        if (c.supportTier && c.supportTier.level) {
+          return {
+            level: c.supportTier.level,
+            label: loc(c.supportTier, "labelFr", "labelEn")
+          };
+        }
+        const v = Number(c.veracity) || 0;
+        if (v >= 80) return { level: 5, label: state.lang === "en" ? "Supported" : "Étayé par la recherche" };
+        if (v >= 60) return { level: 4, label: state.lang === "en" ? "Mostly Supported" : "Plutôt étayé" };
+        if (v >= 40) return { level: 3, label: state.lang === "en" ? "Mixed / Nuanced" : "Mitigé / Nuancé" };
+        if (v >= 20) return { level: 2, label: state.lang === "en" ? "Mostly Contradicted" : "Plutôt contredit" };
+        return { level: 1, label: state.lang === "en" ? "Contradicted" : "Contredit par les données" };
+      }
+
+      function getScoreTier(score) {
+        const s = Number(score) || 0;
+        if (s >= 80) return { level: 5, label: state.lang === "en" ? "Supported" : "Étayé" };
+        if (s >= 60) return { level: 4, label: state.lang === "en" ? "Mostly Supported" : "Plutôt étayé" };
+        if (s >= 40) return { level: 3, label: state.lang === "en" ? "Mixed / Nuanced" : "Mitigé / Nuancé" };
+        if (s >= 20) return { level: 2, label: state.lang === "en" ? "Mostly Contradicted" : "Plutôt contredit" };
+        return { level: 1, label: state.lang === "en" ? "Contradicted" : "Contredit" };
+      }
+
+      /* -------------------------------------------------------------------
+         MAIN COMPASS RENDER + DETERMINISTIC COLLISION RESOLUTION
+         ------------------------------------------------------------------- */
+      function renderCompass(options) {
+        const opts = options || {};
+        const geo = getPlotGeometry();
+        const candidates = ENGINE.computeCandidates(state) || [];
+        currentViewCandidates = candidates;
+
+        const archShown = candidates.filter((c) => c.isArchived || c.status !== "active").length;
+        const activeDomainObj = (DATA.domains || []).find((d) => d.id === state.domain);
+        const domainBadge = activeDomainObj && activeDomainObj.id !== "all" ? ` · ${loc(activeDomainObj, "labelFr", "labelEn")}` : "";
+        els.telemetrySummary.textContent = `${L().activeCandidates(candidates.length, archShown)}${domainBadge}`;
+
+        els.emptyOverlay.hidden = candidates.length > 0;
+
+        // Build raw nodes for deterministic collision resolution
+        const rawNodes = candidates.map((c) => {
+          const pt = dataToSvg(c.x, c.y, geo);
+          const r = ENGINE.computeRadius(c.pollingPct, geo.minR, geo.maxR);
+          return {
+            id: c.id,
+            x: pt.sx,
+            y: pt.sy,
+            anchorX: pt.sx,
+            anchorY: pt.sy,
+            r
+          };
+        });
+
+        const bounds = {
+          minX: geo.left + 8,
+          maxX: geo.right - 8,
+          minY: geo.top + 8,
+          maxY: geo.bottom - 8
+        };
+
+        const placed = ENGINE.resolveCollisions(rawNodes, bounds, geo.padding) || rawNodes;
+        currentPlaced = placed;
+
+        const placedById = new Map(placed.map((p) => [p.id, p]));
+        const candById = new Map(candidates.map((c) => [c.id, c]));
+
+        // Clear & redraw tethers + visible collision anchor pins (never occluding portrait faces)
+        els.layerTethers.innerHTML = "";
+        const rimLead = layoutMode === "mobile" ? 4.4 : 5.4;
+        const pinOuterR = layoutMode === "mobile" ? 3.2 : 3.7;
+        const pinCoreR = layoutMode === "mobile" ? 1.4 : 1.65;
+
+        placed.forEach((p) => {
+          const c = candById.get(p.id);
+          if (!c) return;
+          const dx = p.anchorX - p.x;
+          const dy = p.anchorY - p.y;
+          const dist = Math.hypot(dx, dy);
+          const isDisplaced = Boolean(p.displaced) || dist > 1.5;
+          if (!isDisplaced || dist < 0.01) return;
+
+          const ringColor = ENGINE.computeSpectrumColor(c.x, "light");
+          const ux = dx / dist;
+          const uy = dy / dist;
+          const rimStartX = p.x + ux * (p.r + 0.6);
+          const rimStartY = p.y + uy * (p.r + 0.6);
+
+          // Check whether the exact anchor sits in open space outside every placed circle
+          const anchorCovered = placed.some((other) => {
+            return Math.hypot(other.x - p.anchorX, other.y - p.anchorY) < other.r + 2.5;
+          });
+
+          const isActive = hoveredId === c.id || inspectedId === c.id;
+
+          if (!anchorCovered) {
+            // Anchor lies in clear open space: draw curved leader from outer ring rim directly to exact anchor
+            const mx = (rimStartX + p.anchorX) / 2;
+            const my = (rimStartY + p.anchorY) / 2;
+            const segDx = p.anchorX - rimStartX;
+            const segDy = p.anchorY - rimStartY;
+            const segLen = Math.max(1, Math.hypot(segDx, segDy));
+            const bend = Math.min(10, segLen * 0.22);
+            const qx = mx - (segDy / segLen) * bend;
+            const qy = my + (segDx / segLen) * bend;
+
+            svgEl("path", {
+              d: `M ${rimStartX.toFixed(1)} ${rimStartY.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${p.anchorX.toFixed(1)} ${p.anchorY.toFixed(1)}`,
+              class: "tether-path" + (isActive ? " is-active" : ""),
+              "data-tether-for": c.id
+            }, els.layerTethers);
+
+            svgEl("circle", {
+              cx: p.anchorX.toFixed(1),
+              cy: p.anchorY.toFixed(1),
+              r: isActive ? pinOuterR + 1.1 : pinOuterR,
+              stroke: ringColor,
+              class: "anchor-pin-outer",
+              "data-pin-for": c.id
+            }, els.layerTethers);
+
+            svgEl("circle", {
+              cx: p.anchorX.toFixed(1),
+              cy: p.anchorY.toFixed(1),
+              r: pinCoreR,
+              fill: ringColor,
+              class: "anchor-pin-core"
+            }, els.layerTethers);
+          } else {
+            // Exact anchor sits under a cluster circle: render crisp directional rim leader & bullseye pin
+            // in the open inter-circle gap pointing strictly toward (anchorX, anchorY) without occluding faces
+            const pinX = p.x + ux * (p.r + rimLead);
+            const pinY = p.y + uy * (p.r + rimLead);
+
+            svgEl("path", {
+              d: `M ${rimStartX.toFixed(1)} ${rimStartY.toFixed(1)} L ${pinX.toFixed(1)} ${pinY.toFixed(1)}`,
+              class: "tether-path" + (isActive ? " is-active" : ""),
+              "data-tether-for": c.id
+            }, els.layerTethers);
+
+            svgEl("circle", {
+              cx: pinX.toFixed(1),
+              cy: pinY.toFixed(1),
+              r: isActive ? pinOuterR + 0.9 : pinOuterR,
+              stroke: ringColor,
+              class: "anchor-pin-outer",
+              "data-pin-for": c.id
+            }, els.layerTethers);
+
+            svgEl("circle", {
+              cx: pinX.toFixed(1),
+              cy: pinY.toFixed(1),
+              r: pinCoreR,
+              fill: ringColor,
+              class: "anchor-pin-core"
+            }, els.layerTethers);
+          }
+        });
+
+        // Reconcile SVG candidate node elements cleanly (preserving DOM nodes for smooth transform transitions!)
+        const existingNodes = new Map();
+        els.layerNodes.querySelectorAll(".candidate-node").forEach((g) => {
+          existingNodes.set(g.dataset.id, g);
+        });
+
+        // Remove nodes no longer visible
+        existingNodes.forEach((g, id) => {
+          if (!candById.has(id)) {
+            g.remove();
+            const oldClip = document.getElementById(`clip-node-${id}`);
+            if (oldClip) oldClip.remove();
+          }
+        });
+
+        // Sort nodes so larger circles render behind smaller ones (prevents big nodes hiding tiny ones)
+        const orderedPlaced = [...placed].sort((a, b) => b.r - a.r);
+
+        orderedPlaced.forEach((p, orderIdx) => {
+          const c = candById.get(p.id);
+          if (!c) return;
+          const ringColor = ENGINE.computeSpectrumColor(c.x, "light");
+          const isArchived = Boolean(c.isArchived) || c.status !== "active";
+          const clipId = `clip-node-${c.id}`;
+          const innerR = Math.max(10, p.r - 3.2);
+
+          // Ensure clipPath matches current radius
+          let clipPath = document.getElementById(clipId);
+          if (!clipPath) {
+            clipPath = svgEl("clipPath", { id: clipId }, els.svgDefs);
+            svgEl("circle", { cx: 0, cy: 0, r: innerR.toFixed(1) }, clipPath);
+          } else {
+            const clipCircle = clipPath.querySelector("circle");
+            if (clipCircle) clipCircle.setAttribute("r", innerR.toFixed(1));
+          }
+
+          let g = existingNodes.get(c.id);
+          if (!g) {
+            g = svgEl("g", {
+              class: "candidate-node",
+              "data-id": c.id,
+              tabindex: "0",
+              role: "button"
+            }, els.layerNodes);
+
+            const scaleWrap = svgEl("g", { class: "node-scale-wrap" }, g);
+            const flipWrap = svgEl("g", { class: "node-flip-wrap" }, scaleWrap);
+
+            svgEl("circle", { class: "node-shadow", cx: 2, cy: 3.5 }, flipWrap);
+            svgEl("circle", { class: "node-halo", cx: 0, cy: 0 }, flipWrap);
+            svgEl("circle", { class: "node-mat", cx: 0, cy: 0 }, flipWrap);
+            svgEl("image", {
+              class: "node-portrait-img",
+              "clip-path": `url(#${clipId})`,
+              preserveAspectRatio: "xMidYMid slice"
+            }, flipWrap);
+            svgEl("circle", { class: "node-ring", cx: 0, cy: 0 }, flipWrap);
+            svgEl("circle", { class: "node-focus-ring", cx: 0, cy: 0 }, flipWrap);
+            svgEl("circle", { class: "node-archived-pip", r: 4.5, style: "display:none;" }, flipWrap);
+
+            bindNodeEvents(g, c.id);
+          }
+
+          g.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+          g.classList.toggle("is-archived", isArchived);
+          g.classList.toggle("is-active", hoveredId === c.id || inspectedId === c.id);
+
+          // Accessible label (respects Mode Masqué strictly!)
+          const labelName = getDisplayName(c);
+          const vPct = Math.round(Number(c.veracity) || 0);
+          g.setAttribute(
+            "aria-label",
+            `${labelName} — ${vPct}% · ${Number(c.pollingPct || 0).toFixed(1)}% · X ${fmtCoord(c.x)}, Y ${fmtCoord(c.y)}`
+          );
+
+          const shadow = g.querySelector(".node-shadow");
+          const halo = g.querySelector(".node-halo");
+          const mat = g.querySelector(".node-mat");
+          const img = g.querySelector(".node-portrait-img");
+          const ring = g.querySelector(".node-ring");
+          const focusRing = g.querySelector(".node-focus-ring");
+          const archPip = g.querySelector(".node-archived-pip");
+
+          shadow.setAttribute("r", (p.r + 0.5).toFixed(1));
+          halo.setAttribute("r", (p.r + 2).toFixed(1));
+          halo.setAttribute("stroke", state.masked ? "#F2C96B" : ringColor);
+          mat.setAttribute("r", (p.r - 1.2).toFixed(1));
+          ring.setAttribute("r", p.r.toFixed(1));
+          ring.setAttribute("stroke", ringColor);
+          focusRing.setAttribute("r", (p.r + 5.5).toFixed(1));
+
+          const imgSize = innerR * 2;
+          img.setAttribute("x", (-innerR).toFixed(1));
+          img.setAttribute("y", (-innerR).toFixed(1));
+          img.setAttribute("width", imgSize.toFixed(1));
+          img.setAttribute("height", imgSize.toFixed(1));
+
+          if (isArchived) {
+            const pipOffset = (p.r * 0.72).toFixed(1);
+            archPip.setAttribute("cx", pipOffset);
+            archPip.setAttribute("cy", (-Number(pipOffset)).toFixed(1));
+            archPip.style.display = "block";
+          } else {
+            archPip.style.display = "none";
+          }
+
+          // Update portrait immediately unless orchestrated by a choreographed mask flip wave
+          if (!opts.choreographFlip) {
+            const uri = getAvatarUri(c, state.masked);
+            img.setAttribute("href", uri);
+            img.setAttributeNS("http://www.w3.org/1999/xlink", "href", uri);
+          } else {
+            // Staggered kinetic wave sorted by distance from center (unmasking burst) or left-to-right (curtain veil)
+            const cx = (geo.left + geo.right) / 2;
+            const cy = (geo.top + geo.bottom) / 2;
+            const radialDist = Math.hypot(p.x - cx, p.y - cy);
+            const delayMs = state.masked
+              ? Math.round(((p.x - geo.left) / (geo.right - geo.left)) * 280)
+              : Math.round((radialDist / 380) * 320);
+
+            const targetUri = getAvatarUri(c, state.masked);
+            g.classList.remove("is-flipping");
+            void g.offsetWidth; // trigger reflow for clean re-run
+            const flipWrap = g.querySelector(".node-flip-wrap");
+            if (flipWrap) flipWrap.style.animationDelay = `${delayMs}ms`;
+            g.classList.add("is-flipping");
+
+            // Swap image cleanly right at the 50% edge-on shutter midpoint
+            window.setTimeout(() => {
+              img.setAttribute("href", targetUri);
+              img.setAttributeNS("http://www.w3.org/1999/xlink", "href", targetUri);
+            }, delayMs + 225);
+
+            window.setTimeout(() => {
+              g.classList.remove("is-flipping");
+              if (flipWrap) flipWrap.style.animationDelay = "";
+            }, delayMs + 520);
+          }
+        });
+
+        // Keep hovered / inspected overlays in sync after data/filter updates
+        if (hoveredId && !candById.has(hoveredId)) {
+          clearHover();
+        } else if (hoveredId) {
+          drawCrosshairFor(hoveredId);
+          updateTooltipContent(hoveredId);
+        }
+
+        if (inspectedId && candById.has(inspectedId)) {
+          renderSpotlightContent(inspectedId);
+        } else if (inspectedId && !candById.has(inspectedId)) {
+          closeSpotlight();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         MAGNETIC CROSSHAIR GUIDELINES (SNAPPING TO EXACT ANCHOR COORDS)
+         ------------------------------------------------------------------- */
+      function drawCrosshairFor(id) {
+        const p = currentPlaced.find((n) => n.id === id);
+        const c = currentViewCandidates.find((n) => n.id === id);
+        if (!p || !c) {
+          els.layerCrosshair.classList.remove("is-visible");
+          return;
+        }
+
+        const geo = getPlotGeometry();
+        const cx = (geo.left + geo.right) / 2;
+        const cy = (geo.top + geo.bottom) / 2;
+
+        els.layerCrosshair.innerHTML = "";
+
+        // Vertical line to X-axis
+        svgEl("line", {
+          x1: p.anchorX.toFixed(1),
+          y1: p.anchorY.toFixed(1),
+          x2: p.anchorX.toFixed(1),
+          y2: cy.toFixed(1),
+          class: "crosshair-line"
+        }, els.layerCrosshair);
+
+        // Horizontal line to Y-axis
+        svgEl("line", {
+          x1: p.anchorX.toFixed(1),
+          y1: p.anchorY.toFixed(1),
+          x2: cx.toFixed(1),
+          y2: p.anchorY.toFixed(1),
+          class: "crosshair-line"
+        }, els.layerCrosshair);
+
+        // X projection readout pill on X-axis
+        const xPillY = p.anchorY < cy ? cy + 8 : cy - 26;
+        svgEl("rect", {
+          x: (p.anchorX - 28).toFixed(1),
+          y: xPillY.toFixed(1),
+          width: 56,
+          height: 18,
+          rx: 4,
+          class: "crosshair-pill-bg"
+        }, els.layerCrosshair);
+        const xTxt = svgEl("text", {
+          x: p.anchorX.toFixed(1),
+          y: (xPillY + 12.2).toFixed(1),
+          "text-anchor": "middle",
+          class: "crosshair-pill-text"
+        }, els.layerCrosshair);
+        xTxt.textContent = `X ${fmtCoord(c.x)}`;
+
+        // Y projection readout pill on Y-axis
+        const yPillX = p.anchorX < cx ? cx + 8 : cx - 64;
+        svgEl("rect", {
+          x: yPillX.toFixed(1),
+          y: (p.anchorY - 9).toFixed(1),
+          width: 56,
+          height: 18,
+          rx: 4,
+          class: "crosshair-pill-bg"
+        }, els.layerCrosshair);
+        const yTxt = svgEl("text", {
+          x: (yPillX + 28).toFixed(1),
+          y: (p.anchorY + 3.2).toFixed(1),
+          "text-anchor": "middle",
+          class: "crosshair-pill-text"
+        }, els.layerCrosshair);
+        yTxt.textContent = `Y ${fmtCoord(c.y)}`;
+
+        els.layerCrosshair.classList.add("is-visible");
+
+        // Highlight exact true coordinate anchor bullseye cleanly above nodes when displaced
+        els.layerActivePin.innerHTML = "";
+        const dist = Math.hypot(p.x - p.anchorX, p.y - p.anchorY);
+        if (Boolean(p.displaced) || dist > 1.5) {
+          const pinColor = state.masked ? "#F2C96B" : "#E34234";
+          svgEl("circle", {
+            cx: p.anchorX.toFixed(1),
+            cy: p.anchorY.toFixed(1),
+            r: 5.5,
+            fill: state.masked ? "#141526" : "#FCF9F2",
+            stroke: pinColor,
+            "stroke-width": 2.2
+          }, els.layerActivePin);
+          svgEl("circle", {
+            cx: p.anchorX.toFixed(1),
+            cy: p.anchorY.toFixed(1),
+            r: 2.1,
+            fill: pinColor
+          }, els.layerActivePin);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         NODE INTERACTIONS (HOVER, FOCUS, CLICK / TAP)
+         ------------------------------------------------------------------- */
+      function bindNodeEvents(g, id) {
+        g.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch" || hoveredId === id) return;
+          setHover(id, g, true);
+        });
+
+        g.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          if (hoveredId === id) clearHover();
+        });
+
+        g.addEventListener("focus", () => {
+          // Do NOT call appendChild inside focus — detaching mid-pointerdown cancels real click events in Blink
+          setHover(id, g, false);
+        });
+
+        g.addEventListener("blur", () => {
+          if (hoveredId === id) clearHover();
+        });
+
+        g.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeAxisPopover();
+          openSpotlight(id);
+        });
+
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openSpotlight(id);
+          }
+        });
+      }
+
+      function setHover(id, nodeEl, raise) {
+        hoveredId = id;
+        // Raise hovered node cleanly to top of SVG stack only on pointerenter, never during pointerdown/focus
+        if (raise && nodeEl && nodeEl.parentNode === els.layerNodes && nodeEl !== els.layerNodes.lastElementChild) {
+          els.layerNodes.appendChild(nodeEl);
+        }
+        els.layerNodes.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.toggle("is-active", el.dataset.id === id || el.dataset.id === inspectedId);
+        });
+        els.layerTethers.querySelectorAll(".tether-path").forEach((el) => {
+          el.classList.toggle("is-active", el.dataset.tetherFor === id || el.dataset.tetherFor === inspectedId);
+        });
+
+        drawCrosshairFor(id);
+
+        if (window.innerWidth > 760) {
+          updateTooltipContent(id);
+          positionTooltipNearNode(nodeEl);
+        }
+      }
+
+      function clearHover() {
+        hoveredId = null;
+        els.layerNodes.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.toggle("is-active", el.dataset.id === inspectedId);
+        });
+        els.layerTethers.querySelectorAll(".tether-path").forEach((el) => {
+          el.classList.toggle("is-active", el.dataset.tetherFor === inspectedId);
+        });
+        if (!inspectedId) {
+          els.layerCrosshair.classList.remove("is-visible");
+          els.layerActivePin.innerHTML = "";
+        } else {
+          drawCrosshairFor(inspectedId);
+        }
+        els.tooltip.classList.remove("is-visible");
+        els.tooltip.setAttribute("aria-hidden", "true");
+        els.tooltip.innerHTML = "";
+      }
+
+      /* -------------------------------------------------------------------
+         EXPRESSIVE EDITORIAL TOOLTIP (SMART VIEWPORT-CLAMPED PLACEMENT)
+         ------------------------------------------------------------------- */
+      function buildConsensusMarkup(cb) {
+        const counts = cb || { high: 0, moderate: 0, contested: 0, insufficient: 0 };
+        const high = Number(counts.high) || 0;
+        const mod = Number(counts.moderate) || 0;
+        const cont = Number(counts.contested) || 0;
+        const insuff = Number(counts.insufficient ?? counts.insufficient_data) || 0;
+        const total = Math.max(1, high + mod + cont + insuff);
+        const copy = L();
+
+        return `
+          <div class="consensus-bar" aria-hidden="true">
+            ${high ? `<span class="cb-seg-high" style="width:${((high / total) * 100).toFixed(1)}%"></span>` : ""}
+            ${mod ? `<span class="cb-seg-mod" style="width:${((mod / total) * 100).toFixed(1)}%"></span>` : ""}
+            ${cont ? `<span class="cb-seg-cont" style="width:${((cont / total) * 100).toFixed(1)}%"></span>` : ""}
+            ${insuff ? `<span class="cb-seg-insuff" style="width:${((insuff / total) * 100).toFixed(1)}%"></span>` : ""}
+          </div>
+          <div class="consensus-counts">
+            <span class="cb-item"><span class="cb-dot cb-seg-high"></span>${copy.wHigh} ${high}</span>
+            <span class="cb-item"><span class="cb-dot cb-seg-mod"></span>${copy.wMod} ${mod}</span>
+            <span class="cb-item"><span class="cb-dot cb-seg-cont"></span>${copy.wCont} ${cont}</span>
+            <span class="cb-item"><span class="cb-dot cb-seg-insuff"></span>${copy.wInsuff} ${insuff}</span>
+          </div>
+        `;
+      }
+
+      function updateTooltipContent(id) {
+        const c = currentViewCandidates.find((item) => item.id === id);
+        if (!c) return;
+        const copy = L();
+        const tier = getVeracityTier(c);
+        const ringColor = ENGINE.computeSpectrumColor(c.x, "light");
+        const isArchived = Boolean(c.isArchived) || c.status !== "active";
+        const avatarUri = getAvatarUri(c, state.masked);
+        const vPct = Math.round(Number(c.veracity) || 0);
+        const pollNote = getDisplayPollNote(c);
+
+        els.tooltip.classList.toggle("is-masked-theme", state.masked);
+        els.tooltip.innerHTML = `
+          <div class="tip-header">
+            <div class="tip-avatar" style="border-color:${escapeHtml(ringColor)}; ${isArchived ? "border-style:dashed;" : ""}">
+              <img src="${avatarUri}" alt="" />
+            </div>
+            <div class="tip-id-col">
+              <div class="tip-name-row">
+                <h4 class="tip-name">${escapeHtml(getDisplayName(c))}</h4>
+                <span class="status-pill ${isArchived ? "is-archived" : "is-active"}">${escapeHtml(getStatusLabel(c))}</span>
+              </div>
+              <div class="tip-party">${escapeHtml(getDisplayParty(c))}</div>
+            </div>
+          </div>
+
+          <div class="tip-veracity-block">
+            <div class="tip-veracity-top">
+              <div class="tip-veracity-score-wrap">
+                <span class="tip-veracity-num">${vPct}%</span>
+                <span class="tip-veracity-sub">${escapeHtml(copy.claimsAnalyzed(c.claimCount || 0))}</span>
+              </div>
+              <span class="veracity-stamp tier-${tier.level}">${escapeHtml(tier.label)}</span>
+            </div>
+            ${buildConsensusMarkup(c.consensusBreakdown)}
+          </div>
+
+          <div class="tip-metrics-grid">
+            <div>
+              <div class="tip-metric-label">${escapeHtml(copy.pollingLabel)}</div>
+              <div class="tip-polling-val">${Number(c.pollingPct || 0).toFixed(1)}%</div>
+              ${pollNote ? `<div class="tip-poll-note">${escapeHtml(pollNote)}</div>` : ""}
+            </div>
+            <div>
+              <div class="tip-metric-label" style="text-align:right;">${escapeHtml(copy.coordsLabel)}</div>
+              <div class="tip-coords-box">X ${fmtCoord(c.x)}<br/>Y ${fmtCoord(c.y)}</div>
+            </div>
+          </div>
+
+          <div class="tip-cta-hint">
+            <span>${escapeHtml(copy.clickHint)}</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        `;
+      }
+
+      function positionTooltipNearNode(nodeEl) {
+        if (!nodeEl) return;
+        const rect = nodeEl.getBoundingClientRect();
+        const switcherH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fe-switcher-height"), 10) || 42;
+        const pad = 14;
+
+        // Reveal invisibly first to measure exact rendered height/width
+        els.tooltip.style.left = "0px";
+        els.tooltip.style.top = "0px";
+        const tipW = els.tooltip.offsetWidth || 348;
+        const tipH = els.tooltip.offsetHeight || 260;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        let left = rect.right + 16;
+        if (left + tipW + pad > vw) {
+          left = rect.left - tipW - 16;
+        }
+        if (left < pad) {
+          left = Math.max(pad, Math.min(vw - tipW - pad, rect.left + rect.width / 2 - tipW / 2));
+        }
+
+        let top = rect.top + rect.height / 2 - tipH / 2;
+        const minTop = switcherH + pad;
+        const maxTop = Math.max(minTop, vh - tipH - pad);
+        top = Math.max(minTop, Math.min(maxTop, top));
+
+        els.tooltip.style.left = `${Math.round(left)}px`;
+        els.tooltip.style.top = `${Math.round(top)}px`;
+        els.tooltip.classList.add("is-visible");
+        els.tooltip.setAttribute("aria-hidden", "false");
+      }
+
+      /* -------------------------------------------------------------------
+         CLICK-TO-INSPECT SAMPLE CLAIM SPOTLIGHT CARD (RESPECTS MODE MASQUÉ)
+         ------------------------------------------------------------------- */
+      function openSpotlight(id) {
+        inspectedId = id;
+        els.tooltip.classList.remove("is-visible");
+        drawCrosshairFor(id);
+        renderSpotlightContent(id);
+        els.spotlightBackdrop.classList.add("is-open");
+        els.spotlightBackdrop.setAttribute("aria-hidden", "false");
+        els.spotlightClose.focus();
+      }
+
+      function closeSpotlight() {
+        inspectedId = null;
+        hoveredId = null;
+        els.spotlightBackdrop.classList.remove("is-open");
+        els.spotlightBackdrop.setAttribute("aria-hidden", "true");
+        els.spotlightBody.innerHTML = "";
+        els.layerCrosshair.classList.remove("is-visible");
+        els.layerActivePin.innerHTML = "";
+        els.tooltip.classList.remove("is-visible");
+        els.tooltip.setAttribute("aria-hidden", "true");
+        els.tooltip.innerHTML = "";
+        els.layerNodes.querySelectorAll(".candidate-node").forEach((el) => {
+          el.classList.remove("is-active");
+        });
+        els.layerTethers.querySelectorAll(".tether-path").forEach((el) => {
+          el.classList.remove("is-active");
+        });
+      }
+
+      function renderSpotlightContent(id) {
+        const c = currentViewCandidates.find((item) => item.id === id);
+        if (!c) return;
+        const copy = L();
+        const tier = getVeracityTier(c);
+        const ringColor = ENGINE.computeSpectrumColor(c.x, "light");
+        const isArchived = Boolean(c.isArchived) || c.status !== "active";
+        const avatarUri = getAvatarUri(c, state.masked);
+        const claim = c.sampleClaim || {};
+        const claimTier = getScoreTier(claim.supportScore != null ? claim.supportScore : c.veracity);
+        const domainObj = (DATA.domains || []).find((d) => d.id === claim.domain);
+        const sourceObj = (DATA.sources || []).find((s) => s.id === claim.source);
+        const typeObj = (DATA.claimTypes || []).find((ct) => ct.id === claim.claimType);
+
+        document.getElementById("spotlight-kicker").textContent = copy.spotlightKicker;
+        els.spotlightCard.classList.toggle("is-masked-theme", state.masked);
+
+        const quoteFrRaw = (claim.quoteFr || "").trim();
+        const quoteEnRaw = (claim.quoteEn || "").trim();
+        const quoteFrDisplay = quoteFrRaw ? (/^[«"“]/.test(quoteFrRaw) ? quoteFrRaw : `« ${quoteFrRaw} »`) : "";
+        const quoteEnDisplay = quoteEnRaw ? (/^[«"“]/.test(quoteEnRaw) ? quoteEnRaw : `“${quoteEnRaw}”`) : "";
+        const activeTl = (DATA.timelines || [])[state.timelineIndex];
+        const tlStamp = activeTl ? (activeTl.dateLabel || activeTl.id) : "2027-Q1";
+        const consensusText = copy.consensusLbl[claim.consensus] || claim.consensus || "";
+        const pollNote = getDisplayPollNote(c);
+
+        els.spotlightBody.innerHTML = `
+          <div class="spotlight-hero">
+            <div class="spotlight-avatar" style="border-color:${escapeHtml(ringColor)}; ${isArchived ? "border-style:dashed;" : ""}">
+              <img src="${avatarUri}" alt="" />
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="spotlight-name" id="spotlight-title">${escapeHtml(getDisplayName(c))}</h3>
+                <span class="status-pill ${isArchived ? "is-archived" : "is-active"}">${escapeHtml(getStatusLabel(c))}</span>
+              </div>
+              <div class="spotlight-party">${escapeHtml(getDisplayParty(c))}</div>
+            </div>
+            <span class="veracity-stamp tier-${tier.level}">${escapeHtml(tier.label)}</span>
+          </div>
+
+          <div class="spotlight-stat-strip">
+            <div class="stat-tile">
+              <div class="stat-tile-lbl">${escapeHtml(copy.spotlightVeracity)}</div>
+              <div class="stat-tile-val">${Math.round(Number(c.veracity) || 0)}%</div>
+              <div class="stat-tile-sub">${escapeHtml(copy.claimsAnalyzed(c.claimCount || 0))}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-lbl">${escapeHtml(copy.spotlightPolling)}</div>
+              <div class="stat-tile-val">${Number(c.pollingPct || 0).toFixed(1)}%</div>
+              <div class="stat-tile-sub">${escapeHtml(tlStamp)} · ${state.lang === "en" ? "1977 Law" : "Loi 1977"}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-lbl">${escapeHtml(copy.spotlightCoords)}</div>
+              <div class="stat-tile-val">X ${fmtCoord(c.x)}</div>
+              <div class="stat-tile-sub">Y ${fmtCoord(c.y)}</div>
+            </div>
+          </div>
+
+          ${buildConsensusMarkup(c.consensusBreakdown)}
+
+          <div class="claim-box">
+            <div class="claim-tags">
+              ${domainObj ? `<span class="claim-tag">${escapeHtml(loc(domainObj, "labelFr", "labelEn"))}</span>` : ""}
+              ${sourceObj ? `<span class="claim-tag">${escapeHtml(loc(sourceObj, "labelFr", "labelEn"))}</span>` : ""}
+              ${typeObj ? `<span class="claim-tag">${escapeHtml(loc(typeObj, "labelFr", "labelEn"))}</span>` : ""}
+              ${claim.tier ? `<span class="claim-tag is-tier">${escapeHtml(copy.tierLabel(claim.tier))}</span>` : ""}
+              ${claim.isYoutube ? `<span class="yt-badge">▶ ${escapeHtml(copy.youtubeClip)}${claim.timestampLabel ? ` · ${escapeHtml(claim.timestampLabel)}` : ""}</span>` : ""}
+            </div>
+
+            <p class="claim-section-lbl">${escapeHtml(copy.neutralPropLbl)}</p>
+            <p class="claim-prop">${escapeHtml(loc(claim, "neutralPropFr", "neutralPropEn"))}</p>
+
+            ${quoteFrDisplay ? `
+              <p class="claim-section-lbl">${escapeHtml(copy.verbatimLbl)}</p>
+              <blockquote class="claim-quote">
+                ${escapeHtml(quoteFrDisplay)}
+                ${state.lang === "en" && quoteEnDisplay ? `<span class="claim-quote-trans">${escapeHtml(quoteEnDisplay)}</span>` : ""}
+              </blockquote>
+            ` : ""}
+
+            <div class="claim-verdict-row">
+              <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+                <span class="veracity-stamp tier-${claimTier.level}">
+                  ${Math.round(Number(claim.supportScore != null ? claim.supportScore : c.veracity))}% · ${escapeHtml(claimTier.label)}
+                </span>
+                ${consensusText ? `<span style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.82;">${escapeHtml(consensusText)}</span>` : ""}
+              </div>
+
+              ${claim.citationUrl ? `
+                <a class="claim-citation-link" href="${escapeHtml(claim.citationUrl)}" target="_blank" rel="noopener noreferrer">
+                  <span>${escapeHtml(claim.citationLabel || claim.citationUrl)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ` : ""}
+            </div>
+          </div>
+
+          ${state.masked ? `
+            <div class="spotlight-unmask-bar">
+              <span>${escapeHtml(tShared("maskedQuoteNotice", copy.spotlightUnmaskPrompt))}</span>
+              <button type="button" class="curtain-unmask-cta" id="spotlight-unmask-btn">
+                <span aria-hidden="true">✦</span>
+                <span>${escapeHtml(tShared("basLesMasques", copy.spotlightUnmaskBtn))}</span>
+              </button>
+            </div>
+          ` : ""}
+
+          ${pollNote ? `<div class="spotlight-poll-footer"><strong>${escapeHtml(tShared("pollHypothesisLabel", state.lang === "en" ? "Polling note (1977 Law)" : "Note sondages (loi 1977)"))} :</strong> ${escapeHtml(pollNote)}</div>` : ""}
+        `;
+
+        const quickUnmask = document.getElementById("spotlight-unmask-btn");
+        if (quickUnmask) {
+          quickUnmask.addEventListener("click", () => {
+            toggleMaskedMode(false);
+          });
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         CHOREOGRAPHED "MODE MASQUÉ ↔ BAS LES MASQUES !" TRANSITION
+         ------------------------------------------------------------------- */
+      function toggleMaskedMode(forceValue) {
+        const nextMasked = typeof forceValue === "boolean" ? forceValue : !state.masked;
+        if (nextMasked === state.masked) return;
+        state.masked = nextMasked;
+        updateMaskChrome();
+
+        // Scrub any closed tooltip/spotlight DOM so zero stale identities can leak in Mode Masqué
+        if (!hoveredId) els.tooltip.innerHTML = "";
+        if (!inspectedId) els.spotlightBody.innerHTML = "";
+
+        // Trigger radial theatrical shockwave ripple when unmasking ("Bas les masques!")
+        if (!state.masked) {
+          els.revealWave.classList.remove("is-pulsing");
+          void els.revealWave.offsetWidth;
+          els.revealWave.classList.add("is-pulsing");
+        }
+
+        renderCompass({ choreographFlip: true });
+      }
+
+      /* -------------------------------------------------------------------
+         AXIS DEFINITION POPOVER (HOVER + CLICK, VIEWPORT CLAMPED)
+         ------------------------------------------------------------------- */
+      function populateAxisPopover(axisKey) {
+        const ax = DATA.axes && DATA.axes[axisKey];
+        if (!ax) return;
+        const copy = L();
+        document.getElementById("axis-pop-kicker").textContent = axisKey === "x" ? copy.axisKickerX : copy.axisKickerY;
+        document.getElementById("axis-pop-title").textContent = loc(ax, "titleFr", "titleEn");
+        document.getElementById("axis-pop-body").textContent = loc(ax, "defFr", "defEn");
+        document.getElementById("axis-pop-min").textContent = `−1: ${loc(ax, "minLabelFr", "minLabelEn")}`;
+        document.getElementById("axis-pop-max").textContent = `+1: ${loc(ax, "maxLabelFr", "maxLabelEn")}`;
+      }
+
+      function openAxisPopover(axisKey, anchorEl) {
+        openAxisKey = axisKey;
+        populateAxisPopover(axisKey);
+
+        document.querySelectorAll(".axis-pill").forEach((b) => {
+          b.classList.toggle("is-open", b === anchorEl);
+        });
+
+        const rect = anchorEl.getBoundingClientRect();
+        const switcherH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fe-switcher-height"), 10) || 42;
+        const pad = 12;
+        const popW = els.axisPopover.offsetWidth || 310;
+        const popH = els.axisPopover.offsetHeight || 160;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        let left = rect.left + rect.width / 2 - popW / 2;
+        left = Math.max(pad, Math.min(vw - popW - pad, left));
+
+        let top = rect.bottom + 10;
+        if (top + popH + pad > vh) {
+          top = rect.top - popH - 10;
+        }
+        top = Math.max(switcherH + pad, Math.min(vh - popH - pad, top));
+
+        els.axisPopover.style.left = `${Math.round(left)}px`;
+        els.axisPopover.style.top = `${Math.round(top)}px`;
+        els.axisPopover.classList.add("is-open");
+        els.axisPopover.setAttribute("aria-hidden", "false");
+      }
+
+      function closeAxisPopover() {
+        openAxisKey = null;
+        axisPopoverPinned = false;
+        els.axisPopover.classList.remove("is-open");
+        els.axisPopover.setAttribute("aria-hidden", "true");
+        document.querySelectorAll(".axis-pill").forEach((b) => b.classList.remove("is-open"));
+      }
+
+      /* -------------------------------------------------------------------
+         CAMPAIGN TIMELINE ANIMATED PLAYBACK
+         ------------------------------------------------------------------- */
+      function stopTimelinePlayback() {
+        if (playTimer) {
+          window.clearInterval(playTimer);
+          playTimer = null;
+        }
+        els.tlPlayBtn.classList.remove("is-playing");
+        els.tlPlayIcon.innerHTML = '<path d="M2 1.2L8.8 5L2 8.8V1.2Z"/>';
+      }
+
+      function toggleTimelinePlayback() {
+        const timelines = DATA.timelines || [];
+        if (timelines.length < 2) return;
+        if (playTimer) {
+          stopTimelinePlayback();
+          renderControls();
+          return;
+        }
+        if (state.timelineIndex >= timelines.length - 1) {
+          state.timelineIndex = 0;
+          renderControls();
+          renderCompass();
+        }
+        els.tlPlayBtn.classList.add("is-playing");
+        els.tlPlayIcon.innerHTML = '<rect x="1.8" y="1.5" width="2.4" height="7"/><rect x="5.8" y="1.5" width="2.4" height="7"/>';
+        playTimer = window.setInterval(() => {
+          if (state.timelineIndex >= timelines.length - 1) {
+            stopTimelinePlayback();
+            renderControls();
+            return;
+          }
+          state.timelineIndex += 1;
+          renderControls();
+          renderCompass();
+        }, 1250);
+      }
+
+      /* -------------------------------------------------------------------
+         LANGUAGE SYNC (FE_SWITCHER <-> PAGE)
+         ------------------------------------------------------------------- */
+      function setLanguage(lang, broadcast) {
+        if (lang !== "fr" && lang !== "en") return;
+        if (state.lang === lang && !broadcast) return;
+        state.lang = lang;
+        try {
+          sessionStorage.setItem("fe_lang", lang);
+          sessionStorage.setItem("fe-lang", lang);
+        } catch (_) {}
+        renderLocalization();
+        renderControls();
+        renderCompass();
+        if (broadcast) {
+          window.dispatchEvent(new CustomEvent("fe:langchange", { detail: { lang } }));
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         EVENT WIRING
+         ------------------------------------------------------------------- */
+      function bindGlobalEvents() {
+        // Language toggle
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setLanguage(btn.dataset.lang, true));
+        });
+
+        // Listen for shared switcher language events
+        window.addEventListener("fe:langchange", (e) => {
+          const nextLang = e && e.detail && e.detail.lang;
+          if (nextLang && nextLang !== state.lang) {
+            setLanguage(nextLang, false);
+          }
+        });
+
+        // Hero Mode Masqué lever & stage banner CTA
+        els.heroMaskBtn.addEventListener("click", () => toggleMaskedMode());
+        els.curtainUnmaskCta.addEventListener("click", () => toggleMaskedMode(false));
+
+        // Domain filter
+        els.domainSelect.addEventListener("change", (e) => {
+          state.domain = e.target.value;
+          renderControls();
+          renderCompass();
+        });
+
+        // Timeline playback
+        els.tlPlayBtn.addEventListener("click", toggleTimelinePlayback);
+
+        // Show Archived toggle
+        els.archivedToggle.addEventListener("click", () => {
+          state.showArchived = !state.showArchived;
+          renderControls();
+          renderCompass();
+        });
+
+        // Reset lenses
+        const doReset = () => {
+          stopTimelinePlayback();
+          const def = ENGINE.defaultState ? ENGINE.defaultState() : {};
+          state.domain = def.domain || "all";
+          state.source = def.source || "all";
+          state.claimType = def.claimType || "all";
+          state.timelineIndex = typeof def.timelineIndex === "number" ? def.timelineIndex : Math.max(0, (DATA.timelines || []).length - 1);
+          state.showArchived = Boolean(def.showArchived);
+          renderControls();
+          renderCompass();
+        };
+        els.resetBtn.addEventListener("click", doReset);
+        els.emptyResetBtn.addEventListener("click", doReset);
+
+        // Axis definition popovers (hover on desktop + click/keyboard on all viewports)
+        let axisLeaveTimer = null;
+        document.querySelectorAll(".axis-pill").forEach((btn) => {
+          btn.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "touch" || axisPopoverPinned) return;
+            window.clearTimeout(axisLeaveTimer);
+            openAxisPopover(btn.dataset.axis, btn);
+          });
+
+          btn.addEventListener("pointerleave", (e) => {
+            if (e.pointerType === "touch" || axisPopoverPinned) return;
+            axisLeaveTimer = window.setTimeout(() => {
+              if (!axisPopoverPinned && !els.axisPopover.matches(":hover")) {
+                closeAxisPopover();
+              }
+            }, 180);
+          });
+
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const key = btn.dataset.axis;
+            if (axisPopoverPinned && openAxisKey === key && btn.classList.contains("is-open")) {
+              axisPopoverPinned = false;
+              closeAxisPopover();
+            } else {
+              axisPopoverPinned = true;
+              openAxisPopover(key, btn);
+            }
+          });
+        });
+
+        els.axisPopover.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch" || axisPopoverPinned) return;
+          axisLeaveTimer = window.setTimeout(() => {
+            if (!axisPopoverPinned) closeAxisPopover();
+          }, 160);
+        });
+
+        els.axisPopClose.addEventListener("click", () => {
+          axisPopoverPinned = false;
+          closeAxisPopover();
+        });
+
+        // Live cursor Cartesian coordinates inside SVG stage
+        els.svg.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          const rect = els.svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const geo = getPlotGeometry();
+          const sx = ((e.clientX - rect.left) / rect.width) * geo.vbW;
+          const sy = ((e.clientY - rect.top) / rect.height) * geo.vbH;
+          if (sx >= geo.left && sx <= geo.right && sy >= geo.top && sy <= geo.bottom) {
+            const pt = svgToData(sx, sy, geo);
+            els.cursorCoords.textContent = `X: ${fmtCoord(pt.x)} · Y: ${fmtCoord(pt.y)}`;
+          }
+        });
+
+        // Dismiss popovers/modals cleanly
+        els.spotlightClose.addEventListener("click", closeSpotlight);
+        els.spotlightBackdrop.addEventListener("click", (e) => {
+          if (e.target === els.spotlightBackdrop) closeSpotlight();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (openAxisKey && !els.axisPopover.contains(e.target) && !e.target.closest(".axis-pill")) {
+            closeAxisPopover();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (inspectedId) closeSpotlight();
+            if (openAxisKey) closeAxisPopover();
+          }
+        });
+
+        // Responsive layout switch between desktop wide plate and mobile square plate
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(() => {
+            const nextMode = window.innerWidth <= 760 ? "mobile" : "desktop";
+            if (nextMode !== layoutMode) {
+              layoutMode = nextMode;
+              drawCartography();
+              renderCompass();
+            }
+            if (openAxisKey) closeAxisPopover();
+          }, 90);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         BOOT
+         ------------------------------------------------------------------- */
+      drawCartography();
+      renderLocalization();
+      renderControls();
+      renderCompass();
+      bindGlobalEvents();
+    })();
+  </script>
+</body>
+</html>

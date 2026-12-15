@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>France 2027 — Bas les masques · Cahier d’éditions</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23FAF8F3'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23171C22' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%239B2C24' stroke-width='0.9' stroke-dasharray='2 2'/%3E%3Ctext x='32' y='34' text-anchor='middle' dominant-baseline='central' font-family='Georgia,serif' font-size='26' fill='%23171C22'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F3;
+      --paper-masked: #F1ECE1;
+      --ink: #171C22;
+      --ink-secondary: #58544D;
+      --ink-muted: #7B756C;
+      --rule: rgba(23, 28, 34, 0.13);
+      --rule-strong: rgba(23, 28, 34, 0.28);
+      --accent: #9B2C24;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --gutter: clamp(1.25rem, 6vw, 5rem);
+      --fe-switcher-height: 34px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding-top: var(--fe-switcher-height);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Spectral", Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.55;
+      transition: background-color 240ms var(--ease-out);
+      overflow-x: clip;
+    }
+
+    body.is-masked {
+      background: var(--paper-masked);
+    }
+
+    .sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 2.4vh, 1.75rem) var(--gutter) clamp(3rem, 6vh, 4.8rem);
+    }
+
+    /* ── Asymmetrical Masthead ─────────────────────────────────────────── */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.65fr);
+      gap: clamp(1.25rem, 3.6vw, 3.6rem);
+      align-items: end;
+      padding-bottom: clamp(1rem, 1.9vh, 1.4rem);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .rubrique {
+      margin: 0 0 0.45rem;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.5rem, 4.2vw, 3.55rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.024em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .chapo {
+      margin: 0.65rem 0 0;
+      max-width: 64ch;
+      font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-left: clamp(0rem, 2vw, 1.6rem);
+      border-left: 1px solid var(--rule);
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-aside p {
+      margin: 0;
+    }
+
+    .manifesto-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .manifesto-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .manifesto-link .arrow {
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .manifesto-link:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* ── Sommaire — Three Editorial Editions (Zero Box Cards) ──────────── */
+    .sommaire {
+      margin-top: clamp(1rem, 2vh, 1.45rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-kicker {
+      margin: 0;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .section-note {
+      margin: 0;
+      font-family: "Spectral", Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .editions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .edition-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .edition-item:last-child {
+      border-bottom: 0;
+    }
+
+    .edition-link {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1.52fr) minmax(210px, 0.72fr);
+      gap: clamp(0.85rem, 2.4vw, 2.1rem);
+      align-items: start;
+      padding: clamp(0.8rem, 1.5vh, 1.08rem) 0.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 160ms var(--ease-out);
+    }
+
+    .edition-link:hover {
+      background-color: rgba(23, 28, 34, 0.022);
+    }
+
+    .edition-index {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding-top: 0.1rem;
+    }
+
+    .edition-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 3.1vw, 2.75rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: var(--ink-muted);
+      transition: color 160ms var(--ease-out);
+    }
+
+    .edition-link:hover .edition-num {
+      color: var(--ink);
+    }
+
+    .swatch-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-paper {
+      width: 15px;
+      height: 15px;
+      border: 1px solid rgba(23, 28, 34, 0.22);
+      display: inline-block;
+    }
+
+    .swatch-ink {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .edition-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.7rem, 2.45vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: inline-block;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      background-size: 0% 1px;
+      transition: background-size 200ms var(--ease-out);
+    }
+
+    .edition-link:hover .edition-title {
+      background-size: 100% 1px;
+    }
+
+    .edition-lineage {
+      margin: 0.14rem 0 0.32rem;
+      font-family: "Spectral", Georgia, serif;
+      font-style: italic;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .edition-desc {
+      margin: 0;
+      max-width: 64ch;
+      font-size: 14.5px;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+    }
+
+    .edition-spec-line {
+      margin: 0;
+    }
+
+    .edition-spec-line strong {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .edition-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.25rem;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .edition-cta .arrow {
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .edition-link:hover .edition-cta {
+      color: var(--accent);
+    }
+
+    .edition-link:hover .edition-cta .arrow {
+      transform: translateX(4px);
+    }
+
+    /* ── Engraved Portrait & Mode Masqué Specimen Gallery ──────────────── */
+    .portraits-section {
+      margin-top: clamp(1.6rem, 3.2vh, 2.4rem);
+      padding-top: clamp(1.8rem, 3.4vh, 2.5rem);
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .portraits-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .portraits-heading h2 {
+      margin: 0.35rem 0 0.45rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .portraits-heading p {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .specimen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+    }
+
+    .mask-ritual-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1.5px solid var(--ink);
+      padding: 0.28rem 0.05rem;
+      cursor: pointer;
+      font-family: "Spectral", Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .mask-ritual-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .mask-ritual-btn:active {
+      transform: scale(0.97);
+    }
+
+    body.is-masked .mask-ritual-btn {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .seal-style-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink-muted);
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .seal-style-switch[aria-hidden="true"] {
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    .seal-style-label {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .seal-style-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px 1px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      transition: color 140ms ease;
+    }
+
+    .seal-style-btn:hover {
+      color: var(--ink);
+    }
+
+    .seal-style-btn.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .masked-whisper {
+      margin: -0.6rem 0 1.25rem;
+      padding-left: 0.85rem;
+      border-left: 1.5px solid var(--accent);
+      font-family: "Spectral", Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      display: none;
+    }
+
+    body.is-masked .masked-whisper {
+      display: block;
+    }
+
+    .portrait-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1.5rem 1rem;
+      padding: 0.5rem 0 1.35rem;
+    }
+
+    .portrait-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: default;
+      transition: opacity 160ms var(--ease-out);
+    }
+
+    .portrait-strip.has-hover .portrait-figure:not(.is-hovered) {
+      opacity: 0.45;
+    }
+
+    .portrait-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--ring-color, #7B7263);
+      background: #F7F4EC;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .portrait-figure.is-archived .portrait-ring {
+      border-style: dashed;
+      opacity: 0.82;
+    }
+
+    .portrait-figure:hover .portrait-ring,
+    .portrait-figure:focus-within .portrait-ring {
+      transform: scale(1.06);
+    }
+
+    .portrait-ring img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .portrait-ring img.is-swapping {
+      opacity: 0.2;
+      transform: scale(0.95);
+    }
+
+    .portrait-caption {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .portrait-name {
+      font-family: "Spectral", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .portrait-sub {
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .specimen-readout {
+      min-height: 24px;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .specimen-readout strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .spectrum-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .spectrum-ramp {
+      width: 96px;
+      height: 4px;
+      background: linear-gradient(90deg, #9A3434 0%, #B5674A 28%, #7B7263 50%, #3D6A73 72%, #1E4B7A 100%);
+    }
+
+    /* ── Printed Editorial Colophon ────────────────────────────────────── */
+    .colophon {
+      margin-top: clamp(3rem, 6vh, 4.5rem);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule-strong);
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .colophon-title {
+      margin: 0 0 1rem;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 2.2rem;
+    }
+
+    .colophon-grid p {
+      margin: 0 0 0.65rem;
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .colophon-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      width: fit-content;
+      padding-bottom: 1px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .colophon-links a:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .credits-block {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .credits-label {
+      margin: 0 0 0.45rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 12px;
+    }
+
+    .credits-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .credits-list a {
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(23, 28, 34, 0.2);
+      text-underline-offset: 2px;
+    }
+
+    .credits-list a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    /* ── Focus & Responsive Craft ──────────────────────────────────────── */
+    a:focus-visible, button:focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 960px) {
+      .masthead {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+      }
+      .masthead-aside {
+        padding-left: 0;
+        padding-top: 1rem;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+      .edition-link {
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 0.85rem 1.25rem;
+      }
+      .edition-meta {
+        grid-column: 2;
+        padding-top: 0;
+      }
+      .portrait-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .colophon-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-head {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .edition-link {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+      .edition-index {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .edition-meta {
+        grid-column: 1;
+      }
+      .portrait-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem 0.65rem;
+      }
+      .portrait-ring {
+        width: 68px;
+        height: 68px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-v2-id="index" data-v2-paper="#FAF8F3">
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <p class="rubrique" id="i-rubrique"></p>
+        <h1 id="i-title"></h1>
+        <p class="chapo" id="i-chapo"></p>
+      </div>
+      <aside class="masthead-aside">
+        <p id="i-aside-note"></p>
+        <a class="manifesto-link" id="i-manifesto-link" href="../../docs/design-taste-research.md">
+          <span id="i-manifesto-label"></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </header>
+
+    <section class="sommaire" aria-labelledby="i-sommaire-kicker">
+      <div class="section-head">
+        <h2 class="section-kicker" id="i-sommaire-kicker"></h2>
+        <p class="section-note" id="i-sommaire-note"></p>
+      </div>
+      <ol class="editions-list" id="i-editions-list"></ol>
+    </section>
+
+    <section class="portraits-section" aria-labelledby="i-portraits-title">
+      <div class="portraits-header">
+        <div class="portraits-heading">
+          <p class="section-kicker" id="i-portraits-kicker"></p>
+          <h2 id="i-portraits-title"></h2>
+          <p id="i-portraits-desc"></p>
+        </div>
+        <div class="specimen-controls">
+          <button type="button" class="mask-ritual-btn" id="i-mask-btn" aria-pressed="false"></button>
+          <div class="seal-style-switch" id="i-seal-switch" role="group" aria-hidden="true">
+            <span class="seal-style-label" id="i-seal-label"></span>
+            <button type="button" class="seal-style-btn is-active" data-seal="paper" id="i-seal-paper"></button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="seal-style-btn" data-seal="vellum" id="i-seal-vellum"></button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="seal-style-btn" data-seal="alabaster" id="i-seal-alabaster"></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="masked-whisper" id="i-masked-whisper" role="status"></p>
+
+      <div class="portrait-strip" id="i-portrait-strip"></div>
+
+      <div class="specimen-readout">
+        <span id="i-readout-text"></span>
+        <span class="spectrum-bar">
+          <span id="i-spec-left"></span>
+          <span class="spectrum-ramp" aria-hidden="true"></span>
+          <span id="i-spec-right"></span>
+        </span>
+      </div>
+    </section>
+
+    <footer class="colophon" aria-labelledby="i-colophon-title">
+      <h2 class="colophon-title" id="i-colophon-title"></h2>
+      <div class="colophon-grid">
+        <div>
+          <p id="i-col-illustrative"></p>
+          <p id="i-col-poll-law"></p>
+        </div>
+        <div>
+          <p id="i-col-method"></p>
+        </div>
+        <div>
+          <p id="i-col-archive-note"></p>
+          <div class="colophon-links">
+            <a id="i-col-doc-link" href="../../docs/design-taste-research.md"></a>
+            <a id="i-col-v1-link" href="../index.html"></a>
+          </div>
+        </div>
+      </div>
+      <div class="credits-block">
+        <p class="credits-label" id="i-credits-label"></p>
+        <ul class="credits-list" id="i-credits-list"></ul>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script src="./shared/data-v2.js"></script>
+  <script src="./shared/portraits-v2.js"></script>
+  <script src="./shared/switcher-v2.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var NNBSP = "\u202F";
+
+      var COPY = {
+        fr: {
+          pageTitle: "France 2027 — Bas les masques · Cahier d’éditions",
+          rubrique: "PRÉSIDENTIELLE 2027 · CAHIER D’ÉDITIONS",
+          titleHtml: "France 2027 — <em>Bas les masques</em>",
+          chapo:
+            "Trois écritures éditoriales indépendantes pour une même exigence" + NNBSP + ": rendre lisible le positionnement des candidats et la solidité scientifique de leurs promesses sans jamais ressembler à un tableau de bord technique.",
+          asideNote:
+            "Conçues sur papier ouvert, sans cartes emboîtées ni jargon méthodologique en une, ces trois directions unissent le fond scientifique et la forme journalistique.",
+          manifestoLabel: "Lire la recherche éditoriale & design",
+          sommaireKicker: "SOMMAIRE · TROIS DIRECTIONS CONTRASTÉES",
+          sommaireNote: "Mêmes données, mêmes cinq filtres, trois tempéraments visuels",
+          editions: [
+            {
+              num: "I",
+              href: "./01-le-monde-enquete.html",
+              paper: "#FBF9F5",
+              accent: "#025E8A",
+              title: "L’Enquête",
+              lineage: "Dans l’esprit du Monde, des Décodeurs et de NYT Graphics",
+              desc:
+                "Une grande infographie de une, ancrée sur papier journal chaud. Trois annotations éditoriales guident le regard dès le premier instant, tandis que les cinq filtres s’effacent dans une phrase en ligne discrète.",
+              typeLabel: "Typographie" + NNBSP + ":",
+              typeVal: "Spectral & Libre Franklin",
+              moveLabel: "Geste" + NNBSP + ":",
+              moveVal: "Annotations directes & filtres en phrase",
+              cta: "Ouvrir L’Enquête"
+            },
+            {
+              num: "II",
+              href: "./02-la-revue-monographe.html",
+              paper: "#F7F3EA",
+              accent: "#9B2226",
+              title: "La Revue",
+              lineage: "Dans l’esprit du Grand Continent, de Stripe Press et d’Edward Tufte",
+              desc:
+                "Une double page de revue intellectuelle sur papier coton. À droite, une marge vivante à la Tufte accueille sans surimpression la fiche du candidat survolé, puis se déplie en pièce documentaire au clic.",
+              typeLabel: "Typographie" + NNBSP + ":",
+              typeVal: "Cormorant Garamond & Newsreader",
+              moveLabel: "Geste" + NNBSP + ":",
+              moveVal: "Marge vivante & bascule sur papier vélin",
+              cta: "Ouvrir La Revue"
+            },
+            {
+              num: "III",
+              href: "./03-l-instrument-clarte.html",
+              paper: "#FAFAF8",
+              accent: "#1D4A8A",
+              title: "L’Instrument",
+              lineage: "Dans l’esprit de Dieter Rams, de Bret Victor et d’Apple Deference",
+              desc:
+                "Une clarté moderniste sur albâtre lumineux où le plan cartésien occupe presque tout l’écran. Réticules orthogonaux au survol et rail flottant translucide en pied de carte laissent toute la place aux données.",
+              typeLabel: "Typographie" + NNBSP + ":",
+              typeVal: "Newsreader & Source Sans 3",
+              moveLabel: "Geste" + NNBSP + ":",
+              moveVal: "Plein cadre & rail flottant translucide",
+              cta: "Ouvrir L’Instrument"
+            }
+          ],
+          portraitsKicker: "PORTRAITURE DE PRESSE & EXAMEN À L’AVEUGLE",
+          portraitsTitle: "Douze gravures monochromes, un seul atelier",
+          portraitsDesc:
+            "Pour rompre avec les avatars synthétiques, chaque portrait issu de Wikimedia Commons est unifié en gravure taille-douce et lithographie au fusain sur papier chaud, cerclé d’un anneau minéral calibré sur l’axe économique.",
+          maskBtnIdle: "Essayer le Mode Masqué",
+          maskBtnActive: "Lever le voile — Bas les masques",
+          sealLabel: "Sceau" + NNBSP + ":",
+          sealPaper: "Papier",
+          sealVellum: "Vélin",
+          sealAlabaster: "Albâtre",
+          readoutIdle: "Survolez un médaillon pour inspecter son anneau minéral, ses intentions de vote et sa véracité.",
+          readoutIdleMasked: "Mode Masqué actif — survolez un sceau aveugle (A à L) sans indice d’identité ni de parti.",
+          specLeft: "Interventionnisme",
+          specRight: "Économie de marché",
+          archivedTag: "Archivé",
+          archiveNote:
+            "Ce cahier présente la seconde génération de maquettes éditoriales. Les cinq esquisses initiales restent accessibles dans l’archive pour comparaison.",
+          colDocLink: "Manifeste de goût & recherche éditoriale (docs/design-taste-research.md)",
+          colV1Link: "Consulter l’archive des maquettes v1"
+        },
+        en: {
+          pageTitle: "France 2027 — Masks Off · Editorial Editions",
+          rubrique: "FRANCE 2027 · EDITORIAL EDITIONS",
+          titleHtml: "France 2027 — <em>Masks Off</em>",
+          chapo:
+            "Three distinct editorial voices serving one ambition: making presidential positioning and scientific fact-checking effortlessly legible without ever feeling like a technical dashboard.",
+          asideNote:
+            "Composed directly on open paper — with zero boxed card grids and zero above-the-fold methodology telemetry — these three editions unite scientific rigor with classic French press craft.",
+          manifestoLabel: "Read editorial & taste research",
+          sommaireKicker: "TABLE OF CONTENTS · THREE CONTRASTING DIRECTIONS",
+          sommaireNote: "Identical dataset, all five lenses, three visual temperaments",
+          editions: [
+            {
+              num: "I",
+              href: "./01-le-monde-enquete.html",
+              paper: "#FBF9F5",
+              accent: "#025E8A",
+              title: "L’Enquête",
+              lineage: "In the lineage of Le Monde, Les Décodeurs, and NYT Graphics",
+              desc:
+                "A front-page investigative graphic set on warm newsprint paper. Three calm editorial annotations orient the reader immediately while all five analytical lenses recede into an inline phrase.",
+              typeLabel: "Typography:",
+              typeVal: "Spectral & Libre Franklin",
+              moveLabel: "Signature:",
+              moveVal: "Direct canvas callouts & inline lens prose",
+              cta: "Open L’Enquête"
+            },
+            {
+              num: "II",
+              href: "./02-la-revue-monographe.html",
+              paper: "#F7F3EA",
+              accent: "#9B2226",
+              title: "La Revue",
+              lineage: "In the lineage of Le Grand Continent, Stripe Press, and Edward Tufte",
+              desc:
+                "An open intellectual review spread on uncoated cotton stock. A living Tufte margin displays the hovered candidate specimen without ever covering neighbors, expanding into a documentary exhibit on click.",
+              typeLabel: "Typography:",
+              typeVal: "Cormorant Garamond & Newsreader",
+              moveLabel: "Signature:",
+              moveVal: "Living Tufte sidenote & vellum blind shift",
+              cta: "Open La Revue"
+            },
+            {
+              num: "III",
+              href: "./03-l-instrument-clarte.html",
+              paper: "#FAFAF8",
+              accent: "#1D4A8A",
+              title: "L’Instrument",
+              lineage: "In the lineage of Dieter Rams, Bret Victor, and Apple Deference",
+              desc:
+                "Luminous gallery alabaster where the Cartesian plane commands nearly the entire viewport. Orthogonal hover crosshairs and a quiet frosted bottom rail keep every control subordinate to the map.",
+              typeLabel: "Typography:",
+              typeVal: "Newsreader & Source Sans 3",
+              moveLabel: "Signature:",
+              moveVal: "Full-canvas deference & translucent bottom dock",
+              cta: "Open L’Instrument"
+            }
+          ],
+          portraitsKicker: "EDITORIAL PORTRAITURE & BLIND INSPECTION",
+          portraitsTitle: "Twelve monochrome engravings, one press studio",
+          portraitsDesc:
+            "Replacing flat vector avatars, every verified Wikimedia Commons portrait is engraved into uniform charcoal ink on warm paper and framed by a calibrated mineral-pigment economic ring.",
+          maskBtnIdle: "Preview Masked Mode",
+          maskBtnActive: "Reveal identities — Masks Off",
+          sealLabel: "Seal:",
+          sealPaper: "Paper",
+          sealVellum: "Vellum",
+          sealAlabaster: "Alabaster",
+          readoutIdle: "Hover any medallion to inspect its mineral ring, polling average, and weighted veracity.",
+          readoutIdleMasked: "Masked Mode active — hover any blind guilloché seal (A–L) with zero identity or party cues.",
+          specLeft: "State intervention",
+          specRight: "Free market",
+          archivedTag: "Archived",
+          archiveNote:
+            "This gallery presents the second-generation editorial editions. The original five first-pass prototypes remain archived for comparison.",
+          colDocLink: "Editorial taste & design research (docs/design-taste-research.md)",
+          colV1Link: "Browse archived v1 mockups"
+        }
+      };
+
+      var state = {
+        lang: (window.FE_V2_SWITCHER && window.FE_V2_SWITCHER.getLang()) || "fr",
+        masked: false,
+        sealStyle: "paper",
+        hoveredId: null
+      };
+
+      function getEl(id) {
+        return document.getElementById(id);
+      }
+
+      function renderEditions(t) {
+        var list = getEl("i-editions-list");
+        list.innerHTML = "";
+        t.editions.forEach(function (ed) {
+          var li = document.createElement("li");
+          li.className = "edition-item";
+
+          var a = document.createElement("a");
+          a.className = "edition-link";
+          a.href = ed.href + "?lang=" + state.lang;
+
+          var idxCol = document.createElement("div");
+          idxCol.className = "edition-index";
+          idxCol.innerHTML =
+            '<span class="edition-num">' + ed.num + "</span>" +
+            '<span class="swatch-pair" aria-hidden="true">' +
+              '<span class="swatch-paper" style="background:' + ed.paper + '"></span>' +
+              '<span class="swatch-ink" style="background:' + ed.accent + '"></span>' +
+            "</span>";
+
+          var mainCol = document.createElement("div");
+          var h3 = document.createElement("h3");
+          h3.className = "edition-title";
+          h3.textContent = ed.title;
+          var lin = document.createElement("p");
+          lin.className = "edition-lineage";
+          lin.textContent = ed.lineage;
+          var desc = document.createElement("p");
+          desc.className = "edition-desc";
+          desc.textContent = ed.desc;
+          mainCol.appendChild(h3);
+          mainCol.appendChild(lin);
+          mainCol.appendChild(desc);
+
+          var metaCol = document.createElement("div");
+          metaCol.className = "edition-meta";
+          metaCol.innerHTML =
+            '<div>' +
+              '<p class="edition-spec-line"><strong>' + ed.typeLabel + "</strong> " + ed.typeVal + "</p>" +
+              '<p class="edition-spec-line"><strong>' + ed.moveLabel + "</strong> " + ed.moveVal + "</p>" +
+            "</div>" +
+            '<span class="edition-cta">' + ed.cta + ' <span class="arrow" aria-hidden="true">→</span></span>';
+
+          a.appendChild(idxCol);
+          a.appendChild(mainCol);
+          a.appendChild(metaCol);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      }
+
+      function renderReadout(candidates) {
+        var t = COPY[state.lang];
+        var v2Copy = window.FE_V2_DATA.getCopy(state.lang);
+        var el = getEl("i-readout-text");
+
+        if (!state.hoveredId) {
+          el.textContent = state.masked ? t.readoutIdleMasked : t.readoutIdle;
+          return;
+        }
+        var found = null;
+        for (var i = 0; i < candidates.length; i++) {
+          if (candidates[i].id === state.hoveredId) {
+            found = candidates[i];
+            break;
+          }
+        }
+        if (!found) {
+          el.textContent = state.masked ? t.readoutIdleMasked : t.readoutIdle;
+          return;
+        }
+
+        var sep = " · ";
+        var archSuffix = found.isArchived ? sep + t.archivedTag : "";
+        el.innerHTML =
+          "<strong>" + found.displayName + "</strong>" +
+          " (" + found.displayParty + ")" +
+          sep + v2Copy.veracityShort + NNBSP + ": <strong>" + found.formattedVeracity + "</strong>" +
+          sep + v2Copy.pollingShort + NNBSP + ": <strong>" + found.formattedPolling + "</strong>" +
+          sep + "X" + NNBSP + "= " + found.formattedX + ", Y" + NNBSP + "= " + found.formattedY +
+          archSuffix;
+      }
+
+      function renderPortraits(animateSwap) {
+        var candidates = window.FE_V2_DATA.computeV2Candidates({
+          lang: state.lang,
+          showArchived: true,
+          masked: state.masked
+        });
+        var strip = getEl("i-portrait-strip");
+        var t = COPY[state.lang];
+
+        strip.innerHTML = "";
+        strip.classList.remove("has-hover");
+
+        candidates.forEach(function (c) {
+          var fig = document.createElement("figure");
+          fig.className = "portrait-figure" + (c.isArchived ? " is-archived" : "");
+          fig.setAttribute("tabindex", "0");
+          fig.setAttribute(
+            "aria-label",
+            c.displayName + " — " + c.formattedVeracity + ", " + c.formattedPolling
+          );
+
+          var ring = document.createElement("div");
+          ring.className = "portrait-ring";
+          ring.style.setProperty("--ring-color", state.masked ? "#6E685E" : c.mineralRingColor);
+
+          var img = document.createElement("img");
+          img.alt = c.displayName;
+          img.width = 72;
+          img.height = 72;
+          img.src = state.masked
+            ? window.FE_V2_PORTRAITS.getMaskedDataUri(c.maskedLetter, state.sealStyle)
+            : window.FE_V2_PORTRAITS.getPortraitDataUri(c.id);
+
+          if (animateSwap) {
+            img.classList.add("is-swapping");
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () {
+                img.classList.remove("is-swapping");
+              });
+            });
+          }
+
+          ring.appendChild(img);
+
+          var cap = document.createElement("figcaption");
+          cap.className = "portrait-caption";
+
+          var nm = document.createElement("span");
+          nm.className = "portrait-name";
+          nm.textContent = c.displayShortName;
+
+          var sub = document.createElement("span");
+          sub.className = "portrait-sub";
+          sub.textContent = c.isArchived
+            ? c.formattedPolling + " · " + t.archivedTag
+            : c.formattedPolling + " · " + c.formattedVeracity;
+
+          cap.appendChild(nm);
+          cap.appendChild(sub);
+          fig.appendChild(ring);
+          fig.appendChild(cap);
+
+          function onEnter() {
+            state.hoveredId = c.id;
+            strip.classList.add("has-hover");
+            var all = strip.querySelectorAll(".portrait-figure");
+            for (var k = 0; k < all.length; k++) {
+              all[k].classList.toggle("is-hovered", all[k] === fig);
+            }
+            renderReadout(candidates);
+          }
+
+          function onLeave() {
+            if (state.hoveredId === c.id) {
+              state.hoveredId = null;
+            }
+            strip.classList.remove("has-hover");
+            fig.classList.remove("is-hovered");
+            renderReadout(candidates);
+          }
+
+          fig.addEventListener("pointerenter", onEnter);
+          fig.addEventListener("pointerleave", onLeave);
+          fig.addEventListener("focus", onEnter);
+          fig.addEventListener("blur", onLeave);
+
+          strip.appendChild(fig);
+        });
+
+        renderReadout(candidates);
+      }
+
+      function renderCredits() {
+        var list = getEl("i-credits-list");
+        var credits = (window.FE_V2_PORTRAITS && window.FE_V2_PORTRAITS.credits) || [];
+        var candidates = window.FE_V2_DATA.computeV2Candidates({
+          lang: state.lang,
+          showArchived: true,
+          masked: state.masked
+        });
+        var byId = {};
+        candidates.forEach(function (c) { byId[c.id] = c; });
+
+        list.innerHTML = "";
+        credits.forEach(function (cr) {
+          var li = document.createElement("li");
+          var cand = byId[cr.candidateId];
+          var label = state.masked && cand ? cand.displayName : cr.name;
+          if (state.masked) {
+            li.textContent = label + " — " + cr.license;
+          } else {
+            var a = document.createElement("a");
+            a.href = cr.sourceUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = label;
+            li.appendChild(a);
+            li.appendChild(document.createTextNode(" (" + cr.author + ", " + cr.license + ")"));
+          }
+          list.appendChild(li);
+        });
+      }
+
+      function renderAll(animateSwap) {
+        var t = COPY[state.lang];
+        var v2 = window.FE_V2_DATA.getCopy(state.lang);
+
+        document.documentElement.lang = state.lang;
+        document.title = t.pageTitle;
+        document.body.classList.toggle("is-masked", state.masked);
+
+        getEl("i-rubrique").textContent = t.rubrique;
+        getEl("i-title").innerHTML = t.titleHtml;
+        getEl("i-chapo").textContent = t.chapo;
+        getEl("i-aside-note").textContent = t.asideNote;
+        getEl("i-manifesto-label").textContent = t.manifestoLabel;
+
+        getEl("i-sommaire-kicker").textContent = t.sommaireKicker;
+        getEl("i-sommaire-note").textContent = t.sommaireNote;
+        renderEditions(t);
+
+        getEl("i-portraits-kicker").textContent = t.portraitsKicker;
+        getEl("i-portraits-title").textContent = t.portraitsTitle;
+        getEl("i-portraits-desc").textContent = t.portraitsDesc;
+
+        var maskBtn = getEl("i-mask-btn");
+        maskBtn.textContent = state.masked ? t.maskBtnActive : t.maskBtnIdle;
+        maskBtn.setAttribute("aria-pressed", state.masked ? "true" : "false");
+
+        var sealSwitch = getEl("i-seal-switch");
+        sealSwitch.setAttribute("aria-hidden", state.masked ? "false" : "true");
+        getEl("i-seal-label").textContent = t.sealLabel;
+        getEl("i-seal-paper").textContent = t.sealPaper;
+        getEl("i-seal-vellum").textContent = t.sealVellum;
+        getEl("i-seal-alabaster").textContent = t.sealAlabaster;
+
+        var sealBtns = sealSwitch.querySelectorAll(".seal-style-btn");
+        for (var i = 0; i < sealBtns.length; i++) {
+          sealBtns[i].classList.toggle("is-active", sealBtns[i].getAttribute("data-seal") === state.sealStyle);
+        }
+
+        getEl("i-masked-whisper").textContent = v2.maskActiveNote;
+        getEl("i-spec-left").textContent = t.specLeft;
+        getEl("i-spec-right").textContent = t.specRight;
+
+        getEl("i-colophon-title").textContent = v2.colophonTitle;
+        getEl("i-col-illustrative").textContent = v2.colophonIllustrative;
+        getEl("i-col-poll-law").textContent = v2.colophonPollLaw;
+        getEl("i-col-method").textContent = v2.colophonMethod;
+        getEl("i-col-archive-note").textContent = t.archiveNote;
+        getEl("i-col-doc-link").textContent = t.colDocLink;
+        var v1Link = getEl("i-col-v1-link");
+        v1Link.textContent = t.colV1Link;
+        v1Link.href = "../index.html?lang=" + state.lang;
+        getEl("i-credits-label").textContent = v2.colophonCreditsLabel;
+
+        renderPortraits(animateSwap);
+        renderCredits();
+      }
+
+      getEl("i-mask-btn").addEventListener("click", function () {
+        state.masked = !state.masked;
+        renderAll(true);
+      });
+
+      var sealButtons = document.querySelectorAll(".seal-style-btn");
+      for (var i = 0; i < sealButtons.length; i++) {
+        sealButtons[i].addEventListener("click", function () {
+          var next = this.getAttribute("data-seal");
+          if (next && next !== state.sealStyle) {
+            state.sealStyle = next;
+            renderAll(true);
+          }
+        });
+      }
+
+      window.addEventListener("fe:langchange", function (e) {
+        var next = e && e.detail && e.detail.lang;
+        if (next === "fr" || next === "en") {
+          state.lang = next;
+          renderAll(false);
+        }
+      });
+
+      renderAll(false);
+    })();
+  </script>
+</body>
+</html>
