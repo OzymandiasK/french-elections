@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "french-elections"
+version = "0.1.0"
+description = "Data ingestion, blinded adversarial verification, and self-audit pipeline for France 2027 — Bas les masques."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10",
+    "httpx>=0.28",
+    "polars>=1.20",
+    "pyarrow>=19.0",
+    "pillow>=11.0",
+    "numpy>=2.1",
+    "yt-dlp>=2025.1",
+    "typer>=0.15",
+    "rich>=13.9",
+]
+
+[project.scripts]
+fe-pipeline = "french_elections.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "ruff>=0.9",
+    "respx>=0.22",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/french_elections"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
