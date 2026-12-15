@@ -17,11 +17,12 @@ This document records the construction, provenance audit, symmetry balance, and 
 | Total verifiable claims (`ClaimType` 1–3, `0` normative) | 32 | **32** (`12` empirical, `10` causal, `10` fiscal/legal) | PASS |
 | Active polling contenders covered ([`candidates_2027_seed.json`](../data/raw/candidates_2027_seed.json)) | 8 (left-to-right) | **8** (`4` claims each; per-candidate symmetry = `1.0000`) | PASS |
 | Core `PolicyDomain` coverage (`D11`) | All 8 domains | **8** (`4` claims each; per-domain symmetry = `1.0000`) | PASS |
-| Verbatim substring match in live fetched HTML | 32 / 32 | **32 / 32** (100.0%) | PASS |
+| Verbatim substring match in live fetched HTML (word-for-word, NNBSP/guillemet-normalized) | 32 / 32 | **32 / 32** (100.0%) | PASS |
 | Live URL HTTP `200 OK` check (`2026-12-15`) | 100% | **30 / 30** unique URLs covering **32 / 32** claims (100.0%) | PASS |
 | `assert_no_identity_leak()` on all `BlindProposition`s | 0 leaks | **32 / 32 passed** (`0` leaks, incl. extra slogan lexicon) | PASS |
 | Full serialized `BlindBatchEnvelope` JSON leak scan | 0 leaks | **`0` leaked tokens** | PASS |
-| `check_french_typography()` on all `neutral_proposition.fr` | 0 issues | **32 / 32 clean** (`0` micro-typography issues) | PASS |
+| `check_french_typography()` on all `neutral_proposition.fr` & `verbatim_quote_fr` | 0 issues | **64 / 64 FR fields clean** (`0` micro-typography issues) | PASS |
+| `fe-pipeline validate-all` full corpus gate | Exit 0 | **Exit 0** (`9 passed, 0 warnings, 0 failed`) | PASS |
 | `fe-pipeline blind prepare` CLI end-to-end smoke test | Exit 0 | **Exit 0** (`32` blinded propositions, `0o600` vault, SHA-256) | PASS |
 | JSON syntax validation (`python3 -m json.tool`) | Valid JSON | **Valid JSON** | PASS |
 
@@ -168,12 +169,14 @@ All programmatic checks were executed inside [`pipeline/`](../pipeline/) via `uv
    - Executed `create_blind_batch(..., batch_id="phase1-seed-batch-001", shuffle_seed=2027)` into an isolated temporary directory.
    - Verified `32` candidate-masked `BlindProposition` entries, private vault permissions `0o600`, deterministic SHA-256 checksum, and ran `find_identity_leaks()` over the **entire serialized `BlindBatchEnvelope` JSON string**: **`0` leaked tokens (`[]`)**.
 3. **French Micro-Typography Gate (`check_french_typography`):**
-   - Scanned all **32 / 32** `neutral_proposition.fr` strings for Imprimerie nationale narrow no-break spaces (`\u202F`) before `:`, `;`, `!`, `?`, `%`, French guillemets (`«\u202F…\u202F»`), thousands grouping, and French decimal commas.
-   - Result: **32 / 32 clean, `0` issues**.
+   - Scanned all **32 / 32** `neutral_proposition.fr` **and** **32 / 32** `verbatim_quote_fr` strings (`64 / 64` French fields total) for Imprimerie nationale narrow no-break spaces (`\u202F`) before `:`, `;`, `!`, `?`, `%`, French guillemets (`«\u202F…\u202F»`), thousands grouping, and French decimal commas (`verbatim_quote_fr` preserves verbatim wording and numbers identically to the live source while applying `format_french_typography()` punctuation/guillemet spacing to match `ingestion/manifestos.py:ingest_raw_claim()`).
+   - Result: **64 / 64 clean, `0` issues** (strict `fe-pipeline validate-all` French Micro-Typography gate PASS).
 4. **Schema Validation (`Claim` & `BlindProposition`):**
    - All 32 records validate cleanly against strict Pydantic v2 models (`extra="forbid"`), verified `SlugStr` candidate IDs present in [`candidates_2027_seed.json`](../data/raw/candidates_2027_seed.json), valid `PolicyDomain` / `ClaimSourceType` / `ClaimType` enums, and 2025–2026 ISO dates.
-5. **CLI & JSON Gate (`fe-pipeline blind prepare` + `python3 -m json.tool`):**
+5. **CLI, `validate-all` & JSON Gate (`fe-pipeline` + `pytest` + `json.tool`):**
    - `python3 -m json.tool data/raw/initial_claims_seed.json > /dev/null` → **exit 0**.
+   - `uv run fe-pipeline validate-all` → **exit 0** (`9 passed, 0 warnings, 0 failed, 0 skipped`).
+   - `uv run pytest tests/test_cli.py -k test_validate_all_real_data_tree_passes` → **PASSED**.
    - `uv run fe-pipeline blind prepare ../data/raw/initial_claims_seed.json --batch-id phase1-seed-001 --out-envelope ... --vault ... --shuffle-seed 2027 --prompts-dir ...` → **exit 0**, emitting `32` blinded propositions (`0` identity leaks), `0o600` private vault, and ready-to-paste Steelman & Critique prompts.
 
 ---
