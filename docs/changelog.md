@@ -4,6 +4,33 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [0.5.0] — 2026-12-15
+
+### Consolidated — Phase 1 Pipeline, Live-Verified 2027 Seed Corpus & Baked *L’Enquête* Portraits
+Merged the completed parallel Phase 1 engineering track (full module and commit breakdown preserved in [`docs/phase1-changelog.md`](./phase1-changelog.md)) with the locked Phase 0 *L’Enquête* visual system and prepared the Phase 1 → Phase 2 bridge:
+
+- **Python Data-Engineering & Blinded Verification Pipeline (`pipeline/`):**
+  - Implemented the complete local `uv` / Python `>= 3.12` package (`french_elections`) across 9 domain areas: strict Pydantic v2 contracts & *Imprimerie nationale* French micro-typography linter (`config.py`, `schemas.py`, `typography.py`), parameterized monochrome printmaking & Guilloché seal engine (`portraits.py`), Loi du 19 juillet 1977 poll validator & recency-weighted aggregator (`polls.py`), 4-tier programmatic Citation Gate with Crossref/OpenAlex/HAL/Wayback support (`citations.py`), candidate-masked Gemini × Claude stage-handoff & veracity engine (`blinding.py`, `veracity.py`), 2D compass/quiz math & epistemic self-audit suite including Krippendorff's $\alpha$ (`compass_math.py`, `audits.py`), deterministic JSON/CSV/Snappy Parquet/BibTeX/APA 7th open-data exporters (`exports.py`), parliamentary/YouTube `yt-dlp`/manifesto ingestion connectors (`ingestion/`), and unified Typer + Rich `fe-pipeline` CLI (`cli.py`).
+  - **Verification:** `414 / 414` deterministic offline unit & CLI tests passing (`0` warnings), `ruff check src tests` clean, and `fe-pipeline validate-all` passing `9 / 9` integrity gates (`0` warnings, `0` FR micro-typography issues across all `11` seed/raw/calibration JSON files).
+- **Live-Verified 2027 Seed Corpus (`data/`):**
+  - **Polls & Candidate Roster:** `74` Loi 1977 first-round hypotheses (`22` waves, `8` certified institutes, `28/28` primary URLs HTTP 200) and `26` polled contenders (`data/raw/polls_2027_seed.json`, `data/raw/candidates_2027_seed.json`), materialized as of `2026-12-15` in `data/processed/polls.json` and `data/processed/candidates_polling.json` (`12` active declared D05 qualifiers; `tondelier`, `ruffin`, `bouamrane` marked `withdrawn`).
+  - **Source Registry, Parliamentary IDs & YouTube Roster:** `21` live-probed open-data/parliamentary APIs (`data/raw/source_registry.json`), `16` balanced French YouTube channels + `5` `yt-dlp`-verified smoke-test videos (`data/raw/youtube_channel_roster.json`), and `27/27` contenders mapped across Wikidata, Assemblée nationale, Sénat, European Parliament, and Wikimedia Commons (`data/raw/parliamentary_ids.json`, `data/raw/portrait_sources.json`).
+  - **Epistemology, Psychometrics & CHES-Calibrated Stances:** `28` calibration benchmark claims (`84` live-verified citations), `12` flagship Tier 1–3 topic briefs (`80` citations), `40` zero-sum candidate-blind quiz items (`15` Core-15 + `25` Deepen Precision, exact `sum(x)=0.0`, `sum(y)=0.0`, `0` identity leaks), and `180` Core-15 stance slots across `12` active contenders (`162` cited across `145` live HTTP 200 URLs; CHES cross-validation Pearson $r = 0.9592$ on Economic $X$ and $r = 0.9582$ on GAL–TAN $Y$).
+  - **Symmetric 8×4 Initial Campaign Claims & Blinded Batch 001:** `32` real verbatim 2025–2026 claims (`8` contenders × `4`, `4` × `8` core domains; `30/30` live HTTP 200 URLs) in `data/raw/initial_claims_seed.json`, primed into candidate-masked `batch-2026-12-15-001` (`data/blind/batch_001_envelope.json`, `0` identity leaks, private `0600` `relink_vault.json` gitignored).
+- **Baked Production *L’Enquête* Portraits & Engraved Guilloché Blind Seals (`data/portraits/`):**
+  - Rendered all **27** production `220×220` monochrome copperplate-lithograph WebP plates (`--preset enquete`: `#161D24` charcoal-slate ink on `#FBF9F5` archival paper, circular headroom visually QA'd across all 27 contenders) into [`data/portraits/plates/`](../data/portraits/plates/) via local gitignored cache (`data/cache/portraits/`).
+  - Generated **26** Engraved Archival Guilloché Blind Seals (`A`–`Z`, `#F2EEE6` vellum ground + `#025E8A` institutional blue cardinal ticks) in [`data/portraits/seals/`](../data/portraits/seals/) for *Mode Masqué* (`D39`).
+  - Wrote deterministic attribution & SHA-256 registry in [`data/portraits/manifest.json`](../data/portraits/manifest.json) covering all 27 Wikimedia Commons credits (`3` CC0, `7` CC BY, `15` CC BY-SA, `2` EP editorial reuse).
+- **Zero-Leak Claude Max Master Prompt (Local Handoff):**
+  - Prepared local unstaged handoff prompt `data/blind/prompts/claude_max_batch_001_master_prompt.md` embedding all 32 candidate-masked propositions from `batch_001_envelope.json`, strict Pydantic v2 output contract for `data/blind/claude_batch_001_scores.json`, and a Stage 0–4 maximum-parallel subagent orchestration plan (`0` identity leaks verified via `find_identity_leaks`).
+- **Documentation Sync:** Updated [`README.md`](../README.md), [`docs/architecture.md`](./architecture.md), [`data/README.md`](../data/README.md), and `docs/changelog.md` to reflect Phase 0 Completed, Phase 1 Built & Verified (awaiting final Gemini × Claude blind batch reconciliation), and Phase 2 (`web/`) Active in the locked *L’Enquête* visual system.
+
+### Active Next Steps (Phase 1 Finalization & Phase 2 `web/`)
+- Complete local Gemini × Claude blinded scoring on `batch-2026-12-15-001`, run live `CitationGate` verification & Stage 4 cross-model reconciliation, execute Stage 5 `fe-pipeline blind relink`, and publish the first open-data export bundle (`data/exports/v0.1.0`).
+- Build the bilingual FR/EN Next.js App Router web application (`web/`) implementing the locked *L’Enquête* design system (`mockups/v2/01-le-monde-enquete.html`) and 12 Anti-Slop Design Laws hydrated directly from the validated `data/` corpus and `data/portraits/`.
+
+---
+
 ## [0.4.0] — 2026-12-15
 
 ### Locked — Phase 0 Completed & Visual Identity Finalized (`D19`, `D35`)

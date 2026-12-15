@@ -42,35 +42,62 @@ An open-methodology, bilingual (FR/EN) scientific fact-checking platform and pol
 
 ```text
 french-elections/
-├── README.md                        # Project overview & Phase-0 preview quickstart
+├── README.md                        # Project overview, pipeline & mockup quickstart
 ├── docs/
 │   ├── decisions.md                 # Full 39-point Design & Architecture Decision Log
 │   ├── design-taste-research.md     # Anti-slop design research, French press craft & 12 v2 Laws
 │   ├── methodology.md               # Scientific epistemology, rubrics, polling & quiz math
 │   ├── architecture.md              # System, Python pipeline, Next.js & GCP europe-west9 design
-│   └── changelog.md                 # Running progress & release log
-├── mockups/                         # Phase 0: live interactive HTML/CSS/JS visual prototypes
+│   ├── changelog.md                 # Consolidated running progress & release log
+│   ├── phase1-changelog.md          # Detailed Phase 1 module, dataset & commit summary
+│   ├── phase1-pipeline.md           # Phase 1 CLI, module map & execution guide
+│   ├── phase1-polls-sources.md      # Certified 2027 poll waves & Loi 1977 provenance
+│   ├── phase1-source-registry.md    # Live-verified APIs, parliamentary IDs, portraits & YouTube
+│   ├── phase1-epistemology-design.md# Calibration benchmark, 12 topic briefs & 40-item quiz bank
+│   ├── phase1-stances-calibration.md# Core-15 candidate stances & CHES cross-validation
+│   └── phase1-initial-claims.md     # Symmetric 8×4 verbatim 2025–2026 campaign claim seed
+├── mockups/                         # Phase 0 (Completed): locked L’Enquête visual reference
 │   ├── README.md                    # v2 & v1 mockup guide, shared JS contract & portrait credits
 │   ├── v2/                          # Phase 0 v2: locked flagship, retained reserve & Sommaire
 │   │   ├── index.html               # Open-paper Sommaire & live copperplate / Mode Masqué gallery
-│   │   ├── 01-le-monde-enquete.html # Edition I: L’Enquête [Selected Flagship] (Le Monde × NYT × FT)
+│   │   ├── 01-le-monde-enquete.html # Edition I: L’Enquête [Locked Flagship] (Le Monde × NYT × FT)
 │   │   ├── 02-la-revue-monographe.html # Edition II: La Revue (Le Grand Continent × Stripe Press × Tufte)
 │   │   ├── 03-l-instrument-clarte.html # Edition III: L’Instrument [Retained Reserve] (Apple × Rams × Victor)
 │   │   └── shared/                  # v2 layer (data-v2.js, portraits-v2.js, switcher-v2.js)
-│   ├── shared/                      # Core pure dataset & calculation engine (data.js, engine.js) + v1 legacy helpers
+│   ├── shared/                      # Core pure dataset & calculation engine (data.js, engine.js)
 │   ├── index.html                   # Phase 0 v1 archive launcher
 │   └── 01..05-*.html                # Phase 0 v1 initial 5-direction archive (superseded by mockups/v2/)
-├── pipeline/                        # Phase 1 (Planned): Python (uv + Pydantic v2) ingestion & blinding
-├── data/                            # Phase 1 (Planned): Git-versioned validated JSON/Parquet corpus
-├── web/                             # Phase 2 (Planned): Bilingual Next.js (App Router) + Tailwind + D3/SVG
+├── pipeline/                        # Phase 1 (Built & Verified): Python uv + Pydantic v2 pipeline
+│   ├── README.md                    # Pipeline installation, CLI & test reference
+│   ├── src/french_elections/        # Schemas, polls, citations, blinding, math, audits, exports, portraits, CLI
+│   └── tests/                       # 414 deterministic offline unit & CLI tests
+├── data/                            # Phase 1 (Verified Corpus + Baked Portraits)
+│   ├── README.md                    # Corpus schemas, provenance & zero-hallucination rules
+│   ├── raw/                         # Live-verified polls, candidates, IDs, sources, portraits & 32 claims
+│   ├── calibration/                 # 28 fixed gold-standard calibration claims + L/R counterfactual frames
+│   ├── seeds/                       # 12 flagship topic briefs, 40 blind quiz items & 180 Core-15 stances
+│   ├── processed/                   # Materialized Loi 1977 polls & recency-weighted polling snapshot
+│   └── portraits/                   # Baked enquete assets: 27 WebP plates, 26 Guilloché seals & manifest.json
+├── web/                             # Phase 2 (Active): Bilingual FR/EN Next.js App Router (L’Enquête)
 └── infra/                           # Phase 3 (Planned): GCP europe-west9 Cloud Run + Firestore IaC
 ```
 
 ---
 
-## Quickstart: Preview Locked Visual System (`mockups/v2/`)
+## Quickstart: Validate Phase 1 Pipeline & Preview Locked Visual System
 
-**Visual Identity Locked (`D35`):** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`) is the selected flagship design system for Phase 2; **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`) is preserved in `mockups/v2/` as a retained reserve reference. All Phase-0 prototypes require zero build step and zero external image fetches (all 12 engraved monochrome portraits are embedded as self-contained WebP data URIs), working identically over `file://` or a local HTTP server:
+### Python Data & Epistemology Pipeline (`pipeline/`)
+
+```bash
+cd pipeline
+uv run fe-pipeline validate-all    # 9/9 cross-file corpus, Loi 1977, citation & FR typography gates
+uv run pytest -q                   # 414 deterministic offline unit & CLI tests
+uv run ruff check src tests        # Lint verification
+```
+
+### Locked Phase-0 Visual Reference (`mockups/v2/`)
+
+**Visual Identity Locked (`D35`):** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`) is the locked flagship design system for Phase 2; **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`) is preserved in `mockups/v2/` as a retained reserve reference. All Phase-0 prototypes require zero build step and zero external image fetches (all 12 illustrative engraved monochrome portraits are embedded as self-contained WebP data URIs), working identically over `file://` or a local HTTP server:
 
 ```bash
 # Option A: Open the locked flagship (L’Enquête) or the v2 Sommaire directly (macOS)
@@ -88,10 +115,10 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 
 ## Phased Delivery Roadmap
 
-- **Phase 0 (Completed — Visual Identity Locked):** Foundational documentation + primary-source anti-slop & French editorial craft research ([`docs/design-taste-research.md`](docs/design-taste-research.md)) + 3 verified Phase-0 v2 prototypes (`mockups/v2/`) with 12 Wikimedia Commons monochrome copperplate-lithograph portraits & Engraved Archival Guilloché Blind Seals. **Locked Flagship:** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`); **Retained Reserve:** **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`), with all v2 editions and the v1 archive preserved intact.
-- **Phase 1 (Next Up / Active):** Python data-engineering & blinded verification pipeline (`pipeline/`), real 2027 poll ingestion, candidate qualification (`≥ 2%` in ≥ 3 waves across ≥ 2 certified institutes), automated monochrome copperplate-lithograph press portrait pipeline, and initial symmetric verified claim corpus.
-- **Phase 2:** Full bilingual (FR/EN) Next.js web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Compass, Topics/Briefs, Compare, Adaptive Quiz + Results, Methodology & Open Data).
-- **Phase 3:** GCP `europe-west9` (Paris) serverless deployment (Cloud Run + Firestore + Cloud Storage + optional native GCP rate limiting / reCAPTCHA Enterprise) and end-to-end verification.
+- **Phase 0 (Completed — Visual Identity Locked):** Foundational documentation + primary-source anti-slop & French editorial craft research ([`docs/design-taste-research.md`](docs/design-taste-research.md)) + 3 verified Phase-0 v2 prototypes (`mockups/v2/`). **Locked Flagship:** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`); **Retained Reserve:** **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`), with all v2 editions and the v1 archive preserved intact.
+- **Phase 1 (Built & Verified — Awaiting Final Blind Batch Reconciliation):** Complete Python `pipeline/` (`414` passing tests, `9/9` `fe-pipeline validate-all` gates, `ruff` clean), live-verified 2027 poll waves (`74` hypotheses across `8` certified institutes) & `26` candidate roster, `27` baked `enquete` copperplate-lithograph portrait plates + `26` Guilloché blind seals (`data/portraits/`), `28` calibration claims, `12` flagship Tier 1–3 topic briefs, `40` zero-sum blind quiz items, CHES-calibrated Core-15 stances ($r \approx 0.96$), and `32` symmetric verbatim claims primed for Gemini × Claude blinded reconciliation.
+- **Phase 2 (Active — *L’Enquête* Web Application):** Full bilingual (FR/EN) Next.js App Router web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Compass, Topics/Briefs, Candidate Dossiers + Comparator, Adaptive Quiz + Results + Share Card, Methodology & Open Data), hydrated directly from the validated `data/` corpus and baked `data/portraits/`.
+- **Phase 3 (Planned):** GCP `europe-west9` (Paris) serverless deployment (Cloud Run + Firestore + Cloud Storage + optional native GCP rate limiting / reCAPTCHA Enterprise) and end-to-end verification.
 
 ---
 
@@ -102,4 +129,7 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 - [Scientific Methodology (`docs/methodology.md`)](docs/methodology.md)
 - [Technical & GCP Architecture (`docs/architecture.md`)](docs/architecture.md)
 - [Phase-0 Visual Mockups Guide (`mockups/README.md`)](mockups/README.md)
-- [Changelog (`docs/changelog.md`)](docs/changelog.md)
+- [Phase-1 Python Pipeline Guide (`pipeline/README.md` & `docs/phase1-pipeline.md`)](pipeline/README.md)
+- [Data Corpus & Provenance Guide (`data/README.md`)](data/README.md)
+- [Phase-1 Release Summary (`docs/phase1-changelog.md`)](docs/phase1-changelog.md)
+- [Consolidated Changelog (`docs/changelog.md`)](docs/changelog.md)

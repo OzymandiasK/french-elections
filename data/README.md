@@ -20,19 +20,24 @@ data/
 │   ├── parliamentary_ids.json       # 27 contenders mapped to AN, Sénat, EP MEP & Wikidata IDs
 │   ├── portrait_sources.json        # 27 Wikimedia Commons portrait sources with CC/EP licenses
 │   ├── youtube_channel_roster.json  # 16 balanced French broadcast/interview channels + 5 test videos
-│   └── source_registry.json         # 21 live-verified academic, institutional & parliamentary APIs
+│   ├── source_registry.json         # 21 live-verified academic, institutional & parliamentary APIs
+│   └── initial_claims_seed.json     # 32 symmetric verbatim 2025–2026 campaign claims (8×4)
 ├── calibration/                     # Fixed scientific self-audit benchmarks (committed)
 │   └── benchmark_claims.json        # 28 canonical verifiable claims + L/R counterfactual frames
 ├── seeds/                           # Structured bilingual editorial & psychometric seeds (committed)
 │   ├── topic_briefs_seed.json       # 12 flagship 2027 evidence briefs (Tier 1–3 citations only)
-│   └── quiz_items_seed.json         # 40 blind quiz items (15 Core-15 + 25 Deepen Precision pool)
+│   ├── quiz_items_seed.json         # 40 blind quiz items (15 Core-15 + 25 Deepen Precision pool)
+│   └── candidate_stances_seed.json  # 180 Core-15 candidate stance slots (12 contenders, CHES-calibrated)
 ├── processed/                       # Deterministic CLI outputs (generated via `fe-pipeline`)
 │   ├── polls.json                   # Versioned ExportEnvelope of validated Poll records
 │   └── candidates_polling.json      # As-of recency-weighted polling & D05 eligibility snapshots
 ├── exports/                         # Versioned open-data bundles (`fe-pipeline export bundle`)
 │   └── <release-tag>/               # JSON, CSV, Parquet, BibTeX, APA 7th, AuditReport, manifest.json
-├── portraits/                       # Rendered guilloché blind seals & plates (post-Phase 0 lock)
-├── blind/                           # LOCAL ONLY (gitignored): stage envelopes & 0600 relink vaults
+├── portraits/                       # Baked L’Enquête editorial assets (committed; D19, D39)
+│   ├── manifest.json                # Deterministic SHA-256 & Wikimedia attribution manifest (27 credits)
+│   ├── plates/                      # 27 monochrome copperplate-lithograph WebP plates (220×220)
+│   └── seals/                       # 26 Engraved Archival Guilloché Blind Seals (seal_a.svg–seal_z.svg)
+├── blind/                           # Stage-3 envelopes/prompts; relink_vault.json (0600) & scores LOCAL ONLY
 └── cache/                           # LOCAL ONLY (gitignored): Wikimedia/API/caption download caches
 ```
 
@@ -54,6 +59,7 @@ All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections
 | [`raw/portrait_sources.json`](./raw/portrait_sources.json) | 27 portraits | Cleared Wikimedia Commons attribution records (`D19`): `candidate_id`, `name`, `commons_file`, `source_url`, `direct_image_url`, `author`, `license` (`CC0`, `CC BY`, `CC BY-SA`, or `European Parliament (editorial reuse)`), `license_url`, `width_px`, `height_px`, `mime_type`, `photo_date`. | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
 | [`raw/youtube_channel_roster.json`](./raw/youtube_channel_roster.json) | 16 channels + 5 videos | Balanced 6-bucket French media roster (`D37`): `channels[]` (`id`, `name`, `handle`, `channel_id`, `channel_url`, `category`, `political_balance_bucket`, `caption_availability_note`) and `smoke_test_videos[]`. Explicitly guards against the `@CNEWS` handle collision trap (French CNEWS is `@CNEWSofficiel`). | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
 | [`raw/source_registry.json`](./raw/source_registry.json) | 21 APIs | Live-probed endpoints, authentication models, rate limits, licenses, and sample queries for `citation_gate_apis` (15: OpenAlex, Crossref, HAL, Semantic Scholar, INSEE, Eurostat, Cour des comptes, Vie-publique, IPP, CAE, RTE, OFCE, ADEME, IPCC, Wayback) and `parliamentary_open_data` (6: Assemblée nationale, Datan, NosParlementaires, Sénat, EP API v2, HowTheyVote.eu). | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
+| [`raw/initial_claims_seed.json`](./raw/initial_claims_seed.json) | 32 claims | Symmetric 2025–2026 campaign seed batch (`8` contenders × `4` claims; `4` claims × `8` core domains; `30/30` live HTTP 200 URLs; `32/32` verbatim substring verified) containing candidate attribution, bilingual verbatim quotes, and candidate-masked `neutral_proposition` pairs ready for blinded verification. | [`docs/phase1-initial-claims.md`](../docs/phase1-initial-claims.md) |
 
 ### 2.2 `data/calibration/` — Scientific Calibration & Counterfactual Benchmark
 
@@ -67,6 +73,7 @@ All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections
 |---|---:|---|---|
 | [`seeds/topic_briefs_seed.json`](./seeds/topic_briefs_seed.json) | 12 briefs (80 citations) | Flagship 2027 evidence briefs (`D26`) across all 8 core domains: `id`, `slug` (`SlugStr`), `domain`, bilingual `title`, `scientific_question`, `consensus_summary`, quantified `empirical_range` (`low`, `high`, `central_estimate`, `unit`, `consensus_strength`), 2–3 structured `schools_of_thought[]` referencing verified `citation_ids`, and strictly Tier 1–3 `citations[]`. | [`docs/phase1-epistemology-design.md`](../docs/phase1-epistemology-design.md) |
 | [`seeds/quiz_items_seed.json`](./seeds/quiz_items_seed.json) | 40 items (`15` core + `25` deepen) | Strictly candidate-blind bilingual psychometric propositions (`D20`, `D27`–`D29`): `id`, `tier` (`core_15` \| `deepen_pool`), `domain` (5 per domain), bilingual `statement`, `axis_weights` (`x`, `y` in `[-1, 1]`), `polarity` (`+1` \| `-1`), `ches_dimension`, `marpor_codes`, `linked_topic_brief_id`, and bilingual `scientific_context`. Exact zero-sum balance: `sum(x) = 0.0` and `sum(y) = 0.0` in both `core_15` and `deepen_pool`, with zero identity leaks. | [`docs/phase1-epistemology-design.md`](../docs/phase1-epistemology-design.md) |
+| [`seeds/candidate_stances_seed.json`](./seeds/candidate_stances_seed.json) | 180 slots (`12` × `15`) | Cited Core-15 policy stances across all `12` active declared 2027 contenders: `162` non-null stances backed by `145` unique live HTTP 200 primary URLs (`283` refs) + `18` honest `null` entries (`riner`: 11). Cross-validated against CHES 2024/2019 (`n=9`): Economic `X` Pearson `r = 0.9592`, GAL–TAN `Y` Pearson `r = 0.9582`. | [`docs/phase1-stances-calibration.md`](../docs/phase1-stances-calibration.md) |
 
 ### 2.4 `data/processed/` & `data/exports/` — Generated Pipeline Artifacts
 
@@ -80,6 +87,16 @@ All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections
   - `citations_apa.txt` (deduplicated APA 7th edition bibliography).
   - `audit_report.json` (when supplied via `--audit-report`).
   - `manifest.json` (`ExportManifest` recording exact byte sizes, record counts, and 64-char SHA-256 checksums for every artifact; verified automatically via `verify_bundle_manifest()`).
+
+### 2.5 `data/portraits/` — Baked *L’Enquête* Editorial Portraits & Guilloché Blind Seals
+
+Rendered under the locked Phase 0 v2 **Edition I — *L’Enquête*** palette (`#FBF9F5` archival broadsheet paper, `#F2EEE6` recessed vellum, `#161D24` charcoal-slate ink, `#025E8A` institutional blue accent) from [`raw/portrait_sources.json`](./raw/portrait_sources.json) using local gitignored cache `data/cache/portraits/` (`D19`, `D39`):
+
+| Asset Group | Location | Count | Format & Specification |
+|---|---|---:|---|
+| **Monochrome Portrait Plates** | [`portraits/plates/`](./portraits/plates/) | 27 | `220×220` WebP (`quality=88`), `enquete` preset, 45° copperplate engraving with shadow crosshatch, Rec. 709 chiaroscuro normalization, strictly bounded duotone `#161D24` on `#FBF9F5`, circular-headroom QA'd across all 27 contenders (`<candidate_id>.webp`). |
+| **Guilloché Blind Seals** | [`portraits/seals/`](./portraits/seals/) | 26 | `120×120` pure SVG (`seal_a.svg`–`seal_z.svg`) for *Mode Masqué* (`D39`) and zero-photo fallback: concentric archival hairlines, 24-lobe sinusoidal rosette, `#F2EEE6` vellum ground, `#025E8A` cardinal ticks, serif blind letters `A`–`Z`, zero candidate metadata. |
+| **Attribution & Checksum Manifest** | [`portraits/manifest.json`](./portraits/manifest.json) | 27 credits | Sorted deterministic registry (`schema_version: "1.0"`, `portrait_mode: "engraved-photo"`, `preset: "enquete"`) recording `candidate_id`, `name`, `author`, `license` (`3` CC0, `7` CC BY, `15` CC BY-SA, `2` EP editorial reuse), `license_url`, `source_url`, `asset_path`, `sha256`, `width`, and `height`. |
 
 ---
 
