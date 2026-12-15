@@ -1,0 +1,682 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "project": "France 2027 — Bas les masques (french-elections)",
+    "dataset": "Initial Symmetric Stage-1 Campaign Claims Seed Batch (8x4)",
+    "as_of_date": "2026-12-15",
+    "methodology_refs": [
+      "D06",
+      "D11",
+      "D12",
+      "D15",
+      "D16"
+    ],
+    "total_claims": 32,
+    "candidates_covered": [
+      "melenchon",
+      "roussel",
+      "glucksmann",
+      "attal",
+      "philippe",
+      "lisnard",
+      "retailleau",
+      "lepen"
+    ],
+    "domains_covered": [
+      "economy_tax",
+      "budget_debt",
+      "energy_climate",
+      "immigration",
+      "security_justice",
+      "education",
+      "health",
+      "europe_foreign"
+    ],
+    "claims_per_candidate": 4,
+    "claims_per_domain": 4,
+    "blinding_ready": true,
+    "notes": "Symmetric 8x4 anti-cherry-picking initial Stage-1 batch spanning the top 8 active polling contenders from radical left to far right across all 8 core policy domains (4 distinct domains per candidate, 4 ideologically balanced candidates per domain). All 32 verbatim French quotes are verified exact substrings from live HTTP 200 2025-2026 primary sources. All 32 neutral propositions pass zero-identity-leak blinding and Imprimerie nationale French micro-typography validation."
+  },
+  "claims": [
+    {
+      "id": "clm-2026-melenchon-01",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "economy_tax",
+      "source_type": "public_statement",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Le candidat insoumis la juge inefficace : une baisse de taxe ne garantit pas, selon lui, que l’avantage fiscal soit intégralement « répercuté sur le prix payé par le consommateur ». Il en veut pour preuve la réduction de la TVA dans la restauration, dont l’effet sur les prix aurait été nul.",
+      "verbatim_quote_en": "The candidate considers it ineffective: a tax cut does not guarantee, according to him, that the fiscal benefit is fully 'passed through to the price paid by the consumer.' As evidence, he points to the VAT reduction in the restaurant sector, whose effect on consumer prices was allegedly zero.",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/jean-luc-melenchon-denonce-un-gouvernement-depasse-face-a-la-flambee-des-prix-des-carburants",
+      "source_outlet": "Public Sénat",
+      "archive_url": null,
+      "statement_date": "2026-09-23",
+      "neutral_proposition": {
+        "fr": "En France, une baisse de la TVA sur les carburants est inefficace pour faire baisser durablement les prix à la pompe car la réduction fiscale n’est pas garantie d’être intégralement répercutée au consommateur, à l’instar de la baisse de TVA dans la restauration dont l’effet sur les prix aurait été nul.",
+        "en": "In France, a VAT reduction on motor fuels is ineffective at lowering retail pump prices because tax cuts are not guaranteed to pass through fully to consumers, as illustrated by the French restaurant VAT cut allegedly having zero effect on consumer prices."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-02",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "immigration",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Fermer les centres de rétention administrative (CRA) en les remplaçant par des alternatives plus humaines et efficaces fondées sur l’accompagnement juridique, l’hébergement ouvert et le respect des libertés fondamentales",
+      "verbatim_quote_en": "Close administrative detention centers (CRA) and replace them with more humane and effective alternatives based on legal assistance, open housing, and respect for fundamental liberties",
+      "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
+      "source_outlet": "Programme présidentiel officiel 2027 (melenchon2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-26",
+      "neutral_proposition": {
+        "fr": "En matière migratoire, remplacer les centres de rétention administrative (CRA) par des dispositifs d’hébergement ouvert assortis d’un accompagnement juridique constitue une alternative plus efficace sur le plan opérationnel pour le suivi des procédures.",
+        "en": "In migration policy, replacing administrative detention centers (CRA) with open-housing arrangements paired with legal case-management support is a more operationally effective alternative for managing immigration procedures."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-03",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "health",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "En vingt-cinq ans, l’hôpital public a perdu 80 000 lits, des centaines de maternités et de services d’urgence. 6 millions de personnes n’ont pas de médecin traitant et plus d’un tiers de la population vit dans un désert médical.",
+      "verbatim_quote_en": "In twenty-five years, public hospitals have lost 80,000 beds, hundreds of maternity wards and emergency departments. Six million people have no primary care physician, and more than a third of the population lives in a medical desert.",
+      "source_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/",
+      "source_outlet": "Programme présidentiel officiel 2027 (melenchon2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-07",
+      "neutral_proposition": {
+        "fr": "En vingt-cinq ans, l’hôpital public français a perdu 80 000 lits ainsi que des centaines de maternités et de services d’urgence, tandis que 6 millions de personnes n’ont pas de médecin traitant et que plus d’un tiers de la population vit dans un désert médical.",
+        "en": "Over the past twenty-five years, French public hospitals have lost 80,000 beds as well as hundreds of maternity wards and emergency departments, while 6 million residents lack a primary care physician and more than one-third of the population lives in a medical desert."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-04",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "europe_foreign",
+      "source_type": "official_program",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Avec nous, la France ne sortira ni de l’Union, ni de la zone euro ; elle appliquera, en revanche, sans aucune concession, le programme choisi démocratiquement par son peuple, même si cela n’est pas permis par les traités.",
+      "verbatim_quote_en": "With us, France will leave neither the European Union nor the eurozone; it will, however, implement without any concession the program democratically chosen by its people, even if this is not permitted by the treaties.",
+      "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/",
+      "source_outlet": "Programme présidentiel officiel 2027 (melenchon2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-07",
+      "neutral_proposition": {
+        "fr": "La France peut rester membre de l’Union européenne et de la zone euro tout en écartant de manière unilatérale l’application de dispositions des traités européens contraires à une politique économique ou sociale nationale.",
+        "en": "France can remain a member of the European Union and the eurozone while unilaterally refusing to apply EU treaty rules that conflict with national economic or social policies."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-01",
+      "candidate_id": "roussel",
+      "candidate_name": "Fabien Roussel",
+      "party": "Parti communiste français (PCF)",
+      "party_short": "PCF",
+      "domain": "economy_tax",
+      "source_type": "public_statement",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Nous avons subi 20 % d'inflation en cinq ans de plus, et les salaires n'en finissent pas de stagner. Les femmes sont toujours avec 22 % de salaires en moins que les hommes.",
+      "verbatim_quote_en": "We have experienced 20% cumulative inflation over five years, and wages keep stagnating. Women still earn 22% less in wages than men.",
+      "source_url": "https://www.pcf.fr/posts/6yYM3u5UWiybJfZiAu4NUz/universite-d-ete-2026-discours-de-fabien-roussel",
+      "source_outlet": "Discours à l’Université d’été 2026 (pcf.fr)",
+      "archive_url": null,
+      "statement_date": "2026-08-26",
+      "neutral_proposition": {
+        "fr": "En France, l’inflation cumulée sur cinq ans atteint 20 % tandis que les salaires stagnent en termes réels, et le revenu salarial des femmes demeure inférieur de 22 % à celui des hommes.",
+        "en": "In France, cumulative five-year inflation has reached 20% while real wages have stagnated, and women's total wage income remains 22% lower than men's."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-02",
+      "candidate_id": "roussel",
+      "candidate_name": "Fabien Roussel",
+      "party": "Parti communiste français (PCF)",
+      "party_short": "PCF",
+      "domain": "energy_climate",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Selon lui, les factures ont augmenté à cause de l'ouverture du secteur à la concurrence et du marché européen de l'électricité, où les prix suivent ceux du gaz alors que l'électricité française est majoritairement d'origine nucléaire et hydraulique. Pour baisser les prix de 30%, il propose de sortir de ce marché, qu'il juge spéculatif, afin que la France fixe ses prix selon ses propres coûts de production, et de baisser la TVA sur l'énergie.",
+      "verbatim_quote_en": "According to him, energy bills rose because of market liberalization and the European electricity market, where prices follow natural gas even though French electricity is mainly nuclear and hydro. To cut bills by 30%, he proposes exiting this market so France sets prices based on its own production costs, alongside lowering VAT on energy.",
+      "source_url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",
+      "source_outlet": "Site officiel de campagne 2027 (fabienroussel2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-30",
+      "neutral_proposition": {
+        "fr": "Sortir la France du marché européen de l’électricité afin de fixer les tarifs sur les coûts de production nationaux du parc nucléaire et hydraulique, tout en abaissant la TVA sur l’énergie, permettrait de réduire de 30 % les factures d’électricité et de gaz.",
+        "en": "Exiting the European electricity market to set French tariffs according to domestic nuclear and hydroelectric production costs, combined with cutting VAT on energy, would lower electricity and gas bills by 30%."
+      }
+    },
+    {
+      "id": "clm-2025-roussel-03",
+      "candidate_id": "roussel",
+      "candidate_name": "Fabien Roussel",
+      "party": "Parti communiste français (PCF)",
+      "party_short": "PCF",
+      "domain": "security_justice",
+      "source_type": "party_platform",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "7 chantiers prioritaires ont été identifiés et portés par les élus : recrutement de 60 000 fonctionnaires dans la police, la gendarmerie et les douanes, revalorisation des salaires, abrogation de la réforme de la PJ, lutte contre le haut du spectre, renforcement du maillage en brigades de gendarmerie et en commissariats, protection des policiers municipaux et clarification de leurs missions.",
+      "verbatim_quote_en": "Seven priority workstreams were identified and advanced by elected officials: recruiting 60,000 civil servants across the police, gendarmerie, and customs, raising salaries, repealing the judicial police reform, targeting high-level trafficking, expanding gendarmerie brigades and police stations, and protecting and clarifying the mandate of municipal police.",
+      "source_url": "https://www.pcf.fr/posts/3HQUMvhJ76Oe14YtyVHzsf/au-ministere-de-l-interieur-pour-porter-la-voix-des-elus-locaux",
+      "source_outlet": "Plateforme officielle du PCF (pcf.fr)",
+      "archive_url": null,
+      "statement_date": "2025-01-21",
+      "neutral_proposition": {
+        "fr": "Le recrutement net de 60 000 fonctionnaires supplémentaires dans la police nationale, la gendarmerie et les douanes, accompagné d’une revalorisation salariale, est soutenable sur le plan budgétaire et réalisable au regard des capacités de recrutement et de formation de l’État à l’échelle d’un quinquennat.",
+        "en": "A net recruitment of 60,000 additional officers across France's national police, gendarmerie, and customs, paired with pay increases, is fiscally sustainable and operationally feasible within existing state recruitment and training capacity over a five-year term."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-04",
+      "candidate_id": "roussel",
+      "candidate_name": "Fabien Roussel",
+      "party": "Parti communiste français (PCF)",
+      "party_short": "PCF",
+      "domain": "education",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Fabien Roussel dénonce une crise du recrutement dans l'Éducation nationale, marquée par des postes non pourvus aux concours, des remplacements non assurés et des classes surchargées. Il propose de recruter 90 000 enseignantes et enseignants pour réduire les effectifs par classe, garantir le remplacement des absences et renforcer l'accompagnement des élèves en difficulté.",
+      "verbatim_quote_en": "Fabien Roussel highlights a recruitment crisis in national education marked by unfilled teaching exam posts, unreplaced absences, and overcrowded classrooms. He proposes recruiting 90,000 teachers to reduce class sizes, guarantee absence replacements, and strengthen support for struggling students.",
+      "source_url": "https://www.fabienroussel2027.fr/pages/1zNkJbvz1Oj3QOxqkUzTkJ/recrutement-de-90-000-enseignantes-et-enseignants",
+      "source_outlet": "Site officiel de campagne 2027 (fabienroussel2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-20",
+      "neutral_proposition": {
+        "fr": "Recruter 90 000 enseignants supplémentaires dans l’Éducation nationale en France permettrait de réduire sensiblement les effectifs par classe, de garantir le remplacement des enseignants absents et d’améliorer la réussite des élèves en difficulté malgré la crise actuelle d’attractivité des concours.",
+        "en": "Recruiting 90,000 additional teachers in France's public school system would substantially reduce class sizes, guarantee coverage of teacher absences, and improve outcomes for struggling students despite current teacher-exam recruitment shortfalls."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-01",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "budget_debt",
+      "source_type": "public_statement",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Nous augmenterons la rémunération nette des travailleurs français et nous le financerons en taxant les méga héritages, les 1% des plus gros héritages. Cela nous permettra de récupérer 15 milliards d’euros et de les transférer directement sur la fiche de paie des travailleurs français.",
+      "verbatim_quote_en": "We will raise the net pay of French workers and finance it by taxing mega-inheritances, the top 1% of largest estates. This will allow us to collect 15 billion euros and transfer them directly onto French workers' payslips.",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+      "source_outlet": "Public Sénat (citant TF1)",
+      "archive_url": null,
+      "statement_date": "2026-08-24",
+      "neutral_proposition": {
+        "fr": "Une taxation renforcée ciblant uniquement les 1 % des plus gros héritages en France permettrait de dégager 15 milliards d’euros de recettes fiscales annuelles pour financer une hausse des salaires nets.",
+        "en": "Higher inheritance taxation targeting only the top 1% of largest estates in France would generate 15 billion euros in annual tax revenue to finance higher net wages."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-02",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "energy_climate",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public. Ce montant est cohérent avec les études de référence sur les besoins d’investissements publics pour atteindre nos objectifs de réduction des émissions. Adossé à un cadre réglementaire ambitieux, cet argent public aura par ailleurs un effet d’entraînement : il mobilisera les investissements des entreprises, des familles et des collectivités.",
+      "verbatim_quote_en": "Over the five-year term, we will invest 200 billion euros of public funds. This amount is consistent with benchmark studies on the public investment required to meet our emissions-reduction targets. Backed by an ambitious regulatory framework, this public spending will also have a crowding-in effect, mobilizing investments from businesses, households, and local authorities.",
+      "source_url": "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+      "source_outlet": "Livret officiel « Révolution écologique » (glucks2027.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-09",
+      "neutral_proposition": {
+        "fr": "Investir 200 milliards d’euros d’argent public sur cinq ans en France correspond aux estimations de référence des besoins d’investissement public pour la décarbonation et génère un effet d’entraînement sur l’investissement privé des entreprises et des ménages.",
+        "en": "Investing 200 billion euros in public funds over five years in France aligns with benchmark estimates of public decarbonization investment needs and creates a crowding-in effect on private investment by businesses and households."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-03",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "education",
+      "source_type": "public_statement",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Aujourd’hui, selon l’OCDE, nous avons l’école qui reproduit le plus les inégalités en Europe, qui maltraite le plus les enseignants. Un enseignant français en école primaire gagne moins qu’un enseignant portugais ou slovène.",
+      "verbatim_quote_en": "Today, according to the OECD, we have the school system that reproduces inequality the most in Europe and mistreats teachers the most. A French primary school teacher earns less than a Portuguese or Slovenian teacher.",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+      "source_outlet": "Public Sénat (citant TF1)",
+      "archive_url": null,
+      "statement_date": "2026-08-24",
+      "neutral_proposition": {
+        "fr": "Selon les données de l’OCDE, le système scolaire français figure parmi ceux qui reproduisent le plus fortement les inégalités socio-économiques en Europe, et un enseignant du primaire en France gagne moins qu’un enseignant du primaire au Portugal ou en Slovénie.",
+        "en": "According to OECD data, France's school system is among those that reproduce socioeconomic inequality most strongly in Europe, and a primary school teacher in France earns less than a primary school teacher in Portugal or Slovenia."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-04",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "europe_foreign",
+      "source_type": "public_statement",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Considérant que \"ce qui se joue, c'est l'avenir de l'Europe\", il propose de saisir les avoirs publics russes pour financer ce soutien",
+      "verbatim_quote_en": "Considering that 'what is at stake is the future of Europe,' he proposes seizing frozen Russian public assets to finance this support",
+      "source_url": "https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
+      "source_outlet": "LCP — Assemblée nationale",
+      "archive_url": null,
+      "statement_date": "2026-10-09",
+      "neutral_proposition": {
+        "fr": "La saisie définitive par l’Union européenne du capital des avoirs souverains russes gelés afin de financer le soutien militaire et économique à l’Ukraine est juridiquement réalisable en droit international et sans risque majeur pour la stabilité financière de la zone euro.",
+        "en": "Permanent confiscation by the European Union of frozen Russian sovereign asset principal to finance military and economic support for Ukraine is legally feasible under international law without major risk to eurozone financial stability."
+      }
+    },
+    {
+      "id": "clm-2026-attal-01",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "immigration",
+      "source_type": "official_program",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Gabriel Attal propose que, tous les deux ans, les entreprises et les partenaires sociaux identifient les besoins de l'économie. Il veut confier aux partenaires sociaux la définition des quotas d'immigration de travail. Le Parlement votera ensuite des quotas limitatifs, fixés par métier, par origine géographique et par nationalité.",
+      "verbatim_quote_en": "Gabriel Attal proposes that every two years businesses and social partners identify the economy's needs. He wants to entrust social partners with defining labor immigration quotas. Parliament would then vote binding quotas set by occupation, geographic origin, and nationality.",
+      "source_url": "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises",
+      "source_outlet": "Programme présidentiel officiel 2027 (attalpresident.fr)",
+      "archive_url": null,
+      "statement_date": "2026-09-06",
+      "neutral_proposition": {
+        "fr": "En droit constitutionnel français et en droit de l’Union européenne, le Parlement peut voter tous les deux ans des quotas migratoires limitatifs différenciés par métier, par zone géographique d’origine et par nationalité.",
+        "en": "Under French constitutional law and European Union law, the French Parliament can enact binding biennial immigration quotas differentiated by occupation, geographic region of origin, and nationality."
+      }
+    },
+    {
+      "id": "clm-2025-attal-02",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "security_justice",
+      "source_type": "parliamentary_record",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Est-ce qu'on croit vraiment que les jeunes de 2025 sont les mêmes que ceux de 1945, alors que les mineurs aujourd'hui sont deux fois plus représentés dans les affaires de coups et blessures que le reste de la population, et quatre fois plus dans les trafics de stupéfiants ?",
+      "verbatim_quote_en": "Do we really believe young people in 2025 are the same as in 1945, when minors today are twice as represented in assault and battery cases as the rest of the population, and four times as represented in drug trafficking?",
+      "source_url": "https://lcp.fr/actualites/delinquance-des-mineurs-la-proposition-de-loi-de-gabriel-attal-pour-restaurer-l-autorite",
+      "source_outlet": "LCP — Assemblée nationale (hémicycle)",
+      "archive_url": null,
+      "statement_date": "2025-02-13",
+      "neutral_proposition": {
+        "fr": "En France, les mineurs sont aujourd’hui deux fois plus représentés que le reste de la population parmi les mis en cause pour coups et blessures volontaires, et quatre fois plus dans les affaires de trafic de stupéfiants.",
+        "en": "In France, minors are currently twice as represented as the rest of the population among suspects in assault and battery cases, and four times as represented in drug-trafficking offenses."
+      }
+    },
+    {
+      "id": "clm-2026-attal-03",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "education",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "La France compte chaque année des dizaines de milliers d'élèves de moins et devrait en compter 1,7 million de moins d'ici dix ans.",
+      "verbatim_quote_en": "France has tens of thousands fewer pupils each year and is projected to have 1.7 million fewer pupils within ten years.",
+      "source_url": "https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe",
+      "source_outlet": "Programme présidentiel officiel 2027 (attalpresident.fr)",
+      "archive_url": null,
+      "statement_date": "2026-08-25",
+      "neutral_proposition": {
+        "fr": "Les effectifs scolaires en France reculent de plusieurs dizaines de milliers d’élèves par an et devraient diminuer de 1,7 million d’élèves d’ici dix ans sous l’effet de la baisse démographique.",
+        "en": "School enrollment in France is declining by tens of thousands of students per year and is projected to fall by 1.7 million students over the next ten years due to demographic decline."
+      }
+    },
+    {
+      "id": "clm-2026-attal-04",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "health",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Son objectif : plus de temps médical pour les Français, soit 15 à 20 millions de consultations en plus chaque année. Plusieurs leviers y contribueront. Plus de 20 000 assistants médicaux soulageront les médecins de l'administratif. Un assistant IA orientera les patients en fonction de leurs symptômes et suivra leur état de santé en lien avec le médecin. 3 000 docteurs juniors seront répartis dans les territoires qui manquent de médecins.",
+      "verbatim_quote_en": "His goal: more medical time for French patients, amounting to 15 to 20 million additional consultations each year. Several levers will contribute: over 20,000 medical assistants will relieve doctors of administrative work, an AI assistant will guide patients based on symptoms in coordination with doctors, and 3,000 junior doctors will be deployed in underserved areas.",
+      "source_url": "https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures",
+      "source_outlet": "Programme présidentiel officiel 2027 (attalpresident.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-24",
+      "neutral_proposition": {
+        "fr": "Déployer plus de 20 000 assistants médicaux, un outil numérique d’orientation des patients par intelligence artificielle et 3 000 docteurs juniors en zones sous-dotées permettrait de dégager 15 à 20 millions de consultations médicales supplémentaires par an en France.",
+        "en": "Deploying over 20,000 medical assistants, an AI symptom-triage assistant, and 3,000 junior doctors in underserved areas would free up 15 to 20 million additional medical consultations per year in France."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-01",
+      "candidate_id": "philippe",
+      "candidate_name": "Édouard Philippe",
+      "party": "Horizons (HOR)",
+      "party_short": "HOR",
+      "domain": "economy_tax",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Édouard Philippe propose de baisser de 50 milliards d’euros les impôts de production, en supprimant autant d’aides publiques improductives. Ce serait le plus grand choc de compétitivité jamais réalisé en France, sans creuser le déficit.",
+      "verbatim_quote_en": "Édouard Philippe proposes cutting production taxes by 50 billion euros while eliminating an equal amount of unproductive public subsidies. This would be the largest competitiveness shock ever carried out in France, without widening the deficit.",
+      "source_url": "https://www.edouardphilippe.fr/programme/entreprises",
+      "source_outlet": "Programme présidentiel officiel 2027 (edouardphilippe.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-18",
+      "neutral_proposition": {
+        "fr": "Réduire de 50 milliards d’euros les impôts de production en France tout en supprimant un montant équivalent d’aides publiques aux entreprises jugées improductives produirait un choc majeur de compétitivité sans creuser le déficit public.",
+        "en": "Cutting French production taxes by 50 billion euros while eliminating an equal amount of public business subsidies deemed unproductive would deliver a major competitiveness boost without increasing the public deficit."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-02",
+      "candidate_id": "philippe",
+      "candidate_name": "Édouard Philippe",
+      "party": "Horizons (HOR)",
+      "party_short": "HOR",
+      "domain": "budget_debt",
+      "source_type": "public_statement",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "ainsi que le rétablissement des comptes publics, avec un retour du déficit sous 2,5% de la richesse nationale en 2032.",
+      "verbatim_quote_en": "as well as restoring public finances, with a return of the deficit below 2.5% of national output by 2032.",
+      "source_url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa",
+      "source_outlet": "LCP — Assemblée nationale (conférence de presse)",
+      "archive_url": null,
+      "statement_date": "2026-11-18",
+      "neutral_proposition": {
+        "fr": "Il est budgétairement et macroéconomiquement réalisable de ramener le déficit public français sous 2,5 % du PIB d’ici 2032 sans créer de nouvel impôt, en combinant environ 150 milliards d’euros d’économies sur la dépense publique et les recettes de croissance.",
+        "en": "It is fiscally and macroeconomically feasible to bring France's public deficit below 2.5% of GDP by 2032 without creating any new taxes, through roughly 150 billion euros in combined public spending reductions and growth-driven revenues."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-03",
+      "candidate_id": "philippe",
+      "candidate_name": "Édouard Philippe",
+      "party": "Horizons (HOR)",
+      "party_short": "HOR",
+      "domain": "health",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Les ménages paient aujourd’hui de leur poche 9,3 % des dépenses de santé, contre 15,5 % en moyenne dans l’Union européenne.",
+      "verbatim_quote_en": "Households today pay 9.3% of healthcare spending out of pocket, compared with an average of 15.5% across the European Union.",
+      "source_url": "https://www.edouardphilippe.fr/programme/sante",
+      "source_outlet": "Programme présidentiel officiel 2027 (edouardphilippe.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-30",
+      "neutral_proposition": {
+        "fr": "En France, les ménages supportent directement un reste à charge de 9,3 % de la dépense courante de santé, contre 15,5 % en moyenne dans l’Union européenne.",
+        "en": "In France, households pay 9.3% of total current healthcare expenditure directly out of pocket, compared with an average of 15.5% in the European Union."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-04",
+      "candidate_id": "philippe",
+      "candidate_name": "Édouard Philippe",
+      "party": "Horizons (HOR)",
+      "party_short": "HOR",
+      "domain": "europe_foreign",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Édouard Philippe veut lancer un grand plan munitions pour dépasser l’objectif actuel de 100 000 obus par an et atteindre l’échelle des 700 000 produits par l’Allemagne.",
+      "verbatim_quote_en": "Édouard Philippe wants to launch a major munitions plan to exceed the current target of 100,000 artillery shells per year and reach the scale of the 700,000 shells produced by Germany.",
+      "source_url": "https://www.edouardphilippe.fr/programme/defense",
+      "source_outlet": "Programme présidentiel officiel 2027 (edouardphilippe.fr)",
+      "archive_url": null,
+      "statement_date": "2026-11-18",
+      "neutral_proposition": {
+        "fr": "La France vise actuellement une capacité de production annuelle d’environ 100 000 obus d’artillerie, tandis que l’industrie de défense allemande atteint une capacité de l’ordre de 700 000 obus par an.",
+        "en": "France currently targets an annual production capacity of roughly 100,000 artillery shells per year, whereas Germany's defense industry reaches an output scale of approximately 700,000 shells per year."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-01",
+      "candidate_id": "lisnard",
+      "candidate_name": "David Lisnard",
+      "party": "Nouvelle Énergie (NE)",
+      "party_short": "NE",
+      "domain": "economy_tax",
+      "source_type": "public_statement",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "47 % du coût total d’un salarié part en prélèvement obligatoire, contre 35 % en moyenne européenne dans les pays les plus socialisés.",
+      "verbatim_quote_en": "47% of the total cost of an employee goes to mandatory taxes and social contributions, compared with a 35% European average in the most socialized countries.",
+      "source_url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
+      "source_outlet": "Nouvelle Énergie (meeting de Saint-Raphaël, 3 juillet 2026)",
+      "archive_url": null,
+      "statement_date": "2026-07-03",
+      "neutral_proposition": {
+        "fr": "En France, le coin socio-fiscal représente 47 % du coût total du travail pour un salarié moyen, contre une moyenne européenne de 35 %.",
+        "en": "In France, the tax and social-contribution wedge represents 47% of total labor cost for an average worker, compared with a European average of 35%."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-02",
+      "candidate_id": "lisnard",
+      "candidate_name": "David Lisnard",
+      "party": "Nouvelle Énergie (NE)",
+      "party_short": "NE",
+      "domain": "budget_debt",
+      "source_type": "public_statement",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Un plan de réduction des dépenses de 80 milliards d'euros en 2028",
+      "verbatim_quote_en": "A spending reduction plan of 80 billion euros in 2028",
+      "source_url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+      "source_outlet": "LCP — Assemblée nationale (meeting de Lyon, 13 décembre 2026)",
+      "archive_url": null,
+      "statement_date": "2026-12-14",
+      "neutral_proposition": {
+        "fr": "Réduire les dépenses publiques françaises de 80 milliards d’euros dès l’exercice budgétaire 2028 est faisable sur le plan budgétaire et juridique sans provoquer de contraction récessive majeure de l’activité économique.",
+        "en": "Cutting French public spending by 80 billion euros in a single fiscal year (2028) is fiscally and legally feasible without triggering a severe recessionary contraction in economic output."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-03",
+      "candidate_id": "lisnard",
+      "candidate_name": "David Lisnard",
+      "party": "Nouvelle Énergie (NE)",
+      "party_short": "NE",
+      "domain": "security_justice",
+      "source_type": "party_platform",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "depuis 2017, coups et blessures en hausse de 51 %, homicides en hausse de 16 %, tentatives d’homicides en hausse de 90%",
+      "verbatim_quote_en": "since 2017, assault and battery up 51%, homicides up 16%, attempted homicides up 90%",
+      "source_url": "https://www.unenouvelleenergie.fr/notre-programme/securite/",
+      "source_outlet": "Plateforme officielle Nouvelle Énergie (unenouvelleenergie.fr)",
+      "archive_url": null,
+      "statement_date": "2026-07-22",
+      "neutral_proposition": {
+        "fr": "En France, depuis 2017, les faits enregistrés de coups et blessures volontaires ont augmenté de 51 %, les homicides de 16 % et les tentatives d’homicide de 90 %.",
+        "en": "In France since 2017, recorded assault and battery offenses have risen by 51%, homicides by 16%, and attempted homicides by 90%."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-04",
+      "candidate_id": "lisnard",
+      "candidate_name": "David Lisnard",
+      "party": "Nouvelle Énergie (NE)",
+      "party_short": "NE",
+      "domain": "health",
+      "source_type": "party_platform",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Nous proposons un conventionnement différencié : la Sécurité sociale rembourse mieux les actes dans les zones sous-dotées que dans les zones saturées. Nous défendons aussi la généralisation des maisons de santé pluridisciplinaires à l’échelle de chaque canton, et l’accès direct aux infirmiers, kinés, pharmaciens, pour désengorger les généralistes et fluidifier les parcours.",
+      "verbatim_quote_en": "We propose differentiated reimbursement contracting: Social Security reimburses medical procedures at higher rates in underserved areas than in saturated areas. We also advocate rolling out multidisciplinary health centers in every canton and direct access to nurses, physiotherapists, and pharmacists to relieve general practitioners and streamline care pathways.",
+      "source_url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+      "source_outlet": "Plateforme officielle Nouvelle Énergie (unenouvelleenergie.fr)",
+      "archive_url": null,
+      "statement_date": "2026-07-22",
+      "neutral_proposition": {
+        "fr": "Moduler les taux de remboursement de l’Assurance maladie selon la densité médicale territoriale et élargir l’accès direct aux infirmiers, kinésithérapeutes et pharmaciens permet de résorber les déserts médicaux et de désengorger les médecins généralistes sans contraindre leur liberté d’installation.",
+        "en": "Differentiating public health-insurance reimbursement rates by local physician density while expanding direct patient access to nurses, physiotherapists, and pharmacists reduces medical deserts and relieves general practitioners without restricting doctors' freedom of location."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-01",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "energy_climate",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "En fixant un horizon de 80 ans au lieu de renouveler les autorisations tous les dix ans, nous étalerons le coût des modernisations sur une période plus longue, ce qui rendra l'électricité nucléaire moins chère. Parallèlement, nous continuerons à investir dans les nouveaux réacteurs EPR2, qui produisent de l'électricité à un coût inférieur aux énergies renouvelables subventionnées, sans nécessiter des investissements massifs dans les réseaux pour compenser leur intermittence.",
+      "verbatim_quote_en": "By setting an 80-year operating horizon instead of renewing authorizations every ten years, we will spread upgrade costs over a longer period, making nuclear electricity cheaper. At the same time, we will keep investing in new EPR2 reactors, which produce electricity at a lower cost than subsidized renewables without requiring massive grid investments to offset intermittency.",
+      "source_url": "https://www.avecretailleau.fr/projet/theme/electricite",
+      "source_outlet": "Programme présidentiel officiel 2027 (avecretailleau.fr)",
+      "archive_url": null,
+      "statement_date": "2026-09-22",
+      "neutral_proposition": {
+        "fr": "Prolonger la durée de fonctionnement des réacteurs nucléaires existants jusqu’à 80 ans réduit le coût du mégawattheure nucléaire, et les nouveaux réacteurs EPR2 produisent de l’électricité à un coût complet inférieur aux énergies renouvelables subventionnées intégrant les coûts d’adaptation du réseau liés à l’intermittence.",
+        "en": "Extending the operating lifetime of existing French nuclear reactors to 80 years lowers the unit cost of nuclear electricity, and new EPR2 reactors generate power at a lower full system cost than subsidized renewables once grid-integration costs of intermittency are included."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-02",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "immigration",
+      "source_type": "public_statement",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Il a rappelé que sous son action, les interpellations de personnes en situation irrégulière avaient bondi de 30 %, mais que les difficultés se présentaient dans le renvoi.",
+      "verbatim_quote_en": "He recalled that during his tenure, arrests of undocumented migrants had jumped by 30%, but that difficulties arose in carrying out deportations.",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/deboutes-du-droit-dasile-bruno-retailleau-met-la-pression-sur-renaissance-et-horizons-dans-lapplication-du-futur-cadre-migratoire-europeen",
+      "source_outlet": "Public Sénat (conférence de presse, 8 juin 2026)",
+      "archive_url": null,
+      "statement_date": "2026-06-08",
+      "neutral_proposition": {
+        "fr": "En France, entre 2024 et 2025, les interpellations d’étrangers en situation irrégulière ont progressé d’environ 30 %, tandis que le taux d’exécution effective des éloignements demeure le principal goulet d’étranglement.",
+        "en": "In France between 2024 and 2025, apprehensions of undocumented foreign nationals rose by roughly 30%, while effective enforcement of deportation orders remains the primary bottleneck."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-03",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "security_justice",
+      "source_type": "official_program",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Les peines plancher, la réforme de l'excuse de minorité et la rétention des étrangers dangereux sont impossibles sans révision constitutionnelle.",
+      "verbatim_quote_en": "Mandatory minimum sentences, reforming the juvenile sentencing discount, and detaining dangerous foreign nationals are impossible without a constitutional amendment.",
+      "source_url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution",
+      "source_outlet": "Programme présidentiel officiel 2027 (avecretailleau.fr)",
+      "archive_url": null,
+      "statement_date": "2026-09-24",
+      "neutral_proposition": {
+        "fr": "En l’état de la jurisprudence constitutionnelle française, l’instauration de peines planchers, la réforme de l’excuse de minorité et le renforcement de la rétention des étrangers jugés dangereux sont juridiquement impossibles sans révision préalable de la Constitution.",
+        "en": "Under current French constitutional jurisprudence, enacting mandatory minimum sentences, reforming the juvenile sentencing discount, and expanding detention for foreign nationals deemed dangerous are legally impossible without first amending the Constitution."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-04",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "education",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "En dix ans, la France a perdu 44 points en lecture et 38 en mathématiques au classement PISA. Une année de scolarité en vaut vingt : un élève de quinze ans a aujourd'hui le niveau d'un élève de treize ans en 2015.",
+      "verbatim_quote_en": "In ten years, France has lost 44 points in reading and 38 points in mathematics in the PISA rankings. One school year equals twenty points: a fifteen-year-old student today has the level of a thirteen-year-old in 2015.",
+      "source_url": "https://www.avecretailleau.fr/projet/theme/education",
+      "source_outlet": "Programme présidentiel officiel 2027 (avecretailleau.fr)",
+      "archive_url": null,
+      "statement_date": "2026-09-24",
+      "neutral_proposition": {
+        "fr": "En dix ans, le score moyen des élèves français dans l’enquête PISA de l’OCDE a baissé de 44 points en compréhension de l’écrit et de 38 points en mathématiques, ce qui équivaut à environ deux années de scolarité sur la base d’une correspondance d’environ 20 points par année.",
+        "en": "Over ten years, French students' average scores in the OECD PISA survey declined by 44 points in reading and 38 points in mathematics, equivalent to roughly two years of schooling based on a benchmark of 20 points per school year."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-01",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "budget_debt",
+      "source_type": "public_statement",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Le « pendant national » de la réforme territoriale voulue par le RN se traduira par « la fin de la quasi-totalité des agences et autres organismes parasites », explique Marine Le Pen. Cela pourrait rapporter 3,4 milliards d’euros en baisse de dépense en 2027 d’après le contre-budget présenté.",
+      "verbatim_quote_en": "The 'national counterpart' of the territorial reform sought by the RN will entail 'ending almost all agencies and other parasitic bodies,' explains Marine Le Pen. This could yield 3.4 billion euros in spending reductions in 2027 according to the counter-budget presented.",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
+      "source_outlet": "Public Sénat (conférence de presse, 6 octobre 2026)",
+      "archive_url": null,
+      "statement_date": "2026-10-06",
+      "neutral_proposition": {
+        "fr": "La suppression de la quasi-totalité des agences et opérateurs de l’État français permettrait de générer 3,4 milliards d’euros d’économies budgétaires dès l’année 2027.",
+        "en": "Abolishing nearly all French state agencies and public operators would generate 3.4 billion euros in budgetary savings in the single year 2027."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-02",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "energy_climate",
+      "source_type": "official_program",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Marine Le Pen renégociera avec nos partenaires la fixation du prix de l’électricité. La France fixera elle-même son prix intérieur et négociera ses ventes. Ainsi, elle retrouvera la compétitivité que lui donnent ses investissements dans le nucléaire et l’hydroélectricité.",
+      "verbatim_quote_en": "Marine Le Pen will renegotiate electricity pricing with our partners. France will set its own domestic price and negotiate its exports. In doing so, it will recover the competitiveness afforded by its investments in nuclear and hydroelectric power.",
+      "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+      "source_outlet": "Site officiel de campagne 2027 (marinelepen.com, déplacement à Bruxelles)",
+      "archive_url": null,
+      "statement_date": "2026-10-14",
+      "neutral_proposition": {
+        "fr": "Renégocier les règles européennes de tarification de l’électricité afin que la France fixe de manière autonome son prix intérieur sur la base de son parc nucléaire et hydraulique tout en négociant ses exportations restaurerait durablement la compétitivité énergétique française.",
+        "en": "Renegotiating European electricity pricing rules so France sets its domestic tariff autonomously based on its nuclear and hydroelectric fleet while negotiating exports would durably restore French energy competitiveness."
+      }
+    },
+    {
+      "id": "clm-2025-lepen-03",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "immigration",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "ces dispositions constitueront un « bouclier constitutionnel » permettant aux juges français d’écarter toute règle de droit international ou communautaire qui lui serait contraire",
+      "verbatim_quote_en": "these provisions will constitute a 'constitutional shield' enabling French judges to set aside any rule of international or European Union law that conflicts with it",
+      "source_url": "https://www.publicsenat.fr/actualites/politique/immigration-comment-une-proposition-de-loi-des-senateurs-ps-tente-de-dejouer-les-plans-de-marine-le-pen",
+      "source_outlet": "Public Sénat (citant l’exposé des motifs de la PPL constitutionnelle)",
+      "archive_url": null,
+      "statement_date": "2025-05-16",
+      "neutral_proposition": {
+        "fr": "L’inscription par référendum de l’article 11 d’un « bouclier constitutionnel » en matière migratoire permettrait juridiquement aux juges français d’écarter toute règle contraire de droit de l’Union européenne ou de droit international sans violer les engagements conventionnels de la France ni la Constitution.",
+        "en": "Enshrining a 'constitutional shield' on immigration via an Article 11 referendum would legally empower French judges to set aside conflicting European Union and international law without violating France's constitutional revision rules or treaty obligations."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-04",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "europe_foreign",
+      "source_type": "official_program",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Depuis 2017, la contribution brute des Français a augmenté de 40 % et la contribution nette a presque doublé. Aujourd’hui elle atteint près de 10 milliards d’euros, malgré la mauvaise situation budgétaire de notre pays.",
+      "verbatim_quote_en": "Since 2017, France's gross contribution has increased by 40% and its net contribution has nearly doubled. Today it reaches almost 10 billion euros, despite our country's poor budgetary situation.",
+      "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+      "source_outlet": "Site officiel de campagne 2027 (marinelepen.com, déplacement à Bruxelles)",
+      "archive_url": null,
+      "statement_date": "2026-10-14",
+      "neutral_proposition": {
+        "fr": "Depuis 2017, la contribution financière brute de la France au budget de l’Union européenne a augmenté de 40 % et sa contribution nette a presque doublé pour atteindre près de 10 milliards d’euros par an.",
+        "en": "Since 2017, France's gross financial contribution to the European Union budget has increased by 40% and its net contribution has nearly doubled to nearly 10 billion euros per year."
+      }
+    }
+  ]
+}
