@@ -24,6 +24,7 @@ from french_elections.config import DATA_DIR, DATA_RAW_DIR, SCHEMA_VERSION
 from french_elections.exports import verify_bundle_manifest
 from french_elections.ingestion.youtube import CaptionNotFoundError, TranscriptSegment
 from french_elections.schemas import (
+    AuditReport,
     BilingualText,
     Candidate,
     CandidateCoordinates,
@@ -40,6 +41,7 @@ from french_elections.schemas import (
     EvidenceTier,
     PolicyDomain,
 )
+from french_elections.typography import check_french_typography
 
 runner = CliRunner()
 
@@ -928,14 +930,39 @@ def test_audit_run_full_suite_passes_and_writes_report(tmp_path: Path) -> None:
         ],
     )
     assert res.exit_code == 0, res.output
-    report = json.loads(audit_out.read_text(encoding="utf-8"))
-    assert report["overall_passed"] is True
-    assert report["coverage_symmetry"]["symmetry_index"] == pytest.approx(1.0)
-    assert report["calibration_benchmark"]["passed"] is True
-    assert report["counterfactual_framing"]["passed"] is True
-    assert report["inter_rater_reliability"]["krippendorff_alpha"] > 0.95
-    assert report["french_typography_issue_count"] == 0
-    assert report["quiz_audit"]["passed"] is True
+    parsed_report = AuditReport.model_validate_json(audit_out.read_text(encoding="utf-8"))
+    assert parsed_report.overall_passed is True
+    assert parsed_report.coverage_symmetry.symmetry_index == pytest.approx(1.0)
+    assert parsed_report.calibration_benchmark is not None
+    assert parsed_report.calibration_benchmark.passed is True
+    assert parsed_report.counterfactual_framing is not None
+    assert parsed_report.counterfactual_framing.passed is True
+    assert parsed_report.inter_rater_reliability is not None
+    assert parsed_report.inter_rater_reliability.krippendorff_alpha > 0.95
+    assert parsed_report.french_typography_issue_count == 0
+    assert parsed_report.notes is not None
+    assert "Quiz psychometric audit (passed)" in parsed_report.notes.en
+    assert "directional bias" in parsed_report.notes.en
+    assert check_french_typography(parsed_report.notes.fr) == []
+
+    # Roundtrip contract: `audit run --out` feeds directly into `export bundle --audit-report`
+    bundle_dir = tmp_path / "audit_export_bundle"
+    exp_res = runner.invoke(
+        cli.app,
+        [
+            "export",
+            "bundle",
+            "--out-dir",
+            str(bundle_dir),
+            "--claims",
+            str(claims_path),
+            "--audit-report",
+            str(audit_out),
+        ],
+    )
+    assert exp_res.exit_code == 0, exp_res.output
+    assert (bundle_dir / "audit_report.json").is_file()
+    assert verify_bundle_manifest(bundle_dir) == []
 
 
 def test_audit_run_fails_on_framing_bias(tmp_path: Path) -> None:
@@ -1172,3 +1199,94 @@ def test_validate_all_catches_slug_mismatch_and_broken_json(tmp_path: Path) -> N
     assert "JSON Syntax" in res.output
     assert "Portrait Credit Schema" in res.output
     assert "Core-15 Quiz & Polarity" in res.output
+
+
+def test_validate_all_catches_missing_polled_slug_in_parl_or_portraits_and_tier4_brief(
+    tmp_path: Path,
+) -> None:
+    """`validate-all` enforces polled slugs across parl/portraits and Tier 1-3 on TopicBriefs."""
+    raw = tmp_path / "raw"
+    seeds = tmp_path / "seeds"
+    raw.mkdir()
+    seeds.mkdir()
+
+    # Copy real polls & candidates seeds, but drop `riner` from portrait_sources and parl IDs
+    (raw / "polls_2027_seed.json").write_text(
+        (DATA_RAW_DIR / "polls_2027_seed.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (raw / "candidates_2027_seed.json").write_text(
+        (DATA_RAW_DIR / "candidates_2027_seed.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    portraits_data = json.loads(
+        (DATA_RAW_DIR / "portrait_sources.json").read_text(encoding="utf-8")
+    )
+    portraits_data["portraits"] = [
+        p for p in portraits_data["portraits"] if p["candidate_id"] != "riner"
+    ]
+    (raw / "portrait_sources.json").write_text(
+        json.dumps(portraits_data, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    parl_data = json.loads((DATA_RAW_DIR / "parliamentary_ids.json").read_text(encoding="utf-8"))
+    parl_data["candidates"] = [
+        c for c in parl_data["candidates"] if c["candidate_id"] != "riner"
+    ]
+    (raw / "parliamentary_ids.json").write_text(
+        json.dumps(parl_data, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Inject a Tier 4 citation into a TopicBrief (violates strictly Tier 1-3 rule)
+    (seeds / "topic_briefs_seed.json").write_text(
+        json.dumps(
+            {
+                "topic_briefs": [
+                    {
+                        "id": "brief-t4-test",
+                        "slug": "brief-t4-test",
+                        "domain": "budget_debt",
+                        "title": {"fr": "Dette publique", "en": "Public debt"},
+                        "scientific_question": {
+                            "fr": "Quelle trajectoire budgétaire\u202f?",
+                            "en": "What fiscal trajectory?",
+                        },
+                        "consensus_summary": {
+                            "fr": "Synthèse scientifique de référence.",
+                            "en": "Reference scientific synthesis.",
+                        },
+                        "empirical_range": {
+                            "unit": "% du PIB / % of GDP",
+                            "low": 1.0,
+                            "high": 2.0,
+                        },
+                        "schools_of_thought": [],
+                        "citations": [
+                            _sample_citation_dict(
+                                "cit-t4-brief",
+                                tier=4,
+                                url="https://www.institutmontaigne.org/expressions/note",
+                                venue="Institut Montaigne",
+                                disclosure={
+                                    "fr": "Think tank libéral.",
+                                    "en": "Market-liberal think tank.",
+                                },
+                            )
+                        ],
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert res.exit_code == 1
+    assert "parliamentary_ids.json" in res.output
+    assert "portrait_sources.json" in res.output
+    assert "riner" in res.output
+    assert "Tier 1–3" in res.output

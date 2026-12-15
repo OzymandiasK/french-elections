@@ -126,7 +126,12 @@ from french_elections.schemas import (
     QuizTier,
     TopicBrief,
 )
-from french_elections.typography import TypographyIssue, check_french_typography
+from french_elections.typography import (
+    NNBSP,
+    TypographyIssue,
+    check_french_typography,
+    format_french_number,
+)
 
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _DEFAULT_SEAL_LABELS = "A,B,C,D,E,F,G,H,I,J,K,L"
@@ -1697,18 +1702,65 @@ def audit_run(
     console.print(table)
 
     if out is not None:
-        out_payload = report.model_dump(mode="json")
-        out_payload["french_typography_issue_count"] = total_typo_issues
-        out_payload["overall_passed"] = overall_passed
+        notes_fr: list[str] = []
+        notes_en: list[str] = []
         if quiz_audit is not None:
-            out_payload["quiz_audit"] = quiz_audit
-        if framing_details is not None:
-            out_payload["counterfactual_directional_bias_mean"] = (
-                framing_details.directional_bias_mean
+            quiz_status_fr = "validé" if quiz_audit["passed"] else "échec"
+            quiz_status_en = "passed" if quiz_audit["passed"] else "failed"
+            notes_fr.append(
+                f"Audit psychométrique du quiz ({quiz_status_fr}){NNBSP}: "
+                f"{quiz_audit['total_items']} items "
+                f"(cœur = {quiz_audit['core_count']}, "
+                f"polarité +1 = {quiz_audit['core_polarity_plus']} / "
+                f"-1 = {quiz_audit['core_polarity_minus']}, "
+                f"fuites d'identité = {quiz_audit['identity_leak_count']})"
             )
+            notes_en.append(
+                f"Quiz psychometric audit ({quiz_status_en}): "
+                f"{quiz_audit['total_items']} items "
+                f"(core_15={quiz_audit['core_count']}, "
+                f"polarity +1={quiz_audit['core_polarity_plus']}/"
+                f"-1={quiz_audit['core_polarity_minus']}, "
+                f"identity_leaks={quiz_audit['identity_leak_count']})"
+            )
+        if framing_details is not None:
+            bias_fr = format_french_number(
+                framing_details.directional_bias_mean,
+                decimals=2,
+                signed=True,
+            )
+            notes_fr.append(f"Biais directionnel contrefactuel moyen{NNBSP}: {bias_fr} points")
+            notes_en.append(
+                "Counterfactual framing directional bias mean: "
+                f"{framing_details.directional_bias_mean:+.2f} points"
+            )
+
+        audit_notes = (
+            BilingualText(
+                fr=f"{NNBSP}; ".join(notes_fr) + ".",
+                en="; ".join(notes_en) + ".",
+            )
+            if notes_fr
+            else None
+        )
+        final_report = report.model_copy(
+            update={
+                "french_typography_issue_count": total_typo_issues,
+                "overall_passed": overall_passed,
+                "notes": audit_notes,
+            }
+        )
+        # Re-validate through StrictModel to guarantee roundtrip compatibility with export bundle.
+        validated_report = AuditReport.model_validate(final_report.model_dump(mode="python"))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(
-            json.dumps(out_payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+            json.dumps(
+                validated_report.model_dump(mode="json"),
+                indent=2,
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+            + "\n",
             encoding="utf-8",
         )
         console.print(f"[green]Wrote[/green] {out}")
@@ -2235,12 +2287,18 @@ def validate_all(
         if not _is_valid_slug(cid):
             slug_errors.append(f"polls_2027_seed.json: invalid candidate slug {cid!r}")
 
-    if poll_candidate_ids and candidates_seed_ids:
-        missing_in_roster = sorted(poll_candidate_ids - candidates_seed_ids)
-        if missing_in_roster:
-            slug_errors.append(
-                f"Polled candidates missing from candidates_2027_seed.json: {missing_in_roster}"
-            )
+    if poll_candidate_ids:
+        for reg_path, reg_ids in (
+            (candidates_seed_path, candidates_seed_ids),
+            (parl_path, parl_ids),
+            (portraits_path, portrait_ids),
+        ):
+            if reg_path in parsed_files:
+                missing_in_reg = sorted(poll_candidate_ids - reg_ids)
+                if missing_in_reg:
+                    slug_errors.append(
+                        f"Polled candidates missing from {reg_path.name}: {missing_in_reg}"
+                    )
 
     supplementary = sorted((parl_ids | portrait_ids) - candidates_seed_ids)
     if supplementary and candidates_seed_ids:
@@ -2331,6 +2389,12 @@ def validate_all(
                 brief_errors.append(f"Duplicate topic brief slug {tb.slug!r}")
             seen_tb_slugs.add(tb.slug)
             cit_ids = {c.id for c in tb.citations}
+            for cit_model in tb.citations:
+                if cit_model.tier == EvidenceTier.TIER_4:
+                    brief_errors.append(
+                        f"{tb.id}/{cit_model.id}: TopicBriefs must cite Tier 1–3 sources only "
+                        "(found Tier 4)"
+                    )
             for cit_raw in item.get("citations", []):
                 tb_cit_count += 1
                 res = _verify_citation_dry_run(tb.id, cit_raw)
