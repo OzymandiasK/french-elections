@@ -23,7 +23,7 @@ This document records the epistemic architecture, mathematical balance proofs, c
 - **Live Citation Gate (Zero-Hallucination Audit):** **`83 / 83` unique citations (`100.0%`)** live-verified HTTP 200 across both datasets:
   - **58 DOIs:** `58 / 58 (100.0%)` live-verified HTTP 200 via Crossref REST API (`https://api.crossref.org/works/<doi>`) with exact DOI match.
   - **25 institutional URLs:** `25 / 25 (100.0%)` live-verified HTTP 200 via direct live HTTP checks (INSEE, Eurostat, European Commission DG ECFIN, COR, RTE, Haut Conseil pour le climat, HAL/IPP, and 3 Tier 4 think tanks with mandatory bilingual `orientation_disclosure`).
-  - **Pydantic v2 Schema Conformance:** `83 / 83` citations validated against `french_elections.schemas.Citation`; `40 / 40` quiz loading vectors validated against `french_elections.schemas.AxisWeights`.
+  - **Pydantic v2 Schema Conformance:** `164 / 164` citation entries (`83 / 83` unique, using canonical `verification_source` and timezone-aware UTC `verified_at`) pass direct `french_elections.schemas.Citation.model_validate(c)` with zero key remapping; `40 / 40` quiz loading vectors pass direct `french_elections.schemas.AxisWeights.model_validate(...)`.
 - ***Imprimerie nationale* French Micro-Typography Audit:** **`321 / 321` French text fields** (`fr` and `*_fr` fields across all 3 JSON files) passed `french_elections.typography.check_french_typography()` with **0 micro-typography issues** (`\u202F` before `: ; ! ? %`, French guillemets `«\u202F...\u202F»`, French decimal commas) and **0 unaccented French capital errors**.
 
 ---

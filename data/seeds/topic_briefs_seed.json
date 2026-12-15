@@ -118,37 +118,36 @@
       "citations": [
         {
           "id": "cit-cor-2026",
-          "tier": 2,
           "title": "Rapport annuel du COR juin 2026 — Évolutions et perspectives des retraites en France",
           "authors": [
             "Conseil d’orientation des retraites"
           ],
           "year": 2026,
           "venue_or_institution": "Conseil d’orientation des retraites (COR)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-pensions-2025",
-          "tier": 3,
           "title": "Pensions at a Glance 2025",
           "authors": [
             "OECD"
           ],
           "year": 2025,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/e40274c1-en",
           "url": "https://doi.org/10.1787/e40274c1-en",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-bozio-2025-nber",
-          "tier": 3,
           "title": "Pension Reforms and Inequalities in France",
           "authors": [
             "Antoine Bozio",
@@ -157,40 +156,41 @@
           ],
           "year": 2025,
           "venue_or_institution": "National Bureau of Economic Research (Working Paper 34576)",
+          "tier": 3,
           "doi": "10.3386/w34576",
           "url": "https://doi.org/10.3386/w34576",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-pensions",
-          "tier": 2,
           "title": "Social protection statistics — pension expenditure and pension beneficiaries",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Social_protection_statistics_-_pension_expenditure_and_pension_beneficiaries",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-insee-naissances",
-          "tier": 2,
           "title": "Naissances et taux de natalité",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/2381380",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         }
       ]
@@ -270,37 +270,36 @@
       "citations": [
         {
           "id": "cit-rte-fe2050",
-          "tier": 2,
           "title": "Futurs énergétiques 2050 : les chemins vers la neutralité carbone à horizon 2050",
           "authors": [
             "RTE"
           ],
           "year": 2022,
           "venue_or_institution": "Réseau de Transport d’Électricité (RTE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.rte-france.com/donnees-publications/etudes-prospectives/futurs-energetique-2050",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ipcc-ar6-wg3",
-          "tier": 1,
           "title": "Climate Change 2022 - Mitigation of Climate Change",
           "authors": [
             "Intergovernmental Panel on Climate Change (IPCC)"
           ],
           "year": 2023,
           "venue_or_institution": "Cambridge University Press",
+          "tier": 1,
           "doi": "10.1017/9781009157926",
           "url": "https://doi.org/10.1017/9781009157926",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-sepulveda-2018",
-          "tier": 2,
           "title": "The Role of Firm Low-Carbon Electricity Resources in Deep Decarbonization of Power Generation",
           "authors": [
             "Nestor A. Sepulveda",
@@ -310,15 +309,15 @@
           ],
           "year": 2018,
           "venue_or_institution": "Joule",
+          "tier": 2,
           "doi": "10.1016/j.joule.2018.08.006",
           "url": "https://doi.org/10.1016/j.joule.2018.08.006",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-jacobson-2015",
-          "tier": 2,
           "title": "Low-cost solution to the grid reliability problem with 100% penetration of intermittent wind, water, and solar for all purposes",
           "authors": [
             "Mark Z. Jacobson",
@@ -328,15 +327,15 @@
           ],
           "year": 2015,
           "venue_or_institution": "Proceedings of the National Academy of Sciences",
+          "tier": 2,
           "doi": "10.1073/pnas.1510028112",
           "url": "https://doi.org/10.1073/pnas.1510028112",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-clack-2017",
-          "tier": 2,
           "title": "Evaluation of a proposal for reliable low-cost grid power with 100% wind, water, and solar",
           "authors": [
             "Christopher T. M. Clack",
@@ -347,40 +346,41 @@
           ],
           "year": 2017,
           "venue_or_institution": "Proceedings of the National Academy of Sciences",
+          "tier": 2,
           "doi": "10.1073/pnas.1610381114",
           "url": "https://doi.org/10.1073/pnas.1610381114",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-renewables",
-          "tier": 2,
           "title": "Renewable energy statistics",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-nuclear",
-          "tier": 2,
           "title": "Nuclear energy statistics",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Nuclear_energy_statistics",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         }
       ]
@@ -459,112 +459,111 @@
       "citations": [
         {
           "id": "cit-insee-dette-maastricht",
-          "tier": 2,
           "title": "Dette des administrations publiques au sens de Maastricht par sous-secteur",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/2830192",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-insee-depenses-recettes",
-          "tier": 2,
           "title": "Dépenses et recettes publiques",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/2381414",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-insee-po-pib",
-          "tier": 2,
           "title": "Taux de prélèvements obligatoires rapportés au produit intérieur brut",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/2381412",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-gov-fin",
-          "tier": 2,
           "title": "Government finance statistics",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ec-edp-france",
-          "tier": 2,
           "title": "Excessive Deficit Procedure — France",
           "authors": [
             "European Commission"
           ],
           "year": 2026,
           "venue_or_institution": "European Commission (DG ECFIN)",
+          "tier": 2,
           "doi": null,
           "url": "https://economy-finance.ec.europa.eu/economic-governance-framework/stability-and-growth-pact/corrective-arm-excessive-deficit-procedure/excessive-deficit-procedures-overview/france_en",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-heimberger-2023",
-          "tier": 1,
           "title": "Do higher public debt levels reduce economic growth?",
           "authors": [
             "Philipp Heimberger"
           ],
           "year": 2023,
           "venue_or_institution": "Journal of Economic Surveys",
+          "tier": 1,
           "doi": "10.1111/joes.12536",
           "url": "https://doi.org/10.1111/joes.12536",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-blanchard-2019-aer",
-          "tier": 2,
           "title": "Public Debt and Low Interest Rates",
           "authors": [
             "Olivier Jean Blanchard"
           ],
           "year": 2019,
           "venue_or_institution": "American Economic Review",
+          "tier": 2,
           "doi": "10.1257/aer.109.4.1197",
           "url": "https://doi.org/10.1257/aer.109.4.1197",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-alesina-2015-jie",
-          "tier": 2,
           "title": "The output effect of fiscal consolidation plans",
           "authors": [
             "Alberto Alesina",
@@ -573,15 +572,15 @@
           ],
           "year": 2015,
           "venue_or_institution": "Journal of International Economics",
+          "tier": 2,
           "doi": "10.1016/j.jinteco.2014.11.003",
           "url": "https://doi.org/10.1016/j.jinteco.2014.11.003",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-blanchard-leigh-2013",
-          "tier": 3,
           "title": "Growth Forecast Errors and Fiscal Multipliers",
           "authors": [
             "Olivier Blanchard",
@@ -589,25 +588,26 @@
           ],
           "year": 2013,
           "venue_or_institution": "International Monetary Fund (IMF Working Paper)",
+          "tier": 3,
           "doi": "10.5089/9781475576443.001",
           "url": "https://doi.org/10.5089/9781475576443.001",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ramey-2019-jep",
-          "tier": 2,
           "title": "Ten Years After the Financial Crisis: What Have We Learned from the Renaissance in Fiscal Research?",
           "authors": [
             "Valerie A. Ramey"
           ],
           "year": 2019,
           "venue_or_institution": "Journal of Economic Perspectives",
+          "tier": 2,
           "doi": "10.1257/jep.33.2.89",
           "url": "https://doi.org/10.1257/jep.33.2.89",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -686,7 +686,6 @@
       "citations": [
         {
           "id": "cit-ipp-note92-2023",
-          "tier": 2,
           "title": "Quels impôts les milliardaires paient-ils ?",
           "authors": [
             "Laurent Bach",
@@ -696,15 +695,15 @@
           ],
           "year": 2023,
           "venue_or_institution": "Institut des politiques publiques (IPP — Note n° 92, HAL)",
+          "tier": 2,
           "doi": null,
           "url": "https://shs.hal.science/halshs-04164899v1",
-          "verified_via": "hal_api_and_http_200",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "hal_api_and_http_200",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ipp-capital-2023",
-          "tier": 2,
           "title": "Évaluation des réformes de la fiscalité du capital — Effets sur la création d’entreprises, l’expatriation et la circulation de l’épargne",
           "authors": [
             "Laurent Bach",
@@ -715,15 +714,15 @@
           ],
           "year": 2023,
           "venue_or_institution": "Institut des politiques publiques (IPP — Rapport HAL)",
+          "tier": 2,
           "doi": null,
           "url": "https://shs.hal.science/halshs-04439415v1",
-          "verified_via": "hal_api_and_http_200",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "hal_api_and_http_200",
           "orientation_disclosure": null
         },
         {
           "id": "cit-bozio-2024-aej",
-          "tier": 2,
           "title": "Predistribution versus Redistribution: Evidence from France and the United States",
           "authors": [
             "Antoine Bozio",
@@ -734,15 +733,15 @@
           ],
           "year": 2024,
           "venue_or_institution": "American Economic Journal: Applied Economics",
+          "tier": 2,
           "doi": "10.1257/app.20220023",
           "url": "https://doi.org/10.1257/app.20220023",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-jakobsen-2020-qje",
-          "tier": 2,
           "title": "Wealth Taxation and Wealth Accumulation: Theory and Evidence From Denmark",
           "authors": [
             "Katrine Jakobsen",
@@ -752,15 +751,15 @@
           ],
           "year": 2020,
           "venue_or_institution": "The Quarterly Journal of Economics",
+          "tier": 2,
           "doi": "10.1093/qje/qjz032",
           "url": "https://doi.org/10.1093/qje/qjz032",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-guvenen-2023-qje",
-          "tier": 2,
           "title": "Use It or Lose It: Efficiency and Redistributional Effects of Wealth Taxation",
           "authors": [
             "Fatih Guvenen",
@@ -771,15 +770,15 @@
           ],
           "year": 2023,
           "venue_or_institution": "The Quarterly Journal of Economics",
+          "tier": 2,
           "doi": "10.1093/qje/qjac047",
           "url": "https://doi.org/10.1093/qje/qjac047",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-saez-zucman-2019",
-          "tier": 2,
           "title": "Progressive Wealth Taxation",
           "authors": [
             "Emmanuel Saez",
@@ -787,15 +786,15 @@
           ],
           "year": 2019,
           "venue_or_institution": "Brookings Papers on Economic Activity",
+          "tier": 2,
           "doi": "10.1353/eca.2019.0017",
           "url": "https://doi.org/10.1353/eca.2019.0017",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-kleven-2020-jep",
-          "tier": 2,
           "title": "Taxation and Migration: Evidence and Policy Implications",
           "authors": [
             "Henrik Kleven",
@@ -805,15 +804,15 @@
           ],
           "year": 2020,
           "venue_or_institution": "Journal of Economic Perspectives",
+          "tier": 2,
           "doi": "10.1257/jep.34.2.119",
           "url": "https://doi.org/10.1257/jep.34.2.119",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-piketty-2014-aej",
-          "tier": 2,
           "title": "Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities",
           "authors": [
             "Thomas Piketty",
@@ -822,10 +821,11 @@
           ],
           "year": 2014,
           "venue_or_institution": "American Economic Journal: Economic Policy",
+          "tier": 2,
           "doi": "10.1257/pol.6.1.230",
           "url": "https://doi.org/10.1257/pol.6.1.230",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -905,7 +905,6 @@
       "citations": [
         {
           "id": "cit-chojnicki-2022",
-          "tier": 2,
           "title": "L’impact budgétaire de trente ans d’immigration en France : une approche comptable",
           "authors": [
             "Xavier Chojnicki",
@@ -914,45 +913,45 @@
           ],
           "year": 2022,
           "venue_or_institution": "Revue économique",
+          "tier": 2,
           "doi": "10.3917/reco.734.0529",
           "url": "https://doi.org/10.3917/reco.734.0529",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-migration-2021",
-          "tier": 3,
           "title": "International Migration Outlook 2021",
           "authors": [
             "OECD"
           ],
           "year": 2021,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/29f23e9d-en",
           "url": "https://doi.org/10.1787/29f23e9d-en",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-migration-2024",
-          "tier": 3,
           "title": "International Migration Outlook 2024",
           "authors": [
             "OECD"
           ],
           "year": 2024,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/50b0353e-en",
           "url": "https://doi.org/10.1787/50b0353e-en",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-dustmann-frattini-2014",
-          "tier": 2,
           "title": "The Fiscal Effects of Immigration to the UK",
           "authors": [
             "Christian Dustmann",
@@ -960,60 +959,60 @@
           ],
           "year": 2014,
           "venue_or_institution": "The Economic Journal",
+          "tier": 2,
           "doi": "10.1111/ecoj.12181",
           "url": "https://doi.org/10.1111/ecoj.12181",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-insee-immigres",
-          "tier": 2,
           "title": "L’essentiel sur… les immigrés et les étrangers",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/3633212",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-card-1990",
-          "tier": 2,
           "title": "The Impact of the Mariel Boatlift on the Miami Labor Market",
           "authors": [
             "David Card"
           ],
           "year": 1990,
           "venue_or_institution": "Industrial and Labor Relations Review",
+          "tier": 2,
           "doi": "10.1177/001979399004300205",
           "url": "https://doi.org/10.1177/001979399004300205",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-borjas-2003",
-          "tier": 2,
           "title": "The Labor Demand Curve is Downward Sloping: Reexamining the Impact of Immigration on the Labor Market",
           "authors": [
             "George J. Borjas"
           ],
           "year": 2003,
           "venue_or_institution": "The Quarterly Journal of Economics",
+          "tier": 2,
           "doi": "10.1162/003355303322552810",
           "url": "https://doi.org/10.1162/003355303322552810",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-dustmann-2016",
-          "tier": 2,
           "title": "The Impact of Immigration: Why Do Studies Reach Such Different Results?",
           "authors": [
             "Christian Dustmann",
@@ -1022,25 +1021,26 @@
           ],
           "year": 2016,
           "venue_or_institution": "Journal of Economic Perspectives",
+          "tier": 2,
           "doi": "10.1257/jep.30.4.31",
           "url": "https://doi.org/10.1257/jep.30.4.31",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-peri-2016",
-          "tier": 2,
           "title": "Immigrants, Productivity, and Labor Markets",
           "authors": [
             "Giovanni Peri"
           ],
           "year": 2016,
           "venue_or_institution": "Journal of Economic Perspectives",
+          "tier": 2,
           "doi": "10.1257/jep.30.4.3",
           "url": "https://doi.org/10.1257/jep.30.4.3",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         }
       ]
@@ -1120,37 +1120,36 @@
       "citations": [
         {
           "id": "cit-insee-pouvoir-achat",
-          "tier": 2,
           "title": "Revenu disponible brut et pouvoir d’achat",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/2830244",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-insee-smic",
-          "tier": 2,
           "title": "Salaire minimum interprofessionnel de croissance (Smic)",
           "authors": [
             "INSEE"
           ],
           "year": 2026,
           "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.insee.fr/fr/statistiques/1375188",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-doucouliagos-2009",
-          "tier": 1,
           "title": "Publication Selection Bias in Minimum-Wage Research? A Meta-Regression Analysis",
           "authors": [
             "Hristos Doucouliagos",
@@ -1158,15 +1157,15 @@
           ],
           "year": 2009,
           "venue_or_institution": "British Journal of Industrial Relations",
+          "tier": 1,
           "doi": "10.1111/j.1467-8543.2009.00723.x",
           "url": "https://doi.org/10.1111/j.1467-8543.2009.00723.x",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-cengiz-2019-qje",
-          "tier": 2,
           "title": "The Effect of Minimum Wages on Low-Wage Jobs",
           "authors": [
             "Doruk Cengiz",
@@ -1176,15 +1175,15 @@
           ],
           "year": 2019,
           "venue_or_institution": "The Quarterly Journal of Economics",
+          "tier": 2,
           "doi": "10.1093/qje/qjz014",
           "url": "https://doi.org/10.1093/qje/qjz014",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-kramarz-2001-jpube",
-          "tier": 2,
           "title": "The impact of differential payroll tax subsidies on minimum wage employment",
           "authors": [
             "Francis Kramarz",
@@ -1192,15 +1191,15 @@
           ],
           "year": 2001,
           "venue_or_institution": "Journal of Public Economics",
+          "tier": 2,
           "doi": "10.1016/s0047-2727(00)00137-7",
           "url": "https://doi.org/10.1016/s0047-2727(00)00137-7",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-cahuc-2012-rfe",
-          "tier": 2,
           "title": "Les conséquences des allègements généraux de cotisations patronales sur les bas salaires",
           "authors": [
             "Pierre Cahuc",
@@ -1208,15 +1207,15 @@
           ],
           "year": 2012,
           "venue_or_institution": "Revue française d’économie",
+          "tier": 2,
           "doi": "10.3917/rfe.122.0019",
           "url": "https://doi.org/10.3917/rfe.122.0019",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-malgouyres-2018",
-          "tier": 2,
           "title": "Exports and labor costs: evidence from a French policy",
           "authors": [
             "Clément Malgouyres",
@@ -1224,25 +1223,26 @@
           ],
           "year": 2018,
           "venue_or_institution": "Review of World Economics",
+          "tier": 2,
           "doi": "10.1007/s10290-018-0320-x",
           "url": "https://doi.org/10.1007/s10290-018-0320-x",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-taxing-wages-2024",
-          "tier": 3,
           "title": "Taxing Wages 2024",
           "authors": [
             "OECD"
           ],
           "year": 2024,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/dbcbac85-en",
           "url": "https://doi.org/10.1787/dbcbac85-en",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -1319,37 +1319,36 @@
       "citations": [
         {
           "id": "cit-eurostat-health",
-          "tier": 2,
           "title": "Healthcare expenditure statistics — overview",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Healthcare_expenditure_statistics_-_overview",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-health-2025",
-          "tier": 3,
           "title": "Health at a Glance 2025",
           "authors": [
             "OECD"
           ],
           "year": 2025,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/8f9e3f98-en",
           "url": "https://doi.org/10.1787/8f9e3f98-en",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-starfield-2005",
-          "tier": 1,
           "title": "Contribution of Primary Care to Health Systems and Health",
           "authors": [
             "Barbara Starfield",
@@ -1358,15 +1357,15 @@
           ],
           "year": 2005,
           "venue_or_institution": "The Milbank Quarterly",
+          "tier": 1,
           "doi": "10.1111/j.1468-0009.2005.00409.x",
           "url": "https://doi.org/10.1111/j.1468-0009.2005.00409.x",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-basu-2019-jama",
-          "tier": 2,
           "title": "Association of Primary Care Physician Supply With Population Mortality in the United States, 2005–2015",
           "authors": [
             "Sanjay Basu",
@@ -1377,10 +1376,11 @@
           ],
           "year": 2019,
           "venue_or_institution": "JAMA Internal Medicine",
+          "tier": 2,
           "doi": "10.1001/jamainternmed.2018.7624",
           "url": "https://doi.org/10.1001/jamainternmed.2018.7624",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -1460,37 +1460,36 @@
       "citations": [
         {
           "id": "cit-oecd-pisa-2022",
-          "tier": 3,
           "title": "PISA 2022 Results (Volume I): The State of Learning and Equity in Education",
           "authors": [
             "OECD"
           ],
           "year": 2023,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/53f23881-en",
           "url": "https://doi.org/10.1787/53f23881-en",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-oecd-education-2024",
-          "tier": 3,
           "title": "Education at a Glance 2024",
           "authors": [
             "OECD"
           ],
           "year": 2024,
           "venue_or_institution": "OECD Publishing",
+          "tier": 3,
           "doi": "10.1787/c00cad36-en",
           "url": "https://doi.org/10.1787/c00cad36-en",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-lemener-2017-rfs",
-          "tier": 2,
           "title": "L’accroissement de l’effet de l’origine sociale sur la performance scolaire : par où est-il passé ?",
           "authors": [
             "Marielle Le Mener",
@@ -1500,15 +1499,15 @@
           ],
           "year": 2017,
           "venue_or_institution": "Revue française de sociologie",
+          "tier": 2,
           "doi": "10.3917/rfs.582.0207",
           "url": "https://doi.org/10.3917/rfs.582.0207",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-filges-2018",
-          "tier": 1,
           "title": "Small class sizes for improving student achievement in primary and secondary schools: a systematic review",
           "authors": [
             "Trine Filges",
@@ -1517,30 +1516,30 @@
           ],
           "year": 2018,
           "venue_or_institution": "Campbell Systematic Reviews",
+          "tier": 1,
           "doi": "10.4073/csr.2018.10",
           "url": "https://doi.org/10.4073/csr.2018.10",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-krueger-1999-qje",
-          "tier": 2,
           "title": "Experimental Estimates of Education Production Functions",
           "authors": [
             "Alan B. Krueger"
           ],
           "year": 1999,
           "venue_or_institution": "The Quarterly Journal of Economics",
+          "tier": 2,
           "doi": "10.1162/003355399556052",
           "url": "https://doi.org/10.1162/003355399556052",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-chetty-2014-aer",
-          "tier": 2,
           "title": "Measuring the Impacts of Teachers II: Teacher Value-Added and Student Outcomes in Adulthood",
           "authors": [
             "Raj Chetty",
@@ -1549,15 +1548,15 @@
           ],
           "year": 2014,
           "venue_or_institution": "American Economic Review",
+          "tier": 2,
           "doi": "10.1257/aer.104.9.2633",
           "url": "https://doi.org/10.1257/aer.104.9.2633",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-nickow-2020-nber",
-          "tier": 3,
           "title": "The Impressive Effects of Tutoring on PreK-12 Learning: A Systematic Review and Meta-Analysis of the Experimental Evidence",
           "authors": [
             "Andre Nickow",
@@ -1566,10 +1565,11 @@
           ],
           "year": 2020,
           "venue_or_institution": "National Bureau of Economic Research (Working Paper 27476)",
+          "tier": 3,
           "doi": "10.3386/w27476",
           "url": "https://doi.org/10.3386/w27476",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -1647,7 +1647,6 @@
       "citations": [
         {
           "id": "cit-petrich-2021",
-          "tier": 1,
           "title": "Custodial Sanctions and Reoffending: A Meta-Analytic Review",
           "authors": [
             "Damon M. Petrich",
@@ -1657,30 +1656,30 @@
           ],
           "year": 2021,
           "venue_or_institution": "Crime and Justice",
+          "tier": 1,
           "doi": "10.1086/715100",
           "url": "https://doi.org/10.1086/715100",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-nagin-2013",
-          "tier": 1,
           "title": "Deterrence in the Twenty-First Century",
           "authors": [
             "Daniel S. Nagin"
           ],
           "year": 2013,
           "venue_or_institution": "Crime and Justice",
+          "tier": 1,
           "doi": "10.1086/670398",
           "url": "https://doi.org/10.1086/670398",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-braga-2019",
-          "tier": 1,
           "title": "Hot spots policing of small geographic areas effects on crime",
           "authors": [
             "Anthony A. Braga",
@@ -1690,15 +1689,15 @@
           ],
           "year": 2019,
           "venue_or_institution": "Campbell Systematic Reviews",
+          "tier": 1,
           "doi": "10.1002/cl2.1046",
           "url": "https://doi.org/10.1002/cl2.1046",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-chalfin-2017-jel",
-          "tier": 2,
           "title": "Criminal Deterrence: A Review of the Literature",
           "authors": [
             "Aaron Chalfin",
@@ -1706,30 +1705,30 @@
           ],
           "year": 2017,
           "venue_or_institution": "Journal of Economic Literature",
+          "tier": 2,
           "doi": "10.1257/jel.20141147",
           "url": "https://doi.org/10.1257/jel.20141147",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-crime",
-          "tier": 2,
           "title": "Crime statistics",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Crime_statistics",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ousey-kubrin-2018",
-          "tier": 1,
           "title": "Immigration and Crime: Assessing a Contentious Issue",
           "authors": [
             "Graham C. Ousey",
@@ -1737,10 +1736,11 @@
           ],
           "year": 2018,
           "venue_or_institution": "Annual Review of Criminology",
+          "tier": 1,
           "doi": "10.1146/annurev-criminol-032317-092026",
           "url": "https://doi.org/10.1146/annurev-criminol-032317-092026",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
@@ -1818,7 +1818,6 @@
       "citations": [
         {
           "id": "cit-mayer-2019-ep",
-          "tier": 2,
           "title": "The cost of non-Europe, revisited",
           "authors": [
             "Thierry Mayer",
@@ -1827,30 +1826,30 @@
           ],
           "year": 2019,
           "venue_or_institution": "Economic Policy",
+          "tier": 2,
           "doi": "10.1093/epolic/eiz002",
           "url": "https://doi.org/10.1093/epolic/eiz002",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-intveld-2019-jpm",
-          "tier": 2,
           "title": "The economic benefits of the EU Single Market in goods and services",
           "authors": [
             "Jan in ’t Veld"
           ],
           "year": 2019,
           "venue_or_institution": "Journal of Policy Modeling",
+          "tier": 2,
           "doi": "10.1016/j.jpolmod.2019.06.004",
           "url": "https://doi.org/10.1016/j.jpolmod.2019.06.004",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-fontagne-2027-eer",
-          "tier": 2,
           "title": "Reassessing the benefits of European integration and the European Union",
           "authors": [
             "Lionel Fontagné",
@@ -1858,15 +1857,15 @@
           ],
           "year": 2027,
           "venue_or_institution": "European Economic Review",
+          "tier": 2,
           "doi": "10.1016/j.euroecorev.2026.105501",
           "url": "https://doi.org/10.1016/j.euroecorev.2026.105501",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-blanchard-2021-eufiscal",
-          "tier": 2,
           "title": "Redesigning EU fiscal rules: from rules to standards",
           "authors": [
             "Olivier Blanchard",
@@ -1875,40 +1874,41 @@
           ],
           "year": 2021,
           "venue_or_institution": "Economic Policy",
+          "tier": 2,
           "doi": "10.1093/epolic/eiab003",
           "url": "https://doi.org/10.1093/epolic/eiab003",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ec-edp-france",
-          "tier": 2,
           "title": "Excessive Deficit Procedure — France",
           "authors": [
             "European Commission"
           ],
           "year": 2026,
           "venue_or_institution": "European Commission (DG ECFIN)",
+          "tier": 2,
           "doi": null,
           "url": "https://economy-finance.ec.europa.eu/economic-governance-framework/stability-and-growth-pact/corrective-arm-excessive-deficit-procedure/excessive-deficit-procedures-overview/france_en",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-gov-fin",
-          "tier": 2,
           "title": "Government finance statistics",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         }
       ]
@@ -1985,22 +1985,21 @@
       "citations": [
         {
           "id": "cit-kholodilin-2024",
-          "tier": 1,
           "title": "Rent control effects through the lens of empirical research: An almost complete review of the literature",
           "authors": [
             "Konstantin A. Kholodilin"
           ],
           "year": 2024,
           "venue_or_institution": "Journal of Housing Economics",
+          "tier": 1,
           "doi": "10.1016/j.jhe.2024.101983",
           "url": "https://doi.org/10.1016/j.jhe.2024.101983",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-diamond-2019-aer",
-          "tier": 2,
           "title": "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco",
           "authors": [
             "Rebecca Diamond",
@@ -2009,40 +2008,41 @@
           ],
           "year": 2019,
           "venue_or_institution": "American Economic Review",
+          "tier": 2,
           "doi": "10.1257/aer.20181289",
           "url": "https://doi.org/10.1257/aer.20181289",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-housing-prices",
-          "tier": 2,
           "title": "Housing price statistics — house price index",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Housing_price_statistics_-_house_price_index",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-eurostat-housing-living",
-          "tier": 2,
           "title": "Living conditions in Europe — housing",
           "authors": [
             "Eurostat"
           ],
           "year": 2026,
           "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "tier": 2,
           "doi": null,
           "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Living_conditions_in_Europe_-_housing",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         }
       ]
@@ -2120,37 +2120,36 @@
       "citations": [
         {
           "id": "cit-hcc-food-2024",
-          "tier": 2,
           "title": "Accélérer la transition climatique avec un système alimentaire bas carbone, résilient et juste",
           "authors": [
             "Haut Conseil pour le climat"
           ],
           "year": 2024,
           "venue_or_institution": "Haut Conseil pour le climat (HCC)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.hautconseilclimat.fr/publications/accelerer-la-transition-climatique-avec-un-systeme-alimentaire-bas-carbone-resilient-et-juste/",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-hcc-2025",
-          "tier": 2,
           "title": "Rapport annuel 2025 — Relancer l’action climatique face à l’aggravation des impacts et à l’affaiblissement du pilotage",
           "authors": [
             "Haut Conseil pour le climat"
           ],
           "year": 2025,
           "venue_or_institution": "Haut Conseil pour le climat (HCC)",
+          "tier": 2,
           "doi": null,
           "url": "https://www.hautconseilclimat.fr/publications/rapport-annuel-2025-relancer-laction-climatique-face-a-laggravation-des-impacts-et-a-laffaiblissement-du-pilotage/",
-          "verified_via": "http_200_live_check",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "http_200_live_check",
           "orientation_disclosure": null
         },
         {
           "id": "cit-poore-nemecek-2018",
-          "tier": 1,
           "title": "Reducing food’s environmental impacts through producers and consumers",
           "authors": [
             "Joseph Poore",
@@ -2158,15 +2157,15 @@
           ],
           "year": 2018,
           "venue_or_institution": "Science",
+          "tier": 1,
           "doi": "10.1126/science.aaq0216",
           "url": "https://doi.org/10.1126/science.aaq0216",
-          "verified_via": "openalex_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "openalex_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-springmann-2018",
-          "tier": 2,
           "title": "Options for keeping the food system within environmental limits",
           "authors": [
             "Marco Springmann",
@@ -2178,40 +2177,41 @@
           ],
           "year": 2018,
           "venue_or_institution": "Nature",
+          "tier": 2,
           "doi": "10.1038/s41586-018-0594-0",
           "url": "https://doi.org/10.1038/s41586-018-0594-0",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ipcc-ar6-wg3",
-          "tier": 1,
           "title": "Climate Change 2022 - Mitigation of Climate Change",
           "authors": [
             "Intergovernmental Panel on Climate Change (IPCC)"
           ],
           "year": 2023,
           "venue_or_institution": "Cambridge University Press",
+          "tier": 1,
           "doi": "10.1017/9781009157926",
           "url": "https://doi.org/10.1017/9781009157926",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         },
         {
           "id": "cit-ipcc-ar6-syr",
-          "tier": 1,
           "title": "Climate Change 2023: Synthesis Report",
           "authors": [
             "Intergovernmental Panel on Climate Change (IPCC)"
           ],
           "year": 2023,
           "venue_or_institution": "Intergovernmental Panel on Climate Change (IPCC)",
+          "tier": 1,
           "doi": "10.59327/ipcc/ar6-9789291691647",
           "url": "https://doi.org/10.59327/ipcc/ar6-9789291691647",
-          "verified_via": "crossref_api",
-          "verified_at": "2026-12-15",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "verification_source": "crossref_api",
           "orientation_disclosure": null
         }
       ]
