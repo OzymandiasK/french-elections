@@ -1,0 +1,125 @@
+# Data Corpus & Provenance Guide
+
+**Project:** France 2027 — Bas les masques (`french-elections`)  
+**Schema Version:** `0.1.0`  
+**Last Verified:** `2026-12-15`  
+**Methodology & Governance References:** [Architecture](../docs/architecture.md) · [Methodology](../docs/methodology.md) · [Decisions D01–D39](../docs/decisions.md) · [Phase 1 Pipeline Guide](../docs/phase1-pipeline.md)
+
+---
+
+## 1. Directory Structure
+
+All versioned public datasets live under `data/`, separated strictly by lifecycle stage. Sensitive local blinding vaults and HTTP response caches are gitignored and never committed.
+
+```text
+data/
+├── README.md                        # This directory & schema reference
+├── raw/                             # Primary-source verified seed inputs (committed)
+│   ├── polls_2027_seed.json         # 74 verified 1st-round poll hypotheses (22 waves, 8 institutes)
+│   ├── candidates_2027_seed.json    # 26 polled 2027 contenders with roles & CHES/MARPOR codes
+│   ├── parliamentary_ids.json       # 27 contenders mapped to AN, Sénat, EP MEP & Wikidata IDs
+│   ├── portrait_sources.json        # 27 Wikimedia Commons portrait sources with CC/EP licenses
+│   ├── youtube_channel_roster.json  # 16 balanced French broadcast/interview channels + 5 test videos
+│   └── source_registry.json         # 21 live-verified academic, institutional & parliamentary APIs
+├── calibration/                     # Fixed scientific self-audit benchmarks (committed)
+│   └── benchmark_claims.json        # 28 canonical verifiable claims + L/R counterfactual frames
+├── seeds/                           # Structured bilingual editorial & psychometric seeds (committed)
+│   ├── topic_briefs_seed.json       # 12 flagship 2027 evidence briefs (Tier 1–3 citations only)
+│   └── quiz_items_seed.json         # 40 blind quiz items (15 Core-15 + 25 Deepen Precision pool)
+├── processed/                       # Deterministic CLI outputs (generated via `fe-pipeline`)
+│   ├── polls.json                   # Versioned ExportEnvelope of validated Poll records
+│   └── candidates_polling.json      # As-of recency-weighted polling & D05 eligibility snapshots
+├── exports/                         # Versioned open-data bundles (`fe-pipeline export bundle`)
+│   └── <release-tag>/               # JSON, CSV, Parquet, BibTeX, APA 7th, AuditReport, manifest.json
+├── portraits/                       # Rendered guilloché blind seals & plates (post-Phase 0 lock)
+├── blind/                           # LOCAL ONLY (gitignored): stage envelopes & 0600 relink vaults
+└── cache/                           # LOCAL ONLY (gitignored): Wikimedia/API/caption download caches
+```
+
+> **Security & Blinding Rule (`D03`, `D12`):** Never commit `data/blind/` (especially `relink_vault.json`, written with `chmod 0600`) or `data/cache/` to Git.
+
+---
+
+## 2. Dataset Inventory & Schemas
+
+All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections/schemas.py`](../pipeline/src/french_elections/schemas.py) (`StrictModel` with `extra="forbid"`). Seed files carry additional provenance metadata fields (such as `metadata`, `ches_dimension`, `marpor_codes`, and `linked_topic_brief_id`) that the `fe-pipeline` normalizers coerce strictly into Pydantic contracts without silent data loss.
+
+### 2.1 `data/raw/` — Verified Primary Source Inputs
+
+| File | Records | Schema & Key Fields | Reference Doc |
+|---|---:|---|---|
+| [`raw/polls_2027_seed.json`](./raw/polls_2027_seed.json) | 74 hypotheses (22 waves) | Enforces *Loi n° 77-808 du 19 juillet 1977*: `id`, `wave_id`, `pollster` (8 certified *Commission des sondages* institutes), `commissioner`, `fieldwork_start`, `fieldwork_end`, `published_date`, `sample_size`, `sampling_method`, `margin_of_error_note`, `hypothesis_label`, `is_primary_hypothesis`, `source_url`, `commission_des_sondages_notice_url`, `results[]` (`candidate_id`, `candidate_name`, `voting_intention_pct`). Normalized via `french_elections.polls.load_polls_seed()`. | [`docs/phase1-polls-sources.md`](../docs/phase1-polls-sources.md) |
+| [`raw/candidates_2027_seed.json`](./raw/candidates_2027_seed.json) | 26 candidates | Canonical polled candidate roster: `id` (`SlugStr`), `name`, `party`, `political_family`, `current_role_fr`, `current_role_en`, `ches_party_code`, `marpor_party_code`, `preliminary_status_note`, `in_phase0_illustrative_set`. | [`docs/phase1-polls-sources.md`](../docs/phase1-polls-sources.md) |
+| [`raw/parliamentary_ids.json`](./raw/parliamentary_ids.json) | 27 contenders | Cross-chamber identity registry (100% coverage of all 26 polled candidates + `bertrand`): `candidate_id` (`SlugStr`), `wikidata_qid`, `assemblee_nationale_id` (`PA...`), `senat_id` / `senat_matricule`, `european_parliament_mep_id`, `official_party_url`, `official_program_or_campaign_url`. | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
+| [`raw/portrait_sources.json`](./raw/portrait_sources.json) | 27 portraits | Cleared Wikimedia Commons attribution records (`D19`): `candidate_id`, `name`, `commons_file`, `source_url`, `direct_image_url`, `author`, `license` (`CC0`, `CC BY`, `CC BY-SA`, or `European Parliament (editorial reuse)`), `license_url`, `width_px`, `height_px`, `mime_type`, `photo_date`. | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
+| [`raw/youtube_channel_roster.json`](./raw/youtube_channel_roster.json) | 16 channels + 5 videos | Balanced 6-bucket French media roster (`D37`): `channels[]` (`id`, `name`, `handle`, `channel_id`, `channel_url`, `category`, `political_balance_bucket`, `caption_availability_note`) and `smoke_test_videos[]`. Explicitly guards against the `@CNEWS` handle collision trap (French CNEWS is `@CNEWSofficiel`). | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
+| [`raw/source_registry.json`](./raw/source_registry.json) | 21 APIs | Live-probed endpoints, authentication models, rate limits, licenses, and sample queries for `citation_gate_apis` (15: OpenAlex, Crossref, HAL, Semantic Scholar, INSEE, Eurostat, Cour des comptes, Vie-publique, IPP, CAE, RTE, OFCE, ADEME, IPCC, Wayback) and `parliamentary_open_data` (6: Assemblée nationale, Datan, NosParlementaires, Sénat, EP API v2, HowTheyVote.eu). | [`docs/phase1-source-registry.md`](../docs/phase1-source-registry.md) |
+
+### 2.2 `data/calibration/` — Scientific Calibration & Counterfactual Benchmark
+
+| File | Records | Schema & Key Fields | Reference Doc |
+|---|---:|---|---|
+| [`calibration/benchmark_claims.json`](./calibration/benchmark_claims.json) | 28 claims (84 citations) | Fixed gold-standard benchmark (`D17`) spanning all 8 core `PolicyDomain`s, 3 verifiable `ClaimType`s (`empirical_fact`, `causal_policy`, `fiscal_legal_feasibility`), all 5 `SupportTier`s, and all 4 `ConsensusStrength` levels. Each item specifies `id`, `domain`, `claim_type`, bilingual `neutral_proposition`, `[expected_support_min, expected_support_max]`, `expected_support_tier`, `expected_consensus_strength`, bilingual `rationale`, paired `counterfactual_left_frame_fr` / `counterfactual_right_frame_fr`, and live-verified `citations[]`. | [`docs/phase1-epistemology-design.md`](../docs/phase1-epistemology-design.md) |
+
+### 2.3 `data/seeds/` — Editorial Briefs & Psychometric Quiz Bank
+
+| File | Records | Schema & Key Fields | Reference Doc |
+|---|---:|---|---|
+| [`seeds/topic_briefs_seed.json`](./seeds/topic_briefs_seed.json) | 12 briefs (80 citations) | Flagship 2027 evidence briefs (`D26`) across all 8 core domains: `id`, `slug` (`SlugStr`), `domain`, bilingual `title`, `scientific_question`, `consensus_summary`, quantified `empirical_range` (`low`, `high`, `central_estimate`, `unit`, `consensus_strength`), 2–3 structured `schools_of_thought[]` referencing verified `citation_ids`, and strictly Tier 1–3 `citations[]`. | [`docs/phase1-epistemology-design.md`](../docs/phase1-epistemology-design.md) |
+| [`seeds/quiz_items_seed.json`](./seeds/quiz_items_seed.json) | 40 items (`15` core + `25` deepen) | Strictly candidate-blind bilingual psychometric propositions (`D20`, `D27`–`D29`): `id`, `tier` (`core_15` \| `deepen_pool`), `domain` (5 per domain), bilingual `statement`, `axis_weights` (`x`, `y` in `[-1, 1]`), `polarity` (`+1` \| `-1`), `ches_dimension`, `marpor_codes`, `linked_topic_brief_id`, and bilingual `scientific_context`. Exact zero-sum balance: `sum(x) = 0.0` and `sum(y) = 0.0` in both `core_15` and `deepen_pool`, with zero identity leaks. | [`docs/phase1-epistemology-design.md`](../docs/phase1-epistemology-design.md) |
+
+### 2.4 `data/processed/` & `data/exports/` — Generated Pipeline Artifacts
+
+- **`data/processed/`** (produced by `fe-pipeline polls aggregate --output-dir ../data/processed`):
+  - `polls.json` — Deterministic `ExportEnvelope` (`schema_version`, `exported_at`, `record_count`, `filters_applied`, `records[]` of validated `Poll` objects).
+  - `candidates_polling.json` — Snapshot keyed by `as_of_date`, `window_days` (`90`), `half_life_days` (`21.0`), and sorted `candidates[]` with `candidate_id`, `status` (`active`, `below_threshold`, `withdrawn`, `non_qualified`), and full `CandidatePolling` bounds & wave history.
+- **`data/exports/<release>/`** (produced by `fe-pipeline export bundle --out-dir ...`):
+  - `candidates.{json,csv,parquet}`, `polls.{json,csv,parquet}`, `claims.{json,csv,parquet}` (flat strongly-typed Polars schemas; Snappy-compressed Parquet with `project_slug` & `schema_version` Arrow metadata).
+  - `topic_briefs.json`, `quiz_items.json` (deterministic sorted JSON envelopes).
+  - `citations.bib` (pure-ASCII BibTeX with French diacritic & scientific symbol escaping, collision-free keys, and Tier 4 orientation notes).
+  - `citations_apa.txt` (deduplicated APA 7th edition bibliography).
+  - `audit_report.json` (when supplied via `--audit-report`).
+  - `manifest.json` (`ExportManifest` recording exact byte sizes, record counts, and 64-char SHA-256 checksums for every artifact; verified automatically via `verify_bundle_manifest()`).
+
+---
+
+## 3. Provenance & Integrity Rules
+
+1. **Canonical Candidate Slugs (`SlugStr`):** Every candidate identifier across all datasets must match `^[a-z0-9]+(?:-[a-z0-9]+)*$` (e.g., `lepen`, `melenchon`, `dupont-aignan`). Every polled `candidate_id` in `raw/polls_2027_seed.json` must resolve in `raw/candidates_2027_seed.json`, `raw/parliamentary_ids.json`, and `raw/portrait_sources.json`.
+2. **Polling Law Compliance (`D02`, `D05`):** Every poll must originate from a certified *Commission des sondages* institute in `french_elections.config.CERTIFIED_POLLSTERS` and carry full *Loi du 19 juillet 1977* metadata (`pollster`, `commissioner`, `fieldwork_start`, `fieldwork_end`, `sample_size`, `sampling_method`, `margin_of_error`, `source_url`). Multi-hypothesis waves are deduplicated per wave before applying the 90-day / `≥ 2%` / `≥ 3` waves / `≥ 2` institutes eligibility gate.
+3. **Bilingual Parity (`D01`):** Published claim summaries, neutral propositions, evaluations, topic briefs, quiz items, and Tier 4 disclosures must provide non-empty French (`fr`) and English (`en`) fields.
+4. **French Micro-Typography (*Imprimerie nationale*):** All French text fields (`fr`, `*_fr`) must pass `french_elections.typography.check_french_typography()` with zero issues — narrow no-break space (`\u202F`) before `:`, `;`, `!`, `?`, `%`, French guillemets `«\u202F...\u202F»`, and decimal commas (`2,4\u202F%`).
+5. **Portrait Licensing (`D19`):** Every portrait reference in `raw/portrait_sources.json` requires verifiable Wikimedia Commons or institutional attribution (`author`, `license`, `source_url`), zero scraped press photos, and zero synthetic cartoon likenesses.
+
+---
+
+## 4. Zero-Hallucination Policy (`D09`, `D14`, `D16`, `D37`)
+
+No LLM-generated claim verdict, academic citation, polling number, parliamentary vote, or video quote may enter `data/` unverified:
+
+- **Programmatic Citation Gate (`D14`):** Every DOI must resolve via Crossref or OpenAlex; every non-DOI institutional URL must resolve live via HTTP 200 (with Wayback Machine archival tracking per `D16`); and excerpts undergo token-overlap verification to block fabricated quotes or spoofed DOIs.
+- **4-Tier Evidence Pyramid (`D09`):**
+  - **Tier 1:** Peer-reviewed meta-analyses, systematic reviews, Cochrane/Campbell, IPCC, IPBES.
+  - **Tier 2:** Peer-reviewed journal studies & independent public bodies (INSEE, Eurostat, Cour des comptes, IPP, CAE, RTE, Haut Conseil pour le Climat, Conseil d'État, Conseil constitutionnel, COR, DREES, DARES, Vie-publique).
+  - **Tier 3:** Academic working papers (NBER, CEPR, HAL, IZA, SSRN) & institutional macro models (OECD, IMF, World Bank, ECB, OFCE, ADEME, Banque de France).
+  - **Tier 4:** Think tanks & expert commentary (e.g., Institut Montaigne, Terra Nova, iFRAP, Institut Rousseau, Fondapol, CEPII) — **always** require a bilingual `orientation_disclosure`, can **never** be promoted to Tiers 1–3, and can **never** override unanimous Tier 1–2 evidence on their own.
+- **Hard Consensus Downgrades:** Claims with zero surviving verified Tier 1–3 citations are deterministically downgraded to `ConsensusStrength.INSUFFICIENT_DATA` (`weight = 0.0`, excluded from headline veracity averages). `ConsensusStrength.HIGH` requires at least one verified Tier 1–2 citation. `ClaimType.NORMATIVE_VALUE` claims are structurally barred from veracity scoring (`evaluation=None`).
+- **YouTube Quote Verification (`D37`):** Multimodal Gemini video extractions must pass deterministic `yt-dlp` VTT/JSON3 caption matching (`drift <= 10.0s`) before publishing `?t=<sec>s` links and zero-cookie `youtube-nocookie.com` embeds.
+
+---
+
+## 5. Quick Validation Commands
+
+Run from the `pipeline/` directory using `uv`:
+
+```bash
+# 1. Comprehensive cross-file integrity gate across raw/, calibration/, and seeds/
+cd pipeline && uv run fe-pipeline validate-all
+
+# 2. Aggregate certified 2027 polling waves as of 2026-12-15
+uv run fe-pipeline polls aggregate --as-of 2026-12-15
+
+# 3. Audit citations offline (4-tier classification + Tier 4 disclosure checks)
+uv run fe-pipeline citations verify ../data/calibration/benchmark_claims.json --dry-run
+uv run fe-pipeline citations verify ../data/seeds/topic_briefs_seed.json --dry-run
+```

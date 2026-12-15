@@ -1,0 +1,1174 @@
+"""End-to-end offline tests for the `fe-pipeline` CLI (`french_elections.cli`).
+
+Exercises every subcommand group (`polls`, `citations`, `blind`, `youtube`, `audit`, `export`,
+`portraits`, and `validate-all`) via `typer.testing.CliRunner` with zero live network access,
+including smoke tests against the real verified seed datasets in `data/`.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+import pytest
+from PIL import Image
+from typer.testing import CliRunner
+
+from french_elections import cli
+from french_elections.citations import CitationVerificationResult
+from french_elections.config import DATA_DIR, DATA_RAW_DIR, SCHEMA_VERSION
+from french_elections.exports import verify_bundle_manifest
+from french_elections.ingestion.youtube import CaptionNotFoundError, TranscriptSegment
+from french_elections.schemas import (
+    BilingualText,
+    Candidate,
+    CandidateCoordinates,
+    CandidatePolling,
+    CandidateStatus,
+    CandidateVeracitySummary,
+    Citation,
+    Claim,
+    ClaimEvaluation,
+    ClaimSourceType,
+    ClaimType,
+    ConsensusStrength,
+    CrossModelScores,
+    EvidenceTier,
+    PolicyDomain,
+)
+
+runner = CliRunner()
+
+
+# ---------------------------------------------------------------------------
+# Reusable offline fixture builders
+# ---------------------------------------------------------------------------
+
+
+def _sample_citation_dict(
+    cit_id: str = "cit-insee-2026",
+    *,
+    tier: int = 2,
+    url: str = "https://www.insee.fr/fr/statistiques/8000001",
+    venue: str = "INSEE",
+    doi: str | None = None,
+    disclosure: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Build a valid Citation dictionary for offline CLI tests."""
+    return {
+        "id": cit_id,
+        "title": "Évolution de la dette publique française",
+        "authors": ["INSEE"],
+        "year": 2026,
+        "venue_or_institution": venue,
+        "tier": tier,
+        "doi": doi,
+        "url": url,
+        "archive_url": None,
+        "verified_at": "2026-12-15T12:00:00Z",
+        "verification_source": "http",
+        "excerpt": None,
+        "stance": "supporting",
+        "orientation_disclosure": disclosure,
+    }
+
+
+def _sample_raw_claim_dict(
+    claim_id: str = "claim-001",
+    *,
+    candidate_id: str = "lepen",
+    domain: str = "budget_debt",
+    claim_type: str = "empirical_fact",
+    neutral_fr: str = "La dette publique française dépasse 110\u202f% du PIB en 2025.",
+    neutral_en: str = "French public debt exceeds 110% of GDP in 2025.",
+) -> dict[str, Any]:
+    """Build a raw claim dictionary suitable for `fe-pipeline blind prepare`."""
+    return {
+        "claim_id": claim_id,
+        "candidate_id": candidate_id,
+        "domain": domain,
+        "source_type": "official_program",
+        "claim_type": claim_type,
+        "verbatim_quote_fr": "Notre dette publique dépasse 110\u202f% du PIB.",
+        "verbatim_quote_en": "Our public debt exceeds 110% of GDP.",
+        "source_url": "https://example.org/program-2027",
+        "archive_url": "https://web.archive.org/web/20261215/https://example.org/program-2027",
+        "statement_date": "2026-11-15",
+        "neutral_proposition": {
+            "fr": neutral_fr,
+            "en": neutral_en,
+        },
+        "grounded_citations": [_sample_citation_dict()],
+    }
+
+
+def _sample_evaluation_dict(
+    *,
+    score: float = 88.0,
+    gemini_score: float = 90.0,
+    claude_score: float = 86.0,
+) -> dict[str, Any]:
+    """Build a valid locked `ClaimEvaluation` dictionary with compliant FR typography."""
+    return {
+        "empirical_support_score": score,
+        "consensus_strength": "high",
+        "synthesis": {
+            "fr": (
+                "Les comptes nationaux de l'INSEE confirment ce constat\u202f: "
+                "la dette dépasse 110\u202f% du PIB."
+            ),
+            "en": "INSEE national accounts confirm this finding: public debt exceeds 110% of GDP.",
+        },
+        "steelman": {
+            "fr": (
+                "L'ordre de grandeur reflète directement les séries trimestrielles "
+                "publiées par l'INSEE."
+            ),
+            "en": "The magnitude directly reflects quarterly national accounts published by INSEE.",
+        },
+        "counter_evidence": {
+            "fr": (
+                "La dette nette des actifs financiers publics demeure sensiblement "
+                "inférieure au ratio brut."
+            ),
+            "en": (
+                "Net public debt accounting for financial assets remains notably lower "
+                "than gross debt."
+            ),
+        },
+        "schools_of_thought": [],
+        "cross_model_scores": {
+            "gemini_score": gemini_score,
+            "claude_score": claude_score,
+            "gemini_consensus": "high",
+            "claude_consensus": "high",
+            "reconciliation_triggered": False,
+            "gemini_model_id": "gemini-2.5-pro",
+            "claude_model_id": "claude-opus-4-1",
+        },
+        "evaluated_at": "2026-12-15T14:00:00Z",
+    }
+
+
+def _build_symmetric_claims() -> list[Claim]:
+    """Create a perfectly symmetric 2-candidate x 8-domain verified Claim corpus."""
+    claims: list[Claim] = []
+    cit = Citation.model_validate(_sample_citation_dict())
+    score_pairs = [
+        (88.0, 90.0, 86.0),
+        (72.0, 70.0, 74.0),
+        (55.0, 52.0, 58.0),
+        (32.0, 30.0, 34.0),
+        (16.0, 15.0, 17.0),
+        (82.0, 80.0, 84.0),
+        (64.0, 62.0, 66.0),
+        (45.0, 44.0, 46.0),
+    ]
+    for cand in ("lepen", "melenchon"):
+        for idx, domain in enumerate(PolicyDomain):
+            s_final, s_gem, s_cla = score_pairs[idx]
+            claims.append(
+                Claim(
+                    id=f"claim-{cand}-{domain.value}",
+                    blind_id=uuid4(),
+                    candidate_id=cand,
+                    domain=domain,
+                    source_type=ClaimSourceType.OFFICIAL_PROGRAM,
+                    claim_type=ClaimType.EMPIRICAL_FACT,
+                    verbatim_quote_fr="Les données publiques montrent une tendance nette.",
+                    verbatim_quote_en="Public data shows a clear trend.",
+                    source_url="https://example.org/source",
+                    statement_date="2026-11-20",
+                    neutral_proposition=BilingualText(
+                        fr="Les séries statistiques publiques confirment cette tendance.",
+                        en="Public statistical series confirm this trend.",
+                    ),
+                    evaluation=ClaimEvaluation(
+                        empirical_support_score=s_final,
+                        consensus_strength=ConsensusStrength.HIGH,
+                        synthesis=BilingualText(
+                            fr="Synthèse appuyée par les séries publiques de référence.",
+                            en="Synthesis supported by reference public statistics.",
+                        ),
+                        steelman=BilingualText(
+                            fr="Interprétation charitable cohérente avec les séries INSEE.",
+                            en="Charitable interpretation consistent with INSEE series.",
+                        ),
+                        counter_evidence=BilingualText(
+                            fr="Des effets de périmètre nuancent toutefois la comparaison.",
+                            en="Scope effects nonetheless nuance the comparison.",
+                        ),
+                        cross_model_scores=CrossModelScores(
+                            gemini_score=s_gem,
+                            claude_score=s_cla,
+                            gemini_consensus=ConsensusStrength.HIGH,
+                            claude_consensus=ConsensusStrength.HIGH,
+                            reconciliation_triggered=False,
+                        ),
+                        evaluated_at=datetime(2026, 12, 15, 14, 0, tzinfo=UTC),
+                    ),
+                    citations=[cit],
+                )
+            )
+    return claims
+
+
+def _build_sample_candidate(candidate_id: str, name: str, party: str) -> Candidate:
+    """Build a valid `Candidate` schema instance for bundle export tests."""
+    return Candidate(
+        id=candidate_id,
+        name=name,
+        party=party,
+        status=CandidateStatus.ACTIVE,
+        portrait_asset=f"/portraits/{candidate_id}.webp",
+        polling=CandidatePolling(
+            weighted_pct=25.0,
+            as_of_date="2026-12-15",
+            wave_count_90d=5,
+            institute_count_90d=3,
+            qualifying_waves_90d=5,
+            qualifying_institutes_90d=3,
+        ),
+        coordinates=CandidateCoordinates(x=0.2, y=-0.1),
+        veracity_summary=CandidateVeracitySummary(
+            weighted_score=74.5,
+            scored_claim_count=8,
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 1. Help & subcommand registration
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--help"],
+        ["polls", "--help"],
+        ["citations", "--help"],
+        ["blind", "--help"],
+        ["youtube", "--help"],
+        ["audit", "--help"],
+        ["export", "--help"],
+        ["portraits", "--help"],
+        ["validate-all", "--help"],
+    ],
+)
+def test_cli_help_commands_succeed(args: list[str]) -> None:
+    """Every root and subcommand group exposes valid `--help` output."""
+    result = runner.invoke(cli.app, args)
+    assert result.exit_code == 0, result.output
+    assert "Usage:" in result.output
+
+
+# ---------------------------------------------------------------------------
+# 2. `fe-pipeline polls aggregate`
+# ---------------------------------------------------------------------------
+
+
+def test_polls_aggregate_real_seed_smoke_and_output(tmp_path: Path) -> None:
+    """`polls aggregate` validates all 74 real seed polls and writes processed outputs."""
+    out_dir = tmp_path / "processed"
+    result = runner.invoke(
+        cli.app,
+        [
+            "polls",
+            "aggregate",
+            "--polls-path",
+            str(DATA_RAW_DIR / "polls_2027_seed.json"),
+            "--as-of",
+            "2026-12-15",
+            "--withdrawn",
+            "tondelier",
+            "--output-dir",
+            str(out_dir),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "lepen" in result.output
+    assert "melenchon" in result.output
+    assert "lisnard" in result.output
+    assert "74" in result.output
+
+    polls_out = out_dir / "polls.json"
+    cands_out = out_dir / "candidates_polling.json"
+    assert polls_out.is_file()
+    assert cands_out.is_file()
+
+    polls_payload = json.loads(polls_out.read_text(encoding="utf-8"))
+    assert polls_payload["record_count"] == 74
+    assert polls_payload["schema_version"] == SCHEMA_VERSION
+
+    cands_payload = json.loads(cands_out.read_text(encoding="utf-8"))
+    assert cands_payload["total_polls"] == 74
+    by_id = {c["candidate_id"]: c for c in cands_payload["candidates"]}
+    assert by_id["lepen"]["status"] == "active"
+    assert by_id["tondelier"]["status"] == "withdrawn"
+    assert by_id["lepen"]["polling"]["weighted_pct"] > 25.0
+
+
+def test_polls_aggregate_rejects_bad_date_and_uncertified_pollster(tmp_path: Path) -> None:
+    """`polls aggregate` exits non-zero on invalid dates or uncertified institutes."""
+    bad_date = runner.invoke(cli.app, ["polls", "aggregate", "--as-of", "not-a-date"])
+    assert bad_date.exit_code == 1
+
+    bad_polls = tmp_path / "bad_polls.json"
+    bad_polls.write_text(
+        json.dumps(
+            {
+                "polls": [
+                    {
+                        "id": "rogue-1",
+                        "pollster": "Twitter Poll Inc",
+                        "commissioner": "Nobody",
+                        "fieldwork_start": "2026-12-01",
+                        "fieldwork_end": "2026-12-02",
+                        "sample_size": 1000,
+                        "sampling_method": "Online",
+                        "margin_of_error": 3.1,
+                        "hypothesis_label": "H1",
+                        "source_url": "https://example.org/poll",
+                        "results": [
+                            {
+                                "candidate_id": "lepen",
+                                "candidate_name": "Marine Le Pen",
+                                "voting_intention_pct": 30.0,
+                            }
+                        ],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = runner.invoke(cli.app, ["polls", "aggregate", "--polls-path", str(bad_polls)])
+    assert res.exit_code == 1
+
+
+# ---------------------------------------------------------------------------
+# 3. `fe-pipeline citations verify`
+# ---------------------------------------------------------------------------
+
+
+def test_citations_verify_dry_run_real_calibration_and_briefs(tmp_path: Path) -> None:
+    """`citations verify --dry-run` passes on real calibration and topic-brief seed datasets."""
+    report_out = tmp_path / "cit_report.json"
+    res_cal = runner.invoke(
+        cli.app,
+        [
+            "citations",
+            "verify",
+            str(DATA_DIR / "calibration" / "benchmark_claims.json"),
+            "--dry-run",
+            "--out",
+            str(report_out),
+        ],
+    )
+    assert res_cal.exit_code == 0, res_cal.output
+    report = json.loads(report_out.read_text(encoding="utf-8"))
+    assert report["total"] == 84
+    assert report["failed"] == 0
+
+    res_briefs = runner.invoke(
+        cli.app,
+        [
+            "citations",
+            "verify",
+            str(DATA_DIR / "seeds" / "topic_briefs_seed.json"),
+            "--dry-run",
+        ],
+    )
+    assert res_briefs.exit_code == 0, res_briefs.output
+
+
+def test_citations_verify_dry_run_catches_tier4_and_bad_doi(tmp_path: Path) -> None:
+    """`citations verify --dry-run` rejects missing Tier 4 disclosures, promotions, and bad DOIs."""
+    bad_file = tmp_path / "bad_cits.json"
+    bad_file.write_text(
+        json.dumps(
+            {
+                "citations": [
+                    _sample_citation_dict(
+                        "cit-bad-doi",
+                        doi="not-a-valid-doi",
+                    ),
+                    _sample_citation_dict(
+                        "cit-unlabeled-t4",
+                        tier=4,
+                        url="https://www.institutmontaigne.org/expressions/note",
+                        venue="Institut Montaigne",
+                        disclosure=None,
+                    ),
+                    _sample_citation_dict(
+                        "cit-promoted-thinktank",
+                        tier=2,
+                        url="https://tnova.fr/notes/test",
+                        venue="Terra Nova",
+                        disclosure={"fr": "Think tank.", "en": "Think tank."},
+                    ),
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = runner.invoke(cli.app, ["citations", "verify", str(bad_file), "--dry-run"])
+    assert res.exit_code == 1
+    assert "3 failed" in res.output
+
+
+def test_citations_verify_live_mode_mocked_offline(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`citations verify --live --check-archive` delegates cleanly to `CitationGate`."""
+    cits_file = tmp_path / "live_cits.json"
+    cits_file.write_text(
+        json.dumps({"citations": [_sample_citation_dict("cit-live-1")]}),
+        encoding="utf-8",
+    )
+
+    seen_check_archive: list[bool] = []
+
+    async def _fake_verify(
+        self: Any,
+        citation: Citation,
+        *,
+        check_archive: bool = False,
+    ) -> CitationVerificationResult:
+        seen_check_archive.append(check_archive)
+        return CitationVerificationResult(
+            citation_id=citation.id,
+            verified=True,
+            normalized_doi=citation.doi,
+            resolved_url=str(citation.url),
+            archive_url="https://web.archive.org/web/20261215/https://www.insee.fr/fr/statistiques/8000001",
+            verification_source="http",
+            http_status=200,
+            classified_tier=EvidenceTier.TIER_2,
+            verified_citation=citation,
+        )
+
+    monkeypatch.setattr(cli.CitationGate, "verify_citation", _fake_verify)
+    res = runner.invoke(
+        cli.app,
+        ["citations", "verify", str(cits_file), "--live", "--check-archive"],
+    )
+    assert res.exit_code == 0, res.output
+    assert seen_check_archive == [True]
+    assert "LIVE (CitationGate)" in res.output
+    assert "1 passed" in res.output
+
+
+# ---------------------------------------------------------------------------
+# 4. `fe-pipeline blind prepare` & `fe-pipeline blind relink`
+# ---------------------------------------------------------------------------
+
+
+def test_blind_prepare_and_relink_roundtrip(tmp_path: Path) -> None:
+    """Full blind prepare -> relink workflow preserves vault isolation and validates Claims."""
+    raw_claims_path = tmp_path / "raw_claims.json"
+    raw_claims_path.write_text(
+        json.dumps({"claims": [_sample_raw_claim_dict("claim-debt-1")]}),
+        encoding="utf-8",
+    )
+    envelope_path = tmp_path / "envelope.json"
+    vault_path = tmp_path / "relink_vault.json"
+    prompts_dir = tmp_path / "prompts"
+
+    prep = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "prepare",
+            str(raw_claims_path),
+            "--batch-id",
+            "batch-2026-12-test",
+            "--out-envelope",
+            str(envelope_path),
+            "--vault",
+            str(vault_path),
+            "--prompts-dir",
+            str(prompts_dir),
+        ],
+    )
+    assert prep.exit_code == 0, prep.output
+    assert envelope_path.is_file()
+    assert vault_path.is_file()
+    assert (os.stat(vault_path).st_mode & 0o777) == 0o600
+    assert (prompts_dir / "batch-2026-12-test_steelman_prompt.md").is_file()
+    assert (prompts_dir / "batch-2026-12-test_critique_prompt.md").is_file()
+
+    envelope_data = json.loads(envelope_path.read_text(encoding="utf-8"))
+    assert len(envelope_data["propositions"]) == 1
+    blind_id = envelope_data["propositions"][0]["blind_id"]
+    assert "candidate_id" not in envelope_data["propositions"][0]
+
+    evals_path = tmp_path / "evals.json"
+    evals_path.write_text(
+        json.dumps({blind_id: _sample_evaluation_dict()}),
+        encoding="utf-8",
+    )
+    cits_path = tmp_path / "cits.json"
+    cits_path.write_text(
+        json.dumps({blind_id: [_sample_citation_dict()]}),
+        encoding="utf-8",
+    )
+    relinked_out = tmp_path / "relinked_claims.json"
+
+    relink = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "relink",
+            str(evals_path),
+            str(cits_path),
+            "--vault",
+            str(vault_path),
+            "--out",
+            str(relinked_out),
+        ],
+    )
+    assert relink.exit_code == 0, relink.output
+    assert relinked_out.is_file()
+    out_data = json.loads(relinked_out.read_text(encoding="utf-8"))
+    assert out_data["record_count"] == 1
+    assert out_data["records"][0]["id"] == "claim-debt-1"
+    assert out_data["records"][0]["candidate_id"] == "lepen"
+    assert out_data["records"][0]["evaluation"]["empirical_support_score"] == 88.0
+
+
+def test_blind_prepare_blocks_identity_leak_and_normative(tmp_path: Path) -> None:
+    """`blind prepare` rejects candidate identity leaks and normative claims by default."""
+    leaked_path = tmp_path / "leaked.json"
+    leaked_path.write_text(
+        json.dumps(
+            [
+                _sample_raw_claim_dict(
+                    "claim-leak",
+                    neutral_fr=(
+                        "Marine Le Pen affirme que la dette publique dépasse 110\u202f% du PIB."
+                    ),
+                )
+            ]
+        ),
+        encoding="utf-8",
+    )
+    res_leak = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "prepare",
+            str(leaked_path),
+            "--batch-id",
+            "b-leak",
+            "--out-envelope",
+            str(tmp_path / "env_leak.json"),
+            "--vault",
+            str(tmp_path / "vault_leak.json"),
+        ],
+    )
+    assert res_leak.exit_code == 1
+    assert not (tmp_path / "vault_leak.json").exists()
+
+    norm_path = tmp_path / "normative.json"
+    norm_path.write_text(
+        json.dumps(
+            [
+                _sample_raw_claim_dict("claim-ok"),
+                _sample_raw_claim_dict("claim-norm", claim_type="normative_value"),
+            ]
+        ),
+        encoding="utf-8",
+    )
+    res_fail = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "prepare",
+            str(norm_path),
+            "--batch-id",
+            "b-norm-fail",
+            "--out-envelope",
+            str(tmp_path / "env_nf.json"),
+            "--vault",
+            str(tmp_path / "vault_nf.json"),
+        ],
+    )
+    assert res_fail.exit_code == 1
+
+    res_skip = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "prepare",
+            str(norm_path),
+            "--batch-id",
+            "b-norm-skip",
+            "--out-envelope",
+            str(tmp_path / "env_ns.json"),
+            "--vault",
+            str(tmp_path / "vault_ns.json"),
+            "--skip-normative",
+        ],
+    )
+    assert res_skip.exit_code == 0, res_skip.output
+
+
+def test_blind_relink_rejects_incomplete_vault_and_unknown_blind_id(tmp_path: Path) -> None:
+    """`blind relink` fails on missing vault evaluations or unknown blind_id keys."""
+    raw_claims_path = tmp_path / "two_claims.json"
+    raw_claims_path.write_text(
+        json.dumps(
+            [
+                _sample_raw_claim_dict("claim-1", candidate_id="lepen"),
+                _sample_raw_claim_dict("claim-2", candidate_id="melenchon"),
+            ]
+        ),
+        encoding="utf-8",
+    )
+    envelope_path = tmp_path / "env.json"
+    vault_path = tmp_path / "vault.json"
+    prep = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "prepare",
+            str(raw_claims_path),
+            "--batch-id",
+            "b-incomplete",
+            "--out-envelope",
+            str(envelope_path),
+            "--vault",
+            str(vault_path),
+        ],
+    )
+    assert prep.exit_code == 0, prep.output
+    props = json.loads(envelope_path.read_text(encoding="utf-8"))["propositions"]
+    bid0 = props[0]["blind_id"]
+
+    partial_evals = tmp_path / "partial_evals.json"
+    partial_evals.write_text(json.dumps({bid0: _sample_evaluation_dict()}), encoding="utf-8")
+    partial_cits = tmp_path / "partial_cits.json"
+    partial_cits.write_text(json.dumps({bid0: [_sample_citation_dict()]}), encoding="utf-8")
+
+    # Default --require-complete rejects partial relink
+    res_fail = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "relink",
+            str(partial_evals),
+            str(partial_cits),
+            "--vault",
+            str(vault_path),
+            "--out",
+            str(tmp_path / "out_fail.json"),
+        ],
+    )
+    assert res_fail.exit_code == 1
+
+    # Explicit --allow-partial succeeds cleanly
+    res_partial = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "relink",
+            str(partial_evals),
+            str(partial_cits),
+            "--vault",
+            str(vault_path),
+            "--out",
+            str(tmp_path / "out_partial.json"),
+            "--allow-partial",
+        ],
+    )
+    assert res_partial.exit_code == 0, res_partial.output
+
+    # Unknown blind_id always fails
+    unknown_evals = tmp_path / "unknown_evals.json"
+    unknown_evals.write_text(
+        json.dumps({str(uuid4()): _sample_evaluation_dict()}),
+        encoding="utf-8",
+    )
+    res_unknown = runner.invoke(
+        cli.app,
+        [
+            "blind",
+            "relink",
+            str(unknown_evals),
+            str(partial_cits),
+            "--vault",
+            str(vault_path),
+            "--out",
+            str(tmp_path / "out_unknown.json"),
+            "--allow-partial",
+        ],
+    )
+    assert res_unknown.exit_code == 1
+
+
+# ---------------------------------------------------------------------------
+# 5. `fe-pipeline youtube verify-quote`
+# ---------------------------------------------------------------------------
+
+
+def test_youtube_verify_quote_vtt_and_json3_fixtures(tmp_path: Path) -> None:
+    """`youtube verify-quote` verifies French quotes offline from VTT and JSON3 fixtures."""
+    vtt_path = tmp_path / "interview.vtt"
+    vtt_path.write_text(
+        "WEBVTT\n\n"
+        "00:01:58.000 --> 00:02:02.500\n"
+        "Bonjour à tous, parlons maintenant du budget de l'État.\n\n"
+        "00:02:02.500 --> 00:02:07.000\n"
+        "La dette publique française atteint aujourd'hui plus de 110 pour cent du PIB.\n",
+        encoding="utf-8",
+    )
+    json_out = tmp_path / "yt_result.json"
+    res = runner.invoke(
+        cli.app,
+        [
+            "youtube",
+            "verify-quote",
+            "https://www.youtube.com/watch?v=ZdgBdbhKZrU",
+            "--quote-fr",
+            "La dette publique française atteint aujourd'hui plus de 110 % du PIB",
+            "--claimed-sec",
+            "124.0",
+            "--vtt-file",
+            str(vtt_path),
+            "--json-out",
+            str(json_out),
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    assert "VERIFIED" in res.output
+    assert "https://www.youtube.com/watch?v=ZdgBdbhKZrU&t=122s" in res.output
+    assert "https://www.youtube-nocookie.com/embed/ZdgBdbhKZrU?start=122" in res.output
+
+    saved = json.loads(json_out.read_text(encoding="utf-8"))
+    assert saved["verified"] is True
+    assert saved["video_id"] == "ZdgBdbhKZrU"
+
+    # Excess drift fails cleanly with exit code 1
+    drift_res = runner.invoke(
+        cli.app,
+        [
+            "youtube",
+            "verify-quote",
+            "https://youtu.be/ZdgBdbhKZrU",
+            "--quote-fr",
+            "La dette publique française atteint aujourd'hui plus de 110 % du PIB",
+            "--claimed-sec",
+            "300.0",
+            "--vtt-file",
+            str(vtt_path),
+        ],
+    )
+    assert drift_res.exit_code == 1
+    assert "timestamp_drift_exceeded" in drift_res.output
+
+    # JSON3 fixture path
+    json3_path = tmp_path / "interview.json3"
+    json3_path.write_text(
+        json.dumps(
+            {
+                "events": [
+                    {
+                        "tStartMs": 60000,
+                        "dDurationMs": 4000,
+                        "segs": [
+                            {
+                                "utf8": (
+                                    "Le nucléaire représente environ 65 pour cent "
+                                    "de l'électricité."
+                                )
+                            }
+                        ],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    json3_res = runner.invoke(
+        cli.app,
+        [
+            "youtube",
+            "verify-quote",
+            "https://www.youtube.com/watch?v=QiNez2-bmLc",
+            "--quote-fr",
+            "Le nucléaire représente environ 65 % de l'électricité",
+            "--claimed-sec",
+            "61.0",
+            "--vtt-file",
+            str(json3_path),
+        ],
+    )
+    assert json3_res.exit_code == 0, json3_res.output
+    assert "https://www.youtube-nocookie.com/embed/QiNez2-bmLc?start=60" in json3_res.output
+
+
+def test_youtube_verify_quote_mocked_ytdlp_and_missing_captions(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`youtube verify-quote` delegates to `fetch_ytdlp_captions` when `--vtt-file` is omitted."""
+    monkeypatch.setattr(
+        cli,
+        "fetch_ytdlp_captions",
+        lambda url, lang="fr": [
+            TranscriptSegment(
+                start_sec=45.0,
+                end_sec=49.5,
+                text="Nous devons réduire le déficit public sous les trois pour cent.",
+            )
+        ],
+    )
+    ok_res = runner.invoke(
+        cli.app,
+        [
+            "youtube",
+            "verify-quote",
+            "https://www.youtube.com/watch?v=FzzQgJntbqQ",
+            "--quote-fr",
+            "Nous devons réduire le déficit public sous les trois pour cent",
+            "--claimed-sec",
+            "46.0",
+        ],
+    )
+    assert ok_res.exit_code == 0, ok_res.output
+    assert "https://www.youtube.com/watch?v=FzzQgJntbqQ&t=45s" in ok_res.output
+
+    def _raise_no_captions(url: str, lang: str = "fr") -> list[TranscriptSegment]:
+        raise CaptionNotFoundError("No 'fr' captions")
+
+    monkeypatch.setattr(cli, "fetch_ytdlp_captions", _raise_no_captions)
+    err_res = runner.invoke(
+        cli.app,
+        [
+            "youtube",
+            "verify-quote",
+            "https://www.youtube.com/watch?v=FzzQgJntbqQ",
+            "--quote-fr",
+            "Une citation quelconque",
+            "--claimed-sec",
+            "10.0",
+        ],
+    )
+    assert err_res.exit_code == 1
+
+
+# ---------------------------------------------------------------------------
+# 6. `fe-pipeline audit run`
+# ---------------------------------------------------------------------------
+
+
+def test_audit_run_full_suite_passes_and_writes_report(tmp_path: Path) -> None:
+    """`audit run` checks symmetry, calibration, framing, alpha, quiz, and typography."""
+    claims = _build_symmetric_claims()
+    claims_path = tmp_path / "claims.json"
+    claims_path.write_text(
+        json.dumps([c.model_dump(mode="json") for c in claims], ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    bench_path = DATA_DIR / "calibration" / "benchmark_claims.json"
+    bench_data = json.loads(bench_path.read_text(encoding="utf-8"))
+    observed: dict[str, dict[str, Any]] = {}
+    for item in bench_data["claims"]:
+        low = item.get("expected_support_min")
+        high = item.get("expected_support_max")
+        score = None if low is None or high is None else round((low + high) / 2.0, 2)
+        observed[item["id"]] = {
+            "empirical_support_score": score,
+            "consensus_strength": item["expected_consensus_strength"],
+        }
+    obs_path = tmp_path / "observed.json"
+    obs_path.write_text(json.dumps(observed), encoding="utf-8")
+
+    framing_path = tmp_path / "framing.json"
+    framing_path.write_text(
+        json.dumps(
+            {
+                "pairs": [
+                    {"id": "f1", "score_left": 70.0, "score_right": 71.0},
+                    {"id": "f2", "score_left": 45.0, "score_right": 44.0},
+                    {"id": "f3", "score_left": 82.0, "score_right": 80.0},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    audit_out = tmp_path / "audit_report.json"
+    res = runner.invoke(
+        cli.app,
+        [
+            "audit",
+            "run",
+            "--claims",
+            str(claims_path),
+            "--benchmark",
+            str(bench_path),
+            "--benchmark-observed",
+            str(obs_path),
+            "--framing",
+            str(framing_path),
+            "--quiz",
+            str(DATA_DIR / "seeds" / "quiz_items_seed.json"),
+            "--report-id",
+            "audit-test-01",
+            "--out",
+            str(audit_out),
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    report = json.loads(audit_out.read_text(encoding="utf-8"))
+    assert report["overall_passed"] is True
+    assert report["coverage_symmetry"]["symmetry_index"] == pytest.approx(1.0)
+    assert report["calibration_benchmark"]["passed"] is True
+    assert report["counterfactual_framing"]["passed"] is True
+    assert report["inter_rater_reliability"]["krippendorff_alpha"] > 0.95
+    assert report["french_typography_issue_count"] == 0
+    assert report["quiz_audit"]["passed"] is True
+
+
+def test_audit_run_fails_on_framing_bias(tmp_path: Path) -> None:
+    """`audit run` exits 1 when counterfactual framing delta breaches D17 limits."""
+    bad_framing = tmp_path / "bad_framing.json"
+    bad_framing.write_text(
+        json.dumps([["f1", 85.0, 40.0], ["f2", 80.0, 35.0]]),
+        encoding="utf-8",
+    )
+    res = runner.invoke(cli.app, ["audit", "run", "--framing", str(bad_framing)])
+    assert res.exit_code == 1
+
+
+# ---------------------------------------------------------------------------
+# 7. `fe-pipeline export bundle`
+# ---------------------------------------------------------------------------
+
+
+def test_export_bundle_full_release_with_manifest_verification(tmp_path: Path) -> None:
+    """`export bundle` creates JSON/CSV/Parquet/BibTeX/APA files + verified SHA-256 manifest."""
+    claims = _build_symmetric_claims()[:2]
+    candidates = [
+        _build_sample_candidate("lepen", "Marine Le Pen", "Rassemblement national"),
+        _build_sample_candidate("melenchon", "Jean-Luc Mélenchon", "La France insoumise"),
+    ]
+    cands_path = tmp_path / "candidates.json"
+    cands_path.write_text(
+        json.dumps([c.model_dump(mode="json") for c in candidates], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    claims_path = tmp_path / "claims.json"
+    claims_path.write_text(
+        json.dumps([c.model_dump(mode="json") for c in claims], ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    bundle_dir = tmp_path / "release_bundle"
+    res = runner.invoke(
+        cli.app,
+        [
+            "export",
+            "bundle",
+            "--out-dir",
+            str(bundle_dir),
+            "--polls",
+            str(DATA_RAW_DIR / "polls_2027_seed.json"),
+            "--candidates",
+            str(cands_path),
+            "--claims",
+            str(claims_path),
+            "--topic-briefs",
+            str(DATA_DIR / "seeds" / "topic_briefs_seed.json"),
+            "--quiz-items",
+            str(DATA_DIR / "seeds" / "quiz_items_seed.json"),
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    assert verify_bundle_manifest(bundle_dir) == []
+    for expected in (
+        "candidates.json",
+        "candidates.csv",
+        "candidates.parquet",
+        "polls.json",
+        "polls.csv",
+        "polls.parquet",
+        "claims.json",
+        "claims.csv",
+        "claims.parquet",
+        "topic_briefs.json",
+        "quiz_items.json",
+        "citations.bib",
+        "citations_apa.txt",
+        "manifest.json",
+    ):
+        assert (bundle_dir / expected).is_file(), f"Missing {expected}"
+
+
+# ---------------------------------------------------------------------------
+# 8. `fe-pipeline portraits seals` & `fe-pipeline portraits render`
+# ---------------------------------------------------------------------------
+
+
+def test_portraits_seals_and_render(tmp_path: Path) -> None:
+    """`portraits seals` generates A–L guilloché SVGs and `portraits render` creates plates."""
+    seals_dir = tmp_path / "seals"
+    res_seals = runner.invoke(
+        cli.app,
+        ["portraits", "seals", "--preset", "revue", "--out-dir", str(seals_dir)],
+    )
+    assert res_seals.exit_code == 0, res_seals.output
+    for letter in "abcdefghijkl":
+        svg_path = seals_dir / f"seal_{letter}.svg"
+        assert svg_path.is_file()
+        svg_text = svg_path.read_text(encoding="utf-8")
+        assert "<svg" in svg_text
+        assert "#EFEAE0" in svg_text  # La Revue vellum masked ground
+        assert "#9B2226" in svg_text  # La Revue carmine accent
+
+    bad_preset = runner.invoke(
+        cli.app,
+        ["portraits", "seals", "--preset", "nonexistent", "--out-dir", str(seals_dir)],
+    )
+    assert bad_preset.exit_code == 1
+
+    # Synthetic RGB source image for parameterized portrait rendering
+    src_img = tmp_path / "source.png"
+    Image.new("RGB", (300, 400), color=(140, 120, 105)).save(src_img)
+    out_plate = tmp_path / "plate.webp"
+
+    res_render = runner.invoke(
+        cli.app,
+        [
+            "portraits",
+            "render",
+            "--input",
+            str(src_img),
+            "--output",
+            str(out_plate),
+            "--preset",
+            "instrument",
+            "--engraving-mode",
+            "stipple",
+            "--size",
+            "128",
+            "--format",
+            "WEBP",
+        ],
+    )
+    assert res_render.exit_code == 0, res_render.output
+    assert out_plate.is_file()
+    with Image.open(out_plate) as rendered:
+        assert rendered.size == (128, 128)
+
+
+# ---------------------------------------------------------------------------
+# 9. `fe-pipeline validate-all`
+# ---------------------------------------------------------------------------
+
+
+def test_validate_all_real_data_tree_passes() -> None:
+    """`validate-all` passes all 9 integrity checks cleanly on the real repository `data/` tree."""
+    res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(DATA_DIR)])
+    assert res.exit_code == 0, res.output
+    assert "0 failed" in res.output
+    assert "9 passed" in res.output
+
+
+def test_validate_all_catches_errors_and_handles_optional_quiz(tmp_path: Path) -> None:
+    """`validate-all` detects broken JSON, typography errors, `@CNEWS`, and skips absent quiz."""
+    raw = tmp_path / "raw"
+    cal = tmp_path / "calibration"
+    seeds = tmp_path / "seeds"
+    raw.mkdir()
+    cal.mkdir()
+    seeds.mkdir()
+
+    # Clean minimal tree without quiz_items_seed.json -> passes with SKIP on quiz
+    (raw / "candidates_2027_seed.json").write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        "id": "lepen",
+                        "name": "Marine Le Pen",
+                        "current_role_fr": "Députée\u202f; candidate déclarée.",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    ok_res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert ok_res.exit_code == 0, ok_res.output
+    assert "SKIP" in ok_res.output
+
+    # Inject disallowed `@CNEWS` handle trap and French typography defect -> exits 1
+    (raw / "youtube_channel_roster.json").write_text(
+        json.dumps({"channels": [{"handle": "@CNEWS"}], "smoke_test_videos": []}),
+        encoding="utf-8",
+    )
+    (seeds / "bad_typo.json").write_text(
+        json.dumps({"note": {"fr": "Un chiffre : 10% sans espace fine !"}}),
+        encoding="utf-8",
+    )
+    fail_res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert fail_res.exit_code == 1
+    assert "FAIL" in fail_res.output
+
+
+def test_validate_all_catches_slug_mismatch_and_broken_json(tmp_path: Path) -> None:
+    """`validate-all` flags broken JSON, invalid portrait credit fields, and imbalanced quiz."""
+    raw = tmp_path / "raw"
+    seeds = tmp_path / "seeds"
+    raw.mkdir()
+    seeds.mkdir()
+
+    (raw / "broken.json").write_text("{not valid json", encoding="utf-8")
+    (raw / "portrait_sources.json").write_text(
+        json.dumps(
+            {
+                "portraits": [
+                    {
+                        "candidate_id": "BAD SLUG!",
+                        "name": "Test",
+                        "author": "",
+                        "license": "CC BY 4.0",
+                        "source_url": "not-a-url",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    (seeds / "quiz_items_seed.json").write_text(
+        json.dumps(
+            {
+                "quiz_items": [
+                    {
+                        "id": "q-1",
+                        "tier": "core_15",
+                        "domain": "economy_tax",
+                        "statement": {"fr": "Proposition un.", "en": "Statement one."},
+                        "axis_weights": {"x": 1.0, "y": 0.0},
+                        "polarity": 1,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert res.exit_code == 1
+    assert "JSON Syntax" in res.output
+    assert "Portrait Credit Schema" in res.output
+    assert "Core-15 Quiz & Polarity" in res.output
