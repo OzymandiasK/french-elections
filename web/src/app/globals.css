@@ -1,0 +1,614 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * Edition I — L’Enquête (Locked Flagship Visual Design System)
+ * Le Monde / Les Décodeurs × NYT Graphics × Financial Times
+ * Governed by the 12 Anti-Slop Design Laws (docs/design-taste-research.md)
+ * ============================================================================ */
+
+:root {
+  /* Paper & Ink */
+  --paper: #FBF9F5;
+  --paper-recessed: #F2EEE6;
+  --paper-masked: #F5F1E8;
+  --paper-elevated: #FFFFFF;
+  --ink: #161D24;
+  --ink-muted: #57544D;
+  --ink-faint: #6B665D;
+
+  /* Hairlines & Structural Rules (<= 11% default opacity) */
+  --rule: rgba(22, 29, 36, 0.11);
+  --rule-grid: rgba(22, 29, 36, 0.085);
+  --rule-axis: rgba(22, 29, 36, 0.22);
+  --rule-strong: rgba(22, 29, 36, 0.36);
+
+  /* Single Institutional Press Accent + Ochre Hairline Highlight */
+  --accent: #025E8A;
+  --accent-hover: #014668;
+  --ochre: #C69214;
+  --ochre-soft: rgba(198, 146, 20, 0.48);
+
+  /* Desaturated Mineral Consensus Palette */
+  --cons-high: #025E8A;
+  --cons-mod: #547A74;
+  --cons-cont: #C69214;
+  --cons-insuff: #CFC9BE;
+  --masked-ring: #6E6A62;
+
+  /* Mineral-Pigment Left-to-Right X-Axis Ring Spectrum */
+  --spectrum-far-left: #9A3434;
+  --spectrum-left: #B5674A;
+  --spectrum-center: #7B7263;
+  --spectrum-right: #3D6A73;
+  --spectrum-far-right: #1E4B7A;
+
+  /* Typography — Mapped to next/font/google variables (zero Inter/Space Grotesk) */
+  --font-serif: var(--font-spectral), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-libre-franklin), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-kicker: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+
+  /* Broadsheet Measure & Rhythm */
+  --gutter: clamp(1.15rem, 3.1vw, 2.75rem);
+  --page-max: 1384px;
+  --measure-prose: 64ch;
+
+  /* Instrument-Grade Motion Curves (Apple WWDC + Emil Kowalski) */
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-recessed: var(--paper-recessed);
+  --color-paper-masked: var(--paper-masked);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ochre: var(--ochre);
+  --color-cons-high: var(--cons-high);
+  --color-cons-mod: var(--cons-mod);
+  --color-cons-cont: var(--cons-cont);
+  --color-cons-insuff: var(--cons-insuff);
+  --color-rule: var(--rule);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-kicker: var(--font-kicker);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-feature-settings: "kern" 1, "liga" 1;
+  overflow-x: clip;
+  transition: background-color 240ms var(--ease-ui);
+}
+
+body[data-masked="true"] {
+  background-color: var(--paper-masked);
+}
+
+::selection {
+  background: rgba(2, 94, 138, 0.15);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Broadsheet Page Container & Shared Editorial Typography Primitives
+ * ============================================================================ */
+
+.enquete-sheet {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(10px, 1.3vh, 16px) var(--gutter) clamp(3.5rem, 6vh, 5rem);
+}
+
+.rubrique-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 5px;
+}
+
+.rubrique-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rubrique-mark {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--ochre);
+  flex-shrink: 0;
+}
+
+.rubrique-text {
+  font-family: var(--font-kicker);
+  font-weight: 600;
+  font-size: 0.84rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.1;
+}
+
+.enquete-h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 3.1vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.enquete-h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.enquete-chapo {
+  margin: 7px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.05vw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--ink-muted);
+  max-width: 78ch;
+}
+
+.editorial-kicker {
+  font-family: var(--font-kicker);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.editorial-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(2, 94, 138, 0.36);
+  text-underline-offset: 3px;
+  transition: color 140ms var(--ease-ui), text-decoration-color 140ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .editorial-link:hover {
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* ============================================================================
+ * Whisper-Quiet Top Masthead Navigation (<= 44px, Zero SaaS Navbar Clutter)
+ * ============================================================================ */
+
+.masthead-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: rgba(251, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 240ms var(--ease-ui);
+}
+
+body[data-masked="true"] .masthead-bar {
+  background-color: rgba(245, 241, 232, 0.95);
+  border-bottom-color: rgba(198, 146, 20, 0.35);
+}
+
+.masthead-bar-inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.masthead-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.masthead-brand-sub {
+  font-family: var(--font-kicker);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.masthead-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.masthead-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
+}
+
+.masthead-nav-link[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--ochre);
+}
+
+@media (hover: hover) {
+  .masthead-nav-link:hover {
+    color: var(--ink);
+  }
+}
+
+.masthead-utilities {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .masthead-bar-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: 12px;
+    padding-top: 8px;
+  }
+
+  .masthead-brand {
+    order: 1;
+    padding-bottom: 8px;
+  }
+
+  .masthead-utilities {
+    order: 2;
+    padding-bottom: 8px;
+  }
+
+  .masthead-nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .masthead-nav-link {
+    padding: 7px 0;
+    font-size: 0.8rem;
+  }
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.lang-link {
+  color: var(--ink-faint);
+  text-decoration: none;
+  padding: 2px 1px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
+}
+
+.lang-link[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ochre);
+}
+
+@media (hover: hover) {
+  .lang-link:hover {
+    color: var(--ink);
+  }
+}
+
+/* ============================================================================
+ * Mode Masqué Invitation & Quiet Hairline Banner (D39)
+ * ============================================================================ */
+
+.mask-invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 16px;
+  border-left: 1.5px solid var(--rule-axis);
+  padding-bottom: 2px;
+  max-width: 245px;
+  transition: border-color 180ms var(--ease-ui);
+}
+
+body[data-masked="true"] .mask-invitation {
+  border-left-color: var(--ochre);
+}
+
+.mask-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--accent);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--ochre);
+  transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui), transform 100ms ease-out;
+}
+
+.mask-trigger:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .mask-trigger:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent);
+  }
+}
+
+body[data-masked="true"] .mask-trigger {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.masked-ribbon {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(198, 146, 20, 0.35);
+  background: linear-gradient(90deg, rgba(242, 238, 230, 0.72), rgba(242, 238, 230, 0.12));
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.masked-ribbon-text {
+  padding-left: 10px;
+  border-left: 2px solid var(--ochre);
+}
+
+.masked-ribbon-cta {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--ochre);
+  padding-bottom: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
+}
+
+/* ============================================================================
+ * Bret Victor Inline Editorial Lens Line (<= 40px)
+ * ============================================================================ */
+
+.lens-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.87rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.lens-phrase {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: var(--ink);
+  padding: 1px 0;
+  border-bottom: 1.5px solid var(--ochre-soft);
+  transition: color 130ms var(--ease-ui), border-color 130ms var(--ease-ui), transform 100ms ease-out;
+  white-space: nowrap;
+}
+
+.lens-phrase:active {
+  transform: scale(0.97);
+}
+
+.lens-phrase[data-filtered="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .lens-phrase:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ============================================================================
+ * Compass SVG Instrument Micro-Interactions (GPU-only transform/opacity)
+ * ============================================================================ */
+
+.candidate-pos {
+  transition: transform 360ms var(--ease-glide), opacity 200ms var(--ease-ui);
+  cursor: pointer;
+  outline: none;
+}
+
+.candidate-visual {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms var(--ease-ui), opacity 200ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .candidate-pos:hover .candidate-visual {
+    transform: scale(1.065);
+  }
+}
+
+.candidate-pos:focus-visible .candidate-visual {
+  transform: scale(1.065);
+}
+
+.candidate-pos:active .candidate-visual {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+@keyframes unmaskBloom {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.candidate-visual.is-unmasking {
+  animation: unmaskBloom 210ms var(--ease-ui) both;
+}
+
+/* ============================================================================
+ * Printed Broadsheet Editorial Colophon
+ * ============================================================================ */
+
+.colophon {
+  margin-top: clamp(3rem, 7vh, 5rem);
+  padding-top: 22px;
+  border-top: 2px solid rgba(22, 29, 36, 0.16);
+  position: relative;
+}
+
+.colophon::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ============================================================================
+ * Accessibility: Reduced Motion
+ * ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

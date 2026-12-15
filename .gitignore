@@ -25,3 +25,11 @@ Thumbs.db
 # Pipeline ephemeral caches & private blind relink vault (anti-peek blinding)
 data/cache/
 data/blind/relink_vault.json
+
+# Next.js web application build artifacts & build-time synced portrait copies
+web/node_modules/
+web/.next/
+web/out/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+web/public/portraits/

@@ -1,0 +1,431 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import type { AppLocale } from "@/i18n/routing";
+import {
+  CORE_DOMAINS,
+  type CalibrationClaim,
+  type ConsensusStrength,
+  type PolicyDomain,
+  type SupportTier,
+} from "@/lib/schemas";
+import { formatQuote, pickLocaleText } from "@/lib/typography";
+import { getMethodeCopy } from "./copy";
+
+interface CalibrationExplorerProps {
+  calibrationClaims: readonly CalibrationClaim[];
+}
+
+const SUPPORT_TIERS: readonly SupportTier[] = [
+  "supported",
+  "mostly_supported",
+  "mixed_nuanced",
+  "mostly_contradicted",
+  "contradicted",
+];
+
+const CONSENSUS_LEVELS: readonly ConsensusStrength[] = [
+  "high",
+  "moderate",
+  "contested",
+  "insufficient_data",
+];
+
+function supportTierColor(tier: SupportTier): string {
+  switch (tier) {
+    case "supported":
+      return "var(--accent)";
+    case "mostly_supported":
+      return "var(--cons-mod)";
+    case "mixed_nuanced":
+      return "var(--ochre)";
+    case "mostly_contradicted":
+      return "var(--spectrum-left)";
+    case "contradicted":
+      return "var(--spectrum-far-left)";
+  }
+}
+
+function consensusColor(level: ConsensusStrength): string {
+  switch (level) {
+    case "high":
+      return "var(--cons-high)";
+    case "moderate":
+      return "var(--cons-mod)";
+    case "contested":
+      return "var(--cons-cont)";
+    case "insufficient_data":
+      return "var(--cons-insuff)";
+  }
+}
+
+/**
+ * Interactive 28-Fact Calibration Benchmark Explorer & Side-by-Side
+ * Counterfactual Left vs. Right Framing Audit Viewer.
+ */
+export function CalibrationExplorer({
+  calibrationClaims,
+}: CalibrationExplorerProps) {
+  const locale = useLocale() as AppLocale;
+  const tDomains = useTranslations("domains");
+  const tTiers = useTranslations("supportTiers");
+  const tConsensus = useTranslations("consensus");
+  const tClaimTypes = useTranslations("claimTypes");
+  const copy = getMethodeCopy(locale);
+
+  const [domainFilter, setDomainFilter] = useState<PolicyDomain | "all">("all");
+  const [tierFilter, setTierFilter] = useState<SupportTier | "all">("all");
+  const [consensusFilter, setConsensusFilter] = useState<
+    ConsensusStrength | "all"
+  >("all");
+
+  // Keep the first calibration claim open by default so counterfactual framings & DOI sources are immediately inspectable
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(
+    () => new Set(calibrationClaims[0] ? [calibrationClaims[0].id] : []),
+  );
+
+  const filtered = useMemo(() => {
+    return calibrationClaims.filter((claim) => {
+      if (domainFilter !== "all" && claim.domain !== domainFilter) return false;
+      if (tierFilter !== "all" && claim.expected_support_tier !== tierFilter)
+        return false;
+      if (
+        consensusFilter !== "all" &&
+        claim.expected_consensus_strength !== consensusFilter
+      )
+        return false;
+      return true;
+    });
+  }, [calibrationClaims, domainFilter, tierFilter, consensusFilter]);
+
+  const hasActiveFilter =
+    domainFilter !== "all" || tierFilter !== "all" || consensusFilter !== "all";
+
+  function toggleRow(id: string) {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }
+
+  function expandAllFiltered() {
+    setExpandedIds(new Set(filtered.map((c) => c.id)));
+  }
+
+  function collapseAll() {
+    setExpandedIds(new Set());
+  }
+
+  function resetFilters() {
+    setDomainFilter("all");
+    setTierFilter("all");
+    setConsensusFilter("all");
+  }
+
+  const allExpanded =
+    filtered.length > 0 && filtered.every((c) => expandedIds.has(c.id));
+
+  return (
+    <div id="etalonnage" className="scroll-mt-16 mt-10 border-t border-[var(--rule)] pt-7">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="editorial-kicker">{copy.calibrationKicker}</div>
+          <h3 className="mt-1.5 font-serif text-[1.32rem] font-normal leading-[1.2] tracking-[-0.015em] text-[var(--ink)]">
+            {copy.calibrationTitle}
+          </h3>
+          <p className="mb-0 mt-2 max-w-[70ch] text-[0.88rem] leading-[1.55] text-[var(--ink-muted)]">
+            {copy.calibrationIntro}
+          </p>
+        </div>
+
+        <div className="flex items-baseline gap-4 text-[0.82rem]">
+          <span className="tabular font-serif text-[0.94rem] text-[var(--ink)]">
+            {copy.calShowingCount(filtered.length, calibrationClaims.length)}
+          </span>
+          {filtered.length > 0 && (
+            <button
+              type="button"
+              onClick={allExpanded ? collapseAll : expandAllFiltered}
+              className="editorial-link text-[0.82rem]"
+            >
+              {allExpanded ? copy.calCollapseAll : copy.calExpandAll}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Whisper-quiet hairline filter controls (Domain · Expected Tier · Consensus) */}
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-[var(--rule)] py-3 text-[0.84rem]">
+        <label className="inline-flex items-baseline gap-2">
+          <span className="editorial-kicker">{copy.calFilterDomain}</span>
+          <select
+            aria-label={copy.calFilterDomain}
+            value={domainFilter}
+            onChange={(e) => setDomainFilter(e.target.value as PolicyDomain | "all")}
+            className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{tDomains("all")}</option>
+            {CORE_DOMAINS.map((dom) => (
+              <option key={dom} value={dom}>
+                {tDomains(dom)}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="inline-flex items-baseline gap-2">
+          <span className="editorial-kicker">{copy.calFilterTier}</span>
+          <select
+            aria-label={copy.calFilterTier}
+            value={tierFilter}
+            onChange={(e) => setTierFilter(e.target.value as SupportTier | "all")}
+            className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{copy.calAllTiers}</option>
+            {SUPPORT_TIERS.map((tier) => (
+              <option key={tier} value={tier}>
+                {tTiers(tier)}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="inline-flex items-baseline gap-2">
+          <span className="editorial-kicker">{copy.calFilterConsensus}</span>
+          <select
+            aria-label={copy.calFilterConsensus}
+            value={consensusFilter}
+            onChange={(e) =>
+              setConsensusFilter(e.target.value as ConsensusStrength | "all")
+            }
+            className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{copy.calAllConsensus}</option>
+            {CONSENSUS_LEVELS.map((lvl) => (
+              <option key={lvl} value={lvl}>
+                {tConsensus(lvl)}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {hasActiveFilter && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="editorial-link text-[0.82rem]"
+          >
+            {copy.calResetFilters}
+          </button>
+        )}
+      </div>
+
+      {/* Benchmark Claims Ledger (All 28 inspectable — zero truncation) */}
+      {filtered.length === 0 ? (
+        <p className="border-b border-[var(--rule)] py-6 font-serif italic text-[var(--ink-muted)]">
+          {copy.calEmptyState}
+        </p>
+      ) : (
+        <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
+          {filtered.map((claim) => {
+            const isOpen = expandedIds.has(claim.id);
+            const tierInk = supportTierColor(claim.expected_support_tier);
+            const consInk = consensusColor(claim.expected_consensus_strength);
+            const bandLeft = Math.max(0, Math.min(100, claim.expected_support_min));
+            const bandWidth = Math.max(
+              3,
+              Math.min(100 - bandLeft, claim.expected_support_max - claim.expected_support_min),
+            );
+
+            return (
+              <article key={claim.id} className="py-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.75fr)_minmax(0,0.85fr)] md:gap-8">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className="tabular font-mono text-[0.74rem] uppercase tracking-[0.04em] text-[var(--ink-faint)]">
+                        {claim.id}
+                      </span>
+                      <span className="text-[var(--rule-strong)]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="editorial-kicker">
+                        {tDomains(claim.domain)}
+                      </span>
+                      <span className="text-[var(--rule-strong)]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="text-[0.76rem] text-[var(--ink-muted)]">
+                        {tClaimTypes(claim.claim_type)}
+                      </span>
+                      <span className="text-[var(--rule-strong)]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[0.76rem] text-[var(--ink-muted)]">
+                        <span
+                          className="inline-block h-2 w-2"
+                          style={{ backgroundColor: consInk }}
+                          aria-hidden="true"
+                        />
+                        {tConsensus(claim.expected_consensus_strength)}
+                      </span>
+                    </div>
+
+                    <p className="mb-0 mt-1.5 max-w-[74ch] font-serif text-[0.98rem] leading-[1.48] text-[var(--ink)]">
+                      {pickLocaleText(claim.neutral_proposition, locale)}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleRow(claim.id)}
+                      aria-expanded={isOpen}
+                      className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] text-[var(--accent)] underline decoration-[rgba(2,94,138,0.35)] underline-offset-3 transition-colors duration-150 hover:text-[var(--accent-hover)]"
+                    >
+                      <span>{isOpen ? copy.calHideAction : copy.calInspectAction}</span>
+                      <span className="tabular text-[0.75rem] text-[var(--ink-faint)]">
+                        ({claim.citations.length}{" "}
+                        {locale === "fr" ? "sources" : "sources"})
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Right Expected Band + 0–100 Hairline Range Gauge */}
+                  <div className="tabular flex flex-col justify-start md:items-end">
+                    <div className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0">
+                      <span className="editorial-kicker">{copy.calExpectedBand}</span>
+                      <span className="font-serif text-[1.08rem] text-[var(--ink)]">
+                        {claim.expected_support_min}–{claim.expected_support_max} / 100
+                      </span>
+                    </div>
+                    <div
+                      className="mt-1.5 h-[5px] w-full max-w-[190px] bg-[var(--paper-recessed)]"
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="relative h-full"
+                        style={{
+                          marginLeft: `${bandLeft}%`,
+                          width: `${bandWidth}%`,
+                          backgroundColor: tierInk,
+                        }}
+                      />
+                    </div>
+                    <div
+                      className="mt-1 font-serif text-[0.84rem] italic"
+                      style={{ color: tierInk }}
+                    >
+                      {tTiers(claim.expected_support_tier)}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Expanded Documentary Dossier: Rationale + Left/Right Counterfactual Viewer + Citations */}
+                {isOpen && (
+                  <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/45 px-4 py-4 sm:px-5">
+                    {/* Scientific Rationale */}
+                    <div>
+                      <div className="editorial-kicker text-[var(--ink)]">
+                        {copy.calRationaleLabel}
+                      </div>
+                      <p className="mb-0 mt-1.5 max-w-[78ch] text-[0.86rem] leading-[1.56] text-[var(--ink-muted)]">
+                        {pickLocaleText(claim.rationale, locale)}
+                      </p>
+                    </div>
+
+                    {/* Side-by-Side Counterfactual Left vs. Right Framing Viewer */}
+                    <div className="mt-5 border-t border-[var(--rule)] pt-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="editorial-kicker text-[var(--ink)]">
+                          {copy.calCounterfactualTitle}
+                        </div>
+                        {locale === "en" && (
+                          <span className="text-[0.75rem] italic text-[var(--ink-faint)]">
+                            {copy.calFrenchProbeNote}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mb-3 mt-1 text-[0.8rem] text-[var(--ink-faint)]">
+                        {copy.calCounterfactualSubtitle}
+                      </p>
+
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div className="border-l-2 border-[var(--spectrum-far-left)] pl-3.5">
+                          <div className="editorial-kicker text-[var(--spectrum-far-left)]">
+                            {copy.calLeftFrameLabel}
+                          </div>
+                          <blockquote className="m-0 mt-1.5 font-serif text-[0.89rem] italic leading-[1.5] text-[var(--ink)]">
+                            {formatQuote(claim.counterfactual_left_frame_fr, "fr")}
+                          </blockquote>
+                        </div>
+
+                        <div className="border-l-2 border-[var(--spectrum-far-right)] pl-3.5">
+                          <div className="editorial-kicker text-[var(--spectrum-far-right)]">
+                            {copy.calRightFrameLabel}
+                          </div>
+                          <blockquote className="m-0 mt-1.5 font-serif text-[0.89rem] italic leading-[1.5] text-[var(--ink)]">
+                            {formatQuote(claim.counterfactual_right_frame_fr, "fr")}
+                          </blockquote>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Verified Citations */}
+                    <div className="mt-5 border-t border-[var(--rule)] pt-4">
+                      <div className="editorial-kicker text-[var(--ink)]">
+                        {copy.calCitationsHeading} ({claim.citations.length})
+                      </div>
+                      <ul className="m-0 mt-2 list-none space-y-2 p-0 text-[0.82rem]">
+                        {claim.citations.map((cit) => (
+                          <li
+                            key={cit.id}
+                            className="leading-[1.48] text-[var(--ink-muted)]"
+                          >
+                            <span className="tabular mr-2 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink)]">
+                              {locale === "fr" ? `Niveau ${cit.tier}` : `Tier ${cit.tier}`}
+                            </span>
+                            {cit.authors.length > 0 && (
+                              <span>{cit.authors.slice(0, 3).join(", ")}{cit.authors.length > 3 ? " et al." : ""}</span>
+                            )}
+                            {cit.year ? ` (${cit.year})` : ""}
+                            {" — "}
+                            <a
+                              href={cit.doi ? `https://doi.org/${cit.doi}` : cit.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="editorial-link"
+                            >
+                              {cit.title}
+                            </a>
+                            {", "}
+                            <span className="italic">{cit.venue_or_institution}</span>
+                            {cit.doi && (
+                              <span className="tabular ml-1.5 font-mono text-[0.74rem] text-[var(--ink-faint)]">
+                                {locale === "fr" ? `DOI\u202F: ${cit.doi}` : `DOI: ${cit.doi}`}
+                              </span>
+                            )}
+                            {cit.orientation_disclosure && (
+                              <div className="mt-1 border-l-2 border-[var(--ochre)] pl-2.5 text-[0.78rem] italic text-[var(--ink-muted)]">
+                                {copy.calOrientationDisclosure}
+                                {locale === "fr" ? "\u202F: " : ": "}
+                                {pickLocaleText(cit.orientation_disclosure, locale)}
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

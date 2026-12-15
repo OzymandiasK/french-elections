@@ -1,0 +1,502 @@
+import type { AppLocale } from "@/i18n/routing";
+import type { LikertValue } from "@/lib/schemas";
+
+/**
+ * Bilingual FR/EN copy strictly local to the Quiz section (`web/src/components/quiz/`).
+ * French strings follow Imprimerie nationale micro-typography:
+ * - narrow no-break space (`\u202F`) before `:`, `;`, `!`, `?`, `%`
+ * - French guillemets (`«\u202F…\u202F»`) and curly apostrophes (`’`)
+ * - accented capitals (`É`, `È`, `Ê`, `À`, `Ç`, `Œ`)
+ * - French ordinals (`1er`, `1re`, `2e`, `3e`)
+ */
+
+const NNBSP = "\u202F";
+
+export interface QuizCopy {
+  introLead: string;
+  introMethodology: string;
+  introBlindPledge: string;
+  introStep1Title: string;
+  introStep1Body: string;
+  introStep2Title: string;
+  introStep2Body: string;
+  introStep3Title: string;
+  introStep3Body: string;
+  keyboardLegendTitle: string;
+  keyboardLegendBody: string;
+  sharedBannerKicker: string;
+  sharedBannerHeading: string;
+  sharedBannerSub: string;
+  sharedBannerCta: string;
+  sharedBannerDismiss: string;
+  sharedCoordsLabel: string;
+  sharedTopMatchesLabel: string;
+  coreTierTag: string;
+  deepenTierTag: string;
+  priorityActiveLabel: string;
+  priorityIdleLabel: string;
+  priorityShortHint: string;
+  blindReminderLine: string;
+  keyboardBarHint: string;
+  nextShortcutHint: string;
+  skipShortcutHint: string;
+  priorityShortcutHint: string;
+  answeredCount: (answered: number, skipped: number) => string;
+  noAnswersHeading: string;
+  noAnswersBody: string;
+  resultsLeadKicker: string;
+  resultsCoordsSectionTitle: string;
+  axisEconomicLabel: string;
+  axisCulturalLabel: string;
+  axisEconomicLeft: string;
+  axisEconomicRight: string;
+  axisCulturalTop: string;
+  axisCulturalBottom: string;
+  youMarkerLabel: string;
+  initialCoreMarkerLabel: string;
+  refinedDeltaLabel: (dx: string, dy: string) => string;
+  densityToggleOn: string;
+  densityToggleOff: string;
+  densityLayerLegend: (n: string) => string;
+  densityThresholdTitle: (current: string, threshold: string) => string;
+  densityThresholdBody: string;
+  optInDisclaimerBadge: string;
+  compassMicroKey: string;
+  compassAriaLabel: string;
+  deepenPanelKicker: string;
+  deepenOpenCta: (remaining: number) => string;
+  deepenStopCta: string;
+  deepenProgress: (added: number, totalPool: number) => string;
+  deepenSubNote: string;
+  deepenCompleteNote: string;
+  deepenVarianceHint: string;
+  deepenLiveWatchHint: string;
+  matchesHeading: string;
+  matchesSubhead: (codedCount: number) => string;
+  matchesColCandidate: string;
+  matchesColAgreement: string;
+  matchesColVeracity: string;
+  matchesColPolling: string;
+  veracityPendingShort: string;
+  drawerToggleOpen: string;
+  drawerToggleClose: string;
+  drawerSummary: (agree: number, partial: number, disagree: number) => string;
+  drawerFilterAll: string;
+  drawerFilterAgree: string;
+  drawerFilterDisagree: string;
+  drawerYourAnswer: string;
+  drawerCandidateStance: string;
+  drawerPriorityBadge: string;
+  drawerSourceLink: string;
+  drawerNoMatchesInFilter: string;
+  drawerOpenDossier: string;
+  alignmentAgree: string;
+  alignmentPartial: string;
+  alignmentDisagree: string;
+  distributionsSectionKicker: string;
+  distributionsSectionTitle: string;
+  histogramsHeading: string;
+  histogramsSub: string;
+  histogramsFilterAll: string;
+  histogramsShowAll: (total: number) => string;
+  histogramsShowLess: string;
+  histogramsYourPick: string;
+  histogramsPriorityCount: (pct: string) => string;
+  histogramsGatedNote: (current: string, threshold: string) => string;
+  topMatchHeading: string;
+  topMatchSub: string;
+  topMatchGatedNote: (current: string, threshold: string) => string;
+  topMatchYourLeader: string;
+  topMatchShareLabel: (pct: string, count: string) => string;
+  shareSectionKicker: string;
+  shareSectionTitle: string;
+  sharePrivacyPledge: string;
+  shareMaskedNote: string;
+  shareDownloadPng: string;
+  shareDownloadingPng: string;
+  shareCopyUrl: string;
+  shareCopiedUrl: string;
+  shareCanvasTitle: string;
+  shareCanvasSubtitle: string;
+  shareCanvasTop3Heading: string;
+  shareCanvasFooter: string;
+  shareCanvasMaskedTag: string;
+  scienceSectionKicker: string;
+  scienceAccordionPrompt: (count: number) => string;
+  scienceAccordionIntro: string;
+  scienceReadBriefCta: string;
+  scienceCitationsCount: (count: number) => string;
+  statsSyncSaving: string;
+  statsSyncRecorded: string;
+  statsSyncRefined: string;
+  statsSyncOffline: string;
+  likertShort: Record<string, string>;
+  likertFull: Record<string, string>;
+}
+
+const FR_COPY: QuizCopy = {
+  introLead:
+    `Répondez à quinze propositions équilibrées sans aucun nom de candidat ni étiquette partisane. À l’issue du socle, votre position bidimensionnelle et votre proximité pondérée avec chaque candidature s’affichent immédiatement — avec jusqu’à vingt-cinq questions complémentaires pour affiner la précision.`,
+  introMethodology:
+    `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Le classement repose sur la distance L1 pondérée par question, évitant que des désaccords opposés ne s’annulent.`,
+  introBlindPledge:
+    `Protocole strictement anonyme${NNBSP}: zéro compte, zéro cookie, zéro adresse IP stockée. Vos réponses individuelles ne quittent jamais votre navigateur.`,
+  introStep1Title: "1. Quinze propositions à l’aveugle",
+  introStep1Body:
+    "Échelle en cinq points, option «\u202FSans opinion\u202F» séparée et pondération prioritaire (2×) sur les thèmes qui comptent le plus pour vous.",
+  introStep2Title: "2. Carte live et rapprochement vérifié",
+  introStep2Body:
+    "Visualisez votre point exact face aux candidats, leur score de véracité empirique et le détail question par question de vos convergences et divergences.",
+  introStep3Title: "3. Affinage continu (+1 à 25 questions)",
+  introStep3Body:
+    "Poursuivez question après question sur les sujets les plus discriminants, regardez votre position s’ajuster en direct et arrêtez à tout moment.",
+  keyboardLegendTitle: "Raccourcis clavier",
+  keyboardLegendBody:
+    `Touches 1 à 5 pour répondre · S pour passer · P pour doubler le poids (2×) · ← / → pour naviguer.`,
+  sharedBannerKicker: "POSITION PARTAGÉE · LIEN ANONYME",
+  sharedBannerHeading: "Une position de boussole a été partagée avec vous",
+  sharedBannerSub:
+    `Ce lien sans état contient uniquement des coordonnées arrondies et un trio de rapprochements — aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
+  sharedBannerCta: "Faire le questionnaire à mon tour",
+  sharedBannerDismiss: "Masquer cet aperçu",
+  sharedCoordsLabel: "Coordonnées partagées",
+  sharedTopMatchesLabel: "Proximités partagées",
+  coreTierTag: "Socle",
+  deepenTierTag: "Approfondissement",
+  priorityActiveLabel: "Prioritaire (2×) activé",
+  priorityIdleLabel: "Marquer prioritaire (2×)",
+  priorityShortHint: "Compte double dans votre position et vos proximités",
+  blindReminderLine:
+    "Questionnaire strictement aveugle\u202F: aucun candidat ni repère partisan n’est affiché pendant vos réponses.",
+  keyboardBarHint: "1–5 répondre · S passer · P prioritaire · ←/→ naviguer",
+  nextShortcutHint: "Suivante",
+  skipShortcutHint: "S",
+  priorityShortcutHint: "P",
+  answeredCount: (answered, skipped) =>
+    skipped > 0
+      ? `${answered} réponses · ${skipped} sans opinion`
+      : `${answered} réponses enregistrées`,
+  noAnswersHeading: "Aucune prise de position enregistrée",
+  noAnswersBody:
+    "Vous avez passé l’ensemble des quinze propositions. Revenez sur au moins une proposition ou poursuivez avec une question complémentaire pour calculer votre position.",
+  resultsLeadKicker: "RÉSULTATS · PROJECTION SUR LA BOUSSOLE 2027",
+  resultsCoordsSectionTitle: "Votre emplacement sur la boussole",
+  axisEconomicLabel: "Axe économique (X)",
+  axisCulturalLabel: "Axe culturel (Y)",
+  axisEconomicLeft: "Interventionnisme et redistribution",
+  axisEconomicRight: "Économie de marché",
+  axisCulturalTop: "Libéralisme culturel et autonomie",
+  axisCulturalBottom: "Traditionalisme et autorité",
+  youMarkerLabel: "Vous",
+  initialCoreMarkerLabel: "Position socle (15 q.)",
+  refinedDeltaLabel: (dx, dy) => `Ajustement d’affinage\u202F: ΔX ${dx} · ΔY ${dy}`,
+  densityToggleOn: "Masquer la densité des répondants",
+  densityToggleOff: "Afficher la densité des répondants",
+  densityLayerLegend: (n) =>
+    `Contours de densité anonyme (grille 20×20 · ${n} participations web volontaires)`,
+  densityThresholdTitle: (current, threshold) =>
+    `Couche de densité en attente du seuil CNIL (${current} / ${threshold})`,
+  densityThresholdBody:
+    `Par protection contre toute ré-identification (CNIL / RGPD art. 9), la carte de densité anonyme ne s’affiche qu’à partir de 25 participations complètes. Ces données reflètent un échantillon web volontaire, non un sondage représentatif.`,
+  optInDisclaimerBadge:
+    "Échantillon web volontaire · non représentatif de l’électorat français",
+  compassMicroKey:
+    "Point bleu\u202F: votre position · Cercles\u202F: intentions de vote (√) · Anneaux\u202F: orientation économique",
+  compassAriaLabel:
+    "Votre position sur la boussole politique 2027 face aux candidatures actives",
+  deepenPanelKicker: "AFFINAGE EN DIRECT · +1 À 25 QUESTIONS",
+  deepenOpenCta: (remaining) =>
+    `Affiner la précision (+1 à ${remaining} questions)`,
+  deepenStopCta: "Arrêter l’affinage ici",
+  deepenProgress: (added, totalPool) =>
+    `+${added} question${added > 1 ? "s" : ""} complémentaire${added > 1 ? "s" : ""} sur ${totalPool}`,
+  deepenSubNote:
+    "Les questions complémentaires sont servies par pouvoir discriminant maximal entre candidatures. Chaque réponse ajuste instantanément votre position sur la carte ci-dessous.",
+  deepenCompleteNote:
+    "Vous avez répondu à l’ensemble des quarante propositions de l’instrument.",
+  deepenVarianceHint: "Ordre adaptatif par variance des positions",
+  deepenLiveWatchHint: "Arrêt libre à tout moment · mise à jour en direct",
+  matchesHeading: "Proximité par candidat, véracité et sondages",
+  matchesSubhead: (codedCount) =>
+    `Classement par accord L1 pondéré sur ${codedCount} propositions documentées (les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus).`,
+  matchesColCandidate: "Candidat",
+  matchesColAgreement: "Accord",
+  matchesColVeracity: "Véracité",
+  matchesColPolling: "Sondages",
+  veracityPendingShort: "Audit en cours",
+  drawerToggleOpen: "Où vous convergez / divergez",
+  drawerToggleClose: "Refermer le détail",
+  drawerSummary: (agree, partial, disagree) =>
+    `${agree} convergence${agree > 1 ? "s" : ""} · ${partial} nuance${partial > 1 ? "s" : ""} · ${disagree} divergence${disagree > 1 ? "s" : ""}`,
+  drawerFilterAll: "Toutes",
+  drawerFilterAgree: "Convergences",
+  drawerFilterDisagree: "Divergences",
+  drawerYourAnswer: "Votre réponse",
+  drawerCandidateStance: "Position documentée",
+  drawerPriorityBadge: "Prioritaire 2×",
+  drawerSourceLink: "Source primaire",
+  drawerNoMatchesInFilter: "Aucune proposition dans cette catégorie.",
+  drawerOpenDossier: "Ouvrir le dossier complet",
+  alignmentAgree: "Convergence",
+  alignmentPartial: "Nuance",
+  alignmentDisagree: "Divergence",
+  distributionsSectionKicker: "AGRÉGATS ANONYMES · ÉCHANTILLON WEB VOLONTAIRE",
+  distributionsSectionTitle: "Comment répondent les autres participants\u202F?",
+  histogramsHeading: "Distributions par question",
+  histogramsSub:
+    "Votre position figure en repère bleu face à la répartition agrégée des répondants volontaires.",
+  histogramsFilterAll: "Tous les domaines",
+  histogramsShowAll: (total) => `Afficher toutes les questions (${total})`,
+  histogramsShowLess: "Réduire la liste",
+  histogramsYourPick: "Vous",
+  histogramsPriorityCount: (pct) => `Prioritaire 2×\u202F: ${pct}`,
+  histogramsGatedNote: (current, threshold) =>
+    `Distributions agrégées masquées sous le seuil CNIL de ${threshold} participations (${current} / ${threshold} enregistrées). Votre propre réponse reste affichée à titre de repère.`,
+  topMatchHeading: "Répartition du 1er rapprochement",
+  topMatchSub:
+    "Part de chaque candidature arrivant en tête des proximités L1 au sein de l’échantillon web volontaire.",
+  topMatchGatedNote: (current, threshold) =>
+    `Ce graphique s’active automatiquement dès ${threshold} participations complètes (${current} / ${threshold} enregistrées). Il s’agit d’un échantillon web volontaire, distinct des sondages représentatifs.`,
+  topMatchYourLeader: "Votre 1re proximité",
+  topMatchShareLabel: (pct, count) => `${pct} (${count})`,
+  shareSectionKicker: "PARTAGE SANS TRACEUR & CONTEXTE SCIENTIFIQUE",
+  shareSectionTitle: "Exporter votre carte anonyme",
+  sharePrivacyPledge:
+    "Zéro donnée personnelle\u202F: l’image PNG (1\u202F200 × 630) et le lien contiennent exclusivement vos coordonnées quantifiées (X, Y) et vos trois principaux pourcentages de proximité — jamais vos réponses individuelles.",
+  shareMaskedNote:
+    "Le Mode Masqué est actif\u202F: la carte exportée voile également les noms de candidats par leurs codes anonymes.",
+  shareDownloadPng: "Télécharger la carte PNG",
+  shareDownloadingPng: "Génération en cours…",
+  shareCopyUrl: "Copier le lien de partage",
+  shareCopiedUrl: "Lien anonyme copié",
+  shareCanvasTitle: "Ma position sur la boussole 2027",
+  shareCanvasSubtitle:
+    "Questionnaire anonyme à l’aveugle · coordonnées quantifiées",
+  shareCanvasTop3Heading: "TROIS PRINCIPALES PROXIMITÉS (L1)",
+  shareCanvasFooter:
+    "Carte générée localement · aucune réponse individuelle ni donnée personnelle transmise",
+  shareCanvasMaskedTag: "Mode Masqué actif",
+  scienceSectionKicker: "POUR ALLER PLUS LOIN · LITTÉRATURE ÉVALUÉE PAR LES PAIRS",
+  scienceAccordionPrompt: (count) =>
+    `Ce que dit la recherche scientifique sur ces thèmes (${count} repères)`,
+  scienceAccordionIntro:
+    "Présentation facultative, ouverte uniquement après vos réponses afin de préserver la neutralité du questionnaire. Chaque repère renvoie vers la synthèse scientifique complète et sa bibliographie vérifiée.",
+  scienceReadBriefCta: "Lire la synthèse complète",
+  scienceCitationsCount: (count) => `${count} sources vérifiées`,
+  statsSyncSaving: "Mise à jour anonyme…",
+  statsSyncRecorded: "Agrégat anonyme enregistré (sans cookie)",
+  statsSyncRefined: "Position agrégée mise à jour sans double compte",
+  statsSyncOffline: "Calcul 100\u202F% local sur votre appareil",
+  likertShort: {
+    "-1": "Pas du tout",
+    "-0.5": "Plutôt non",
+    "0": "Neutre",
+    "0.5": "Plutôt oui",
+    "1": "Tout à fait",
+    skip: "Sans opinion",
+  },
+  likertFull: {
+    "-1": "Pas du tout d’accord",
+    "-0.5": "Plutôt pas d’accord",
+    "0": "Neutre / Mitigé",
+    "0.5": "Plutôt d’accord",
+    "1": "Tout à fait d’accord",
+    skip: "Sans opinion",
+  },
+};
+
+const EN_COPY: QuizCopy = {
+  introLead:
+    "Answer fifteen balanced propositions presented completely blind — zero candidate names, zero party cues. Your 2D compass placement and weighted agreement with every contender unlock immediately, with up to twenty-five optional precision questions.",
+  introMethodology:
+    "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Candidate rankings use weighted multi-dimensional L1 agreement so opposing views never cancel each other out.",
+  introBlindPledge:
+    "Strictly anonymous protocol: zero accounts, zero cookies, zero IP logging. Your individual answers never leave your browser.",
+  introStep1Title: "1. Fifteen candidate-blind items",
+  introStep1Body:
+    "Clean 5-point scale, separate “No opinion / Skip” option, and optional double weight (2×) on issues that matter most to you.",
+  introStep2Title: "2. Live compass & evidence audit",
+  introStep2Body:
+    "See your exact coordinates beside active contenders, their empirical veracity score, and an item-by-item breakdown of where you agree or diverge.",
+  introStep3Title: "3. Anytime-stoppable precision (+1 to 25)",
+  introStep3Body:
+    "Continue one high-discrimination item at a time, watch your compass marker refine live, and stop at any moment.",
+  keyboardLegendTitle: "Keyboard shortcuts",
+  keyboardLegendBody:
+    "Keys 1–5 to answer · S to skip · P to toggle priority (2×) · ← / → to navigate.",
+  sharedBannerKicker: "SHARED PLACEMENT · STATELESS LINK",
+  sharedBannerHeading: "A compass placement was shared with you",
+  sharedBannerSub:
+    "This stateless URL carries only quantized coordinates and top-three match percentages — zero individual answers. Take the blind questionnaire to locate your own views.",
+  sharedBannerCta: "Take the questionnaire myself",
+  sharedBannerDismiss: "Dismiss preview",
+  sharedCoordsLabel: "Shared coordinates",
+  sharedTopMatchesLabel: "Shared top matches",
+  coreTierTag: "Core",
+  deepenTierTag: "Deepen precision",
+  priorityActiveLabel: "Priority (2×) active",
+  priorityIdleLabel: "Mark priority (2×)",
+  priorityShortHint: "Counts twice in your coordinates and candidate match",
+  blindReminderLine:
+    "Strictly candidate-blind: no contender names or partisan cues appear while you answer.",
+  keyboardBarHint: "1–5 answer · S skip · P priority · ←/→ navigate",
+  nextShortcutHint: "Next",
+  skipShortcutHint: "S",
+  priorityShortcutHint: "P",
+  answeredCount: (answered, skipped) =>
+    skipped > 0
+      ? `${answered} answered · ${skipped} skipped`
+      : `${answered} answered`,
+  noAnswersHeading: "No stances recorded yet",
+  noAnswersBody:
+    "You skipped all fifteen propositions. Step back to answer at least one item, or add a precision question to compute your placement.",
+  resultsLeadKicker: "RESULTS · 2027 POLITICAL COMPASS PROJECTION",
+  resultsCoordsSectionTitle: "Your placement on the compass",
+  axisEconomicLabel: "Economic axis (X)",
+  axisCulturalLabel: "Cultural axis (Y)",
+  axisEconomicLeft: "State intervention & redistribution",
+  axisEconomicRight: "Free market & deregulation",
+  axisCulturalTop: "Cultural liberalism & autonomy",
+  axisCulturalBottom: "Cultural traditionalism & authority",
+  youMarkerLabel: "You",
+  initialCoreMarkerLabel: "Core-15 baseline",
+  refinedDeltaLabel: (dx, dy) => `Precision shift: ΔX ${dx} · ΔY ${dy}`,
+  densityToggleOn: "Hide respondent density",
+  densityToggleOff: "Show respondent density",
+  densityLayerLegend: (n) =>
+    `Anonymous density contours (20×20 grid · ${n} opt-in web completions)`,
+  densityThresholdTitle: (current, threshold) =>
+    `Density overlay awaiting CNIL threshold (${current} / ${threshold})`,
+  densityThresholdBody:
+    "To prevent re-identification (CNIL / GDPR Art. 9), the anonymous respondent density layer activates only once 25 full completions are collected. Respondent stats represent an opt-in web sample, not a representative poll.",
+  optInDisclaimerBadge: "Opt-in web sample · not a representative French poll",
+  compassMicroKey:
+    "Blue marker: your placement · Circles: voting intention (√) · Rings: economic orientation",
+  compassAriaLabel:
+    "Your placement on the 2027 political compass alongside active contenders",
+  deepenPanelKicker: "LIVE PRECISION STREAM · +1 TO 25 ITEMS",
+  deepenOpenCta: (remaining) =>
+    `Deepen precision (+1 to ${remaining} questions)`,
+  deepenStopCta: "Stop refining here",
+  deepenProgress: (added, totalPool) =>
+    `+${added} extra question${added > 1 ? "s" : ""} of ${totalPool}`,
+  deepenSubNote:
+    "Additional items are served by maximum stance discrimination across contenders. Each answer updates your compass marker live below.",
+  deepenCompleteNote:
+    "You have completed all forty propositions in the instrument.",
+  deepenVarianceHint: "Adaptive order by stance variance",
+  deepenLiveWatchHint: "Stop at any time · live coordinate refinement",
+  matchesHeading: "Candidate alignment, veracity & polling",
+  matchesSubhead: (codedCount) =>
+    `Ranked by weighted L1 agreement across ${codedCount} documented propositions (2× priorities double-weighted, skipped items excluded).`,
+  matchesColCandidate: "Candidate",
+  matchesColAgreement: "Match",
+  matchesColVeracity: "Veracity",
+  matchesColPolling: "Polling",
+  veracityPendingShort: "Audit pending",
+  drawerToggleOpen: "Where you agree / disagree",
+  drawerToggleClose: "Hide item breakdown",
+  drawerSummary: (agree, partial, disagree) =>
+    `${agree} agree · ${partial} partial · ${disagree} diverge`,
+  drawerFilterAll: "All",
+  drawerFilterAgree: "Agreements",
+  drawerFilterDisagree: "Divergences",
+  drawerYourAnswer: "Your answer",
+  drawerCandidateStance: "Documented stance",
+  drawerPriorityBadge: "Priority 2×",
+  drawerSourceLink: "Primary source",
+  drawerNoMatchesInFilter: "No propositions in this category.",
+  drawerOpenDossier: "Open full dossier",
+  alignmentAgree: "Agree",
+  alignmentPartial: "Partial",
+  alignmentDisagree: "Diverge",
+  distributionsSectionKicker: "ANONYMOUS AGGREGATES · OPT-IN WEB SAMPLE",
+  distributionsSectionTitle: "How other respondents answered",
+  histogramsHeading: "Per-question histograms",
+  histogramsSub:
+    "Your own pick appears in blue alongside the aggregate opt-in respondent distribution.",
+  histogramsFilterAll: "All domains",
+  histogramsShowAll: (total) => `Show all questions (${total})`,
+  histogramsShowLess: "Show fewer",
+  histogramsYourPick: "You",
+  histogramsPriorityCount: (pct) => `Priority 2×: ${pct}`,
+  histogramsGatedNote: (current, threshold) =>
+    `Aggregate histograms remain hidden below the CNIL threshold of ${threshold} completions (${current} / ${threshold} recorded). Your own answer is shown for reference.`,
+  topMatchHeading: "Top-match distribution",
+  topMatchSub:
+    "Share of opt-in web respondents for whom each contender ranked first in weighted L1 agreement.",
+  topMatchGatedNote: (current, threshold) =>
+    `This chart activates automatically once ${threshold} full completions are reached (${current} / ${threshold} recorded). Reflects an opt-in web sample, not a representative poll.`,
+  topMatchYourLeader: "Your #1 match",
+  topMatchShareLabel: (pct, count) => `${pct} (${count})`,
+  shareSectionKicker: "PRIVACY-SAFE SHARE & SCIENTIFIC CONTEXT",
+  shareSectionTitle: "Export your anonymous card",
+  sharePrivacyPledge:
+    "Zero personal data: the PNG card (1,200 × 630) and URL contain exclusively your quantized (X, Y) coordinates and top-three match percentages — never your individual answers.",
+  shareMaskedNote:
+    "Masked Mode is active: the exported card also veils candidate names behind anonymous blind codes.",
+  shareDownloadPng: "Download PNG card",
+  shareDownloadingPng: "Generating…",
+  shareCopyUrl: "Copy share link",
+  shareCopiedUrl: "Anonymous link copied",
+  shareCanvasTitle: "My placement on the 2027 compass",
+  shareCanvasSubtitle: "Anonymous blind questionnaire · quantized coordinates",
+  shareCanvasTop3Heading: "TOP THREE CANDIDATE MATCHES (L1)",
+  shareCanvasFooter:
+    "Generated locally in-browser · zero individual answers or personal data transmitted",
+  shareCanvasMaskedTag: "Masked Mode active",
+  scienceSectionKicker: "FURTHER READING · PEER-REVIEWED LITERATURE",
+  scienceAccordionPrompt: (count) =>
+    `What scientific research says about these topics (${count} notes)`,
+  scienceAccordionIntro:
+    "Optional reference shown strictly after completion to keep the quiz un-nudged. Each item links directly to the full empirical evidence brief and verified bibliography.",
+  scienceReadBriefCta: "Read full evidence brief",
+  scienceCitationsCount: (count) => `${count} verified citations`,
+  statsSyncSaving: "Updating anonymous aggregates…",
+  statsSyncRecorded: "Anonymous aggregate recorded (zero cookies)",
+  statsSyncRefined: "Aggregate updated atomically without double-counting",
+  statsSyncOffline: "Computed 100% locally on your device",
+  likertShort: {
+    "-1": "Strongly no",
+    "-0.5": "Mostly no",
+    "0": "Neutral",
+    "0.5": "Mostly yes",
+    "1": "Strongly yes",
+    skip: "No opinion",
+  },
+  likertFull: {
+    "-1": "Strongly disagree",
+    "-0.5": "Somewhat disagree",
+    "0": "Neutral / Mixed",
+    "0.5": "Somewhat agree",
+    "1": "Strongly agree",
+    skip: "No opinion",
+  },
+};
+
+export function getQuizCopy(locale: AppLocale): QuizCopy {
+  return locale === "en" ? EN_COPY : FR_COPY;
+}
+
+export function formatLikertLabel(
+  value: LikertValue | null | undefined,
+  locale: AppLocale,
+  compact = false,
+): string {
+  const copy = getQuizCopy(locale);
+  const key = value === null || value === undefined ? "skip" : String(value);
+  return compact
+    ? (copy.likertShort[key] ?? copy.likertShort.skip ?? "")
+    : (copy.likertFull[key] ?? copy.likertFull.skip ?? "");
+}
+
+export function toLikertBucketKey(
+  value: LikertValue | null | undefined,
+): "-1" | "-0.5" | "0" | "0.5" | "1" | "skip" {
+  if (value === -1) return "-1";
+  if (value === -0.5) return "-0.5";
+  if (value === 0) return "0";
+  if (value === 0.5) return "0.5";
+  if (value === 1) return "1";
+  return "skip";
+}

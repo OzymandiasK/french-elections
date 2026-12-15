@@ -1,0 +1,36 @@
+{
+  "name": "french-elections-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "France 2027 — Bas les masques: bilingual FR/EN scientific political compass and blinded claim-audit web application (Edition I — L’Enquête).",
+  "scripts": {
+    "sync-portraits": "node scripts/sync-portraits.mjs",
+    "predev": "node scripts/sync-portraits.mjs",
+    "dev": "next dev --turbopack",
+    "prebuild": "node scripts/sync-portraits.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "next": "15.5.31",
+    "next-intl": "^4.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.25.0",
+    "eslint-config-next": "15.5.31",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3"
+  }
+}

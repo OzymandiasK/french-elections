@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+/build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Synced build-time portrait copies (source of truth lives in ../data/portraits/)
+/public/portraits/
+
+# Env & OS
+.env*.local
+.DS_Store
+npm-debug.log*

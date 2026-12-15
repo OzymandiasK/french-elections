@@ -1,0 +1,799 @@
+/* ============================================================================
+ * Edition I — L’Enquête · Production Home 2D Political Compass Styles
+ * Scoped CSS Module (zero mutations to globals.css)
+ * Governed by the 12 Anti-Slop Design Laws (docs/design-taste-research.md)
+ * ============================================================================ */
+
+/* 1. Front-Page Broadsheet Titraille */
+.titraille {
+  padding-bottom: 8px;
+}
+
+.mastheadGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.25rem, 3.6vw, 3.75rem);
+  align-items: end;
+}
+
+.headlineCol {
+  min-width: 0;
+}
+
+.maskWhisper {
+  margin: 5px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-faint);
+}
+
+/* 2. Bret Victor Inline Editorial Lens Line (<= 42px desktop) */
+.lensBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.87rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.lensSentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.lensPrefix {
+  color: var(--ink-faint);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  margin-right: 2px;
+}
+
+.lensSep {
+  color: rgba(22, 29, 36, 0.28);
+  user-select: none;
+  font-size: 0.85rem;
+}
+
+.lensCaret {
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  transition: transform 160ms var(--ease-ui), color 130ms var(--ease-ui);
+}
+
+.lensCaretOpen {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.lensTrailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.archivedToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  padding: 1px 0;
+  border-bottom: 1px dotted var(--rule-strong);
+  transition:
+    color 130ms var(--ease-ui),
+    border-color 130ms var(--ease-ui),
+    transform 100ms ease-out;
+  white-space: nowrap;
+}
+
+.archivedToggle:active {
+  transform: scale(0.97);
+}
+
+.archivedToggleActive {
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+@media (hover: hover) {
+  .archivedToggle:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+}
+
+.lensReset {
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 130ms var(--ease-ui);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .lensReset:hover {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* 3. Open-Paper 2D Cartesian Compass Stage (>= 55% Viewport Dominance) */
+.compassStage {
+  position: relative;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.compassCanvasWrap {
+  position: relative;
+  width: 100%;
+}
+
+.compassSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 280px);
+  min-height: 492px;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Neutral Axis-End Margin Labels — NO bordered buttons, NO (i) dots */
+.axisPole {
+  cursor: pointer;
+  outline: none;
+}
+
+.axisPoleText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  fill: var(--ink-muted);
+  transition: fill 140ms var(--ease-ui);
+}
+
+.axisPoleTextCompact {
+  font-size: 11px;
+}
+
+.axisUnderline {
+  stroke: transparent;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  transition: stroke 140ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .axisPole:hover .axisPoleText {
+    fill: var(--accent);
+  }
+  .axisPole:hover .axisUnderline {
+    stroke: var(--ochre);
+  }
+}
+
+.axisPole:focus-visible .axisPoleText,
+.axisPoleOpen .axisPoleText {
+  fill: var(--accent);
+}
+
+.axisPole:focus-visible .axisUnderline,
+.axisPoleOpen .axisUnderline {
+  stroke: var(--accent);
+}
+
+/* NYT Direct On-Canvas Editorial Callouts */
+.annotationsLayer {
+  transition: opacity 220ms var(--ease-ui);
+}
+
+.annotLeader {
+  fill: none;
+  stroke: rgba(22, 29, 36, 0.34);
+  stroke-width: 0.95;
+}
+
+.annotDot {
+  fill: rgba(22, 29, 36, 0.45);
+}
+
+.annotTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.annotSub {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  fill: var(--ink-faint);
+}
+
+/* Collision Anchor Pins & Non-Occluding Cluster Rim Cues */
+.tetherLine {
+  stroke: rgba(22, 29, 36, 0.38);
+  stroke-width: 1;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 160ms var(--ease-ui);
+}
+
+.anchorPin {
+  fill: var(--ink);
+  fill-opacity: 0.62;
+  stroke: var(--paper);
+  stroke-width: 1.1;
+  pointer-events: none;
+  transition: fill 160ms var(--ease-ui), fill-opacity 160ms var(--ease-ui);
+}
+
+.rimTetherLine {
+  stroke: rgba(22, 29, 36, 0.52);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 160ms var(--ease-ui);
+}
+
+.rimAnchorPin {
+  fill: var(--paper);
+  stroke: rgba(22, 29, 36, 0.72);
+  stroke-width: 1.3;
+  pointer-events: none;
+  transition: stroke 160ms var(--ease-ui), fill 160ms var(--ease-ui);
+}
+
+.tetherHot .tetherLine,
+.tetherHot .rimTetherLine {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.tetherHot .anchorPin {
+  fill: var(--accent);
+  fill-opacity: 1;
+}
+
+.tetherHot .rimAnchorPin {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* Candidate Node States */
+.nodeScale {
+  transition: transform 360ms var(--ease-glide);
+}
+
+.nodeArchived {
+  opacity: 0.84;
+}
+
+.nodeDimmed {
+  opacity: 0.44;
+}
+
+.nodeUntested {
+  opacity: 0.34;
+}
+
+.nodeFilteredOut {
+  opacity: 0.52;
+}
+
+@media (hover: hover) {
+  .nodeHoverable:hover {
+    opacity: 1;
+  }
+}
+
+.nodeHalo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-opacity: 0;
+  transition: stroke-opacity 150ms var(--ease-ui);
+}
+
+.nodeHaloActive {
+  stroke-opacity: 0.78;
+}
+
+.nodeHaloSelected {
+  stroke-opacity: 0.92;
+  stroke-width: 2;
+}
+
+.nodeRing {
+  fill: none;
+  stroke-width: 2.25;
+  transition: stroke 240ms var(--ease-ui);
+}
+
+.nodeRingArchived {
+  stroke-dasharray: 4.2 3.2;
+}
+
+.nodeRingUntested {
+  stroke-dasharray: 2 3;
+}
+
+/* 4. Quiet Canvas Foot: Gold-Ochre Hairline Timeline Scrubber + Micro-Key */
+.compassFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid var(--rule);
+}
+
+.timelineRail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 auto;
+  max-width: 600px;
+  min-width: 0;
+}
+
+.timelineLabel {
+  font-family: var(--font-kicker);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.timelineTrackWrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  min-width: 0;
+}
+
+.timelineHairline {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 10px;
+  height: 1px;
+  background: var(--rule-axis);
+  pointer-events: none;
+}
+
+.timelineProgress {
+  position: absolute;
+  left: 16px;
+  top: 9.5px;
+  height: 2px;
+  background: var(--ochre);
+  pointer-events: none;
+  transition: width 220ms var(--ease-ui);
+}
+
+.timelineStop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  min-width: 52px;
+}
+
+.timelineDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid rgba(22, 29, 36, 0.34);
+  transition:
+    background-color 140ms var(--ease-ui),
+    border-color 140ms var(--ease-ui),
+    transform 140ms var(--ease-ui);
+}
+
+.timelineStopPast .timelineDot {
+  border-color: var(--ochre);
+  background: var(--paper);
+}
+
+.timelineStopCurrent .timelineDot {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  transform: scale(1.24);
+}
+
+.timelineDate {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  transition: color 130ms var(--ease-ui);
+}
+
+.timelineStopCurrent .timelineDate {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .timelineStop:hover .timelineDot {
+    border-color: var(--accent);
+  }
+  .timelineStop:hover .timelineDate {
+    color: var(--ink);
+  }
+}
+
+.footRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.canvasMicrokey {
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  text-align: right;
+  line-height: 1.35;
+}
+
+/* 5. Origin-Aware Editorial Popovers (160ms, scale(0.96)->1) */
+@keyframes popoverReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.editorialPopover {
+  position: fixed;
+  z-index: 90;
+  min-width: 240px;
+  max-width: min(340px, calc(100vw - 24px));
+  background: var(--paper-elevated);
+  border: 1px solid rgba(22, 29, 36, 0.14);
+  border-top: 2px solid var(--ochre);
+  box-shadow: 0 12px 30px rgba(22, 29, 36, 0.09);
+  padding: 6px 0;
+  animation: popoverReveal 160ms var(--ease-ui) both;
+}
+
+.popoverHeading {
+  padding: 6px 14px 5px;
+  font-family: var(--font-kicker);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule);
+}
+
+.popoverList {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.popoverOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  transition: background-color 110ms var(--ease-ui), color 110ms var(--ease-ui);
+}
+
+.popoverOptionSelected {
+  color: var(--accent);
+  background: rgba(2, 94, 138, 0.055);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .popoverOption:hover {
+    background: var(--paper-recessed);
+  }
+}
+
+.popoverMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Axis Marginalia Popover */
+.axisMarginalia {
+  position: fixed;
+  z-index: 85;
+  width: min(335px, calc(100vw - 24px));
+  background: var(--paper-elevated);
+  border: 1px solid rgba(22, 29, 36, 0.14);
+  border-left: 2.5px solid var(--accent);
+  box-shadow: 0 10px 26px rgba(22, 29, 36, 0.085);
+  padding: 12px 15px;
+  animation: popoverReveal 150ms var(--ease-ui) both;
+}
+
+.axisMargTitle {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.axisMargBody {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* 6. Instrument-Grade 0ms-Glide Floating Editorial Index Card Tooltip */
+.candidateTooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 294px;
+  max-width: calc(100vw - 24px);
+  background: var(--paper-elevated);
+  border: 1px solid rgba(22, 29, 36, 0.14);
+  border-top: 2.5px solid var(--accent);
+  box-shadow: 0 10px 28px rgba(22, 29, 36, 0.1);
+  padding: 13px 15px 11px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 150ms var(--ease-ui), transform 150ms var(--ease-ui);
+}
+
+.candidateTooltipGliding {
+  transition: opacity 110ms var(--ease-ui), transform 0ms linear;
+}
+
+.consensusBar {
+  display: flex;
+  height: 4px;
+  width: 100%;
+  gap: 1.5px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.consensusSeg {
+  height: 100%;
+  min-width: 2px;
+}
+
+/* 7. Serene Mediapart / Apple-Curve Documentary Claim Sheet Drawer */
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(22, 29, 36, 0.24);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-sheet);
+}
+
+.sheetBackdropOpen {
+  opacity: 1;
+}
+
+.claimSheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  width: min(520px, 100vw);
+  border-left: 1px solid rgba(22, 29, 36, 0.14);
+  box-shadow: -14px 0 38px rgba(22, 29, 36, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 380ms var(--ease-sheet);
+}
+
+.claimSheetOpen {
+  transform: translate3d(0, 0, 0);
+}
+
+.sheetClose {
+  width: 44px;
+  height: 44px;
+  margin: -10px -12px -10px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  transition: color 130ms var(--ease-ui), transform 100ms ease-out;
+}
+
+.sheetClose:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .sheetClose:hover {
+    color: var(--ink);
+  }
+}
+
+.exhibitQuote {
+  margin: 0;
+  padding: 2px 0 2px 15px;
+  border-left: 2.5px solid var(--accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+/* Zero-Cookie YouTube Facade (D37) */
+.ytFacade {
+  margin-top: 10px;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--ochre);
+  background: var(--paper-recessed);
+  padding: 12px 14px;
+}
+
+.ytPlayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition:
+    background-color 140ms var(--ease-ui),
+    color 140ms var(--ease-ui),
+    transform 100ms ease-out;
+}
+
+.ytPlayBtn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .ytPlayBtn:hover {
+    background: var(--accent);
+    color: var(--paper-elevated);
+  }
+}
+
+.ytFrameWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #161d24;
+  margin-top: 10px;
+  border: 1px solid var(--rule);
+}
+
+.ytFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Responsive Craft (Tablet & Mobile 390x844) */
+@media (max-width: 960px) {
+  .mastheadGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .compassFoot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .timelineRail {
+    max-width: none;
+  }
+
+  .footRight {
+    align-items: flex-start;
+  }
+
+  .canvasMicrokey {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .lensBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .lensTrailing {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .compassSvg {
+    max-height: none;
+    min-height: 360px;
+  }
+
+  .timelineLabel {
+    display: none;
+  }
+
+  .timelineStop {
+    min-width: 42px;
+    padding: 0 2px;
+  }
+
+  .timelineDate {
+    font-size: 0.67rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nodeScale,
+  .editorialPopover,
+  .axisMarginalia,
+  .candidateTooltip,
+  .sheetBackdrop,
+  .claimSheet,
+  .timelineProgress,
+  .timelineDot {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

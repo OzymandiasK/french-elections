@@ -78,13 +78,33 @@ french-elections/
 │   ├── seeds/                       # 12 flagship topic briefs, 40 blind quiz items & 180 Core-15 stances
 │   ├── processed/                   # Materialized Loi 1977 polls & recency-weighted polling snapshot
 │   └── portraits/                   # Baked enquete assets: 27 WebP plates, 26 Guilloché seals & manifest.json
-├── web/                             # Phase 2 (Active): Bilingual FR/EN Next.js App Router (L’Enquête)
+├── web/                             # Phase 2 (Completed): Bilingual FR/EN Next.js App Router (L’Enquête)
+│   ├── README.md                    # Web architecture, commands, routes & module reference
+│   ├── messages/                    # Bilingual FR/EN UI copy (Imprimerie nationale micro-typography)
+│   ├── scripts/sync-portraits.mjs   # Build-time copy from data/portraits/ -> gitignored public/portraits/
+│   └── src/                         # App Router routes (91 SSG pages + /api/quiz/stats), D3 views & Zod/math core
 └── infra/                           # Phase 3 (Planned): GCP europe-west9 Cloud Run + Firestore IaC
 ```
 
 ---
 
-## Quickstart: Validate Phase 1 Pipeline & Preview Locked Visual System
+## Quickstart: Run Web App, Validate Pipeline & Preview Visual System
+
+### Bilingual Next.js Web Application (`web/`)
+
+Requires Node.js `>= 20`. Baked monochrome portraits and Guilloché blind seals in `data/portraits/` are synced automatically into gitignored `web/public/portraits/` on `predev` and `prebuild`:
+
+```bash
+cd web
+npm install
+npm run dev                        # Starts local FR/EN dev server (auto-syncs portraits)
+# Open http://localhost:3000/fr (or /en)
+
+# Verification gates (0 TS errors, 0 ESLint warnings, 91 SSG pages + /api/quiz/stats)
+npx tsc --noEmit && npm run lint && npm run build
+```
+
+See [`web/README.md`](web/README.md) for routes, shared Zod/math modules, and CNIL privacy invariants.
 
 ### Python Data & Epistemology Pipeline (`pipeline/`)
 
@@ -117,8 +137,8 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 
 - **Phase 0 (Completed — Visual Identity Locked):** Foundational documentation + primary-source anti-slop & French editorial craft research ([`docs/design-taste-research.md`](docs/design-taste-research.md)) + 3 verified Phase-0 v2 prototypes (`mockups/v2/`). **Locked Flagship:** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`); **Retained Reserve:** **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`), with all v2 editions and the v1 archive preserved intact.
 - **Phase 1 (Built & Verified — Awaiting Final Blind Batch Reconciliation):** Complete Python `pipeline/` (`414` passing tests, `9/9` `fe-pipeline validate-all` gates, `ruff` clean), live-verified 2027 poll waves (`74` hypotheses across `8` certified institutes) & `26` candidate roster, `27` baked `enquete` copperplate-lithograph portrait plates + `26` Guilloché blind seals (`data/portraits/`), `28` calibration claims, `12` flagship Tier 1–3 topic briefs, `40` zero-sum blind quiz items, CHES-calibrated Core-15 stances ($r \approx 0.96$), and `32` symmetric verbatim claims primed for Gemini × Claude blinded reconciliation.
-- **Phase 2 (Active — *L’Enquête* Web Application):** Full bilingual (FR/EN) Next.js App Router web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Compass, Topics/Briefs, Candidate Dossiers + Comparator, Adaptive Quiz + Results + Share Card, Methodology & Open Data), hydrated directly from the validated `data/` corpus and baked `data/portraits/`.
-- **Phase 3 (Planned):** GCP `europe-west9` (Paris) serverless deployment (Cloud Run + Firestore + Cloud Storage + optional native GCP rate limiting / reCAPTCHA Enterprise) and end-to-end verification.
+- **Phase 2 (Completed — *L’Enquête* Web Application):** Full bilingual (FR/EN) Next.js `15.5` App Router web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Home 2D Compass with 5 Bret Victor lenses & 22-wave timeline scrubber, 12 Scientific Evidence Briefs with D3 empirical consensus plots, 26 Candidate Dossiers + 2–3 Candidate Side-by-Side Comparator, Adaptive `15+25` Blind Quiz + 5-widget Results + `1200×630` PNG Share Card + CNIL-compliant `/api/quiz/stats`, and Methodology + Self-Audit Suite + JSON/CSV/BibTeX/APA Open-Data Exporter), hydrated directly from `data/` and `data/portraits/` (`91/91` SSG pages, `0` TS/ESLint/console/overflow/typography/Mode-Masqué-leak defects across `1440×900` & `390×844`).
+- **Phase 3 (Next Up):** GCP `europe-west9` (Paris) serverless deployment (Cloud Run + Firestore Native sharded quiz aggregates + Cloud Storage open-data bundles + optional native GCP rate limiting / reCAPTCHA Enterprise) and end-to-end production verification.
 
 ---
 
@@ -130,6 +150,7 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 - [Technical & GCP Architecture (`docs/architecture.md`)](docs/architecture.md)
 - [Phase-0 Visual Mockups Guide (`mockups/README.md`)](mockups/README.md)
 - [Phase-1 Python Pipeline Guide (`pipeline/README.md` & `docs/phase1-pipeline.md`)](pipeline/README.md)
+- [Phase-2 Bilingual Web Application Guide (`web/README.md`)](web/README.md)
 - [Data Corpus & Provenance Guide (`data/README.md`)](data/README.md)
 - [Phase-1 Release Summary (`docs/phase1-changelog.md`)](docs/phase1-changelog.md)
 - [Consolidated Changelog (`docs/changelog.md`)](docs/changelog.md)
