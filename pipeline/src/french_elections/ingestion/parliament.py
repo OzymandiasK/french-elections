@@ -13,6 +13,8 @@ with structured discrepancy citations.
 
 from __future__ import annotations
 
+import math
+import re
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -44,121 +46,150 @@ HOWTHEYVOTE_BASE_URL: Final[str] = "https://howtheyvote.eu/api"
 EP_API_V2_BASE_URL: Final[str] = "https://data.europarl.europa.eu/api/v2"
 DEFAULT_HTTP_TIMEOUT_SEC: Final[float] = 15.0
 
-# Keyword map used as fallback when upstream parliamentary feeds omit an explicit domain.
-_DOMAIN_KEYWORDS: Final[dict[PolicyDomain, tuple[str, ...]]] = {
-    PolicyDomain.BUDGET_DEBT: (
-        "plf",
-        "loi de finances",
-        "budget",
-        "dette",
-        "deficit",
-        "finances publiques",
-        "comptes publics",
-        "plfr",
-        "programmation des finances",
+# Word-boundary regex patterns used as fallback when upstream parliamentary feeds
+# omit an explicit PolicyDomain. Short acronyms/tokens require full word boundaries
+# (`\b...\b`) so substrings like `plf` in `plfss`, `eu` in `milieu`/`enjeu`, `eau` in
+# `bureau`/`nouveau`, `arme` in `alarmes`, or `isf` in `satisfaction` never false-match.
+_DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
+    PolicyDomain.BUDGET_DEBT: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bplf\b",
+            r"\bplfr\b",
+            r"\bloi de finances\b",
+            r"\bbudget\w*",
+            r"\bdette\w*",
+            r"\bdeficit\w*",
+            r"\bfinances publiques\b",
+            r"\bcomptes publics\b",
+            r"\bprogrammation des finances\b",
+        )
     ),
-    PolicyDomain.ECONOMY_TAX: (
-        "impot",
-        "fiscal",
-        "tva",
-        "isf",
-        "retraite",
-        "smic",
-        "pouvoir d'achat",
-        "salaire",
-        "travail",
-        "emploi",
-        "entreprise",
-        "industrie",
-        "taxe",
-        "commerce",
-        "agriculture",
-        "economic",
-        "taxation",
+    PolicyDomain.ECONOMY_TAX: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bimpot\w*",
+            r"\bfiscal\w*",
+            r"\btva\b",
+            r"\bisf\b",
+            r"\bretraite\w*",
+            r"\bsmic\b",
+            r"\bpouvoir d[' ]achat\b",
+            r"\bsalaire\w*",
+            r"\btravail\w*",
+            r"\bemploi\w*",
+            r"\bentreprise\w*",
+            r"\bindustrie\w*",
+            r"\btaxe\w*",
+            r"\bcommerce\w*",
+            r"\bagricultur\w*",
+            r"\beconomic\w*",
+            r"\btaxation\b",
+        )
     ),
-    PolicyDomain.ENERGY_CLIMATE: (
-        "nucleaire",
-        "energie",
-        "climat",
-        "renouvelable",
-        "carbone",
-        "environnement",
-        "biodiversite",
-        "pesticide",
-        "eau",
-        "eolien",
-        "solaire",
-        "decarbonation",
-        "green deal",
-        "emissions",
-        "climate",
-        "energy",
+    PolicyDomain.ENERGY_CLIMATE: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bnucleaire\w*",
+            r"\benergie\w*",
+            r"\bclimat\w*",
+            r"\brenouvelable\w*",
+            r"\bcarbone\w*",
+            r"\benvironnement\w*",
+            r"\bbiodiversite\b",
+            r"\bpesticide\w*",
+            r"\beau\b",
+            r"\beaux\b",
+            r"\beolien\w*",
+            r"\bsolaire\w*",
+            r"\bdecarbonation\b",
+            r"\bgreen deal\b",
+            r"\bemissions?\b",
+            r"\bclimate\b",
+            r"\benergy\b",
+        )
     ),
-    PolicyDomain.IMMIGRATION: (
-        "immigration",
-        "asile",
-        "etranger",
-        "frontiere",
-        "oqtf",
-        "migration",
-        "schengen",
-        "nationalite",
-        "titre de sejour",
-        "asylum",
+    PolicyDomain.IMMIGRATION: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bimmigration\b",
+            r"\basile\b",
+            r"\betranger\w*",
+            r"\bfrontiere\w*",
+            r"\boqtf\b",
+            r"\bmigration\w*",
+            r"\bschengen\b",
+            r"\bnationalite\w*",
+            r"\btitres? de sejour\b",
+            r"\basylum\b",
+        )
     ),
-    PolicyDomain.SECURITY_JUSTICE: (
-        "securite",
-        "justice",
-        "police",
-        "gendarmerie",
-        "penal",
-        "prison",
-        "criminalite",
-        "terrorisme",
-        "narcotrafic",
-        "magistrat",
-        "delinquance",
-        "arme",
-        "security",
+    PolicyDomain.SECURITY_JUSTICE: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bsecurite\b(?!\s+sociale\b)",
+            r"\bjustice\b",
+            r"\bpolice\w*",
+            r"\bgendarmerie\w*",
+            r"\bpenal\w*",
+            r"\bprison\w*",
+            r"\bcriminalite\b",
+            r"\bterroris\w*",
+            r"\bnarcotrafic\w*",
+            r"\bmagistrat\w*",
+            r"\bdelinquance\b",
+            r"\barmes?\b",
+            r"\bsecurity\b",
+        )
     ),
-    PolicyDomain.EDUCATION: (
-        "education",
-        "ecole",
-        "universite",
-        "enseignant",
-        "lycee",
-        "college",
-        "parcoursup",
-        "recherche",
-        "formation professionnelle",
-        "scolaire",
+    PolicyDomain.EDUCATION: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\beducation\b",
+            r"\becole\w*",
+            r"\buniversite\w*",
+            r"\benseignant\w*",
+            r"\blycee\w*",
+            r"\bcollege\w*",
+            r"\bparcoursup\b",
+            r"\brecherche\b",
+            r"\bformation professionnelle\b",
+            r"\bscolaire\w*",
+        )
     ),
-    PolicyDomain.HEALTH: (
-        "sante",
-        "hopital",
-        "plfss",
-        "securite sociale",
-        "assurance maladie",
-        "medecin",
-        "medicament",
-        "fin de vie",
-        "soin",
-        "ehpad",
-        "health",
+    PolicyDomain.HEALTH: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\bsante\b",
+            r"\bhopita(?:l|ux)\b",
+            r"\bplfss\b",
+            r"\bsecurite sociale\b",
+            r"\bassurance maladie\b",
+            r"\bmedecin\w*",
+            r"\bmedicament\w*",
+            r"\bfin de vie\b",
+            r"\bsoins?\b",
+            r"\behpad\b",
+            r"\bhealth\b",
+        )
     ),
-    PolicyDomain.EUROPE_FOREIGN: (
-        "europe",
-        "union europeenne",
-        "ukraine",
-        "defense",
-        "otan",
-        "diplomatie",
-        "affaires etrangeres",
-        "traite",
-        "mercosur",
-        "international",
-        "foreign",
-        "eu ",
+    PolicyDomain.EUROPE_FOREIGN: tuple(
+        re.compile(pattern)
+        for pattern in (
+            r"\beurope\w*",
+            r"\bunion europeenne\b",
+            r"\bukraine\b",
+            r"\bdefense\b",
+            r"\botan\b",
+            r"\bdiplomatie\w*",
+            r"\baffaires etrangeres\b",
+            r"\btraite\w*",
+            r"\bmercosur\b",
+            r"\binternational\w*",
+            r"\bforeign\b",
+            r"\beu\b",
+            r"\bue\b",
+        )
     ),
 }
 
@@ -263,11 +294,11 @@ def infer_policy_domain(
     if explicit_domain is not None:
         return coerce_policy_domain(explicit_domain)
 
-    folded = f" {_strip_accents_lower(text)} "
+    folded = _strip_accents_lower(text)
     best_domain: PolicyDomain | None = None
     best_hits = 0
-    for domain, keywords in _DOMAIN_KEYWORDS.items():
-        hits = sum(1 for kw in keywords if kw in folded)
+    for domain, patterns in _DOMAIN_PATTERNS.items():
+        hits = sum(1 for pat in patterns if pat.search(folded))
         if hits > best_hits:
             best_hits = hits
             best_domain = domain
@@ -358,8 +389,18 @@ class VoteRecord:
             raise ValueError("candidate_id must be non-empty")
         if not self.source_url.strip():
             raise ValueError("source_url must be non-empty")
-        if self.bill_polarity == 0.0:
-            raise ValueError("bill_polarity must be non-zero (+1.0 or -1.0)")
+        if isinstance(self.bill_polarity, bool) or not isinstance(
+            self.bill_polarity, (int, float)
+        ):
+            raise TypeError(
+                "bill_polarity must be a finite non-zero number, "
+                f"got {type(self.bill_polarity).__name__}"
+            )
+        if not math.isfinite(self.bill_polarity) or self.bill_polarity == 0.0:
+            raise ValueError(
+                f"bill_polarity must be finite and non-zero (+1.0 or -1.0), "
+                f"got {self.bill_polarity!r}"
+            )
 
     def to_citation_dict(self) -> dict[str, Any]:
         """Serialize this vote record into a structured citation entry."""
@@ -450,6 +491,7 @@ class ConsistencyCheckResult:
     supporting_votes: tuple[VoteRecord, ...] = ()
     discrepancy_votes: tuple[VoteRecord, ...] = ()
     abstain_or_absent_votes: tuple[VoteRecord, ...] = ()
+    neutral_context_votes: tuple[VoteRecord, ...] = ()
     discrepancy_citations: tuple[dict[str, Any], ...] = ()
     summary_fr: str = ""
     summary_en: str = ""
@@ -469,6 +511,7 @@ class ConsistencyCheckResult:
             "supporting_votes": [v.to_dict() for v in self.supporting_votes],
             "discrepancy_votes": [v.to_dict() for v in self.discrepancy_votes],
             "abstain_or_absent_votes": [v.to_dict() for v in self.abstain_or_absent_votes],
+            "neutral_context_votes": [v.to_dict() for v in self.neutral_context_votes],
             "discrepancy_citations": list(self.discrepancy_citations),
             "summary_fr": self.summary_fr,
             "summary_en": self.summary_en,
@@ -1322,6 +1365,8 @@ def _direction_to_sign(direction: Literal["for", "against", "neutral"] | float |
     if isinstance(direction, bool):
         raise TypeError("Boolean is not a valid stance direction")
     if isinstance(direction, (int, float)):
+        if not math.isfinite(direction):
+            raise ValueError(f"Stated stance direction must be finite, got {direction!r}")
         if direction > 0:
             return 1.0
         if direction < 0:
@@ -1342,9 +1387,11 @@ def _build_domain_summaries(
     aligned_count: int,
     contradicted_count: int,
     abstain_count: int,
+    *,
+    neutral_decisive_count: int = 0,
 ) -> tuple[str, str]:
     """Generate clean bilingual summaries (with Imprimerie nationale FR typography)."""
-    total = aligned_count + contradicted_count + abstain_count
+    total = aligned_count + contradicted_count + abstain_count + neutral_decisive_count
     if status == "no_vote_record":
         fr = "Aucun scrutin parlementaire correspondant trouvé pour ce domaine."
         en = "No matching parliamentary roll-call vote record found for this domain."
@@ -1367,6 +1414,15 @@ def _build_domain_summaries(
         en = (
             f"Contradicted: {contradicted_count} vote(s) opposing the stated position"
             f" across {total} matched ballot(s)."
+        )
+    elif neutral_decisive_count > 0:
+        fr = (
+            f"Position déclarée neutre : {neutral_decisive_count} vote(s) décisif(s) recensé(s)"
+            f" et {abstain_count} abstention(s) ou absence(s) sur {total} scrutin(s) analysé(s)."
+        )
+        en = (
+            f"Neutral stated stance: {neutral_decisive_count} decisive vote(s) recorded"
+            f" and {abstain_count} abstention(s) or absence(s) across {total} matched ballot(s)."
         )
     else:
         fr = (
@@ -1443,6 +1499,7 @@ def compare_program_vs_votes(
         supporting: list[VoteRecord] = []
         discrepancies: list[VoteRecord] = []
         abstains: list[VoteRecord] = []
+        neutral_decisive: list[VoteRecord] = []
 
         for vote in matched:
             if vote.position in ("abstain", "absent", "non_voting"):
@@ -1453,8 +1510,8 @@ def compare_program_vs_votes(
             effective_sign = vote_sign * vote.bill_polarity
 
             if stance_sign == 0.0:
-                # Neutral stated stance with decisive votes yields a nuanced record.
-                abstains.append(vote)
+                # Neutral stated stance: keep decisive votes distinct from true abstentions.
+                neutral_decisive.append(vote)
             elif effective_sign * stance_sign > 0:
                 supporting.append(vote)
             else:
@@ -1487,6 +1544,7 @@ def compare_program_vs_votes(
             aligned_count=len(supporting),
             contradicted_count=len(discrepancies),
             abstain_count=len(abstains),
+            neutral_decisive_count=len(neutral_decisive),
         )
 
         domain_result = ConsistencyCheckResult(
@@ -1502,6 +1560,7 @@ def compare_program_vs_votes(
             supporting_votes=tuple(supporting),
             discrepancy_votes=tuple(discrepancies),
             abstain_or_absent_votes=tuple(abstains),
+            neutral_context_votes=tuple(neutral_decisive),
             discrepancy_citations=discrepancy_citations,
             summary_fr=summary_fr,
             summary_en=summary_en,

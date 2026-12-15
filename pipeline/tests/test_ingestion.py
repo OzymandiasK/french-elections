@@ -7,6 +7,7 @@ synthetic French VTT / JSON3 / parliamentary JSON fixtures (ZERO live network ca
 from __future__ import annotations
 
 import json
+import math
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -61,7 +62,11 @@ from french_elections.schemas import (
     PolicyDomain,
     SchoolOfThought,
 )
-from french_elections.typography import NNBSP, is_valid_french_typography
+from french_elections.typography import (
+    NNBSP,
+    check_french_typography,
+    is_valid_french_typography,
+)
 
 # ===========================================================================
 # Synthetic Fixtures (French VTT, JSON3, and Citations)
@@ -237,6 +242,125 @@ class TestParliamentIngestion:
             infer_policy_domain("Résolution quelconque", explicit_domain="education")
             == PolicyDomain.EDUCATION
         )
+
+    def test_infer_policy_domain_word_boundaries_prevent_substring_collisions(self) -> None:
+        # Must NOT false-match "plf" inside "plfss"
+        assert infer_policy_domain("PLFSS 2026") == PolicyDomain.HEALTH
+        # Must NOT false-match "securite" ahead of "securite sociale"
+        assert infer_policy_domain("Financement de la sécurité sociale") == PolicyDomain.HEALTH
+
+        # Unrelated titles with embedded substrings ("eu", "eau", "arme", "isf") must fall back
+        # cleanly to explicit `default` rather than misclassifying into unrelated domains!
+        sentinel = PolicyDomain.EDUCATION
+        assert (
+            infer_policy_domain("Projet de loi relatif au milieu rural", default=sentinel)
+            == sentinel
+        )
+        assert infer_policy_domain("Loi sur l'enjeu démographique", default=sentinel) == sentinel
+        assert (
+            infer_policy_domain("Réforme du bureau de l'Assemblée nationale", default=sentinel)
+            == sentinel
+        )
+        assert infer_policy_domain("Loi sur les alarmes incendie", default=sentinel) == sentinel
+        assert (
+            infer_policy_domain(
+                "Loi visant à améliorer la satisfaction des usagers", default=sentinel
+            )
+            == sentinel
+        )
+
+        # Positive whole-word matches still work as expected
+        assert infer_policy_domain("Loi sur l'eau et les milieux aquatiques") == (
+            PolicyDomain.ENERGY_CLIMATE
+        )
+        assert infer_policy_domain("Loi sur la détention d'armes") == PolicyDomain.SECURITY_JUSTICE
+        assert infer_policy_domain("Rétablissement de l'ISF") == PolicyDomain.ECONOMY_TAX
+        assert infer_policy_domain("Projet de loi de finances (PLF 2026)") == (
+            PolicyDomain.BUDGET_DEBT
+        )
+        assert infer_policy_domain("Directive UE sur la défense") == PolicyDomain.EUROPE_FOREIGN
+
+    def test_vote_record_rejects_bool_and_non_finite_bill_polarity(self) -> None:
+        base_kwargs: dict[str, Any] = {
+            "vote_id": "an-17-500",
+            "chamber": "assemblee_nationale",
+            "legislature_or_term": "17",
+            "vote_date": date(2025, 11, 1),
+            "bill_title": "Texte test",
+            "domain": PolicyDomain.BUDGET_DEBT,
+            "candidate_id": "candidate-x",
+            "member_name": "Candidat X",
+            "position": "for",
+            "source_url": "https://datan.fr/votes/legislature-17/vote_500",
+        }
+        for bad_val in (math.nan, math.inf, -math.inf, 0.0):
+            with pytest.raises(ValueError, match="bill_polarity"):
+                VoteRecord(**base_kwargs, bill_polarity=bad_val)
+        for bad_bool in (True, False):
+            with pytest.raises(TypeError, match="bill_polarity"):
+                VoteRecord(**base_kwargs, bill_polarity=bad_bool)
+
+    def test_compare_program_vs_votes_neutral_stance_does_not_miscount_abstentions(self) -> None:
+        v_for = VoteRecord(
+            vote_id="an-17-701",
+            chamber="assemblee_nationale",
+            legislature_or_term="17",
+            vote_date=date(2025, 10, 1),
+            bill_title="Projet énergétique A",
+            domain=PolicyDomain.ENERGY_CLIMATE,
+            candidate_id="candidate-n",
+            member_name="Candidat N",
+            position="for",
+            source_url="https://datan.fr/votes/legislature-17/vote_701",
+        )
+        v_against = VoteRecord(
+            vote_id="an-17-702",
+            chamber="assemblee_nationale",
+            legislature_or_term="17",
+            vote_date=date(2025, 10, 2),
+            bill_title="Projet énergétique B",
+            domain=PolicyDomain.ENERGY_CLIMATE,
+            candidate_id="candidate-n",
+            member_name="Candidat N",
+            position="against",
+            source_url="https://datan.fr/votes/legislature-17/vote_702",
+        )
+        report = compare_program_vs_votes(
+            "candidate-n",
+            [
+                StatedStance(
+                    domain=PolicyDomain.ENERGY_CLIMATE,
+                    summary="Approche mixte pragmatique sans position tranchée",
+                    expected_direction="neutral",
+                )
+            ],
+            [v_for, v_against],
+        )
+        res = report["by_domain"]["energy_climate"]
+        assert res.status == "nuanced"
+        assert res.matched_vote_count == 2
+        assert res.abstain_or_absent_count == 0
+        assert res.abstain_or_absent_votes == ()
+        assert len(res.neutral_context_votes) == 2
+        assert res.alignment_ratio is None
+        assert "2 vote(s) décisif(s)" in res.summary_fr
+        assert "0 abstention(s)" in res.summary_fr
+        assert "2 decisive vote(s)" in res.summary_en
+        assert "0 abstention(s)" in res.summary_en
+        assert is_valid_french_typography(res.summary_fr)
+
+        with pytest.raises(ValueError, match="finite"):
+            compare_program_vs_votes(
+                "candidate-n",
+                [
+                    StatedStance(
+                        domain=PolicyDomain.ENERGY_CLIMATE,
+                        summary="NaN direction",
+                        expected_direction=math.nan,
+                    )
+                ],
+                [v_for],
+            )
 
     @respx.mock
     def test_client_fetches_all_french_and_eu_sources_offline(self) -> None:
@@ -771,6 +895,8 @@ class TestYouTubeIngestion:
         assert spec["video_date"] == "2026-11-20"
         assert "Édouard Philippe" in spec["user_prompt"]
         assert "yt-dlp" in spec["system_instruction"]
+        assert check_french_typography(spec["system_instruction"]) == []
+        assert check_french_typography(spec["user_prompt"]) == []
 
         schema = spec["response_json_schema"]
         item_props = schema["properties"]["extracted_claims"]["items"]["properties"]
@@ -979,6 +1105,27 @@ class TestYouTubeIngestion:
             segments=[TranscriptSegment(0.0, 5.0, "Bonjour")],
         )
         assert empty_quote.failure_reason == "empty_quote"
+
+    def test_verify_quote_rejects_bool_non_finite_and_out_of_range_params(self) -> None:
+        segs = [TranscriptSegment(0.0, 5.0, "Bonjour la France")]
+
+        for bad_ts in (math.nan, math.inf, -math.inf, -1.0):
+            with pytest.raises(ValueError, match="claimed_timestamp_sec"):
+                verify_quote_against_transcript("Bonjour", bad_ts, segs)
+        with pytest.raises(TypeError, match="claimed_timestamp_sec"):
+            verify_quote_against_transcript("Bonjour", True, segs)
+
+        for bad_drift in (math.nan, math.inf, -math.inf, -0.5):
+            with pytest.raises(ValueError, match="max_drift_sec"):
+                verify_quote_against_transcript("Bonjour", 1.0, segs, max_drift_sec=bad_drift)
+        with pytest.raises(TypeError, match="max_drift_sec"):
+            verify_quote_against_transcript("Bonjour", 1.0, segs, max_drift_sec=False)
+
+        for bad_sim in (math.nan, math.inf, -0.1, 1.5):
+            with pytest.raises(ValueError, match="min_similarity"):
+                verify_quote_against_transcript("Bonjour", 1.0, segs, min_similarity=bad_sim)
+        with pytest.raises(TypeError, match="min_similarity"):
+            verify_quote_against_transcript("Bonjour", 1.0, segs, min_similarity=True)
 
     def test_normalize_french_for_matching_handles_ligatures_and_percent(self) -> None:
         assert normalize_french_for_matching("Cœur : 5,2 % !") == "coeur 5 2 pourcent"

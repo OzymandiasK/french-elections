@@ -28,6 +28,7 @@ import yt_dlp
 
 from french_elections.config import CORE_DOMAINS, YOUTUBE_CURATED_CHANNELS
 from french_elections.schemas import ClaimType
+from french_elections.typography import format_french_typography
 
 DEFAULT_MAX_DRIFT_SEC: Final[float] = 10.0
 DEFAULT_MIN_SIMILARITY: Final[float] = 0.72
@@ -413,7 +414,7 @@ def build_gemini_youtube_extraction_prompt(
     speakers_block = ", ".join(speakers) if speakers else "Non spécifiés (identifier à l'écran)"
     claim_type_values = [ct.value for ct in ClaimType]
 
-    system_instruction = (
+    system_instruction = format_french_typography(
         "Tu es un analyste factuel multimodal pour le projet scientifique indépendant "
         "«\u202fFrance 2027 — Bas les masques\u202f». "
         "Analyse la vidéo YouTube fournie (piste audio française ET éléments visuels à l'écran : "
@@ -422,10 +423,11 @@ def build_gemini_youtube_extraction_prompt(
         "en français, avec horodatage exact en secondes. "
         "Ne paraphrase jamais une citation : chaque verbatim_quote_fr sera vérifié de façon "
         "déterministe contre les sous-titres yt-dlp (tolérance de dérive ≤ 10 s). "
-        "Respecte strictement le schéma JSON fourni et reste rigoureusement neutre."
+        "Respecte strictement le schéma JSON fourni et reste rigoureusement neutre.",
+        convert_straight_quotes=False,
     )
 
-    user_prompt = (
+    user_prompt = format_french_typography(
         f"Analyse la vidéo YouTube suivante selon le protocole D37 :\n"
         f"- URL : https://www.youtube.com/watch?v={video_id}\n"
         f"- Chaîne : {canonical_channel} "
@@ -443,7 +445,8 @@ def build_gemini_youtube_extraction_prompt(
         "des 4 types épistémiques (`empirical_fact`, `causal_policy`, "
         "`fiscal_legal_feasibility`, `normative_value`).\n"
         "6. Rédige une proposition empirique neutre (`neutral_proposition_fr`) sans mentionner "
-        "le nom du candidat ni de son parti."
+        "le nom du candidat ni de son parti.",
+        convert_straight_quotes=False,
     )
 
     response_json_schema: dict[str, Any] = {
@@ -936,10 +939,33 @@ def verify_quote_against_transcript(
         ValueError: If ``max_drift_sec < 0``, ``claimed_timestamp_sec < 0``, or an
             invalid ``video_id`` / ``video_url`` is supplied.
     """
-    if max_drift_sec < 0:
-        raise ValueError(f"max_drift_sec must be >= 0, got {max_drift_sec}")
-    if claimed_timestamp_sec < 0:
-        raise ValueError(f"claimed_timestamp_sec must be >= 0, got {claimed_timestamp_sec}")
+    if isinstance(claimed_timestamp_sec, bool) or not isinstance(
+        claimed_timestamp_sec, (int, float)
+    ):
+        raise TypeError(
+            "claimed_timestamp_sec must be a finite non-negative number, "
+            f"got {type(claimed_timestamp_sec).__name__}"
+        )
+    if not math.isfinite(claimed_timestamp_sec) or claimed_timestamp_sec < 0:
+        raise ValueError(
+            f"claimed_timestamp_sec must be finite and >= 0, got {claimed_timestamp_sec!r}"
+        )
+
+    if isinstance(max_drift_sec, bool) or not isinstance(max_drift_sec, (int, float)):
+        raise TypeError(
+            "max_drift_sec must be a finite non-negative number, "
+            f"got {type(max_drift_sec).__name__}"
+        )
+    if not math.isfinite(max_drift_sec) or max_drift_sec < 0:
+        raise ValueError(f"max_drift_sec must be finite and >= 0, got {max_drift_sec!r}")
+
+    if isinstance(min_similarity, bool) or not isinstance(min_similarity, (int, float)):
+        raise TypeError(
+            "min_similarity must be a finite number in [0, 1], "
+            f"got {type(min_similarity).__name__}"
+        )
+    if not math.isfinite(min_similarity) or not (0.0 <= min_similarity <= 1.0):
+        raise ValueError(f"min_similarity must be finite and within [0, 1], got {min_similarity!r}")
 
     resolved_vid: str | None = None
     if video_url is not None:
