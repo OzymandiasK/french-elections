@@ -79,7 +79,7 @@ from french_elections.schemas import (
     SchoolOfThought,
     TopicBrief,
 )
-from french_elections.typography import NNBSP
+from french_elections.typography import NNBSP, check_french_typography
 
 FIXED_TS = datetime(2026, 12, 15, 18, 30, 0, tzinfo=UTC)
 
@@ -1061,9 +1061,9 @@ class TestBibtexAndApaExporters:
         # Preserves native French UTF-8 typography
         assert f"«{NNBSP}l'œuvre du capital{NNBSP}»" in apa_en
 
-        # Group author identical to institution -> NOT duplicated (APA 7th §9.29)
+        # Group author identical to institution -> period & no duplication (APA 7th §9.7/§9.29)
         insee_line = format_citation_apa(cits["t2"], locale="en")
-        assert insee_line.startswith("INSEE (2026).")
+        assert insee_line.startswith("INSEE. (2026).")
         assert insee_line.count("INSEE") == 1
 
         # Title ending in '?' does not get double '?.' punctuation
@@ -1109,6 +1109,120 @@ class TestBibtexAndApaExporters:
         # Single BibTeX helper smoke check
         single_bib = format_citation_bibtex(cit_many)
         assert single_bib.startswith("@article{melenchonndlarge,")
+
+    def test_doi_url_dedup_trailing_slash_and_percent_encoded_slash(self) -> None:
+        cits = _sample_citations()
+        base_doi = cits["t1"]
+        trailing_slash = Citation(
+            id="cit-doi-trailing-slash",
+            title="Mirror with trailing slash",
+            authors=["Thomas Piketty"],
+            year=2025,
+            venue_or_institution="DOI",
+            tier=EvidenceTier.TIER_2,
+            doi=None,
+            url="https://doi.org/10.1257/aer.20250001/",
+            verified_at=FIXED_TS,
+        )
+        encoded_slash = Citation(
+            id="cit-doi-encoded-slash",
+            title="Mirror with percent-encoded slash",
+            authors=["Thomas Piketty"],
+            year=2025,
+            venue_or_institution="DOI",
+            tier=EvidenceTier.TIER_2,
+            doi=None,
+            url="https://doi.org/10.1257%2Faer.20250001",
+            verified_at=FIXED_TS,
+        )
+        deduped = deduplicate_citations([base_doi, trailing_slash, encoded_slash])
+        assert len(deduped) == 1
+        assert deduped[0].id == base_doi.id
+
+    def test_bibtex_preserves_scientific_and_french_editorial_symbols(self) -> None:
+        raw = f"Étude IPCC à +1,5 °C (±0,2{NNBSP}%), §{NNBSP}3.2, 2 × 10 − 1, n°{NNBSP}42"
+        escaped = escape_bibtex(raw)
+        assert escaped.isascii()
+        assert r"{\textdegree}C" in escaped
+        assert r"({\textpm}0,2\,\%)" in escaped
+        assert r"{\S}\,3.2" in escaped
+        assert r"2 {\texttimes} 10 - 1" in escaped
+        assert r"n{\textdegree}\,42" in escaped
+
+    def test_apa_french_locale_passes_imprimerie_nationale_typography(self) -> None:
+        cits = _sample_citations()
+        t4_with_archive = cits["t4"].model_copy(
+            update={
+                "archive_url": "https://web.archive.org/web/20261215/https://www.institutmontaigne.org/"
+            }
+        )
+        for cit in [*cits.values(), t4_with_archive]:
+            rendered_fr = format_citation_apa(cit, locale="fr")
+            assert check_french_typography(rendered_fr) == [], (
+                f"FR APA typography issue in {cit.id}: {rendered_fr}"
+            )
+        rendered_t4_fr = format_citation_apa(t4_with_archive, locale="fr")
+        assert f"Archive{NNBSP}: https://web.archive.org/" in rendered_t4_fr
+        assert f"{NNBSP}; " in rendered_t4_fr
+        assert rendered_t4_fr.startswith("Institut Montaigne. (2026).")
+
+    def test_particle_surname_sorting_matches_apa_and_bibtex_key(self) -> None:
+        cit_le_pen = Citation(
+            id="cit-le-pen",
+            title="Discours économique",
+            authors=["Marine Le Pen"],
+            year=2026,
+            venue_or_institution="Assemblée nationale",
+            tier=EvidenceTier.TIER_4,
+            url="https://example.fr/le-pen",
+            verified_at=FIXED_TS,
+            orientation_disclosure=_bt("Déclaration politique.", "Political statement."),
+        )
+        cit_martin = Citation(
+            id="cit-martin",
+            title="Analyse budgétaire",
+            authors=["Alice Martin"],
+            year=2026,
+            venue_or_institution="Revue économique",
+            tier=EvidenceTier.TIER_2,
+            url="https://example.fr/martin",
+            verified_at=FIXED_TS,
+        )
+        cit_de_gaulle_direct = Citation(
+            id="cit-gaulle-1",
+            title="Institutions de la Ve République",
+            authors=["Charles de Gaulle"],
+            year=1958,
+            venue_or_institution="Journal officiel",
+            tier=EvidenceTier.TIER_2,
+            url="https://example.fr/gaulle-1",
+            verified_at=FIXED_TS,
+        )
+        cit_de_gaulle_inverted = Citation(
+            id="cit-gaulle-2",
+            title="Mémoires d'espoir",
+            authors=["de Gaulle, Charles"],
+            year=1970,
+            venue_or_institution="Plon",
+            tier=EvidenceTier.TIER_3,
+            url="https://example.fr/gaulle-2",
+            verified_at=FIXED_TS,
+        )
+
+        ordered = deduplicate_citations(
+            [cit_martin, cit_le_pen, cit_de_gaulle_inverted, cit_de_gaulle_direct]
+        )
+        assert [c.id for c in ordered] == [
+            "cit-gaulle-1",
+            "cit-gaulle-2",
+            "cit-le-pen",
+            "cit-martin",
+        ]
+        assert format_citation_apa(cit_le_pen).startswith("Le Pen, M. (2026).")
+        assert format_citation_apa(cit_de_gaulle_direct).startswith("de Gaulle, C. (1958).")
+        assert make_bibtex_key(cit_le_pen) == "lepen2026discours"
+        assert make_bibtex_key(cit_de_gaulle_direct) == "degaulle1958institutions"
+        assert make_bibtex_key(cit_de_gaulle_inverted) == "degaulle1970memoires"
 
 
 # ---------------------------------------------------------------------------

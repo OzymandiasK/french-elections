@@ -27,7 +27,7 @@ from collections.abc import Collection, Mapping, Sequence
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Literal
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 import polars as pl
 import pyarrow as pa
@@ -354,6 +354,11 @@ _BIBTEX_CHAR_MAP: dict[str, str] = {
     "”": "''",
     "…": r"{\dots}",
     "€": r"{\texteuro}",
+    "°": r"{\textdegree}",
+    "±": r"{\textpm}",
+    "§": r"{\S}",
+    "×": r"{\texttimes}",
+    "−": "-",
 }
 
 _STOP_WORDS: frozenset[str] = frozenset(
@@ -537,7 +542,7 @@ def _normalize_doi(doi: str | None) -> str | None:
     """Normalize a DOI string to canonical lowercase without resolver prefixes."""
     if doi is None:
         return None
-    cleaned = _DOI_PREFIX_RE.sub("", doi.strip()).strip().lower()
+    cleaned = _DOI_PREFIX_RE.sub("", unquote(doi.strip())).strip().rstrip("/").lower()
     return cleaned or None
 
 
@@ -547,7 +552,7 @@ def _extract_doi_key(citation: Citation) -> str | None:
         return _normalize_doi(citation.doi)
     parts = urlsplit(str(citation.url).strip())
     if (parts.hostname or "").lower() in {"doi.org", "dx.doi.org"}:
-        candidate = parts.path.lstrip("/")
+        candidate = unquote(parts.path).strip("/")
         if candidate.lower().startswith("10."):
             return _normalize_doi(candidate)
     return None
@@ -586,15 +591,30 @@ def _is_institutional_author(author: str, venue_or_institution: str) -> bool:
     return first_ascii in _INSTITUTION_PREFIXES
 
 
+def _split_personal_name(author: str) -> tuple[str, list[str]]:
+    """Split a personal author name into ``(surname, given_tokens)``, preserving particles."""
+    stripped = author.strip()
+    if "," in stripped:
+        surname, given = [part.strip() for part in stripped.split(",", 1)]
+        return (surname, given.split())
+
+    tokens = stripped.split()
+    if len(tokens) <= 1:
+        return (stripped, [])
+
+    surname_start = len(tokens) - 1
+    while surname_start > 1 and tokens[surname_start - 1].lower() in _SURNAME_PARTICLES:
+        surname_start -= 1
+    return (" ".join(tokens[surname_start:]), tokens[:surname_start])
+
+
 def _citation_sort_key(citation: Citation) -> tuple[str, int, str, str]:
     """Deterministic bibliographic sort key (author, year, title, id)."""
     raw_author = citation.authors[0] if citation.authors else citation.venue_or_institution
-    if "," in raw_author:
-        author_key = raw_author.split(",", 1)[0]
-    elif _is_institutional_author(raw_author, citation.venue_or_institution):
+    if _is_institutional_author(raw_author, citation.venue_or_institution):
         author_key = raw_author
     else:
-        author_key = raw_author.split()[-1]
+        author_key, _ = _split_personal_name(raw_author)
     author_norm = _ascii_transliterate(author_key).lower().strip()
     year_norm = citation.year if citation.year is not None else 9999
     title_norm = _ascii_transliterate(citation.title).lower().strip()
@@ -1422,12 +1442,10 @@ def make_bibtex_key(citation: Citation, *, used_keys: set[str] | None = None) ->
         Pure lowercase ASCII BibTeX key matching ``^[a-z][a-z0-9]*$``.
     """
     raw_author = citation.authors[0] if citation.authors else citation.venue_or_institution
-    if "," in raw_author:
-        author_raw_token = raw_author.split(",", 1)[0]
-    elif _is_institutional_author(raw_author, citation.venue_or_institution):
+    if _is_institutional_author(raw_author, citation.venue_or_institution):
         author_raw_token = "".join(raw_author.split()[:3])
     else:
-        author_raw_token = raw_author.split()[-1]
+        author_raw_token, _ = _split_personal_name(raw_author)
 
     author_part = re.sub(r"[^a-z0-9]", "", _ascii_transliterate(author_raw_token).lower())[:18]
     if not author_part:
@@ -1580,17 +1598,7 @@ def _format_apa_single_author(author: str, venue_or_institution: str) -> str:
     if _is_institutional_author(stripped, venue_or_institution):
         return stripped
 
-    if "," in stripped:
-        surname, given = [part.strip() for part in stripped.split(",", 1)]
-        given_tokens = given.split()
-    else:
-        tokens = stripped.split()
-        if len(tokens) >= 3 and tokens[-2].lower() in _SURNAME_PARTICLES:
-            surname = f"{tokens[-2]} {tokens[-1]}"
-            given_tokens = tokens[:-2]
-        else:
-            surname = tokens[-1]
-            given_tokens = tokens[:-1]
+    surname, given_tokens = _split_personal_name(stripped)
 
     initials: list[str] = []
     for token in given_tokens:
@@ -1656,7 +1664,8 @@ def format_citation_apa(
     title = citation.title.strip()
     title_with_period = title if title.endswith((".", "?", "!")) else f"{title}."
 
-    parts = [f"{authors_str} ({year_str}).", title_with_period]
+    authors_with_period = authors_str if authors_str.endswith(".") else f"{authors_str}."
+    parts = [f"{authors_with_period} ({year_str}).", title_with_period]
     if not same_as_venue:
         venue = citation.venue_or_institution.strip()
         venue_with_period = venue if venue.endswith(".") else f"{venue}."
@@ -1679,9 +1688,11 @@ def format_citation_apa(
         ).rstrip(".")
         meta_notes.append(f"{disclosure_prefix}{disclosure_text}")
     if citation.archive_url is not None:
-        meta_notes.append(f"Archive: {citation.archive_url}")
+        archive_prefix = f"Archive{_NNBSP}: " if locale == "fr" else "Archive: "
+        meta_notes.append(f"{archive_prefix}{citation.archive_url}")
 
-    parts.append("[" + "; ".join(meta_notes) + "]")
+    note_sep = f"{_NNBSP}; " if locale == "fr" else "; "
+    parts.append("[" + note_sep.join(meta_notes) + "]")
     return " ".join(parts)
 
 
