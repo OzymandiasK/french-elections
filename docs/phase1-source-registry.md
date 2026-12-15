@@ -11,9 +11,9 @@
 | Artifact | Purpose | Count / Scope |
 |---|---|---|
 | [`data/raw/source_registry.json`](../data/raw/source_registry.json) | Live-verified Citation Gate (`D14`) and Parliamentary/EU Open Data (`D15`) API specifications, auth models, rate limits, and sample queries | **21 sources** (15 Citation Gate + 6 Parliamentary/EU) |
-| [`data/raw/parliamentary_ids.json`](../data/raw/parliamentary_ids.json) | Verified national & EU parliamentary IDs, Wikidata QIDs, and official party/campaign URLs | **20 contenders** (18 core + 2 additional) |
+| [`data/raw/parliamentary_ids.json`](../data/raw/parliamentary_ids.json) | Verified national & EU parliamentary IDs, Wikidata QIDs, and official party/campaign URLs | **27 contenders** (20 initial + 7 poll-gap-fill; 100% coverage of `candidates_2027_seed.json`) |
 | [`data/raw/youtube_channel_roster.json`](../data/raw/youtube_channel_roster.json) | Politically balanced French broadcast/press/long-form YouTube channel roster + `yt-dlp` caption-verified smoke-test videos | **16 channels** + **5 smoke-test videos** |
-| [`data/raw/portrait_sources.json`](../data/raw/portrait_sources.json) | Verified Wikimedia Commons portrait URLs, authors, licenses, and dimensions for uniform engraved plate generation | **20 portraits** (12 Phase 0 v2 + 8 new) |
+| [`data/raw/portrait_sources.json`](../data/raw/portrait_sources.json) | Verified Wikimedia Commons portrait URLs, authors, licenses, and dimensions for uniform engraved plate generation | **27 portraits** (12 Phase 0 v2 + 15 additional verified) |
 
 ---
 
@@ -114,3 +114,23 @@ All **20 portraits** in `data/raw/portrait_sources.json` were verified directly 
 | **European Parliament (editorial reuse)** | 2 | Raphaël Glucksmann, Sarah Knafo *(official 10th-term EP studio headshots, 3528×4536)* |
 
 Every entry includes exact `commons_file`, `source_url`, `direct_image_url`, `author`, `license`, `license_url`, and pixel dimensions ready for `pipeline/src/french_elections/portraits.py` once Phase 0 design direction is signed off.
+
+---
+
+## 6. Addendum (2026-12-15) — Poll-Driven Candidate Registry Gap-Fill
+
+Cross-checking [`data/raw/candidates_2027_seed.json`](../data/raw/candidates_2027_seed.json) (26 real polled contenders from `2025–2026` *Commission des sondages* surveys, documented in [`docs/phase1-polls-sources.md`](./phase1-polls-sources.md)) against the initial 20-entry registries identified **7 missing candidates**—including active `D05` qualifier **Teddy Riner (`riner`)** and `>= 2%` polled figures **François Hollande (`hollande`)**, **Natacha Polony (`polony`)**, **Sébastien Lecornu (`lecornu`)**, and **Philippe Poutou (`poutou`)**, plus **François Asselineau (`asselineau`)** and **Karim Bouamrane (`bouamrane`)**.
+
+All **7** candidates were live-verified on `2026-12-15` via Wikidata (`wbgetentities`), Assemblée nationale / Sénat / EP API v2 endpoints, and Wikimedia Commons `imageinfo` API, bringing both [`data/raw/parliamentary_ids.json`](../data/raw/parliamentary_ids.json) and [`data/raw/portrait_sources.json`](../data/raw/portrait_sources.json) to **27 entries** (`26/26` = **100% coverage** of `candidates_2027_seed.json`, plus Xavier Bertrand):
+
+| `candidate_id` | Name | Wikidata QID | Parliamentary / EU IDs (Live-Verified) | Official URL (200 OK) | Wikimedia Commons Portrait (License & Size) |
+|---|---|---|---|---|---|
+| `riner` | Teddy Riner | `Q353514` | None (`null`) | `https://www.teddyriner.com/` *(note: `teddyriner2027.fr` is parked)* | `File:Teddy Riner Cannes 2016.jpg` (`CC BY-SA 3.0`, 565×800, Georges Biard) |
+| `hollande` | François Hollande | `Q157` | AN `PA1654` (`sitting_17th_legislature`, 200 OK) · EP `4285` (`former_mep`, 200 OK) | `https://parti-socialiste.fr/` | `File:François Hollande - 2017 (27869823159) (cropped 2).jpg` (`CC BY 2.0`, 1536×2041, Web Summit) |
+| `polony` | Natacha Polony | `Q941949` | None (`null`) | `https://www.npolony.fr/` (*Natacha Polony 2027*) | `File:Natacha Polony Cannes 2015.jpg` (`CC BY-SA 3.0`, 566×800, Georges Biard) |
+| `lecornu` | Sébastien Lecornu | `Q20089181` | Sénat `lecornu_sebastien19265t` / `19265T` (`former_senator`, 200 OK; AN `PA643210` verified 404 → `null`) | `https://parti-renaissance.fr/` | `File:Portrait officiel de Sébastien Lecornu - Ministre des Armées.jpg` (`CC BY-SA 4.0`, 3402×4536, © Patrice Normand/Leextra via opale) |
+| `poutou` | Philippe Poutou | `Q2631198` | None (`null`) | `https://npa-lanticapitaliste.org/` | `File:Philippe Poutou - Gilets jaunes (2019).jpg` (`CC BY-SA 2.0`, 507×667, Patrice CALATAYU) |
+| `asselineau` | François Asselineau | `Q12972` | None (`null`) | `https://upr.fr/` | `File:François ASSELINEAU.jpg` (`CC BY-SA 4.0`, 992×1276, Union Populaire Républicaine) |
+| `bouamrane` | Karim Bouamrane | `Q98251165` | None (`null`) | `null` (withdrew 2026-12-03) | `File:Karim Bouamrane en 2026.jpg` (`CC BY 4.0`, 1176×1080, Oumma) |
+
+- **Updated totals:** `parliamentary_ids.json` now holds **27 contenders** (13 Assemblée nationale `PA...` IDs incl. 6 sitting 17th-legislature deputies; 3 Sénat IDs; 6 EP MEP IDs); `portrait_sources.json` now holds **27 portraits** (`3` CC0, `7` CC BY, `15` CC BY-SA, `2` EP editorial reuse), all passing `french_elections.portraits.parse_wikimedia_commons_file()`.
