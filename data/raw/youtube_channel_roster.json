@@ -4,7 +4,7 @@
   "brand": "France 2027 — Bas les masques",
   "verified_date": "2026-12-15",
   "methodology_refs": ["D11", "D15", "D37"],
-  "editorial_balance_summary": "16 live-verified French YouTube channels spanning public service TV/radio (4), parliamentary channels (2), private mainstream news TV/radio (5), print/digital press across left-center-right (3), and independent long-form interview formats (3; HugoDécrypte split across Grands Formats and Actus). All channel IDs and handles verified via yt-dlp on 2026-12-15.",
+  "editorial_balance_summary": "16 live-verified French YouTube channels spanning public service TV/radio (3), parliamentary TV (2), private news TV/radio (5: 3 mainstream, 2 right-leaning), print/digital press across left-center-right (3), and independent long-form interview formats (3; HugoDécrypte Grands Formats paired with Actus). All channel IDs and handles verified via yt-dlp on 2026-12-15.",
   "channels": [
     {
       "id": "franceinfo",

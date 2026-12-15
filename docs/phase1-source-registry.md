@@ -10,10 +10,10 @@
 
 | Artifact | Purpose | Count / Scope |
 |---|---|---|
-| [`data/raw/source_registry.json`](file:///Users/alexk/Documents/DataScience/french-elections/data/raw/source_registry.json) | Live-verified Citation Gate (`D14`) and Parliamentary/EU Open Data (`D15`) API specifications, auth models, rate limits, and sample queries | **21 sources** (15 Citation Gate + 6 Parliamentary/EU) |
-| [`data/raw/parliamentary_ids.json`](file:///Users/alexk/Documents/DataScience/french-elections/data/raw/parliamentary_ids.json) | Verified national & EU parliamentary IDs, Wikidata QIDs, and official party/campaign URLs | **20 contenders** (18 core + 2 additional) |
-| [`data/raw/youtube_channel_roster.json`](file:///Users/alexk/Documents/DataScience/french-elections/data/raw/youtube_channel_roster.json) | Politically balanced French broadcast/press/long-form YouTube channel roster + `yt-dlp` caption-verified smoke-test videos | **16 channels** + **5 smoke-test videos** |
-| [`data/raw/portrait_sources.json`](file:///Users/alexk/Documents/DataScience/french-elections/data/raw/portrait_sources.json) | Verified Wikimedia Commons portrait URLs, authors, licenses, and dimensions for uniform engraved plate generation | **20 portraits** (12 Phase 0 v2 + 8 new) |
+| [`data/raw/source_registry.json`](../data/raw/source_registry.json) | Live-verified Citation Gate (`D14`) and Parliamentary/EU Open Data (`D15`) API specifications, auth models, rate limits, and sample queries | **21 sources** (15 Citation Gate + 6 Parliamentary/EU) |
+| [`data/raw/parliamentary_ids.json`](../data/raw/parliamentary_ids.json) | Verified national & EU parliamentary IDs, Wikidata QIDs, and official party/campaign URLs | **20 contenders** (18 core + 2 additional) |
+| [`data/raw/youtube_channel_roster.json`](../data/raw/youtube_channel_roster.json) | Politically balanced French broadcast/press/long-form YouTube channel roster + `yt-dlp` caption-verified smoke-test videos | **16 channels** + **5 smoke-test videos** |
+| [`data/raw/portrait_sources.json`](../data/raw/portrait_sources.json) | Verified Wikimedia Commons portrait URLs, authors, licenses, and dimensions for uniform engraved plate generation | **20 portraits** (12 Phase 0 v2 + 8 new) |
 
 ---
 
@@ -103,7 +103,7 @@ All 5 videos in `youtube_channel_roster.json` were verified live via `yt-dlp` on
 
 All **20 portraits** in `data/raw/portrait_sources.json` were verified directly against `commons.wikimedia.org/w/api.php` (`prop=imageinfo`) on 2026-12-15:
 - **12 carried over verbatim** from `mockups/v2/shared/portraits-v2.js` (`melenchon`, `tondelier`, `glucksmann`, `roussel`, `attal`, `philippe`, `wauquiez`, `retailleau`, `lepen`, `zemmour`, `ruffin`, `villepin`).
-- **8 additional 2027 contenders verified** (`bardella`, `faure`, `lisnard`, `knafo`, `darmanin`, `bertrand`, `dupont_aignan`, `arthaud`), with verified high-resolution alternates recorded for `bardella`, `faure`, `knafo`, and `darmanin`.
+- **8 additional 2027 contenders verified** (`bardella`, `faure`, `lisnard`, `knafo`, `darmanin`, `bertrand`, `dupont-aignan`, `arthaud`), with verified high-resolution alternates recorded for `bardella`, `faure`, `knafo`, and `darmanin`.
 
 ### License Distribution Across All 20 Portraits
 | License | Count | Candidates |
