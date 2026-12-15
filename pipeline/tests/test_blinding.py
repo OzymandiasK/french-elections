@@ -738,12 +738,45 @@ class TestBlindedPipelineRoundTrip:
         )
         assert tight_esc
         assert tight.reconciliation_triggered
+        assert tight_esc == tight.reconciliation_triggered
+
+        # Tighter threshold agreement (|ΔS| = 8.0 <= 10.0) allows compute_reconciled_verdict
+        tight_ok, tight_ok_esc = reconcile_cross_model_scores(
+            {"score": 60.0, "consensus": "high"},
+            {"score": 68.0, "consensus": "high"},
+            threshold=10.0,
+        )
+        assert not tight_ok_esc
+        assert not tight_ok.reconciliation_triggered
+        assert compute_reconciled_verdict(tight_ok) == (64.0, ConsensusStrength.HIGH)
+
+        # Threshold above Methodology §4 ceiling (15.0) is rejected so esc & triggered never diverge
+        with pytest.raises(ValueError, match="ceiling"):
+            reconcile_cross_model_scores(
+                {"score": 60.0, "consensus": "high"},
+                {"score": 78.0, "consensus": "high"},
+                threshold=20.0,
+            )
 
         with pytest.raises(ValueError, match="threshold"):
             reconcile_cross_model_scores(
                 {"score": 60.0, "consensus": "high"},
                 {"score": 65.0, "consensus": "high"},
                 threshold=-1.0,
+            )
+
+        with pytest.raises(ValueError, match="finite"):
+            reconcile_cross_model_scores(
+                {"score": 60.0, "consensus": "high"},
+                {"score": 65.0, "consensus": "high"},
+                threshold=float("nan"),
+            )
+
+        with pytest.raises(TypeError, match="numeric"):
+            reconcile_cross_model_scores(
+                {"score": 60.0, "consensus": "high"},
+                {"score": 65.0, "consensus": "high"},
+                threshold=True,  # type: ignore[arg-type]
             )
 
     def test_create_blind_batch_edge_cases_and_raw_dict_relink(self, tmp_path: Path) -> None:

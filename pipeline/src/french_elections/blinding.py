@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import unicodedata
@@ -934,16 +935,27 @@ def reconcile_cross_model_scores(
             (or `score`), `consensus_strength` (or `consensus`), and optional `model_id`.
         claude_result: Blinded Claude scoring dict with the same fields.
         threshold: Maximum tolerated score difference before escalation (default `15.0`).
+            Must satisfy `0.0 <= threshold <= DISAGREEMENT_THRESHOLD` (`15.0`) so callers
+            may tighten, but never relax, the Methodology §4 escalation ceiling.
 
     Returns:
-        Tuple of `(CrossModelScores, needs_escalation)` where `needs_escalation` is `True`
-        if Stage 4 escalated reconciliation is required.
+        Tuple of `(CrossModelScores, needs_escalation)` where `needs_escalation` always
+        equals `CrossModelScores.reconciliation_triggered`.
 
     Raises:
-        ValueError: If `threshold < 0` or required score/consensus fields are invalid.
+        TypeError: If `threshold` is boolean or non-numeric.
+        ValueError: If `threshold` is non-finite, negative, exceeds
+            `DISAGREEMENT_THRESHOLD`, or required score/consensus fields are invalid.
     """
-    if threshold < 0.0:
-        raise ValueError(f"Disagreement threshold must be >= 0, got {threshold}")
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)):
+        raise TypeError(f"Disagreement threshold must be numeric, got {type(threshold).__name__}")
+    if math.isnan(threshold) or math.isinf(threshold) or threshold < 0.0:
+        raise ValueError(f"Disagreement threshold must be finite and >= 0, got {threshold!r}")
+    if threshold > DISAGREEMENT_THRESHOLD:
+        raise ValueError(
+            f"Disagreement threshold ({threshold}) cannot exceed the Methodology §4 ceiling "
+            f"of {DISAGREEMENT_THRESHOLD}"
+        )
 
     gemini_score = _extract_model_score(gemini_result, "gemini")
     claude_score = _extract_model_score(claude_result, "claude")
@@ -954,10 +966,7 @@ def reconcile_cross_model_scores(
     score_exceeded = score_delta > threshold
     consensus_mismatch = gemini_consensus != claude_consensus
     needs_escalation = score_exceeded or consensus_mismatch
-
-    # CrossModelScores enforces reconciliation_triggered=True whenever |ΔS| > 15.0
-    # or consensus differs, regardless of any looser caller threshold.
-    reconciliation_triggered = needs_escalation or (score_delta > DISAGREEMENT_THRESHOLD)
+    reconciliation_triggered = needs_escalation
 
     if needs_escalation:
         reasons_fr: list[str] = []
