@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0.0",
+  "project": "french-elections",
+  "brand": "France 2027 — Bas les masques",
+  "verified_date": "2026-12-15",
+  "methodology_refs": ["D09", "D14", "D15", "D16"],
+  "citation_gate_apis": [
+    {
+      "id": "openalex",
+      "name": "OpenAlex API",
+      "category": "academic_federation",
+      "evidence_tier_scope": [1, 2, 3],
+      "base_url": "https://api.openalex.org",
+      "docs_url": "https://docs.openalex.org/",
+      "auth_requirement": "free_api_key_recommended",
+      "auth_details": "Anonymous calls work on a shared IP-based daily budget ($0.10/day = 1,000 credits; single-entity DOI lookups cost 0 credits, search queries cost 10 credits = $0.001). Register a free API key (`api_key` query param or Bearer header) for a dedicated $1.00/day credit budget and cursor pagination.",
+      "rate_limit": "Credit-based daily budget ($0.10/day anonymous shared IP; $1.00/day free API key). Tracked live via X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Cost-USD, and X-RateLimit-Reset headers.",
+      "sample_query_url": "https://api.openalex.org/works/https://doi.org/10.1093/qje/qju018",
+      "sample_search_url": "https://api.openalex.org/works?search=retraites+france&per-page=1",
+      "response_format": "application/json",
+      "license": "CC0",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Verified single-entity DOI lookup (10.1093/qje/qju018 and IPCC AR6 10.1017/9781009325844) costs 0 credits; search query costs 10 credits ($0.001). Ideal primary DOI resolver for D14 Citation Gate."
+      }
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref REST API",
+      "category": "academic_doi_registry",
+      "evidence_tier_scope": [1, 2, 3],
+      "base_url": "https://api.crossref.org",
+      "docs_url": "https://api.crossref.org/swagger-ui/index.html",
+      "auth_requirement": "polite_email",
+      "auth_details": "No API key required for public/polite access. Include a valid contact email in the User-Agent header (`AppName/Version (mailto:you@domain)`) or `?mailto=...` query param to enter the Polite Pool. Optional Metadata Plus API key (`Crossref-Plus-API-Token`) for commercial/high-volume tiers.",
+      "rate_limit": "Public pool: 5 rps single DOI (concurrency 1), 1 rps list/query (concurrency 1). Polite pool (verified live via headers): 10 rps single DOI (`x-rate-limit-limit: 10`, `x-rate-limit-interval: 1s`, `x-concurrency-limit: 3`), 3 rps list/query.",
+      "sample_query_url": "https://api.crossref.org/works/10.1093/qje/qju018",
+      "sample_search_url": "https://api.crossref.org/works?query=france+pension+reform&rows=1",
+      "response_format": "application/json",
+      "license": "CC0 (bibliographic metadata)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Verified polite pool headers on single DOI lookup (10 rps, concurrency 3). Rapid unspaced back-to-back query calls can return HTTP 429; enforce <= 2 rps pacing on search queries and use exponential backoff."
+      }
+    },
+    {
+      "id": "hal",
+      "name": "HAL Open Archive Search API (CCSD)",
+      "category": "french_academic_repository",
+      "evidence_tier_scope": [2, 3],
+      "base_url": "https://api.archives-ouvertes.fr/search/",
+      "docs_url": "https://api.archives-ouvertes.fr/docs/search",
+      "auth_requirement": "none",
+      "auth_details": "Completely open Solr-backed REST API; no API key or registration required. Include a descriptive User-Agent header.",
+      "rate_limit": "No strict published numerical quota; fair-use throttling with HTTP 429 protection. Recommended client pacing: <= 2–5 rps, use `fl=` field projection and `rows=` pagination.",
+      "sample_query_url": "https://api.archives-ouvertes.fr/search/?q=retraites+france&rows=1&wt=json&fl=docid,halId_s,title_s,doiId_s,uri_s,producedDateY_i",
+      "response_format": "application/json",
+      "license": "Etalab Open License 2.0 (metadata); per-document CC licenses for full text",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Instant 200 OK JSON response with 583 matching docs for sample query. Essential for French-language economics, energy, sociology, and legal scholarship (PSE, Sciences Po, OFCE, CNRS)."
+      }
+    },
+    {
+      "id": "semantic_scholar",
+      "name": "Semantic Scholar Academic Graph API",
+      "category": "academic_federation",
+      "evidence_tier_scope": [1, 2, 3],
+      "base_url": "https://api.semanticscholar.org/graph/v1",
+      "docs_url": "https://api.semanticscholar.org/api-docs/graph",
+      "auth_requirement": "free_api_key_required_for_reliability",
+      "auth_details": "Unauthenticated requests share a heavily congested global anonymous pool that routinely returns HTTP 429. Request a free personal API key from semanticscholar.org/product/api and send via case-sensitive `x-api-key` header.",
+      "rate_limit": "1 request per second (1 rps) baseline with a free API key across all endpoints (higher academic tiers available on request). Unauthenticated shared pool is severely throttled.",
+      "sample_query_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1093/qje/qju018?fields=paperId,title,year,citationCount,externalIds",
+      "sample_search_url": "https://api.semanticscholar.org/graph/v1/paper/search?query=france+pension+reform&limit=1&fields=paperId,title,year,externalIds",
+      "response_format": "application/json",
+      "license": "ODC-By (Academic Graph API data)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 429,
+        "notes": "Live unauthenticated probe returned HTTP 429 immediately, confirming that a free `x-api-key` env var (`SEMANTIC_SCHOLAR_API_KEY`) is mandatory for production retrieval, with OpenAlex + Crossref serving as primary resolvers."
+      }
+    },
+    {
+      "id": "insee",
+      "name": "INSEE Open Data APIs (Melodi & BDM SDMX)",
+      "category": "french_public_statistics",
+      "evidence_tier_scope": [2],
+      "base_url": "https://api.insee.fr/melodi",
+      "secondary_base_url": "https://bdm.insee.fr/series/sdmx/data",
+      "docs_url": "https://portail-api.insee.fr/",
+      "auth_requirement": "none",
+      "auth_details": "INSEE Melodi API and BDM SDMX series API are both openly accessible without authentication or OAuth tokens. (Legacy Sirene/specific restricted APIs on portail-api.insee.fr still use API keys, not needed for macro statistics.)",
+      "rate_limit": "Melodi: 20 requests per second unauthenticated; max 10,000 observations per filtered `/data/{id}` request (use `/file/{id}/{id}_CSV_FR` for bulk). BDM SDMX: fair-use unauthenticated access.",
+      "sample_query_url": "https://api.insee.fr/melodi/data/DS_IPC_PRINC?maxResult=1",
+      "sample_catalog_url": "https://api.insee.fr/melodi/catalog/all",
+      "sample_sdmx_url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527?lastNObservations=1",
+      "response_format": "application/json (Melodi), application/xml SDMX 2.1 (BDM)",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Both Melodi (`/catalog/all`, `/data/DS_IPC_PRINC`) and BDM SDMX (`001688527`) returned HTTP 200 without credentials."
+      }
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat Dissemination Statistics API v1.0",
+      "category": "eu_public_statistics",
+      "evidence_tier_scope": [2],
+      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data",
+      "docs_url": "https://wikis.ec.europa.eu/display/EUROSTATHELP/API+Statistics+-+data+query",
+      "auth_requirement": "none",
+      "auth_details": "Completely public and unauthenticated; no API key required.",
+      "rate_limit": "No hard numeric quota published; recommended fair-use pacing <= 1–2 rps. Large extractions (>500k cells) hit HTTP 413/400 and must filter dimensions or use the `/async/` endpoint.",
+      "sample_query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&na_item=GD&sector=S13&unit=PC_GDP&sinceTimePeriod=2022",
+      "response_format": "application/json (JSON-stat 2.0)",
+      "license": "CC BY 4.0 (European Union / Eurostat)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Returned live French General Government gross debt (% GDP) in JSON-stat 2.0 format (`updated: 2026-10-21`). Supports `lang=FR` or `lang=EN`."
+      }
+    },
+    {
+      "id": "cour_des_comptes",
+      "name": "Cour des comptes (Official Portal & data.gouv.fr Organization API)",
+      "category": "french_public_audit",
+      "evidence_tier_scope": [2],
+      "base_url": "https://www.data.gouv.fr/api/1/organizations/cour-des-comptes/datasets/",
+      "web_portal_url": "https://www.ccomptes.fr/fr",
+      "docs_url": "https://doc.data.gouv.fr/api/reference/",
+      "auth_requirement": "none",
+      "auth_details": "Read-only data.gouv.fr API v1 requires no authentication. Direct PDF/HTML report links live on ccomptes.fr and via Vie-publique's Bibliothèque des rapports publics.",
+      "rate_limit": "data.gouv.fr API v1: generous fair-use read limits (recommended <= 5 rps). Note: direct ccomptes.fr portal showed slow/timed-out automated requests during probe.",
+      "sample_query_url": "https://www.data.gouv.fr/api/1/organizations/cour-des-comptes/datasets/?page_size=5",
+      "response_format": "application/json (data.gouv.fr metadata), HTML/PDF (ccomptes.fr reports)",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "data.gouv.fr organization endpoint returned 200 OK; direct ccomptes.fr timed out from automated Python client (likely WAF/network filtering). Recommend retrieving report metadata via Vie-publique's `metadonnees-des-rapports-publics-vie-publique-fr` dataset on data.gouv.fr + Wayback archival snapshots for citation verification."
+      }
+    },
+    {
+      "id": "vie_publique",
+      "name": "Vie-publique.fr (DILA Open Data via data.gouv.fr & RSS)",
+      "category": "french_public_documentation",
+      "evidence_tier_scope": [2],
+      "base_url": "https://www.data.gouv.fr/api/1/datasets/",
+      "web_portal_url": "https://www.vie-publique.fr/",
+      "rss_url": "https://www.vie-publique.fr/actualites-feeds.xml",
+      "docs_url": "https://www.data.gouv.fr/datasets/metadonnees-des-rapports-publics-vie-publique-fr",
+      "auth_requirement": "none",
+      "auth_details": "No auth needed for data.gouv.fr API or RSS feeds.",
+      "rate_limit": "data.gouv.fr fair-use read limits (<= 5 rps). Direct HTML pages on vie-publique.fr return a JS anti-bot redirect challenge to headless HTTP clients.",
+      "sample_query_url": "https://www.data.gouv.fr/api/1/datasets/metadonnees-des-rapports-publics-vie-publique-fr/",
+      "secondary_query_url": "https://www.data.gouv.fr/api/1/datasets/metadonnees-des-discours-publics-de-vie-publique-fr/",
+      "response_format": "application/json (data.gouv.fr), application/rss+xml (RSS feed)",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Direct HTML fetches to /discours and /rapports trigger a JS redirect guard, whereas both DILA datasets on data.gouv.fr (Public Reports & Public Speeches metadata) and `actualites-feeds.xml` returned clean HTTP 200."
+      }
+    },
+    {
+      "id": "ipp",
+      "name": "Institut des Politiques Publiques (IPP)",
+      "category": "independent_policy_evaluation",
+      "evidence_tier_scope": [2],
+      "base_url": "https://www.ipp.eu/wp-json/wp/v2",
+      "web_portal_url": "https://www.ipp.eu/publications/",
+      "docs_url": "https://www.ipp.eu/",
+      "auth_requirement": "none",
+      "auth_details": "Public WordPress REST API v2; no authentication required.",
+      "rate_limit": "No published quota; polite pacing <= 1 rps with caching.",
+      "sample_query_url": "https://www.ipp.eu/wp-json/wp/v2/posts?per_page=5&search=retraites",
+      "response_format": "application/json",
+      "license": "Standard academic/institutional copyright (citation & linking permitted; check per-report terms)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Live WordPress REST API returned recent IPP briefs (latest 2026-12-11) cleanly as JSON; also indexed in HAL and OpenAlex."
+      }
+    },
+    {
+      "id": "cae",
+      "name": "Conseil d'Analyse Économique (CAE)",
+      "category": "independent_economic_council",
+      "evidence_tier_scope": [2],
+      "base_url": "https://www.cae-eco.fr",
+      "notes_index_url": "https://www.cae-eco.fr/les-notes-du-cae",
+      "auth_requirement": "none",
+      "auth_details": "No public JSON REST API; access via HTML publication catalog, PDF notes, and federated discovery via HAL (`api.archives-ouvertes.fr`) and Vie-publique open metadata.",
+      "rate_limit": "Polite web pacing <= 1 rps; respect robots.txt and cache PDFs/metadata.",
+      "sample_query_url": "https://www.cae-eco.fr/les-notes-du-cae",
+      "response_format": "text/html, application/pdf",
+      "license": "Public institutional publications (Prime Minister's independent council)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "`/les-notes-du-cae` returned HTTP 200 HTML; `/feed` returns HTML rather than RSS. Best queried via OpenAlex/HAL + direct URL resolution."
+      }
+    },
+    {
+      "id": "rte",
+      "name": "RTE — Réseau de Transport d'Électricité (ODRE Open Data & RTE Data Portal)",
+      "category": "french_energy_grid_operator",
+      "evidence_tier_scope": [2],
+      "base_url": "https://odre.opendatasoft.com/api/explore/v2.1",
+      "secondary_base_url": "https://digital.iservices.rte-france.com",
+      "web_portal_url": "https://data.rte-france.com/",
+      "docs_url": "https://odre.opendatasoft.com/api/explore/v2.1/console",
+      "auth_requirement": "none_for_odre_oauth2_for_rte_direct",
+      "auth_details": "ODRE Opendatasoft API v2.1 (hosting RTE eco2mix national generation, nuclear/renewable share, consumption, CO2 intensity) requires NO authentication. Direct real-time RTE Services Portal (`digital.iservices.rte-france.com`) requires free account registration + OAuth2 Client Credentials token (refreshed every ~2 hours).",
+      "rate_limit": "ODRE Explore v2.1 (verified live headers): 10,000,000 calls/day global (`X-RateLimit-Limit`), 50,000 calls/month per dataset (`X-RateLimit-dataset-Limit`); `/records` capped at 100 rows/request (max 10,000 offset; use `/exports` for bulk).",
+      "sample_query_url": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-cons-def/records?limit=1",
+      "response_format": "application/json",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "ODRE returned 184 datasets and 514,272 definitive eco2mix records with generous rate-limit headers. Recommended primary programmatic source for French electricity mix and nuclear/renewable verification."
+      }
+    },
+    {
+      "id": "ofce",
+      "name": "OFCE — Observatoire Français des Conjonctures Économiques (Sciences Po)",
+      "category": "macroeconomic_research_center",
+      "evidence_tier_scope": [3],
+      "base_url": "https://www.ofce.sciences-po.fr",
+      "publications_url": "https://ife.eco/ofce/publications/",
+      "auth_requirement": "none",
+      "auth_details": "No dedicated JSON REST API; publications redirected to `ife.eco/ofce/publications/` and extensively indexed in HAL (`api.archives-ouvertes.fr/search/?q=structAcronym_s:OFCE`) and OpenAlex/Crossref (Revue de l'OFCE via Cairn DOIs).",
+      "rate_limit": "Polite pacing <= 1 rps on web pages; use HAL API for structured programmatic search.",
+      "sample_query_url": "https://api.archives-ouvertes.fr/search/?q=OFCE+retraites+OR+deficit&rows=5&wt=json&fl=docid,halId_s,title_s,doiId_s,uri_s,producedDateY_i",
+      "response_format": "text/html, application/pdf, application/json (via HAL)",
+      "license": "Academic/institutional publications (Sciences Po OFCE)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Homepage and `/publications/` (redirecting to `ife.eco/ofce/publications/`) returned HTTP 200; legacy `/blog/` path returned 404. Use HAL API for reliable structured retrieval of OFCE working papers and policy briefs."
+      }
+    },
+    {
+      "id": "ademe",
+      "name": "ADEME Open Data Portal (Data Fair API)",
+      "category": "french_environment_energy_agency",
+      "evidence_tier_scope": [3],
+      "base_url": "https://data.ademe.fr/data-fair/api/v1",
+      "web_portal_url": "https://data.ademe.fr/",
+      "docs_url": "https://data.ademe.fr/data-fair/api/v1/api-docs.json",
+      "auth_requirement": "none",
+      "auth_details": "Public Data Fair REST API; no API key required for open datasets (including Base Carbone / Base Empreinte emission factors, DPE, energy transition data).",
+      "rate_limit": "Typical public Data Fair limit ~10 calls/sec per IP; prefer bulk downloads or cursor pagination (`after=`) for large datasets.",
+      "sample_query_url": "https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner/lines?size=1",
+      "sample_catalog_url": "https://data.ademe.fr/data-fair/api/v1/datasets?size=5",
+      "response_format": "application/json",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Catalog returned 1,118 datasets and `base-carboner` returned 18,616 emission factor records with zero auth. Note: `librairie.ademe.fr` returned HTTP 403 to non-browser UAs; resolve ADEME reports via HAL/OpenAlex or browser-verified archived URLs."
+      }
+    },
+    {
+      "id": "ipcc",
+      "name": "IPCC Assessment Reports (via Crossref/OpenAlex DOI Resolution & Official Portal)",
+      "category": "intergovernmental_scientific_consensus",
+      "evidence_tier_scope": [1],
+      "base_url": "https://www.ipcc.ch",
+      "doi_resolver_url": "https://api.openalex.org/works/https://doi.org/",
+      "docs_url": "https://www.ipcc.ch/report/ar6/syr/",
+      "auth_requirement": "none",
+      "auth_details": "No public IPCC REST API; canonical AR6 reports carry Cambridge University Press / IPCC DOIs resolvable deterministically via Crossref & OpenAlex (e.g., AR6 WG1 `10.1017/9781009157896`, WG2 `10.1017/9781009325844`, WG3 `10.1017/9781009157926`, SYR `10.59327/IPCC/AR6-9789291691647`).",
+      "rate_limit": "Governed by Crossref/OpenAlex DOI resolution quotas. Direct automated HTTP requests to `www.ipcc.ch` currently receive HTTP 403 (WAF protection).",
+      "sample_query_url": "https://api.crossref.org/works/10.1017/9781009325844",
+      "response_format": "application/json (via Crossref/OpenAlex DOI metadata), PDF (official report downloads)",
+      "license": "IPCC copyright with open academic/non-commercial reproduction with attribution",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 403,
+        "notes": "Direct `www.ipcc.ch` requests returned HTTP 403 to automated clients; DOIs resolved with HTTP 200 on both Crossref and OpenAlex. Citation Gate should validate IPCC references via DOI resolution + Wayback Machine archive URL rather than direct scraping of ipcc.ch."
+      }
+    },
+    {
+      "id": "wayback_machine",
+      "name": "Internet Archive Wayback Machine (Availability, CDX & Save APIs)",
+      "category": "web_archival_snapshot",
+      "evidence_tier_scope": null,
+      "base_url": "https://archive.org/wayback/available",
+      "cdx_base_url": "https://web.archive.org/cdx/search/cdx",
+      "save_base_url": "https://web.archive.org/save/",
+      "docs_url": "https://archive.org/help/wayback_api.php",
+      "auth_requirement": "none_optional_s3_keys_for_spn2",
+      "auth_details": "Availability API and CDX Search API require no authentication. Save Page Now 2 (SPN2) works anonymously with tighter limits or via free Internet Archive S3 API keys (`Authorization: LOW <access>:<secret>`) for reliable archival capture per D16.",
+      "rate_limit": "Polite pacing <= 15 requests/minute (~0.25 rps) for Save Page Now; <= 1–2 rps for Availability/CDX APIs to avoid HTTP 429/503 throttling.",
+      "sample_query_url": "https://archive.org/wayback/available?url=https://www.vie-publique.fr",
+      "sample_cdx_url": "https://web.archive.org/cdx/search/cdx?url=vie-publique.fr&output=json&limit=1",
+      "response_format": "application/json",
+      "license": "Internet Archive Terms of Use",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Availability API, CDX API, and Save endpoint all returned HTTP 200."
+      }
+    }
+  ],
+  "parliamentary_eu_open_data": [
+    {
+      "id": "assemblee_nationale",
+      "name": "Assemblée nationale — Portail Open Data (17e législature)",
+      "category": "french_parliament_lower_house",
+      "base_url": "https://data.assemblee-nationale.fr",
+      "docs_url": "https://data.assemblee-nationale.fr/travaux-parlementaires/votes",
+      "auth_requirement": "none",
+      "auth_details": "Completely open bulk JSON/XML ZIP repositories; no API key required.",
+      "rate_limit": "Static bulk ZIP downloads updated daily; download once per sync cycle and cache locally (no high-frequency polling needed).",
+      "sample_query_url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip",
+      "sample_scrutins_url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
+      "actor_profile_url_template": "https://www.assemblee-nationale.fr/dyn/deputes/{pa_id}",
+      "response_format": "application/zip (containing JSON/XML files)",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Both 17th-legislature `AMO10_deputes_actifs_mandats_actifs_organes.json.zip` and `Scrutins.json.zip` returned HTTP 200 (`application/zip`). Authoritative primary source for PA... deputy IDs and roll-call votes (`scrutins publics`)."
+      }
+    },
+    {
+      "id": "datan",
+      "name": "Datan (Enriched Assemblée nationale Voting Analytics & data.gouv.fr Exports)",
+      "category": "french_parliament_civic_analytics",
+      "base_url": "https://datan.fr",
+      "opendata_api_url": "https://www.data.gouv.fr/api/1/organizations/datan/datasets/",
+      "docs_url": "https://datan.fr/statistiques/aide",
+      "auth_requirement": "none",
+      "auth_details": "Open datasets published via data.gouv.fr API (CSV downloads) under the `datan` organization; no authentication required.",
+      "rate_limit": "data.gouv.fr fair-use read limits; static CSV snapshots updated regularly.",
+      "sample_query_url": "https://www.data.gouv.fr/api/1/organizations/datan/datasets/?page_size=5",
+      "response_format": "application/json (dataset catalog), text/csv (resource exports)",
+      "license": "Open data (CC BY-SA / Licence Ouverte per dataset metadata on data.gouv.fr)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Verified 4 active datasets on data.gouv.fr: active deputies stats, active parliamentary groups stats, historical deputies since 2002, and historical groups since 2012."
+      }
+    },
+    {
+      "id": "nosdeputes_nosparlementaires",
+      "name": "NosDéputés.fr (Legacy) & NosParlementaires.fr (17e législature Successor)",
+      "category": "french_parliament_civic_mirror",
+      "base_url": "https://nosparlementaires.fr/donnees-ouvertes",
+      "legacy_base_url": "https://www.nosdeputes.fr",
+      "opendata_api_url": "https://www.data.gouv.fr/api/1/datasets/votes-et-activite-des-parlementaires-francais-17e-legislature-nosparlementaires/",
+      "docs_url": "https://nosparlementaires.fr/donnees-ouvertes",
+      "auth_requirement": "none",
+      "auth_details": "Completely open CSV/JSON.gz bulk datasets mirrored daily on data.gouv.fr; no API key required.",
+      "rate_limit": "Bulk daily snapshots (no per-request query throttling when pulled once per day).",
+      "sample_query_url": "https://www.data.gouv.fr/api/1/datasets/?q=nosparlementaires&page_size=2",
+      "response_format": "text/csv, application/gzip (votes_an.json.gz, scrutins_an.json, deputes.json)",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "IMPORTANT: Legacy `www.nosdeputes.fr` and `2017-2022.nosdeputes.fr` timed out on TLS handshake during live probe (Regards Citoyens paused active 17th-legislature ingestion). Use official `data.assemblee-nationale.fr` + `nosparlementaires.fr` (200 OK, daily 17th-legislature CSV/JSON on data.gouv.fr) instead."
+      }
+    },
+    {
+      "id": "senat",
+      "name": "Sénat — Open Data Portal & Senators JSON API",
+      "category": "french_parliament_upper_house",
+      "base_url": "https://data.senat.fr",
+      "api_base_url": "https://www.senat.fr/api-senat",
+      "docs_url": "https://data.senat.fr/",
+      "auth_requirement": "none",
+      "auth_details": "Open JSON API (`/api-senat/senateurs.json`) and CSV/SQL open data exports (`data.senat.fr/data/...`); no API key required.",
+      "rate_limit": "No strict published rate limit; cache daily snapshots and keep direct web queries <= 1 rps.",
+      "sample_query_url": "https://www.senat.fr/api-senat/senateurs.json",
+      "sample_csv_url": "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv",
+      "senator_profile_url_template": "https://www.senat.fr/senateur/{senat_slug}.html",
+      "response_format": "application/json, text/csv",
+      "license": "Licence Ouverte / Open License 2.0 (Etalab)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Both `senateurs.json` (live JSON array with matricule, groupe, commissions, URL slug) and `ODSEN_GENERAL.csv` returned HTTP 200. Note: directory listings under `data.senat.fr/data/ameli/` return 403; use explicit dataset file URLs listed on `data.senat.fr`."
+      }
+    },
+    {
+      "id": "european_parliament_v2",
+      "name": "European Parliament Open Data API v2",
+      "category": "eu_parliament_official",
+      "base_url": "https://data.europarl.europa.eu/api/v2",
+      "docs_url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "auth_requirement": "none",
+      "auth_details": "Public OpenAPI 3 REST/JSON-LD API; no API key required. Always send a descriptive `User-Agent` header and `format=application/ld+json`.",
+      "rate_limit": "Safety limit of 500 requests per 5 minutes (~1.6 rps) on standard endpoints.",
+      "sample_query_url": "https://data.europarl.europa.eu/api/v2/meps/197694?format=application%2Fld%2Bjson",
+      "sample_list_url": "https://data.europarl.europa.eu/api/v2/meps/show-current?format=application%2Fld%2Bjson&limit=10",
+      "response_format": "application/ld+json",
+      "license": "CC BY 4.0 (European Parliament)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "Live-verified `/meps/show-current` and individual MEP endpoints for 28210 (Le Pen), 131580 (Bardella), 96742 (Mélenchon), 197694 (Glucksmann), and 256924 (Knafo) — all HTTP 200."
+      }
+    },
+    {
+      "id": "howtheyvote_eu",
+      "name": "HowTheyVote.eu (EP Roll-Call Votes API & Weekly Bulk CSV Releases)",
+      "category": "eu_parliament_roll_call_votes",
+      "base_url": "https://howtheyvote.eu/api",
+      "bulk_releases_api": "https://api.github.com/repos/HowTheyVote/data/releases/latest",
+      "docs_url": "https://howtheyvote.eu/",
+      "auth_requirement": "none",
+      "auth_details": "No authentication required for HowTheyVote REST API or GitHub release asset downloads. (GitHub Releases API metadata is limited to 60 req/hr unauthenticated or 5,000 req/hr with a GitHub token.)",
+      "rate_limit": "Experimental API: keep pacing polite (<= 1 rps); prefer weekly GitHub Releases bulk `.csv.gz` downloads (`members.csv.gz`, `votes.csv.gz`, `member_votes.csv.gz`, `export.zip`) for batch voting-record ingestion.",
+      "sample_query_url": "https://howtheyvote.eu/api/votes?page=1&page_size=5",
+      "sample_bulk_release_url": "https://api.github.com/repos/HowTheyVote/data/releases/latest",
+      "response_format": "application/json (API), text/csv gzipped (bulk releases)",
+      "license": "ODbL 1.0 (Open Database License, attribution required)",
+      "live_probe": {
+        "date": "2026-12-15",
+        "http_status": 200,
+        "notes": "`/api/votes` returned 200 OK with 2,593 indexed EP roll-call votes; latest GitHub bulk release verified as `2026-12-12` (21 `.csv.gz` / `.zip` assets including `member_votes.csv.gz`). Note `/api/members` returned 404 — use `members.csv.gz` from bulk releases or EP API v2 for member lookup."
+      }
+    }
+  ]
+}
