@@ -481,12 +481,24 @@ jobs:
             echo "revision=${REVISION}"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Mint short-lived Cloud Run ID token (keyless WIF)
+        id: staging_id_token
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA }}
+          token_format: 'id_token'
+          id_token_audience: ${{ steps.deploy.outputs.service_url }}
+          id_token_include_email: true
+          create_credentials_file: false
+
       - name: Verify private staging (IAM-authenticated, strictly read-only)
         env:
           STAGING_URL: ${{ steps.deploy.outputs.service_url }}
+          STAGING_ID_TOKEN: ${{ steps.staging_id_token.outputs.id_token }}
         run: |
           set -euo pipefail
-          bash infra/04-verify-production.sh "$STAGING_URL" --gcloud-identity-token
+          bash infra/04-verify-production.sh "$STAGING_URL" --auth-bearer "$STAGING_ID_TOKEN"
 
       - name: Clean up ephemeral config.env
         if: always()
