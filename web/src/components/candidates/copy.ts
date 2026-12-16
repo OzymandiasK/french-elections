@@ -242,24 +242,24 @@ export function tierDescription(tier: EvidenceTier, locale: AppLocale): string {
   if (locale === "fr") {
     switch (tier) {
       case 1:
-        return "Niveau 1 — Méta-analyse ou synthèse de référence";
+        return "Niveau 1\u202F: méta-analyse ou synthèse de référence";
       case 2:
-        return "Niveau 2 — Étude à comité de lecture ou institution publique";
+        return "Niveau 2\u202F: étude à comité de lecture ou institution publique";
       case 3:
-        return "Niveau 3 — Document de travail académique ou modèle institutionnel";
+        return "Niveau 3\u202F: document de travail académique ou modèle institutionnel";
       case 4:
-        return "Niveau 4 — Think tank ou analyse d’experts";
+        return "Niveau 4\u202F: think tank ou analyse d’experts";
     }
   }
   switch (tier) {
     case 1:
-      return "Tier 1 — Meta-analysis or flagship synthesis";
+      return "Tier 1: Meta-analysis or flagship synthesis";
     case 2:
-      return "Tier 2 — Peer-reviewed study or independent public body";
+      return "Tier 2: Peer-reviewed study or independent public body";
     case 3:
-      return "Tier 3 — Academic working paper or institutional model";
+      return "Tier 3: Academic working paper or institutional model";
     case 4:
-      return "Tier 4 — Think tank or expert commentary";
+      return "Tier 4: Think tank or expert commentary";
   }
 }
 
@@ -306,19 +306,22 @@ export const CANDIDATE_COPY = {
     veracityByTypeTitle: "Détail par nature d’affirmation",
     consensusBreakdownTitle: "Répartition par force du consensus",
 
-    // Module 2 — Polling Trend Chart
+    // Module 2: Polling Trend Chart
     pollsKicker: "TRAJECTOIRE SONDAGIÈRE",
     pollsHeading: "Évolution des intentions de vote dans les vagues agréées",
     pollsSubtitle:
-      "Chaque point correspond à une hypothèse de 1er tour publiée par un institut agréé par la Commission des sondages. Survolez ou sélectionnez une vague pour lire ses mentions légales complètes.",
+      "La courbe lissée synthétise la tendance des hypothèses principales publiées par les instituts agréés par la Commission des sondages. Survolez ou sélectionnez une vague pour lire ses mentions légales complètes.",
     pollsFilterPrefix: "Afficher\u202F:",
     pollsFilterAllHypotheses: "Toutes les hypothèses",
-    pollsFilterPrimaryOnly: "Hypothèses principales uniquement",
+    pollsFilterPrimaryOnly: "Hypothèses principales",
+    pollsAltOnlyNote: "Hypothèses alternatives uniquement",
     pollsWindowAll: "Toute la période",
     pollsWindow90d: "90 derniers jours",
+    pollsSmoothedLegend: "Courbe lissée",
+    pollsDispersionLegend: "Dispersion entre instituts",
     pollsPrimaryLegend: "Hypothèse principale",
     pollsAltLegend: "Hypothèse alternative",
-    pollsWeightedRef: "Moyenne pondérée (90 j)",
+    pollsWeightedRef: "Moyenne pondérée",
     pollsEmpty: "Aucune vague sondagière certifiée n’est disponible pour cette sélection.",
     pollsHoverPrompt:
       "Survolez ou cliquez sur un point du graphique pour afficher le détail légal de la vague (commanditaire, terrain, échantillon, marge d’erreur).",
@@ -331,6 +334,8 @@ export const CANDIDATE_COPY = {
     pollsTooltipMethod: "Méthode",
     pollsTooltipMoe: "Marge d’erreur (95\u202F%)",
     pollsTooltipSource: "Notice et source",
+    pollsLedgerScopePrimary: "Registre des vagues · hypothèses principales",
+    pollsLedgerScopeAll: "Registre des vagues · toutes les hypothèses",
     pollsLedgerToggleShow: "Afficher toutes les vagues",
     pollsLedgerToggleHide: "Réduire le tableau",
     pollsLedgerCols: {
@@ -342,10 +347,10 @@ export const CANDIDATE_COPY = {
       score: "Intention",
     },
     pollsLawFootnote:
-      "Mentions légales (loi n° 77-808 du 19 juillet 1977)\u202F: les intentions de vote ne constituent pas une prévision électorale mais une photographie datée, assortie d’une marge d’erreur à 95\u202F% propre à chaque taille d’échantillon. La moyenne en tête de dossier applique une pondération exponentielle (demi-vie de 21 jours sur 90 jours glissants).",
+      "Mentions légales (loi n°\u00A077-808 du 19 juillet 1977)\u202F: les intentions de vote ne constituent pas une prévision électorale mais une photographie datée, assortie d’une marge d’erreur à 95\u202F% propre à chaque taille d’échantillon. La courbe lissée (noyau temporel) atténue les effets d’institut et converge vers la moyenne pondérée en tête de dossier (demi-vie de 21 jours sur 90 jours glissants).",
     pollsChartAria: "Graphique chronologique des intentions de vote certifiées",
 
-    // Module 3 — Claim Explorer (2-Layer)
+    // Module 3: Claim Explorer (2-Layer)
     claimsKicker: "EXPLORATEUR D’AFFIRMATIONS",
     claimsHeading: "Audit documentaire des déclarations et engagements",
     claimsIntroEvaluated:
@@ -396,7 +401,7 @@ export const CANDIDATE_COPY = {
     ytLoadCta: "Charger l’extrait vidéo",
     ytOpenDirect: "Ouvrir sur YouTube à ce moment",
 
-    // Module 4 — Stated Program vs. Parliamentary/EU Voting Record
+    // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAMME ET ACTES",
     parlHeading: "Programme déclaré face au bilan parlementaire et européen",
     parlTabMatrix: "Programme déclaré vs. Bilan parlementaire",
@@ -420,7 +425,7 @@ export const CANDIDATE_COPY = {
     parlMatrixColRecord: "Actes parlementaires et européens",
     parlRecordClaimTag: "Pièce parlementaire suivie",
     parlRecordLinkedChambers:
-      "Mandat vérifié — les scrutins nominatifs par domaine sont en cours d’appariement automatisé avec les jeux de données ouverts des assemblées.",
+      "Mandat vérifié\u202F: les scrutins nominatifs par domaine sont en cours d’appariement automatisé avec les jeux de données ouverts des assemblées.",
     parlRecordNoMandateCell:
       "Sans mandat parlementaire national ou européen (pas de scrutin nominatif à rapprocher).",
     parlRecordCheckLinks: "Registres directs",
@@ -430,7 +435,7 @@ export const CANDIDATE_COPY = {
     parlStancesEmpty:
       "Le codage détaillé sur les quinze propositions socles est en cours pour cette personnalité.",
 
-    // Module 5 — Macro & Fiscal Reality Check Summary
+    // Module 5: Macro & Fiscal Reality Check Summary
     fiscalKicker: "CADRAGE MACROÉCONOMIQUE ET BUDGÉTAIRE",
     fiscalHeading: "Épreuve de réalité budgétaire et financière",
     fiscalSubtitle:
@@ -527,19 +532,22 @@ export const CANDIDATE_COPY = {
     veracityByTypeTitle: "Breakdown by claim type",
     consensusBreakdownTitle: "Breakdown by consensus strength",
 
-    // Module 2 — Polling Trend Chart
+    // Module 2: Polling Trend Chart
     pollsKicker: "POLLING TRAJECTORY",
     pollsHeading: "Voting intention across certified polling waves",
     pollsSubtitle:
-      "Each marker represents a first-round hypothesis published by a Commission des sondages–certified institute. Hover or select any wave to inspect full statutory disclosures.",
+      "The smoothed trend curve synthesizes primary first-round hypotheses from Commission des sondages–certified institutes. Hover or select any wave to inspect full statutory disclosures.",
     pollsFilterPrefix: "Show:",
     pollsFilterAllHypotheses: "All hypotheses",
-    pollsFilterPrimaryOnly: "Primary hypotheses only",
+    pollsFilterPrimaryOnly: "Primary hypotheses",
+    pollsAltOnlyNote: "Alternative hypotheses only",
     pollsWindowAll: "Full period",
     pollsWindow90d: "Last 90 days",
+    pollsSmoothedLegend: "Smoothed trend",
+    pollsDispersionLegend: "Pollster spread",
     pollsPrimaryLegend: "Primary hypothesis",
     pollsAltLegend: "Alternative hypothesis",
-    pollsWeightedRef: "Weighted mean (90d)",
+    pollsWeightedRef: "Weighted mean",
     pollsEmpty: "No certified polling waves match this selection.",
     pollsHoverPrompt:
       "Hover or click any point on the chart to inspect full statutory wave metadata (commissioner, fieldwork dates, sample size, margin of error).",
@@ -552,6 +560,8 @@ export const CANDIDATE_COPY = {
     pollsTooltipMethod: "Method",
     pollsTooltipMoe: "95% margin of error",
     pollsTooltipSource: "Notice & source",
+    pollsLedgerScopePrimary: "Wave ledger · primary hypotheses",
+    pollsLedgerScopeAll: "Wave ledger · all hypotheses",
     pollsLedgerToggleShow: "Show all waves",
     pollsLedgerToggleHide: "Collapse wave table",
     pollsLedgerCols: {
@@ -563,10 +573,10 @@ export const CANDIDATE_COPY = {
       score: "Intention",
     },
     pollsLawFootnote:
-      "Statutory notice (French Law No. 77-808 of 19 July 1977): voting intentions reflect dated survey snapshots rather than forecasts, each subject to a 95% sampling margin of error. The headline figure applies an exponential recency half-life of 21 days over a rolling 90-day window.",
+      "Statutory notice (French Law No. 77-808 of 19 July 1977): voting intentions reflect dated survey snapshots rather than forecasts, each subject to a 95% sampling margin of error. The smoothed trend line (time-domain kernel) dampens house effects and aligns with the headline recency-weighted average (21-day half-life over a rolling 90-day window).",
     pollsChartAria: "Chronological chart of certified voting intention waves",
 
-    // Module 3 — Claim Explorer (2-Layer)
+    // Module 3: Claim Explorer (2-Layer)
     claimsKicker: "CLAIM EXPLORER",
     claimsHeading: "Documentary audit of statements and manifesto commitments",
     claimsIntroEvaluated:
@@ -617,7 +627,7 @@ export const CANDIDATE_COPY = {
     ytLoadCta: "Load video excerpt",
     ytOpenDirect: "Open on YouTube at timestamp",
 
-    // Module 4 — Stated Program vs. Parliamentary/EU Voting Record
+    // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAM & RECORD",
     parlHeading: "Stated program vs. parliamentary and European voting record",
     parlTabMatrix: "Stated program vs. Voting record",
@@ -641,7 +651,7 @@ export const CANDIDATE_COPY = {
     parlMatrixColRecord: "Parliamentary & EU voting record",
     parlRecordClaimTag: "Tracked parliamentary exhibit",
     parlRecordLinkedChambers:
-      "Verified mandate — automated domain-level roll-call vote matching against official chamber open data is in progress.",
+      "Verified mandate: automated domain-level roll-call vote matching against official chamber open data is in progress.",
     parlRecordNoMandateCell:
       "No national or EU parliamentary seat (no roll-call record to cross-check).",
     parlRecordCheckLinks: "Official registries",
@@ -651,7 +661,7 @@ export const CANDIDATE_COPY = {
     parlStancesEmpty:
       "Detailed stance coding across the fifteen benchmark propositions is still in progress for this figure.",
 
-    // Module 5 — Macro & Fiscal Reality Check Summary
+    // Module 5: Macro & Fiscal Reality Check Summary
     fiscalKicker: "MACRO & FISCAL REALITY CHECK",
     fiscalHeading: "Fiscal, budgetary, and macroeconomic reality check",
     fiscalSubtitle:
