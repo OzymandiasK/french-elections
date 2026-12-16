@@ -4,6 +4,35 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.2.1] — 2026-12-16
+
+### Delivered — Editorial Polish, Anti-Bias Unified Quiz, Kernel-Smoothed Polling Curve, Contract P Palette, Visual Remediation & Keyless GCP WIF CD
+Completed the full `v0.2.1` release (cleanly absorbing the intermediate `v0.9.1` archival-ivory lightening step into Contract P) across 4 parallel Wave 1 buckets and single-threaded Wave 2 remediation, full Playwright visual/interactive QA, and production Docker verification:
+
+- **Unified Anti-Bias Quiz Checkpoint & Domain-Interleaved Randomization (`D40`, [`docs/v0.2.1-quiz-ux.md`](./v0.2.1-quiz-ux.md)):**
+  - Replaced the fragmented post-Q15 `DeepenPrecisionPanel.tsx` box with a single full-focus question UI (`QuizWorkspace.tsx` + `ordering.ts`) covering both Core-15 (`1..15`) and Deepen Precision (`16..40`), introducing a strictly candidate-blind **Pre-Results Checkpoint** after Q15 and a persistent stop-anytime CTA (`Escape`) so users can deepen without anchoring or confirmation bias.
+  - Added client-side domain-interleaved Fisher-Yates randomization (`shuffleCoreItemsInterleaved`, zero adjacent same-domain pairs when feasible) and domain-aware close-tie alternation (`selectNextDeepenItemDomainAware`), plus atomic zero-double-counting `/api/quiz/stats` payload builders (`buildCoreCompletionPayload`, `buildDeepenDeltaPayload`) verified by `16` new deterministic unit tests (`web/tests/quiz-flow.test.ts`).
+- **Primary-Default Kernel-Smoothed Candidate Polling Curve (`D42`, [`docs/v0.2.1-polling-chart.md`](./v0.2.1-polling-chart.md)):**
+  - Upgraded `PollingTrendChart.tsx` & `candidates/copy.ts` to default to `Hypothèses principales` (`resolveInitialPrimaryOnly`, falling back gracefully to alternative waves for 0-primary contenders like `ruffin`, `faure`, `knafo`, `darmanin`) with a Bret Victor inline lens toggle (`Hypothèses principales / Toutes les hypothèses`).
+  - Replaced the raw point-to-point polyline with a deterministic Nadaraya–Watson Gaussian kernel-smoothed curve (`computeSmoothedPollingTrend`, span-adaptive `14–18` day bandwidth aligned with the 21-day half-life average, adaptive gap bridging, convex-hull `[0, 100]` guarantee, subtle `±` weighted dispersion whisper band), collision-safe right-margin callout, and Unicode accent-insensitive `redactHypothesisLabel()` in *Mode Masqué* (0 leaks across all 70 real `hypothesis_label` strings), verified by `18` new unit tests (`web/tests/polling-chart.test.ts`).
+- **Contract P Archival Ivory Palette (`-35%` Beige), Cool *Mode Masqué*, Portrait Re-Bake & Whole-Site Artifact Remediation (`D41`, [`docs/v0.2.1-visual-artifact-audit.md`](./v0.2.1-visual-artifact-audit.md)):**
+  - Lightened paper tokens from `v0.9.1` (`#FDFCFA` / `#F9F7F3` / `#FAF8F4`) by an additional `-35%` toward `#FFFFFF` and shifted *Mode Masqué* to a cool archival mist (`R < G < B`): `--paper: #FEFDFC`, `--paper-recessed: #FBFAF7`, `--paper-masked: #F8F9FA`, plus `--surface-canvas` CSS variable on `:root` and `body[data-masked="true"]`, eliminating all beige jumps in `.masthead-bar`, `.masked-ribbon`, and SVG/canvas halos.
+  - Updated `STYLE_PRESETS["enquete"]` (`paper_hex="#FEFDFC"`, `vellum_hex="#F8F9FA"`) in `pipeline/src/french_elections/portraits.py` + `test_portraits.py` and re-baked all `27` WebP portrait plates (`426,040` bytes, 100% SHA-256 match in `data/portraits/manifest.json`) and `26` Guilloché blind seals (`#F8F9FA`).
+  - Remediated all `27` findings from the whole-site visual/UI audit (`2` P0 *Mode Masqué* leaks on `/comparer` URL `?c=` clearing and `/methode` exporter filename veiling; `10` P1 defects including dossier status & `document.title` veiling, mobile *Mode Masqué* toggle visibility, `--surface-canvas` SVG/button harmonization, `MiniCompassPlot` keyboard focus + ARIA, SVG label clamping, and `/comparer` select caret; `15` P2 polish/token hygiene items including mobile swipe hints, timeline scrollability, and MoE `pt` units).
+- **Zero-Em-Dash & Neutral Editorial Copy Hydration Policy (`D43`):**
+  - Scrubbed every user-facing em dash (`—` / `\u2014`) across `web/messages/{fr,en}.json`, `web/src/lib/seo.ts` (`France 2027 · Bas les masques`), all `copy.ts` files, and TSX/exporter surfaces, and added deterministic build-time hydration sanitization (`stripEmDashesDeep`, `neutralizeAiModelNames`, `scrubCrossModelBrand` in `web/src/lib/typography.ts` + `web/src/lib/data.ts`, preserving immutable `data/exports/v0.2.0/` checksums and human proper names like *Claude Malhuret* and *Jean-Claude Juncker*).
+  - Removed `"Gemini × Claude"` / `"Gemini x Claude"` site-wide and neutralized AI-model names outside `/[locale]/methode`, verified by `10` new unit + live-corpus integration tests (`web/tests/typography.test.ts`).
+- **Keyless GitHub Actions WIF CD & `NEXT_PUBLIC_CONTACT_EMAIL` Propagation (`D44`, [`docs/v0.2.1-gcp-cicd.md`](./v0.2.1-gcp-cicd.md)):**
+  - Added `.github/workflows/cd.yml` (keyless `google-github-actions/auth@v2` OIDC, `preflight` → `deploy-staging` `--private` → human-approved `production` Environment → `deploy-production` `--public --skip-build`, read-only verification, `$RUNNER_TEMP/config.env` `chmod 600` cleanup) and idempotent `infra/06-setup-github-wif.sh`.
+  - Wired `NEXT_PUBLIC_CONTACT_EMAIL` end-to-end across all 6 layers (`infra/config.env.example`, `infra/06-setup-github-wif.sh`, `.github/workflows/cd.yml`, `infra/02-deploy-cloud-run.sh`, `infra/cloudbuild.yaml`, `web/Dockerfile`) and aligned `prompts/v0.2.0/08-gcp-live-staging-and-launch.md` + `infra/README.md`.
+- **Full `v0.2.1` Verification & Live Playwright QA Sign-Off:**
+  - **Pipeline:** `uv run ruff check src tests` clean, `uv run pytest -q` **`534/534` passed**, `uv run fe-pipeline validate-all` **`11/11` passed**.
+  - **Web:** `npm test` **`98/98` passed** (`32` suites), `npx next typegen` OK, `npx tsc --noEmit` `0` errors, `npm run lint` `0` errors/warnings, `npm run build` **`95/95` SSG pages** + `54` Contract P portrait/seal assets synced.
+  - **IaC & Docker:** `bash -n infra/*.sh` + YAML parse PASS; `french-elections-web:v0.2.1` built cleanly and passed **`59/59`** `infra/04-verify-production.sh --smoke-write` CNIL/production checks (`0` `Set-Cookie`).
+  - **Playwright Desktop (`1440×900`) & Mobile (`390×844`):** **`284/284` passed (`0` failures)** — verified `#FEFDFC` / `#F8F9FA` computed grounds, zero *Mode Masqué* leaks, randomized Core-15 → Pre-Results Checkpoint → unified Q16 deepen flow, primary-default smoothed polling curves, zero SVG text clipping, zero console/network/overflow errors, and zero em dashes / zero `"Gemini × Claude"` / zero out-of-scope AI-model mentions across FR & EN.
+
+---
+
 ## [0.9.0] — 2026-12-16
 
 ### Delivered — `v0.2.0` Phase 7B Release: 108-Claim Corpus, Full 4-Pillar `audit-v0.2.0` & `data/exports/v0.2.0/` Open-Data Bundle

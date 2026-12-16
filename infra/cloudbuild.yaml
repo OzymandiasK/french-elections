@@ -4,7 +4,7 @@
 #
 # Invoked from the repository root by `infra/02-deploy-cloud-run.sh`:
 #   gcloud builds submit --region=europe-west9 --config=infra/cloudbuild.yaml \
-#     --substitutions=_AR_REPO=french-elections,_IMAGE_TAG=<tag>,_NEXT_PUBLIC_SITE_URL=...,_NEXT_PUBLIC_EXPORT_BASE_URL=...,_NEXT_PUBLIC_RECAPTCHA_SITE_KEY=... .
+#     --substitutions=_AR_REPO=french-elections,_IMAGE_TAG=<tag>,_NEXT_PUBLIC_SITE_URL=...,_NEXT_PUBLIC_EXPORT_BASE_URL=...,_NEXT_PUBLIC_RECAPTCHA_SITE_KEY=...,_NEXT_PUBLIC_CONTACT_EMAIL=... .
 # =============================================================================
 
 substitutions:
@@ -15,6 +15,7 @@ substitutions:
   _NEXT_PUBLIC_SITE_URL: ""
   _NEXT_PUBLIC_EXPORT_BASE_URL: ""
   _NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ""
+  _NEXT_PUBLIC_CONTACT_EMAIL: ""
 
 steps:
   - name: gcr.io/cloud-builders/docker
@@ -31,6 +32,8 @@ steps:
       - NEXT_PUBLIC_EXPORT_BASE_URL=${_NEXT_PUBLIC_EXPORT_BASE_URL}
       - --build-arg
       - NEXT_PUBLIC_RECAPTCHA_SITE_KEY=${_NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
+      - --build-arg
+      - NEXT_PUBLIC_CONTACT_EMAIL=${_NEXT_PUBLIC_CONTACT_EMAIL}
       - -t
       - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/web:${_IMAGE_TAG}
       - -t

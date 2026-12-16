@@ -1,0 +1,747 @@
+# =============================================================================
+# France 2027 — Bas les masques (`french-elections`)
+# Keyless Continuous Deployment Workflow (GitHub OIDC -> GCP WIF)
+#
+# Zero long-lived GCP service-account JSON keys: authenticates exclusively via
+# `google-github-actions/auth@v2` (Workload Identity Federation) using a
+# repository-locked OIDC provider (`infra/06-setup-github-wif.sh`).
+#
+# Triggers:
+#   1. `workflow_dispatch` — Explicit operator dispatch to `staging` (private,
+#      IAM-authenticated) or `production` (public, Environment-gated), with
+#      optional `--skip-build` image promotion and opt-in GCS export publishing.
+#   2. `push` on tags `v*` — Runs `preflight` -> `deploy-staging` (--private +
+#      IAM-authenticated read-only verification) -> `deploy-production` (--public,
+#      gated by GitHub Environment `production` Required Reviewers, promoting the
+#      exact verified staging image via `--skip-build --tag ...`).
+# =============================================================================
+
+name: CD (GCP europe-west9)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment (staging = private IAM-authenticated; production = public)"
+        type: choice
+        required: true
+        default: "staging"
+        options:
+          - staging
+          - production
+      publish_exports:
+        description: "Publish data/exports/<export_version>/ to GCS via infra/03-publish-exports.sh (production only)"
+        type: boolean
+        required: false
+        default: false
+      export_version:
+        description: "Export bundle version under data/exports/<version>/"
+        type: string
+        required: false
+        default: "v0.2.0"
+      update_latest_exports:
+        description: "Also mirror published exports to gs://${EXPORT_BUCKET}/latest/ (--update-latest)"
+        type: boolean
+        required: false
+        default: false
+      allow_unpassed_audit:
+        description: "Explicit opt-in: pass --allow-unpassed-audit to 03-publish-exports.sh if audit_report.json overall_passed != true"
+        type: boolean
+        required: false
+        default: false
+      promote_image_tag:
+        description: "Optional existing Artifact Registry image tag to deploy via --skip-build --tag <tag> without rebuilding"
+        type: string
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+# Least-privilege default: read-only checkout. `id-token: write` is granted
+# strictly at the job level ONLY on deploy jobs that mint GitHub OIDC tokens.
+permissions:
+  contents: read
+
+# Non-cancelling deploy concurrency group so an in-flight Cloud Run rollout is
+# never abruptly aborted mid-deploy.
+concurrency:
+  group: cd-${{ inputs.environment || 'release' }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Preflight Gate (Hygiene + Corpus Validation + Web Unit Tests & Types)
+  # ---------------------------------------------------------------------------
+  preflight:
+    name: Preflight (Hygiene, Corpus & Web)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Identical anti-peek blinding (`data/blind/`), ephemeral cache
+      # (`data/cache/`), and secret config (`infra/config.env`, `.env*`) guard
+      # as `.github/workflows/ci.yml`.
+      - name: Guard against git-tracked blind, cache, or secret config files
+        run: |
+          set -euo pipefail
+          violations=()
+
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              violations+=("$path")
+            fi
+          done < <(git ls-files -- data/blind data/cache infra/config.env)
+
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              violations+=("$path")
+            fi
+          done < <(git ls-files | grep -E '(^|/)\.env(\.|$)' | grep -vE '\.(example|sample)$' || true)
+
+          if [[ "${#violations[@]}" -gt 0 ]]; then
+            echo "::error::Forbidden git-tracked files detected (must remain untracked/gitignored):"
+            printf '  - %s\n' "${violations[@]}"
+            exit 1
+          fi
+          echo "OK: zero git-tracked files under data/blind/, data/cache/, infra/config.env, or .env*."
+
+      - name: Validate infra/*.sh syntax and ShellCheck
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          scripts=(infra/*.sh)
+
+          if [[ "${#scripts[@]}" -eq 0 ]]; then
+            echo "::error::No shell scripts matched infra/*.sh"
+            exit 1
+          fi
+
+          bash -n "${scripts[@]}"
+          echo "OK: bash -n passed for ${#scripts[@]} script(s): ${scripts[*]}"
+
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S warning "${scripts[@]}"
+            echo "OK: shellcheck -S warning passed for ${#scripts[@]} script(s)."
+          else
+            echo "::notice::shellcheck not installed in this environment; skipped static lint."
+          fi
+
+      - name: Verify zero vertexaisearch URLs across data/ and web/
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          pattern = re.compile(r"vertexaisearch", re.IGNORECASE)
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z", "--", "data", "web"]
+          ).split(b"\0")
+
+          scanned = 0
+          hits: list[tuple[str, int]] = []
+          for raw_path in tracked:
+              if not raw_path:
+                  continue
+              rel = raw_path.decode("utf-8")
+              if rel.startswith(("data/blind/", "data/cache/")):
+                  continue
+              path = Path(rel)
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              if b"\x00" in data[:8192]:
+                  continue
+              scanned += 1
+              for lineno, line in enumerate(
+                  data.decode("utf-8", errors="ignore").splitlines(), start=1
+              ):
+                  if pattern.search(line):
+                      hits.append((rel, lineno))
+
+          if hits:
+              for rel, lineno in hits:
+                  print(
+                      f"::error file={rel},line={lineno}::"
+                      "Disallowed vertexaisearch grounding URL detected."
+                  )
+              sys.exit(1)
+
+          print(f"OK: zero vertexaisearch URLs across {scanned} tracked text files in data/ and web/.")
+          PY
+
+      - name: Verify zero leaked credentials or private keys across data/ and web/
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          forbidden_ext = (".pem", ".key", ".p12", ".pfx", ".jks")
+          forbidden_name_re = re.compile(r"service[-_]?account.*\.json$", re.IGNORECASE)
+          secret_patterns: list[tuple[str, re.Pattern[str]]] = [
+              (
+                  "PEM private key block",
+                  re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
+              ),
+              (
+                  "GCP service-account JSON key",
+                  re.compile(r'"type"\s*:\s*"service_account"'),
+              ),
+              (
+                  "GCP service-account private_key_id",
+                  re.compile(r'"private_key_id"\s*:\s*"[0-9a-fA-F]{32,}"'),
+              ),
+              (
+                  "Google API key (AIza...)",
+                  re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
+              ),
+              (
+                  "Google OAuth client secret (GOCSPX-...)",
+                  re.compile(r"\bGOCSPX-[0-9A-Za-z_-]{20,}\b"),
+              ),
+              (
+                  "Google OAuth access token (ya29....)",
+                  re.compile(r"\bya29\.[0-9A-Za-z_-]{20,}\b"),
+              ),
+              (
+                  "GitHub token (ghp_/gho_/ghu_/ghs_/ghr_)",
+                  re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"),
+              ),
+              (
+                  "GitHub fine-grained PAT (github_pat_...)",
+                  re.compile(r"\bgithub_pat_[A-Za-z0-9_]{22,}\b"),
+              ),
+              (
+                  "AWS Access Key ID (AKIA...)",
+                  re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+              ),
+              (
+                  "Anthropic API key (sk-ant-...)",
+                  re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"),
+              ),
+              (
+                  "OpenAI API key (sk-...)",
+                  re.compile(r"\bsk-(?:proj-[A-Za-z0-9_-]{20,}|[A-Za-z0-9]{32,})\b"),
+              ),
+              (
+                  "Slack token (xox...)",
+                  re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b"),
+              ),
+              (
+                  "Hardcoded JWT token",
+                  re.compile(
+                      r"\beyJhbGciOi[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"
+                  ),
+              ),
+          ]
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z", "--", "data", "web"]
+          ).split(b"\0")
+
+          scanned = 0
+          violations: list[tuple[str, int, str]] = []
+          for raw_path in tracked:
+              if not raw_path:
+                  continue
+              rel = raw_path.decode("utf-8")
+              if rel.startswith(("data/blind/", "data/cache/")):
+                  continue
+              path = Path(rel)
+              if not path.is_file():
+                  continue
+
+              lower_name = path.name.lower()
+              if lower_name.endswith(forbidden_ext) or forbidden_name_re.search(lower_name):
+                  violations.append((rel, 1, "Forbidden key/credential filename"))
+                  continue
+
+              data = path.read_bytes()
+              if b"\x00" in data[:8192]:
+                  continue
+
+              scanned += 1
+              for lineno, line in enumerate(
+                  data.decode("utf-8", errors="ignore").splitlines(), start=1
+              ):
+                  for label, rx in secret_patterns:
+                      if rx.search(line):
+                          violations.append((rel, lineno, label))
+
+          if violations:
+              for rel, lineno, label in violations:
+                  print(
+                      f"::error file={rel},line={lineno}::"
+                      f"Potential leaked credential detected ({label})."
+                  )
+              sys.exit(1)
+
+          print(
+              f"OK: zero leaked credentials or private keys across {scanned} "
+              "tracked text files in data/ and web/."
+          )
+          PY
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv with dependency cache
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pipeline/uv.lock
+            pipeline/pyproject.toml
+
+      - name: Validate corpus integrity (fe-pipeline validate-all)
+        working-directory: pipeline
+        env:
+          UV_PYTHON: "3.12"
+        run: |
+          uv sync --locked --group dev
+          uv run fe-pipeline validate-all
+
+      - name: Set up Node.js 22 with npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "web/package-lock.json"
+
+      - name: Run web unit tests and TypeScript check
+        working-directory: web
+        env:
+          QUIZ_STATS_BACKEND: memory
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci --legacy-peer-deps
+          npm test
+          npx next typegen
+          npx tsc --noEmit
+
+  # ---------------------------------------------------------------------------
+  # 2. Private Staging Deployment (`--private`, IAM-authenticated verification)
+  # ---------------------------------------------------------------------------
+  deploy-staging:
+    name: Deploy Staging (Private Cloud Run)
+    needs: [preflight]
+    if: ${{ github.event_name == 'push' || inputs.environment == 'staging' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: staging
+      url: ${{ steps.deploy.outputs.service_url }}
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image_tag: ${{ steps.resolve-tag.outputs.image_tag }}
+      service_url: ${{ steps.deploy.outputs.service_url }}
+      revision: ${{ steps.deploy.outputs.revision }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required GCP WIF configuration
+        env:
+          HAS_WIF_PROVIDER: ${{ secrets.GCP_WIF_PROVIDER != '' }}
+          HAS_DEPLOYER_SA: ${{ secrets.GCP_DEPLOYER_SA != '' }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ "$HAS_WIF_PROVIDER" == "true" ]] || missing+=("secrets.GCP_WIF_PROVIDER")
+          [[ "$HAS_DEPLOYER_SA" == "true" ]] || missing+=("secrets.GCP_DEPLOYER_SA")
+          [[ -n "$GCP_PROJECT_ID" ]] || missing+=("vars.GCP_PROJECT_ID")
+          if [[ "${#missing[@]}" -gt 0 ]]; then
+            echo "::error::Missing required GitHub Actions CD configuration: ${missing[*]}. Run infra/06-setup-github-wif.sh first."
+            exit 1
+          fi
+
+      - name: Authenticate to GCP via Workload Identity Federation (keyless OIDC)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Resolve staging image tag
+        id: resolve-tag
+        env:
+          PROMOTE_IMAGE_TAG: ${{ inputs.promote_image_tag }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$PROMOTE_IMAGE_TAG" ]]; then
+            IMAGE_TAG="$PROMOTE_IMAGE_TAG"
+            SKIP_BUILD="true"
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            IMAGE_TAG="${REF_NAME}"
+            SKIP_BUILD="false"
+          else
+            IMAGE_TAG="sha-${COMMIT_SHA:0:7}"
+            SKIP_BUILD="false"
+          fi
+
+          if [[ ! "$IMAGE_TAG" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$ ]]; then
+            echo "::error::Invalid container image tag: '${IMAGE_TAG}'"
+            exit 1
+          fi
+
+          {
+            echo "image_tag=${IMAGE_TAG}"
+            echo "skip_build=${SKIP_BUILD}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Generate ephemeral config.env in RUNNER_TEMP (chmod 600)
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          EXPORT_BUCKET: ${{ vars.EXPORT_BUCKET }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_EXPORT_BASE_URL: ${{ vars.NEXT_PUBLIC_EXPORT_BASE_URL }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          RECAPTCHA_ENTERPRISE_ENABLED: ${{ vars.RECAPTCHA_ENTERPRISE_ENABLED || 'false' }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+        run: |
+          set -euo pipefail
+          CONFIG_PATH="${RUNNER_TEMP}/config.env"
+          (
+            umask 077
+            {
+              printf 'GCP_PROJECT_ID=%q\n' "$GCP_PROJECT_ID"
+              printf 'GCP_REGION=%q\n' "$GCP_REGION"
+              printf 'EXPORT_BUCKET=%q\n' "$EXPORT_BUCKET"
+              printf 'NEXT_PUBLIC_SITE_URL=%q\n' "$NEXT_PUBLIC_SITE_URL"
+              printf 'NEXT_PUBLIC_EXPORT_BASE_URL=%q\n' "$NEXT_PUBLIC_EXPORT_BASE_URL"
+              printf 'NEXT_PUBLIC_CONTACT_EMAIL=%q\n' "$NEXT_PUBLIC_CONTACT_EMAIL"
+              printf 'RECAPTCHA_ENTERPRISE_ENABLED=%q\n' "$RECAPTCHA_ENTERPRISE_ENABLED"
+              printf 'RECAPTCHA_SITE_KEY=%q\n' "$RECAPTCHA_SITE_KEY"
+            } > "$CONFIG_PATH"
+          )
+          chmod 600 "$CONFIG_PATH"
+
+      - name: Deploy private staging service to Cloud Run
+        id: deploy
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          IMAGE_TAG: ${{ steps.resolve-tag.outputs.image_tag }}
+          SKIP_BUILD: ${{ steps.resolve-tag.outputs.skip_build }}
+          RECAPTCHA_ENTERPRISE_ENABLED: ${{ vars.RECAPTCHA_ENTERPRISE_ENABLED || 'false' }}
+        run: |
+          set -euo pipefail
+          SERVICE_NAME="french-elections-web-staging"
+          args=(
+            --config "${RUNNER_TEMP}/config.env"
+            --private
+            --service-name "$SERVICE_NAME"
+            --tag "$IMAGE_TAG"
+          )
+          if [[ "$SKIP_BUILD" == "true" ]]; then
+            args+=(--skip-build)
+            if [[ "$RECAPTCHA_ENTERPRISE_ENABLED" == "true" ]]; then
+              args+=(--confirm-skip-build-recaptcha)
+            fi
+          fi
+
+          bash infra/02-deploy-cloud-run.sh "${args[@]}"
+
+          STAGING_URL="$(gcloud run services describe "$SERVICE_NAME" \
+            --project="$GCP_PROJECT_ID" \
+            --region="$GCP_REGION" \
+            --format='value(status.url)')"
+          REVISION="$(gcloud run services describe "$SERVICE_NAME" \
+            --project="$GCP_PROJECT_ID" \
+            --region="$GCP_REGION" \
+            --format='value(status.latestReadyRevisionName)')"
+
+          {
+            echo "service_url=${STAGING_URL}"
+            echo "revision=${REVISION}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Verify private staging (IAM-authenticated, strictly read-only)
+        env:
+          STAGING_URL: ${{ steps.deploy.outputs.service_url }}
+        run: |
+          set -euo pipefail
+          bash infra/04-verify-production.sh "$STAGING_URL" --gcloud-identity-token
+
+      - name: Clean up ephemeral config.env
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/config.env"
+
+      - name: Write staging deployment summary
+        env:
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          IMAGE_TAG: ${{ steps.resolve-tag.outputs.image_tag }}
+          SKIP_BUILD: ${{ steps.resolve-tag.outputs.skip_build }}
+          STAGING_URL: ${{ steps.deploy.outputs.service_url }}
+          REVISION: ${{ steps.deploy.outputs.revision }}
+        run: |
+          set -euo pipefail
+          cat <<EOF >> "$GITHUB_STEP_SUMMARY"
+          ## Private Staging Deployment Summary
+
+          | Field | Value |
+          |---|---|
+          | **Environment** | \`staging\` (\`--private\`, IAM-authenticated) |
+          | **Cloud Run Service** | \`french-elections-web-staging\` (\`${GCP_REGION}\`) |
+          | **Image Tag** | \`${IMAGE_TAG}\` (skip-build: \`${SKIP_BUILD}\`) |
+          | **Active Revision** | \`${REVISION}\` |
+          | **Staging URL** | ${STAGING_URL} |
+          | **Verification** | \`infra/04-verify-production.sh --gcloud-identity-token\` (read-only, CNIL zero-cookie + CSP/HSTS passed) |
+
+          To promote this exact verified image to public production manually, run **CD (GCP europe-west9)** with \`environment=production\` and \`promote_image_tag=${IMAGE_TAG}\`.
+          EOF
+
+  # ---------------------------------------------------------------------------
+  # 3. Public Production Deployment (GitHub Environment Approval Gate)
+  # ---------------------------------------------------------------------------
+  deploy-production:
+    name: Deploy Production (Public Cloud Run)
+    needs: [preflight, deploy-staging]
+    if: >-
+      !cancelled() &&
+      needs.preflight.result == 'success' &&
+      (
+        (github.event_name == 'push' && needs.deploy-staging.result == 'success') ||
+        (github.event_name == 'workflow_dispatch' && inputs.environment == 'production' && needs.deploy-staging.result == 'skipped')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.service_url }}
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required GCP WIF configuration
+        env:
+          HAS_WIF_PROVIDER: ${{ secrets.GCP_WIF_PROVIDER != '' }}
+          HAS_DEPLOYER_SA: ${{ secrets.GCP_DEPLOYER_SA != '' }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ "$HAS_WIF_PROVIDER" == "true" ]] || missing+=("secrets.GCP_WIF_PROVIDER")
+          [[ "$HAS_DEPLOYER_SA" == "true" ]] || missing+=("secrets.GCP_DEPLOYER_SA")
+          [[ -n "$GCP_PROJECT_ID" ]] || missing+=("vars.GCP_PROJECT_ID")
+          if [[ "${#missing[@]}" -gt 0 ]]; then
+            echo "::error::Missing required GitHub Actions CD configuration: ${missing[*]}. Run infra/06-setup-github-wif.sh first."
+            exit 1
+          fi
+
+      - name: Authenticate to GCP via Workload Identity Federation (keyless OIDC)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Generate ephemeral config.env in RUNNER_TEMP (chmod 600)
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          EXPORT_BUCKET: ${{ vars.EXPORT_BUCKET }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_EXPORT_BASE_URL: ${{ vars.NEXT_PUBLIC_EXPORT_BASE_URL }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          RECAPTCHA_ENTERPRISE_ENABLED: ${{ vars.RECAPTCHA_ENTERPRISE_ENABLED || 'false' }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+        run: |
+          set -euo pipefail
+          CONFIG_PATH="${RUNNER_TEMP}/config.env"
+          (
+            umask 077
+            {
+              printf 'GCP_PROJECT_ID=%q\n' "$GCP_PROJECT_ID"
+              printf 'GCP_REGION=%q\n' "$GCP_REGION"
+              printf 'EXPORT_BUCKET=%q\n' "$EXPORT_BUCKET"
+              printf 'NEXT_PUBLIC_SITE_URL=%q\n' "$NEXT_PUBLIC_SITE_URL"
+              printf 'NEXT_PUBLIC_EXPORT_BASE_URL=%q\n' "$NEXT_PUBLIC_EXPORT_BASE_URL"
+              printf 'NEXT_PUBLIC_CONTACT_EMAIL=%q\n' "$NEXT_PUBLIC_CONTACT_EMAIL"
+              printf 'RECAPTCHA_ENTERPRISE_ENABLED=%q\n' "$RECAPTCHA_ENTERPRISE_ENABLED"
+              printf 'RECAPTCHA_SITE_KEY=%q\n' "$RECAPTCHA_SITE_KEY"
+            } > "$CONFIG_PATH"
+          )
+          chmod 600 "$CONFIG_PATH"
+
+      - name: Publish versioned open-data exports to GCS (opt-in)
+        if: ${{ inputs.publish_exports == true }}
+        env:
+          EXPORT_VERSION: ${{ inputs.export_version }}
+          UPDATE_LATEST: ${{ inputs.update_latest_exports }}
+          ALLOW_UNPASSED_AUDIT: ${{ inputs.allow_unpassed_audit }}
+        run: |
+          set -euo pipefail
+          args=("$EXPORT_VERSION" --config "${RUNNER_TEMP}/config.env")
+          if [[ "$UPDATE_LATEST" == "true" ]]; then
+            args+=(--update-latest)
+          fi
+          if [[ "$ALLOW_UNPASSED_AUDIT" == "true" ]]; then
+            args+=(--allow-unpassed-audit)
+          fi
+          bash infra/03-publish-exports.sh "${args[@]}"
+
+      - name: Resolve production image tag and build mode
+        id: resolve-tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          STAGING_IMAGE_TAG: ${{ needs.deploy-staging.outputs.image_tag }}
+          PROMOTE_IMAGE_TAG: ${{ inputs.promote_image_tag }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "push" && -n "$STAGING_IMAGE_TAG" ]]; then
+            # Tag-driven release: promote the exact verified staging image without rebuilding.
+            IMAGE_TAG="$STAGING_IMAGE_TAG"
+            SKIP_BUILD="true"
+          elif [[ -n "$PROMOTE_IMAGE_TAG" ]]; then
+            # Manual promotion of an already-built Artifact Registry image tag.
+            IMAGE_TAG="$PROMOTE_IMAGE_TAG"
+            SKIP_BUILD="true"
+          else
+            # Direct production dispatch: perform a clean Cloud Build.
+            IMAGE_TAG="sha-${COMMIT_SHA:0:7}"
+            SKIP_BUILD="false"
+          fi
+
+          if [[ ! "$IMAGE_TAG" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$ ]]; then
+            echo "::error::Invalid container image tag: '${IMAGE_TAG}'"
+            exit 1
+          fi
+
+          {
+            echo "image_tag=${IMAGE_TAG}"
+            echo "skip_build=${SKIP_BUILD}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Record previous production revision for rollback hint
+        id: prev-rev
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+        run: |
+          set -euo pipefail
+          PREV_REV="$(gcloud run services describe french-elections-web \
+            --project="$GCP_PROJECT_ID" \
+            --region="$GCP_REGION" \
+            --format='value(status.latestReadyRevisionName)' 2>/dev/null || true)"
+          echo "revision=${PREV_REV:-<previous-revision-name>}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy public production service to Cloud Run
+        id: deploy
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          IMAGE_TAG: ${{ steps.resolve-tag.outputs.image_tag }}
+          SKIP_BUILD: ${{ steps.resolve-tag.outputs.skip_build }}
+          RECAPTCHA_ENTERPRISE_ENABLED: ${{ vars.RECAPTCHA_ENTERPRISE_ENABLED || 'false' }}
+        run: |
+          set -euo pipefail
+          SERVICE_NAME="french-elections-web"
+          args=(
+            --config "${RUNNER_TEMP}/config.env"
+            --public
+            --service-name "$SERVICE_NAME"
+            --tag "$IMAGE_TAG"
+          )
+          if [[ "$SKIP_BUILD" == "true" ]]; then
+            args+=(--skip-build)
+            if [[ "$RECAPTCHA_ENTERPRISE_ENABLED" == "true" ]]; then
+              args+=(--confirm-skip-build-recaptcha)
+            fi
+          fi
+
+          bash infra/02-deploy-cloud-run.sh "${args[@]}"
+
+          PROD_URL="$(gcloud run services describe "$SERVICE_NAME" \
+            --project="$GCP_PROJECT_ID" \
+            --region="$GCP_REGION" \
+            --format='value(status.url)')"
+          REVISION="$(gcloud run services describe "$SERVICE_NAME" \
+            --project="$GCP_PROJECT_ID" \
+            --region="$GCP_REGION" \
+            --format='value(status.latestReadyRevisionName)')"
+
+          {
+            echo "service_url=${PROD_URL}"
+            echo "revision=${REVISION}"
+          } >> "$GITHUB_OUTPUT"
+
+      # Strictly read-only production verification — NEVER pass --smoke-write
+      # against live production so anonymous respondent counters stay untouched.
+      - name: Verify public production (strictly read-only)
+        env:
+          PROD_URL: ${{ steps.deploy.outputs.service_url }}
+        run: |
+          set -euo pipefail
+          bash infra/04-verify-production.sh "$PROD_URL"
+
+      - name: Clean up ephemeral config.env
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/config.env"
+
+      - name: Write production deployment summary and rollback command
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'europe-west9' }}
+          IMAGE_TAG: ${{ steps.resolve-tag.outputs.image_tag }}
+          SKIP_BUILD: ${{ steps.resolve-tag.outputs.skip_build }}
+          PROD_URL: ${{ steps.deploy.outputs.service_url }}
+          REVISION: ${{ steps.deploy.outputs.revision }}
+          PREV_REVISION: ${{ steps.prev-rev.outputs.revision }}
+          PUBLISH_EXPORTS: ${{ inputs.publish_exports }}
+          EXPORT_VERSION: ${{ inputs.export_version }}
+        run: |
+          set -euo pipefail
+          cat <<EOF >> "$GITHUB_STEP_SUMMARY"
+          ## Public Production Deployment Summary
+
+          | Field | Value |
+          |---|---|
+          | **Environment** | \`production\` (\`--public\`) |
+          | **Cloud Run Service** | \`french-elections-web\` (\`${GCP_REGION}\`) |
+          | **Image Tag** | \`${IMAGE_TAG}\` (skip-build: \`${SKIP_BUILD}\`) |
+          | **Active Revision** | \`${REVISION}\` |
+          | **Production URL** | ${PROD_URL} |
+          | **Exports Published** | \`${PUBLISH_EXPORTS:-false}\` (version: \`${EXPORT_VERSION:-v0.2.0}\`) |
+          | **Verification** | \`infra/04-verify-production.sh\` (strictly read-only, zero \`--smoke-write\`, CNIL zero-cookie + CSP/HSTS passed) |
+
+          ### Instant Rollback Command
+
+          \`\`\`bash
+          gcloud run services update-traffic french-elections-web --project="${GCP_PROJECT_ID}" --region="${GCP_REGION}" --to-revisions="${PREV_REVISION}=100"
+          \`\`\`
+          EOF

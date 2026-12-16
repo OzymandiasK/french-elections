@@ -2,8 +2,8 @@
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
 **Target Region:** `europe-west9` (Paris, France — strict EU data residency & low latency)  
-**Release Target:** `v0.2.0` Production-Hardened CI & IaC (Contract D aligned; static, dry-run, ShellCheck, YAML, and mocked E2E verified; live GCP provisioning executed in Wave 3)  
-**Related Docs:** [`docs/v0.2.0-infra-ci.md`](../docs/v0.2.0-infra-ci.md), [`docs/decisions.md`](../docs/decisions.md) (`D03`, `D30`, `D33`, `D36`), [`docs/architecture.md`](../docs/architecture.md)
+**Release Target:** `v0.2.1` Production-Hardened CI, Keyless WIF CD & IaC (Contract D aligned; static, dry-run, ShellCheck, YAML, and mocked E2E verified; live GCP provisioning executed in Wave 3)  
+**Related Docs:** [`docs/v0.2.1-gcp-cicd.md`](../docs/v0.2.1-gcp-cicd.md), [`docs/v0.2.0-infra-ci.md`](../docs/v0.2.0-infra-ci.md), [`docs/decisions.md`](../docs/decisions.md) (`D03`, `D30`, `D33`, `D36`), [`docs/architecture.md`](../docs/architecture.md)
 
 ---
 
@@ -28,6 +28,7 @@ flowchart LR
 | Resource | Name / Default | Region | Security & Hygiene |
 |---|---|---|---|
 | **GitHub Actions CI** | `.github/workflows/ci.yml` | GitHub (`ubuntu-latest`) | Least-privilege `contents: read`, concurrency cancellation, pinned actions (`@v4`/`@v5`), parallel `pipeline-check`, `web-check`, and `hygiene-check` |
+| **GitHub Actions CD (Keyless WIF)** | `.github/workflows/cd.yml` + `french-elections-cd-sa` | GitHub OIDC → `europe-west9` | Zero long-lived JSON keys (`google-github-actions/auth@v2`), repository-locked WIF OIDC (`assertion.repository == '<OWNER>/<REPO>'`), `id-token: write` only on deploy jobs, non-cancelling concurrency, `staging` → approval-gated `production` promotion |
 | **Cloud Run Service** | `french-elections-web` (or `--service-name` override, e.g. `french-elections-web-staging`) | `europe-west9` | Non-root container (`nextjs:nodejs`), `1 vCPU`, `512 MiB`, `--cpu-throttling`, `min=0`, `max=10`, `concurrency=80`, `--private` (`--no-allow-unauthenticated`) or `--public` (`--allow-unauthenticated`), CSP + HSTS + zero `Set-Cookie` |
 | **Runtime Service Account** | `french-elections-web-sa` | Project IAM | Least-privilege: ONLY `roles/datastore.user` (`+ roles/recaptchaenterprise.agent` strictly if opt-in reCAPTCHA is enabled) |
 | **Cloud Build IAM** | `${PROJECT_NUMBER}-compute@developer.gserviceaccount.com` (+ legacy `${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com` if present) | Project IAM | Least-privilege build roles: `roles/artifactregistry.writer`, `roles/logging.logWriter`, `roles/storage.objectAdmin` |
@@ -66,7 +67,76 @@ Every `push` and `pull_request` triggers three independent, parallel verificatio
 
 ---
 
-## 3. Lean Serverless Cost Envelope (`~$0–$15/mo` Typical)
+## 3. Keyless GitHub Actions CD (`infra/06-setup-github-wif.sh` + `.github/workflows/cd.yml`)
+
+Continuous Deployment to `europe-west9` uses **strictly keyless GitHub OIDC → GCP Workload Identity Federation (WIF)** with **zero long-lived GCP service-account JSON keys**. See [`docs/v0.2.1-gcp-cicd.md`](../docs/v0.2.1-gcp-cicd.md) for the full IAM matrix and architecture diagram.
+
+### 3.1 One-Time WIF Bootstrap (`infra/06-setup-github-wif.sh`)
+
+After running `infra/01-bootstrap-gcp.sh` and setting `GITHUB_REPO="<OWNER>/<REPO>"` in `infra/config.env` (or passing `--github-repo`), preview and apply the idempotent WIF setup:
+
+```bash
+# Preview every planned gcloud IAM / WIF command offline (zero cloud mutations):
+infra/06-setup-github-wif.sh --github-repo "<OWNER>/<REPO>" --dry-run
+
+# Provision Workload Identity Pool, repo-locked OIDC Provider, and deployer SA:
+infra/06-setup-github-wif.sh --github-repo "<OWNER>/<REPO>"
+```
+
+**Security guarantees enforced by `06-setup-github-wif.sh`:**
+- Rejects wildcard or malformed repository identifiers (strict `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` validation).
+- Locks the GitHub OIDC provider attribute condition strictly to `assertion.repository == '<OWNER>/<REPO>'`.
+- Creates least-privilege deployer SA `french-elections-cd-sa` (override via `--deployer-sa`) and scopes `roles/iam.serviceAccountUser` **strictly to the runtime SA** (`french-elections-web-sa@...`) — never project-wide.
+- Prints exact copy-paste `gh secret set` and `gh variable set` commands at completion.
+
+### 3.2 GitHub Environments, Secrets & Variables
+
+Configure two GitHub Environments in **Settings → Environments**:
+1. **`staging`** — Private IAM-authenticated Cloud Run (`french-elections-web-staging`, `--private`).
+2. **`production`** — Public Cloud Run (`french-elections-web`, `--public`), protected with **Required Reviewers** so every release pauses for explicit human approval before touching public traffic.
+
+| Kind | Name | Purpose |
+|---|---|---|
+| Secret | `GCP_WIF_PROVIDER` | Full Workload Identity Provider resource path printed by `06-setup-github-wif.sh` |
+| Secret | `GCP_DEPLOYER_SA` | Deployer SA email (`french-elections-cd-sa@<project>.iam.gserviceaccount.com`) |
+| Variable | `GCP_PROJECT_ID` | Target GCP project ID |
+| Variable | `GCP_REGION` | Target region (default `europe-west9`) |
+| Variable | `EXPORT_BUCKET` | GCS open-data export bucket name |
+| Variable | `NEXT_PUBLIC_SITE_URL` | Canonical public origin (Contract D) |
+| Variable | `NEXT_PUBLIC_EXPORT_BASE_URL` | Optional explicit open-data base URL (auto-derived from `EXPORT_BUCKET` if blank) |
+| Variable | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional LCEN *Mentions légales* contact email (Contract D) |
+| Variable | `RECAPTCHA_ENTERPRISE_ENABLED` | Optional (`false` by default per `D30`) |
+| Variable | `RECAPTCHA_SITE_KEY` | Optional (strictly required only when `RECAPTCHA_ENTERPRISE_ENABLED=true`) |
+
+### 3.3 Tag-Driven Promotion vs. Manual `workflow_dispatch`
+
+`.github/workflows/cd.yml` enforces top-level `permissions: { contents: read }`, grants `id-token: write` **strictly on deploy jobs**, uses a non-cancelling concurrency group (`cd-${{ inputs.environment || 'release' }}`, `cancel-in-progress: false`), writes an ephemeral mode-`0600` config strictly inside `$RUNNER_TEMP/config.env` (never inside the repo workspace), and runs strictly read-only `infra/04-verify-production.sh` (never `--smoke-write` against production):
+
+- **Tag-Driven Release (`git tag v0.2.1 && git push origin v0.2.1`):**
+  1. `preflight` — Runs repo hygiene/secret/no-`vertexaisearch` guards, `infra/*.sh` syntax + ShellCheck, `fe-pipeline validate-all`, web `npm test`, and `npx tsc --noEmit`.
+  2. `deploy-staging` (Environment `staging`) — Builds & deploys `french-elections-web-staging` (`--private`) tagged `v0.2.1`, then verifies it read-only via `infra/04-verify-production.sh "$STAGING_URL" --gcloud-identity-token`.
+  3. `deploy-production` (Environment `production`, paused on **Required Reviewers**) — Promotes the **exact verified staging image** to `french-elections-web` (`--public --skip-build --tag v0.2.1`) without rebuilding, runs read-only `infra/04-verify-production.sh "$PROD_URL"`, and writes the deployment summary + one-line rollback command to `$GITHUB_STEP_SUMMARY`.
+- **Manual `workflow_dispatch` (Actions → *CD (GCP europe-west9)* → *Run workflow*):**
+  - `environment`: `staging` (default) or `production`.
+  - `promote_image_tag`: Optional existing Artifact Registry tag to deploy directly via `--skip-build --tag <tag>`.
+  - `publish_exports` (`false` by default) + `export_version` (default `v0.2.0`) + `update_latest_exports` (`false`) + `allow_unpassed_audit` (`false`, explicit operator opt-in only) — Optionally invokes `infra/03-publish-exports.sh` during `deploy-production`.
+
+### 3.4 CD Rollback
+
+Every `deploy-production` run prints a ready-to-paste instant traffic rollback command in `$GITHUB_STEP_SUMMARY`:
+
+```bash
+gcloud run services update-traffic french-elections-web \
+  --project="<GCP_PROJECT_ID>" \
+  --region="europe-west9" \
+  --to-revisions="<previous-revision-name>=100"
+```
+
+Alternatively, re-deploy any prior known-good Artifact Registry image tag via **Actions → CD (GCP europe-west9) → Run workflow** with `environment=production` and `promote_image_tag=<known-good-tag>`.
+
+---
+
+## 4. Lean Serverless Cost Envelope (`~$0–$15/mo` Typical)
 
 Configured for **scale-to-zero** at idle while absorbing live presidential TV-debate traffic spikes cleanly (`10 instances × 80 concurrent requests = 800 concurrent requests`):
 
@@ -83,18 +153,18 @@ Configured for **scale-to-zero** at idle while absorbing live presidential TV-de
 
 ---
 
-## 4. Prerequisites
+## 5. Prerequisites
 
 1. Authenticated `gcloud` CLI (`gcloud auth login`) with permissions to enable APIs, manage IAM, Artifact Registry, Firestore, Cloud Storage, Cloud Build, Cloud Run, and (optionally) Cloud Billing Budgets / Cloud Monitoring on your target project.
 2. An existing GCP project with billing linked (or `GCP_BILLING_ACCOUNT` specified in `infra/config.env`).
 3. `python3` and `curl` (used by `03-publish-exports.sh` audit gate and `04-verify-production.sh`).
-4. Optional: `docker` (for local container verification or `--build-mode docker`), `firebase` CLI (optional for automated Firestore rules deployment).
+4. Optional: `docker` (for local container verification or `--build-mode docker`), `firebase` CLI (optional for automated Firestore rules deployment), `gh` CLI (optional for applying the GitHub Actions WIF secrets/variables printed by `06-setup-github-wif.sh`).
 
-All five `infra/0*.sh` scripts enforce `set -euo pipefail`, preserve `CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity"`, contain zero hardcoded project IDs or secrets, and support `-h` / `--help` (exit `0`).
+All six `infra/0*.sh` scripts enforce `set -euo pipefail`, preserve `CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity"`, contain zero hardcoded project IDs or secrets, and support `-h` / `--help` (exit `0`).
 
 ---
 
-## 5. Step-by-Step Deployment Procedure
+## 6. Step-by-Step Deployment Procedure
 
 ### Step 0 — Create Local Operator Config (`infra/config.env`)
 
@@ -103,9 +173,11 @@ cp infra/config.env.example infra/config.env
 # Edit infra/config.env and set at minimum:
 #   GCP_PROJECT_ID="your-gcp-project-id"
 #   EXPORT_BUCKET="french-elections-exports-your-unique-suffix"
-# Optional v0.2.0 Contract D & guardrails:
+# Optional Contract D, WIF CD & guardrails:
 #   NEXT_PUBLIC_SITE_URL="https://france2027-baslesmasques.fr"
 #   NEXT_PUBLIC_EXPORT_BASE_URL=""          # auto-derived from EXPORT_BUCKET when EXPORT_BUCKET_PUBLIC_READ="true"
+#   NEXT_PUBLIC_CONTACT_EMAIL=""            # optional LCEN Mentions légales contact address
+#   GITHUB_REPO="owner/french-elections"    # required only for infra/06-setup-github-wif.sh
 #   GCP_BILLING_ACCOUNT="XXXXXX-XXXXXX-XXXXXX"
 #   BUDGET_ALERT_AMOUNT="20"                # enables 50% / 90% / 100% monthly budget alert
 #   BUDGET_ALERT_CURRENCY="EUR"
@@ -164,6 +236,7 @@ infra/02-deploy-cloud-run.sh \
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Value from `config.env` (or empty → safe Next.js default) | Cloud Build `--substitutions=_NEXT_PUBLIC_SITE_URL=...` / Docker `--build-arg` + Cloud Run runtime env (when non-empty) |
 | `NEXT_PUBLIC_EXPORT_BASE_URL` | Explicit value from `config.env`, else auto-derived `https://storage.googleapis.com/${EXPORT_BUCKET}` when `EXPORT_BUCKET_PUBLIC_READ="true"` & `EXPORT_BUCKET` is set, else empty | Cloud Build `--substitutions=_NEXT_PUBLIC_EXPORT_BASE_URL=...` / Docker `--build-arg` + Cloud Run runtime env (when non-empty) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional LCEN *Mentions légales* contact email from `config.env` (comma-rejected) | Cloud Build `--substitutions=_NEXT_PUBLIC_CONTACT_EMAIL=...` / Docker `--build-arg` + Cloud Run runtime env (when non-empty) |
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Set to `RECAPTCHA_SITE_KEY` **STRICTLY** when `RECAPTCHA_ENTERPRISE_ENABLED="true"`; **ALWAYS forced `""`** when `"false"` so zero Google reCAPTCHA scripts load | Cloud Build `--substitutions=_NEXT_PUBLIC_RECAPTCHA_SITE_KEY=...` / Docker `--build-arg` + Cloud Run runtime env (strictly when enabled) |
 
 > **Strict reCAPTCHA Server/Client Parity Guard:** If `RECAPTCHA_ENTERPRISE_ENABLED="true"`, `02-deploy-cloud-run.sh` aborts before building if `RECAPTCHA_SITE_KEY` is empty, and refuses `--skip-build` unless `--confirm-skip-build-recaptcha` is explicitly passed so a server enforcing reCAPTCHA can never be deployed with an image missing the matching client site key.
@@ -253,7 +326,7 @@ infra/05-setup-monitoring.sh \
 
 ---
 
-## 6. Privacy, Rate Limiting & Optional reCAPTCHA Enterprise Trade-Off (`D30`)
+## 7. Privacy, Rate Limiting & Optional reCAPTCHA Enterprise Trade-Off (`D30`)
 
 Political opinion is sensitive personal data under **GDPR Art. 9 / CNIL**. This deployment enforces a strict **zero-cookie, zero-IP, zero-PII** posture by default:
 
@@ -272,7 +345,7 @@ Political opinion is sensitive personal data under **GDPR Art. 9 / CNIL**. This 
 
 ---
 
-## 7. Rollback & Teardown
+## 8. Rollback & Teardown
 
 ### Instant Cloud Run Traffic Rollback
 

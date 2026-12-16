@@ -24,12 +24,12 @@ An open-methodology, bilingual (FR/EN) scientific fact-checking platform and pol
    - **Blinded Cross-Model Pipeline:** Local Python pipeline utilizing neutral proposition rewriting, strict programmatic DOI/URL citation verification, and independent **Gemini × Claude** adversarial Steelman/Critique evaluation before re-linking candidate identity.
 
 3. **Deep-Dive Dossiers, Topics & Comparisons**
-   - **Candidate Dossiers:** 2-layer progressive disclosure (At-a-Glance Card → Full Scientific Breakdown with Steelman, Counter-Evidence, Schools-of-Thought empirical range, revision history, and Tier 1–4 citations), Stated Program vs. Parliamentary/EU Voting Record checks, and Macro/Fiscal Reality Checks.
+   - **Candidate Dossiers:** 2-layer progressive disclosure (At-a-Glance Card → Full Scientific Breakdown with Steelman, Counter-Evidence, Schools-of-Thought empirical range, revision history, and Tier 1–4 citations), primary-default Nadaraya–Watson kernel-smoothed Loi 1977 polling trend charts (with `Hypothèses principales / Toutes les hypothèses` lens toggle and *Mode Masqué* label redaction), Stated Program vs. Parliamentary/EU Voting Record checks, and Macro/Fiscal Reality Checks.
    - **Side-by-Side Candidate Comparator:** Head-to-head comparison of 2–3 candidates across identical policy items.
    - **Topics / Evidence Briefs Tab:** ~10–15 flagship 2027 debates plotting all candidates' claims directly onto the empirical scientific consensus range.
 
 4. **Adaptive Political Inclination Quiz & Anonymous Stats**
-   - **15 Core Questions** (reverse-coded, candidate-blind, 5-point Likert + No Opinion + `2×` priority toggle) followed by an anytime-stoppable **"Deepen Precision"** stream (`1..N` extra questions).
+   - **Unified Anti-Bias Flow (`15 + 25`):** Client-side domain-interleaved randomized **15 Core Questions** (reverse-coded, candidate-blind, 5-point Likert + No Opinion + `2×` priority toggle) leading to a strictly candidate-blind **Pre-Results Checkpoint**, followed by an optional stop-anytime **"Deepen Precision"** stream (`16..40`) in the exact same full-focus question UI with a single atomic `/api/quiz/stats` submission (zero double-counting).
    - **Hybrid Transparent Matching:** Multi-dimensional weighted L1 issue agreement paired with live 2D compass placement, anonymous respondent density contours, per-question respondent histograms, opt-in post-quiz scientific context, and a privacy-safe downloadable Share Card.
    - **Strict CNIL/GDPR Privacy:** Zero logins, zero cookies, zero IP storage, zero PII.
 
@@ -42,7 +42,7 @@ An open-methodology, bilingual (FR/EN) scientific fact-checking platform and pol
 
 ```text
 french-elections/
-├── .github/workflows/ci.yml         # 3-job GitHub Actions CI (pipeline-check, web-check, hygiene-check)
+├── .github/workflows/               # GitHub Actions CI (`ci.yml`) & keyless GCP WIF CD (`cd.yml`)
 ├── README.md                        # Project overview, pipeline, web & mockup quickstart
 ├── docs/
 │   ├── decisions.md                 # Full 39-point Design & Architecture Decision Log
@@ -56,7 +56,11 @@ french-elections/
 │   ├── v0.2.0-corpus-batch002.md    # S3: Batch 001 Wayback/D15 audit & staged Batch 002 (76 claims incl. 16 YT)
 │   ├── v0.2.0-parliamentary-records.md # S4: Live AN/Sénat/EP roll-call ingestion & consistency dataset
 │   ├── v0.2.0-web-hardening.md      # S5: LCEN /mentions-legales, SEO, CSP/HSTS, reCAPTCHA & UX caveats
-│   └── v0.2.0-infra-ci.md           # S6: GitHub Actions CI, GCP europe-west9 IaC & Cloud Monitoring
+│   ├── v0.2.0-infra-ci.md           # S6: GitHub Actions CI, GCP europe-west9 IaC & Cloud Monitoring
+│   ├── v0.2.1-quiz-ux.md            # v0.2.1: Unified anti-bias quiz checkpoint & domain-interleaved randomization
+│   ├── v0.2.1-polling-chart.md      # v0.2.1: Primary-default kernel-smoothed candidate polling curve
+│   ├── v0.2.1-visual-artifact-audit.md # v0.2.1: Contract P palette, Mode Masqué audit & Playwright QA sign-off
+│   └── v0.2.1-gcp-cicd.md           # v0.2.1: Keyless GitHub Actions WIF CD & NEXT_PUBLIC_CONTACT_EMAIL propagation
 ├── mockups/                         # Phase 0 (Completed): locked L’Enquête visual reference
 │   ├── README.md                    # v2 & v1 mockup guide, shared JS contract & portrait credits
 │   ├── v2/                          # Phase 0 v2: locked flagship, retained reserve & Sommaire
@@ -85,16 +89,17 @@ french-elections/
 │   ├── Dockerfile                   # Multi-stage Node 22-alpine standalone image (Contract D build args, non-root :8080)
 │   ├── messages/                    # Bilingual FR/EN UI copy (Imprimerie nationale micro-typography)
 │   ├── scripts/sync-portraits.mjs   # Build-time copy from data/portraits/ -> gitignored public/portraits/
-│   ├── tests/                       # 54 deterministic offline unit, contract & v0.2.0 integration tests
+│   ├── tests/                       # 98 deterministic offline unit, contract & integration tests (32 suites)
 │   └── src/                         # App Router routes (95 SSG pages incl. /mentions-legales + /robots.txt + /sitemap.xml + 2 API routes)
-├── infra/                           # GCP europe-west9 Cloud Run + Firestore + Monitoring IaC (locally verified)
+├── infra/                           # GCP europe-west9 Cloud Run + Firestore + Monitoring + WIF IaC (locally verified)
 │   ├── README.md                    # Operator runbook, EU data residency, staging→prod flow, cost & rollback guide
-│   ├── config.env.example           # Documented GCP project/region/Contract D/budget/monitoring template (`config.env` gitignored)
+│   ├── config.env.example           # Documented GCP project/region/Contract D/WIF/budget/monitoring template (`config.env` gitignored)
 │   ├── firestore.rules              # Deny-all direct client Firestore security rules
 │   ├── cloudbuild.yaml              # Cloud Build spec pushing to europe-west9 Artifact Registry with Contract D args
-│   └── 01..05-*.sh                  # Bootstrap/IAM/budgets, staging/prod deploy, audit-gated exports, E2E verifier & uptime monitoring
-└── prompts/                         # Parallel `/swarm` execution runbooks & session prompts (`v0.2.0` release)
-    └── v0.2.0/                      # Master contracts + 6 parallel Wave 1, Wave 2 integration & Wave 3 launch prompts
+│   └── 01..06-*.sh                  # Bootstrap/IAM/budgets, staging/prod deploy, audit-gated exports, E2E verifier, monitoring & WIF setup
+└── prompts/                         # Parallel `/swarm` execution runbooks & session prompts (`v0.2.0` & `v0.2.1`)
+    ├── v0.2.0/                      # Master contracts + 6 parallel Wave 1, Wave 2 integration & Wave 3 launch prompts
+    └── v0.2.1/                      # Contract P + 4 parallel Wave 1 polish/CD buckets & Wave 2 visual QA/release prompt
 ```
 
 ---
@@ -111,7 +116,7 @@ npm install
 npm run dev                        # Starts local FR/EN dev server (auto-syncs portraits)
 # Open http://localhost:3000/fr (or /en)
 
-# Verification gates (54 unit/contract/integration tests, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
+# Verification gates (98 unit/contract/integration tests across 32 suites, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
 npm test && npx next typegen && npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -171,6 +176,12 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
   - **Blind Stage-4 Reconciliation & Stage-5 Relink (`108` Live Verified Claims):** Independently reconciled all **`76/76`** Batch 002 claims (pre-reconciliation IRR on `68` numeric pairs: Krippendorff’s $\alpha = \mathbf{0.9101}$ interval / `0.8962` ordinal, mean $|\Delta S| = 7.99$ pts, `34/76` escalated; post-reconciliation Gemini $\alpha = 0.9751$ / Claude $\alpha = 0.9772$; `526` deduplicated Batch 002 citations) and relinked alongside the `32` Batch 001 claims into `data/processed/claims.json` (`schema_version: "0.2.0"`): **`108` verified claims** across all `12` active declared contenders (`108/108` Wayback `archive_url`s, `16/16` `yt-dlp`-verified YouTube timestamped claims, `32` `ClaimRevision` logs, `802` claim-attached verified citations, `0` normative claims scored, `0` FR micro-typography issues). `data/raw/parliamentary_claims_seed.json` (`12` claims) remains queued for `batch_003`.
   - **Full 4-Pillar `audit-v0.2.0` & `data/exports/v0.2.0/` Bundle:** Added `--documented-domains` and Contract A nullable framing support to `fe-pipeline audit run`, publishing `audit-v0.2.0` (`overall_passed=false` honestly retained under strict Contract A `100.0`-pt null penalties): Combined IRR **PASS** (`99` numeric pairs, $\alpha = \mathbf{0.9037}$, mean $|\Delta S| = 8.39$ pts, bias $+0.66$ pts, escalation `43.4%`), 12-Candidate Coverage Symmetry **PASS** (`index = 0.8776`, `0` blocking gaps, `1` transparent partial-program note for `riner` `4/8` domains), Calibration v2 (`n=28`, strict `MAE = 8.39` / numeric-25 `MAE = 1.40` pts, `max_drift = 8.50` pts), and Counterfactual Framing v2 (`n=28`, strict `mean |Δ| = 9.64` / 26 non-asymmetric pairs `mean |Δ| = 2.69` pts, `bias = -0.19` pts, $\alpha = 0.994$). Published the `15`-file `data/exports/v0.2.0/` bundle (`4,676,266` bytes, `777` unique citations in `citations.bib`/`citations_apa.txt`, `0` SHA-256 manifest mismatches) and mirrored `audit_report.json` verbatim to `data/exports/latest/audit_report.json` (SHA-256 `0a79b638...`).
   - **Live Web Hydration & End-to-End Verification Gates:** Hydrated all `108` claims, `16` click-to-load `youtube-nocookie.com` facades, `40/40` Deepen quiz stances, live parliamentary matrices, and `audit-v0.2.0` blocking-vs-partial-program gap separation + *Mode Masqué* audit-note veiling in `web/` (`CoverageSymmetryVisualizer`, `CalibrationExplorer`, `OpenDataExporterHub`, `coverage.ts`, `data.ts`). Verified **`534/534` pipeline tests**, **`11/11` `fe-pipeline validate-all`**, **`802/802` offline citation verify**, **`ruff` clean**, **`54/54` web tests (`19` suites)**, **`0` TS/ESLint errors**, **`95/95` SSG pages + `2` API routes**, **`59/59` standalone Docker (`:8089`) CNIL/security checks** (with clean image exclusion audit), and **`32/32` Playwright desktop (`1440×900`) + mobile (`390×844`) `/fr` & `/en` E2E checks** (`0` console/page/HTTP/overflow/*Mode Masqué*/`Set-Cookie` errors), ready for operator-gated GCP `europe-west9` staging/launch.
+- **`v0.2.1` Editorial Polish, Visual QA & Keyless GCP WIF CD (Completed & Verified — Ready for Wave 3 Launch):**
+  - **Contract P Archival Ivory Palette (`-35%` Beige) & Cool *Mode Masqué* ([`docs/v0.2.1-visual-artifact-audit.md`](docs/v0.2.1-visual-artifact-audit.md)):** Upgraded paper grounds to `#FEFDFC` / `#FBFAF7` / cool `#F8F9FA` (`--surface-canvas` CSS custom property), re-baked all `27` WebP portrait plates + `26` `#F8F9FA` Guilloché blind seals, remediated all `27` visual/UI audit findings (`2` P0 *Mode Masqué* leaks, `10` P1 defects, `15` P2 polish items), and scrubbed all rendered em dashes (`—`) and out-of-scope AI-model mentions via deterministic hydration normalization (`typography.ts` + `data.ts`).
+  - **Unified Anti-Bias Quiz Flow & Domain-Interleaved Randomization ([`docs/v0.2.1-quiz-ux.md`](docs/v0.2.1-quiz-ux.md)):** Unified Core-15 (`1..15`) and Deepen Precision (`16..40`) into a single full-focus question UI with a candidate-blind Pre-Results Checkpoint after Q15, persistent stop-anytime CTA (`Escape`), client-side domain-interleaved Fisher-Yates Core-15 shuffle, and zero-double-counting `/api/quiz/stats` payloads.
+  - **Primary-Default Kernel-Smoothed Candidate Polling Curve ([`docs/v0.2.1-polling-chart.md`](docs/v0.2.1-polling-chart.md)):** Defaulted `PollingTrendChart` to `Hypothèses principales` (with automatic alt-only fallback) and a Nadaraya–Watson Gaussian kernel-smoothed trend line (`14–18` day adaptive bandwidth, weighted dispersion whisper band, *Mode Masqué* `redactHypothesisLabel`).
+  - **Keyless GitHub Actions WIF CD & `NEXT_PUBLIC_CONTACT_EMAIL` ([`docs/v0.2.1-gcp-cicd.md`](docs/v0.2.1-gcp-cicd.md)):** Added `.github/workflows/cd.yml` and `infra/06-setup-github-wif.sh` for keyless OIDC staging → human-approved production promotion on GCP `europe-west9`, and wired `NEXT_PUBLIC_CONTACT_EMAIL` end-to-end across all 6 layers.
+  - **Verification:** `534/534` pytest, `11/11` `fe-pipeline validate-all`, `98/98` web tests (`32` suites), `0` TS/ESLint errors, `95/95` SSG pages, `french-elections-web:v0.2.1` Docker **`59/59`** CNIL/production checks, and **`284/284`** Playwright Desktop + Mobile checks (`0` failures).
 
 ---
 
@@ -193,5 +204,10 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 - [`v0.2.0` Live AN / Sénat / EP Parliamentary Voting Records (`docs/v0.2.0-parliamentary-records.md`)](docs/v0.2.0-parliamentary-records.md)
 - [`v0.2.0` Web Production Hardening, Legal & UX Report (`docs/v0.2.0-web-hardening.md`)](docs/v0.2.0-web-hardening.md)
 - [`v0.2.0` GitHub Actions CI & GCP `europe-west9` IaC Report (`docs/v0.2.0-infra-ci.md`)](docs/v0.2.0-infra-ci.md)
+- [`v0.2.1` Unified Anti-Bias Quiz Flow & Randomization (`docs/v0.2.1-quiz-ux.md`)](docs/v0.2.1-quiz-ux.md)
+- [`v0.2.1` Primary-Default Kernel-Smoothed Candidate Polling Chart (`docs/v0.2.1-polling-chart.md`)](docs/v0.2.1-polling-chart.md)
+- [`v0.2.1` Contract P Palette, Visual Artifact Audit & Playwright QA Sign-Off (`docs/v0.2.1-visual-artifact-audit.md`)](docs/v0.2.1-visual-artifact-audit.md)
+- [`v0.2.1` Keyless GitHub Actions WIF CD & `NEXT_PUBLIC_CONTACT_EMAIL` (`docs/v0.2.1-gcp-cicd.md`)](docs/v0.2.1-gcp-cicd.md)
+- [`v0.2.1` Parallel Polish, Anti-Bias Quiz, Polling Chart, Visual Artifact Audit & GCP WIF CD Swarm Prompts (`prompts/v0.2.1/README.md`)](prompts/v0.2.1/README.md)
 - [`v0.2.0` Parallel `/swarm` Orchestration Prompts (`prompts/v0.2.0/README.md`)](prompts/v0.2.0/README.md)
 - [Consolidated Changelog (`docs/changelog.md`)](docs/changelog.md)
