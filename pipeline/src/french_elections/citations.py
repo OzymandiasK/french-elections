@@ -326,12 +326,34 @@ TIER_2_DOMAINS: Final[frozenset[str]] = frozenset(
         "frontex.europa.eu",
         "economy-finance.ec.europa.eu",
         "defence-industry-space.ec.europa.eu",
+        # Sovereign parliamentary, judicial, ministerial, public-statistical,
+        # and intergovernmental primary-text domains (v0.2.0 Batch 002 audit).
+        "senat.fr",
+        "service-public.gouv.fr",
+        "statistiques.developpement-durable.gouv.fr",
+        "fonction-publique.gouv.fr",
+        "enseignementsup-recherche.gouv.fr",
+        "lekiosque.finances.gouv.fr",
+        "sante.gouv.fr",
+        "ansm.sante.fr",
+        "igas.gouv.fr",
+        "impots.gouv.fr",
+        "entreprises.gouv.fr",
+        "bmvg.de",
+        "bundestag.de",
+        "echr.coe.int",
+        "europarl.europa.eu",
+        "nato.int",
+        "nces.ed.gov",
+        "juricaf.org",
     }
 )
 
 # Path-scoped Tier 2 institutional rules: (domain, path_prefix).
 TIER_2_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
     ("ec.europa.eu", "/eurostat"),
+    ("elysee.fr", "/en/french-presidency/constitution"),
+    ("elysee.fr", "/la-presidence/la-constitution"),
 )
 
 # Recognized peer-reviewed academic journal publishers (Tier 2).
@@ -381,6 +403,8 @@ _TIER_2_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(r"\bhcfp\b"),
     re.compile(r"\bined\b"),
     re.compile(r"\bhaute\s+autorite\s+de\s+sante\b"),
+    re.compile(r"\bcour\s+europeenne\s+des\s+droits\s+de\s+l['’]homme\b"),
+    re.compile(r"\beuropean\s+court\s+of\s+human\s+rights\b"),
 )
 
 TIER_3_WORKING_PAPER_DOMAINS: Final[frozenset[str]] = frozenset(
@@ -396,6 +420,8 @@ TIER_3_WORKING_PAPER_DOMAINS: Final[frozenset[str]] = frozenset(
         "econpapers.repec.org",
         "econstor.eu",
         "socarxiv.org",
+        "edworkingpapers.com",
+        "povertyactionlab.org",
     }
 )
 
@@ -415,6 +441,7 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
         "iea.org",
         "strategie.gouv.fr",
         "strategie-plan.gouv.fr",
+        "who.int",
     }
 )
 

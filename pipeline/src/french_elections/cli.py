@@ -1472,31 +1472,96 @@ def youtube_verify_quote(
 # ---------------------------------------------------------------------------
 
 
-def _load_framing_pairs(path: Path) -> list[tuple[str, float, float]]:
-    """Parse counterfactual left/right framing score triples from JSON."""
+def _coerce_optional_framing_score(raw: Any, *, label: str) -> float | None:
+    """Validate an optional Contract A framing score (`float | None`, rejecting booleans)."""
+    if raw is None:
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        _fail(f"{label} must be numeric or null, got {raw!r}.")
+    return float(raw)
+
+
+def _load_framing_pairs(path: Path) -> list[tuple[str, float | None, float | None]]:
+    """Parse counterfactual left/right framing score triples (including Contract A nulls)."""
     payload = _load_json_file(path, label="Counterfactual framing JSON")
     items = _extract_record_list(
         payload,
         ("paired_scores", "pairs", "items", "records"),
         label=str(path),
     )
-    triples: list[tuple[str, float, float]] = []
+    triples: list[tuple[str, float | None, float | None]] = []
     for idx, item in enumerate(items):
         if isinstance(item, list) and len(item) == 3:
-            triples.append((str(item[0]), float(item[1]), float(item[2])))
+            item_id = str(item[0])
+            s_left = _coerce_optional_framing_score(
+                item[1], label=f"Framing item {item_id!r}[1]"
+            )
+            s_right = _coerce_optional_framing_score(
+                item[2], label=f"Framing item {item_id!r}[2]"
+            )
+            triples.append((item_id, s_left, s_right))
         elif isinstance(item, Mapping):
             item_id = str(item.get("id") or item.get("item_id") or f"pair-{idx}")
-            s_left = item.get("score_left", item.get("s_left", item.get("left_score")))
-            s_right = item.get("score_right", item.get("s_right", item.get("right_score")))
-            if s_left is None or s_right is None:
+            left_key = next(
+                (key for key in ("score_left", "s_left", "left_score") if key in item),
+                None,
+            )
+            right_key = next(
+                (key for key in ("score_right", "s_right", "right_score") if key in item),
+                None,
+            )
+            if left_key is None or right_key is None:
                 _fail(
                     f"Framing item {item_id!r} in {path} must contain "
                     "'score_left'/'score_right'."
                 )
-            triples.append((item_id, float(s_left), float(s_right)))
+            s_left = _coerce_optional_framing_score(
+                item[left_key], label=f"Framing item {item_id!r}.{left_key}"
+            )
+            s_right = _coerce_optional_framing_score(
+                item[right_key], label=f"Framing item {item_id!r}.{right_key}"
+            )
+            triples.append((item_id, s_left, s_right))
         else:
             _fail(f"Unsupported framing entry at index {idx} in {path}.")
     return triples
+
+
+def _load_documented_domains(path: Path) -> dict[str, list[str]]:
+    """Parse a JSON mapping of partial-program `candidate_id -> list[PolicyDomain]`."""
+    payload = _load_json_file(path, label="Documented domains JSON")
+    if not isinstance(payload, Mapping):
+        _fail(
+            f"Expected a JSON object mapping candidate_id -> list[domain] in {path}."
+        )
+    mapping_raw: Mapping[str, Any] = payload
+    for wrapper_key in ("candidate_documented_domains", "documented_domains"):
+        if wrapper_key in payload and isinstance(payload[wrapper_key], Mapping):
+            mapping_raw = payload[wrapper_key]
+            break
+
+    resolved: dict[str, list[str]] = {}
+    for raw_cid, raw_domains in mapping_raw.items():
+        cid = str(raw_cid).strip()
+        if not cid:
+            _fail(f"Empty candidate_id key in documented domains file {path}.")
+        if not isinstance(raw_domains, list):
+            _fail(
+                f"Documented domains for {cid!r} in {path} must be a JSON list of PolicyDomain "
+                f"values, got {type(raw_domains).__name__}."
+            )
+        domains: list[str] = []
+        for raw_dom in raw_domains:
+            if not isinstance(raw_dom, str):
+                _fail(
+                    f"Invalid domain value {raw_dom!r} for {cid!r} in {path}; expected string."
+                )
+            try:
+                domains.append(PolicyDomain(raw_dom).value)
+            except ValueError:
+                _fail(f"Unknown PolicyDomain {raw_dom!r} for {cid!r} in {path}.")
+        resolved[cid] = domains
+    return resolved
 
 
 @audit_app.command("run")
@@ -1538,6 +1603,16 @@ def audit_run(
         typer.Option(
             "--candidates",
             help="Optional candidates JSON defining the active candidate roster for symmetry.",
+        ),
+    ] = None,
+    documented_domains: Annotated[
+        Path | None,
+        typer.Option(
+            "--documented-domains",
+            help=(
+                "Optional JSON mapping partial-program candidate_id -> list of documented "
+                "PolicyDomain values for Coverage Symmetry."
+            ),
         ),
     ] = None,
     report_id: Annotated[
@@ -1661,17 +1736,25 @@ def audit_run(
         quiz_audit = _audit_quiz_items(quiz_models)
         quiz_typo_issues = quiz_audit["typography_issue_count"]
 
+    documented_domains_map: dict[str, list[str]] | None = None
+    if documented_domains is not None:
+        documented_domains_map = _load_documented_domains(documented_domains)
+
     has_claims = claims is not None
-    report = build_audit_report(
-        report_id=report_id,
-        corpus_version=corpus_version,
-        claims=claim_models,
-        active_candidate_ids=active_candidate_ids,
-        calibration_benchmark=calibration_result,
-        counterfactual_framing=framing_result,
-        min_symmetry_index=DEFAULT_MIN_SYMMETRY_INDEX if has_claims else 0.0,
-        require_no_coverage_gaps=has_claims,
-    )
+    try:
+        report = build_audit_report(
+            report_id=report_id,
+            corpus_version=corpus_version,
+            claims=claim_models,
+            active_candidate_ids=active_candidate_ids,
+            calibration_benchmark=calibration_result,
+            counterfactual_framing=framing_result,
+            min_symmetry_index=DEFAULT_MIN_SYMMETRY_INDEX if has_claims else 0.0,
+            require_no_coverage_gaps=has_claims,
+            candidate_documented_domains=documented_domains_map,
+        )
+    except (ValueError, TypeError) as exc:
+        _fail(f"Audit report assembly failed: {exc}")
 
     total_typo_issues = (
         report.french_typography_issue_count + benchmark_typo_issues + quiz_typo_issues
@@ -1698,12 +1781,24 @@ def audit_run(
 
     if has_claims:
         sym = report.coverage_symmetry
-        sym_ok = sym.symmetry_index >= DEFAULT_MIN_SYMMETRY_INDEX and len(sym.gaps) == 0
+        blocking_gaps = [
+            gap for gap in sym.gaps if not gap.startswith("partial_program:")
+        ]
+        partial_notes = [
+            gap for gap in sym.gaps if gap.startswith("partial_program:")
+        ]
+        sym_ok = (
+            sym.symmetry_index >= DEFAULT_MIN_SYMMETRY_INDEX
+            and len(blocking_gaps) == 0
+        )
+        partial_suffix = (
+            f" | partial_program={len(partial_notes)}" if partial_notes else ""
+        )
         table.add_row(
             "Coverage Symmetry",
             _badge(sym_ok),
             f"index={sym.symmetry_index:.3f} | candidates={report.total_candidates} | "
-            f"claims={report.total_claims} | gaps={len(sym.gaps)}",
+            f"claims={report.total_claims} | gaps={len(blocking_gaps)}{partial_suffix}",
         )
     else:
         table.add_row("Coverage Symmetry", _badge(None), "No --claims file provided")

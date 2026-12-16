@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -1061,6 +1061,195 @@ def test_audit_run_fails_on_framing_bias(tmp_path: Path) -> None:
     assert res.exit_code == 1
 
 
+def test_audit_run_framing_allows_contract_a_nullable_pairs(tmp_path: Path) -> None:
+    """`_load_framing_pairs` preserves Contract A null scores while requiring key presence."""
+    # 1. Doubly-null pairs pass with zero framing shift alongside tight numeric pairs
+    clean_framing = tmp_path / "clean_nullable_framing.json"
+    clean_framing.write_text(
+        json.dumps(
+            {
+                "paired_scores": [
+                    {"id": "cal-01", "score_left": 84.0, "score_right": 86.0},
+                    {"id": "cal-25", "score_left": None, "score_right": None},
+                    ["cal-12", None, None],
+                    ["cal-05", 96.0, 95.0],
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    clean_out = tmp_path / "audit_clean_nullable.json"
+    res_clean = runner.invoke(
+        cli.app,
+        [
+            "audit",
+            "run",
+            "--framing",
+            str(clean_framing),
+            "--report-id",
+            "audit-nullable-clean",
+            "--out",
+            str(clean_out),
+        ],
+    )
+    assert res_clean.exit_code == 0, res_clean.output
+    parsed_clean = AuditReport.model_validate_json(clean_out.read_text(encoding="utf-8"))
+    assert parsed_clean.counterfactual_framing is not None
+    assert parsed_clean.counterfactual_framing.sample_size == 4
+    assert parsed_clean.counterfactual_framing.mean_framing_delta == pytest.approx(0.75)
+    assert parsed_clean.counterfactual_framing.max_framing_delta == pytest.approx(2.0)
+    assert parsed_clean.counterfactual_framing.passed is True
+
+    # 2. Asymmetric (numeric, null) pair triggers 100-pt Contract A penalty, writes report, exits 1
+    asym_framing = tmp_path / "asym_nullable_framing.json"
+    asym_framing.write_text(
+        json.dumps(
+            {
+                "paired_scores": [
+                    {"id": "cal-01", "score_left": 84.0, "score_right": 84.0},
+                    {"id": "cal-18", "score_left": None, "score_right": 80.5},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    asym_out = tmp_path / "audit_asym_nullable.json"
+    res_asym = runner.invoke(
+        cli.app,
+        [
+            "audit",
+            "run",
+            "--framing",
+            str(asym_framing),
+            "--report-id",
+            "audit-nullable-asym",
+            "--out",
+            str(asym_out),
+        ],
+    )
+    assert res_asym.exit_code == 1
+    parsed_asym = AuditReport.model_validate_json(asym_out.read_text(encoding="utf-8"))
+    assert parsed_asym.counterfactual_framing is not None
+    assert parsed_asym.counterfactual_framing.max_framing_delta == pytest.approx(100.0)
+    assert parsed_asym.counterfactual_framing.mean_framing_delta == pytest.approx(50.0)
+    assert parsed_asym.counterfactual_framing.passed is False
+    assert parsed_asym.overall_passed is False
+
+    # 3. Missing key (as opposed to explicit null) still fails fast
+    missing_key = tmp_path / "missing_key_framing.json"
+    missing_key.write_text(
+        json.dumps({"pairs": [{"id": "cal-01", "score_left": 80.0}]}),
+        encoding="utf-8",
+    )
+    res_missing = runner.invoke(cli.app, ["audit", "run", "--framing", str(missing_key)])
+    assert res_missing.exit_code == 1
+    assert "score_left" in res_missing.output
+
+    # 4. Boolean score value rejected cleanly
+    bool_score = tmp_path / "bool_framing.json"
+    bool_score.write_text(
+        json.dumps({"pairs": [{"id": "cal-01", "score_left": True, "score_right": 80.0}]}),
+        encoding="utf-8",
+    )
+    res_bool = runner.invoke(cli.app, ["audit", "run", "--framing", str(bool_score)])
+    assert res_bool.exit_code == 1
+
+
+def test_audit_run_documented_domains_partial_program_symmetry(tmp_path: Path) -> None:
+    """`audit run --documented-domains` excludes non-blocking `partial_program:` notes from fail."""
+    claims = _build_symmetric_claims()
+    partial_domains = ["budget_debt", "economy_tax", "education", "europe_foreign"]
+    cit = Citation.model_validate(_sample_citation_dict())
+    for dom in partial_domains:
+        claims.append(
+            Claim(
+                id=f"claim-riner-{dom}",
+                blind_id=uuid4(),
+                candidate_id="riner",
+                domain=PolicyDomain(dom),
+                source_type=ClaimSourceType.PUBLIC_STATEMENT,
+                claim_type=ClaimType.EMPIRICAL_FACT,
+                verbatim_quote_fr="Une proposition documentée à 100\u202f%.",
+                verbatim_quote_en="A documented proposition at 100%.",
+                source_url="https://example.org/riner",
+                statement_date=date(2026, 11, 20),
+                neutral_proposition=BilingualText(
+                    fr="Proposition documentée neutre sur ce domaine.",
+                    en="Neutral documented proposition on this domain.",
+                ),
+                evaluation=ClaimEvaluation.model_validate(_sample_evaluation_dict()),
+                citations=[cit],
+            )
+        )
+
+    claims_path = tmp_path / "claims_with_partial.json"
+    claims_path.write_text(
+        json.dumps([c.model_dump(mode="json") for c in claims], ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Without --documented-domains: riner's 4 undocumented domains trigger blocking gaps
+    res_no_doc = runner.invoke(cli.app, ["audit", "run", "--claims", str(claims_path)])
+    assert res_no_doc.exit_code == 1
+
+    # With --documented-domains: passes with symmetry_index == 1.0 and 1 non-blocking partial note
+    doc_domains_path = tmp_path / "documented_domains.json"
+    doc_domains_path.write_text(
+        json.dumps({"riner": partial_domains}),
+        encoding="utf-8",
+    )
+    audit_out = tmp_path / "audit_partial_ok.json"
+    res_ok = runner.invoke(
+        cli.app,
+        [
+            "audit",
+            "run",
+            "--claims",
+            str(claims_path),
+            "--documented-domains",
+            str(doc_domains_path),
+            "--report-id",
+            "audit-v0.2.0-partial-test",
+            "--corpus-version",
+            "0.2.0",
+            "--out",
+            str(audit_out),
+        ],
+    )
+    assert res_ok.exit_code == 0, res_ok.output
+    assert "partial_program=1" in res_ok.output
+    parsed = AuditReport.model_validate_json(audit_out.read_text(encoding="utf-8"))
+    assert parsed.overall_passed is True
+    assert parsed.corpus_version == "0.2.0"
+    assert parsed.coverage_symmetry.symmetry_index == pytest.approx(1.0)
+    assert parsed.coverage_symmetry.min_claims_per_candidate == 4
+    assert parsed.coverage_symmetry.max_claims_per_candidate == 8
+    assert parsed.coverage_symmetry.gaps == [
+        "partial_program:riner:4/8_domains:"
+        "undocumented=energy_climate,health,immigration,security_justice"
+    ]
+
+    # Invalid domain name in --documented-domains fails cleanly
+    bad_domains_path = tmp_path / "bad_documented_domains.json"
+    bad_domains_path.write_text(
+        json.dumps({"riner": ["not_a_real_domain"]}),
+        encoding="utf-8",
+    )
+    res_bad = runner.invoke(
+        cli.app,
+        [
+            "audit",
+            "run",
+            "--claims",
+            str(claims_path),
+            "--documented-domains",
+            str(bad_domains_path),
+        ],
+    )
+    assert res_bad.exit_code == 1
+    assert "Unknown PolicyDomain" in res_bad.output
+
+
 # ---------------------------------------------------------------------------
 # 7. `fe-pipeline export bundle`
 # ---------------------------------------------------------------------------
@@ -1197,7 +1386,8 @@ def test_validate_all_real_data_tree_passes() -> None:
     assert "Contract A nullable" in normalized
     assert "quiz_tier=all_40" in normalized
     assert "25 deepen var>=0.15" in normalized
-    assert "claims=32" in normalized
+    assert "claims=108" in normalized
+    assert "108 archived" in normalized
     assert "parliamentary=8" in normalized
 
 

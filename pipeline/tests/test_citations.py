@@ -239,6 +239,78 @@ class TestEvidenceTierClassification:
             ("https://prd.frontex.europa.eu/wp-content/uploads/doc.pdf", "Frontex", False),
             ("https://economy-finance.ec.europa.eu/economic-surveillance/france_en", "EC", False),
             ("https://defence-industry-space.ec.europa.eu/asap_en", "EC DEFIS", False),
+            ("https://www.senat.fr/rap/a25-654/a25-654-syn.pdf", "Sénat", False),
+            (
+                "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971",
+                "Service-public.gouv.fr (DILA)",
+                False,
+            ),
+            (
+                "https://www.statistiques.developpement-durable.gouv.fr/bilan-annuel-des-transports-en-2024",
+                "SDES",
+                False,
+            ),
+            (
+                "https://www.fonction-publique.gouv.fr/files/files/publications/ra_2025.pdf",
+                "DGAFP",
+                False,
+            ),
+            (
+                "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies.pdf",
+                "MESR-SIES",
+                False,
+            ),
+            (
+                "https://lekiosque.finances.gouv.fr/fichiers/etudes/thematiques/A2023.pdf",
+                "DGDDI",
+                False,
+            ),
+            ("https://sante.gouv.fr/IMG/pdf/rapport_securite.pdf", "Ministère de la Santé", False),
+            (
+                "https://ansm.sante.fr/qui-sommes-nous/rapport-dactivite-2025",
+                "ANSM",
+                False,
+            ),
+            ("https://igas.gouv.fr/sites/igas/files/2025-07/rapport.pdf", "IGAS", False),
+            (
+                "https://www.impots.gouv.fr/dgfip-statistiques-les-impots-de-production-en-2024",
+                "DGFiP",
+                False,
+            ),
+            (
+                "https://www.entreprises.gouv.fr/files/files/presse/2026/barometre.pdf",
+                "DGE",
+                False,
+            ),
+            ("https://www.bmvg.de/de/aktuelles/deutschland-investiert", "BMVg", False),
+            ("https://www.bundestag.de/dokumente/textarchiv/2026/kw48", "Bundestag", False),
+            ("https://www.echr.coe.int/documents/d/echr/convention_eng", "ECHR", False),
+            (
+                "https://research.europarl.europa.eu/EPRS_BRI(2025)775908",
+                "European Parliamentary Research Service",
+                False,
+            ),
+            (
+                "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration",
+                "NATO",
+                False,
+            ),
+            ("https://nces.ed.gov/programs/coe/indicator/cnu", "NCES", False),
+            (
+                "https://juricaf.org/arret/CONSEILDELEUROPE-COUREUROPEENNEDESDROITSDELHOMME-20210722-001211119",
+                "Cour européenne des droits de l'homme (texte sur Juricaf)",
+                False,
+            ),
+            (
+                "https://www.elysee.fr/en/french-presidency/constitution-of-4-october-1958",
+                "Presidency of the French Republic",
+                False,
+            ),
+            (
+                "https://www.elysee.fr/la-presidence/la-constitution-du-4-octobre-1958",
+                "Présidence de la République",
+                False,
+            ),
             ("https://www.aeaweb.org/articles?id=10.1257/aer.2022", "AER", False),
             ("https://custom-journal.example/paper/42", "Revue Économique", True),
             (
@@ -294,6 +366,21 @@ class TestEvidenceTierClassification:
                 "10.1101/2020.07.07.20147975",
                 "medRxiv",
             ),
+            (
+                "https://edworkingpapers.com/sites/default/files/ai25-1315.pdf",
+                None,
+                "Annenberg Institute at Brown University",
+            ),
+            (
+                "https://www.povertyactionlab.org/evaluation/career-mentoring-secondary-students-france-actenses",
+                None,
+                "J-PAL",
+            ),
+            (
+                "https://eurohealthobservatory.who.int/publications/i/netherlands-health-system-review-2016",
+                None,
+                "WHO European Observatory on Health Systems and Policies",
+            ),
         ],
     )
     def test_tier_3_classification(
@@ -318,6 +405,32 @@ class TestEvidenceTierClassification:
             ("https://www.fondapol.org/etude/retraites/", "Fondapol"),
             ("https://theshiftproject.org/article/plan-transformation/", "The Shift Project"),
             ("https://unknown-commentary-blog.example/opinion", "Editorial Blog"),
+            # Explicitly retained as Tier 4: professional advocacy, third-party media/mirrors,
+            # policy institute news briefs, and non-constitutional executive communications.
+            (
+                "https://www.ordre-infirmiers.fr/l-ordre-national-des-infirmiers-porte-la-voix-de-la-profession",
+                "Ordre national des infirmiers",
+            ),
+            (
+                "https://www.sistemapenale.it/pdf_contenuti/1729667293_cepej-evaluation-report.pdf",
+                "Council of Europe, European Commission for the Efficiency of Justice (CEPEJ)",
+            ),
+            (
+                "https://www.banquedesterritoires.fr/reindustrialisation-bpifrance-et-trendeo",
+                "Localtis, Banque des Territoires",
+            ),
+            (
+                "https://www.kielinstitut.de/media/news/eu-tariffs-against-china-redirect-trade/",
+                "Kiel Institute for the World Economy",
+            ),
+            (
+                "https://www.enssib.fr/bibliotheque-numerique/documents/72310-illettrisme.pdf",
+                "ANLCI (copy hosted by enssib)",
+            ),
+            (
+                "https://www.elysee.fr/emmanuel-macron/2026/05/01/discours-politique",
+                "Présidence de la République",
+            ),
         ],
     )
     def test_tier_4_classification(self, url: str, venue: str) -> None:
