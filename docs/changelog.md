@@ -31,6 +31,25 @@ Completed the full `v0.2.1` release (cleanly absorbing the intermediate `v0.9.1`
   - **IaC & Docker:** `bash -n infra/*.sh` + YAML parse PASS; `french-elections-web:v0.2.1` built cleanly and passed **`59/59`** `infra/04-verify-production.sh --smoke-write` CNIL/production checks (`0` `Set-Cookie`).
   - **Playwright Desktop (`1440×900`) & Mobile (`390×844`):** **`284/284` passed (`0` failures)** — verified `#FEFDFC` / `#F8F9FA` computed grounds, zero *Mode Masqué* leaks, randomized Core-15 → Pre-Results Checkpoint → unified Q16 deepen flow, primary-default smoothed polling curves, zero SVG text clipping, zero console/network/overflow errors, and zero em dashes / zero `"Gemini × Claude"` / zero out-of-scope AI-model mentions across FR & EN.
 
+### Wave 3 Live Launch (`europe-west9` Paris — Public Cloud Run, GCS Open Data, Keyless WIF CD & Public GitHub Release)
+Executed all operator-confirmed Wave 3 gates (Gates 1, 2, 3, 2.5, and 4) end to end — full inventory, live audit results, and exact rollback commands documented in [`docs/v0.2.1-launch-report.md`](./v0.2.1-launch-report.md):
+
+- **Public Production & Open-Data Archive (`europe-west9` Paris, project `french-elections-2027`):**
+  - **Live Web App:** [`https://french-elections-web-oep7eouxla-od.a.run.app`](https://french-elections-web-oep7eouxla-od.a.run.app) (revision `french-elections-web-00001-g2l`, immutable promoted image `sha-67a3493`, digest `sha256:adf3f41d...`, `firestore_sharded`, `RECAPTCHA_ENTERPRISE_ENABLED=false`, LCEN contact `contact@france2027-baslesmasques.fr`).
+  - **Public Open-Data Bundle (Gate 4 Option A):** Published all `15` `data/exports/v0.2.0/` files to `gs://french-elections-2027-exports/v0.2.0/` (`immutable`, 1y cache) and `latest/` (`300s` revalidated) via `infra/03-publish-exports.sh v0.2.0 --update-latest --allow-unpassed-audit`, preserving honest `overall_passed: false` strict Contract A metrics while keeping `/[locale]/methode` archive links HTTP `200`.
+  - **Security, Cost & Reliability Guardrails:** Published deny-all client `infra/firestore.rules` (`d40b161a-6410-4949-b3fd-5b381e1c5288`, verified 4/4 HTTP `403 PERMISSION_DENIED`) before any public traffic; provisioned `20 EUR/month` billing budget alert (`c5f17349-71b2-4dd4-bb41-07ea1916218b`), 5-minute HTTPS `/api/health` Cloud Monitoring uptime check (`french-elections-web-https-api-health-4oDuORmBZ9g`), and multi-region alert policy (`1918461446420210821`).
+  - **Public GitHub Repo (`D03`) & Keyless WIF CD:** Flipped [`OzymandiasK/french-elections`](https://github.com/OzymandiasK/french-elections) to **`PUBLIC`**, configured repo-locked Workload Identity Federation (`french-elections-cd-sa`, zero JSON keys) and `production` Environment Required Reviewers (`OzymandiasK`), and verified end-to-end keyless WIF CD staging dispatch ([`#49926986099`](https://github.com/OzymandiasK/french-elections/actions/runs/49926986099), **`53/53` PASS**).
+- **4 Live Hardening Fixes Caught & Verified During Wave 3:**
+  - `fe10890`: Resolved Next.js 15 standalone `@google-cloud/firestore` CJS-function `{ default }` interop (`resolveFirestoreExports()` in `web/src/lib/quiz-stats-store.ts`, `99/99` web tests), added non-PII `logStorageError()` in `web/src/app/api/quiz/stats/route.ts`, and fixed `gcloud 594.0.1` `--no-public-access-prevention` flag in `infra/01-bootstrap-gcp.sh`.
+  - `67a3493`: Bound SA-scoped `roles/iam.serviceAccountUser` on `${PROJECT_NUMBER}-compute@developer.gserviceaccount.com` in `infra/06-setup-github-wif.sh` for keyless regional Cloud Build execution.
+  - `c4a827c`: Minted short-lived audience-scoped WIF OIDC `id_token` (`--auth-bearer`) in `.github/workflows/cd.yml` for private staging verification.
+  - `0ea4c85`: Quoted JSONPath string literal `'--matcher-content="ok"'` in `infra/05-setup-monitoring.sh`.
+- **Live Verification Sign-Off (100% Green):**
+  - Private staging `infra/04-verify-production.sh --gcloud-identity-token --smoke-write`: **`59/59` PASS** (live Firestore `core_completion` + `deepen_delta` zero double-counting verified, followed by verified `0`-doc shard cleanup).
+  - Keyless WIF CD staging dispatch (`#49926986099`): **`53/53` PASS**; all 5 GitHub Actions CI runs (`#49919128927` .. `#49929102450`) **3/3 PASS** incl. ShellCheck.
+  - Strictly read-only public production `infra/04-verify-production.sh`: **`53/53` PASS** (`totalCompletions === 0`, `firestore_sharded`, `europe-west9`, `0` `Set-Cookie`, full v0.2.0 CSP + HSTS).
+  - Live Playwright Desktop (`1440×900`) & Mobile (`390×844`) smoke suite: **`85/85` PASS** (`0` cookies, `0` console/page/HTTP `>= 400` errors, `0` overflow, `0` unexpected external hosts, live GCS links & Contract P/#F8F9FA *Mode Masqué* verified, `totalCompletions === 0` untouched).
+
 ---
 
 ## [0.9.0] — 2026-12-16
