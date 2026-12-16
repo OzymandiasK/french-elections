@@ -10,6 +10,8 @@ export interface PlottedCandidateNode {
   y: number;
   /** True when the candidate uses indicative archived party-family/CHES coordinates */
   isIndicativeCoord: boolean;
+  /** True when the candidate has < 50% of stance-hydrated benchmark items coded (e.g. 7/40) */
+  isPartialCoverage: boolean;
   /** True when candidate is withdrawn or below the 2% active threshold */
   isArchived: boolean;
   /** Live recency-weighted polling stats for the selected campaign timeline snapshot */

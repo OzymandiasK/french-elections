@@ -330,6 +330,15 @@
   stroke-dasharray: 2 3;
 }
 
+.nodeRingPartialOuter {
+  fill: none;
+  stroke-width: 1.35;
+  stroke-opacity: 0.85;
+  stroke-dasharray: 3.5 2.8;
+  pointer-events: none;
+  transition: stroke 240ms var(--ease-ui), stroke-opacity 160ms var(--ease-ui);
+}
+
 /* 4. Quiet Canvas Foot: Gold-Ochre Hairline Timeline Scrubber + Micro-Key */
 .compassFoot {
   display: flex;
@@ -460,6 +469,21 @@
   color: var(--ink-faint);
   text-align: right;
   line-height: 1.35;
+}
+
+.partialCoverageLegend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  line-height: 1.32;
+  text-align: right;
+}
+
+.partialLegendGlyph {
+  flex-shrink: 0;
 }
 
 /* 5. Origin-Aware Editorial Popovers (160ms, scale(0.96)->1) */
@@ -748,6 +772,11 @@
   }
 
   .canvasMicrokey {
+    text-align: left;
+  }
+
+  .partialCoverageLegend {
+    justify-content: flex-start;
     text-align: left;
   }
 }

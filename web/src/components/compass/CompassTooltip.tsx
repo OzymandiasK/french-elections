@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
+import { isPilotVeracitySample } from "@/lib/coverage";
 import { formatCoord, formatPercent } from "@/lib/typography";
 import type { CompassCopy } from "./copy";
 import type { PlottedCandidateNode } from "./types";
@@ -51,6 +52,11 @@ export function CompassTooltip({
     null,
   );
 
+  const hasVeracityScore =
+    entry.veracity.weighted_score != null && entry.veracity.support_tier != null;
+  const isPilotVeracity =
+    hasVeracityScore && isPilotVeracitySample(entry.veracity.scored_claim_count);
+
   useLayoutEffect(() => {
     const el = ref.current;
     const vw = window.innerWidth;
@@ -83,7 +89,13 @@ export function CompassTooltip({
     top = Math.max(50, Math.min(vh - ttH - pad, top));
 
     setCoords({ left: Math.round(left), top: Math.round(top) });
-  }, [anchorRect, entry.cand.id, masked]);
+  }, [
+    anchorRect,
+    entry.cand.id,
+    masked,
+    entry.isPartialCoverage,
+    isPilotVeracity,
+  ]);
 
   const bd = entry.veracity.by_consensus_strength;
   const high = bd.high ?? 0;
@@ -91,8 +103,6 @@ export function CompassTooltip({
   const cont = bd.contested ?? 0;
   const insuff = bd.insufficient_data ?? 0;
   const evaluatedTotal = high + mod + cont + insuff;
-  const hasVeracityScore =
-    entry.veracity.weighted_score != null && entry.veracity.support_tier != null;
 
   const statusText =
     !masked && entry.isArchived ? copy.statusBadge[entry.cand.status] : null;
@@ -150,6 +160,13 @@ export function CompassTooltip({
               <div className="mt-0.5 font-serif text-[0.82rem] italic text-[var(--accent)]">
                 {copy.supportTierLabels[entry.veracity.support_tier!]}
               </div>
+              {isPilotVeracity && (
+                <div className="tabular mt-0.5 text-[0.68rem] italic text-[var(--ink-faint)]">
+                  {copy.tooltip.pilotVeracitySample(
+                    entry.veracity.scored_claim_count,
+                  )}
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -274,6 +291,15 @@ export function CompassTooltip({
           {copy.tooltip.inspectCta}
         </span>
       </div>
+
+      {entry.isPartialCoverage && (
+        <div className="tabular mt-1.5 border-l-[1.5px] border-[var(--ochre)] pl-2 font-serif text-[0.74rem] italic leading-[1.34] text-[var(--ink-muted)]">
+          {copy.tooltip.partialCoverage(
+            entry.cand.codedStanceCount,
+            entry.cand.stanceItemsTotal,
+          )}
+        </div>
+      )}
 
       {singleAxisNote && (
         <div className="mt-1 text-[0.67rem] italic text-[var(--ink-faint)]">

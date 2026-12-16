@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { ComparatorView } from "@/components/candidates/ComparatorView";
 
 export async function generateMetadata({
@@ -15,7 +16,13 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
-  return { title: t("comparerTitle") };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "/comparer",
+    title: t("comparerTitle"),
+    description: t("comparerDescription"),
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function ComparerPage({

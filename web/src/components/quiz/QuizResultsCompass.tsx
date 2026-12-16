@@ -4,6 +4,10 @@ import { useMemo, useState } from "react";
 import { contours as d3Contours, geoPath, geoTransform } from "d3";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
 import type { HydratedCandidate } from "@/lib/data";
 import {
   computePollingRadius,
@@ -587,6 +591,10 @@ export function QuizResultsCompass({
           {plotted.map(({ cand, px, py, r, ringColor }) => {
             const isHovered = hoveredId === cand.id;
             const isSelected = selectedCandidateId === cand.id;
+            const isPartial = isPartialStanceCoverage(
+              cand.codedStanceCount,
+              cand.stanceItemsTotal,
+            );
             const imgSrc = masked ? cand.blindSealUrl : cand.portraitPlateUrl;
             const ariaName = masked
               ? tMask("candidateCode", { letter: cand.maskedLetter })
@@ -608,7 +616,7 @@ export function QuizResultsCompass({
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${ariaName} — ${matchText}`}
+                aria-label={`${ariaName} — ${matchText}${isPartial ? `, ${copy.partialCoverageCaveat(cand.codedStanceCount, cand.stanceItemsTotal)}` : ""}`}
                 onMouseEnter={() => setHoveredId(cand.id)}
                 onMouseLeave={() => setHoveredId((prev) => (prev === cand.id ? null : prev))}
                 onFocus={() => setHoveredId(cand.id)}
@@ -622,6 +630,19 @@ export function QuizResultsCompass({
                 }}
               >
                 <g className="candidate-visual">
+                  {isPartial && (
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={r + (isSelected ? 6.5 : 4)}
+                      fill="none"
+                      stroke={masked ? "var(--masked-ring)" : "var(--ochre)"}
+                      strokeWidth={1.35}
+                      strokeOpacity={0.85}
+                      strokeDasharray="3.2 2.6"
+                      data-partial-coverage="true"
+                    />
+                  )}
                   <circle
                     cx={0}
                     cy={0}
@@ -795,13 +816,30 @@ export function QuizResultsCompass({
                   {locale === "fr" ? "\u202F: " : ": "}
                   {hoveredEntry.cand.veracity.weighted_score !== null &&
                   hoveredEntry.cand.veracity.weighted_score !== undefined
-                    ? formatPercent(
+                    ? `${formatPercent(
                         hoveredEntry.cand.veracity.weighted_score,
                         locale,
                         0,
-                      )
+                      )}${
+                        isPilotVeracitySample(
+                          hoveredEntry.cand.veracity.scored_claim_count,
+                        )
+                          ? ` (${copy.pilotVeracityLabel(hoveredEntry.cand.veracity.scored_claim_count)})`
+                          : ""
+                      }`
                     : copy.veracityPendingShort}
                 </span>
+                {isPartialStanceCoverage(
+                  hoveredEntry.cand.codedStanceCount,
+                  hoveredEntry.cand.stanceItemsTotal,
+                ) && (
+                  <span className="font-serif italic text-[var(--ink-muted)]">
+                    {copy.partialCoverageCaveat(
+                      hoveredEntry.cand.codedStanceCount,
+                      hoveredEntry.cand.stanceItemsTotal,
+                    )}
+                  </span>
+                )}
               </div>
             </>
           ) : (

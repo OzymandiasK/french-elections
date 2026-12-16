@@ -4,6 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  formatPartialCoverageCaveat,
+  formatPilotVeracityLabel,
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import { computeHybridMatch, type LikertResponseMap } from "@/lib/math";
 import {
@@ -207,6 +213,14 @@ export function ComparatorView({
         .map((id) => candidateById.get(id))
         .filter((c): c is HydratedCandidate => Boolean(c)),
     [selectedIds, candidateById],
+  );
+
+  const partialCoverageCandidates = useMemo(
+    () =>
+      selectedCandidates.filter((cand) =>
+        isPartialStanceCoverage(cand.codedStanceCount, cand.stanceItemsTotal),
+      ),
+    [selectedCandidates],
   );
 
   const availablePresets = useMemo(() => {
@@ -419,76 +433,92 @@ export function ComparatorView({
           isThreeCol ? "md:grid-cols-3" : "md:grid-cols-2"
         }`}
       >
-        {selectedCandidates.map((cand, slotIdx) => (
-          <div
-            key={slotIdx}
-            className={`flex items-center gap-4 ${
-              slotIdx > 0
-                ? "border-t border-[var(--rule)] pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0"
-                : ""
-            }`}
-            onMouseEnter={() => setHighlightedId(cand.id)}
-            onMouseLeave={() => setHighlightedId(null)}
-          >
-            <CandidatePortrait
-              candidateName={cand.name}
-              maskedLetter={cand.maskedLetter}
-              portraitPlateUrl={cand.portraitPlateUrl}
-              blindSealUrl={cand.blindSealUrl}
-              ringColor={cand.ringColor}
-              size={58}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor={`comp-slot-${slotIdx}`}
-                  className="editorial-kicker"
-                >
-                  {t("slotLabel", { index: slotIdx + 1 })}
-                </label>
-                {slotIdx === 2 && (
-                  <button
-                    type="button"
-                    onClick={handleRemoveThird}
-                    className="text-[0.75rem] text-[var(--ink-faint)] underline-offset-2 hover:text-[var(--ink)] hover:underline"
+        {selectedCandidates.map((cand, slotIdx) => {
+          const isPartial = isPartialStanceCoverage(
+            cand.codedStanceCount,
+            cand.stanceItemsTotal,
+          );
+          return (
+            <div
+              key={slotIdx}
+              className={`flex items-center gap-4 ${
+                slotIdx > 0
+                  ? "border-t border-[var(--rule)] pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0"
+                  : ""
+              }`}
+              onMouseEnter={() => setHighlightedId(cand.id)}
+              onMouseLeave={() => setHighlightedId(null)}
+            >
+              <CandidatePortrait
+                candidateName={cand.name}
+                maskedLetter={cand.maskedLetter}
+                portraitPlateUrl={cand.portraitPlateUrl}
+                blindSealUrl={cand.blindSealUrl}
+                ringColor={cand.ringColor}
+                size={58}
+                dashedRing={isPartial}
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor={`comp-slot-${slotIdx}`}
+                    className="editorial-kicker"
                   >
-                    × {copy.compRemoveThird}
-                  </button>
+                    {t("slotLabel", { index: slotIdx + 1 })}
+                  </label>
+                  {slotIdx === 2 && (
+                    <button
+                      type="button"
+                      onClick={handleRemoveThird}
+                      className="text-[0.75rem] text-[var(--ink-faint)] underline-offset-2 hover:text-[var(--ink)] hover:underline"
+                    >
+                      × {copy.compRemoveThird}
+                    </button>
+                  )}
+                </div>
+                <select
+                  id={`comp-slot-${slotIdx}`}
+                  aria-label={copy.compSelectCandidateAria.replace(
+                    "{index}",
+                    String(slotIdx + 1),
+                  )}
+                  value={masked ? cand.maskedLetter : cand.id}
+                  onChange={(e) => handleSelectSlot(slotIdx, e.target.value)}
+                  className="mt-1 block w-full cursor-pointer border-b border-[var(--rule-axis)] bg-transparent pb-1 font-serif text-[1.14rem] font-normal text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                >
+                  {candidates.map((optionCand) => (
+                    <option
+                      key={masked ? optionCand.maskedLetter : optionCand.id}
+                      value={masked ? optionCand.maskedLetter : optionCand.id}
+                    >
+                      {labelOf(optionCand)}
+                    </option>
+                  ))}
+                </select>
+                {!masked && (
+                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[0.76rem] text-[var(--ink-faint)]">
+                    <span className="truncate">{cand.partyShort}</span>
+                    <Link
+                      href={`/candidats/${cand.id}`}
+                      className="editorial-link shrink-0"
+                    >
+                      {tHome("openDossier")} →
+                    </Link>
+                  </div>
+                )}
+                {isPartial && (
+                  <div className="tabular mt-1 font-serif text-[0.75rem] italic text-[var(--ink-muted)]">
+                    {formatPartialCoverageCaveat(
+                      cand.codedStanceCount,
+                      cand.stanceItemsTotal,
+                      locale,
+                    )}
+                  </div>
                 )}
               </div>
-              <select
-                id={`comp-slot-${slotIdx}`}
-                aria-label={copy.compSelectCandidateAria.replace(
-                  "{index}",
-                  String(slotIdx + 1),
-                )}
-                value={masked ? cand.maskedLetter : cand.id}
-                onChange={(e) => handleSelectSlot(slotIdx, e.target.value)}
-                className="mt-1 block w-full cursor-pointer border-b border-[var(--rule-axis)] bg-transparent pb-1 font-serif text-[1.14rem] font-normal text-[var(--ink)] outline-none focus:border-[var(--accent)]"
-              >
-                {candidates.map((optionCand) => (
-                  <option
-                    key={masked ? optionCand.maskedLetter : optionCand.id}
-                    value={masked ? optionCand.maskedLetter : optionCand.id}
-                  >
-                    {labelOf(optionCand)}
-                  </option>
-                ))}
-              </select>
-              {!masked && (
-                <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[0.76rem] text-[var(--ink-faint)]">
-                  <span className="truncate">{cand.partyShort}</span>
-                  <Link
-                    href={`/candidats/${cand.id}`}
-                    className="editorial-link shrink-0"
-                  >
-                    {tHome("openDossier")} →
-                  </Link>
-                </div>
-              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Pairwise L1 Agreement + Metrics Table + Mini 2D Compass Plot */}
@@ -502,6 +532,22 @@ export function ComparatorView({
             <p className="mb-4 mt-0 max-w-[66ch] text-[0.82rem] leading-[1.46] text-[var(--ink-muted)]">
               {copy.compAgreementSub}
             </p>
+
+            {/* Quiet Partial-Coverage Editorial Caveat (strictly Mode Masqué–safe via shortLabelOf) */}
+            {partialCoverageCandidates.length > 0 && (
+              <p className="tabular mb-4 mt-0 max-w-[68ch] border-l-2 border-[var(--ochre)] pl-3 font-serif text-[0.82rem] italic leading-[1.45] text-[var(--ink-muted)]">
+                <span className="font-medium not-italic text-[var(--ink)]">
+                  {copy.compPartialCoveragePrefix}{" "}
+                  {partialCoverageCandidates
+                    .map(
+                      (c) =>
+                        `${shortLabelOf(c)} (${c.codedStanceCount}/${c.stanceItemsTotal})`,
+                    )
+                    .join(" · ")}
+                </span>{" "}
+                — {copy.compPartialCoverageDetail}
+              </p>
+            )}
 
             {/* Pairwise Weighted Multi-Dimensional L1 Agreement Strip */}
             <div
@@ -685,6 +731,16 @@ export function ComparatorView({
                                       />
                                     );
                                   })}
+                                </div>
+                              )}
+                              {isPilotVeracitySample(
+                                cand.veracity.scored_claim_count,
+                              ) && (
+                                <div className="tabular mt-1 text-[0.69rem] italic text-[var(--ink-faint)]">
+                                  {formatPilotVeracityLabel(
+                                    cand.veracity.scored_claim_count,
+                                    locale,
+                                  )}
                                 </div>
                               )}
                             </div>

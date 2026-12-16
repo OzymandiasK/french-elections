@@ -43,7 +43,13 @@ export function EditorialColophon({
               {t("lawHeading")}
             </h3>
             <p className="mb-2.5 mt-0">{t("lawP1")}</p>
-            <p className="m-0">{t("lawP2")}</p>
+            <p className="mb-2.5 mt-0">{t("lawP2")}</p>
+            <Link
+              href="/mentions-legales"
+              className="editorial-link text-[0.8rem]"
+            >
+              {t("legalLink")}
+            </Link>
           </div>
 
           <div>

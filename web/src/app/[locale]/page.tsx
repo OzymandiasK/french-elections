@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { CompassStage } from "@/components/compass/CompassStage";
 import {
   ARCHIVED_COMPASS_IDS,
@@ -19,7 +20,13 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
-  return { title: t("homeTitle") };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "",
+    title: t("homeTitle"),
+    description: t("homeDescription"),
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function HomePage({

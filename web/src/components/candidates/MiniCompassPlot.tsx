@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import * as d3 from "d3";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
+import { isPartialStanceCoverage } from "@/lib/coverage";
 import type { HydratedCandidate } from "@/lib/data";
 import { resolveCollisions } from "@/lib/math";
 import { formatNumber } from "@/lib/typography";
@@ -125,6 +126,14 @@ export function MiniCompassPlot({
         (c) => c.coordinates !== null && !selectedIdSet.has(c.id),
       ),
     [allCandidates, selectedIdSet],
+  );
+
+  const hasSelectedPartialCoverage = useMemo(
+    () =>
+      selectedCandidates.some((c) =>
+        isPartialStanceCoverage(c.codedStanceCount, c.stanceItemsTotal),
+      ),
+    [selectedCandidates],
   );
 
   const ticks = [-0.5, 0.5];
@@ -277,6 +286,10 @@ export function MiniCompassPlot({
 
           const isHighlighted =
             highlightedId === null || highlightedId === cand.id;
+          const isPartial = isPartialStanceCoverage(
+            cand.codedStanceCount,
+            cand.stanceItemsTotal,
+          );
           const imgHref = masked ? cand.blindSealUrl : cand.portraitPlateUrl;
           const strokeColor = masked ? "var(--masked-ring)" : cand.ringColor;
           const shortLabel = masked
@@ -349,6 +362,19 @@ export function MiniCompassPlot({
                 stroke={strokeColor}
                 strokeWidth={2.2}
               />
+              {isPartial && (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={node.r + 3.8}
+                  fill="none"
+                  stroke={masked ? "var(--masked-ring)" : "var(--ochre)"}
+                  strokeWidth={1.35}
+                  strokeOpacity={0.85}
+                  strokeDasharray="3.2 2.6"
+                  data-partial-coverage="true"
+                />
+              )}
 
               <text
                 x={node.x}
@@ -370,6 +396,7 @@ export function MiniCompassPlot({
       </svg>
       <p className="mb-0 mt-1 text-[0.75rem] leading-[1.45] text-[var(--ink-faint)]">
         {copy.compMiniCompassNote}
+        {hasSelectedPartialCoverage ? ` ${copy.compMiniCompassPartialLegend}` : ""}
       </p>
     </div>
   );

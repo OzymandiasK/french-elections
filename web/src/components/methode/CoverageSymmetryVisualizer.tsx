@@ -480,8 +480,17 @@ export function CoverageSymmetryVisualizer({
             )}
             <p className="mb-0 mt-1 text-[0.79rem] text-[var(--ink-faint)]">
               {layer === "claims"
-                ? copy.symmetryClaimsCohortNote
-                : copy.symmetryActiveCohortNote}
+                ? copy.symmetryClaimsCohortNote(
+                    Math.max(
+                      0,
+                      activeCandidates.length -
+                        new Set(claims.map((c) => c.candidateId)).size,
+                    ),
+                  )
+                : copy.symmetryActiveCohortNote(
+                    activeCandidates.length,
+                    matrix.totalCells,
+                  )}
             </p>
           </div>
 

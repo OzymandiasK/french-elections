@@ -13,6 +13,7 @@ import {
   buildJsonExport,
   computeFilteredExport,
   formatApaEntry,
+  resolveExportArchiveLinks,
   triggerFileDownload,
   type ExportDatasetId,
   type ExporterCorpusSlice,
@@ -21,19 +22,33 @@ import {
 
 interface OpenDataExporterHubProps {
   corpus: ExporterCorpusSlice;
+  exportBaseUrl?: string;
 }
 
 /**
  * Centralized Filtered Open-Data & Academic Citation Exporter Hub.
  * All open-data downloads live exclusively here: 6 datasets × Domain / Candidate /
- * Evidence Tier filters × 4 instant client-side formats (JSON, CSV, BibTeX, APA 7th).
+ * Evidence Tier filters × 4 instant client-side formats (JSON, CSV, BibTeX, APA 7th),
+ * plus an optional versioned Parquet / SHA-256 open-data archive strip when
+ * `NEXT_PUBLIC_EXPORT_BASE_URL` is configured.
  */
-export function OpenDataExporterHub({ corpus }: OpenDataExporterHubProps) {
+export function OpenDataExporterHub({
+  corpus,
+  exportBaseUrl,
+}: OpenDataExporterHubProps) {
   const locale = useLocale() as AppLocale;
   const tDomains = useTranslations("domains");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
   const copy = getMethodeCopy(locale);
+
+  const archiveLinks = useMemo(
+    () =>
+      resolveExportArchiveLinks(
+        exportBaseUrl ?? process.env.NEXT_PUBLIC_EXPORT_BASE_URL,
+      ),
+    [exportBaseUrl],
+  );
 
   const [dataset, setDataset] = useState<ExportDatasetId>("calibration");
   const [domain, setDomain] = useState<PolicyDomain | "all">("all");
@@ -475,6 +490,58 @@ export function OpenDataExporterHub({ corpus }: OpenDataExporterHubProps) {
               ))}
             </ol>
           )}
+        </div>
+      )}
+
+      {/* Optional Versioned GCS Parquet + SHA-256 Archive Strip (Contract D) */}
+      {archiveLinks && (
+        <div
+          data-testid="gcs-open-data-archive-strip"
+          className="mt-6 border-t border-[var(--rule)] pt-5"
+        >
+          <div className="editorial-kicker">{copy.exporterArchiveKicker}</div>
+          <h3 className="mt-1 font-serif text-[1.08rem] font-normal leading-[1.25] text-[var(--ink)]">
+            {copy.exporterArchiveTitle}
+          </h3>
+          <p className="mb-0 mt-1.5 max-w-[70ch] text-[0.82rem] leading-[1.52] text-[var(--ink-muted)]">
+            {copy.exporterArchiveLead}
+          </p>
+
+          <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.exporterArchiveItems.map((item) => {
+              const href =
+                item.key === "manifest"
+                  ? archiveLinks.manifestUrl
+                  : item.key === "claimsParquet"
+                    ? archiveLinks.claimsParquetUrl
+                    : item.key === "pollsParquet"
+                      ? archiveLinks.pollsParquetUrl
+                      : archiveLinks.auditReportUrl;
+              return (
+                <a
+                  key={item.key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group border-l-2 border-[var(--rule-axis)] pl-3 py-1 transition-colors duration-150 hover:border-[var(--accent)]"
+                >
+                  <div className="font-mono text-[0.8rem] font-medium text-[var(--accent)] group-hover:underline">
+                    {item.filename} ↗
+                  </div>
+                  <div className="mt-0.5 text-[0.76rem] leading-[1.42] text-[var(--ink-muted)]">
+                    {item.description}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/45 px-3.5 py-2.5 text-[0.78rem] leading-[1.5] text-[var(--ink-muted)]">
+            <span className="editorial-kicker mr-2 text-[var(--ink)]">
+              {copy.exporterArchiveVerifyLabel}
+            </span>
+            <span>{copy.exporterArchiveVerifyBody}</span>
+          </div>
         </div>
       )}
     </section>

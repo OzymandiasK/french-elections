@@ -8,12 +8,15 @@ import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import {
   CORE_DOMAINS,
   type LikertValue,
+  type ParliamentaryConsistencyCheck,
+  type ParliamentaryVoteRecord,
   type PolicyDomain,
   type TopicBriefSeed,
 } from "@/lib/schemas";
 import {
   formatCoord,
   formatEditorialDate,
+  formatNumber,
   pickLocaleText,
 } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
@@ -26,6 +29,16 @@ import {
   stanceShortLabel,
   wikidataUrl,
 } from "./copy";
+import {
+  collectCheckCitations,
+  consistencyStatusColor,
+  formatAlignmentRatioLabel,
+  formatChamberLabel,
+  formatConsistencyStatusLabel,
+  formatVotePositionLabel,
+  getParliamentaryConsistencyCopy,
+  type ParliamentaryConsistencyCopy,
+} from "./parliamentary-copy";
 
 interface ParliamentaryRecordPanelProps {
   candidate: HydratedCandidate;
@@ -67,6 +80,102 @@ function StanceMicroTrack({ stance }: { stance: LikertValue | null }) {
   );
 }
 
+function VoteCitationGroup({
+  heading,
+  borderColor,
+  votes,
+  locale,
+  parlCopy,
+}: {
+  heading: string;
+  borderColor: string;
+  votes: readonly ParliamentaryVoteRecord[];
+  locale: AppLocale;
+  parlCopy: ParliamentaryConsistencyCopy;
+}) {
+  if (votes.length === 0) return null;
+  return (
+    <div
+      className="border-l-2 pl-3"
+      style={{ borderColor }}
+    >
+      <div
+        className="editorial-kicker text-[0.7rem]"
+        style={{ color: borderColor }}
+      >
+        {heading}
+      </div>
+      <ul className="m-0 mt-1.5 list-none space-y-2 p-0">
+        {votes.map((vote) => (
+          <li
+            key={vote.vote_id}
+            className="text-[0.78rem] leading-[1.45] text-[var(--ink)]"
+          >
+            <div className="font-serif text-[0.83rem] leading-[1.38] text-[var(--ink)]">
+              {vote.bill_title}
+            </div>
+            {vote.summary && (
+              <p className="mb-0 mt-0.5 text-[0.75rem] leading-[1.42] text-[var(--ink-muted)]">
+                {vote.summary}
+              </p>
+            )}
+            <div className="tabular mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[0.73rem] text-[var(--ink-muted)]">
+              <time dateTime={vote.vote_date}>
+                {formatEditorialDate(vote.vote_date, locale)}
+              </time>
+              <span aria-hidden="true" className="text-[var(--rule-strong)]">
+                ·
+              </span>
+              <span>
+                {formatChamberLabel(vote.chamber, locale)} (
+                {vote.legislature_or_term})
+              </span>
+              <span aria-hidden="true" className="text-[var(--rule-strong)]">
+                ·
+              </span>
+              <span className="font-medium text-[var(--ink)]">
+                {formatVotePositionLabel(vote.position, locale)}
+              </span>
+              {vote.group_or_party && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="text-[var(--rule-strong)]"
+                  >
+                    ·
+                  </span>
+                  <span>{vote.group_or_party}</span>
+                </>
+              )}
+            </div>
+            <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[0.73rem]">
+              <a
+                href={vote.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link"
+              >
+                {parlCopy.sourceScrutinLink} ({formatHostLabel(vote.source_url)}
+                ) ↗
+              </a>
+              {vote.archive_url && (
+                <a
+                  href={vote.archive_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link"
+                >
+                  {parlCopy.archiveSnapshotLink} ↗
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function ParliamentaryRecordPanel({
   candidate,
   coreItems,
@@ -76,11 +185,15 @@ export function ParliamentaryRecordPanel({
   const tDomains = useTranslations("domains");
   const { masked, setMasked } = useModeMasque();
   const copy = getCandidateCopy(locale);
+  const parlCopy = getParliamentaryConsistencyCopy(locale);
 
   const [activeTab, setActiveTab] = useState<"matrix" | "stances">("matrix");
   const [stanceDomainFilter, setStanceDomainFilter] = useState<
     PolicyDomain | "all"
   >("all");
+  const [expandedDomains, setExpandedDomains] = useState<
+    ReadonlySet<PolicyDomain>
+  >(() => new Set());
 
   const briefById = useMemo(
     () => new Map(topicBriefs.map((b) => [b.id, b])),
@@ -88,10 +201,43 @@ export function ParliamentaryRecordPanel({
   );
 
   const parl = candidate.parliamentary;
+  const consistency = candidate.parliamentaryConsistency;
+  const hasStructuredConsistency =
+    consistency !== null && consistency.checks.length > 0;
   const hasAn = Boolean(parl?.assemblee_nationale_id);
   const hasSenat = Boolean(parl?.senat_id);
   const hasEp = Boolean(parl?.european_parliament_mep_id);
   const hasAnyMandate = hasAn || hasSenat || hasEp;
+
+  const consistencyByDomain = useMemo(() => {
+    const map = new Map<PolicyDomain, ParliamentaryConsistencyCheck>();
+    for (const check of consistency?.checks ?? []) {
+      map.set(check.domain, check);
+    }
+    return map;
+  }, [consistency]);
+
+  const consistencyStatusCounts = useMemo(() => {
+    const counts = { aligned: 0, nuanced: 0, contradicted: 0 };
+    for (const check of consistency?.checks ?? []) {
+      if (check.status === "aligned") counts.aligned += 1;
+      else if (check.status === "nuanced") counts.nuanced += 1;
+      else if (check.status === "contradicted") counts.contradicted += 1;
+    }
+    return counts;
+  }, [consistency]);
+
+  function toggleDomainCitations(domain: PolicyDomain) {
+    setExpandedDomains((prev) => {
+      const next = new Set(prev);
+      if (next.has(domain)) {
+        next.delete(domain);
+      } else {
+        next.add(domain);
+      }
+      return next;
+    });
+  }
 
   const codedStances = useMemo(
     () =>
@@ -122,14 +268,23 @@ export function ParliamentaryRecordPanel({
         (c) => c.domain === domain && c.sourceType === "parliamentary_record",
       );
       const coords = candidate.coordinates?.domain_breakdowns[domain] ?? null;
-      return { domain, stances, statedClaims, parlClaims, coords };
+      const consistencyCheck = consistencyByDomain.get(domain) ?? null;
+      return {
+        domain,
+        stances,
+        statedClaims,
+        parlClaims,
+        coords,
+        consistencyCheck,
+      };
     }).filter(
       (row) =>
         row.stances.some((s) => s.position?.stance !== null) ||
         row.statedClaims.length > 0 ||
-        row.parlClaims.length > 0,
+        row.parlClaims.length > 0 ||
+        row.consistencyCheck !== null,
     );
-  }, [codedStances, candidate.claims, candidate.coordinates]);
+  }, [codedStances, candidate.claims, candidate.coordinates, consistencyByDomain]);
 
   const filteredStances = useMemo(() => {
     if (stanceDomainFilter === "all") return codedStances;
@@ -379,6 +534,58 @@ export function ParliamentaryRecordPanel({
             ) : null}
           </div>
 
+          {/* Structured Roll-Call Consistency Overview Strip (Contract B) */}
+          {hasStructuredConsistency && consistency && (
+            <div className="mt-6">
+              <div className="editorial-kicker mb-2.5">
+                {parlCopy.auditStripKicker}
+              </div>
+              {masked ? (
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/50 px-4 py-3 text-[0.83rem] italic text-[var(--ink-muted)]">
+                  <span>{parlCopy.maskedAuditStripNotice}</span>
+                  <button
+                    type="button"
+                    onClick={() => setMasked(false)}
+                    className="not-italic font-medium text-[var(--accent)] border-b border-[var(--ochre)] pb-[1px]"
+                  >
+                    {copy.unmaskQuickCta}
+                  </button>
+                </div>
+              ) : (
+                <dl className="m-0 grid grid-cols-1 gap-x-8 gap-y-3 border-y border-[var(--rule)] bg-[var(--paper-recessed)]/35 px-4 py-3.5 sm:grid-cols-3">
+                  <div>
+                    <dt className="editorial-kicker">
+                      {parlCopy.chambersAuditedLabel}
+                    </dt>
+                    <dd className="m-0 mt-1 text-[0.85rem] font-medium text-[var(--ink)]">
+                      {consistency.chambers_audited.length > 0
+                        ? consistency.chambers_audited
+                            .map((ch) => formatChamberLabel(ch, locale))
+                            .join(" · ")
+                        : "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="editorial-kicker">
+                      {parlCopy.votesIngestedLabel}
+                    </dt>
+                    <dd className="tabular m-0 mt-1 font-serif text-[1.15rem] leading-tight text-[var(--ink)]">
+                      {formatNumber(consistency.total_votes_ingested, locale, 0)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="editorial-kicker">
+                      {parlCopy.domainsAuditedLabel}
+                    </dt>
+                    <dd className="tabular m-0 mt-1 text-[0.83rem] text-[var(--ink-muted)]">
+                      {parlCopy.statusBreakdownSummary(consistencyStatusCounts)}
+                    </dd>
+                  </div>
+                </dl>
+              )}
+            </div>
+          )}
+
           {/* Structured Stated-vs-Record Matrix */}
           {domainRows.length > 0 && (
             <div className="mt-6">
@@ -390,73 +597,105 @@ export function ParliamentaryRecordPanel({
 
               <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
                 {domainRows.map(
-                  ({ domain, stances, statedClaims, parlClaims, coords }) => (
-                    <div
-                      key={domain}
-                      className="grid grid-cols-1 gap-4 py-4 md:grid-cols-[175px_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6"
-                    >
-                      {/* Domain */}
-                      <div>
-                        <div className="font-serif text-[0.98rem] font-medium text-[var(--ink)]">
-                          {tDomains(domain)}
-                        </div>
-                        {coords && (
-                          <div className="tabular mt-0.5 text-[0.75rem] text-[var(--ink-faint)]">
-                            X {formatCoord(coords.x, locale)} · Y{" "}
-                            {formatCoord(coords.y, locale)}
+                  ({
+                    domain,
+                    stances,
+                    statedClaims,
+                    parlClaims,
+                    coords,
+                    consistencyCheck,
+                  }) => {
+                    const hasStatedStances = stances.some(
+                      (s) => s.position?.stance !== null,
+                    );
+                    const ratioLabel = consistencyCheck
+                      ? formatAlignmentRatioLabel(
+                          consistencyCheck.aligned_vote_count,
+                          consistencyCheck.contradicted_vote_count,
+                          consistencyCheck.alignment_ratio,
+                          locale,
+                        )
+                      : null;
+                    const groupedCitations =
+                      consistencyCheck && !masked
+                        ? collectCheckCitations(consistencyCheck)
+                        : null;
+                    const isCitationsOpen =
+                      !masked && expandedDomains.has(domain);
+                    const localizedSummary = consistencyCheck
+                      ? (locale === "fr"
+                          ? consistencyCheck.summary_fr ||
+                            consistencyCheck.summary_en
+                          : consistencyCheck.summary_en ||
+                            consistencyCheck.summary_fr)
+                      : "";
+
+                    return (
+                      <div
+                        key={domain}
+                        className="grid grid-cols-1 gap-4 py-4 md:grid-cols-[175px_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6"
+                      >
+                        {/* Domain */}
+                        <div>
+                          <div className="font-serif text-[0.98rem] font-medium text-[var(--ink)]">
+                            {tDomains(domain)}
                           </div>
-                        )}
-                      </div>
-
-                      {/* Stated Position */}
-                      <div className="space-y-2.5">
-                        <div className="editorial-kicker md:hidden">
-                          {copy.parlMatrixColStated}
-                        </div>
-                        {stances
-                          .filter((s) => s.position?.stance !== null)
-                          .map(({ item, position }) => (
-                            <div key={item.id} className="text-[0.83rem]">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <StanceMicroTrack
-                                  stance={position?.stance ?? null}
-                                />
-                                <span className="font-medium text-[var(--ink)]">
-                                  {stanceShortLabel(
-                                    position?.stance ?? null,
-                                    locale,
-                                  )}
-                                </span>
-                              </div>
-                              <p className="mb-0 mt-1 text-[0.8rem] leading-[1.46] text-[var(--ink-muted)]">
-                                {!masked && position?.rationale
-                                  ? pickLocaleText(position.rationale, locale)
-                                  : pickLocaleText(item.statement, locale)}
-                              </p>
-                              {!masked &&
-                                position &&
-                                position.source_urls.length > 0 && (
-                                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[0.74rem]">
-                                    {position.source_urls
-                                      .slice(0, 2)
-                                      .map((url) => (
-                                        <a
-                                          key={url}
-                                          href={url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="editorial-link"
-                                        >
-                                          {formatHostLabel(url)} ↗
-                                        </a>
-                                      ))}
-                                  </div>
-                                )}
+                          {coords && (
+                            <div className="tabular mt-0.5 text-[0.75rem] text-[var(--ink-faint)]">
+                              X {formatCoord(coords.x, locale)} · Y{" "}
+                              {formatCoord(coords.y, locale)}
                             </div>
-                          ))}
+                          )}
+                        </div>
 
-                        {statedClaims.length > 0 &&
-                          stances.every((s) => s.position?.stance === null) && (
+                        {/* Stated Position */}
+                        <div className="space-y-2.5">
+                          <div className="editorial-kicker md:hidden">
+                            {copy.parlMatrixColStated}
+                          </div>
+                          {stances
+                            .filter((s) => s.position?.stance !== null)
+                            .map(({ item, position }) => (
+                              <div key={item.id} className="text-[0.83rem]">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <StanceMicroTrack
+                                    stance={position?.stance ?? null}
+                                  />
+                                  <span className="font-medium text-[var(--ink)]">
+                                    {stanceShortLabel(
+                                      position?.stance ?? null,
+                                      locale,
+                                    )}
+                                  </span>
+                                </div>
+                                <p className="mb-0 mt-1 text-[0.8rem] leading-[1.46] text-[var(--ink-muted)]">
+                                  {!masked && position?.rationale
+                                    ? pickLocaleText(position.rationale, locale)
+                                    : pickLocaleText(item.statement, locale)}
+                                </p>
+                                {!masked &&
+                                  position &&
+                                  position.source_urls.length > 0 && (
+                                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[0.74rem]">
+                                      {position.source_urls
+                                        .slice(0, 2)
+                                        .map((url) => (
+                                          <a
+                                            key={url}
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="editorial-link"
+                                          >
+                                            {formatHostLabel(url)} ↗
+                                          </a>
+                                        ))}
+                                    </div>
+                                  )}
+                              </div>
+                            ))}
+
+                          {statedClaims.length > 0 && !hasStatedStances && (
                             <div className="text-[0.82rem] text-[var(--ink-muted)]">
                               {pickLocaleText(
                                 statedClaims[0]!.neutralProposition,
@@ -464,106 +703,306 @@ export function ParliamentaryRecordPanel({
                               )}
                             </div>
                           )}
-                      </div>
 
-                      {/* Parliamentary / EU Voting Record */}
-                      <div className="border-t border-[var(--rule)] pt-3 text-[0.82rem] md:border-l md:border-t-0 md:pl-5 md:pt-0">
-                        <div className="editorial-kicker mb-1.5 md:hidden">
-                          {copy.parlMatrixColRecord}
-                        </div>
-                        {parlClaims.length > 0 ? (
-                          <div className="space-y-2.5">
-                            {parlClaims.map((cl) => (
-                              <div
-                                key={cl.id}
-                                className="border-l-2 border-[var(--accent)] pl-3"
-                              >
-                                <div className="flex flex-wrap items-baseline justify-between gap-2 text-[0.72rem] text-[var(--ink-faint)]">
-                                  <span className="editorial-kicker text-[var(--accent)]">
-                                    {copy.parlRecordClaimTag}
+                          {!hasStatedStances &&
+                            statedClaims.length === 0 &&
+                            consistencyCheck && (
+                              <p className="m-0 text-[0.82rem] leading-[1.46] text-[var(--ink-muted)]">
+                                {masked ? (
+                                  <span className="italic text-[var(--ink-faint)]">
+                                    {parlCopy.maskedStatedSummaryPlaceholder}
                                   </span>
-                                  <time dateTime={cl.statementDate}>
-                                    {formatEditorialDate(
-                                      cl.statementDate,
+                                ) : (
+                                  consistencyCheck.stated_stance_summary
+                                )}
+                              </p>
+                            )}
+                        </div>
+
+                        {/* Parliamentary / EU Voting Record */}
+                        <div className="border-t border-[var(--rule)] pt-3 text-[0.82rem] md:border-l md:border-t-0 md:pl-5 md:pt-0">
+                          <div className="editorial-kicker mb-1.5 md:hidden">
+                            {copy.parlMatrixColRecord}
+                          </div>
+
+                          {consistencyCheck ? (
+                            <div className="space-y-3">
+                              <div
+                                className="border-l-2 pl-3"
+                                style={{
+                                  borderColor: consistencyStatusColor(
+                                    consistencyCheck.status,
+                                  ),
+                                }}
+                              >
+                                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                                  <span
+                                    className="inline-flex items-center gap-1.5 font-sans text-[0.74rem] font-semibold uppercase tracking-[0.07em]"
+                                    style={{
+                                      color: consistencyStatusColor(
+                                        consistencyCheck.status,
+                                      ),
+                                    }}
+                                  >
+                                    <span
+                                      className="inline-block h-2 w-2"
+                                      style={{
+                                        backgroundColor:
+                                          consistencyStatusColor(
+                                            consistencyCheck.status,
+                                          ),
+                                      }}
+                                      aria-hidden="true"
+                                    />
+                                    {formatConsistencyStatusLabel(
+                                      consistencyCheck.status,
                                       locale,
                                     )}
-                                  </time>
+                                  </span>
+
+                                  {ratioLabel ? (
+                                    <span className="tabular font-sans text-[0.76rem] font-medium text-[var(--ink)]">
+                                      {ratioLabel}
+                                    </span>
+                                  ) : consistencyCheck.matched_vote_count >
+                                    0 ? (
+                                    <span className="tabular font-sans text-[0.75rem] text-[var(--ink-muted)]">
+                                      {parlCopy.matchedVotesOnlyLabel(
+                                        consistencyCheck.matched_vote_count,
+                                      )}
+                                    </span>
+                                  ) : null}
                                 </div>
-                                <p className="mb-0 mt-1 leading-[1.46] text-[var(--ink)]">
-                                  {pickLocaleText(
-                                    cl.neutralProposition,
-                                    locale,
-                                  )}
-                                </p>
-                                {!masked && (
-                                  <a
-                                    href={cl.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="editorial-link mt-1 inline-block text-[0.75rem]"
-                                  >
-                                    {formatHostLabel(cl.sourceUrl)} ↗
-                                  </a>
+
+                                {consistencyCheck.abstain_or_absent_count >
+                                  0 && (
+                                  <div className="tabular mt-0.5 text-[0.73rem] text-[var(--ink-faint)]">
+                                    {parlCopy.abstainCountLabel(
+                                      consistencyCheck.abstain_or_absent_count,
+                                    )}
+                                  </div>
+                                )}
+
+                                {masked ? (
+                                  <p className="mb-0 mt-1.5 text-[0.77rem] italic leading-[1.46] text-[var(--ink-faint)]">
+                                    {parlCopy.maskedDomainCheckNotice}
+                                  </p>
+                                ) : (
+                                  <>
+                                    {localizedSummary && (
+                                      <p className="mb-0 mt-1.5 leading-[1.48] text-[var(--ink)]">
+                                        {localizedSummary}
+                                      </p>
+                                    )}
+
+                                    {groupedCitations &&
+                                      groupedCitations.total > 0 && (
+                                        <div className="mt-2">
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              toggleDomainCitations(domain)
+                                            }
+                                            aria-expanded={isCitationsOpen}
+                                            className="editorial-link text-[0.76rem]"
+                                          >
+                                            {isCitationsOpen
+                                              ? parlCopy.collapseCitationsCta
+                                              : parlCopy.expandCitationsCta(
+                                                  groupedCitations.total,
+                                                )}
+                                          </button>
+
+                                          {isCitationsOpen && (
+                                            <div className="mt-2.5 space-y-3 border-t border-[var(--rule)] pt-2.5">
+                                              <VoteCitationGroup
+                                                heading={parlCopy.groupDiscrepancyHeading(
+                                                  groupedCitations.discrepancies
+                                                    .length,
+                                                )}
+                                                borderColor="var(--spectrum-far-left)"
+                                                votes={
+                                                  groupedCitations.discrepancies
+                                                }
+                                                locale={locale}
+                                                parlCopy={parlCopy}
+                                              />
+                                              <VoteCitationGroup
+                                                heading={parlCopy.groupSupportingHeading(
+                                                  groupedCitations.supporting
+                                                    .length,
+                                                )}
+                                                borderColor="var(--accent)"
+                                                votes={
+                                                  groupedCitations.supporting
+                                                }
+                                                locale={locale}
+                                                parlCopy={parlCopy}
+                                              />
+                                              <VoteCitationGroup
+                                                heading={parlCopy.groupAbstainHeading(
+                                                  groupedCitations.abstains
+                                                    .length,
+                                                )}
+                                                borderColor="var(--ochre)"
+                                                votes={
+                                                  groupedCitations.abstains
+                                                }
+                                                locale={locale}
+                                                parlCopy={parlCopy}
+                                              />
+                                              <VoteCitationGroup
+                                                heading={parlCopy.groupNeutralHeading(
+                                                  groupedCitations.neutral
+                                                    .length,
+                                                )}
+                                                borderColor="var(--rule-axis)"
+                                                votes={groupedCitations.neutral}
+                                                locale={locale}
+                                                parlCopy={parlCopy}
+                                              />
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+                                  </>
                                 )}
                               </div>
-                            ))}
-                          </div>
-                        ) : hasAnyMandate ? (
-                          <div className="text-[var(--ink-muted)]">
-                            <p className="m-0 leading-[1.48]">
-                              {copy.parlRecordLinkedChambers}
-                            </p>
-                            {!masked && parl && (
-                              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.75rem]">
-                                <span className="text-[var(--ink-faint)]">
-                                  {copy.parlRecordCheckLinks}
-                                  {locale === "fr" ? "\u202F: " : ": "}
-                                </span>
-                                {parl.assemblee_nationale_url &&
-                                  parl.assemblee_nationale_id && (
+
+                              {parlClaims.length > 0 && (
+                                <div className="space-y-2.5 border-t border-[var(--rule)] pt-2.5">
+                                  {parlClaims.map((cl) => (
+                                    <div
+                                      key={cl.id}
+                                      className="border-l-2 border-[var(--accent)] pl-3"
+                                    >
+                                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-[0.72rem] text-[var(--ink-faint)]">
+                                        <span className="editorial-kicker text-[var(--accent)]">
+                                          {copy.parlRecordClaimTag}
+                                        </span>
+                                        <time dateTime={cl.statementDate}>
+                                          {formatEditorialDate(
+                                            cl.statementDate,
+                                            locale,
+                                          )}
+                                        </time>
+                                      </div>
+                                      <p className="mb-0 mt-1 leading-[1.46] text-[var(--ink)]">
+                                        {pickLocaleText(
+                                          cl.neutralProposition,
+                                          locale,
+                                        )}
+                                      </p>
+                                      {!masked && (
+                                        <a
+                                          href={cl.sourceUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="editorial-link mt-1 inline-block text-[0.75rem]"
+                                        >
+                                          {formatHostLabel(cl.sourceUrl)} ↗
+                                        </a>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ) : parlClaims.length > 0 ? (
+                            <div className="space-y-2.5">
+                              {parlClaims.map((cl) => (
+                                <div
+                                  key={cl.id}
+                                  className="border-l-2 border-[var(--accent)] pl-3"
+                                >
+                                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-[0.72rem] text-[var(--ink-faint)]">
+                                    <span className="editorial-kicker text-[var(--accent)]">
+                                      {copy.parlRecordClaimTag}
+                                    </span>
+                                    <time dateTime={cl.statementDate}>
+                                      {formatEditorialDate(
+                                        cl.statementDate,
+                                        locale,
+                                      )}
+                                    </time>
+                                  </div>
+                                  <p className="mb-0 mt-1 leading-[1.46] text-[var(--ink)]">
+                                    {pickLocaleText(
+                                      cl.neutralProposition,
+                                      locale,
+                                    )}
+                                  </p>
+                                  {!masked && (
                                     <a
-                                      href={parl.assemblee_nationale_url}
+                                      href={cl.sourceUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="editorial-link mt-1 inline-block text-[0.75rem]"
+                                    >
+                                      {formatHostLabel(cl.sourceUrl)} ↗
+                                    </a>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ) : hasAnyMandate ? (
+                            <div className="text-[var(--ink-muted)]">
+                              <p className="m-0 leading-[1.48]">
+                                {copy.parlRecordLinkedChambers}
+                              </p>
+                              {!masked && parl && (
+                                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.75rem]">
+                                  <span className="text-[var(--ink-faint)]">
+                                    {copy.parlRecordCheckLinks}
+                                    {locale === "fr" ? "\u202F: " : ": "}
+                                  </span>
+                                  {parl.assemblee_nationale_url &&
+                                    parl.assemblee_nationale_id && (
+                                      <a
+                                        href={parl.assemblee_nationale_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="editorial-link tabular"
+                                      >
+                                        AN ({parl.assemblee_nationale_id}) ↗
+                                      </a>
+                                    )}
+                                  {parl.senat_id && (
+                                    <a
+                                      href={senatProfileUrl(parl.senat_id)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="editorial-link"
+                                    >
+                                      Sénat ↗
+                                    </a>
+                                  )}
+                                  {parl.european_parliament_mep_id && (
+                                    <a
+                                      href={europarlProfileUrl(
+                                        parl.european_parliament_mep_id,
+                                        locale,
+                                      )}
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       className="editorial-link tabular"
                                     >
-                                      AN ({parl.assemblee_nationale_id}) ↗
+                                      PE (MEP {parl.european_parliament_mep_id})
+                                      ↗
                                     </a>
                                   )}
-                                {parl.senat_id && (
-                                  <a
-                                    href={senatProfileUrl(parl.senat_id)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="editorial-link"
-                                  >
-                                    Sénat ↗
-                                  </a>
-                                )}
-                                {parl.european_parliament_mep_id && (
-                                  <a
-                                    href={europarlProfileUrl(
-                                      parl.european_parliament_mep_id,
-                                      locale,
-                                    )}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="editorial-link tabular"
-                                  >
-                                    PE (MEP {parl.european_parliament_mep_id}) ↗
-                                  </a>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        ) : (
-                          <p className="m-0 italic text-[var(--ink-faint)]">
-                            {copy.parlRecordNoMandateCell}
-                          </p>
-                        )}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="m-0 italic text-[var(--ink-faint)]">
+                              {copy.parlRecordNoMandateCell}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ),
+                    );
+                  },
                 )}
               </div>
             </div>

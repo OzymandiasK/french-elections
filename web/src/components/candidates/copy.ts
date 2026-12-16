@@ -291,8 +291,11 @@ export const CANDIDATE_COPY = {
     chesDeltaLabel: "Écart euclidien",
     chesUnavailable: "Aucun repère partisan direct dans la vague CHES 2024.",
     chesMaskedNote: "Référence partisane CHES voilée en Mode Masqué.",
+    partialCoverageDossierDetail:
+      "la position sur la boussole repose sur un nombre limité de prises de position publiques vérifiées et pourra évoluer à mesure que le programme se précise.",
     veracityScoredCount: "affirmations évaluées",
     veracityNormativeExcluded: "valeurs normatives hors score",
+    veracityPilotNote: "score indicatif sous le seuil de 8 affirmations évaluées.",
     veracityPendingDetail:
       "Aucune note n’est affichée avant la fin de l’arbitrage croisé indépendant à l’aveugle.",
     veracityExtractedSingular: "affirmation primaire extraite",
@@ -458,6 +461,11 @@ export const CANDIDATE_COPY = {
     compMiniCompassTitle: "Positionnement relatif sur la boussole 2027",
     compMiniCompassNote:
       "Les points pâles situent les autres candidatures actives qualifiées pour conserver le contexte d’ensemble.",
+    compMiniCompassPartialLegend:
+      "Anneau externe pointillé\u202F: couverture partielle (< 50\u202F% des positions documentées).",
+    compPartialCoveragePrefix: "Couverture partielle\u202F:",
+    compPartialCoverageDetail:
+      "l’accord pondéré L1 et la distance 2D ne portent que sur les propositions documentées en commun.",
     compMiniCompassAria:
       "Mini-boussole bidimensionnelle comparant les candidats sélectionnés",
     compTableParliament: "Mandats parlementaires",
@@ -504,8 +512,11 @@ export const CANDIDATE_COPY = {
     chesDeltaLabel: "Euclidean delta",
     chesUnavailable: "No direct party match in the CHES 2024 wave.",
     chesMaskedNote: "Party-level CHES benchmark veiled in Masked Mode.",
+    partialCoverageDossierDetail:
+      "compass placement rests on a limited set of verified public stances and may shift as fuller manifesto positions are documented.",
     veracityScoredCount: "evaluated claims",
     veracityNormativeExcluded: "normative values excluded",
+    veracityPilotNote: "indicative score below the 8-claim reliability threshold.",
     veracityPendingDetail:
       "No score displays prior to independent blinded cross-model reconciliation.",
     veracityExtractedSingular: "primary claim extracted",
@@ -670,6 +681,11 @@ export const CANDIDATE_COPY = {
     compMiniCompassTitle: "Relative placement on the 2027 compass",
     compMiniCompassNote:
       "Faint background markers preserve the full field of active qualifying contenders.",
+    compMiniCompassPartialLegend:
+      "Dashed outer ring: partial coverage (< 50% of documented positions).",
+    compPartialCoveragePrefix: "Partial coverage:",
+    compPartialCoverageDetail:
+      "weighted L1 agreement and 2D compass distance reflect only propositions documented in common.",
     compMiniCompassAria:
       "Miniature two-dimensional political compass comparing selected contenders",
     compTableParliament: "Parliamentary record",

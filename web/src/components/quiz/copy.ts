@@ -78,6 +78,8 @@ export interface QuizCopy {
   matchesColVeracity: string;
   matchesColPolling: string;
   veracityPendingShort: string;
+  pilotVeracityLabel: (count: number) => string;
+  partialCoverageCaveat: (coded: number, total: number) => string;
   drawerToggleOpen: string;
   drawerToggleClose: string;
   drawerSummary: (agree: number, partial: number, disagree: number) => string;
@@ -224,6 +226,10 @@ const FR_COPY: QuizCopy = {
   matchesColVeracity: "Véracité",
   matchesColPolling: "Sondages",
   veracityPendingShort: "Audit en cours",
+  pilotVeracityLabel: (count) =>
+    `Échantillon pilote · N${NNBSP}=${NNBSP}${count}`,
+  partialCoverageCaveat: (coded, total) =>
+    `Couverture partielle (${coded}/${total} propositions documentées)`,
   drawerToggleOpen: "Où vous convergez / divergez",
   drawerToggleClose: "Refermer le détail",
   drawerSummary: (agree, partial, disagree) =>
@@ -394,6 +400,9 @@ const EN_COPY: QuizCopy = {
   matchesColVeracity: "Veracity",
   matchesColPolling: "Polling",
   veracityPendingShort: "Audit pending",
+  pilotVeracityLabel: (count) => `Pilot sample · N = ${count}`,
+  partialCoverageCaveat: (coded, total) =>
+    `Partial coverage (${coded}/${total} documented positions)`,
   drawerToggleOpen: "Where you agree / disagree",
   drawerToggleClose: "Hide item breakdown",
   drawerSummary: (agree, partial, disagree) =>

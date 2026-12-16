@@ -3,6 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  formatPartialCoverageCaveat,
+  formatPilotVeracityLabel,
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import {
   CORE_DOMAINS,
@@ -153,6 +159,13 @@ export function CandidateDossierView({
   );
 
   const activeColor = masked ? "var(--masked-ring)" : candidate.ringColor;
+  const partialCoverage = isPartialStanceCoverage(
+    candidate.codedStanceCount,
+    candidate.stanceItemsTotal,
+  );
+  const pilotVeracity = isPilotVeracitySample(
+    candidate.veracity.scored_claim_count,
+  );
 
   return (
     <article>
@@ -208,7 +221,7 @@ export function CandidateDossierView({
             blindSealUrl={candidate.blindSealUrl}
             ringColor={candidate.ringColor}
             size={92}
-            dashedRing={candidate.status !== "active"}
+            dashedRing={candidate.status !== "active" || partialCoverage}
           />
           <div className="min-w-0 flex-1">
             <h1 className="enquete-h1">{displayName}</h1>
@@ -251,6 +264,21 @@ export function CandidateDossierView({
             )}
           </div>
         </div>
+
+        {/* Quiet Editorial Partial-Coverage Caveat (< 50% documented stances, Mode Masqué–safe) */}
+        {partialCoverage && (
+          <p className="tabular mb-0 mt-4 max-w-[74ch] border-l-2 border-[var(--ochre)] pl-3 font-serif text-[0.88rem] italic leading-[1.46] text-[var(--ink-muted)]">
+            <span className="font-medium not-italic text-[var(--ink)]">
+              {formatPartialCoverageCaveat(
+                candidate.codedStanceCount,
+                candidate.stanceItemsTotal,
+                locale,
+              )}
+            </span>
+            {locale === "fr" ? "\u202F: " : ": "}
+            {copy.partialCoverageDossierDetail}
+          </p>
+        )}
 
         {/* Quiet 5-Module Broadsheet Anchor Strip */}
         <nav
@@ -326,6 +354,15 @@ export function CandidateDossierView({
                 X {formatCoord(candidate.coordinates.x, locale)} · Y{" "}
                 {formatCoord(candidate.coordinates.y, locale)}
               </div>
+              {partialCoverage && (
+                <p className="tabular mb-0 mt-1 font-serif text-[0.78rem] italic text-[var(--ink-muted)]">
+                  {formatPartialCoverageCaveat(
+                    candidate.codedStanceCount,
+                    candidate.stanceItemsTotal,
+                    locale,
+                  )}
+                </p>
+              )}
 
               <CoordinateMeter
                 label={copy.axisXShort}
@@ -431,6 +468,17 @@ export function CandidateDossierView({
                   ? ` · ${candidate.veracity.normative_claim_count} ${copy.veracityNormativeExcluded}`
                   : ""}
               </p>
+              {pilotVeracity && (
+                <p className="tabular mb-0 mt-2 border-l-[1.5px] border-[var(--ochre)] pl-2.5 text-[0.75rem] leading-[1.42] text-[var(--ink-faint)]">
+                  <span className="font-medium text-[var(--ink-muted)]">
+                    {formatPilotVeracityLabel(
+                      candidate.veracity.scored_claim_count,
+                      locale,
+                    )}
+                  </span>{" "}
+                  — {copy.veracityPilotNote}
+                </p>
+              )}
 
               {/* 2D Consensus Strength Stacked Hairline Bar */}
               {totalConsensusCounts > 0 && (

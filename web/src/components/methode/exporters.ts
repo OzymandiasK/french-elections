@@ -54,7 +54,36 @@ export interface FilteredExportResult {
   tierBreakdown: Record<EvidenceTier, number>;
 }
 
-const SCHEMA_VERSION = "0.1.0";
+export interface ExportArchiveBundleLinks {
+  baseUrl: string;
+  manifestUrl: string;
+  claimsParquetUrl: string;
+  pollsParquetUrl: string;
+  auditReportUrl: string;
+}
+
+/**
+ * Resolve versioned open-data archive URLs from `NEXT_PUBLIC_EXPORT_BASE_URL`
+ * (Contract D). Strips trailing slashes and returns `null` when unset, blank,
+ * or not an HTTP(S) base URL so UI callers never emit broken links.
+ */
+export function resolveExportArchiveLinks(
+  rawBaseUrl: string | undefined,
+): ExportArchiveBundleLinks | null {
+  const trimmed = rawBaseUrl?.trim();
+  if (!trimmed) return null;
+  const baseUrl = trimmed.replace(/\/+$/, "");
+  if (!/^https?:\/\/[^/\s]+/i.test(baseUrl)) return null;
+  return {
+    baseUrl,
+    manifestUrl: `${baseUrl}/latest/manifest.json`,
+    claimsParquetUrl: `${baseUrl}/latest/claims.parquet`,
+    pollsParquetUrl: `${baseUrl}/latest/polls.parquet`,
+    auditReportUrl: `${baseUrl}/latest/audit_report.json`,
+  };
+}
+
+const SCHEMA_VERSION = "0.2.0";
 const PROJECT_NAME = "France 2027 — Bas les masques";
 const PROJECT_SLUG = "french-elections";
 const NNBSP = "\u202F";
@@ -1093,12 +1122,14 @@ export function buildCsvExport(
       c.id,
       c.domain,
       c.claim_type,
-      c.expected_support_min,
-      c.expected_support_max,
-      c.expected_support_tier,
+      c.expected_support_min ?? "",
+      c.expected_support_max ?? "",
+      c.expected_support_tier ?? "",
       c.expected_consensus_strength,
       c.citations.length,
-      Math.min(...c.citations.map((cit) => cit.tier)),
+      c.citations.length > 0
+        ? Math.min(...c.citations.map((cit) => cit.tier))
+        : "",
       c.neutral_proposition.fr,
       c.neutral_proposition.en,
       c.counterfactual_left_frame_fr,

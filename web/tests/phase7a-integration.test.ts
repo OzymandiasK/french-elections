@@ -1,0 +1,431 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { getCorpusData } from "@/lib/data";
+import {
+  computeCoordinates,
+  computeItemStanceVariance,
+  rankCandidateMatches,
+  selectNextDeepenItem,
+  type LikertResponseMap,
+} from "@/lib/math";
+import {
+  CORE_DOMAINS,
+  CandidateStancesSeedFileSchema,
+  ParliamentaryConsistencyFileSchema,
+  QuizItemSchema,
+  type LikertValue,
+} from "@/lib/schemas";
+import { collectCheckCitations } from "@/components/candidates/parliamentary-copy";
+
+// ---------------------------------------------------------------------------
+// Schema Contracts — CandidateStancesSeedFileSchema vs QuizItemSchema
+// ---------------------------------------------------------------------------
+
+describe("Phase 7A — Quiz tier schema contracts", () => {
+  const baseSeedEnvelope = {
+    schema_version: "0.2.0",
+    as_of_date: "2026-12-16",
+    ches_reference_coords: {},
+    stances_by_quiz_item: {},
+  };
+
+  it("accepts all_40, core_15, and deepen_pool on CandidateStancesSeedFileSchema", () => {
+    for (const tier of ["all_40", "core_15", "deepen_pool"] as const) {
+      const parsed = CandidateStancesSeedFileSchema.safeParse({
+        ...baseSeedEnvelope,
+        quiz_tier: tier,
+      });
+      assert.equal(parsed.success, true, `Expected quiz_tier="${tier}" to pass`);
+    }
+
+    const invalid = CandidateStancesSeedFileSchema.safeParse({
+      ...baseSeedEnvelope,
+      quiz_tier: "custom_tier",
+    });
+    assert.equal(invalid.success, false);
+  });
+
+  it("keeps QuizItemSchema.tier strictly restricted to core_15 | deepen_pool", () => {
+    const baseItem = {
+      id: "q-test-01",
+      domain: "economy_tax",
+      statement: { fr: "Proposition test.", en: "Test proposition." },
+      axis_weights: { x: 1, y: 0 },
+      polarity: 1 as const,
+      candidate_positions: [],
+    };
+
+    assert.equal(
+      QuizItemSchema.safeParse({ ...baseItem, tier: "core_15" }).success,
+      true,
+    );
+    assert.equal(
+      QuizItemSchema.safeParse({ ...baseItem, tier: "deepen_pool" }).success,
+      true,
+    );
+    assert.equal(
+      QuizItemSchema.safeParse({ ...baseItem, tier: "all_40" }).success,
+      false,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// S2 Merged 40/40 Quiz Stances & Live Deepen Precision L1 Updates
+// ---------------------------------------------------------------------------
+
+describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (418 non-null, 62 null)", () => {
+    const seedPath = path.resolve(
+      process.cwd(),
+      "..",
+      "data",
+      "seeds",
+      "candidate_stances_seed.json",
+    );
+    const raw: unknown = JSON.parse(fs.readFileSync(seedPath, "utf-8"));
+    const parsed = CandidateStancesSeedFileSchema.safeParse(raw);
+    assert.equal(
+      parsed.success,
+      true,
+      parsed.success ? undefined : parsed.error.message,
+    );
+    if (!parsed.success) return;
+
+    assert.equal(parsed.data.quiz_tier, "all_40");
+    assert.equal(Object.keys(parsed.data.stances_by_quiz_item).length, 40);
+
+    const corpus = getCorpusData();
+    assert.equal(corpus.quizItems.length, 40);
+    const coreItems = corpus.quizItems.filter((q) => q.tier === "core_15");
+    const deepenItems = corpus.quizItems.filter((q) => q.tier === "deepen_pool");
+    assert.equal(coreItems.length, 15);
+    assert.equal(deepenItems.length, 25);
+
+    const activeIds = new Set(corpus.compassCandidates.map((c) => c.id));
+    assert.equal(activeIds.size, 12);
+
+    let totalSlots = 0;
+    let nonNullSlots = 0;
+    let nullSlots = 0;
+    for (const item of corpus.quizItems) {
+      assert.equal(
+        item.candidate_positions.length,
+        12,
+        `Expected 12 declared candidates on ${item.id}`,
+      );
+      for (const pos of item.candidate_positions) {
+        assert.equal(
+          activeIds.has(pos.candidate_id),
+          true,
+          `Unexpected candidate_id "${pos.candidate_id}" on ${item.id}`,
+        );
+        totalSlots += 1;
+        if (pos.stance === null) nullSlots += 1;
+        else nonNullSlots += 1;
+      }
+    }
+
+    assert.equal(totalSlots, 480);
+    assert.equal(nonNullSlots, 418);
+    assert.equal(nullSlots, 62);
+  });
+
+  it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {
+    const corpus = getCorpusData();
+    const activeIds = corpus.compassCandidates.map((c) => c.id);
+    const answered = new Set<string>(
+      corpus.quizItems.filter((q) => q.tier === "core_15").map((q) => q.id),
+    );
+
+    const selectedOrder: Array<{ id: string; variance: number }> = [];
+    for (let step = 0; step < 25; step += 1) {
+      const nextItem = selectNextDeepenItem(answered, corpus.quizItems, activeIds);
+      assert.ok(nextItem, `Expected deepen item at step ${step + 1}`);
+      assert.equal(nextItem.tier, "deepen_pool");
+      assert.equal(answered.has(nextItem.id), false);
+
+      const variance = computeItemStanceVariance(nextItem, activeIds);
+      assert.ok(
+        variance >= 0.15,
+        `Expected variance >= 0.15 for ${nextItem.id}, got ${variance}`,
+      );
+      selectedOrder.push({ id: nextItem.id, variance });
+      answered.add(nextItem.id);
+    }
+
+    // All 25 deepen items exhausted cleanly
+    assert.equal(
+      selectNextDeepenItem(answered, corpus.quizItems, activeIds),
+      null,
+    );
+    assert.equal(selectedOrder.length, 25);
+
+    // Strictly non-increasing variance order across adaptive sequence
+    for (let i = 1; i < selectedOrder.length; i += 1) {
+      const prev = selectedOrder[i - 1]!;
+      const curr = selectedOrder[i]!;
+      assert.ok(
+        prev.variance + 1e-12 >= curr.variance,
+        `Expected non-increasing variance: ${prev.id} (${prev.variance}) >= ${curr.id} (${curr.variance})`,
+      );
+    }
+  });
+
+  it("dynamically updates BOTH user (X, Y) coordinates and candidate L1 alignment % / rankings during Deepen Precision", () => {
+    const corpus = getCorpusData();
+    const activeIds = corpus.compassCandidates.map((c) => c.id);
+    const coreItems = corpus.quizItems.filter((q) => q.tier === "core_15");
+
+    // 1. Complete Core-15 with balanced baseline responses
+    const responses: LikertResponseMap = {};
+    const visited = new Set<string>();
+    const baselinePattern: readonly LikertValue[] = [0.5, -0.5, 0, 0.5, -0.5];
+    coreItems.forEach((item, idx) => {
+      responses[item.id] = baselinePattern[idx % baselinePattern.length]!;
+      visited.add(item.id);
+    });
+
+    const coreCoords = computeCoordinates(responses, corpus.quizItems);
+    const coreMatches = rankCandidateMatches(
+      responses,
+      activeIds,
+      corpus.quizItems,
+    );
+    const corePctById = new Map(
+      coreMatches.map((m) => [m.candidateId, m.matchPct]),
+    );
+    const coreComparedMax = Math.max(
+      ...coreMatches.map((m) => m.comparedItemCount),
+    );
+    assert.equal(coreComparedMax, 15);
+
+    // 2. Answer 6 top-variance Deepen Precision items strongly in one coherent direction
+    //    (choosing stances aligned with a clear ideological shift so both X and Y move)
+    const deepenAnswers: readonly LikertValue[] = [1, 1, -1, -1, -1, 1];
+    for (let i = 0; i < deepenAnswers.length; i += 1) {
+      const nextItem = selectNextDeepenItem(visited, corpus.quizItems, activeIds);
+      assert.ok(nextItem, `Expected deepen item #${i + 1}`);
+      responses[nextItem.id] = deepenAnswers[i]!;
+      visited.add(nextItem.id);
+    }
+
+    const refinedCoords = computeCoordinates(responses, corpus.quizItems);
+    const refinedMatches = rankCandidateMatches(
+      responses,
+      activeIds,
+      corpus.quizItems,
+    );
+    const refinedComparedMax = Math.max(
+      ...refinedMatches.map((m) => m.comparedItemCount),
+    );
+
+    // Both X and Y shifted after answering Deepen Precision items
+    assert.ok(
+      Math.abs(refinedCoords.x - coreCoords.x) > 1e-4,
+      `Expected user X coordinate to update (${coreCoords.x} -> ${refinedCoords.x})`,
+    );
+    assert.ok(
+      Math.abs(refinedCoords.y - coreCoords.y) > 1e-4,
+      `Expected user Y coordinate to update (${coreCoords.y} -> ${refinedCoords.y})`,
+    );
+
+    // Compared item count increased beyond 15 (incorporating deepen_pool stances!)
+    assert.ok(
+      refinedComparedMax > 15,
+      `Expected comparedItemCount > 15 after Deepen Precision, got ${refinedComparedMax}`,
+    );
+
+    // Candidate L1 alignment percentages dynamically updated across contenders
+    let changedMatchPctCount = 0;
+    for (const match of refinedMatches) {
+      const before = corePctById.get(match.candidateId);
+      if (
+        before != null &&
+        match.matchPct != null &&
+        Math.abs(match.matchPct - before) > 1e-4
+      ) {
+        changedMatchPctCount += 1;
+      }
+    }
+    assert.ok(
+      changedMatchPctCount >= 10,
+      `Expected at least 10 active contenders to update L1 match %, got ${changedMatchPctCount}`,
+    );
+
+    // Ranking order itself reflects the deepen-item shift
+    const coreOrder = coreMatches.map((m) => m.candidateId).join(",");
+    const refinedOrder = refinedMatches.map((m) => m.candidateId).join(",");
+    assert.notEqual(
+      refinedOrder,
+      coreOrder,
+      "Expected candidate L1 ranking order to shift after answering 6 high-variance deepen items",
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// S4 -> S5 Live Parliamentary Roll-Call Consistency Hydration
+// ---------------------------------------------------------------------------
+
+describe("Phase 7A — Real data/processed/parliamentary_consistency.json hydration", () => {
+  it("parses the real S4 JSON cleanly and hydrates audited contenders into getCorpusData()", () => {
+    const filePath = path.resolve(
+      process.cwd(),
+      "..",
+      "data",
+      "processed",
+      "parliamentary_consistency.json",
+    );
+    assert.equal(
+      fs.existsSync(filePath),
+      true,
+      "Expected data/processed/parliamentary_consistency.json to exist",
+    );
+
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    const parsed = ParliamentaryConsistencyFileSchema.safeParse(raw);
+    assert.equal(
+      parsed.success,
+      true,
+      parsed.success ? undefined : parsed.error.message,
+    );
+    if (!parsed.success) return;
+
+    assert.equal(parsed.data.candidates.length, 8);
+
+    const corpus = getCorpusData();
+    const expectedChambers: Record<string, readonly string[]> = {
+      lepen: ["assemblee_nationale", "european_parliament"],
+      attal: ["assemblee_nationale"],
+      retailleau: ["senat"],
+      glucksmann: ["european_parliament"],
+      roussel: ["assemblee_nationale"],
+      melenchon: ["assemblee_nationale", "senat", "european_parliament"],
+      "dupont-aignan": ["assemblee_nationale"],
+      philippe: ["assemblee_nationale"],
+    };
+
+    for (const [slug, chambers] of Object.entries(expectedChambers)) {
+      const cand = corpus.candidates.find((c) => c.id === slug);
+      assert.ok(cand, `Expected candidate "${slug}" in hydrated corpus`);
+      assert.ok(
+        cand.parliamentaryConsistency,
+        `Expected parliamentaryConsistency hydrated for "${slug}"`,
+      );
+      assert.deepEqual(cand.parliamentaryConsistency.chambers_audited, chambers);
+      assert.ok(
+        cand.parliamentaryConsistency.total_votes_ingested > 0,
+        `Expected positive total_votes_ingested for "${slug}"`,
+      );
+      assert.equal(
+        cand.parliamentaryConsistency.checks.length,
+        CORE_DOMAINS.length,
+        `Expected all ${CORE_DOMAINS.length} domains audited for "${slug}"`,
+      );
+
+      let totalCitedVotes = 0;
+      for (const check of cand.parliamentaryConsistency.checks) {
+        assert.ok(check.summary_fr.trim().length > 0);
+        assert.ok(check.summary_en.trim().length > 0);
+        const grouped = collectCheckCitations(check);
+        totalCitedVotes += grouped.total;
+      }
+      assert.ok(
+        totalCitedVotes > 0,
+        `Expected roll-call citations to hydrate for "${slug}"`,
+      );
+    }
+
+    // Candidates without national/EU parliamentary seats remain cleanly null
+    for (const nonParlSlug of ["riner", "zemmour", "lisnard", "villepin"]) {
+      const cand = corpus.candidates.find((c) => c.id === nonParlSlug);
+      assert.ok(cand, `Expected "${nonParlSlug}" in hydrated corpus`);
+      assert.equal(cand.parliamentaryConsistency, null);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// S1 & S3 Promoted Assets — Polling, Contract A Benchmark & Wayback Claims
+// ---------------------------------------------------------------------------
+
+describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
+  it("hydrates exactly 12 active declared contenders with hollande non_qualified", () => {
+    const corpus = getCorpusData();
+    assert.equal(corpus.activeCandidates.length, 12);
+    assert.equal(corpus.compassCandidates.length, 12);
+    assert.equal(corpus.summary.activeCandidatesCount, 12);
+    assert.equal(corpus.summary.compassCandidatesCount, 12);
+
+    const hollande = corpus.candidates.find((c) => c.id === "hollande");
+    assert.ok(hollande, "Expected hollande in tracked candidates");
+    assert.equal(hollande.status, "non_qualified");
+    assert.equal(
+      corpus.activeCandidates.some((c) => c.id === "hollande"),
+      false,
+    );
+    assert.equal(
+      corpus.compassCandidates.some((c) => c.id === "hollande"),
+      false,
+    );
+  });
+
+  it("hydrates 28 benchmark claims with Contract A nullable bands on cal-12, cal-22, and cal-25", () => {
+    const corpus = getCorpusData();
+    assert.equal(corpus.calibrationClaims.length, 28);
+
+    const nullableIds = new Set(["cal-12", "cal-22", "cal-25"]);
+    for (const claim of corpus.calibrationClaims) {
+      if (nullableIds.has(claim.id)) {
+        assert.equal(claim.expected_consensus_strength, "insufficient_data");
+        assert.equal(claim.expected_support_min, null);
+        assert.equal(claim.expected_support_max, null);
+        assert.equal(claim.expected_support_tier, null);
+      } else {
+        assert.notEqual(claim.expected_support_min, null);
+        assert.notEqual(claim.expected_support_max, null);
+        assert.notEqual(claim.expected_support_tier, null);
+      }
+    }
+  });
+
+  it("hydrates 32/32 claims with Wayback archive_url, D15 source_type corrections, and revisions[]", () => {
+    const corpus = getCorpusData();
+    assert.equal(corpus.claims.length, 32);
+
+    const sourceTypeCounts: Record<string, number> = {};
+    for (const claim of corpus.claims) {
+      assert.ok(
+        claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
+        `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
+      );
+      assert.ok(
+        claim.revisions.length >= 1,
+        `Expected at least one D16 revision entry on ${claim.id}`,
+      );
+      sourceTypeCounts[claim.sourceType] =
+        (sourceTypeCounts[claim.sourceType] ?? 0) + 1;
+    }
+
+    assert.equal(sourceTypeCounts.official_program, 15);
+    assert.equal(sourceTypeCounts.public_statement, 15);
+    assert.equal(sourceTypeCounts.party_platform, 2);
+    assert.equal(sourceTypeCounts.parliamentary_record ?? 0, 0);
+
+    // Verify all 5 D15 reclassified claims now hydrate as public_statement
+    for (const reclassifiedId of [
+      "clm-2025-roussel-03",
+      "clm-2025-attal-02",
+      "clm-2026-lepen-02",
+      "clm-2025-lepen-03",
+      "clm-2026-lepen-04",
+    ]) {
+      const cl = corpus.claims.find((c) => c.id === reclassifiedId);
+      assert.ok(cl, `Expected claim ${reclassifiedId} in hydrated corpus`);
+      assert.equal(cl.sourceType, "public_statement");
+    }
+  });
+});

@@ -383,6 +383,113 @@ export const ParliamentaryIdsFileSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// Parliamentary Roll-Call Consistency Checks (Contract B — D15)
+// ---------------------------------------------------------------------------
+
+export const ParliamentaryChamberSchema = z.enum([
+  "assemblee_nationale",
+  "senat",
+  "european_parliament",
+]);
+export type ParliamentaryChamber = z.infer<typeof ParliamentaryChamberSchema>;
+
+export const ParliamentaryVotePositionSchema = z.enum([
+  "for",
+  "against",
+  "abstain",
+  "absent",
+  "non_voting",
+]);
+export type ParliamentaryVotePosition = z.infer<
+  typeof ParliamentaryVotePositionSchema
+>;
+
+export const ParliamentaryConsistencyStatusSchema = z.enum([
+  "aligned",
+  "contradicted",
+  "nuanced",
+  "no_vote_record",
+]);
+export type ParliamentaryConsistencyStatus = z.infer<
+  typeof ParliamentaryConsistencyStatusSchema
+>;
+
+export const ParliamentaryVoteRecordSchema = z.object({
+  vote_id: NON_EMPTY_STR,
+  chamber: ParliamentaryChamberSchema,
+  legislature_or_term: NON_EMPTY_STR,
+  vote_date: NON_EMPTY_STR,
+  bill_title: NON_EMPTY_STR,
+  domain: PolicyDomainSchema,
+  position: ParliamentaryVotePositionSchema,
+  bill_polarity: z
+    .number()
+    .finite()
+    .refine((value) => value !== 0, {
+      message: "bill_polarity must be finite and non-zero",
+    }),
+  source_url: z.string().url(),
+  archive_url: z.string().url().nullable().optional(),
+  group_or_party: z.string().nullable().optional(),
+  // Optional fields emitted by pipeline `VoteRecord.to_dict()`
+  candidate_id: SLUG_STR.optional(),
+  member_name: z.string().optional(),
+  summary: z.string().nullable().optional(),
+  topic_tags: z.array(z.string()).optional(),
+});
+export type ParliamentaryVoteRecord = z.infer<
+  typeof ParliamentaryVoteRecordSchema
+>;
+
+export const ParliamentaryConsistencyCheckSchema = z.object({
+  candidate_id: SLUG_STR,
+  domain: PolicyDomainSchema,
+  status: ParliamentaryConsistencyStatusSchema,
+  stated_stance_summary: NON_EMPTY_STR,
+  matched_vote_count: z.number().int().nonnegative(),
+  aligned_vote_count: z.number().int().nonnegative(),
+  contradicted_vote_count: z.number().int().nonnegative(),
+  abstain_or_absent_count: z.number().int().nonnegative(),
+  alignment_ratio: z.number().min(0).max(1).nullable(),
+  supporting_votes: z.array(ParliamentaryVoteRecordSchema).default([]),
+  discrepancy_votes: z.array(ParliamentaryVoteRecordSchema).default([]),
+  abstain_or_absent_votes: z.array(ParliamentaryVoteRecordSchema).default([]),
+  neutral_context_votes: z
+    .array(ParliamentaryVoteRecordSchema)
+    .optional()
+    .default([]),
+  discrepancy_citations: z
+    .array(ParliamentaryVoteRecordSchema)
+    .optional()
+    .default([]),
+  summary_fr: z.string(),
+  summary_en: z.string(),
+});
+export type ParliamentaryConsistencyCheck = z.infer<
+  typeof ParliamentaryConsistencyCheckSchema
+>;
+
+export const CandidateParliamentaryConsistencySchema = z.object({
+  candidate_id: SLUG_STR,
+  chambers_audited: z.array(ParliamentaryChamberSchema),
+  total_votes_ingested: z.number().int().nonnegative(),
+  checks: z.array(ParliamentaryConsistencyCheckSchema),
+});
+export type CandidateParliamentaryConsistency = z.infer<
+  typeof CandidateParliamentaryConsistencySchema
+>;
+
+export const ParliamentaryConsistencyFileSchema = z.object({
+  schema_version: NON_EMPTY_STR,
+  generated_at: NON_EMPTY_STR,
+  as_of_date: NON_EMPTY_STR,
+  candidates: z.array(CandidateParliamentaryConsistencySchema),
+});
+export type ParliamentaryConsistencyFile = z.infer<
+  typeof ParliamentaryConsistencyFileSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Citations, Claims & Evaluations
 // ---------------------------------------------------------------------------
 
@@ -700,10 +807,19 @@ export const ChesReferenceRecordSchema = z.object({
 });
 export type ChesReferenceRecord = z.infer<typeof ChesReferenceRecordSchema>;
 
+export const CandidateStancesSeedQuizTierSchema = z.enum([
+  "core_15",
+  "deepen_pool",
+  "all_40",
+]);
+export type CandidateStancesSeedQuizTier = z.infer<
+  typeof CandidateStancesSeedQuizTierSchema
+>;
+
 export const CandidateStancesSeedFileSchema = z.object({
   schema_version: NON_EMPTY_STR,
   as_of_date: NON_EMPTY_STR,
-  quiz_tier: QuizTierSchema,
+  quiz_tier: CandidateStancesSeedQuizTierSchema,
   ches_reference_coords: z.record(SLUG_STR, ChesReferenceRecordSchema),
   stances_by_quiz_item: z.record(NON_EMPTY_STR, z.array(CandidateStanceSchema)),
 });
@@ -712,20 +828,78 @@ export const CandidateStancesSeedFileSchema = z.object({
 // Calibration Benchmark & Self-Audit Report
 // ---------------------------------------------------------------------------
 
-export const CalibrationClaimSchema = z.object({
-  id: NON_EMPTY_STR,
-  domain: PolicyDomainSchema,
-  claim_type: ClaimTypeSchema,
-  neutral_proposition: BilingualTextSchema,
-  expected_support_min: z.number().min(0).max(100),
-  expected_support_max: z.number().min(0).max(100),
-  expected_support_tier: SupportTierSchema,
-  expected_consensus_strength: ConsensusStrengthSchema,
-  rationale: BilingualTextSchema,
-  counterfactual_left_frame_fr: NON_EMPTY_STR,
-  counterfactual_right_frame_fr: NON_EMPTY_STR,
-  citations: z.array(CitationSchema).min(1),
-});
+export const CalibrationClaimSchema = z
+  .object({
+    id: NON_EMPTY_STR,
+    domain: PolicyDomainSchema,
+    claim_type: ClaimTypeSchema,
+    neutral_proposition: BilingualTextSchema,
+    expected_support_min: z.number().min(0).max(100).nullable(),
+    expected_support_max: z.number().min(0).max(100).nullable(),
+    expected_support_tier: SupportTierSchema.nullable(),
+    expected_consensus_strength: ConsensusStrengthSchema,
+    rationale: BilingualTextSchema,
+    counterfactual_left_frame_fr: NON_EMPTY_STR,
+    counterfactual_right_frame_fr: NON_EMPTY_STR,
+    citations: z.array(CitationSchema).min(1),
+  })
+  .superRefine((claim, ctx) => {
+    const minIsNull = claim.expected_support_min === null;
+    const maxIsNull = claim.expected_support_max === null;
+
+    // (a) min and max must be simultaneously non-null or simultaneously null
+    if (minIsNull !== maxIsNull) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          "expected_support_min and expected_support_max must be simultaneously non-null or simultaneously null",
+        path: [minIsNull ? "expected_support_min" : "expected_support_max"],
+      });
+    }
+
+    // (b) when numeric, min <= max
+    if (
+      claim.expected_support_min !== null &&
+      claim.expected_support_max !== null &&
+      claim.expected_support_min > claim.expected_support_max
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          "expected_support_min must be less than or equal to expected_support_max",
+        path: ["expected_support_max"],
+      });
+    }
+
+    // (c) non-insufficient_data claims must provide numeric bounds and support tier;
+    // insufficient_data claims may use null bounds/tier (v2) or numeric bounds (v1).
+    if (claim.expected_consensus_strength !== "insufficient_data") {
+      if (claim.expected_support_min === null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message:
+            "expected_support_min is required unless expected_consensus_strength is insufficient_data",
+          path: ["expected_support_min"],
+        });
+      }
+      if (claim.expected_support_max === null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message:
+            "expected_support_max is required unless expected_consensus_strength is insufficient_data",
+          path: ["expected_support_max"],
+        });
+      }
+      if (claim.expected_support_tier === null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message:
+            "expected_support_tier is required unless expected_consensus_strength is insufficient_data",
+          path: ["expected_support_tier"],
+        });
+      }
+    }
+  });
 export type CalibrationClaim = z.infer<typeof CalibrationClaimSchema>;
 
 export const CalibrationBenchmarkFileSchema = z.object({

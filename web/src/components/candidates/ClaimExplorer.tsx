@@ -316,6 +316,17 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                             </a>
                           )}
 
+                          {!masked && claim.archiveUrl && (
+                            <a
+                              href={claim.archiveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="editorial-link text-[0.78rem]"
+                            >
+                              {copy.claimArchiveSnapshot} ↗
+                            </a>
+                          )}
+
                           {!masked && youtubeEmbed && (
                             <span className="text-[0.76rem] text-[var(--ink-faint)]">
                               ▶ YouTube
@@ -660,8 +671,8 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                               </div>
                             )}
 
-                            {/* Revision History */}
-                            {claim.revisions && claim.revisions.length > 0 && (
+                            {/* Revision History (veiled in Mode Masqué to prevent source/URL leaks) */}
+                            {!masked && claim.revisions && claim.revisions.length > 0 && (
                               <div className="border-t border-[var(--rule)] pt-4">
                                 <div className="editorial-kicker mb-2">
                                   {copy.claimRevisionsHeading}
@@ -703,6 +714,16 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                             )
                                           </span>
                                         )}
+                                      {!masked && rev.archive_url && (
+                                        <a
+                                          href={rev.archive_url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="editorial-link text-[0.76rem]"
+                                        >
+                                          {copy.claimArchiveSnapshot} ↗
+                                        </a>
+                                      )}
                                     </li>
                                   ))}
                                 </ul>

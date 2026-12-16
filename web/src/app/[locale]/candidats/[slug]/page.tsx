@@ -4,6 +4,8 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCandidateById, getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+import { pickLocaleText } from "@/lib/typography";
 import { CandidateDossierView } from "@/components/candidates/CandidateDossierView";
 import type { CandidatePollWave } from "@/components/candidates/copy";
 
@@ -26,9 +28,26 @@ export async function generateMetadata({
   const cand = getCandidateById(slug);
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
   if (!cand) {
-    return { title: t("siteTitle") };
+    return buildPageMetadata({
+      locale: resolvedLocale,
+      routePath: "",
+      title: t("siteTitle"),
+      description: t("siteSubtitle"),
+      siteName: t("siteTitle"),
+    });
   }
-  return { title: t("candidateTitle", { name: cand.name }) };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: `/candidats/${cand.id}`,
+    title: t("candidateTitle", { name: cand.name }),
+    description: t("candidateDescription", {
+      name: cand.name,
+      party: cand.party,
+      role: pickLocaleText(cand.currentRole, resolvedLocale),
+    }),
+    siteName: t("siteTitle"),
+    openGraphType: "article",
+  });
 }
 
 export default async function CandidateDossierPage({

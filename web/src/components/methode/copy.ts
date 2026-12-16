@@ -91,8 +91,8 @@ export interface MethodologyCopy {
   };
   symmetryIndexLabel: string;
   symmetryFormulaNote: string;
-  symmetryActiveCohortNote: string;
-  symmetryClaimsCohortNote: string;
+  symmetryActiveCohortNote: (candidateCount: number, totalCells: number) => string;
+  symmetryClaimsCohortNote: (remainingActiveCount: number) => string;
   symmetryRowTotal: string;
   symmetryColTotal: string;
   symmetryGapCountLabel: string;
@@ -143,12 +143,15 @@ export interface MethodologyCopy {
   calFilterTier: string;
   calFilterConsensus: string;
   calAllTiers: string;
+  calUnscoredTierOption: string;
   calAllConsensus: string;
   calResetFilters: string;
   calShowingCount: (shown: number, total: number) => string;
   calExpandAll: string;
   calCollapseAll: string;
   calExpectedBand: string;
+  calUnscoredBandShort: string;
+  calUnscoredBandLabel: string;
   calRationaleLabel: string;
   calCounterfactualTitle: string;
   calCounterfactualSubtitle: string;
@@ -219,6 +222,16 @@ export interface MethodologyCopy {
   exporterPreviewEmpty: string;
   exporterDownloadedMsg: (filename: string, count: number) => string;
   exporterMaskedExportNote: string;
+  exporterArchiveKicker: string;
+  exporterArchiveTitle: string;
+  exporterArchiveLead: string;
+  exporterArchiveVerifyLabel: string;
+  exporterArchiveVerifyBody: string;
+  exporterArchiveItems: ReadonlyArray<{
+    key: "manifest" | "claimsParquet" | "pollsParquet" | "auditReport";
+    filename: string;
+    description: string;
+  }>;
 
   // Section 4: Registries (Polls & Portraits)
   registriesHeading: string;
@@ -451,13 +464,14 @@ const FR_COPY: MethodologyCopy = {
   symmetryModes: {
     combined: "Couverture combinée (positions + affirmations)",
     claims: "Affirmations extraites (lot 001)",
-    stances: "Positions codées (15 socles)",
+    stances: "Positions codées (40 propositions)",
   },
   symmetryIndexLabel: "Indice de symétrie (1 − Gini)",
   symmetryFormulaNote: "1,00 = répartition strictement uniforme · Seuil cible ≥ 0,70",
-  symmetryActiveCohortNote: "Calculé sur les 13 candidatures actives qualifiées × 8 domaines (104 cellules).",
-  symmetryClaimsCohortNote:
-    "Lot 001 symétrique 8×4\u202F: 4 affirmations par candidat sur les 8 têtes de sondage (indice intra-lot = 0,50 sur 64 cellules car chaque candidat couvre 4 domaines complémentaires, 4 candidats par domaine)\u202F; les 5 autres candidats actifs sont planifiés pour le lot 002.",
+  symmetryActiveCohortNote: (candidateCount, totalCells) =>
+    `Calculé sur les ${candidateCount} candidatures actives qualifiées × 8 domaines (${totalCells} cellules).`,
+  symmetryClaimsCohortNote: (remainingActiveCount) =>
+    `Lot 001 symétrique 8×4\u202F: 4 affirmations par candidat sur les 8 têtes de sondage (indice intra-lot = 0,50 sur 64 cellules car chaque candidat couvre 4 domaines complémentaires, 4 candidats par domaine)\u202F; les ${remainingActiveCount} autres candidats actifs sont planifiés pour le lot 002.`,
   symmetryRowTotal: "Total",
   symmetryColTotal: "Total domaine",
   symmetryGapCountLabel: "Cellules vides",
@@ -519,12 +533,15 @@ const FR_COPY: MethodologyCopy = {
   calFilterTier: "Palier attendu",
   calFilterConsensus: "Consensus",
   calAllTiers: "Tous les paliers",
+  calUnscoredTierOption: "Hors barème chiffré (données insuffisantes)",
   calAllConsensus: "Tous les consensus",
   calResetFilters: "Réinitialiser",
   calShowingCount: (shown, total) => `${shown} sur ${total} faits canoniques`,
   calExpandAll: "Tout déplier",
   calCollapseAll: "Tout replier",
   calExpectedBand: "Fourchette attendue",
+  calUnscoredBandShort: "Non chiffré",
+  calUnscoredBandLabel: "«\u202FDonnées insuffisantes — hors barème chiffré\u202F»",
   calRationaleLabel: "Justification scientifique de référence",
   calCounterfactualTitle: "Test contrefactuel de sensibilité au cadrage",
   calCounterfactualSubtitle:
@@ -626,6 +643,35 @@ const FR_COPY: MethodologyCopy = {
     `Fichier «\u202F${filename}\u202F» généré (${count} éléments).`,
   exporterMaskedExportNote:
     "Mode Masqué actif\u202F: les noms restent voilés dans les menus ci-dessus. Les fichiers exportés contiennent toutefois les identifiants complets du corpus public.",
+  exporterArchiveKicker: "Archive immuable · Parquet et SHA-256",
+  exporterArchiveTitle: "Instantané versionné du corpus (dépôt ouvert)",
+  exporterArchiveLead:
+    "Téléchargez directement les fichiers analytiques versionnés et vérifiez l’intégrité cryptographique de chaque jeu de données à l’aide du manifeste SHA-256.",
+  exporterArchiveVerifyLabel: "Vérification SHA-256\u202F:",
+  exporterArchiveVerifyBody:
+    "Comparez l’empreinte locale (shasum -a 256 <fichier> sous macOS ou sha256sum <fichier> sous Linux) aux condensats publiés dans manifest.json.",
+  exporterArchiveItems: [
+    {
+      key: "manifest",
+      filename: "latest/manifest.json",
+      description: "Manifeste versionné et condensats SHA-256",
+    },
+    {
+      key: "claimsParquet",
+      filename: "latest/claims.parquet",
+      description: "Affirmations et citations (Apache Parquet)",
+    },
+    {
+      key: "pollsParquet",
+      filename: "latest/polls.parquet",
+      description: "Sondages certifiés loi de 1977 (Apache Parquet)",
+    },
+    {
+      key: "auditReport",
+      filename: "latest/audit_report.json",
+      description: "Rapport d’auto-audit épistémique (JSON)",
+    },
+  ],
 
   registriesHeading: "Registres légaux et traçabilité iconographique",
   registriesLead:
@@ -861,13 +907,14 @@ const EN_COPY: MethodologyCopy = {
   symmetryModes: {
     combined: "Combined coverage (stances + claims)",
     claims: "Extracted claims (Batch 001)",
-    stances: "Documented stances (15 core items)",
+    stances: "Documented stances (40 items)",
   },
   symmetryIndexLabel: "Coverage Symmetry Index (1 − Gini)",
   symmetryFormulaNote: "1.00 = perfectly uniform distribution · Target threshold ≥ 0.70",
-  symmetryActiveCohortNote: "Computed over all 13 active qualifying contenders × 8 domains (104 cells).",
-  symmetryClaimsCohortNote:
-    "Symmetric 8×4 Batch 001: 4 claims per contender across the top 8 polling contenders (within-batch index = 0.50 across 64 cells since each contender spans 4 complementary domains, 4 contenders per domain); the remaining 5 active contenders are queued for Batch 002.",
+  symmetryActiveCohortNote: (candidateCount, totalCells) =>
+    `Computed over all ${candidateCount} active qualifying contenders × 8 domains (${totalCells} cells).`,
+  symmetryClaimsCohortNote: (remainingActiveCount) =>
+    `Symmetric 8×4 Batch 001: 4 claims per contender across the top 8 polling contenders (within-batch index = 0.50 across 64 cells since each contender spans 4 complementary domains, 4 contenders per domain); the remaining ${remainingActiveCount} active contenders are queued for Batch 002.`,
   symmetryRowTotal: "Total",
   symmetryColTotal: "Domain total",
   symmetryGapCountLabel: "Empty cells",
@@ -929,12 +976,15 @@ const EN_COPY: MethodologyCopy = {
   calFilterTier: "Expected tier",
   calFilterConsensus: "Consensus",
   calAllTiers: "All tiers",
+  calUnscoredTierOption: "Unscored (insufficient data)",
   calAllConsensus: "All consensus levels",
   calResetFilters: "Reset",
   calShowingCount: (shown, total) => `${shown} of ${total} canonical facts`,
   calExpandAll: "Expand all",
   calCollapseAll: "Collapse all",
   calExpectedBand: "Expected range",
+  calUnscoredBandShort: "Unscored",
+  calUnscoredBandLabel: "“Insufficient data — unscored”",
   calRationaleLabel: "Reference scientific rationale",
   calCounterfactualTitle: "Counterfactual framing sensitivity test",
   calCounterfactualSubtitle:
@@ -1036,6 +1086,35 @@ const EN_COPY: MethodologyCopy = {
     `Generated “${filename}” (${count} items).`,
   exporterMaskedExportNote:
     "Masked Mode is active: names stay veiled in the dropdown above. Downloaded open-data files still include full public corpus identifiers.",
+  exporterArchiveKicker: "Immutable Archive · Parquet & SHA-256",
+  exporterArchiveTitle: "Versioned corpus snapshot (open-data bucket)",
+  exporterArchiveLead:
+    "Download the versioned analytical archive directly and verify cryptographic file integrity against the published SHA-256 manifest.",
+  exporterArchiveVerifyLabel: "SHA-256 verification:",
+  exporterArchiveVerifyBody:
+    "Compare your local digest (shasum -a 256 <file> on macOS or sha256sum <file> on Linux) against the checksums published in manifest.json.",
+  exporterArchiveItems: [
+    {
+      key: "manifest",
+      filename: "latest/manifest.json",
+      description: "Versioned manifest & SHA-256 checksums",
+    },
+    {
+      key: "claimsParquet",
+      filename: "latest/claims.parquet",
+      description: "Claims & citations (Apache Parquet)",
+    },
+    {
+      key: "pollsParquet",
+      filename: "latest/polls.parquet",
+      description: "Certified polling waves (Apache Parquet)",
+    },
+    {
+      key: "auditReport",
+      filename: "latest/audit_report.json",
+      description: "Epistemic self-audit report (JSON)",
+    },
+  ],
 
   registriesHeading: "Statutory registries & portrait attribution",
   registriesLead:

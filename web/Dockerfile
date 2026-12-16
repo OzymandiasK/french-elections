@@ -40,6 +40,13 @@ COPY --from=deps /app/web/node_modules ./node_modules
 COPY data /app/data
 COPY web /app/web
 
+ARG NEXT_PUBLIC_SITE_URL=""
+ARG NEXT_PUBLIC_EXPORT_BASE_URL=""
+ARG NEXT_PUBLIC_RECAPTCHA_SITE_KEY=""
+ENV NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL}" \
+    NEXT_PUBLIC_EXPORT_BASE_URL="${NEXT_PUBLIC_EXPORT_BASE_URL}" \
+    NEXT_PUBLIC_RECAPTCHA_SITE_KEY="${NEXT_PUBLIC_RECAPTCHA_SITE_KEY}"
+
 # Runs `prebuild` (`scripts/sync-portraits.mjs` -> `public/portraits/`) then `next build`
 RUN npm run build
 

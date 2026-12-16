@@ -4,6 +4,10 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import type { HybridMatchResult, ItemAlignment } from "@/lib/math";
 import type { ConsensusStrength } from "@/lib/schemas";
@@ -82,7 +86,7 @@ export function CandidateMatchList({
       </div>
 
       {/* Column Header Strip */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-[var(--rule)] py-2 text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1.4fr)_84px_112px_72px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-[var(--rule)] py-2 text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1.35fr)_80px_144px_68px]">
         <span>{copy.matchesColCandidate}</span>
         <span className="text-right">{copy.matchesColAgreement}</span>
         <span className="hidden text-right sm:block">
@@ -105,6 +109,13 @@ export function CandidateMatchList({
             : cand.name;
           const matchPct = match.matchPct;
           const veracityScore = cand.veracity.weighted_score;
+          const partialCoverage = isPartialStanceCoverage(
+            cand.codedStanceCount,
+            cand.stanceItemsTotal,
+          );
+          const pilotVeracity = isPilotVeracitySample(
+            cand.veracity.scored_claim_count,
+          );
           const consensusBd = cand.veracity.by_consensus_strength;
           const consensusTotal = CONSENSUS_SEGMENTS.reduce(
             (sum, seg) => sum + (consensusBd[seg.key] ?? 0),
@@ -138,7 +149,7 @@ export function CandidateMatchList({
               id={`quiz-match-${cand.maskedLetter.toLowerCase()}`}
               className="py-3"
             >
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1.4fr)_84px_112px_72px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1.35fr)_80px_144px_68px]">
                 {/* Candidate Identity */}
                 <div className="flex min-w-0 items-center gap-3">
                   <span className="tabular w-5 shrink-0 text-[0.78rem] text-[var(--ink-faint)]">
@@ -151,6 +162,7 @@ export function CandidateMatchList({
                     blindSealUrl={cand.blindSealUrl}
                     ringColor={cand.ringColor}
                     size={38}
+                    dashedRing={partialCoverage}
                   />
                   <div className="min-w-0">
                     {masked ? (
@@ -182,6 +194,14 @@ export function CandidateMatchList({
                           : copy.drawerToggleOpen}
                       </button>
                     </div>
+                    {partialCoverage && (
+                      <div className="tabular mt-0.5 font-serif text-[0.73rem] italic text-[var(--ink-muted)]">
+                        {copy.partialCoverageCaveat(
+                          cand.codedStanceCount,
+                          cand.stanceItemsTotal,
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -247,6 +267,13 @@ export function CandidateMatchList({
                           })}
                         </div>
                       )}
+                      {pilotVeracity && (
+                        <div className="tabular mt-1 text-[0.67rem] italic text-[var(--ink-faint)]">
+                          {copy.pilotVeracityLabel(
+                            cand.veracity.scored_claim_count,
+                          )}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <span className="text-[0.74rem] italic text-[var(--ink-faint)]">
@@ -291,6 +318,16 @@ export function CandidateMatchList({
                             />
                           );
                         })}
+                      </span>
+                    )}
+                  {veracityScore !== null &&
+                    veracityScore !== undefined &&
+                    pilotVeracity && (
+                      <span className="italic text-[var(--ink-faint)]">
+                        ·{" "}
+                        {copy.pilotVeracityLabel(
+                          cand.veracity.scored_claim_count,
+                        )}
                       </span>
                     )}
                 </span>

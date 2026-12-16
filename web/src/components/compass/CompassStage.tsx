@@ -15,6 +15,10 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { CorpusSummary, HydratedCandidate } from "@/lib/data";
 import {
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
+import {
   computePollingRadius,
   filterClaims,
   mineralSpectrum,
@@ -441,6 +445,10 @@ export function CompassStage({
       const overallX = cand.coordinates?.x ?? archivedRef?.x ?? 0;
       const overallY = cand.coordinates?.y ?? archivedRef?.y ?? 0;
       const isIndicativeCoord = !cand.hasCoordinates;
+      const isPartialCoverage = isPartialStanceCoverage(
+        cand.codedStanceCount,
+        cand.stanceItemsTotal,
+      );
 
       const domainCoord =
         selectedDomain !== "all"
@@ -496,6 +504,7 @@ export function CompassStage({
         x,
         y,
         isIndicativeCoord,
+        isPartialCoverage,
         isArchived,
         snapshotPolling: snap,
         untestedInWindow,
@@ -697,6 +706,11 @@ export function CompassStage({
     selectedClaimType === "all" &&
     isLatestSnapshot &&
     !showArchived;
+
+  const hasPartialCoverageNode = useMemo(
+    () => plotted.some((node) => node.isPartialCoverage),
+    [plotted],
+  );
 
   // Lens Popover opener
   const handleTogglePopover = (
@@ -1380,6 +1394,7 @@ export function CompassStage({
                   r,
                   ringColor,
                   isArchived,
+                  isPartialCoverage,
                   untestedInWindow,
                   mutedByClaimLens,
                   snapshotPolling,
@@ -1401,7 +1416,10 @@ export function CompassStage({
                   veracity.weighted_score != null
                     ? `${copy.tooltip.veracityLabel} ${formatPercent(veracity.weighted_score, locale, 0)}`
                     : copy.tooltip.auditPending;
-                const ariaLabel = `${safeName} — ${copy.tooltip.pollingLabel} ${pollingAria}, ${veracityAria}`;
+                const partialAria = isPartialCoverage
+                  ? `, ${copy.tooltip.partialCoverage(cand.codedStanceCount, cand.stanceItemsTotal)}`
+                  : "";
+                const ariaLabel = `${safeName} — ${copy.tooltip.pollingLabel} ${pollingAria}, ${veracityAria}${partialAria}`;
 
                 const imageHref = masked
                   ? cand.blindSealUrl
@@ -1477,7 +1495,11 @@ export function CompassStage({
                         <circle
                           cx={0}
                           cy={0}
-                          r={BASE_NODE_R + 4.5 / Math.max(0.3, radiusScale)}
+                          r={
+                            BASE_NODE_R +
+                            (isPartialCoverage ? 7.5 : 4.5) /
+                              Math.max(0.3, radiusScale)
+                          }
                           vectorEffect="non-scaling-stroke"
                           className={`${styles.nodeHalo} ${
                             isSelected
@@ -1487,6 +1509,19 @@ export function CompassStage({
                                 : ""
                           }`}
                         />
+                        {/* Quiet L’Enquête dashed outer ring for partial-coverage candidates (< 50% documented stances) */}
+                        {isPartialCoverage && (
+                          <circle
+                            cx={0}
+                            cy={0}
+                            r={BASE_NODE_R + 4 / Math.max(0.3, radiusScale)}
+                            stroke={masked ? "var(--masked-ring)" : "var(--ochre)"}
+                            strokeDasharray="3.5 2.8"
+                            vectorEffect="non-scaling-stroke"
+                            data-partial-coverage="true"
+                            className={styles.nodeRingPartialOuter}
+                          />
+                        )}
                         {/* Paper medallion backing */}
                         <circle
                           cx={0}
@@ -1610,6 +1645,28 @@ export function CompassStage({
 
           <div className={styles.footRight}>
             <div className={styles.canvasMicrokey}>{copy.microKey}</div>
+            {hasPartialCoverageNode && (
+              <div className={styles.partialCoverageLegend}>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                  className={styles.partialLegendGlyph}
+                >
+                  <circle
+                    cx="6"
+                    cy="6"
+                    r="4.5"
+                    fill="none"
+                    stroke={masked ? "var(--masked-ring)" : "var(--ochre)"}
+                    strokeWidth="1.35"
+                    strokeDasharray="2.3 1.9"
+                  />
+                </svg>
+                <span>{copy.partialCoverageLegend}</span>
+              </div>
+            )}
             <Link href="/quiz" className="editorial-link text-[0.79rem]">
               {copy.quizCta}
             </Link>
@@ -1830,11 +1887,15 @@ export function CompassStage({
               ringColor,
               isArchived,
               isIndicativeCoord,
+              isPartialCoverage,
               snapshotPolling,
               untestedInWindow,
               filteredClaims,
               veracity,
             } = node;
+            const isPilotVeracity =
+              veracity.weighted_score != null &&
+              isPilotVeracitySample(veracity.scored_claim_count);
             return (
               <div
                 key={cand.id}
@@ -1848,7 +1909,7 @@ export function CompassStage({
                     blindSealUrl={cand.blindSealUrl}
                     ringColor={ringColor}
                     size={44}
-                    dashedRing={isArchived}
+                    dashedRing={isArchived || isPartialCoverage}
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2 font-serif text-[1.08rem] font-medium text-[var(--ink)]">
@@ -1892,6 +1953,13 @@ export function CompassStage({
                         ? formatPercent(veracity.weighted_score, locale, 0)
                         : copy.directory.claimsMeta(filteredClaims.length)}
                     </div>
+                    {isPilotVeracity && (
+                      <div className="text-[0.68rem] italic text-[var(--ink-faint)]">
+                        {copy.tooltip.pilotVeracitySample(
+                          veracity.scored_claim_count,
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div className="tabular hidden text-right sm:block">
@@ -1904,6 +1972,14 @@ export function CompassStage({
                         ? ` (${copy.directory.indicativeCoordTag})`
                         : ""}
                     </div>
+                    {isPartialCoverage && (
+                      <div className="font-serif text-[0.72rem] italic text-[var(--ink-faint)]">
+                        {copy.directory.partialCoverageShort(
+                          cand.codedStanceCount,
+                          cand.stanceItemsTotal,
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {masked ? (

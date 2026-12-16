@@ -14,6 +14,7 @@ import {
   type PriorityWeightMap,
 } from "@/lib/math";
 import type { LikertValue } from "@/lib/schemas";
+import { getRecaptchaEnterpriseToken } from "@/lib/recaptcha-client";
 import { formatCoord, formatPercent, pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { CandidateMatchList } from "./CandidateMatchList";
@@ -206,6 +207,7 @@ export function QuizWorkspace({
       setSyncStatus("saving");
       const task = async () => {
         try {
+          const recaptchaToken = await getRecaptchaEnterpriseToken();
           const res = await fetch("/api/quiz/stats", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -215,6 +217,7 @@ export function QuizWorkspace({
               binY,
               topMatchCandidateId: topMatch,
               questionDeltas,
+              ...(recaptchaToken ? { recaptchaToken } : {}),
             }),
           });
           if (res.ok) {
@@ -272,6 +275,7 @@ export function QuizWorkspace({
       setSyncStatus("saving");
       const task = async () => {
         try {
+          const recaptchaToken = await getRecaptchaEnterpriseToken();
           const res = await fetch("/api/quiz/stats", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -290,6 +294,7 @@ export function QuizWorkspace({
                   priority2x: nextPriorities[item.id] === 2,
                 },
               ],
+              ...(recaptchaToken ? { recaptchaToken } : {}),
             }),
           });
           if (res.ok) {

@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { TopicsIndexView } from "@/components/themes/TopicsIndexView";
 
 export async function generateMetadata({
@@ -15,7 +16,13 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
-  return { title: t("themesTitle") };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "/themes",
+    title: t("themesTitle"),
+    description: t("themesDescription"),
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function ThemesPage({

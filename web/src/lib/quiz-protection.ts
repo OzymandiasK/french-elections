@@ -11,6 +11,16 @@
  *   Cloud Run container instance using a strictly global counter (zero IP or
  *   cookie keying). Configurable via `QUIZ_STATS_BURST_LIMIT_PER_MIN`
  *   (default `600` POSTs/min per instance).
+ * - **Stricter separate `deepen_delta` burst token bucket:** Limits
+ *   unauthenticated counter-decrement vandalism (`oldBin` / `oldTopMatch`
+ *   `-1` shifts) per instance via a strictly stricter, unkeyed bucket
+ *   configurable via `QUIZ_STATS_DEEPEN_BURST_LIMIT_PER_MIN` (default `120`
+ *   `deepen_delta` POSTs/min per instance, clamped `<=` global burst limit),
+ *   keeping normal `core_completion` traffic isolated with zero IP/cookie keying.
+ * - **Strict corpus allowlist validation:** Rejects any `topMatchCandidateId`,
+ *   `oldTopMatchCandidateId`, `newTopMatchCandidateId`, or `questionDeltas[].itemId`
+ *   not present in the published corpus (`getCorpusData()`) to prevent
+ *   unbounded Firestore map-key pollution.
  * - **Optional opt-in invisible reCAPTCHA Enterprise verifier:** Disabled by
  *   default (`RECAPTCHA_ENTERPRISE_ENABLED !== "true"`) so zero third-party
  *   cookies or scripts are ever set. When explicitly opted in by operators
@@ -23,6 +33,9 @@ export const MAX_QUIZ_STATS_PAYLOAD_BYTES = 16 * 1024; // 16 KiB
 export const DEFAULT_BURST_LIMIT_PER_MIN = 600;
 export const MIN_BURST_LIMIT_PER_MIN = 1;
 export const MAX_BURST_LIMIT_PER_MIN = 100_000;
+export const DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN = 120;
+export const MIN_DEEPEN_BURST_LIMIT_PER_MIN = 1;
+export const MAX_DEEPEN_BURST_LIMIT_PER_MIN = 20_000;
 export const DEFAULT_RECAPTCHA_MIN_SCORE = 0.5;
 export const DEFAULT_RECAPTCHA_EXPECTED_ACTION = "quiz_stats_submit";
 
@@ -57,7 +70,10 @@ export function checkPayloadSize(
   rawBodyText: string,
   maxBytes = MAX_QUIZ_STATS_PAYLOAD_BYTES,
 ): PayloadSizeCheckResult {
-  const byteLength = Buffer.byteLength(rawBodyText, "utf8");
+  const byteLength =
+    typeof Buffer !== "undefined"
+      ? Buffer.byteLength(rawBodyText, "utf8")
+      : new TextEncoder().encode(rawBodyText).byteLength;
   return {
     allowed: byteLength <= maxBytes,
     byteLength,
@@ -156,10 +172,39 @@ export class AggregateBurstLimiter {
 }
 
 const GLOBAL_BURST_LIMITER_KEY = "__frenchElectionsQuizBurstLimiter__";
+const GLOBAL_DEEPEN_BURST_LIMITER_KEY =
+  "__frenchElectionsQuizDeepenBurstLimiter__";
+const GLOBAL_ALLOWLIST_OVERRIDE_KEY =
+  "__frenchElectionsQuizAllowlistOverride__";
 
 type GlobalWithBurstLimiter = typeof globalThis & {
   [GLOBAL_BURST_LIMITER_KEY]?: AggregateBurstLimiter;
+  [GLOBAL_DEEPEN_BURST_LIMITER_KEY]?: AggregateBurstLimiter;
+  [GLOBAL_ALLOWLIST_OVERRIDE_KEY]?: QuizStatsAllowlistOverride;
 };
+
+/**
+ * Resolve the stricter per-instance `deepen_delta` burst limit (default `120/min`),
+ * always bounded above by `min(MAX_DEEPEN_BURST_LIMIT_PER_MIN, globalLimitPerMin)`.
+ */
+export function resolveDeepenBurstLimitPerMin(
+  rawValue: string | undefined = process.env
+    .QUIZ_STATS_DEEPEN_BURST_LIMIT_PER_MIN,
+  globalLimitPerMin: number = resolveBurstLimitPerMin(),
+): number {
+  const maxAllowed = Math.max(
+    MIN_DEEPEN_BURST_LIMIT_PER_MIN,
+    Math.min(MAX_DEEPEN_BURST_LIMIT_PER_MIN, globalLimitPerMin),
+  );
+  if (!rawValue || rawValue.trim() === "") {
+    return Math.min(DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN, maxAllowed);
+  }
+  const parsed = Number.parseInt(rawValue.trim(), 10);
+  if (!Number.isFinite(parsed)) {
+    return Math.min(DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN, maxAllowed);
+  }
+  return Math.max(MIN_DEEPEN_BURST_LIMIT_PER_MIN, Math.min(maxAllowed, parsed));
+}
 
 export function getQuizBurstLimiter(): AggregateBurstLimiter {
   const g = globalThis as GlobalWithBurstLimiter;
@@ -178,9 +223,169 @@ export function setQuizBurstLimiterForTests(
   g[GLOBAL_BURST_LIMITER_KEY] = limiter;
 }
 
+export function getQuizDeepenBurstLimiter(): AggregateBurstLimiter {
+  const g = globalThis as GlobalWithBurstLimiter;
+  if (!g[GLOBAL_DEEPEN_BURST_LIMITER_KEY]) {
+    g[GLOBAL_DEEPEN_BURST_LIMITER_KEY] = new AggregateBurstLimiter({
+      limitPerMin: resolveDeepenBurstLimitPerMin(),
+    });
+  }
+  return g[GLOBAL_DEEPEN_BURST_LIMITER_KEY];
+}
+
+export function setQuizDeepenBurstLimiterForTests(
+  limiter: AggregateBurstLimiter,
+): void {
+  const g = globalThis as GlobalWithBurstLimiter;
+  g[GLOBAL_DEEPEN_BURST_LIMITER_KEY] = limiter;
+}
+
+export function resetQuizDeepenBurstLimiterForTests(): void {
+  const g = globalThis as GlobalWithBurstLimiter;
+  delete g[GLOBAL_DEEPEN_BURST_LIMITER_KEY];
+}
+
 export function resetQuizBurstLimiterForTests(): void {
   const g = globalThis as GlobalWithBurstLimiter;
   delete g[GLOBAL_BURST_LIMITER_KEY];
+  delete g[GLOBAL_DEEPEN_BURST_LIMITER_KEY];
+}
+
+// ---------------------------------------------------------------------------
+// 2b. Strict Published-Corpus Allowlist Validation (Zero PII / Anti-Pollution)
+// ---------------------------------------------------------------------------
+
+export interface QuizStatsCorpusAllowlist {
+  readonly candidateIds: ReadonlySet<string>;
+  readonly quizItemIds: ReadonlySet<string>;
+}
+
+export type QuizStatsAllowlistOverride =
+  | QuizStatsCorpusAllowlist
+  | (() => QuizStatsCorpusAllowlist);
+
+export type AllowlistValidationErrorCode =
+  | "unknown_candidate_id"
+  | "unknown_quiz_item_id";
+
+export interface AllowlistValidationIssue {
+  path: string;
+  code: AllowlistValidationErrorCode;
+  message: string;
+}
+
+export interface AllowlistValidationResult {
+  valid: boolean;
+  error?: AllowlistValidationErrorCode;
+  issues: AllowlistValidationIssue[];
+}
+
+export type AllowlistCheckPayload =
+  | {
+      kind: "core_completion";
+      topMatchCandidateId: string | null;
+      questionDeltas: ReadonlyArray<{ itemId: string }>;
+    }
+  | {
+      kind: "deepen_delta";
+      oldTopMatchCandidateId: string | null;
+      newTopMatchCandidateId: string | null;
+      questionDeltas: ReadonlyArray<{ itemId: string }>;
+    };
+
+export function createQuizStatsCorpusAllowlist(
+  candidateIds: Iterable<string>,
+  quizItemIds: Iterable<string>,
+): QuizStatsCorpusAllowlist {
+  return {
+    candidateIds: new Set(candidateIds),
+    quizItemIds: new Set(quizItemIds),
+  };
+}
+
+/**
+ * Validate candidate slugs and quiz item IDs strictly against the published
+ * corpus allowlist (`getCorpusData().candidates` and `getCorpusData().quizItems`).
+ */
+export function validateQuizStatsAllowlist(
+  payload: AllowlistCheckPayload,
+  allowlist: QuizStatsCorpusAllowlist,
+): AllowlistValidationResult {
+  const issues: AllowlistValidationIssue[] = [];
+
+  if (payload.kind === "core_completion") {
+    if (
+      payload.topMatchCandidateId !== null &&
+      !allowlist.candidateIds.has(payload.topMatchCandidateId)
+    ) {
+      issues.push({
+        path: "topMatchCandidateId",
+        code: "unknown_candidate_id",
+        message: "Candidate ID is not in the published corpus allowlist.",
+      });
+    }
+  } else {
+    if (
+      payload.oldTopMatchCandidateId !== null &&
+      !allowlist.candidateIds.has(payload.oldTopMatchCandidateId)
+    ) {
+      issues.push({
+        path: "oldTopMatchCandidateId",
+        code: "unknown_candidate_id",
+        message: "Candidate ID is not in the published corpus allowlist.",
+      });
+    }
+    if (
+      payload.newTopMatchCandidateId !== null &&
+      !allowlist.candidateIds.has(payload.newTopMatchCandidateId)
+    ) {
+      issues.push({
+        path: "newTopMatchCandidateId",
+        code: "unknown_candidate_id",
+        message: "Candidate ID is not in the published corpus allowlist.",
+      });
+    }
+  }
+
+  for (let i = 0; i < payload.questionDeltas.length; i += 1) {
+    const delta = payload.questionDeltas[i];
+    if (delta && !allowlist.quizItemIds.has(delta.itemId)) {
+      issues.push({
+        path: `questionDeltas.${i}.itemId`,
+        code: "unknown_quiz_item_id",
+        message: "Quiz item ID is not in the published corpus allowlist.",
+      });
+    }
+  }
+
+  if (issues.length === 0) {
+    return { valid: true, issues };
+  }
+
+  return {
+    valid: false,
+    error: issues[0]?.code ?? "unknown_quiz_item_id",
+    issues,
+  };
+}
+
+export function getQuizCorpusAllowlistOverrideForTests():
+  | QuizStatsAllowlistOverride
+  | undefined {
+  const g = globalThis as GlobalWithBurstLimiter;
+  return g[GLOBAL_ALLOWLIST_OVERRIDE_KEY];
+}
+
+export function setQuizCorpusAllowlistOverrideForTests(
+  override: QuizStatsAllowlistOverride,
+): void {
+  const g = globalThis as GlobalWithBurstLimiter;
+  g[GLOBAL_ALLOWLIST_OVERRIDE_KEY] = override;
+}
+
+export function resetQuizCorpusAllowlistOverrideForTests(): void {
+  const g = globalThis as GlobalWithBurstLimiter;
+  delete g[GLOBAL_ALLOWLIST_OVERRIDE_KEY];
 }
 
 // ---------------------------------------------------------------------------

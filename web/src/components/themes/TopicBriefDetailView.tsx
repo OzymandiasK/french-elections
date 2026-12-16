@@ -475,6 +475,19 @@ export function TopicBriefDetailView({
                           >
                             {copy.claimSourceVerifyLink} ↗
                           </a>
+                          {claim.archiveUrl && (
+                            <>
+                              {" · "}
+                              <a
+                                href={claim.archiveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="editorial-link"
+                              >
+                                {copy.archiveLinkLabel} ↗
+                              </a>
+                            </>
+                          )}
                         </span>
                       </blockquote>
                     )}

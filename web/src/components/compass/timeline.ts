@@ -33,7 +33,7 @@ export interface TimelineSnapshot {
 
 /**
  * Transparent indicative party-family / CHES reference coordinates strictly
- * for withdrawn or actively-polled below-threshold contenders whose 15-item
+ * for withdrawn or actively-polled below-threshold contenders whose 40-item
  * stances have not yet been coded in `candidate_stances_seed.json`.
  * Whenever full coded coordinates land in `data.ts`, those take precedence.
  */

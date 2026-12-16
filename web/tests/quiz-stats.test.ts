@@ -1,17 +1,36 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { NextRequest } from "next/server";
+import { getCorpusData } from "@/lib/data";
 import { DENSITY_GRID_BINS, MIN_ANON_RESPONDENTS } from "@/lib/math";
 import {
   AggregateBurstLimiter,
   checkPayloadSize,
+  createQuizStatsCorpusAllowlist,
+  DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN,
+  DEFAULT_RECAPTCHA_EXPECTED_ACTION,
   isContentLengthWithinLimit,
   isRecaptchaEnterpriseEnabled,
   MAX_QUIZ_STATS_PAYLOAD_BYTES,
   resetQuizBurstLimiterForTests,
+  resetQuizCorpusAllowlistOverrideForTests,
+  resetQuizDeepenBurstLimiterForTests,
+  resolveDeepenBurstLimitPerMin,
   setQuizBurstLimiterForTests,
+  setQuizCorpusAllowlistOverrideForTests,
+  setQuizDeepenBurstLimiterForTests,
+  validateQuizStatsAllowlist,
   verifyOptionalRecaptcha,
 } from "@/lib/quiz-protection";
+import {
+  buildRecaptchaEnterpriseScriptUrl,
+  getRecaptchaEnterpriseToken,
+  isRecaptchaClientEnabled,
+  resetRecaptchaClientForTests,
+  type RecaptchaDocumentLike,
+  type RecaptchaScriptElementLike,
+  type RecaptchaWindowLike,
+} from "@/lib/recaptcha-client";
 import {
   DEFAULT_CACHE_TTL_MS,
   FirestoreShardedQuizStatsStore,
@@ -233,14 +252,14 @@ function makeCorePayload(
     kind: "core_completion",
     binX: 10,
     binY: 12,
-    topMatchCandidateId: "candidat-alpha",
+    topMatchCandidateId: "lepen",
     questionDeltas: [
-      { itemId: "core-01", bucket: "-1", priority2x: true },
-      { itemId: "core-02", bucket: "-0.5", priority2x: false },
-      { itemId: "core-03", bucket: "0", priority2x: false },
-      { itemId: "core-04", bucket: "0.5", priority2x: true },
-      { itemId: "core-05", bucket: "1", priority2x: false },
-      { itemId: "core-06", bucket: "skip", priority2x: false },
+      { itemId: "q-core-01", bucket: "-1", priority2x: true },
+      { itemId: "q-core-02", bucket: "-0.5", priority2x: false },
+      { itemId: "q-core-03", bucket: "0", priority2x: false },
+      { itemId: "q-core-04", bucket: "0.5", priority2x: true },
+      { itemId: "q-core-05", bucket: "1", priority2x: false },
+      { itemId: "q-core-06", bucket: "skip", priority2x: false },
     ],
     ...overrides,
   };
@@ -255,11 +274,11 @@ function makeDeepenPayload(
     oldBinY: 12,
     newBinX: 14,
     newBinY: 8,
-    oldTopMatchCandidateId: "candidat-alpha",
-    newTopMatchCandidateId: "candidat-beta",
+    oldTopMatchCandidateId: "lepen",
+    newTopMatchCandidateId: "melenchon",
     questionDeltas: [
-      { itemId: "deepen-01", bucket: "0.5", priority2x: true },
-      { itemId: "deepen-02", bucket: "-0.5", priority2x: false },
+      { itemId: "q-deep-01", bucket: "0.5", priority2x: true },
+      { itemId: "q-deep-02", bucket: "-0.5", priority2x: false },
     ],
     ...overrides,
   };
@@ -383,7 +402,7 @@ describe("FirestoreShardedQuizStatsStore", () => {
         makeCorePayload({
           binX: i,
           binY: (i + 3) % DENSITY_GRID_BINS,
-          topMatchCandidateId: i % 2 === 0 ? "candidat-alpha" : "candidat-beta",
+          topMatchCandidateId: i % 2 === 0 ? "lepen" : "melenchon",
         }),
       );
     }
@@ -417,33 +436,33 @@ describe("FirestoreShardedQuizStatsStore", () => {
         string,
         Record<string, number>
       >;
-      assert.equal(questions["core-02"]?.m05, 1);
-      assert.equal(questions["core-04"]?.p05, 1);
-      assert.equal(questions["core-04"]?.priority2x, 1);
-      assert.equal(questions["core-04"]?.total, 1);
-      assert.equal(questions["core-02"]?.["-0.5"], undefined);
-      assert.equal(questions["core-04"]?.["0.5"], undefined);
+      assert.equal(questions["q-core-02"]?.m05, 1);
+      assert.equal(questions["q-core-04"]?.p05, 1);
+      assert.equal(questions["q-core-04"]?.priority2x, 1);
+      assert.equal(questions["q-core-04"]?.total, 1);
+      assert.equal(questions["q-core-02"]?.["-0.5"], undefined);
+      assert.equal(questions["q-core-04"]?.["0.5"], undefined);
     }
 
     const totals = await store.readAggregates();
     assert.equal(totals.totalCompletions, 10);
-    assert.equal(totals.topMatchCounts["candidat-alpha"], 5);
-    assert.equal(totals.topMatchCounts["candidat-beta"], 5);
+    assert.equal(totals.topMatchCounts["lepen"], 5);
+    assert.equal(totals.topMatchCounts["melenchon"], 5);
 
     for (let i = 0; i < SHARD_COUNT; i += 1) {
       assert.equal(totals.densityGrid[(i + 3) % DENSITY_GRID_BINS]?.[i], 1);
     }
 
     // Verify dot-safe keys round-tripped back to public Likert buckets
-    assert.equal(totals.questionHistograms["core-01"]?.["-1"], 10);
-    assert.equal(totals.questionHistograms["core-01"]?.priority2x, 10);
-    assert.equal(totals.questionHistograms["core-02"]?.["-0.5"], 10);
-    assert.equal(totals.questionHistograms["core-03"]?.["0"], 10);
-    assert.equal(totals.questionHistograms["core-04"]?.["0.5"], 10);
-    assert.equal(totals.questionHistograms["core-04"]?.priority2x, 10);
-    assert.equal(totals.questionHistograms["core-05"]?.["1"], 10);
-    assert.equal(totals.questionHistograms["core-06"]?.skip, 10);
-    assert.equal(totals.questionHistograms["core-06"]?.total, 10);
+    assert.equal(totals.questionHistograms["q-core-01"]?.["-1"], 10);
+    assert.equal(totals.questionHistograms["q-core-01"]?.priority2x, 10);
+    assert.equal(totals.questionHistograms["q-core-02"]?.["-0.5"], 10);
+    assert.equal(totals.questionHistograms["q-core-03"]?.["0"], 10);
+    assert.equal(totals.questionHistograms["q-core-04"]?.["0.5"], 10);
+    assert.equal(totals.questionHistograms["q-core-04"]?.priority2x, 10);
+    assert.equal(totals.questionHistograms["q-core-05"]?.["1"], 10);
+    assert.equal(totals.questionHistograms["q-core-06"]?.skip, 10);
+    assert.equal(totals.questionHistograms["q-core-06"]?.total, 10);
     assert.equal(totals.updatedAt, new Date(fakeNow).toISOString());
   });
 
@@ -478,12 +497,12 @@ describe("FirestoreShardedQuizStatsStore", () => {
     assert.equal(totals.densityGrid[12]?.[10], 0);
     assert.equal(totals.densityGrid[8]?.[14], 1);
     // Old topMatch removed (0 clamped & omitted), new topMatch = 1
-    assert.equal(totals.topMatchCounts["candidat-alpha"], undefined);
-    assert.equal(totals.topMatchCounts["candidat-beta"], 1);
+    assert.equal(totals.topMatchCounts["lepen"], undefined);
+    assert.equal(totals.topMatchCounts["melenchon"], 1);
     // Deepen question deltas recorded with dot-safe round-trip
-    assert.equal(totals.questionHistograms["deepen-01"]?.["0.5"], 1);
-    assert.equal(totals.questionHistograms["deepen-01"]?.priority2x, 1);
-    assert.equal(totals.questionHistograms["deepen-02"]?.["-0.5"], 1);
+    assert.equal(totals.questionHistograms["q-deep-01"]?.["0.5"], 1);
+    assert.equal(totals.questionHistograms["q-deep-01"]?.priority2x, 1);
+    assert.equal(totals.questionHistograms["q-deep-02"]?.["-0.5"], 1);
 
     // Extra spurious deepen decrement clamps cleanly at >= 0 on merged read
     await store.recordDeepenDelta(
@@ -492,15 +511,15 @@ describe("FirestoreShardedQuizStatsStore", () => {
         oldBinY: 12,
         newBinX: 14,
         newBinY: 8,
-        oldTopMatchCandidateId: "candidat-alpha",
-        newTopMatchCandidateId: "candidat-beta",
+        oldTopMatchCandidateId: "lepen",
+        newTopMatchCandidateId: "melenchon",
         questionDeltas: [],
       }),
     );
     const clampedTotals = await store.readAggregates();
     assert.equal(clampedTotals.totalCompletions, 1);
     assert.equal(clampedTotals.densityGrid[12]?.[10], 0);
-    assert.equal(clampedTotals.topMatchCounts["candidat-alpha"], undefined);
+    assert.equal(clampedTotals.topMatchCounts["lepen"], undefined);
   });
 
   it("caches reads for 45s TTL, invalidates on write, and deduplicates concurrent GETs", async () => {
@@ -687,6 +706,342 @@ describe("quiz-protection zero-PII guards", () => {
     assert.equal(lowScore.ok, false);
     assert.equal(lowScore.reason, "low_score");
   });
+
+  it("resolves stricter deepen_delta burst limit bounded by global burst limit", () => {
+    assert.equal(
+      resolveDeepenBurstLimitPerMin(undefined, 600),
+      DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN,
+    );
+    assert.equal(resolveDeepenBurstLimitPerMin("40", 600), 40);
+    // Clamped so deepen_delta limit can never exceed global limit
+    assert.equal(resolveDeepenBurstLimitPerMin("500", 100), 100);
+    assert.equal(resolveDeepenBurstLimitPerMin(undefined, 50), 50);
+    assert.equal(resolveDeepenBurstLimitPerMin("0", 600), 1);
+    assert.equal(
+      resolveDeepenBurstLimitPerMin("not-a-number", 600),
+      DEFAULT_DEEPEN_BURST_LIMIT_PER_MIN,
+    );
+  });
+
+  it("validates candidate slugs and quiz item IDs strictly against corpus allowlist", () => {
+    const allowlist = createQuizStatsCorpusAllowlist(
+      ["lepen", "melenchon"],
+      ["q-core-01", "q-deep-01"],
+    );
+
+    assert.equal(
+      validateQuizStatsAllowlist(
+        {
+          kind: "core_completion",
+          topMatchCandidateId: "lepen",
+          questionDeltas: [{ itemId: "q-core-01" }],
+        },
+        allowlist,
+      ).valid,
+      true,
+    );
+
+    assert.equal(
+      validateQuizStatsAllowlist(
+        {
+          kind: "core_completion",
+          topMatchCandidateId: null,
+          questionDeltas: [{ itemId: "q-core-01" }],
+        },
+        allowlist,
+      ).valid,
+      true,
+    );
+
+    const badCand = validateQuizStatsAllowlist(
+      {
+        kind: "core_completion",
+        topMatchCandidateId: "fabricated-candidate",
+        questionDeltas: [{ itemId: "q-core-01" }],
+      },
+      allowlist,
+    );
+    assert.equal(badCand.valid, false);
+    assert.equal(badCand.error, "unknown_candidate_id");
+    assert.equal(badCand.issues[0]?.path, "topMatchCandidateId");
+
+    const badDeepen = validateQuizStatsAllowlist(
+      {
+        kind: "deepen_delta",
+        oldTopMatchCandidateId: "ghost-old",
+        newTopMatchCandidateId: "ghost-new",
+        questionDeltas: [{ itemId: "q-fabricated-99" }],
+      },
+      allowlist,
+    );
+    assert.equal(badDeepen.valid, false);
+    assert.equal(badDeepen.error, "unknown_candidate_id");
+    assert.equal(badDeepen.issues.length, 3);
+    assert.equal(badDeepen.issues[0]?.path, "oldTopMatchCandidateId");
+    assert.equal(badDeepen.issues[1]?.path, "newTopMatchCandidateId");
+    assert.equal(badDeepen.issues[2]?.path, "questionDeltas.0.itemId");
+    assert.equal(badDeepen.issues[2]?.code, "unknown_quiz_item_id");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 3b. Lazy Opt-In reCAPTCHA Enterprise Client Helper Tests
+// ---------------------------------------------------------------------------
+
+describe("recaptcha-client lazy opt-in helper (CNIL zero-tracker)", () => {
+  const savedSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+  beforeEach(() => {
+    delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+    resetRecaptchaClientForTests();
+  });
+
+  afterEach(() => {
+    if (savedSiteKey === undefined) {
+      delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+    } else {
+      process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY = savedSiteKey;
+    }
+    resetRecaptchaClientForTests();
+  });
+
+  function createMockDom(options: {
+    onAppend?: (
+      script: RecaptchaScriptElementLike,
+      fire: (type: "load" | "error") => void,
+    ) => void;
+  } = {}) {
+    const createdScripts: Array<{
+      script: RecaptchaScriptElementLike;
+      attributes: Record<string, string>;
+    }> = [];
+    const listenerMap = new WeakMap<
+      RecaptchaScriptElementLike,
+      Record<"load" | "error", Set<() => void>>
+    >();
+    let createElementCalls = 0;
+    let appendChildCalls = 0;
+
+    const doc: RecaptchaDocumentLike = {
+      createElement: () => {
+        createElementCalls += 1;
+        const listeners: Record<"load" | "error", Set<() => void>> = {
+          load: new Set(),
+          error: new Set(),
+        };
+        const attributes: Record<string, string> = {};
+        const script: RecaptchaScriptElementLike = {
+          src: "",
+          async: false,
+          defer: false,
+          setAttribute: (name, value) => {
+            attributes[name] = value;
+          },
+          addEventListener: (type, listener) => {
+            listeners[type].add(listener);
+          },
+          removeEventListener: (type, listener) => {
+            listeners[type].delete(listener);
+          },
+        };
+        listenerMap.set(script, listeners);
+        createdScripts.push({ script, attributes });
+        return script;
+      },
+      head: {
+        appendChild: (node) => {
+          appendChildCalls += 1;
+          const listeners = listenerMap.get(node);
+          const fire = (type: "load" | "error") => {
+            const handlers = listeners ? [...listeners[type]] : [];
+            for (const handler of handlers) {
+              handler();
+            }
+          };
+          options.onAppend?.(node, fire);
+          return node;
+        },
+      },
+    };
+
+    return {
+      doc,
+      createdScripts,
+      getCreateElementCalls: () => createElementCalls,
+      getAppendChildCalls: () => appendChildCalls,
+    };
+  }
+
+  it("is a pure no-op with zero DOM mutations or calls when NEXT_PUBLIC_RECAPTCHA_SITE_KEY is unset", async () => {
+    assert.equal(isRecaptchaClientEnabled(), false);
+    assert.equal(isRecaptchaClientEnabled(""), false);
+    assert.equal(isRecaptchaClientEnabled("   "), false);
+
+    const dom = createMockDom();
+    let executeCalled = false;
+    const win: RecaptchaWindowLike = {
+      grecaptcha: {
+        enterprise: {
+          ready: (cb) => cb(),
+          execute: async () => {
+            executeCalled = true;
+            return "should-never-run";
+          },
+        },
+      },
+    };
+
+    const tokenDefault = await getRecaptchaEnterpriseToken({
+      doc: dom.doc,
+      win,
+    });
+    const tokenEmptyOverride = await getRecaptchaEnterpriseToken({
+      siteKey: "   ",
+      doc: dom.doc,
+      win,
+    });
+
+    assert.equal(tokenDefault, undefined);
+    assert.equal(tokenEmptyOverride, undefined);
+    assert.equal(dom.getCreateElementCalls(), 0);
+    assert.equal(dom.getAppendChildCalls(), 0);
+    assert.equal(executeCalled, false);
+  });
+
+  it("lazily injects enterprise.js and invokes grecaptcha.enterprise.execute with matching action when configured", async () => {
+    const testKey = "6LeTestSiteKey/With+Chars";
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY = testKey;
+    assert.equal(isRecaptchaClientEnabled(), true);
+
+    const executedCalls: Array<{ siteKey: string; action: string }> = [];
+    const win: RecaptchaWindowLike = {};
+
+    const dom = createMockDom({
+      onAppend: (_script, fire) => {
+        queueMicrotask(() => {
+          win.grecaptcha = {
+            enterprise: {
+              ready: (cb) => cb(),
+              execute: async (key, opts) => {
+                executedCalls.push({ siteKey: key, action: opts.action });
+                return "enterprise-token-abc123";
+              },
+            },
+          };
+          fire("load");
+        });
+      },
+    });
+
+    const firstToken = await getRecaptchaEnterpriseToken({
+      doc: dom.doc,
+      win,
+    });
+    assert.equal(firstToken, "enterprise-token-abc123");
+    assert.equal(dom.getCreateElementCalls(), 1);
+    assert.equal(dom.getAppendChildCalls(), 1);
+    assert.equal(
+      dom.createdScripts[0]?.script.src,
+      buildRecaptchaEnterpriseScriptUrl(testKey),
+    );
+    assert.equal(
+      dom.createdScripts[0]?.script.src,
+      `https://www.google.com/recaptcha/enterprise.js?render=${encodeURIComponent(testKey)}`,
+    );
+    assert.equal(dom.createdScripts[0]?.script.async, true);
+    assert.equal(dom.createdScripts[0]?.script.defer, true);
+    assert.equal(
+      dom.createdScripts[0]?.attributes["data-recaptcha-enterprise"],
+      "true",
+    );
+    assert.deepEqual(executedCalls, [
+      { siteKey: testKey, action: DEFAULT_RECAPTCHA_EXPECTED_ACTION },
+    ]);
+
+    // Subsequent deepen_delta submission reuses loaded grecaptcha without injecting another script
+    const secondToken = await getRecaptchaEnterpriseToken({
+      doc: dom.doc,
+      win,
+    });
+    assert.equal(secondToken, "enterprise-token-abc123");
+    assert.equal(dom.getAppendChildCalls(), 1);
+    assert.equal(executedCalls.length, 2);
+  });
+
+  it("gracefully resolves undefined on script load error, execute rejection, or timeout and allows retry", async () => {
+    let attempt = 0;
+    const win: RecaptchaWindowLike = {};
+    const dom = createMockDom({
+      onAppend: (_script, fire) => {
+        attempt += 1;
+        if (attempt === 1) {
+          queueMicrotask(() => fire("error"));
+        } else {
+          queueMicrotask(() => {
+            win.grecaptcha = {
+              enterprise: {
+                ready: (cb) => cb(),
+                execute: async () => "recovered-token",
+              },
+            };
+            fire("load");
+          });
+        }
+      },
+    });
+
+    // First attempt fails to load script -> undefined (no throw)
+    const failed = await getRecaptchaEnterpriseToken({
+      siteKey: "site-key-retry",
+      doc: dom.doc,
+      win,
+    });
+    assert.equal(failed, undefined);
+
+    // Second attempt retries script injection cleanly and succeeds
+    const recovered = await getRecaptchaEnterpriseToken({
+      siteKey: "site-key-retry",
+      doc: dom.doc,
+      win,
+    });
+    assert.equal(recovered, "recovered-token");
+    assert.equal(dom.getAppendChildCalls(), 2);
+
+    // Timeout when ready() never fires -> gracefully returns undefined without hanging
+    const timeoutToken = await getRecaptchaEnterpriseToken({
+      siteKey: "site-key-timeout",
+      timeoutMs: 20,
+      doc: dom.doc,
+      win: {
+        grecaptcha: {
+          enterprise: {
+            ready: () => {
+              // intentionally never calls callback
+            },
+            execute: async () => "never-reached",
+          },
+        },
+      },
+    });
+    assert.equal(timeoutToken, undefined);
+
+    // Rejected execute() -> gracefully returns undefined
+    const rejectedToken = await getRecaptchaEnterpriseToken({
+      siteKey: "site-key-reject",
+      doc: dom.doc,
+      win: {
+        grecaptcha: {
+          enterprise: {
+            ready: (cb) => cb(),
+            execute: async () => {
+              throw new Error("network failure");
+            },
+          },
+        },
+      },
+    });
+    assert.equal(rejectedToken, undefined);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -700,14 +1055,20 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     delete process.env.RECAPTCHA_ENTERPRISE_ENABLED;
     delete process.env.RECAPTCHA_PROJECT_ID;
     delete process.env.RECAPTCHA_SITE_KEY;
+    delete process.env.QUIZ_STATS_BURST_LIMIT_PER_MIN;
+    delete process.env.QUIZ_STATS_DEEPEN_BURST_LIMIT_PER_MIN;
     resetQuizStatsStoreForTests();
     resetQuizBurstLimiterForTests();
+    resetQuizDeepenBurstLimiterForTests();
+    resetQuizCorpusAllowlistOverrideForTests();
   });
 
   afterEach(() => {
     process.env = { ...savedEnv };
     resetQuizStatsStoreForTests();
     resetQuizBurstLimiterForTests();
+    resetQuizDeepenBurstLimiterForTests();
+    resetQuizCorpusAllowlistOverrideForTests();
   });
 
   it("exports Node.js runtime and force-dynamic rendering", () => {
@@ -795,11 +1156,11 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     // 1 shifted to (14, 8) + 24 at (10, 12)
     assert.equal(unlockBody.densityGrid[8]?.[14], 1);
     assert.equal(unlockBody.densityGrid[12]?.[10], 24);
-    assert.equal(unlockBody.topMatchCounts["candidat-beta"], 1);
-    assert.equal(unlockBody.topMatchCounts["candidat-alpha"], 24);
-    assert.equal(unlockBody.questionHistograms["core-02"]?.["-0.5"], 25);
-    assert.equal(unlockBody.questionHistograms["core-04"]?.["0.5"], 25);
-    assert.equal(unlockBody.questionHistograms["deepen-01"]?.["0.5"], 1);
+    assert.equal(unlockBody.topMatchCounts["melenchon"], 1);
+    assert.equal(unlockBody.topMatchCounts["lepen"], 24);
+    assert.equal(unlockBody.questionHistograms["q-core-02"]?.["-0.5"], 25);
+    assert.equal(unlockBody.questionHistograms["q-core-04"]?.["0.5"], 25);
+    assert.equal(unlockBody.questionHistograms["q-deep-01"]?.["0.5"], 1);
   });
 
   it("strictly rejects extra/PII fields (including ip, email, userAgent, recaptchaToken when disabled)", async () => {
@@ -881,5 +1242,302 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     );
     assert.equal(piiRes.status, 400);
     assertZeroSetCookieAndPrivacyHeaders(piiRes);
+  });
+
+  it("enforces strict published-corpus allowlists for candidate slugs and quiz item IDs", async () => {
+    const store = new InMemoryShardedQuizStatsStore();
+    setQuizStatsStoreForTests(store);
+
+    // Sanity-check real corpus IDs are accepted (including null topMatch)
+    const corpus = getCorpusData();
+    const realCandA = corpus.candidates[0]?.id;
+    const realCandB = corpus.candidates[1]?.id;
+    const realCoreItem = corpus.quizItems.find((q) => q.tier === "core_15")?.id;
+    const realDeepenItem = corpus.quizItems.find(
+      (q) => q.tier === "deepen_pool",
+    )?.id;
+    assert.ok(realCandA && realCandB && realCoreItem && realDeepenItem);
+
+    const okCore = await POST(
+      makeJsonPostRequest(
+        makeCorePayload({
+          topMatchCandidateId: realCandA,
+          questionDeltas: [
+            { itemId: realCoreItem, bucket: "1", priority2x: false },
+          ],
+        }),
+      ),
+    );
+    assert.equal(okCore.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(okCore);
+
+    const okNullMatch = await POST(
+      makeJsonPostRequest(
+        makeCorePayload({
+          topMatchCandidateId: null,
+          questionDeltas: [
+            { itemId: realCoreItem, bucket: "skip", priority2x: false },
+          ],
+        }),
+      ),
+    );
+    assert.equal(okNullMatch.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(okNullMatch);
+
+    const okDeepen = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({
+          oldTopMatchCandidateId: realCandA,
+          newTopMatchCandidateId: realCandB,
+          questionDeltas: [
+            { itemId: realDeepenItem, bucket: "0.5", priority2x: true },
+          ],
+        }),
+      ),
+    );
+    assert.equal(okDeepen.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(okDeepen);
+
+    // Reject unknown topMatchCandidateId on core_completion
+    const badTopMatchRes = await POST(
+      makeJsonPostRequest(
+        makeCorePayload({ topMatchCandidateId: "candidat-alpha" }),
+      ),
+    );
+    assert.equal(badTopMatchRes.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(badTopMatchRes);
+    const badTopMatchBody = (await badTopMatchRes.json()) as {
+      error: string;
+      issues: Array<{ path: string; code: string }>;
+    };
+    assert.equal(badTopMatchBody.error, "unknown_candidate_id");
+    assert.equal(badTopMatchBody.issues[0]?.path, "topMatchCandidateId");
+
+    // Reject unknown oldTopMatchCandidateId on deepen_delta
+    const badOldTopRes = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({ oldTopMatchCandidateId: "unknown-old-slug" }),
+      ),
+    );
+    assert.equal(badOldTopRes.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(badOldTopRes);
+    const badOldTopBody = (await badOldTopRes.json()) as {
+      error: string;
+      issues: Array<{ path: string; code: string }>;
+    };
+    assert.equal(badOldTopBody.error, "unknown_candidate_id");
+    assert.equal(badOldTopBody.issues[0]?.path, "oldTopMatchCandidateId");
+
+    // Reject unknown newTopMatchCandidateId on deepen_delta
+    const badNewTopRes = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({ newTopMatchCandidateId: "unknown-new-slug" }),
+      ),
+    );
+    assert.equal(badNewTopRes.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(badNewTopRes);
+    const badNewTopBody = (await badNewTopRes.json()) as {
+      error: string;
+      issues: Array<{ path: string; code: string }>;
+    };
+    assert.equal(badNewTopBody.error, "unknown_candidate_id");
+    assert.equal(badNewTopBody.issues[0]?.path, "newTopMatchCandidateId");
+
+    // Reject fabricated questionDeltas[].itemId on core_completion
+    const badCoreItemRes = await POST(
+      makeJsonPostRequest(
+        makeCorePayload({
+          questionDeltas: [
+            { itemId: "q-fabricated-999", bucket: "0", priority2x: false },
+          ],
+        }),
+      ),
+    );
+    assert.equal(badCoreItemRes.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(badCoreItemRes);
+    const badCoreItemBody = (await badCoreItemRes.json()) as {
+      error: string;
+      issues: Array<{ path: string; code: string }>;
+    };
+    assert.equal(badCoreItemBody.error, "unknown_quiz_item_id");
+    assert.equal(badCoreItemBody.issues[0]?.path, "questionDeltas.0.itemId");
+
+    // Reject fabricated questionDeltas[].itemId on deepen_delta
+    const badDeepenItemRes = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({
+          questionDeltas: [
+            { itemId: "deepen-fake-01", bucket: "1", priority2x: false },
+          ],
+        }),
+      ),
+    );
+    assert.equal(badDeepenItemRes.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(badDeepenItemRes);
+    const badDeepenItemBody = (await badDeepenItemRes.json()) as {
+      error: string;
+      issues: Array<{ path: string; code: string }>;
+    };
+    assert.equal(badDeepenItemBody.error, "unknown_quiz_item_id");
+    assert.equal(badDeepenItemBody.issues[0]?.path, "questionDeltas.0.itemId");
+
+    // Verify rejected payloads never polluted aggregates (still exactly 2 completions)
+    const totals = await store.readAggregates();
+    assert.equal(totals.totalCompletions, 2);
+    assert.equal(totals.topMatchCounts["candidat-alpha"], undefined);
+    assert.equal(totals.topMatchCounts["unknown-new-slug"], undefined);
+    assert.equal(totals.questionHistograms["q-fabricated-999"], undefined);
+    assert.equal(totals.questionHistograms["deepen-fake-01"], undefined);
+  });
+
+  it("enforces separate stricter deepen_delta burst guardrail without blocking normal core_completion", async () => {
+    const store = new InMemoryShardedQuizStatsStore();
+    setQuizStatsStoreForTests(store);
+    setQuizBurstLimiterForTests(new AggregateBurstLimiter({ limitPerMin: 100 }));
+    setQuizDeepenBurstLimiterForTests(
+      new AggregateBurstLimiter({ limitPerMin: 2 }),
+    );
+
+    // Initial core_completion succeeds
+    const core1 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(core1.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(core1);
+
+    // 2 deepen_delta writes succeed within the stricter deepen bucket
+    const deepen1 = await POST(makeJsonPostRequest(makeDeepenPayload()));
+    assert.equal(deepen1.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(deepen1);
+
+    const deepen2 = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({
+          oldBinX: 14,
+          oldBinY: 8,
+          newBinX: 15,
+          newBinY: 7,
+          oldTopMatchCandidateId: "melenchon",
+          newTopMatchCandidateId: "glucksmann",
+        }),
+      ),
+    );
+    assert.equal(deepen2.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(deepen2);
+
+    // 3rd deepen_delta hits HTTP 429 even if attacker rotates X-Forwarded-For / Cookie headers (zero IP/cookie keying)
+    const blockedDeepen = await POST(
+      makeJsonPostRequest(
+        makeDeepenPayload({
+          oldTopMatchCandidateId: "glucksmann",
+          newTopMatchCandidateId: "philippe",
+        }),
+        {
+          "X-Forwarded-For": "198.51.100.77",
+          Cookie: "ignored=1",
+        },
+      ),
+    );
+    assert.equal(blockedDeepen.status, 429);
+    assertZeroSetCookieAndPrivacyHeaders(blockedDeepen);
+    assert.ok(Number(blockedDeepen.headers.get("retry-after")) >= 1);
+    const blockedBody = (await blockedDeepen.json()) as { error: string };
+    assert.equal(blockedBody.error, "deepen_rate_limit_exceeded");
+
+    // Normal core_completion STILL succeeds with HTTP 200 while deepen_delta is throttled
+    const core2 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(core2.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(core2);
+
+    // Blocked 3rd deepen_delta must NOT have shifted glucksmann -> philippe
+    const totals = await store.readAggregates();
+    assert.equal(totals.totalCompletions, 2);
+    assert.equal(totals.topMatchCounts["glucksmann"], 1);
+    assert.equal(totals.topMatchCounts["philippe"], undefined);
+  });
+
+  it("emits zero Set-Cookie headers across every response status (200, 400, 403, 413, 429, 500, 503)", async () => {
+    setQuizStatsStoreForTests(new InMemoryShardedQuizStatsStore());
+
+    // 200 (GET + POST)
+    const get200 = await GET();
+    assert.equal(get200.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(get200);
+
+    const post200 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(post200.status, 200);
+    assertZeroSetCookieAndPrivacyHeaders(post200);
+
+    // 400 (malformed JSON, schema error, allowlist error)
+    const post400Json = await POST(makeJsonPostRequest("{not-valid-json"));
+    assert.equal(post400Json.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(post400Json);
+
+    const post400Allowlist = await POST(
+      makeJsonPostRequest(
+        makeCorePayload({ topMatchCandidateId: "nonexistent-candidate" }),
+      ),
+    );
+    assert.equal(post400Allowlist.status, 400);
+    assertZeroSetCookieAndPrivacyHeaders(post400Allowlist);
+
+    // 413 (payload too large)
+    const post413 = await POST(
+      makeJsonPostRequest(makeCorePayload(), {
+        "Content-Length": String(MAX_QUIZ_STATS_PAYLOAD_BYTES + 100),
+      }),
+    );
+    assert.equal(post413.status, 413);
+    assertZeroSetCookieAndPrivacyHeaders(post413);
+
+    // 403 (opt-in reCAPTCHA missing token)
+    process.env.RECAPTCHA_ENTERPRISE_ENABLED = "true";
+    process.env.RECAPTCHA_PROJECT_ID = "france-2027-prod";
+    process.env.RECAPTCHA_SITE_KEY = "site-key-prod";
+    const post403 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(post403.status, 403);
+    assertZeroSetCookieAndPrivacyHeaders(post403);
+    delete process.env.RECAPTCHA_ENTERPRISE_ENABLED;
+    delete process.env.RECAPTCHA_PROJECT_ID;
+    delete process.env.RECAPTCHA_SITE_KEY;
+
+    // 429 (deepen burst + global burst)
+    setQuizDeepenBurstLimiterForTests(
+      new AggregateBurstLimiter({ limitPerMin: 1 }),
+    );
+    await POST(makeJsonPostRequest(makeDeepenPayload()));
+    const post429Deepen = await POST(makeJsonPostRequest(makeDeepenPayload()));
+    assert.equal(post429Deepen.status, 429);
+    assertZeroSetCookieAndPrivacyHeaders(post429Deepen);
+    resetQuizDeepenBurstLimiterForTests();
+
+    // 500 (unexpected internal failure inside allowlist loader)
+    setQuizCorpusAllowlistOverrideForTests(() => {
+      throw new Error("simulated internal allowlist failure");
+    });
+    const post500 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(post500.status, 500);
+    assertZeroSetCookieAndPrivacyHeaders(post500);
+    const body500 = (await post500.json()) as { error: string };
+    assert.equal(body500.error, "internal_error");
+    resetQuizCorpusAllowlistOverrideForTests();
+
+    // 503 (storage unavailable on GET and POST)
+    setQuizStatsStoreForTests({
+      backendId: "memory_sharded",
+      readAggregates: async () => {
+        throw new Error("simulated store outage");
+      },
+      recordCoreCompletion: async () => {
+        throw new Error("simulated store outage");
+      },
+      recordDeepenDelta: async () => {
+        throw new Error("simulated store outage");
+      },
+    });
+    const get503 = await GET();
+    assert.equal(get503.status, 503);
+    assertZeroSetCookieAndPrivacyHeaders(get503);
+    const post503 = await POST(makeJsonPostRequest(makeCorePayload()));
+    assert.equal(post503.status, 503);
+    assertZeroSetCookieAndPrivacyHeaders(post503);
   });
 });

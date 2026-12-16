@@ -10,6 +10,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { EditorialColophon } from "@/components/layout/EditorialColophon";
 import { MastheadNav } from "@/components/layout/MastheadNav";
 import { ModeMasqueBanner } from "@/components/layout/ModeMasqueBanner";
@@ -52,10 +53,13 @@ export async function generateMetadata({
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
 
-  return {
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "",
     title: t("siteTitle"),
     description: t("siteSubtitle"),
-  };
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function LocaleLayout({

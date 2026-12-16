@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { MethodologyView } from "@/components/methode/MethodologyView";
 import type { BlindBatchMetadata } from "@/components/methode/CrossModelReliabilityPanel";
 import type { LightweightCandidate } from "@/components/methode/exporters";
@@ -93,7 +94,13 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
-  return { title: t("methodeTitle") };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "/methode",
+    title: t("methodeTitle"),
+    description: t("methodeDescription"),
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function MethodePage({

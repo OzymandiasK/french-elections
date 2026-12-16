@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { QuizWorkspace } from "@/components/quiz/QuizWorkspace";
 import type { QuizTopicBriefLink } from "@/components/quiz/types";
 
@@ -16,7 +17,13 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
-  return { title: t("quizTitle") };
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: "/quiz",
+    title: t("quizTitle"),
+    description: t("quizDescription"),
+    siteName: t("siteTitle"),
+  });
 }
 
 export default async function QuizPage({

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { isPilotVeracitySample } from "@/lib/coverage";
 import type { HydratedClaim } from "@/lib/data";
 import type { PolicyDomain } from "@/lib/schemas";
 import {
@@ -285,6 +286,19 @@ function ExhibitItem({
                       {cit.year ? ` (${cit.year})` : ""} ·{" "}
                       {copy.sheet.tierLabels[cit.tier]}
                       {cit.doi ? ` · DOI ${cit.doi}` : ""}
+                      {cit.archive_url && (
+                        <>
+                          {" · "}
+                          <a
+                            href={cit.archive_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link"
+                          >
+                            {copy.sheet.archiveLinkLabel} ↗
+                          </a>
+                        </>
+                      )}
                     </div>
                     {cit.tier === 4 && cit.orientation_disclosure && (
                       <div className="mt-0.5 text-[0.73rem] italic text-[var(--ink-faint)]">
@@ -363,6 +377,8 @@ export function ClaimSheet({
   const evaluatedTotal = high + mod + cont + insuff;
   const hasVeracityScore =
     veracity.weighted_score != null && veracity.support_tier != null;
+  const isPilotVeracity =
+    hasVeracityScore && isPilotVeracitySample(veracity.scored_claim_count);
 
   const sortedClaims = [...entry.filteredClaims].sort((a, b) =>
     b.statementDate.localeCompare(a.statementDate),
@@ -417,7 +433,7 @@ export function ClaimSheet({
               blindSealUrl={cand.blindSealUrl}
               ringColor={entry.ringColor}
               size={64}
-              dashedRing={entry.isArchived}
+              dashedRing={entry.isArchived || entry.isPartialCoverage}
             />
             <div className="min-w-0">
               <h2
@@ -491,6 +507,13 @@ export function ClaimSheet({
                   <div className="mt-0.5 font-serif text-[0.76rem] italic text-[var(--accent)]">
                     {copy.supportTierLabels[veracity.support_tier!]}
                   </div>
+                  {isPilotVeracity && (
+                    <div className="tabular mt-0.5 text-[0.7rem] italic text-[var(--ink-faint)]">
+                      {copy.tooltip.pilotVeracitySample(
+                        veracity.scored_claim_count,
+                      )}
+                    </div>
+                  )}
                 </>
               ) : (
                 <div className="mt-0.5 font-serif text-[0.9rem] italic leading-[1.3] text-[var(--ink-muted)]">
@@ -668,12 +691,21 @@ export function ClaimSheet({
 
           {/* Coordinate Provenance & CHES Calibration */}
           {(entry.isIndicativeCoord ||
+            entry.isPartialCoverage ||
             selectedDomain !== "all" ||
             (!masked && cand.coordinates?.ches_delta != null)) && (
             <div className="border-b border-[var(--rule)] py-4">
               <h3 className="editorial-kicker mb-1.5">
                 {copy.sheet.coordsHeading}
               </h3>
+              {entry.isPartialCoverage && (
+                <p className="tabular mb-1.5 mt-0 border-l-[1.5px] border-[var(--ochre)] pl-2.5 font-serif text-[0.83rem] italic leading-[1.46] text-[var(--ink-muted)]">
+                  {copy.sheet.coordsPartialCoverageNote(
+                    cand.codedStanceCount,
+                    cand.stanceItemsTotal,
+                  )}
+                </p>
+              )}
               {selectedDomain !== "all" && (
                 <p className="mb-1.5 mt-0 text-[0.83rem] text-[var(--ink-muted)]">
                   {copy.sheet.domainActiveNote(copy.domainShort[selectedDomain])}

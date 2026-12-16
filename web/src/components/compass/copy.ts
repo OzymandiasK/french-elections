@@ -56,6 +56,7 @@ export interface CompassCopy {
   untestedInWindow: string;
   untestedShort: string;
   microKey: string;
+  partialCoverageLegend: string;
   quizCta: string;
   compareCta: string;
   axisDetails: Record<
@@ -78,6 +79,8 @@ export interface CompassCopy {
     consensusInsuff: string;
     inspectCta: string;
     indicativeRefBadge: string;
+    partialCoverage: (coded: number, total: number) => string;
+    pilotVeracitySample: (count: number) => string;
     singleAxisNoteX: string;
     singleAxisNoteY: string;
   };
@@ -90,6 +93,7 @@ export interface CompassCopy {
     maskedPollNote: string;
     coordsHeading: string;
     coordsIndicativeNote: string;
+    coordsPartialCoverageNote: (coded: number, total: number) => string;
     domainActiveNote: (domainLabel: string) => string;
     veracityHeading: string;
     consensusHeading: string;
@@ -142,6 +146,7 @@ export interface CompassCopy {
     archivedIncludedNote: string;
     claimsMeta: (count: number) => string;
     indicativeCoordTag: string;
+    partialCoverageShort: (coded: number, total: number) => string;
   };
 }
 
@@ -181,13 +186,14 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
     untestedInWindow: "Non testé dans cette fenêtre de 90 jours",
     untestedShort: "Non testé",
     microKey: `Cercle${NNBSP}: intentions de vote (√) · Anneau${NNBSP}: axe économique · Point${NNBSP}: coordonnée exacte`,
+    partialCoverageLegend: `Anneau externe pointillé${NNBSP}: couverture partielle (< 50${NNBSP}% des positions documentées)`,
     quizCta: "Situer vos convictions sur cette boussole →",
     compareCta: "Ouvrir le comparateur face-à-face →",
     axisDetails: {
       xLeft: {
         pole: "Interventionnisme et redistribution",
         axisTitle: "Axe économique (X) · Pôle −1",
-        body: "Rôle étendu de l’État dans l’économie, fiscalité progressive, services publics renforcés et régulation active des marchés. Étalonné sur les 15 propositions socles et confronté aux repères CHES et MARPOR.",
+        body: "Rôle étendu de l’État dans l’économie, fiscalité progressive, services publics renforcés et régulation active des marchés. Étalonné sur les 40 propositions de la boussole (15 socles et 25 d’approfondissement) et confronté aux repères CHES et MARPOR.",
       },
       xRight: {
         pole: "Économie de marché et dérégulation",
@@ -258,6 +264,10 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       consensusInsuff: "Insuff.",
       inspectCta: "Lire le dossier →",
       indicativeRefBadge: "Repère indicatif",
+      partialCoverage: (coded, total) =>
+        `Couverture partielle (${coded}/${total} propositions documentées)`,
+      pilotVeracitySample: (count) =>
+        `Échantillon pilote · N${NNBSP}=${NNBSP}${count}`,
       singleAxisNoteX: "Axe X recalculé pour ce domaine",
       singleAxisNoteY: "Axe Y recalculé pour ce domaine",
     },
@@ -274,7 +284,9 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Note d’hypothèses sondagières volontairement voilée en Mode Masqué afin de préserver l’anonymat politique.",
       coordsHeading: "Positionnement et calibrage",
       coordsIndicativeNote:
-        "Position indicative (repère de famille politique / CHES) — le codage complet sur les 15 propositions socles porte prioritairement sur les candidatures actives qualifiées.",
+        "Position indicative (repère de famille politique / CHES) — le codage complet sur les 40 propositions de la boussole porte prioritairement sur les candidatures actives qualifiées.",
+      coordsPartialCoverageNote: (coded, total) =>
+        `Couverture partielle (${coded}/${total} propositions documentées)${NNBSP}: la position sur la boussole repose sur un nombre limité de prises de position publiques vérifiées et pourra évoluer à mesure que le programme se précise.`,
       domainActiveNote: (domainLabel) =>
         `Coordonnées actualisées pour le domaine «${NNBSP}${domainLabel}${NNBSP}».`,
       veracityHeading: "Véracité pondérée",
@@ -384,6 +396,8 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
             ? "1 affirmation suivie"
             : `${n} affirmations suivies`,
       indicativeCoordTag: "Repère indicatif",
+      partialCoverageShort: (coded, total) =>
+        `Couverture partielle (${coded}/${total})`,
     },
   },
   en: {
@@ -421,13 +435,15 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
     untestedShort: "Not polled",
     microKey:
       "Circle: voting intention (√) · Ring: economic axis · Pin: exact coordinate",
+    partialCoverageLegend:
+      "Dashed outer ring: partial coverage (< 50% of documented positions)",
     quizCta: "Place your own views on this compass →",
     compareCta: "Open head-to-head comparator →",
     axisDetails: {
       xLeft: {
         pole: "State intervention & redistribution",
         axisTitle: "Economic Axis (X) · −1 Pole",
-        body: "Expanded public role in the economy, progressive taxation, stronger public services, and active market regulation. Calibrated on the 15 core propositions and cross-checked against CHES and MARPOR.",
+        body: "Expanded public role in the economy, progressive taxation, stronger public services, and active market regulation. Calibrated across all 40 compass propositions (15 core and 25 precision items) and cross-checked against CHES and MARPOR.",
       },
       xRight: {
         pole: "Free market & deregulation",
@@ -496,6 +512,9 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       consensusInsuff: "Insuff.",
       inspectCta: "Open claim sheet →",
       indicativeRefBadge: "Indicative reference",
+      partialCoverage: (coded, total) =>
+        `Partial coverage (${coded}/${total} documented positions)`,
+      pilotVeracitySample: (count) => `Pilot sample · N = ${count}`,
       singleAxisNoteX: "X axis recalculated for this domain",
       singleAxisNoteY: "Y axis recalculated for this domain",
     },
@@ -512,7 +531,9 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Polling hypothesis notes are veiled in Masked Mode to preserve political anonymity.",
       coordsHeading: "Positioning & calibration",
       coordsIndicativeNote:
-        "Indicative party-family / CHES reference — full 15-proposition coding prioritizes active qualifying contenders.",
+        "Indicative party-family / CHES reference — full 40-proposition coding prioritizes active qualifying contenders.",
+      coordsPartialCoverageNote: (coded, total) =>
+        `Partial coverage (${coded}/${total} documented positions): compass placement rests on a limited set of verified public stances and may shift as fuller manifesto positions are documented.`,
       domainActiveNote: (domainLabel) =>
         `Coordinates recalculated for “${domainLabel}”.`,
       veracityHeading: "Weighted veracity",
@@ -622,6 +643,8 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
             ? "1 tracked claim"
             : `${n} tracked claims`,
       indicativeCoordTag: "Indicative ref.",
+      partialCoverageShort: (coded, total) =>
+        `Partial coverage (${coded}/${total})`,
     },
   },
 };

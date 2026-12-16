@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData, getTopicBriefBySlug } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
 import { pickLocaleText } from "@/lib/typography";
 import { TopicBriefDetailView } from "@/components/themes/TopicBriefDetailView";
 import type { BriefCandidateSummary, BriefNavLink } from "@/components/themes/types";
@@ -25,12 +26,24 @@ export async function generateMetadata({
     ? locale
     : routing.defaultLocale;
   const brief = getTopicBriefBySlug(slug);
+  const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
   if (!brief) {
-    return { title: "France 2027 — Bas les masques" };
+    return buildPageMetadata({
+      locale: resolvedLocale,
+      routePath: "/themes",
+      title: t("siteTitle"),
+      description: t("themesDescription"),
+      siteName: t("siteTitle"),
+    });
   }
-  return {
+  return buildPageMetadata({
+    locale: resolvedLocale,
+    routePath: `/themes/${brief.slug}`,
     title: `${pickLocaleText(brief.title, resolvedLocale)} — France 2027 · Bas les masques`,
-  };
+    description: pickLocaleText(brief.scientific_question, resolvedLocale),
+    siteName: t("siteTitle"),
+    openGraphType: "article",
+  });
 }
 
 export default async function TopicBriefPage({

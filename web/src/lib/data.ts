@@ -15,6 +15,7 @@ import {
   CandidatesSeedFileSchema,
   ClaimSchema,
   InitialClaimsSeedFileSchema,
+  ParliamentaryConsistencyFileSchema,
   ParliamentaryIdsFileSchema,
   PollsExportFileSchema,
   PortraitManifestFileSchema,
@@ -25,6 +26,7 @@ import {
   type BilingualText,
   type CalibrationClaim,
   type CandidateCoordinates,
+  type CandidateParliamentaryConsistency,
   type CandidatePolling,
   type CandidateStatus,
   type CandidateVeracitySummary,
@@ -97,7 +99,12 @@ export interface HydratedCandidate {
   hasCoordinates: boolean;
   ringColor: string;
   chesReference: ChesReferenceRecord | null;
+  codedStanceCount: number;
+  stanceItemsTotal: number;
+  coreCodedStanceCount: number;
+  coreItemsTotal: number;
   parliamentary: ParliamentaryRecord | null;
+  parliamentaryConsistency: CandidateParliamentaryConsistency | null;
   veracity: CandidateVeracitySummary;
   extractedClaimsCount: number;
   claims: HydratedClaim[];
@@ -237,6 +244,10 @@ function loadCorpusUncached(): CorpusData {
     "exports/latest/audit_report.json",
     AuditReportSchema,
   );
+  const parliamentaryConsistencyFile = readOptionalJsonFile(
+    "processed/parliamentary_consistency.json",
+    ParliamentaryConsistencyFileSchema,
+  );
 
   // Merge quiz items with verified candidate stances from candidate_stances_seed.json
   const quizItems: HydratedQuizItem[] = quizItemsFile.quiz_items.map((item) => {
@@ -333,9 +344,23 @@ function loadCorpusUncached(): CorpusData {
   const parlById = new Map(
     parliamentaryFile.candidates.map((p) => [p.candidate_id, p]),
   );
+  const parlConsistencyById = new Map(
+    (parliamentaryConsistencyFile?.candidates ?? []).map((entry) => [
+      entry.candidate_id,
+      entry,
+    ]),
+  );
   const manifestCreditById = new Map(
     (portraitManifest?.credits ?? []).map((c) => [c.candidate_id, c]),
   );
+  const coreQuizItems = quizItems.filter((q) => q.tier === "core_15");
+  const coreItemsTotal = coreQuizItems.length;
+  const hydratedStanceQuizItems = quizItems.filter(
+    (q) => q.candidate_positions.length > 0,
+  );
+  const coverageQuizItems =
+    hydratedStanceQuizItems.length > 0 ? hydratedStanceQuizItems : coreQuizItems;
+  const stanceItemsTotal = coverageQuizItems.length;
 
   // Build hydrated candidate list ordered by polling weight desc (from candidates_polling.json)
   const candidates: HydratedCandidate[] = pollingFile.candidates.map(
@@ -357,6 +382,20 @@ function loadCorpusUncached(): CorpusData {
         quizItems,
         chesRef,
       );
+
+      const codedStanceCount = coverageQuizItems.reduce((count, item) => {
+        const position = item.candidate_positions.find(
+          (pos) => pos.candidate_id === entry.candidate_id,
+        );
+        return position && position.stance !== null ? count + 1 : count;
+      }, 0);
+
+      const coreCodedStanceCount = coreQuizItems.reduce((count, item) => {
+        const position = item.candidate_positions.find(
+          (pos) => pos.candidate_id === entry.candidate_id,
+        );
+        return position && position.stance !== null ? count + 1 : count;
+      }, 0);
 
       const candidateClaims = claims.filter(
         (c) => c.candidateId === entry.candidate_id,
@@ -401,7 +440,12 @@ function loadCorpusUncached(): CorpusData {
         hasCoordinates: coords !== null,
         ringColor: coords ? mineralSpectrum(coords.x) : "#6E6A62",
         chesReference: ches,
+        codedStanceCount,
+        stanceItemsTotal,
+        coreCodedStanceCount,
+        coreItemsTotal,
         parliamentary: parl,
+        parliamentaryConsistency: parlConsistencyById.get(entry.candidate_id) ?? null,
         veracity,
         extractedClaimsCount: candidateClaims.length,
         claims: candidateClaims,

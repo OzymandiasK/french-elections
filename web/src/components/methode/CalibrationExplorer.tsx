@@ -40,7 +40,7 @@ const CONSENSUS_LEVELS: readonly ConsensusStrength[] = [
   "insufficient_data",
 ];
 
-function supportTierColor(tier: SupportTier): string {
+function supportTierColor(tier: SupportTier | null): string {
   switch (tier) {
     case "supported":
       return "var(--accent)";
@@ -52,6 +52,8 @@ function supportTierColor(tier: SupportTier): string {
       return "var(--spectrum-left)";
     case "contradicted":
       return "var(--spectrum-far-left)";
+    case null:
+      return "var(--cons-insuff)";
   }
 }
 
@@ -84,7 +86,9 @@ export function CalibrationExplorer({
   const copy = getMethodeCopy(locale);
 
   const [domainFilter, setDomainFilter] = useState<PolicyDomain | "all">("all");
-  const [tierFilter, setTierFilter] = useState<SupportTier | "all">("all");
+  const [tierFilter, setTierFilter] = useState<
+    SupportTier | "unscored" | "all"
+  >("all");
   const [consensusFilter, setConsensusFilter] = useState<
     ConsensusStrength | "all"
   >("all");
@@ -97,8 +101,14 @@ export function CalibrationExplorer({
   const filtered = useMemo(() => {
     return calibrationClaims.filter((claim) => {
       if (domainFilter !== "all" && claim.domain !== domainFilter) return false;
-      if (tierFilter !== "all" && claim.expected_support_tier !== tierFilter)
+      if (tierFilter === "unscored") {
+        if (claim.expected_support_tier !== null) return false;
+      } else if (
+        tierFilter !== "all" &&
+        claim.expected_support_tier !== tierFilter
+      ) {
         return false;
+      }
       if (
         consensusFilter !== "all" &&
         claim.expected_consensus_strength !== consensusFilter
@@ -436,7 +446,11 @@ export function CalibrationExplorer({
           <select
             aria-label={copy.calFilterTier}
             value={tierFilter}
-            onChange={(e) => setTierFilter(e.target.value as SupportTier | "all")}
+            onChange={(e) =>
+              setTierFilter(
+                e.target.value as SupportTier | "unscored" | "all",
+              )
+            }
             className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
           >
             <option value="all">{copy.calAllTiers}</option>
@@ -445,6 +459,7 @@ export function CalibrationExplorer({
                 {tTiers(tier)}
               </option>
             ))}
+            <option value="unscored">{copy.calUnscoredTierOption}</option>
           </select>
         </label>
 
@@ -489,11 +504,21 @@ export function CalibrationExplorer({
             const isOpen = expandedIds.has(claim.id);
             const tierInk = supportTierColor(claim.expected_support_tier);
             const consInk = consensusColor(claim.expected_consensus_strength);
-            const bandLeft = Math.max(0, Math.min(100, claim.expected_support_min));
-            const bandWidth = Math.max(
-              3,
-              Math.min(100 - bandLeft, claim.expected_support_max - claim.expected_support_min),
-            );
+            const hasNumericBand =
+              claim.expected_support_min !== null &&
+              claim.expected_support_max !== null;
+            const bandLeft = hasNumericBand
+              ? Math.max(0, Math.min(100, claim.expected_support_min!))
+              : 0;
+            const bandWidth = hasNumericBand
+              ? Math.max(
+                  3,
+                  Math.min(
+                    100 - bandLeft,
+                    claim.expected_support_max! - claim.expected_support_min!,
+                  ),
+                )
+              : 0;
 
             return (
               <article key={claim.id} className="py-4">
@@ -546,32 +571,47 @@ export function CalibrationExplorer({
                     </button>
                   </div>
 
-                  {/* Right Expected Band + 0–100 Hairline Range Gauge */}
+                  {/* Right Expected Band + 0–100 Hairline Range Gauge (or Unscored Insufficient-Data Label) */}
                   <div className="tabular flex flex-col justify-start md:items-end">
                     <div className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0">
                       <span className="editorial-kicker">{copy.calExpectedBand}</span>
-                      <span className="font-serif text-[1.08rem] text-[var(--ink)]">
-                        {claim.expected_support_min}–{claim.expected_support_max} / 100
-                      </span>
+                      {hasNumericBand ? (
+                        <span className="font-serif text-[1.08rem] text-[var(--ink)]">
+                          {claim.expected_support_min}–{claim.expected_support_max} / 100
+                        </span>
+                      ) : (
+                        <span className="font-serif text-[1rem] text-[var(--ink-muted)]">
+                          {copy.calUnscoredBandShort}
+                        </span>
+                      )}
                     </div>
-                    <div
-                      className="mt-1.5 h-[5px] w-full max-w-[190px] bg-[var(--paper-recessed)]"
-                      aria-hidden="true"
-                    >
+                    {hasNumericBand ? (
                       <div
-                        className="relative h-full"
-                        style={{
-                          marginLeft: `${bandLeft}%`,
-                          width: `${bandWidth}%`,
-                          backgroundColor: tierInk,
-                        }}
+                        className="mt-1.5 h-[5px] w-full max-w-[190px] bg-[var(--paper-recessed)]"
+                        aria-hidden="true"
+                      >
+                        <div
+                          className="relative h-full"
+                          style={{
+                            marginLeft: `${bandLeft}%`,
+                            width: `${bandWidth}%`,
+                            backgroundColor: tierInk,
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="mt-2 h-0 w-full max-w-[190px] border-t border-dashed border-[var(--cons-insuff)]"
+                        aria-hidden="true"
                       />
-                    </div>
+                    )}
                     <div
-                      className="mt-1 font-serif text-[0.84rem] italic"
+                      className="mt-1 font-serif text-[0.84rem] italic md:text-right"
                       style={{ color: tierInk }}
                     >
-                      {tTiers(claim.expected_support_tier)}
+                      {claim.expected_support_tier !== null
+                        ? tTiers(claim.expected_support_tier)
+                        : copy.calUnscoredBandLabel}
                     </div>
                   </div>
                 </div>

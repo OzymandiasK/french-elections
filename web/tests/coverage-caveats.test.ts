@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  formatPartialCoverageCaveat,
+  formatPilotVeracityLabel,
+  isPartialStanceCoverage,
+  isPilotVeracitySample,
+  MIN_RELIABLE_VERACITY_CLAIMS,
+  PARTIAL_COVERAGE_THRESHOLD,
+} from "@/lib/coverage";
+import { getCorpusData } from "@/lib/data";
+
+describe("coverage & pilot-veracity methodological caveats", () => {
+  it("exports frozen threshold constants", () => {
+    assert.equal(PARTIAL_COVERAGE_THRESHOLD, 0.5);
+    assert.equal(MIN_RELIABLE_VERACITY_CLAIMS, 8);
+  });
+
+  describe("isPartialStanceCoverage", () => {
+    it("triggers strictly when 0 < codedStanceCount / totalStanceItems < 0.5", () => {
+      assert.equal(isPartialStanceCoverage(1, 15), true);
+      assert.equal(isPartialStanceCoverage(4, 15), true);
+      assert.equal(isPartialStanceCoverage(7, 15), true);
+      assert.equal(isPartialStanceCoverage(7, 40), true);
+      assert.equal(isPartialStanceCoverage(19, 40), true);
+    });
+
+    it("does not trigger at or above 50% or when 0 stances are coded", () => {
+      assert.equal(isPartialStanceCoverage(0, 40), false);
+      assert.equal(isPartialStanceCoverage(1, 2), false);
+      assert.equal(isPartialStanceCoverage(8, 15), false);
+      assert.equal(isPartialStanceCoverage(20, 40), false);
+      assert.equal(isPartialStanceCoverage(38, 40), false);
+      assert.equal(isPartialStanceCoverage(40, 40), false);
+    });
+
+    it("guards safely against zero totals, negatives, and non-finite inputs", () => {
+      assert.equal(isPartialStanceCoverage(7, 0), false);
+      assert.equal(isPartialStanceCoverage(-1, 40), false);
+      assert.equal(isPartialStanceCoverage(Number.NaN, 40), false);
+      assert.equal(isPartialStanceCoverage(7, Number.NaN), false);
+    });
+  });
+
+  describe("isPilotVeracitySample", () => {
+    it("triggers for 1..7 scored claims", () => {
+      for (let n = 1; n < MIN_RELIABLE_VERACITY_CLAIMS; n += 1) {
+        assert.equal(
+          isPilotVeracitySample(n),
+          true,
+          `expected pilot caveat for N = ${n}`,
+        );
+      }
+    });
+
+    it("does not trigger for 0 (audit pending) or >= 8 (mature sample)", () => {
+      assert.equal(isPilotVeracitySample(0), false);
+      assert.equal(isPilotVeracitySample(8), false);
+      assert.equal(isPilotVeracitySample(9), false);
+      assert.equal(isPilotVeracitySample(24), false);
+      assert.equal(isPilotVeracitySample(-2), false);
+      assert.equal(isPilotVeracitySample(Number.NaN), false);
+    });
+  });
+
+  describe("real corpus hydration via getCorpusData()", () => {
+    it("exposes codedStanceCount === 7 and stanceItemsTotal === 40 for riner and triggers partial coverage", () => {
+      const corpus = getCorpusData();
+      const riner = corpus.candidates.find((c) => c.id === "riner");
+      assert.ok(riner, "expected riner candidate in hydrated corpus");
+      assert.equal(riner.codedStanceCount, 7);
+      assert.equal(riner.stanceItemsTotal, 40);
+      assert.equal(riner.coreCodedStanceCount, 4);
+      assert.equal(riner.coreItemsTotal, 15);
+      assert.equal(
+        isPartialStanceCoverage(riner.codedStanceCount, riner.stanceItemsTotal),
+        true,
+      );
+    });
+
+    it("does not trigger partial coverage for high-coverage active contenders across all 40 items", () => {
+      const corpus = getCorpusData();
+      const expectedCounts: Record<string, number> = {
+        melenchon: 40,
+        lisnard: 40,
+        glucksmann: 39,
+        retailleau: 39,
+        lepen: 38,
+        attal: 38,
+        philippe: 38,
+        roussel: 38,
+        "dupont-aignan": 36,
+        villepin: 33,
+        zemmour: 32,
+      };
+      for (const [id, expected] of Object.entries(expectedCounts)) {
+        const cand = corpus.candidates.find((c) => c.id === id);
+        assert.ok(cand, `expected ${id} in hydrated corpus`);
+        assert.equal(cand.stanceItemsTotal, 40);
+        assert.equal(cand.coreItemsTotal, 15);
+        assert.equal(cand.codedStanceCount, expected);
+        assert.equal(
+          isPartialStanceCoverage(cand.codedStanceCount, cand.stanceItemsTotal),
+          false,
+        );
+      }
+    });
+
+    it("aligns pilot veracity sample classification with hydrated scored_claim_count", () => {
+      const corpus = getCorpusData();
+      const riner = corpus.candidates.find((c) => c.id === "riner");
+      assert.ok(riner);
+      if (riner.veracity.scored_claim_count === 0) {
+        assert.equal(isPilotVeracitySample(riner.veracity.scored_claim_count), false);
+      }
+
+      const scoredCompassCandidates = corpus.compassCandidates.filter(
+        (c) => c.veracity.scored_claim_count > 0,
+      );
+      assert.ok(
+        scoredCompassCandidates.length > 0,
+        "expected at least one scored compass candidate in corpus",
+      );
+      for (const cand of scoredCompassCandidates) {
+        assert.equal(
+          isPilotVeracitySample(cand.veracity.scored_claim_count),
+          cand.veracity.scored_claim_count < MIN_RELIABLE_VERACITY_CLAIMS,
+        );
+      }
+    });
+  });
+
+  describe("bilingual Imprimerie nationale formatting & Mode Masqué safety", () => {
+    it("formats partial-coverage caveats dynamically without leaking identities", () => {
+      const fr = formatPartialCoverageCaveat(7, 40, "fr");
+      const en = formatPartialCoverageCaveat(7, 40, "en");
+      assert.equal(fr, "Couverture partielle (7/40 propositions documentées)");
+      assert.equal(en, "Partial coverage (7/40 documented positions)");
+      assert.equal(/riner/i.test(fr), false);
+      assert.equal(/riner/i.test(en), false);
+    });
+
+    it("formats pilot-sample veracity labels with U+202F thin no-break spaces in FR", () => {
+      const fr = formatPilotVeracityLabel(4, "fr");
+      const en = formatPilotVeracityLabel(4, "en");
+      assert.equal(fr, "Échantillon pilote · N\u202F=\u202F4");
+      assert.equal(en, "Pilot sample · N = 4");
+    });
+  });
+});
