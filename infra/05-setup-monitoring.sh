@@ -281,7 +281,7 @@ if [[ "$UPTIME_CHECK_PATH" == "/api/health" ]]; then
     "--matcher-type=matches-json-path"
     '--json-path=$.status'
     "--json-path-matcher-type=exact-match"
-    "--matcher-content=ok"
+    '--matcher-content="ok"'
   )
 fi
 
