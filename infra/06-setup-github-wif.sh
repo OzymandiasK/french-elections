@@ -14,7 +14,9 @@
 #      Cloud Build, Artifact Registry, Cloud Run staging/production deploys,
 #      open-data export uploads, and read-only IAM verification — with
 #      `roles/iam.serviceAccountUser` scoped STRICTLY to the Cloud Run runtime
-#      SA (`french-elections-web-sa`), NEVER project-wide.
+#      SA (`french-elections-web-sa`) and the regional Cloud Build execution SA
+#      (`${PROJECT_NUMBER}-compute@developer.gserviceaccount.com`), NEVER
+#      project-wide.
 #   4. Binds `roles/iam.workloadIdentityUser` on the deployer SA strictly for
 #      `principalSet://iam.googleapis.com/projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/<POOL_ID>/attribute.repository/<OWNER>/<REPO>`.
 #   5. Prints copy-paste `gh secret set` / `gh variable set` commands and
@@ -222,7 +224,9 @@ fi
 #     access during `gcloud builds submit` without granting project-wide
 #     `roles/storage.admin`.
 #   - `roles/iam.serviceAccountUser` is NEVER bound project-wide; it is bound
-#     strictly on `${RUNTIME_SA_EMAIL}` below.
+#     strictly on `${RUNTIME_SA_EMAIL}` (Cloud Run runtime) and
+#     `${PROJECT_NUMBER}-compute@developer.gserviceaccount.com` (regional Cloud
+#     Build execution) below.
 #   - `roles/storage.objectAdmin` is scoped strictly to `gs://${EXPORT_BUCKET}`.
 DEPLOYER_PROJECT_ROLES=(
   "roles/run.admin"
@@ -316,6 +320,7 @@ if [[ "$DRY_RUN" == "true" ]]; then
     echo "  gcloud storage buckets add-iam-policy-binding \"gs://${EXPORT_BUCKET}\" --member=\"serviceAccount:${DEPLOYER_SA_EMAIL}\" --role=\"roles/storage.objectAdmin\""
   fi
   echo "  gcloud iam service-accounts add-iam-policy-binding \"${RUNTIME_SA_EMAIL}\" --project=\"${GCP_PROJECT_ID}\" --member=\"serviceAccount:${DEPLOYER_SA_EMAIL}\" --role=\"roles/iam.serviceAccountUser\" --condition=None"
+  echo "  # (If default Compute / Cloud Build SA exists): gcloud iam service-accounts add-iam-policy-binding \"${PLACEHOLDER_NUM}-compute@developer.gserviceaccount.com\" --project=\"${GCP_PROJECT_ID}\" --member=\"serviceAccount:${DEPLOYER_SA_EMAIL}\" --role=\"roles/iam.serviceAccountUser\" --condition=None"
   echo "  # (If ${STAGING_SERVICE_NAME} exists): gcloud run services add-iam-policy-binding \"${STAGING_SERVICE_NAME}\" --project=\"${GCP_PROJECT_ID}\" --region=\"${GCP_REGION}\" --member=\"serviceAccount:${DEPLOYER_SA_EMAIL}\" --role=\"roles/run.invoker\""
   echo ""
   echo "[dry-run] Step 4/5: Bind roles/iam.workloadIdentityUser strictly to ${GITHUB_REPO}:"
@@ -453,6 +458,22 @@ gcloud iam service-accounts add-iam-policy-binding "$RUNTIME_SA_EMAIL" \
   --condition=None \
   --quiet >/dev/null
 echo "    Bound roles/iam.serviceAccountUser STRICTLY on runtime SA ${RUNTIME_SA_EMAIL}."
+
+# Bind roles/iam.serviceAccountUser STRICTLY on the default Compute Engine SA
+# used by regional Cloud Build (`gcloud builds submit --region=europe-west9`)
+# on post-2024 GCP projects — still NEVER project-wide.
+DEFAULT_COMPUTE_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+if gcloud iam service-accounts describe "$DEFAULT_COMPUTE_SA" --project="$GCP_PROJECT_ID" >/dev/null 2>&1; then
+  gcloud iam service-accounts add-iam-policy-binding "$DEFAULT_COMPUTE_SA" \
+    --project="$GCP_PROJECT_ID" \
+    --member="serviceAccount:${DEPLOYER_SA_EMAIL}" \
+    --role="roles/iam.serviceAccountUser" \
+    --condition=None \
+    --quiet >/dev/null
+  echo "    Bound roles/iam.serviceAccountUser STRICTLY on Cloud Build execution SA ${DEFAULT_COMPUTE_SA}."
+else
+  echo "    Default Compute / Cloud Build SA (${DEFAULT_COMPUTE_SA}) not present in this project — skipped cleanly."
+fi
 
 # Bind roles/run.invoker on private staging service if it already exists
 # (roles/run.admin already includes run.routes.invoke for --gcloud-identity-token).

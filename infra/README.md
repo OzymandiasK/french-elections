@@ -86,7 +86,7 @@ infra/06-setup-github-wif.sh --github-repo "<OWNER>/<REPO>"
 **Security guarantees enforced by `06-setup-github-wif.sh`:**
 - Rejects wildcard or malformed repository identifiers (strict `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` validation).
 - Locks the GitHub OIDC provider attribute condition strictly to `assertion.repository == '<OWNER>/<REPO>'`.
-- Creates least-privilege deployer SA `french-elections-cd-sa` (override via `--deployer-sa`) and scopes `roles/iam.serviceAccountUser` **strictly to the runtime SA** (`french-elections-web-sa@...`) — never project-wide.
+- Creates least-privilege deployer SA `french-elections-cd-sa` (override via `--deployer-sa`) and scopes `roles/iam.serviceAccountUser` **strictly to the Cloud Run runtime SA** (`french-elections-web-sa@...`) **and the regional Cloud Build execution SA** (`${PROJECT_NUMBER}-compute@developer.gserviceaccount.com`, when present) — never project-wide.
 - Prints exact copy-paste `gh secret set` and `gh variable set` commands at completion.
 
 ### 3.2 GitHub Environments, Secrets & Variables
