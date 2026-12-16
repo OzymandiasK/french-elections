@@ -1,0 +1,1931 @@
+{
+  "exported_at": "2026-12-16T00:57:29.226630Z",
+  "filters_applied": {},
+  "record_count": 12,
+  "records": [
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Conseil d’orientation des retraites"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-cor-2026",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Rapport annuel du COR juin 2026 — Évolutions et perspectives des retraites en France",
+          "url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+          "venue_or_institution": "Conseil d’orientation des retraites (COR)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/e40274c1-en",
+          "excerpt": null,
+          "id": "cit-oecd-pensions-2025",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Pensions at a Glance 2025",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2025
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Antoine Bozio",
+            "Maxime Tô",
+            "Julie Tréguier"
+          ],
+          "doi": "10.3386/w34576",
+          "excerpt": null,
+          "id": "cit-bozio-2025-nber",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Pension Reforms and Inequalities in France",
+          "url": "https://doi.org/10.3386/w34576",
+          "venue_or_institution": "National Bureau of Economic Research (Working Paper 34576)",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2025
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-pensions",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Social protection statistics — pension expenditure and pension beneficiaries",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Social_protection_statistics_-_pension_expenditure_and_pension_beneficiaries",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-naissances",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Naissances et taux de natalité",
+          "url": "https://www.insee.fr/fr/statistiques/2381380",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        }
+      ],
+      "domain": "budget_debt",
+      "empirical_consensus_range": {
+        "consensus_high": 2.4,
+        "consensus_low": 0.2,
+        "literature_summary": {
+          "en": "French pension spending stands at roughly 14.1% of GDP in 2025 (among the highest in Europe per Eurostat), delivering old-age poverty rates well below the OECD average. Incorporating INSEE’s revised fertility trajectory, the COR’s June 2026 annual report projects deficits widening from ~0.2% of GDP in 2025 to ~2.4% by 2070 under current law. Economists agree on the accounting identity connecting effective retirement age, contribution rates, and replacement ratios, while debating the optimal distributional mix given large socio-economic gaps in healthy life expectancy.",
+          "fr": "Les dépenses de retraite françaises atteignent environ 14,1 % du PIB en 2025 (l’un des niveaux les plus élevés d’Europe selon Eurostat), avec un taux de pauvreté des retraités nettement inférieur à la moyenne de l’OCDE. Dans son rapport annuel de juin 2026 intégrant la baisse récente de la fécondité mesurée par l’INSEE, le COR projette un déficit croissant d’environ 0,2 % du PIB en 2025 jusqu’à 2,4 % du PIB en 2070 à législation inchangée. Les économistes s’accordent sur l’identité comptable liant âge effectif, taux de cotisation et taux de remplacement, tout en divergeant sur l’arbitrage social optimal et les effets d’équité face aux écarts d’espérance de vie selon la catégorie socioprofessionnelle."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "% of GDP",
+          "fr": "% du PIB"
+        }
+      },
+      "id": "brief-01-pensions",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What is the projected financial trajectory of France’s pension system between 2025 and 2070, and what macroeconomic and distributional effects stem from the three adjustment levers (retirement age, revenues, and relative pension generosity)?",
+        "fr": "Quelle est la trajectoire financière projetée du système français de retraites entre 2025 et 2070, et quels effets redistributifs et macroéconomiques produisent les trois leviers d’équilibre (âge de départ, recettes, niveau relatif des pensions) ?"
+      },
+      "slug": "pensions-retirement-age",
+      "title": {
+        "en": "Pensions, Retirement Age & Pay-as-You-Go Sustainability",
+        "fr": "Retraites, âge de départ et soutenabilité de la répartition"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-dette-maastricht",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Dette des administrations publiques au sens de Maastricht par sous-secteur",
+          "url": "https://www.insee.fr/fr/statistiques/2830192",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-depenses-recettes",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Dépenses et recettes publiques",
+          "url": "https://www.insee.fr/fr/statistiques/2381414",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-po-pib",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Taux de prélèvements obligatoires rapportés au produit intérieur brut",
+          "url": "https://www.insee.fr/fr/statistiques/2381412",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-gov-fin",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Government finance statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "European Commission"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-ec-edp-france",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Excessive Deficit Procedure — France",
+          "url": "https://economy-finance.ec.europa.eu/economic-governance-framework/stability-and-growth-pact/corrective-arm-excessive-deficit-procedure/excessive-deficit-procedures-overview/france_en",
+          "venue_or_institution": "European Commission (DG ECFIN)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Philipp Heimberger"
+          ],
+          "doi": "10.1111/joes.12536",
+          "excerpt": null,
+          "id": "cit-heimberger-2023",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Do higher public debt levels reduce economic growth?",
+          "url": "https://doi.org/10.1111/joes.12536",
+          "venue_or_institution": "Journal of Economic Surveys",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Olivier Jean Blanchard"
+          ],
+          "doi": "10.1257/aer.109.4.1197",
+          "excerpt": null,
+          "id": "cit-blanchard-2019-aer",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Public Debt and Low Interest Rates",
+          "url": "https://doi.org/10.1257/aer.109.4.1197",
+          "venue_or_institution": "American Economic Review",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Alberto Alesina",
+            "Carlo Favero",
+            "Francesco Giavazzi"
+          ],
+          "doi": "10.1016/j.jinteco.2014.11.003",
+          "excerpt": null,
+          "id": "cit-alesina-2015-jie",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The output effect of fiscal consolidation plans",
+          "url": "https://doi.org/10.1016/j.jinteco.2014.11.003",
+          "venue_or_institution": "Journal of International Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2015
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Olivier Blanchard",
+            "Daniel Leigh"
+          ],
+          "doi": "10.5089/9781475576443.001",
+          "excerpt": null,
+          "id": "cit-blanchard-leigh-2013",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Growth Forecast Errors and Fiscal Multipliers",
+          "url": "https://doi.org/10.5089/9781475576443.001",
+          "venue_or_institution": "International Monetary Fund (IMF Working Paper)",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2013
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Valerie A. Ramey"
+          ],
+          "doi": "10.1257/jep.33.2.89",
+          "excerpt": null,
+          "id": "cit-ramey-2019-jep",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Ten Years After the Financial Crisis: What Have We Learned from the Renaissance in Fiscal Research?",
+          "url": "https://doi.org/10.1257/jep.33.2.89",
+          "venue_or_institution": "Journal of Economic Perspectives",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        }
+      ],
+      "domain": "budget_debt",
+      "empirical_consensus_range": {
+        "consensus_high": 1.5,
+        "consensus_low": 0.4,
+        "literature_summary": {
+          "en": "At end-2025, France’s public debt stood near 115.6% of GDP with a 5.1% deficit (INSEE/Eurostat), placing France under the EU Excessive Deficit Procedure through 2029. Heimberger’s meta-analysis (2023) refutes a universal 90% growth-collapse cliff, yet high debt constrains counter-cyclical fiscal space once borrowing rates approach or exceed nominal growth (Blanchard, 2019). Economists disagree primarily over short-run fiscal multipliers (0.4 to 1.5 depending on economic slack and spending-vs.-tax composition).",
+          "fr": "Fin 2025, la dette publique française atteint environ 115,6 % du PIB pour un déficit public de 5,1 % (INSEE/Eurostat), plaçant la France sous procédure européenne pour déficit excessif jusqu’en 2029. La méta-analyse de Heimberger (2023) écarte l’idée d’un seuil mécanique universel de 90 % au-delà duquel la croissance s’effondrerait, mais confirme qu’un endettement élevé réduit les marges contra-cycliques lorsque les taux d’intérêt dépassent la croissance (Blanchard, 2019). Les macroéconomistes divergent principalement sur l’ampleur des multiplicateurs budgétaires à court terme (0,4 à 1,5 selon la conjoncture et la composition dépenses/impôts)."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "GDP multiplier",
+          "fr": "multiplicateur PIB"
+        }
+      },
+      "id": "brief-03-public-debt",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "At what pace and through which composition (spending cuts vs. tax increases) can a >5% of GDP deficit and ~115% debt ratio be reduced without derailing growth or eroding sovereign creditworthiness?",
+        "fr": "À partir de quel rythme et par quelle composition (dépenses versus recettes) réduire un déficit public supérieur à 5 % du PIB et une dette autour de 115 % du PIB sans casser la croissance ni fragiliser la signature souveraine ?"
+      },
+      "slug": "public-debt-deficit",
+      "title": {
+        "en": "Public Debt, Deficit Trajectory & Fiscal Multipliers",
+        "fr": "Dette publique, trajectoire de déficit et multiplicateurs budgétaires"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Konstantin A. Kholodilin"
+          ],
+          "doi": "10.1016/j.jhe.2024.101983",
+          "excerpt": null,
+          "id": "cit-kholodilin-2024",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Rent control effects through the lens of empirical research: An almost complete review of the literature",
+          "url": "https://doi.org/10.1016/j.jhe.2024.101983",
+          "venue_or_institution": "Journal of Housing Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Rebecca Diamond",
+            "Timothy McQuade",
+            "Franklin Qian"
+          ],
+          "doi": "10.1257/aer.20181289",
+          "excerpt": null,
+          "id": "cit-diamond-2019-aer",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco",
+          "url": "https://doi.org/10.1257/aer.20181289",
+          "venue_or_institution": "American Economic Review",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-housing-prices",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Housing price statistics — house price index",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Housing_price_statistics_-_house_price_index",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-housing-living",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Living conditions in Europe — housing",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Living_conditions_in_Europe_-_housing",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        }
+      ],
+      "domain": "economy_tax",
+      "empirical_consensus_range": {
+        "consensus_high": -2.0,
+        "consensus_low": -6.0,
+        "literature_summary": {
+          "en": "Kholodilin’s comprehensive literature review (2024, Journal of Housing Economics) and recent French evaluations converge on a two-sided finding: second-generation rent caps effectively moderate regulated rents by roughly 2% to 6% over the medium term, protecting incumbent tenants, yet fail to address underlying housing scarcity in tight metros and pose long-run risks of shrinking private rental supply, lower maintenance, and imperfect targeting toward low-income households (Diamond, McQuade & Qian, 2019, AER). Eurostat housing data confirm persistent housing-cost overburden among lower-income urban tenants.",
+          "fr": "La revue systématique quasi exhaustive de Kholodilin (2024, Journal of Housing Economics) et les évaluations françaises récentes convergent sur un bilan à double face : les dispositifs d’encadrement de deuxième génération modèrent effectivement les loyers régulés d’environ 2 % à 6 % à moyen terme, protégeant le pouvoir d’achat des locataires en place, mais ne traitent pas la pénurie structurelle de logements en zones tendues et exposent à long terme à une réduction de l’offre locative privée, à un moindre entretien ou à un ciblage imparfait des ménages modestes (Diamond, McQuade et Qian, 2019, AER). Les données Eurostat confirment le poids durable des coûts du logement sur les ménages modestes urbains."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "% on regulated rents",
+          "fr": "% sur les loyers régulés"
+        }
+      },
+      "id": "brief-11-housing-rent-control",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What are the measured impacts of rent controls on rents, rental supply, and distributional equity, and how much of France’s housing affordability crisis stems from land and construction bottlenecks?",
+        "fr": "Quels sont les effets mesurés de l’encadrement des loyers sur les prix, l’offre locative et la justice sociale, et quel rôle joue la pénurie d’offre foncière dans la crise du logement en France ?"
+      },
+      "slug": "housing-supply-rent-controls",
+      "title": {
+        "en": "Housing Supply Crisis, New Construction & Rent Controls",
+        "fr": "Crise du logement, construction neuve et encadrement des loyers"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-pouvoir-achat",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Revenu disponible brut et pouvoir d’achat",
+          "url": "https://www.insee.fr/fr/statistiques/2830244",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-smic",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Salaire minimum interprofessionnel de croissance (Smic)",
+          "url": "https://www.insee.fr/fr/statistiques/1375188",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Hristos Doucouliagos",
+            "T. D. Stanley"
+          ],
+          "doi": "10.1111/j.1467-8543.2009.00723.x",
+          "excerpt": null,
+          "id": "cit-doucouliagos-2009",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Publication Selection Bias in Minimum-Wage Research? A Meta-Regression Analysis",
+          "url": "https://doi.org/10.1111/j.1467-8543.2009.00723.x",
+          "venue_or_institution": "British Journal of Industrial Relations",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2009
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Doruk Cengiz",
+            "Arindrajit Dube",
+            "Attila Lindner",
+            "Ben Zipperer"
+          ],
+          "doi": "10.1093/qje/qjz014",
+          "excerpt": null,
+          "id": "cit-cengiz-2019-qje",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Effect of Minimum Wages on Low-Wage Jobs",
+          "url": "https://doi.org/10.1093/qje/qjz014",
+          "venue_or_institution": "The Quarterly Journal of Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Francis Kramarz",
+            "Thomas Philippon"
+          ],
+          "doi": "10.1016/s0047-2727(00)00137-7",
+          "excerpt": null,
+          "id": "cit-kramarz-2001-jpube",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The impact of differential payroll tax subsidies on minimum wage employment",
+          "url": "https://doi.org/10.1016/s0047-2727(00)00137-7",
+          "venue_or_institution": "Journal of Public Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2001
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Pierre Cahuc",
+            "Stéphane Carcillo"
+          ],
+          "doi": "10.3917/rfe.122.0019",
+          "excerpt": null,
+          "id": "cit-cahuc-2012-rfe",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Les conséquences des allègements généraux de cotisations patronales sur les bas salaires",
+          "url": "https://doi.org/10.3917/rfe.122.0019",
+          "venue_or_institution": "Revue française d’économie",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2012
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Clément Malgouyres",
+            "Thierry Mayer"
+          ],
+          "doi": "10.1007/s10290-018-0320-x",
+          "excerpt": null,
+          "id": "cit-malgouyres-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Exports and labor costs: evidence from a French policy",
+          "url": "https://doi.org/10.1007/s10290-018-0320-x",
+          "venue_or_institution": "Review of World Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/dbcbac85-en",
+          "excerpt": null,
+          "id": "cit-oecd-taxing-wages-2024",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Taxing Wages 2024",
+          "url": "https://doi.org/10.1787/dbcbac85-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        }
+      ],
+      "domain": "economy_tax",
+      "empirical_consensus_range": {
+        "consensus_high": 0.05,
+        "consensus_low": -0.4,
+        "literature_summary": {
+          "en": "INSEE accounts show inflation subsiding sharply (2.0% in 2024, 0.9% in 2025), with household purchasing power per consumption unit rebounding in 2024 (+2.2%) before edging down in 2025 (-0.7%) amid uneven pre-committed housing and energy budgets. Automatic SMIC indexation preserved real minimum-wage purchasing power but compressed wage progression between 1.0× and 1.6× SMIC where steep employer payroll-tax exemptions phase out (low-wage trap). Employment impacts of additional discretionary SMIC hikes in France remain contested.",
+          "fr": "Les comptes de l’INSEE montrent une décrue marquée de l’inflation (2,0 % en 2024, puis 0,9 % en 2025) accompagnée d’un rebond du pouvoir d’achat par unité de consommation en 2024 (+2,2 %) suivi d’un léger tassement en 2025 (-0,7 %), avec de fortes disparités ressenties selon les dépenses contraintes (logement, énergie). La revalorisation automatique du Smic a protégé le pouvoir d’achat au plancher légal, mais a comprimé la hiérarchie salariale autour de 1 à 1,6 Smic où se concentrent les allègements dégressifs de cotisations patronales (trappe à bas salaires). L’effet emploi d’un coup de pouce supplémentaire au Smic en France reste fortement débattu."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "employment elasticity",
+          "fr": "élasticité emploi"
+        }
+      },
+      "id": "brief-06-purchasing-power",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "How has French household purchasing power evolved following the 2022–2024 inflation shock, and what are the comparative wage and employment effects of raising the SMIC versus payroll-tax exemptions?",
+        "fr": "Comment a évolué le pouvoir d’achat des ménages français après le choc inflationniste 2022–2024, et quels sont les effets comparés sur l’emploi et les salaires nets d’une hausse du Smic versus des allègements de cotisations sociales ?"
+      },
+      "slug": "purchasing-power-wages-inflation",
+      "title": {
+        "en": "Purchasing Power, Minimum Wage, Payroll Relief & Inflation",
+        "fr": "Pouvoir d’achat, Smic, allègements de cotisations et inflation"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Laurent Bach",
+            "Antoine Bozio",
+            "Arthur Guillouzouic",
+            "Clément Malgouyres"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-ipp-note92-2023",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Quels impôts les milliardaires paient-ils ?",
+          "url": "https://shs.hal.science/halshs-04164899v1",
+          "venue_or_institution": "Institut des politiques publiques (IPP — Note n° 92, HAL)",
+          "verification_source": "hal_api_and_http_200",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Laurent Bach",
+            "Antoine Bozio",
+            "Étienne Fize",
+            "Arthur Guillouzouic",
+            "Clément Malgouyres"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-ipp-capital-2023",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Évaluation des réformes de la fiscalité du capital — Effets sur la création d’entreprises, l’expatriation et la circulation de l’épargne",
+          "url": "https://shs.hal.science/halshs-04439415v1",
+          "venue_or_institution": "Institut des politiques publiques (IPP — Rapport HAL)",
+          "verification_source": "hal_api_and_http_200",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Antoine Bozio",
+            "Bertrand Garbinti",
+            "Jonathan Goupille-Lebret",
+            "Malka Guillot",
+            "Thomas Piketty"
+          ],
+          "doi": "10.1257/app.20220023",
+          "excerpt": null,
+          "id": "cit-bozio-2024-aej",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Predistribution versus Redistribution: Evidence from France and the United States",
+          "url": "https://doi.org/10.1257/app.20220023",
+          "venue_or_institution": "American Economic Journal: Applied Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Katrine Jakobsen",
+            "Kristian Jakobsen",
+            "Henrik Kleven",
+            "Gabriel Zucman"
+          ],
+          "doi": "10.1093/qje/qjz032",
+          "excerpt": null,
+          "id": "cit-jakobsen-2020-qje",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Wealth Taxation and Wealth Accumulation: Theory and Evidence From Denmark",
+          "url": "https://doi.org/10.1093/qje/qjz032",
+          "venue_or_institution": "The Quarterly Journal of Economics",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2020
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Fatih Guvenen",
+            "Gueorgui Kambourov",
+            "Burhan Kuruscu",
+            "Sergio Ocampo",
+            "Daphne Chen"
+          ],
+          "doi": "10.1093/qje/qjac047",
+          "excerpt": null,
+          "id": "cit-guvenen-2023-qje",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Use It or Lose It: Efficiency and Redistributional Effects of Wealth Taxation",
+          "url": "https://doi.org/10.1093/qje/qjac047",
+          "venue_or_institution": "The Quarterly Journal of Economics",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Emmanuel Saez",
+            "Gabriel Zucman"
+          ],
+          "doi": "10.1353/eca.2019.0017",
+          "excerpt": null,
+          "id": "cit-saez-zucman-2019",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Progressive Wealth Taxation",
+          "url": "https://doi.org/10.1353/eca.2019.0017",
+          "venue_or_institution": "Brookings Papers on Economic Activity",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Henrik Kleven",
+            "Camille Landais",
+            "Mathilde Muñoz",
+            "Stefanie Stantcheva"
+          ],
+          "doi": "10.1257/jep.34.2.119",
+          "excerpt": null,
+          "id": "cit-kleven-2020-jep",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Taxation and Migration: Evidence and Policy Implications",
+          "url": "https://doi.org/10.1257/jep.34.2.119",
+          "venue_or_institution": "Journal of Economic Perspectives",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2020
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Thomas Piketty",
+            "Emmanuel Saez",
+            "Stefanie Stantcheva"
+          ],
+          "doi": "10.1257/pol.6.1.230",
+          "excerpt": null,
+          "id": "cit-piketty-2014-aej",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities",
+          "url": "https://doi.org/10.1257/pol.6.1.230",
+          "venue_or_institution": "American Economic Journal: Economic Policy",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2014
+        }
+      ],
+      "domain": "economy_tax",
+      "empirical_consensus_range": {
+        "consensus_high": 0.8,
+        "consensus_low": 0.1,
+        "literature_summary": {
+          "en": "Matched administrative tax data from IPP (Note No. 92, 2023) establish strong descriptive consensus: when retained corporate earnings in holding structures are counted, effective total tax rates fall from ~46% in the top 0.1% to ~26% among billionaires. However, the net revenue yield and efficiency effects of annual net wealth taxes remain hotly debated across public-finance schools depending on cross-border mobility, private-equity valuation, and international coordination (long-run taxable wealth elasticities spanning roughly 0.1 to 0.8).",
+          "fr": "Les données administratives appariées de l’IPP (Note n° 92, 2023) établissent un consensus solide sur le constat descriptif : en intégrant les bénéfices mis en réserve dans les holdings, le taux effectif global d’imposition passe d’environ 46 % pour le top 0,1 % à environ 26 % pour les milliardaires. En revanche, le rendement net et l’efficacité d’un impôt annuel sur le patrimoine net restent vivement débattus entre économistes selon les hypothèses de mobilité fiscale, de valorisation des actifs non cotés et de coordination internationale (élasticité de l’assiette estimée entre 0,1 et 0,8 à long terme)."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "elasticity",
+          "fr": "élasticité"
+        }
+      },
+      "id": "brief-04-wealth-taxation",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "To what extent is France’s tax system regressive at the very top, and how large are behavioral elasticities (wealth accumulation, dividend payout, cross-border migration) under wealth or billionaire-minimum taxes?",
+        "fr": "Dans quelle mesure la fiscalité française est-elle régressive au sommet de la distribution et quelle est l’élasticité comportementale (accumulation, dividendes, expatriation) d’un impôt sur la fortune ou d’un plancher sur les très hauts patrimoines ?"
+      },
+      "slug": "wealth-capital-taxation",
+      "title": {
+        "en": "Wealth, Capital & Ultra-High-Net-Worth Taxation",
+        "fr": "Fiscalité du patrimoine, du capital et des ultra-hauts revenus"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/53f23881-en",
+          "excerpt": null,
+          "id": "cit-oecd-pisa-2022",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "PISA 2022 Results (Volume I): The State of Learning and Equity in Education",
+          "url": "https://doi.org/10.1787/53f23881-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/c00cad36-en",
+          "excerpt": null,
+          "id": "cit-oecd-education-2024",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Education at a Glance 2024",
+          "url": "https://doi.org/10.1787/c00cad36-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Marielle Le Mener",
+            "Denis Meuret",
+            "Sophie Morlaix",
+            "Lucy Garnier"
+          ],
+          "doi": "10.3917/rfs.582.0207",
+          "excerpt": null,
+          "id": "cit-lemener-2017-rfs",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "L’accroissement de l’effet de l’origine sociale sur la performance scolaire : par où est-il passé ?",
+          "url": "https://doi.org/10.3917/rfs.582.0207",
+          "venue_or_institution": "Revue française de sociologie",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2017
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Trine Filges",
+            "Christoffer Scavenius Sonne-Schmidt",
+            "Bjørn Christian Viinholt Nielsen"
+          ],
+          "doi": "10.4073/csr.2018.10",
+          "excerpt": null,
+          "id": "cit-filges-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Small class sizes for improving student achievement in primary and secondary schools: a systematic review",
+          "url": "https://doi.org/10.4073/csr.2018.10",
+          "venue_or_institution": "Campbell Systematic Reviews",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Alan B. Krueger"
+          ],
+          "doi": "10.1162/003355399556052",
+          "excerpt": null,
+          "id": "cit-krueger-1999-qje",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Experimental Estimates of Education Production Functions",
+          "url": "https://doi.org/10.1162/003355399556052",
+          "venue_or_institution": "The Quarterly Journal of Economics",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 1999
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Raj Chetty",
+            "John N. Friedman",
+            "Jonah E. Rockoff"
+          ],
+          "doi": "10.1257/aer.104.9.2633",
+          "excerpt": null,
+          "id": "cit-chetty-2014-aer",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Measuring the Impacts of Teachers II: Teacher Value-Added and Student Outcomes in Adulthood",
+          "url": "https://doi.org/10.1257/aer.104.9.2633",
+          "venue_or_institution": "American Economic Review",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2014
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Andre Nickow",
+            "Philip Oreopoulos",
+            "Vincent Quan"
+          ],
+          "doi": "10.3386/w27476",
+          "excerpt": null,
+          "id": "cit-nickow-2020-nber",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "The Impressive Effects of Tutoring on PreK-12 Learning: A Systematic Review and Meta-Analysis of the Experimental Evidence",
+          "url": "https://doi.org/10.3386/w27476",
+          "venue_or_institution": "National Bureau of Economic Research (Working Paper 27476)",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2020
+        }
+      ],
+      "domain": "education",
+      "empirical_consensus_range": {
+        "consensus_high": 0.4,
+        "consensus_low": 0.1,
+        "literature_summary": {
+          "en": "In PISA 2022 (OECD, 2023), France scored 474 in mathematics (at the OECD average but down 21 points since 2018) with a 113-point gap between top and bottom socio-economic quartiles (~21% variance explained vs. 15% OECD average). Causal education research converges on three high-return levers: teacher effectiveness and career attractiveness (Chetty, Friedman & Rockoff, 2014), structured high-dosage tutoring (Nickow, Oreopoulos & Quan, 2020), and targeted early-primary class-size reduction (Krueger, 1999; Filges et al., 2018).",
+          "fr": "Dans PISA 2022 (OCDE, 2023), la France obtient 474 points en mathématiques (dans la moyenne OCDE mais en recul de 21 points depuis 2018) et affiche un écart de 113 points entre élèves très favorisés et très défavorisés (21 % de variance expliquée par l’origine sociale contre 15 % en moyenne OCDE). La recherche empirique converge sur trois leviers à fort rendement causal : la qualité et l’attractivité du corps enseignant (Chetty, Friedman et Rockoff, 2014), le tutorat intensif structuré en petits groupes (Nickow, Oreopoulos et Quan, 2020) et la réduction ciblée des effectifs dès le début du primaire (Krueger, 1999 ; Filges et al., 2018)."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "standard deviation",
+          "fr": "écart-type"
+        }
+      },
+      "id": "brief-08-education-pisa",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What drives France’s mathematics decline in PISA 2022 and its OECD-leading socio-economic achievement gap, and which school interventions have the strongest causal evidence?",
+        "fr": "Quels facteurs expliquent la baisse des scores français en mathématiques dans PISA 2022 et la persistance d’un déterminisme social parmi les plus forts de l’OCDE, et quelles interventions ont la meilleure efficacité prouvée ?"
+      },
+      "slug": "education-outcomes-pisa",
+      "title": {
+        "en": "Education Outcomes, PISA Rankings & Socio-Economic Stratification",
+        "fr": "Performance scolaire, enquête PISA et déterminisme social"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Haut Conseil pour le climat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-hcc-food-2024",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Accélérer la transition climatique avec un système alimentaire bas carbone, résilient et juste",
+          "url": "https://www.hautconseilclimat.fr/publications/accelerer-la-transition-climatique-avec-un-systeme-alimentaire-bas-carbone-resilient-et-juste/",
+          "venue_or_institution": "Haut Conseil pour le climat (HCC)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Haut Conseil pour le climat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-hcc-2025",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Rapport annuel 2025 — Relancer l’action climatique face à l’aggravation des impacts et à l’affaiblissement du pilotage",
+          "url": "https://www.hautconseilclimat.fr/publications/rapport-annuel-2025-relancer-laction-climatique-face-a-laggravation-des-impacts-et-a-laffaiblissement-du-pilotage/",
+          "venue_or_institution": "Haut Conseil pour le climat (HCC)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2025
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Joseph Poore",
+            "Thomas Nemecek"
+          ],
+          "doi": "10.1126/science.aaq0216",
+          "excerpt": null,
+          "id": "cit-poore-nemecek-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Reducing food’s environmental impacts through producers and consumers",
+          "url": "https://doi.org/10.1126/science.aaq0216",
+          "venue_or_institution": "Science",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Marco Springmann",
+            "Michael Clark",
+            "Daniel Mason-D’Croz",
+            "Keith Wiebe",
+            "Benjamin Leon Bodirsky",
+            "Luis Lassaletta"
+          ],
+          "doi": "10.1038/s41586-018-0594-0",
+          "excerpt": null,
+          "id": "cit-springmann-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Options for keeping the food system within environmental limits",
+          "url": "https://doi.org/10.1038/s41586-018-0594-0",
+          "venue_or_institution": "Nature",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Intergovernmental Panel on Climate Change (IPCC)"
+          ],
+          "doi": "10.1017/9781009157926",
+          "excerpt": null,
+          "id": "cit-ipcc-ar6-wg3",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Climate Change 2022 - Mitigation of Climate Change",
+          "url": "https://doi.org/10.1017/9781009157926",
+          "venue_or_institution": "Cambridge University Press",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Intergovernmental Panel on Climate Change (IPCC)"
+          ],
+          "doi": "10.59327/ipcc/ar6-9789291691647",
+          "excerpt": null,
+          "id": "cit-ipcc-ar6-syr",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Climate Change 2023: Synthesis Report",
+          "url": "https://doi.org/10.59327/ipcc/ar6-9789291691647",
+          "venue_or_institution": "Intergovernmental Panel on Climate Change (IPCC)",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        }
+      ],
+      "domain": "energy_climate",
+      "empirical_consensus_range": {
+        "consensus_high": 24.0,
+        "consensus_low": 20.0,
+        "literature_summary": {
+          "en": "The Haut Conseil pour le climat (2024 and 2025 reports), IPCC (AR6 WGIII and Synthesis Report, 2023), and global meta-analyses (Poore & Nemecek, 2018, Science; Springmann et al., 2018, Nature) establish strong scientific consensus: agriculture accounts for roughly 20–21% of France’s territorial GHG emissions (primarily enteric methane and nitrogen fertilizers) and food for ~22% of household carbon footprints, while agriculture simultaneously faces severe climate-vulnerability risks. Policy schools diverge over balancing agro-ecological transformation and dietary shifts against precision low-carbon yield intensification and trade mirror clauses.",
+          "fr": "Le Haut Conseil pour le climat (rapports 2024 et 2025), le GIEC (AR6 WGIII et SYR, 2023) et les méta-analyses globales (Poore et Nemecek, 2018, Science ; Springmann et al., 2018, Nature) établissent un consensus scientifique fort : l’agriculture représente environ 20 % à 21 % des émissions territoriales françaises de gaz à effet de serre (principalement méthane entérique et engrais azotés) et l’alimentation environ 22 % de l’empreinte carbone des ménages, tout en étant l’un des secteurs les plus vulnérables au réchauffement climatique. Les débats de politiques publiques portent sur l’équilibre entre transition agro-écologique et modération carnée d’une part, et intensification technologique bas-carbone accompagnée de clauses miroirs commerciales d’autre part."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "% of emissions",
+          "fr": "% des émissions"
+        }
+      },
+      "id": "brief-12-agriculture-ecology",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What is the actual climate footprint of agriculture and food systems in France, and how can methane and nitrous-oxide reductions be reconciled with drought adaptation and farm incomes?",
+        "fr": "Quel est le poids climatique réel de l’agriculture et de l’alimentation en France, et comment concilier baisse des émissions (méthane, protoxyde d’azote), adaptation aux sécheresses et revenu des agriculteurs ?"
+      },
+      "slug": "agricultural-ecological-transition",
+      "title": {
+        "en": "Agricultural Transition, Food Sovereignty & Climate Mitigation",
+        "fr": "Transition agricole, souveraineté alimentaire et climat"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "RTE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-rte-fe2050",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Futurs énergétiques 2050 : les chemins vers la neutralité carbone à horizon 2050",
+          "url": "https://www.rte-france.com/donnees-publications/etudes-prospectives/futurs-energetique-2050",
+          "venue_or_institution": "Réseau de Transport d’Électricité (RTE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2022
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Intergovernmental Panel on Climate Change (IPCC)"
+          ],
+          "doi": "10.1017/9781009157926",
+          "excerpt": null,
+          "id": "cit-ipcc-ar6-wg3",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Climate Change 2022 - Mitigation of Climate Change",
+          "url": "https://doi.org/10.1017/9781009157926",
+          "venue_or_institution": "Cambridge University Press",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2023
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Nestor A. Sepulveda",
+            "Jesse D. Jenkins",
+            "Fernando J. de Sisternes",
+            "Richard K. Lester"
+          ],
+          "doi": "10.1016/j.joule.2018.08.006",
+          "excerpt": null,
+          "id": "cit-sepulveda-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Role of Firm Low-Carbon Electricity Resources in Deep Decarbonization of Power Generation",
+          "url": "https://doi.org/10.1016/j.joule.2018.08.006",
+          "venue_or_institution": "Joule",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Mark Z. Jacobson",
+            "Mark A. Delucchi",
+            "Mary A. Cameron",
+            "Bethany A. Frew"
+          ],
+          "doi": "10.1073/pnas.1510028112",
+          "excerpt": null,
+          "id": "cit-jacobson-2015",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Low-cost solution to the grid reliability problem with 100% penetration of intermittent wind, water, and solar for all purposes",
+          "url": "https://doi.org/10.1073/pnas.1510028112",
+          "venue_or_institution": "Proceedings of the National Academy of Sciences",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2015
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Christopher T. M. Clack",
+            "Staffan A. Qvist",
+            "Jay Apt",
+            "Morgan Bazilian",
+            "Adam R. Brandt"
+          ],
+          "doi": "10.1073/pnas.1610381114",
+          "excerpt": null,
+          "id": "cit-clack-2017",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Evaluation of a proposal for reliable low-cost grid power with 100% wind, water, and solar",
+          "url": "https://doi.org/10.1073/pnas.1610381114",
+          "venue_or_institution": "Proceedings of the National Academy of Sciences",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2017
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-renewables",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Renewable energy statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-nuclear",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Nuclear energy statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Nuclear_energy_statistics",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        }
+      ],
+      "domain": "energy_climate",
+      "empirical_consensus_range": {
+        "consensus_high": 15.0,
+        "consensus_low": -5.0,
+        "literature_summary": {
+          "en": "Strong scientific consensus (RTE, IPCC AR6 WGIII) confirms that French carbon neutrality by 2050 requires both ~40% lower final energy demand and rapid renewables expansion regardless of new nuclear build. However, the relative full-system cost of 100% renewables versus a mixed nuclear-plus-renewables pathway remains contested: RTE’s central estimates indicate roughly €10bn/year higher annualized costs under 100% renewables (driven by seasonal storage, grid expansion, and backup capacity), yet rankings narrow or reverse under high nuclear construction overruns or elevated financing costs.",
+          "fr": "Un consensus scientifique fort (RTE, GIEC AR6 WGIII) établit que la neutralité carbone en 2050 impose en France à la fois une baisse d’environ 40 % de l’énergie finale et un développement massif des énergies renouvelables quel que soit le choix sur le nouveau nucléaire. En revanche, le coût complet relatif d’un scénario 100 % renouvelable par rapport à un scénario mixte avec nouveaux réacteurs reste débattu : les modélisations de RTE chiffrent un surcoût annualisé central autour de 10 Md€/an pour le 100 % renouvelable (lié au stockage intersaisonnier, aux réseaux et aux surcapacités), mais cet écart se réduit fortement voire s’inverse si les coûts de construction du nouveau nucléaire dérivent ou si le coût du capital est élevé."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "€bn/year",
+          "fr": "Md€/an"
+        }
+      },
+      "id": "brief-02-nuclear-renewables",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What are the comparative full-system costs, grid flexibility requirements, and industrial execution risks of a 100% renewable grid versus a nuclear-plus-renewables mix for France by 2050?",
+        "fr": "Quels sont les coûts complets, les besoins de flexibilité et les risques industriels comparés d’un système électrique 100 % renouvelable versus un mix nucléaire et renouvelables en France à l’horizon 2050 ?"
+      },
+      "slug": "nuclear-renewables-grid",
+      "title": {
+        "en": "2050 Electricity Grid Mix: Nuclear Power, Renewables & Reliability",
+        "fr": "Mix électrique 2050 : nucléaire, renouvelables et sécurité du réseau"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Thierry Mayer",
+            "Vincent Vicard",
+            "Soledad Zignago"
+          ],
+          "doi": "10.1093/epolic/eiz002",
+          "excerpt": null,
+          "id": "cit-mayer-2019-ep",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The cost of non-Europe, revisited",
+          "url": "https://doi.org/10.1093/epolic/eiz002",
+          "venue_or_institution": "Economic Policy",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Jan in ’t Veld"
+          ],
+          "doi": "10.1016/j.jpolmod.2019.06.004",
+          "excerpt": null,
+          "id": "cit-intveld-2019-jpm",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The economic benefits of the EU Single Market in goods and services",
+          "url": "https://doi.org/10.1016/j.jpolmod.2019.06.004",
+          "venue_or_institution": "Journal of Policy Modeling",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Lionel Fontagné",
+            "Yoto V. Yotov"
+          ],
+          "doi": "10.1016/j.euroecorev.2026.105501",
+          "excerpt": null,
+          "id": "cit-fontagne-2027-eer",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Reassessing the benefits of European integration and the European Union",
+          "url": "https://doi.org/10.1016/j.euroecorev.2026.105501",
+          "venue_or_institution": "European Economic Review",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2027
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Olivier Blanchard",
+            "Alvaro Leandro",
+            "Jeromin Zettelmeyer"
+          ],
+          "doi": "10.1093/epolic/eiab003",
+          "excerpt": null,
+          "id": "cit-blanchard-2021-eufiscal",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Redesigning EU fiscal rules: from rules to standards",
+          "url": "https://doi.org/10.1093/epolic/eiab003",
+          "venue_or_institution": "Economic Policy",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2021
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "European Commission"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-ec-edp-france",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Excessive Deficit Procedure — France",
+          "url": "https://economy-finance.ec.europa.eu/economic-governance-framework/stability-and-growth-pact/corrective-arm-excessive-deficit-procedure/excessive-deficit-procedures-overview/france_en",
+          "venue_or_institution": "European Commission (DG ECFIN)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-gov-fin",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Government finance statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        }
+      ],
+      "domain": "europe_foreign",
+      "empirical_consensus_range": {
+        "consensus_high": 9.0,
+        "consensus_low": 4.0,
+        "literature_summary": {
+          "en": "Leading trade-gravity and macro evaluations (Mayer, Vicard & Zignago, 2019, Economic Policy; in ’t Veld, 2019; Fontagné & Yotov, 2027, European Economic Review) converge on substantial net long-run real GDP gains for France from EU Single Market membership (roughly 4% to 9% of GDP versus reverting to WTO rules). Concurrently, the 2024 EU fiscal-rules reform and July 2024 Excessive Deficit Procedure legally commit France to a multi-year net primary expenditure ceiling targeting a sub-3% deficit by 2029, fueling debate over balancing shared discipline with strategic investment autonomy.",
+          "fr": "Les évaluations économétriques de référence (Mayer, Vicard et Zignago, 2019, Economic Policy ; in ’t Veld, 2019 ; Fontagné et Yotov, 2027, European Economic Review) convergent sur des gains nets substantiels de l’intégration au marché unique européen pour la France (de l’ordre de 4 % à 9 % de PIB réel à long terme par rapport à un scénario hors UE aux règles de l’OMC). En parallèle, la réforme de 2024 des règles budgétaires européennes et la procédure pour déficit excessif ouverte en juillet 2024 engagent juridiquement la France sur un plafond pluriannuel de dépenses primaires nettes visant un déficit sous 3 % en 2029, alimentant un débat institutionnel sur l’équilibre entre discipline commune et capacité d’investissement stratégique."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "% of GDP",
+          "fr": "% du PIB"
+        }
+      },
+      "id": "brief-10-eu-treaties-fiscal",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What are the measured macroeconomic gains of the EU Single Market for France, and what binding legal constraints arise from EU treaties and the 2024 reformed Stability and Growth Pact?",
+        "fr": "Quels sont les gains macroéconomiques mesurés du marché unique européen pour la France et quelles contraintes juridiques réelles imposent les traités et le Pacte de stabilité réformé en 2024 ?"
+      },
+      "slug": "eu-treaties-trade-fiscal-rules",
+      "title": {
+        "en": "EU Treaties, Single Market Trade & Reformed Fiscal Rules",
+        "fr": "Traités européens, marché unique, commerce et règles budgétaires"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-health",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Healthcare expenditure statistics — overview",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Healthcare_expenditure_statistics_-_overview",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/8f9e3f98-en",
+          "excerpt": null,
+          "id": "cit-oecd-health-2025",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "Health at a Glance 2025",
+          "url": "https://doi.org/10.1787/8f9e3f98-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2025
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Barbara Starfield",
+            "Leiyu Shi",
+            "James Macinko"
+          ],
+          "doi": "10.1111/j.1468-0009.2005.00409.x",
+          "excerpt": null,
+          "id": "cit-starfield-2005",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Contribution of Primary Care to Health Systems and Health",
+          "url": "https://doi.org/10.1111/j.1468-0009.2005.00409.x",
+          "venue_or_institution": "The Milbank Quarterly",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2005
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Sanjay Basu",
+            "Seth A. Berkowitz",
+            "Robert L. Phillips",
+            "Asaf Bitton",
+            "Bruce E. Landon"
+          ],
+          "doi": "10.1001/jamainternmed.2018.7624",
+          "excerpt": null,
+          "id": "cit-basu-2019-jama",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Association of Primary Care Physician Supply With Population Mortality in the United States, 2005–2015",
+          "url": "https://doi.org/10.1001/jamainternmed.2018.7624",
+          "venue_or_institution": "JAMA Internal Medicine",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        }
+      ],
+      "domain": "health",
+      "empirical_consensus_range": {
+        "consensus_high": 70.0,
+        "consensus_low": 30.0,
+        "literature_summary": {
+          "en": "Eurostat accounts and OECD Health at a Glance 2025 confirm that France combines high health expenditure (11.4–11.8% of GDP) with one of Europe’s lowest direct household out-of-pocket shares (<10%). Yet medical demographics—shaped by decades of restrictive numerus clausus caps and retirement waves—continue eroding primary-care physician access across rural and peri-urban areas. International evidence (Starfield et al., 2005; Basu et al., 2019, JAMA Internal Medicine) robustly links primary-care supply to lower preventable mortality, while policy debate remains open between installation regulation and multi-professional care redesign.",
+          "fr": "Les comptes Eurostat et le rapport Health at a Glance 2025 de l’OCDE confirment que la France combine une dépense de santé élevée (11,4 % à 11,8 % du PIB) et l’un des restes à charge directs des ménages les plus bas d’Europe (<10 %). Néanmoins, la démographie médicale — marquée par les effets durables de l’ancien numerus clausus et les départs en retraite — dégrade l’accessibilité aux médecins généralistes dans de nombreux territoires ruraux et périurbains. La littérature internationale (Starfield et al., 2005 ; Basu et al., 2019, JAMA Internal Medicine) établit le lien robuste entre densité en soins primaires et baisse de la mortalité évitable, mais le débat reste ouvert entre régulation contraignante de l’installation et réorganisation pluriprofessionnelle."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "days of life expectancy",
+          "fr": "jours d’espérance de vie"
+        }
+      },
+      "id": "brief-07-healthcare",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "Why does France combine high healthcare spending (>11% of GDP) with eroding primary-care accessibility, and which policies most effectively resolve geographic medical deserts?",
+        "fr": "Pourquoi la France cumule-t-elle des dépenses de santé élevées (>11 % du PIB) et une érosion de l’accessibilité aux soins primaires, et quelles politiques améliorent le plus efficacement l’accès territorial aux médecins ?"
+      },
+      "slug": "healthcare-medical-deserts",
+      "title": {
+        "en": "Healthcare Financing, Public Hospitals & Medical Deserts",
+        "fr": "Financement de la santé, hôpital public et déserts médicaux"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Xavier Chojnicki",
+            "Lionel Ragot",
+            "Ndeye-Penda Sokhna"
+          ],
+          "doi": "10.3917/reco.734.0529",
+          "excerpt": null,
+          "id": "cit-chojnicki-2022",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "L’impact budgétaire de trente ans d’immigration en France : une approche comptable",
+          "url": "https://doi.org/10.3917/reco.734.0529",
+          "venue_or_institution": "Revue économique",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2022
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/29f23e9d-en",
+          "excerpt": null,
+          "id": "cit-oecd-migration-2021",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "International Migration Outlook 2021",
+          "url": "https://doi.org/10.1787/29f23e9d-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2021
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "OECD"
+          ],
+          "doi": "10.1787/50b0353e-en",
+          "excerpt": null,
+          "id": "cit-oecd-migration-2024",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 3,
+          "title": "International Migration Outlook 2024",
+          "url": "https://doi.org/10.1787/50b0353e-en",
+          "venue_or_institution": "OECD Publishing",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2024
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Christian Dustmann",
+            "Tommaso Frattini"
+          ],
+          "doi": "10.1111/ecoj.12181",
+          "excerpt": null,
+          "id": "cit-dustmann-frattini-2014",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Fiscal Effects of Immigration to the UK",
+          "url": "https://doi.org/10.1111/ecoj.12181",
+          "venue_or_institution": "The Economic Journal",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2014
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "INSEE"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-insee-immigres",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "L’essentiel sur… les immigrés et les étrangers",
+          "url": "https://www.insee.fr/fr/statistiques/3633212",
+          "venue_or_institution": "Institut national de la statistique et des études économiques (INSEE)",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "David Card"
+          ],
+          "doi": "10.1177/001979399004300205",
+          "excerpt": null,
+          "id": "cit-card-1990",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Impact of the Mariel Boatlift on the Miami Labor Market",
+          "url": "https://doi.org/10.1177/001979399004300205",
+          "venue_or_institution": "Industrial and Labor Relations Review",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 1990
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "George J. Borjas"
+          ],
+          "doi": "10.1162/003355303322552810",
+          "excerpt": null,
+          "id": "cit-borjas-2003",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Labor Demand Curve is Downward Sloping: Reexamining the Impact of Immigration on the Labor Market",
+          "url": "https://doi.org/10.1162/003355303322552810",
+          "venue_or_institution": "The Quarterly Journal of Economics",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2003
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Christian Dustmann",
+            "Uta Schönberg",
+            "Jan Stuhler"
+          ],
+          "doi": "10.1257/jep.30.4.31",
+          "excerpt": null,
+          "id": "cit-dustmann-2016",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "The Impact of Immigration: Why Do Studies Reach Such Different Results?",
+          "url": "https://doi.org/10.1257/jep.30.4.31",
+          "venue_or_institution": "Journal of Economic Perspectives",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2016
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Giovanni Peri"
+          ],
+          "doi": "10.1257/jep.30.4.3",
+          "excerpt": null,
+          "id": "cit-peri-2016",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Immigrants, Productivity, and Labor Markets",
+          "url": "https://doi.org/10.1257/jep.30.4.3",
+          "venue_or_institution": "Journal of Economic Perspectives",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2016
+        }
+      ],
+      "domain": "immigration",
+      "empirical_consensus_range": {
+        "consensus_high": 0.5,
+        "consensus_low": -0.5,
+        "literature_summary": {
+          "en": "Reference accounting studies for France (Chojnicki, Ragot & Sokhna, 2022, Revue économique) and comparative OECD syntheses (2021, 2024) converge on a clear finding: immigration’s net fiscal impact sits close to fiscal neutrality, within roughly -0.5% to +0.5% of GDP depending on the business cycle and migrant composition. Younger age profiles help cushion demographic aging, while employment-rate and skill differences govern the exact fiscal sign. Wage effects on natives remain nuanced, ranging from near-zero or slightly positive averages to localized pressure on directly substitutable low-skill segments.",
+          "fr": "Les études comptables de référence sur la France (Chojnicki, Ragot et Sokhna, 2022, Revue économique) et les synthèses comparatives de l’OCDE (2021, 2024) convergent sur un constat clair : l’impact budgétaire net de l’immigration demeure proche de la neutralité, compris dans une bande étroite d’environ -0,5 % à +0,5 % du PIB selon la conjoncture et la composition des flux. La structure par âge plus jeune des immigrés soutient la population active face au vieillissement, tandis que les écarts de taux d’emploi et de qualification déterminent le signe exact du solde. Sur les salaires des natifs, la littérature reste nuancée entre effets moyens quasi nuls et pressions localisées possibles sur les segments les moins qualifiés."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "% of GDP",
+          "fr": "% du PIB"
+        }
+      },
+      "id": "brief-05-immigration-fiscal",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What is the measured net fiscal contribution of immigration to French public finances, and how do migration inflows affect demographics and native-born workers’ wages?",
+        "fr": "Quel est l’impact budgétaire net mesuré de l’immigration sur les finances publiques en France et comment les flux migratoires affectent-ils la démographie et les salaires des natifs ?"
+      },
+      "slug": "immigration-fiscal-demographics",
+      "title": {
+        "en": "Fiscal, Demographic & Labor-Market Impact of Immigration",
+        "fr": "Impact budgétaire, démographique et salarial de l’immigration"
+      },
+      "updated_at": null
+    },
+    {
+      "citations": [
+        {
+          "archive_url": null,
+          "authors": [
+            "Damon M. Petrich",
+            "Travis C. Pratt",
+            "Cheryl Lero Jonson",
+            "Francis T. Cullen"
+          ],
+          "doi": "10.1086/715100",
+          "excerpt": null,
+          "id": "cit-petrich-2021",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Custodial Sanctions and Reoffending: A Meta-Analytic Review",
+          "url": "https://doi.org/10.1086/715100",
+          "venue_or_institution": "Crime and Justice",
+          "verification_source": "openalex_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2021
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Daniel S. Nagin"
+          ],
+          "doi": "10.1086/670398",
+          "excerpt": null,
+          "id": "cit-nagin-2013",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Deterrence in the Twenty-First Century",
+          "url": "https://doi.org/10.1086/670398",
+          "venue_or_institution": "Crime and Justice",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2013
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Anthony A. Braga",
+            "Brandon Turchan",
+            "Andrew V. Papachristos",
+            "David M. Hureau"
+          ],
+          "doi": "10.1002/cl2.1046",
+          "excerpt": null,
+          "id": "cit-braga-2019",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Hot spots policing of small geographic areas effects on crime",
+          "url": "https://doi.org/10.1002/cl2.1046",
+          "venue_or_institution": "Campbell Systematic Reviews",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2019
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Aaron Chalfin",
+            "Justin McCrary"
+          ],
+          "doi": "10.1257/jel.20141147",
+          "excerpt": null,
+          "id": "cit-chalfin-2017-jel",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "venue_or_institution": "Journal of Economic Literature",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2017
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Eurostat"
+          ],
+          "doi": null,
+          "excerpt": null,
+          "id": "cit-eurostat-crime",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 2,
+          "title": "Crime statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Crime_statistics",
+          "venue_or_institution": "Eurostat — Statistical Office of the European Union",
+          "verification_source": "http_200_live_check",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2026
+        },
+        {
+          "archive_url": null,
+          "authors": [
+            "Graham C. Ousey",
+            "Charis E. Kubrin"
+          ],
+          "doi": "10.1146/annurev-criminol-032317-092026",
+          "excerpt": null,
+          "id": "cit-ousey-kubrin-2018",
+          "orientation_disclosure": null,
+          "stance": "contextual",
+          "tier": 1,
+          "title": "Immigration and Crime: Assessing a Contentious Issue",
+          "url": "https://doi.org/10.1146/annurev-criminol-032317-092026",
+          "venue_or_institution": "Annual Review of Criminology",
+          "verification_source": "crossref_api",
+          "verified_at": "2026-12-15T18:00:00Z",
+          "year": 2018
+        }
+      ],
+      "domain": "security_justice",
+      "empirical_consensus_range": {
+        "consensus_high": 0.14,
+        "consensus_low": -0.02,
+        "literature_summary": {
+          "en": "Official European and national statistics document diverging crime trajectories: flat or declining trends in residential burglaries and several theft categories since 2019, contrasted with rising recorded interpersonal and sexual violence (reflecting both incidence and increased reporting) and digital fraud. Criminology establishes a strong scientific consensus distinguishing apprehension certainty—powerfully deterrent, especially via hot-spots policing (Nagin, 2013; Braga et al., 2019)—from marginal custodial severity, which fails to reduce individual reoffending (Petrich et al., 2021).",
+          "fr": "Les données officielles (Eurostat et statistiques nationales) montrent des dynamiques contrastées : stabilité ou recul tendanciel de nombreux vols et cambriolages depuis 2019, mais progression des violences interpersonnelles enregistrées (notamment intrafamiliales et sexuelles, sous l’effet conjoint des faits et d’une plus forte propension à porter plainte) et de la cyberdélinquance. En criminologie, un consensus scientifique solide distingue nettement la certitude d’être interpellé — fortement dissuasive, en particulier via le déploiement policier ciblé sur points chauds (Nagin, 2013 ; Braga et al., 2019) — de la sévérité carcérale marginale, qui n’abaisse pas la récidive individuelle (Petrich et al., 2021)."
+        },
+        "max_value": null,
+        "min_value": null,
+        "ordinal_labels": [],
+        "scale_type": "numeric",
+        "unit": {
+          "en": "relative recidivism shift",
+          "fr": "variation relative de récidive"
+        }
+      },
+      "id": "brief-09-crime-justice",
+      "linked_claim_ids": [],
+      "scientific_question": {
+        "en": "What are the actual diverging trends across crime categories, and what do criminological meta-analyses prove about the relative efficacy of apprehension certainty, imprisonment, and non-custodial sanctions?",
+        "fr": "Quelles sont les tendances réelles et divergentes de la délinquance, et que prouvent les méta-analyses criminologiques sur l’efficacité comparée de la certitude d’interpellation, des peines de prison et des sanctions alternatives ?"
+      },
+      "slug": "crime-trends-justice-efficacy",
+      "title": {
+        "en": "Crime Trends, Police Deterrence & Criminal Justice Efficacy",
+        "fr": "Évolution de la délinquance, dissuasion policière et efficacité pénale"
+      },
+      "updated_at": null
+    }
+  ],
+  "schema_version": "0.1.0"
+}

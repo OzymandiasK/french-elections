@@ -162,6 +162,12 @@ export function TopicBriefDetailView({
 
   const minTier = presentTiers[0] ?? 1;
   const maxTier = presentTiers[presentTiers.length - 1] ?? 3;
+  const evaluatedDomainClaimsCount = useMemo(
+    () => domainClaims.filter((c) => c.evaluation !== null).length,
+    [domainClaims],
+  );
+  const allDomainClaimsEvaluated =
+    domainClaims.length > 0 && evaluatedDomainClaimsCount === domainClaims.length;
 
   return (
     <article>
@@ -323,9 +329,22 @@ export function TopicBriefDetailView({
                     tDomains(brief.domain),
                     domainClaims.length,
                   )}{" "}
-              <span className="font-serif italic">
-                {copy.claimAuditPendingExplain}
-              </span>
+              {evaluatedDomainClaimsCount > 0 ? (
+                <span className="font-serif italic text-[var(--accent)]">
+                  {copy.claimsEvaluatedSummary(
+                    evaluatedDomainClaimsCount,
+                    domainClaims.length,
+                  )}
+                </span>
+              ) : null}
+              {!allDomainClaimsEvaluated && (
+                <>
+                  {evaluatedDomainClaimsCount > 0 ? " " : ""}
+                  <span className="font-serif italic">
+                    {copy.claimAuditPendingExplain}
+                  </span>
+                </>
+              )}
             </p>
           </div>
 
@@ -340,8 +359,9 @@ export function TopicBriefDetailView({
                   ? tMask("candidateCode", { letter: "?" })
                   : claim.candidateId;
 
-              const evalScore = claim.evaluation?.empirical_support_score;
-              const evalTier = claim.evaluation?.support_tier;
+              const evaluation = claim.evaluation;
+              const evalScore = evaluation?.empirical_support_score;
+              const evalTier = evaluation?.support_tier;
 
               return (
                 <article
@@ -387,12 +407,31 @@ export function TopicBriefDetailView({
                       <span className="editorial-kicker text-[var(--ink-muted)]">
                         {tClaimTypes(claim.claimType)}
                       </span>
-                      {evalScore != null && evalTier ? (
-                        <span className="tabular font-serif text-[0.84rem] italic text-[var(--accent)]">
-                          {copy.claimEvaluatedScore(
-                            formatPercent(evalScore, locale, 0),
-                          )}{" "}
-                          · {tSupportTiers(evalTier)}
+                      {evaluation ? (
+                        <span className="tabular flex flex-wrap items-baseline gap-x-2 text-[0.82rem]">
+                          {evalScore != null && evalTier ? (
+                            <span className="font-serif italic text-[var(--accent)]">
+                              {copy.claimEvaluatedScore(
+                                formatPercent(evalScore, locale, 0),
+                              )}{" "}
+                              · {tSupportTiers(evalTier)}
+                            </span>
+                          ) : null}
+                          <span
+                            className="font-serif italic"
+                            style={{
+                              color: getConsensusColor(
+                                evaluation.consensus_strength,
+                              ),
+                            }}
+                          >
+                            {tConsensus(evaluation.consensus_strength)}
+                          </span>
+                          {claim.citations.length > 0 && (
+                            <span className="text-[0.74rem] text-[var(--ink-faint)]">
+                              · {copy.claimCitationsCount(claim.citations.length)}
+                            </span>
+                          )}
                         </span>
                       ) : (
                         <span className="font-serif text-[0.82rem] italic text-[var(--ink-faint)]">
@@ -405,6 +444,13 @@ export function TopicBriefDetailView({
                     <p className="m-0 max-w-[72ch] font-serif text-[1.01rem] leading-[1.54] text-[var(--ink)]">
                       {pickLocaleText(claim.neutralProposition, locale)}
                     </p>
+
+                    {/* Blind-evaluated scientific synthesis (always Mode Masqué safe) */}
+                    {evaluation && (
+                      <p className="mb-0 mt-2 max-w-[72ch] text-[0.84rem] leading-[1.52] text-[var(--ink-muted)]">
+                        {pickLocaleText(evaluation.synthesis, locale)}
+                      </p>
+                    )}
 
                     {/* Verbatim quote & outlet: strictly suppressed in Mode Masqué */}
                     {masked ? (

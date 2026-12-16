@@ -219,6 +219,22 @@ class TestEvidenceTierClassification:
             ("https://drees.solidarites-sante.gouv.fr/publications/etudes", "DREES", False),
             ("https://dares.travail-emploi.gouv.fr/donnees/chomage", "DARES", False),
             ("https://www.cor-retraites.fr/node/600", "COR", False),
+            ("https://publications.europa.eu/resource/cellar/abc/DOC_1", "EUR-Lex", False),
+            ("https://curia.europa.eu/site/upload/docs/cp210192en.pdf", "CJEU", False),
+            ("https://www.education.gouv.fr/sites/default/files/depp.pdf", "DEPP", False),
+            ("https://www.justice.gouv.fr/sites/default/files/rapport.pdf", "Justice", False),
+            ("https://www.data.gouv.fr/datasets/plf-2026", "data.gouv.fr", False),
+            ("https://www.cre.fr/fileadmin/Documents/CP_CRE.pdf", "CRE", False),
+            ("https://www2.assemblee-nationale.fr/static/17/PLF2025.pdf", "AN", False),
+            ("https://en.asnr.fr/sites/enasnr/files/Report-2025.pdf", "ASNR", False),
+            ("https://bofip.impots.gouv.fr/bofip/14705-PGP.html", "BOFiP", False),
+            ("https://www.irdes.fr/documentation/syntheses/assistants.pdf", "IRDES", False),
+            ("https://www.nao.org.uk/wp-content/uploads/2014/02/report.pdf", "NAO", False),
+            ("https://www.acer.europa.eu/sites/default/files/assessment.pdf", "ACER", False),
+            ("https://data.consilium.europa.eu/doc/document/PE-6/en/pdf", "Council EU", False),
+            ("https://prd.frontex.europa.eu/wp-content/uploads/doc.pdf", "Frontex", False),
+            ("https://economy-finance.ec.europa.eu/economic-surveillance/france_en", "EC", False),
+            ("https://defence-industry-space.ec.europa.eu/asap_en", "EC DEFIS", False),
             ("https://www.aeaweb.org/articles?id=10.1257/aer.2022", "AER", False),
             ("https://custom-journal.example/paper/42", "Revue Économique", True),
             (
@@ -263,6 +279,16 @@ class TestEvidenceTierClassification:
                 "https://www.banque-france.fr/fr/publications-et-statistiques",
                 None,
                 "Banque de France",
+            ),
+            (
+                "https://www.strategie-plan.gouv.fr/en/publications/climate-action",
+                None,
+                "Haut-commissariat à la Stratégie et au Plan",
+            ),
+            (
+                "https://doi.org/10.1101/2020.07.07.20147975",
+                "10.1101/2020.07.07.20147975",
+                "medRxiv",
             ),
         ],
     )
@@ -815,6 +841,29 @@ class TestPassageOverlapVerification:
                 },
             )
         )
+        oa_route = respx.get(f"{OPENALEX_WORKS_API}/https://doi.org/{doi}").mock(
+            return_value=httpx.Response(
+                200,
+                json={
+                    "id": "https://openalex.org/W3085296827",
+                    "doi": f"https://doi.org/{doi}",
+                    "title": "Array programming with NumPy",
+                    "publication_year": 2020,
+                    "type": "article",
+                    "abstract_inverted_index": {
+                        "Array": [0],
+                        "programming": [1],
+                        "provides": [2],
+                        "powerful": [3],
+                        "scientific": [4],
+                        "computing": [5],
+                        "primitives": [6],
+                        "in": [7],
+                        "Python.": [8],
+                    },
+                },
+            )
+        )
 
         spoofed = _make_citation(
             title="Pension deficit reduction study",
@@ -828,10 +877,84 @@ class TestPassageOverlapVerification:
         async with CitationGate() as gate:
             result = await gate.verify_citation(spoofed)
 
+        assert oa_route.called
         assert result.verified is False
         assert result.passage_verified is False
         assert result.passage_overlap_score == 0.0
         assert any("overlap" in reason.lower() for reason in result.rejection_reasons)
+
+    @respx.mock
+    async def test_crossref_without_abstract_falls_back_to_openalex_for_overlap(self) -> None:
+        doi = "10.1086/710558"
+        respx.get(f"{CROSSREF_WORKS_API}/{doi}").mock(
+            return_value=httpx.Response(
+                200,
+                json={
+                    "status": "ok",
+                    "message": {
+                        "DOI": doi,
+                        "type": "journal-article",
+                        "title": [
+                            "What Goes Up May Not Come Down: Asymmetric Incidence of "
+                            "Value-Added Taxes"
+                        ],
+                        "container-title": ["Journal of Political Economy"],
+                        "issued": {"date-parts": [[2020]]},
+                        "URL": f"https://doi.org/{doi}",
+                    },
+                },
+            )
+        )
+        oa_route = respx.get(f"{OPENALEX_WORKS_API}/https://doi.org/{doi}").mock(
+            return_value=httpx.Response(
+                200,
+                json={
+                    "id": "https://openalex.org/W3012345678",
+                    "doi": f"https://doi.org/{doi}",
+                    "title": (
+                        "What Goes Up May Not Come Down: Asymmetric Incidence of "
+                        "Value-Added Taxes"
+                    ),
+                    "publication_year": 2020,
+                    "type": "article",
+                    "abstract_inverted_index": {
+                        "Prices": [0],
+                        "respond": [1],
+                        "twice": [2],
+                        "as": [3],
+                        "much": [4],
+                        "to": [5],
+                        "VAT": [6],
+                        "increases": [7],
+                        "than": [8],
+                        "decreases": [9],
+                        "across": [10],
+                        "European": [11],
+                        "firms.": [12],
+                    },
+                },
+            )
+        )
+
+        cit = _make_citation(
+            citation_id="cit-oa-fallback",
+            title="What Goes Up May Not Come Down: Asymmetric Incidence of Value-Added Taxes",
+            venue="Journal of Political Economy",
+            tier=EvidenceTier.TIER_2,
+            doi=doi,
+            url=f"https://doi.org/{doi}",
+            excerpt="Prices respond twice as much to VAT increases as to VAT decreases.",
+        )
+
+        async with CitationGate() as gate:
+            result = await gate.verify_citation(cit)
+
+        assert oa_route.called
+        assert result.verified is True
+        assert result.verification_source == "crossref+openalex"
+        assert result.classified_tier == EvidenceTier.TIER_2
+        assert result.passage_verified is True
+        assert result.passage_overlap_score is not None and result.passage_overlap_score >= 0.7
 
 
 # ---------------------------------------------------------------------------

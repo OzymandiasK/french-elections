@@ -111,6 +111,11 @@ export interface CompassCopy {
     steelmanLabel: string;
     counterEvidenceLabel: string;
     crossModelLabel: string;
+    reconciliationEscalatedBadge: string;
+    reconciliationNotesLabel: string;
+    schoolsHeading: string;
+    schoolAssumptionsLabel: string;
+    schoolEstimateLabel: string;
     showAnalysisCta: string;
     hideAnalysisCta: string;
     citationsHeading: string;
@@ -299,6 +304,11 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       steelmanLabel: "Meilleur argument (Steelman)",
       counterEvidenceLabel: "Contre-éléments empiriques",
       crossModelLabel: "Arbitrage croisé",
+      reconciliationEscalatedBadge: "Réconciliation escaladée (> 15 pts)",
+      reconciliationNotesLabel: "Note de réconciliation",
+      schoolsHeading: "Courants empiriques (écoles de pensée)",
+      schoolAssumptionsLabel: "Hypothèses clés",
+      schoolEstimateLabel: "Ordre de grandeur",
       showAnalysisCta: "Déplier l’analyse contradictoire",
       hideAnalysisCta: "Replier l’analyse",
       citationsHeading: "Références vérifiées",
@@ -532,6 +542,11 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       steelmanLabel: "Strongest case (Steelman)",
       counterEvidenceLabel: "Empirical counter-evidence",
       crossModelLabel: "Cross-model audit",
+      reconciliationEscalatedBadge: "Escalated reconciliation (> 15 pts)",
+      reconciliationNotesLabel: "Reconciliation note",
+      schoolsHeading: "Empirical schools of thought",
+      schoolAssumptionsLabel: "Core assumptions",
+      schoolEstimateLabel: "Empirical estimate",
       showAnalysisCta: "Expand adversarial analysis",
       hideAnalysisCta: "Collapse analysis",
       citationsHeading: "Verified references",

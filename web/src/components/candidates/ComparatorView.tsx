@@ -8,6 +8,7 @@ import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import { computeHybridMatch, type LikertResponseMap } from "@/lib/math";
 import {
   CORE_DOMAINS,
+  type ConsensusStrength,
   type LikertValue,
   type PolicyDomain,
   type TopicBriefSeed,
@@ -132,6 +133,16 @@ function summarizeParliamentaryMandate(
   return parts.join(" · ");
 }
 
+const CONSENSUS_SEGMENTS: ReadonlyArray<{
+  key: ConsensusStrength;
+  color: string;
+}> = [
+  { key: "high", color: "var(--cons-high)" },
+  { key: "moderate", color: "var(--cons-mod)" },
+  { key: "contested", color: "var(--cons-cont)" },
+  { key: "insufficient_data", color: "var(--cons-insuff)" },
+];
+
 export function ComparatorView({
   candidates,
   coreItems,
@@ -143,6 +154,8 @@ export function ComparatorView({
   const tDomains = useTranslations("domains");
   const tMask = useTranslations("mask");
   const tHome = useTranslations("home");
+  const tTiers = useTranslations("supportTiers");
+  const tConsensus = useTranslations("consensus");
   const { masked } = useModeMasque();
   const copy = getCandidateCopy(locale);
 
@@ -615,20 +628,74 @@ export function ComparatorView({
                     <td className="py-2.5 pr-4 text-[var(--ink-muted)]">
                       {t("veracityCol")}
                     </td>
-                    {selectedCandidates.map((cand, idx) => (
-                      <td
-                        key={idx}
-                        className="py-2.5 pr-4 font-serif italic text-[var(--ink-muted)]"
-                      >
-                        {cand.veracity.weighted_score != null
-                          ? formatPercent(
-                              cand.veracity.weighted_score,
-                              locale,
-                              0,
-                            )
-                          : tHome("auditPendingShort")}
-                      </td>
-                    ))}
+                    {selectedCandidates.map((cand, idx) => {
+                      const bd = cand.veracity.by_consensus_strength;
+                      const evaluatedTotal = CONSENSUS_SEGMENTS.reduce(
+                        (sum, seg) => sum + (bd[seg.key] ?? 0),
+                        0,
+                      );
+                      const claimsLabel =
+                        locale === "fr"
+                          ? cand.veracity.scored_claim_count === 1
+                            ? "1 aff."
+                            : `${cand.veracity.scored_claim_count} aff.`
+                          : cand.veracity.scored_claim_count === 1
+                            ? "1 claim"
+                            : `${cand.veracity.scored_claim_count} claims`;
+
+                      return (
+                        <td key={idx} className="py-2.5 pr-4 align-top">
+                          {cand.veracity.weighted_score != null ? (
+                            <div>
+                              <div className="flex flex-wrap items-baseline gap-1.5">
+                                <span className="font-serif text-[1.06rem] text-[var(--ink)]">
+                                  {formatPercent(
+                                    cand.veracity.weighted_score,
+                                    locale,
+                                    0,
+                                  )}
+                                </span>
+                                <span className="text-[0.72rem] text-[var(--ink-faint)]">
+                                  ({claimsLabel})
+                                </span>
+                              </div>
+                              {cand.veracity.support_tier && (
+                                <div className="font-serif text-[0.74rem] italic text-[var(--accent)]">
+                                  {tTiers(cand.veracity.support_tier)}
+                                </div>
+                              )}
+                              {evaluatedTotal > 0 && (
+                                <div
+                                  className="mt-1.5 flex h-[4px] w-full max-w-[132px] overflow-hidden bg-[var(--paper-recessed)]"
+                                  title={CONSENSUS_SEGMENTS.map(
+                                    (seg) =>
+                                      `${tConsensus(seg.key)}${locale === "fr" ? "\u202F: " : ": "}${bd[seg.key] ?? 0}`,
+                                  ).join(" · ")}
+                                >
+                                  {CONSENSUS_SEGMENTS.map((seg) => {
+                                    const count = bd[seg.key] ?? 0;
+                                    if (count <= 0) return null;
+                                    return (
+                                      <span
+                                        key={seg.key}
+                                        style={{
+                                          width: `${(count / evaluatedTotal) * 100}%`,
+                                          backgroundColor: seg.color,
+                                        }}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="font-serif italic text-[var(--ink-muted)]">
+                              {tHome("auditPendingShort")}
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                   {!masked && (
                     <tr>

@@ -30,9 +30,12 @@ data/
 │   └── candidate_stances_seed.json  # 180 Core-15 candidate stance slots (12 contenders, CHES-calibrated)
 ├── processed/                       # Deterministic CLI outputs (generated via `fe-pipeline`)
 │   ├── polls.json                   # Versioned ExportEnvelope of validated Poll records
-│   └── candidates_polling.json      # As-of recency-weighted polling & D05 eligibility snapshots
+│   ├── candidates_polling.json      # As-of recency-weighted polling & D05 eligibility snapshots
+│   └── claims.json                  # 32/32 Gemini × Claude blind-reconciled Claim records (`schemas.Claim`)
 ├── exports/                         # Versioned open-data bundles (`fe-pipeline export bundle`)
-│   └── <release-tag>/               # JSON, CSV, Parquet, BibTeX, APA 7th, AuditReport, manifest.json
+│   ├── v0.1.0/                      # Published v0.1.0 bundle (15 files, 2,119,409 bytes, SHA-256 manifest)
+│   └── latest/
+│       └── audit_report.json        # Verbatim mirror of `v0.1.0/audit_report.json` (`audit-v0.1.0`)
 ├── portraits/                       # Baked L’Enquête editorial assets (committed; D19, D39)
 │   ├── manifest.json                # Deterministic SHA-256 & Wikimedia attribution manifest (27 credits)
 │   ├── plates/                      # 27 monochrome copperplate-lithograph WebP plates (220×220)
@@ -77,16 +80,19 @@ All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections
 
 ### 2.4 `data/processed/` & `data/exports/` — Generated Pipeline Artifacts
 
-- **`data/processed/`** (produced by `fe-pipeline polls aggregate --output-dir ../data/processed`):
+- **`data/processed/`** (produced by `fe-pipeline polls aggregate` and `fe-pipeline blind relink`):
   - `polls.json` — Deterministic `ExportEnvelope` (`schema_version`, `exported_at`, `record_count`, `filters_applied`, `records[]` of validated `Poll` objects).
   - `candidates_polling.json` — Snapshot keyed by `as_of_date`, `window_days` (`90`), `half_life_days` (`21.0`), and sorted `candidates[]` with `candidate_id`, `status` (`active`, `below_threshold`, `withdrawn`, `non_qualified`), and full `CandidatePolling` bounds & wave history.
-- **`data/exports/<release>/`** (produced by `fe-pipeline export bundle --out-dir ...`):
-  - `candidates.{json,csv,parquet}`, `polls.{json,csv,parquet}`, `claims.{json,csv,parquet}` (flat strongly-typed Polars schemas; Snappy-compressed Parquet with `project_slug` & `schema_version` Arrow metadata).
-  - `topic_briefs.json`, `quiz_items.json` (deterministic sorted JSON envelopes).
-  - `citations.bib` (pure-ASCII BibTeX with French diacritic & scientific symbol escaping, collision-free keys, and Tier 4 orientation notes).
-  - `citations_apa.txt` (deduplicated APA 7th edition bibliography).
-  - `audit_report.json` (when supplied via `--audit-report`).
-  - `manifest.json` (`ExportManifest` recording exact byte sizes, record counts, and 64-char SHA-256 checksums for every artifact; verified automatically via `verify_bundle_manifest()`).
+  - `claims.json` — Stage-5 relinked `32/32` evaluated `schemas.Claim` records (`0` normative claims scored, `0` FR typography issues, `0` identity leaks) reconciled strictly blind across independent `gemini-4-neon-xhigh` × `claude-opus-5-5` passes (pre-reconciliation Krippendorff’s $\alpha = 0.8886$ interval / $0.8917$ ordinal over `n=31` numeric pairs, mean $|\Delta S| = 9.29$ pts, `18/32` escalated blind adjudications; post-reconciliation agreement $\alpha = 0.9687$ Gemini / $0.9719$ Claude) backed by `276` live-verified deduplicated citations (`T1=9, T2=198, T3=30, T4=39`). Hydrates live consensus-weighted Veracity % in `web/` across all 8 audited contenders (`philippe` `60.81%`, `attal` `57.21%`, `glucksmann` `52.69%`, `retailleau` `52.62%`, `lisnard` `51.56%`, `roussel` `34.00%`, `melenchon` `32.94%`, `lepen` `32.16%`).
+- **`data/exports/v0.1.0/` & `data/exports/latest/`** (produced by `fe-pipeline audit run` and `fe-pipeline export bundle`):
+  - `data/exports/v0.1.0/` — Published `15`-file open-data bundle (`2,119,409` bytes total; `verify_bundle_manifest()` returned `0` mismatches):
+    - `candidates.{json,csv,parquet}`, `polls.{json,csv,parquet}`, `claims.{json,csv,parquet}` (flat strongly-typed Polars schemas; Snappy-compressed Parquet with `project_slug` & `schema_version` Arrow metadata).
+    - `topic_briefs.json` (`12` briefs), `quiz_items.json` (`40` items) — deterministic sorted JSON envelopes.
+    - `citations.bib` (`321` deduped citations; pure-ASCII BibTeX with French diacritic & scientific symbol escaping, collision-free keys, and Tier 4 orientation notes).
+    - `citations_apa.txt` (`321` deduplicated APA 7th edition references).
+    - `audit_report.json` (`audit-v0.1.0` `AuditReport`: Krippendorff’s $\alpha = 0.8886$ PASS, Quiz Psychometrics `40` items / `0` leaks PASS, FR Typography `0` issues PASS, Coverage Symmetry `0.3077` across `13` candidates / `32` claims / `77` expected v0.1.0 gaps).
+    - `manifest.json` (`ExportManifest` recording exact byte sizes, record counts, and 64-char SHA-256 checksums for all `14` tracked artifacts).
+  - `data/exports/latest/audit_report.json` — Verbatim mirror of `data/exports/v0.1.0/audit_report.json` consumed directly by `web/` (`/fr/methode` & `/en/methode`).
 
 ### 2.5 `data/portraits/` — Baked *L’Enquête* Editorial Portraits & Guilloché Blind Seals
 
@@ -137,6 +143,7 @@ cd pipeline && uv run fe-pipeline validate-all
 uv run fe-pipeline polls aggregate --as-of 2026-12-15
 
 # 3. Audit citations offline (4-tier classification + Tier 4 disclosure checks)
+uv run fe-pipeline citations verify ../data/processed/claims.json --dry-run
 uv run fe-pipeline citations verify ../data/calibration/benchmark_claims.json --dry-run
 uv run fe-pipeline citations verify ../data/seeds/topic_briefs_seed.json --dry-run
 ```

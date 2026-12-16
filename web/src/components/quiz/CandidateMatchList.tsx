@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import type { HybridMatchResult, ItemAlignment } from "@/lib/math";
+import type { ConsensusStrength } from "@/lib/schemas";
 import { formatPercent, pickLocaleText } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
@@ -20,6 +21,16 @@ interface CandidateMatchListProps {
 }
 
 type DrawerFilter = "all" | "agree" | "disagree";
+
+const CONSENSUS_SEGMENTS: ReadonlyArray<{
+  key: ConsensusStrength;
+  color: string;
+}> = [
+  { key: "high", color: "var(--cons-high)" },
+  { key: "moderate", color: "var(--cons-mod)" },
+  { key: "contested", color: "var(--cons-cont)" },
+  { key: "insufficient_data", color: "var(--cons-insuff)" },
+];
 
 function alignmentColor(alignment: ItemAlignment): string {
   if (alignment === "agree") return "text-[var(--accent)]";
@@ -38,6 +49,7 @@ export function CandidateMatchList({
   const copy = getQuizCopy(locale);
   const tDomains = useTranslations("domains");
   const tMask = useTranslations("mask");
+  const tConsensus = useTranslations("consensus");
   const { masked } = useModeMasque();
 
   const [drawerFilter, setDrawerFilter] = useState<DrawerFilter>("all");
@@ -70,7 +82,7 @@ export function CandidateMatchList({
       </div>
 
       {/* Column Header Strip */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-[var(--rule)] py-2 text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1.4fr)_84px_92px_72px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-[var(--rule)] py-2 text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1.4fr)_84px_112px_72px]">
         <span>{copy.matchesColCandidate}</span>
         <span className="text-right">{copy.matchesColAgreement}</span>
         <span className="hidden text-right sm:block">
@@ -93,6 +105,23 @@ export function CandidateMatchList({
             : cand.name;
           const matchPct = match.matchPct;
           const veracityScore = cand.veracity.weighted_score;
+          const consensusBd = cand.veracity.by_consensus_strength;
+          const consensusTotal = CONSENSUS_SEGMENTS.reduce(
+            (sum, seg) => sum + (consensusBd[seg.key] ?? 0),
+            0,
+          );
+          const claimsTag =
+            locale === "fr"
+              ? cand.veracity.scored_claim_count === 1
+                ? "1 aff."
+                : `${cand.veracity.scored_claim_count} aff.`
+              : cand.veracity.scored_claim_count === 1
+                ? "1 claim"
+                : `${cand.veracity.scored_claim_count} claims`;
+          const consensusTitle = CONSENSUS_SEGMENTS.map(
+            (seg) =>
+              `${tConsensus(seg.key)}${locale === "fr" ? "\u202F: " : ": "}${consensusBd[seg.key] ?? 0}`,
+          ).join(" · ");
 
           const filteredBreakdown = isExpanded
             ? match.breakdown.filter((row) => {
@@ -109,7 +138,7 @@ export function CandidateMatchList({
               id={`quiz-match-${cand.maskedLetter.toLowerCase()}`}
               className="py-3"
             >
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1.4fr)_84px_92px_72px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1.4fr)_84px_112px_72px]">
                 {/* Candidate Identity */}
                 <div className="flex min-w-0 items-center gap-3">
                   <span className="tabular w-5 shrink-0 text-[0.78rem] text-[var(--ink-faint)]">
@@ -186,12 +215,39 @@ export function CandidateMatchList({
                   </div>
                 </div>
 
-                {/* Consensus-Weighted Veracity % (or honest pending status) */}
+                {/* Consensus-Weighted Veracity % + N claims + 4-Segment Consensus Bar */}
                 <div className="tabular hidden text-right text-[0.82rem] sm:block">
                   {veracityScore !== null && veracityScore !== undefined ? (
-                    <span className="font-medium text-[var(--ink)]">
-                      {formatPercent(veracityScore, locale, 0)}
-                    </span>
+                    <div>
+                      <div className="flex items-baseline justify-end gap-1">
+                        <span className="font-medium text-[var(--ink)]">
+                          {formatPercent(veracityScore, locale, 0)}
+                        </span>
+                        <span className="text-[0.69rem] text-[var(--ink-faint)]">
+                          ({claimsTag})
+                        </span>
+                      </div>
+                      {consensusTotal > 0 && (
+                        <div
+                          className="mt-1.5 flex h-[3px] w-full overflow-hidden bg-[var(--rule)]"
+                          title={consensusTitle}
+                        >
+                          {CONSENSUS_SEGMENTS.map((seg) => {
+                            const count = consensusBd[seg.key] ?? 0;
+                            if (count <= 0) return null;
+                            return (
+                              <span
+                                key={seg.key}
+                                style={{
+                                  width: `${(count / consensusTotal) * 100}%`,
+                                  backgroundColor: seg.color,
+                                }}
+                              />
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   ) : (
                     <span className="text-[0.74rem] italic text-[var(--ink-faint)]">
                       {copy.veracityPendingShort}
@@ -206,13 +262,37 @@ export function CandidateMatchList({
               </div>
 
               {/* Compact Mobile Veracity + Polling Metadata Row */}
-              <div className="tabular mt-1.5 flex items-center gap-4 pl-8 text-[0.74rem] text-[var(--ink-faint)] sm:hidden">
-                <span>
-                  {copy.matchesColVeracity}
-                  {locale === "fr" ? "\u202F: " : ": "}
-                  {veracityScore !== null && veracityScore !== undefined
-                    ? formatPercent(veracityScore, locale, 0)
-                    : copy.veracityPendingShort}
+              <div className="tabular mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-8 text-[0.74rem] text-[var(--ink-faint)] sm:hidden">
+                <span className="inline-flex items-center gap-1.5">
+                  <span>
+                    {copy.matchesColVeracity}
+                    {locale === "fr" ? "\u202F: " : ": "}
+                    {veracityScore !== null && veracityScore !== undefined
+                      ? `${formatPercent(veracityScore, locale, 0)} (${claimsTag})`
+                      : copy.veracityPendingShort}
+                  </span>
+                  {veracityScore !== null &&
+                    veracityScore !== undefined &&
+                    consensusTotal > 0 && (
+                      <span
+                        className="inline-flex h-[3px] w-12 overflow-hidden bg-[var(--rule)]"
+                        title={consensusTitle}
+                      >
+                        {CONSENSUS_SEGMENTS.map((seg) => {
+                          const count = consensusBd[seg.key] ?? 0;
+                          if (count <= 0) return null;
+                          return (
+                            <span
+                              key={seg.key}
+                              style={{
+                                width: `${(count / consensusTotal) * 100}%`,
+                                backgroundColor: seg.color,
+                              }}
+                            />
+                          );
+                        })}
+                      </span>
+                    )}
                 </span>
                 <span>
                   {copy.matchesColPolling}

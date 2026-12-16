@@ -83,6 +83,8 @@ export interface ThemesCopy {
   claimsScopeLinkedNote: (count: number) => string;
   claimAuditPendingBadge: string;
   claimAuditPendingExplain: string;
+  claimsEvaluatedSummary: (evaluated: number, total: number) => string;
+  claimCitationsCount: (count: number) => string;
   claimSourceVerifyLink: string;
   claimMaskedAttribution: string;
   claimEvaluatedScore: (score: string) => string;
@@ -225,6 +227,12 @@ const FR_COPY: ThemesCopy = {
   claimAuditPendingBadge: "Arbitrage croisé à l’aveugle en cours",
   claimAuditPendingExplain:
     "Aucun score n’est affiché avant réconciliation indépendante entre modèles.",
+  claimsEvaluatedSummary: (evaluated, total) =>
+    evaluated === total
+      ? `${evaluated} sur ${total} évaluées à l’aveugle (Gemini × Claude).`
+      : `${evaluated} sur ${total} évaluées à l’aveugle (les restantes en cours d’arbitrage).`,
+  claimCitationsCount: (count) =>
+    count === 1 ? "1 source vérifiée" : `${count} sources vérifiées`,
   claimSourceVerifyLink: "Consulter la source",
   claimMaskedAttribution:
     "Citation verbatim et média source masqués en Mode Masqué (seule la proposition neutre est exposée).",
@@ -378,6 +386,12 @@ const EN_COPY: ThemesCopy = {
   claimAuditPendingBadge: "Blinded cross-model audit in progress",
   claimAuditPendingExplain:
     "No empirical score publishes prior to independent cross-model reconciliation.",
+  claimsEvaluatedSummary: (evaluated, total) =>
+    evaluated === total
+      ? `${evaluated} of ${total} evaluated blind (Gemini × Claude).`
+      : `${evaluated} of ${total} evaluated blind (remaining items under cross-model review).`,
+  claimCitationsCount: (count) =>
+    count === 1 ? "1 verified source" : `${count} verified sources`,
   claimSourceVerifyLink: "Inspect primary source",
   claimMaskedAttribution:
     "Verbatim quote and media outlet veiled in Masked Mode (only the candidate-blind neutral proposition is shown).",

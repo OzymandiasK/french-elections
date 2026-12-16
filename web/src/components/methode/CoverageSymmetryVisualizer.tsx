@@ -5,8 +5,12 @@ import * as d3 from "d3";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 import type { HydratedClaim, HydratedQuizItem } from "@/lib/data";
-import { CORE_DOMAINS, type PolicyDomain } from "@/lib/schemas";
-import { formatNumber } from "@/lib/typography";
+import {
+  CORE_DOMAINS,
+  type AuditReport,
+  type PolicyDomain,
+} from "@/lib/schemas";
+import { formatEditorialDate, formatNumber } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { getMethodeCopy } from "./copy";
 import type { LightweightCandidate } from "./exporters";
@@ -17,6 +21,7 @@ interface CoverageSymmetryVisualizerProps {
   activeCandidates: readonly LightweightCandidate[];
   quizItems: readonly HydratedQuizItem[];
   claims: readonly HydratedClaim[];
+  auditReport?: AuditReport | null;
 }
 
 interface HoveredCell {
@@ -52,6 +57,7 @@ export function CoverageSymmetryVisualizer({
   activeCandidates,
   quizItems,
   claims,
+  auditReport = null,
 }: CoverageSymmetryVisualizerProps) {
   const locale = useLocale() as AppLocale;
   const tDomains = useTranslations("domains");
@@ -168,6 +174,11 @@ export function CoverageSymmetryVisualizer({
 
   const getCandidateDisplayName = (cand: LightweightCandidate): string =>
     masked ? tMask("candidateCode", { letter: cand.maskedLetter }) : cand.name;
+
+  const publishedSymmetry = auditReport?.coverage_symmetry ?? null;
+  const publishedCandidateCount = publishedSymmetry
+    ? Object.keys(publishedSymmetry.candidate_domain_counts).length
+    : 0;
 
   return (
     <div className="border-t border-[var(--rule)] pt-7">
@@ -495,6 +506,59 @@ export function CoverageSymmetryVisualizer({
             </div>
           </div>
         </figcaption>
+
+        {/* Published AuditReport Coverage Symmetry Ledger (live once audit_report.json lands) */}
+        {publishedSymmetry && auditReport && (
+          <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/50 px-4 py-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="editorial-kicker text-[var(--ink)]">
+                {copy.symmetryAuditStripTitle}
+              </div>
+              <span className="tabular text-[0.74rem] text-[var(--ink-faint)]">
+                {auditReport.report_id} ·{" "}
+                {formatEditorialDate(auditReport.generated_at.slice(0, 10), locale)}{" "}
+                · {publishedCandidateCount}{" "}
+                {locale === "fr" ? "candidats" : "contenders"} ·{" "}
+                {auditReport.total_claims}{" "}
+                {locale === "fr" ? "affirmations" : "claims"}
+              </span>
+            </div>
+
+            <div className="tabular mt-2.5 grid grid-cols-3 gap-4 text-[0.82rem]">
+              <div>
+                <div className="editorial-kicker">
+                  {copy.symmetryAuditIndexLabel}
+                </div>
+                <div className="mt-0.5 font-serif text-[1.25rem] text-[var(--accent)]">
+                  {formatNumber(publishedSymmetry.symmetry_index, locale, 3)}
+                </div>
+              </div>
+              <div>
+                <div className="editorial-kicker">
+                  {copy.symmetryAuditMinMaxLabel}
+                </div>
+                <div className="mt-0.5 font-serif text-[1.25rem] text-[var(--ink)]">
+                  {publishedSymmetry.min_claims_per_candidate} /{" "}
+                  {publishedSymmetry.max_claims_per_candidate}
+                </div>
+              </div>
+              <div>
+                <div className="editorial-kicker">
+                  {copy.symmetryAuditGapsLabel}
+                </div>
+                <div className="mt-0.5 font-serif text-[1.25rem] text-[var(--ink)]">
+                  {publishedSymmetry.gaps.length}
+                </div>
+              </div>
+            </div>
+
+            {publishedSymmetry.gaps.length > 0 && masked && (
+              <p className="mb-0 mt-2 text-[0.75rem] italic text-[var(--ink-faint)]">
+                {copy.symmetryAuditGapsMaskedNote(publishedSymmetry.gaps.length)}
+              </p>
+            )}
+          </div>
+        )}
       </figure>
     </div>
   );

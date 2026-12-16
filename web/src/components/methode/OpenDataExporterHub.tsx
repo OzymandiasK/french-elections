@@ -42,6 +42,25 @@ export function OpenDataExporterHub({ corpus }: OpenDataExporterHubProps) {
   const [showPreview, setShowPreview] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
+  const candidateById = useMemo(
+    () => new Map(corpus.candidates.map((c) => [c.id, c])),
+    [corpus.candidates],
+  );
+  const candidateByLetter = useMemo(
+    () => new Map(corpus.candidates.map((c) => [c.maskedLetter, c])),
+    [corpus.candidates],
+  );
+  const hasClaimCitations = useMemo(
+    () => corpus.claims.some((c) => c.citations.length > 0),
+    [corpus.claims],
+  );
+
+  const selectedCandidateOptionValue = useMemo(() => {
+    if (candidateId === "all") return "all";
+    if (!masked) return candidateId;
+    return candidateById.get(candidateId)?.maskedLetter ?? "all";
+  }, [candidateId, masked, candidateById]);
+
   const filters: ExportFilterState = useMemo(
     () => ({
       dataset,
@@ -235,17 +254,27 @@ export function OpenDataExporterHub({ corpus }: OpenDataExporterHubProps) {
           </label>
           <select
             id="export-candidate-select"
-            value={candidateId}
+            value={selectedCandidateOptionValue}
             disabled={!candidateApplies}
             onChange={(e) => {
-              setCandidateId(e.target.value);
+              const raw = e.target.value;
+              if (raw === "all") {
+                setCandidateId("all");
+              } else if (masked) {
+                setCandidateId(candidateByLetter.get(raw)?.id ?? "all");
+              } else {
+                setCandidateId(raw);
+              }
               setStatusMessage(null);
             }}
             className="mt-1.5 w-full border-b-[1.5px] border-[var(--rule-axis)] bg-transparent pb-1.5 font-sans text-[0.88rem] font-medium text-[var(--ink)] focus:border-[var(--accent)] disabled:opacity-45"
           >
             <option value="all">{copy.exporterAllCandidates}</option>
             {corpus.candidates.map((cand) => (
-              <option key={cand.id} value={cand.id}>
+              <option
+                key={masked ? cand.maskedLetter : cand.id}
+                value={masked ? cand.maskedLetter : cand.id}
+              >
                 {masked
                   ? tMask("candidateCode", { letter: cand.maskedLetter })
                   : `${cand.name} (${cand.partyShort})`}
@@ -281,7 +310,7 @@ export function OpenDataExporterHub({ corpus }: OpenDataExporterHubProps) {
               </option>
             ))}
           </select>
-          {dataset === "claims" && minEvidenceTier < 4 && (
+          {dataset === "claims" && minEvidenceTier < 4 && !hasClaimCitations && (
             <p className="mb-0 mt-1 text-[0.75rem] italic text-[var(--ink-faint)]">
               {copy.exporterTierPendingNote}
             </p>

@@ -1,6 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
 import type {
-  ClaimRevision,
   ConsensusStrength,
   EvidenceTier,
   LikertValue,
@@ -38,14 +37,10 @@ export interface PollingWindowMeta {
 }
 
 /**
- * Optional forward-compatible fields supported automatically whenever
- * `processed/claims.json` provides full evaluated claims with video embeds or revisions.
+ * Alias retained for forward-compatible consumer imports; `HydratedClaim` now
+ * carries `youtubeVideoId`, `youtubeTimestampSeconds`, and `revisions` directly.
  */
-export interface ExtendedHydratedClaim extends HydratedClaim {
-  youtubeVideoId?: string | null;
-  youtubeTimestampSeconds?: number | null;
-  revisions?: readonly ClaimRevision[];
-}
+export type ExtendedHydratedClaim = HydratedClaim;
 
 export interface YouTubeEmbedInfo {
   videoId: string;

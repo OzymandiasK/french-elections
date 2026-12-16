@@ -235,6 +235,7 @@
     "statCalibrationDetail": "8 domains · 5 support tiers",
     "statClaims": "Extracted claims",
     "statClaimsDetail": "Blinded audit in progress",
+    "statClaimsEvaluated": "{evaluated} of {total} audited (Gemini × Claude)",
     "protocolHeading": "Anti-bias verification architecture",
     "step1Title": "1. Extraction & neutralization",
     "step1Body": "Every verified quote is rewritten into a candidate-blind, slogan-free empirical proposition tagged only with an opaque token.",

@@ -194,8 +194,19 @@ export function MethodologyView({
             <div className="tabular font-serif text-[2rem] leading-tight text-[var(--ink)]">
               {summary.totalExtractedClaims}
             </div>
-            <div className="text-[0.78rem] italic text-[var(--ink-muted)]">
-              {t("statClaimsDetail")}
+            <div
+              className={
+                summary.totalEvaluatedClaims > 0
+                  ? "tabular text-[0.78rem] font-medium text-[var(--accent)]"
+                  : "text-[0.78rem] italic text-[var(--ink-muted)]"
+              }
+            >
+              {summary.totalEvaluatedClaims > 0
+                ? t("statClaimsEvaluated", {
+                    evaluated: summary.totalEvaluatedClaims,
+                    total: summary.totalExtractedClaims,
+                  })
+                : t("statClaimsDetail")}
             </div>
           </div>
         </div>
@@ -224,6 +235,7 @@ export function MethodologyView({
           activeCandidates={activeCandidates}
           quizItems={quizItems}
           claims={claims}
+          auditReport={auditReport}
         />
 
         {/* 2B. Cross-Model Reliability (Krippendorff’s α) Panel */}

@@ -62,10 +62,13 @@ export interface HydratedClaim {
   sourceUrl: string;
   sourceOutlet: string | null;
   archiveUrl: string | null;
+  youtubeVideoId: string | null;
+  youtubeTimestampSeconds: number | null;
   statementDate: string;
   neutralProposition: BilingualText;
   evaluation: Claim["evaluation"] | null;
   citations: Claim["citations"];
+  revisions: Claim["revisions"];
   auditStatus: "evaluated" | "blind_audit_in_progress";
 }
 
@@ -269,6 +272,9 @@ function loadCorpusUncached(): CorpusData {
     : [];
 
   const evaluatedById = new Map(evaluatedClaims.map((c) => [c.id, c]));
+  const seedOutletById = new Map(
+    (initialClaimsFile?.claims ?? []).map((c) => [c.id, c.source_outlet]),
+  );
   const claims: HydratedClaim[] = [];
 
   for (const evaluated of evaluatedClaims) {
@@ -282,12 +288,15 @@ function loadCorpusUncached(): CorpusData {
       verbatimQuoteFr: evaluated.verbatim_quote_fr,
       verbatimQuoteEn: evaluated.verbatim_quote_en,
       sourceUrl: evaluated.source_url,
-      sourceOutlet: null,
+      sourceOutlet: seedOutletById.get(evaluated.id) ?? null,
       archiveUrl: evaluated.archive_url ?? null,
+      youtubeVideoId: evaluated.youtube_video_id ?? null,
+      youtubeTimestampSeconds: evaluated.youtube_timestamp_seconds ?? null,
       statementDate: evaluated.statement_date,
       neutralProposition: evaluated.neutral_proposition,
       evaluation: evaluated.evaluation ?? null,
       citations: evaluated.citations,
+      revisions: evaluated.revisions,
       auditStatus: evaluated.evaluation
         ? "evaluated"
         : "blind_audit_in_progress",
@@ -308,10 +317,13 @@ function loadCorpusUncached(): CorpusData {
       sourceUrl: seedClaim.source_url,
       sourceOutlet: seedClaim.source_outlet,
       archiveUrl: seedClaim.archive_url ?? null,
+      youtubeVideoId: null,
+      youtubeTimestampSeconds: null,
       statementDate: seedClaim.statement_date,
       neutralProposition: seedClaim.neutral_proposition,
       evaluation: null,
       citations: [],
+      revisions: [],
       auditStatus: "blind_audit_in_progress",
     });
   }

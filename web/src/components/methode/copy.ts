@@ -98,6 +98,11 @@ export interface MethodologyCopy {
   symmetryGapCountLabel: string;
   symmetryCellsCoveredLabel: string;
   symmetryMinMaxLabel: string;
+  symmetryAuditStripTitle: string;
+  symmetryAuditIndexLabel: string;
+  symmetryAuditMinMaxLabel: string;
+  symmetryAuditGapsLabel: string;
+  symmetryAuditGapsMaskedNote: (count: number) => string;
   symmetryHoverPrompt: string;
   symmetryMaskedNotice: string;
   symmetryLegendLow: string;
@@ -439,6 +444,12 @@ const FR_COPY: MethodologyCopy = {
   symmetryGapCountLabel: "Cellules vides",
   symmetryCellsCoveredLabel: "Cellules couvertes",
   symmetryMinMaxLabel: "Min / Max par candidat",
+  symmetryAuditStripTitle: "Rapport d’auto-audit publié (affirmations arbitrées)",
+  symmetryAuditIndexLabel: "Indice publié (1 − Gini)",
+  symmetryAuditMinMaxLabel: "Min / Max par candidat",
+  symmetryAuditGapsLabel: "Écarts signalés (cellules vides)",
+  symmetryAuditGapsMaskedNote: (count) =>
+    `${count} écart${count > 1 ? "s" : ""} de couverture candidat × domaine (identifiants voilés en Mode Masqué).`,
   symmetryHoverPrompt: "Survolez ou sélectionnez une cellule de la matrice pour inspecter le détail par candidat et par domaine.",
   symmetryMaskedNotice: "Mode Masqué actif\u202F: les candidatures sont affichées sous leurs codes anonymes.",
   symmetryLegendLow: "0",
@@ -824,6 +835,12 @@ const EN_COPY: MethodologyCopy = {
   symmetryGapCountLabel: "Empty cells",
   symmetryCellsCoveredLabel: "Covered cells",
   symmetryMinMaxLabel: "Min / Max per contender",
+  symmetryAuditStripTitle: "Published self-audit report (audited claims)",
+  symmetryAuditIndexLabel: "Published index (1 − Gini)",
+  symmetryAuditMinMaxLabel: "Min / Max per contender",
+  symmetryAuditGapsLabel: "Flagged coverage gaps",
+  symmetryAuditGapsMaskedNote: (count) =>
+    `${count} contender × domain coverage ${count === 1 ? "gap" : "gaps"} (candidate identifiers veiled in Masked Mode).`,
   symmetryHoverPrompt: "Hover or focus any cell in the matrix to inspect counts by contender and policy domain.",
   symmetryMaskedNotice: "Masked Mode active: contenders are displayed under anonymous letter codes.",
   symmetryLegendLow: "0",

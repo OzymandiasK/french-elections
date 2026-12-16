@@ -67,16 +67,17 @@ french-elections/
 │   ├── shared/                      # Core pure dataset & calculation engine (data.js, engine.js)
 │   ├── index.html                   # Phase 0 v1 archive launcher
 │   └── 01..05-*.html                # Phase 0 v1 initial 5-direction archive (superseded by mockups/v2/)
-├── pipeline/                        # Phase 1 (Built & Verified): Python uv + Pydantic v2 pipeline
+├── pipeline/                        # Phase 1 (Completed & Verified): Python uv + Pydantic v2 pipeline
 │   ├── README.md                    # Pipeline installation, CLI & test reference
 │   ├── src/french_elections/        # Schemas, polls, citations, blinding, math, audits, exports, portraits, CLI
-│   └── tests/                       # 414 deterministic offline unit & CLI tests
-├── data/                            # Phase 1 (Verified Corpus + Baked Portraits)
+│   └── tests/                       # 433 deterministic offline unit & CLI tests
+├── data/                            # Phase 1 (Verified Corpus, v0.1.0 Bundle & Baked Portraits)
 │   ├── README.md                    # Corpus schemas, provenance & zero-hallucination rules
 │   ├── raw/                         # Live-verified polls, candidates, IDs, sources, portraits & 32 claims
 │   ├── calibration/                 # 28 fixed gold-standard calibration claims + L/R counterfactual frames
 │   ├── seeds/                       # 12 flagship topic briefs, 40 blind quiz items & 180 Core-15 stances
-│   ├── processed/                   # Materialized Loi 1977 polls & recency-weighted polling snapshot
+│   ├── processed/                   # Materialized Loi 1977 polls, polling snapshot & 32 reconciled claims (`claims.json`)
+│   ├── exports/                     # Published `v0.1.0/` open-data bundle (15 files) & `latest/audit_report.json`
 │   └── portraits/                   # Baked enquete assets: 27 WebP plates, 26 Guilloché seals & manifest.json
 ├── web/                             # Phase 2 & 3: Bilingual FR/EN Next.js App Router (L’Enquête) + Standalone Docker
 │   ├── README.md                    # Web architecture, commands, env vars, routes & Docker guide
@@ -127,7 +128,7 @@ See [`web/README.md`](web/README.md) for routes, Firestore adapter environment v
 ```bash
 cd pipeline
 uv run fe-pipeline validate-all    # 9/9 cross-file corpus, Loi 1977, citation & FR typography gates
-uv run pytest -q                   # 414 deterministic offline unit & CLI tests
+uv run pytest -q                   # 433 deterministic offline unit & CLI tests
 uv run ruff check src tests        # Lint verification
 ```
 
@@ -152,8 +153,8 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 ## Phased Delivery Roadmap
 
 - **Phase 0 (Completed — Visual Identity Locked):** Foundational documentation + primary-source anti-slop & French editorial craft research ([`docs/design-taste-research.md`](docs/design-taste-research.md)) + 3 verified Phase-0 v2 prototypes (`mockups/v2/`). **Locked Flagship:** **Edition I — *L’Enquête*** (`mockups/v2/01-le-monde-enquete.html`); **Retained Reserve:** **Edition III — *L’Instrument*** (`mockups/v2/03-l-instrument-clarte.html`), with all v2 editions and the v1 archive preserved intact.
-- **Phase 1 (Built & Verified — Awaiting Final Blind Batch Reconciliation):** Complete Python `pipeline/` (`414` passing tests, `9/9` `fe-pipeline validate-all` gates, `ruff` clean), live-verified 2027 poll waves (`74` hypotheses across `8` certified institutes) & `26` candidate roster, `27` baked `enquete` copperplate-lithograph portrait plates + `26` Guilloché blind seals (`data/portraits/`), `28` calibration claims, `12` flagship Tier 1–3 topic briefs, `40` zero-sum blind quiz items, CHES-calibrated Core-15 stances ($r \approx 0.96$), and `32` symmetric verbatim claims primed for Gemini × Claude blinded reconciliation.
-- **Phase 2 (Completed — *L’Enquête* Web Application):** Full bilingual (FR/EN) Next.js `15.5` App Router web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Home 2D Compass with 5 Bret Victor lenses & 22-wave timeline scrubber, 12 Scientific Evidence Briefs with D3 empirical consensus plots, 26 Candidate Dossiers + 2–3 Candidate Side-by-Side Comparator, Adaptive `15+25` Blind Quiz + 5-widget Results + `1200×630` PNG Share Card + CNIL-compliant `/api/quiz/stats`, and Methodology + Self-Audit Suite + JSON/CSV/BibTeX/APA Open-Data Exporter), hydrated directly from `data/` and `data/portraits/` (`91/91` SSG pages, `0` TS/ESLint/console/overflow/typography/Mode-Masqué-leak defects across `1440×900` & `390×844`).
+- **Phase 1 (Completed — Reconciled 32-Claim Corpus & `v0.1.0` Bundle Published):** Complete Python `pipeline/` (`433` passing tests, `9/9` `fe-pipeline validate-all` gates, `ruff` clean), live-verified 2027 poll waves (`74` hypotheses across `8` certified institutes) & `26` candidate roster, `27` baked `enquete` copperplate-lithograph portrait plates + `26` Guilloché blind seals (`data/portraits/`), `28` calibration claims, `12` flagship Tier 1–3 topic briefs, `40` zero-sum blind quiz items, CHES-calibrated Core-15 stances ($r \approx 0.96$), and **32/32 Gemini × Claude strictly-blind reconciled claims** (`data/processed/claims.json`, independent pre-reconciliation Krippendorff’s $\alpha = 0.8886$ interval / $0.8917$ ordinal, `276` live-verified deduplicated citations), published with `audit-v0.1.0` in `data/exports/v0.1.0/` (`15` files, `2,119,409` bytes, `321` deduped citations in BibTeX/APA, `0` manifest mismatches) and mirrored to `data/exports/latest/audit_report.json`.
+- **Phase 2 (Completed — *L’Enquête* Web Application with Live Veracity Hydration):** Full bilingual (FR/EN) Next.js `15.5` App Router web application (`web/`) implementing the **locked *L’Enquête* design system** and **12 Anti-Slop Design Laws** across all 5 views (Home 2D Compass with 5 Bret Victor lenses & 22-wave timeline scrubber, 12 Scientific Evidence Briefs with D3 empirical consensus plots, 26 Candidate Dossiers + 2–3 Candidate Side-by-Side Comparator, Adaptive `15+25` Blind Quiz + 5-widget Results + `1200×630` PNG Share Card + CNIL-compliant `/api/quiz/stats`, and Methodology + live `AuditReport` Self-Audit Suite + JSON/CSV/BibTeX/APA Open-Data Exporter), hydrated live from `data/processed/claims.json`, `data/exports/latest/audit_report.json`, and `data/portraits/` (`14/14` unit tests, `91/91` SSG pages, `0` TS/ESLint errors, and `22/22` headless Chromium route×viewport checks at `1440×900` & `390×844` with `0` console/page/HTTP/overflow/Mode-Masqué-leak defects).
 - **Phase 3 (Built & Locally Verified — Live GCP Provisioning Deferred):** Production Firestore Native 10-shard quiz stats adapter (`web/src/lib/quiz-stats-store.ts`), CNIL Art. 9 zero-PII abuse protection (`web/src/lib/quiz-protection.ts`, `localeCookie: false`), zero-cookie `/api/health` endpoint, Next.js `output: "standalone"` multi-stage Docker container (`web/Dockerfile` + `.dockerignore`), hardened `.gitignore` (`data/blind/` & `infra/config.env`), and idempotent GCP `europe-west9` (Paris) IaC & verification suite (`infra/`). Verified locally via `14/14` unit/route tests and standalone Docker container verification (`43/43` `infra/04-verify-production.sh --smoke-write` + `N=25` anonymity threshold checks, `0` `Set-Cookie` headers); live GCP provisioning is intentionally deferred until full project completion.
 
 ---

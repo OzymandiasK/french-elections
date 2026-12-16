@@ -266,6 +266,22 @@ TIER_2_DOMAINS: Final[frozenset[str]] = frozenset(
         "has-sante.fr",
         "santepubliquefrance.fr",
         "eur-lex.europa.eu",
+        "publications.europa.eu",
+        "curia.europa.eu",
+        "education.gouv.fr",
+        "justice.gouv.fr",
+        "data.gouv.fr",
+        "cre.fr",
+        "assemblee-nationale.fr",
+        "asnr.fr",
+        "bofip.impots.gouv.fr",
+        "irdes.fr",
+        "nao.org.uk",
+        "acer.europa.eu",
+        "consilium.europa.eu",
+        "frontex.europa.eu",
+        "economy-finance.ec.europa.eu",
+        "defence-industry-space.ec.europa.eu",
     }
 )
 
@@ -354,6 +370,7 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
         "bis.org",
         "iea.org",
         "strategie.gouv.fr",
+        "strategie-plan.gouv.fr",
     }
 )
 
@@ -370,6 +387,7 @@ TIER_3_DOI_PREFIXES: Final[tuple[str, ...]] = (
     "10.1596/",  # World Bank
     "10.2866/",  # ECB
     "10.48550/",  # arXiv
+    "10.1101/",  # bioRxiv / medRxiv preprints
 )
 
 _TIER_3_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
@@ -1763,6 +1781,7 @@ class CitationGate:
         effective_venue = citation.venue_or_institution
         is_peer_reviewed = False
         is_meta_analysis = False
+        crossref_missing_abstract = False
 
         # --- Step 1: External DOI or URL resolution ---
         if norm_doi is not None:
@@ -1804,6 +1823,8 @@ class CitationGate:
                 remote_texts.append(work.title)
             if work.abstract:
                 remote_texts.append(work.abstract)
+            elif work.source == "crossref":
+                crossref_missing_abstract = True
         else:
             url_res = await self.resolve_url(raw_url)
             http_status = url_res.status_code
@@ -1890,6 +1911,30 @@ class CitationGate:
                     overlap_score >= self.min_passage_overlap
                     and shared_count >= min_shared_required
                 )
+                if not passage_verified and crossref_missing_abstract and norm_doi is not None:
+                    oa_work = await self.resolve_doi_openalex(norm_doi)
+                    if oa_work is not None:
+                        added_oa_text = False
+                        if oa_work.title and oa_work.title not in remote_texts:
+                            remote_texts.append(oa_work.title)
+                            added_oa_text = True
+                        if oa_work.abstract:
+                            remote_texts.append(oa_work.abstract)
+                            added_oa_text = True
+                        if added_oa_text:
+                            overlap_score, shared_count = compute_passage_overlap(
+                                citation.excerpt, remote_texts
+                            )
+                            ref_token_count = len(_tokenize_content(" ".join(remote_texts)))
+                            min_tokens = min(excerpt_token_count, ref_token_count)
+                            min_shared_required = 2 if min_tokens >= 2 else 1
+                            passage_overlap_score = overlap_score
+                            passage_verified = (
+                                overlap_score >= self.min_passage_overlap
+                                and shared_count >= min_shared_required
+                            )
+                            if passage_verified:
+                                verification_source = "crossref+openalex"
                 if not passage_verified:
                     rejection_reasons.append(
                         f"Excerpt failed passage/title overlap verification "

@@ -38,11 +38,6 @@ interface ClaimSheetProps {
   onClose: (restoreFocus: boolean) => void;
 }
 
-interface OptionalYouTubeFields {
-  youtubeVideoId?: string | null;
-  youtubeTimestampSeconds?: number | null;
-}
-
 function ExhibitItem({
   claim,
   masked,
@@ -56,12 +51,11 @@ function ExhibitItem({
 }) {
   const [expanded, setExpanded] = useState(false);
 
-  const ytMeta = claim as HydratedClaim & OptionalYouTubeFields;
   const ytParsed = !masked
     ? parseYouTubeSource(
         claim.sourceUrl,
-        ytMeta.youtubeVideoId,
-        ytMeta.youtubeTimestampSeconds,
+        claim.youtubeVideoId,
+        claim.youtubeTimestampSeconds,
       )
     : null;
 
@@ -180,6 +174,11 @@ function ExhibitItem({
                     locale,
                     0,
                   )}
+                  {evaluation.cross_model_scores.reconciliation_triggered && (
+                    <span className="mt-0.5 block text-[0.7rem] font-medium text-[var(--ochre)]">
+                      {copy.sheet.reconciliationEscalatedBadge}
+                    </span>
+                  )}
                 </div>
               )}
             </div>
@@ -216,6 +215,52 @@ function ExhibitItem({
                   {pickLocaleText(evaluation.counter_evidence, locale)}
                 </p>
               </div>
+              {evaluation.cross_model_scores?.reconciliation_notes && (
+                <div className="border-t border-[var(--rule)] pt-2.5">
+                  <div className="editorial-kicker mb-1 text-[var(--ochre)]">
+                    {copy.sheet.reconciliationNotesLabel}
+                  </div>
+                  <p className="m-0 text-[0.8rem]">
+                    {pickLocaleText(
+                      evaluation.cross_model_scores.reconciliation_notes,
+                      locale,
+                    )}
+                  </p>
+                </div>
+              )}
+              {evaluation.schools_of_thought.length > 0 && (
+                <div className="border-t border-[var(--rule)] pt-2.5">
+                  <div className="editorial-kicker mb-1.5 text-[var(--ink)]">
+                    {copy.sheet.schoolsHeading}
+                  </div>
+                  <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                    {evaluation.schools_of_thought.map((school, idx) => (
+                      <div key={school.id ?? idx} className="py-2">
+                        <div className="font-serif text-[0.9rem] font-medium text-[var(--ink)]">
+                          {pickLocaleText(school.label, locale)}
+                        </div>
+                        <p className="mb-0 mt-1 text-[0.79rem] leading-[1.45]">
+                          <strong className="font-medium text-[var(--ink)]">
+                            {copy.sheet.schoolAssumptionsLabel}
+                            {locale === "fr" ? "\u202F: " : ": "}
+                          </strong>
+                          {pickLocaleText(school.core_assumptions, locale)}
+                        </p>
+                        <p className="mb-0 mt-1 text-[0.79rem] leading-[1.45]">
+                          <strong className="font-medium text-[var(--ink)]">
+                            {copy.sheet.schoolEstimateLabel}
+                            {locale === "fr" ? "\u202F: " : ": "}
+                          </strong>
+                          {pickLocaleText(
+                            school.empirical_estimate_summary,
+                            locale,
+                          )}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -435,8 +480,13 @@ export function ClaimSheet({
               </div>
               {hasVeracityScore ? (
                 <>
-                  <div className="tabular font-serif text-[1.36rem] font-medium text-[var(--ink)]">
-                    {formatPercent(veracity.weighted_score!, locale, 0)}
+                  <div className="flex flex-wrap items-baseline gap-1.5">
+                    <span className="tabular font-serif text-[1.36rem] font-medium text-[var(--ink)]">
+                      {formatPercent(veracity.weighted_score!, locale, 0)}
+                    </span>
+                    <span className="tabular text-[0.72rem] text-[var(--ink-faint)]">
+                      ({copy.tooltip.claimsCount(veracity.scored_claim_count)})
+                    </span>
                   </div>
                   <div className="mt-0.5 font-serif text-[0.76rem] italic text-[var(--accent)]">
                     {copy.supportTierLabels[veracity.support_tier!]}

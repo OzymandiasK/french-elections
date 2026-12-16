@@ -235,6 +235,7 @@
     "statCalibrationDetail": "8 domaines · 5 niveaux d’étayage",
     "statClaims": "Affirmations extraites",
     "statClaimsDetail": "Évaluation à l’aveugle en cours",
+    "statClaimsEvaluated": "{evaluated} sur {total} évaluées (Gemini × Claude)",
     "protocolHeading": "Architecture de vérification anti-biais",
     "step1Title": "1. Extraction et neutralisation",
     "step1Body": "Chaque citation vérifiée est reformulée en proposition neutre dépourvue de tout nom de candidat, de parti ou de slogan, identifiée uniquement par un jeton opaque.",

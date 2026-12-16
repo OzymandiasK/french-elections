@@ -1,0 +1,964 @@
+{
+  "exported_at": "2026-12-16T00:57:29.226630Z",
+  "filters_applied": {},
+  "record_count": 40,
+  "records": [
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "budget_debt",
+      "id": "q-core-03",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-03-public-debt"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "At end-2025, French public debt stood near 115.6% of GDP with taxes at 43.6% of GDP (INSEE). Alesina, Favero & Giavazzi (2015) find spending-based consolidations are less recessionary than tax hikes, while Blanchard & Leigh (2013) document steep contractionary multipliers during low-growth periods.",
+        "fr": "Fin 2025, la dette publique française atteint environ 115,6 % du PIB pour un taux de prélèvements obligatoires de 43,6 % (INSEE). Alesina, Favero et Giavazzi (2015) estiment que les consolidations fondées sur la dépense coûtent moins de croissance que les hausses d’impôts, tandis que Blanchard et Leigh (2013) montrent que des coupes rapides en bas de cycle peuvent freiner fortement l’activité."
+      },
+      "statement": {
+        "en": "To restore public finances, France should prioritize reducing overall public expenditure rather than raising taxes and mandatory contributions.",
+        "fr": "Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "budget_debt",
+      "id": "q-core-04",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-01-pensions"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "According to the June 2026 COR annual report, pensions account for ~14.1% of GDP in 2025 and projected deficits reach 2.4% of GDP by 2070 under current law. Balancing the system requires trading off effective retirement age, contribution rates, and relative pension levels.",
+        "fr": "Selon le rapport annuel du COR de juin 2026, les dépenses de retraite représentent environ 14,1 % du PIB en 2025 et le déficit projeté atteindrait 2,4 % du PIB d’ici 2070 à législation inchangée. L’équilibre comptable implique un arbitrage entre âge effectif de départ, taux de cotisation et niveau relatif des pensions."
+      },
+      "statement": {
+        "en": "France should lower the statutory retirement age toward 60 or 62 and finance the pension balance through higher payroll contributions or dedicated public revenues.",
+        "fr": "Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "economy_tax",
+      "id": "q-core-01",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-04-wealth-taxation"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "IPP research (2023) documents that France’s effective total tax rate turns regressive at the very top (~26% for billionaires including retained earnings vs. ~46% for the top 0.1%). However, economists actively debate the net yield of unilateral national wealth taxes depending on accumulation and cross-border mobility elasticities (0.1 to 0.8 long-run).",
+        "fr": "Les travaux de l’IPP (2023) montrent que le taux effectif global d’imposition en France diminue au sommet absolu de la distribution (environ 26 % pour les milliardaires en incluant les bénéfices non distribués, contre 46 % pour le top 0,1 %). Le rendement net d’un impôt national sur le patrimoine reste toutefois débattu entre économistes selon les élasticités d’accumulation et de mobilité fiscale (0,1 à 0,8 à long terme)."
+      },
+      "statement": {
+        "en": "France should introduce an annual progressive tax on very large financial and real-estate fortunes to reduce wealth inequality.",
+        "fr": "Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "economy_tax",
+      "id": "q-core-02",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-06-purchasing-power"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "French empirical studies find targeted payroll-tax relief near the SMIC supports low-skill employment (Kramarz & Philippon, 2001; Cahuc & Carcillo, 2012) while risking low-wage traps, whereas recent international studies estimate smaller job losses from moderate minimum-wage increases (Cengiz et al., 2019).",
+        "fr": "Les études françaises montrent que les allègements ciblés de cotisations autour du Smic soutiennent l’emploi peu qualifié (Kramarz et Philippon, 2001 ; Cahuc et Carcillo, 2012), mais peuvent créer des trappes à bas salaires, tandis que les études internationales trouvent des effets emploi plus faibles pour des hausses modérées du salaire minimum (Cengiz et al., 2019)."
+      },
+      "statement": {
+        "en": "France should lower production taxes and employer social contributions to boost competitiveness and job creation, even if that means limiting discretionary hikes to the statutory minimum wage.",
+        "fr": "Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "education",
+      "id": "q-core-06",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-08-education-pisa"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "In OECD PISA 2022, socio-economic status explains ~21% of math variance in France versus 15% across the OECD. Research indicates school autonomy improves performance mainly when paired with accountability and safeguards against between-school socio-economic segregation.",
+        "fr": "Dans PISA 2022 (OCDE), l’origine socio-économique explique environ 21 % des écarts en mathématiques en France contre 15 % en moyenne OCDE. La recherche montre que l’autonomie scolaire n’améliore les résultats que lorsqu’elle s’accompagne d’évaluation transparente et de garde-fous contre la ségrégation sociale entre établissements."
+      },
+      "statement": {
+        "en": "School principals should receive broad management and hiring autonomy, alongside expanded family choice between public and state-contracted private schools.",
+        "fr": "Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "education",
+      "id": "q-core-15",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-08-education-pisa"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "No peer-reviewed causal study in France currently demonstrates academic test-score gains from mandatory uniforms, in contrast to well-documented levers such as teacher effectiveness (Chetty et al., 2014) and structured tutoring (Nickow et al., 2020).",
+        "fr": "Aucune étude causale évaluée par les pairs en France ne démontre à ce jour que l’uniforme scolaire améliore les scores académiques, à la différence de leviers documentés comme la formation des enseignants (Chetty et al., 2014) ou le tutorat intensif (Nickow et al., 2020)."
+      },
+      "statement": {
+        "en": "France should restore traditional authority in public schools through mandatory school uniforms, stricter disciplinary sanctions, and greater emphasis on national historical heritage.",
+        "fr": "Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": -0.5
+      },
+      "candidate_positions": [],
+      "domain": "energy_climate",
+      "id": "q-core-07",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-12-agriculture-ecology"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "The Haut Conseil pour le climat (2024, 2025) notes agriculture (~21%) and industry (~17%) are major French emission sectors, emphasizing the need to pair decarbonization with climate adaptation and border reciprocity to prevent carbon leakage.",
+        "fr": "Le Haut Conseil pour le climat (2024, 2025) rappelle que l’agriculture représente environ 21 % et l’industrie 17 % des émissions françaises, et souligne la nécessité de concilier baisse des émissions, adaptation aux chocs climatiques et protection contre les fuites de carbone par réciprocité commerciale."
+      },
+      "statement": {
+        "en": "France should ease environmental regulations and carbon levies on domestic farmers and manufacturers, even if doing so slows the national emissions-reduction timeline.",
+        "fr": "Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": -0.5,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "energy_climate",
+      "id": "q-core-09",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-02-nuclear-renewables"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "All RTE (2022) and IPCC (AR6 WGIII) pathways confirm carbon neutrality by 2050 requires ~40% lower final energy demand and rapid renewables expansion, while the relative full-system cost of 100% renewables versus nuclear-plus-renewables remains contested.",
+        "fr": "Tous les scénarios de RTE (2022) et du GIEC (AR6 WGIII) confirment qu’atteindre la neutralité carbone en 2050 impose une réduction d’environ 40 % de la consommation d’énergie finale et un essor massif des renouvelables, tandis que le coût relatif du 100 % renouvelable face au mix nucléaire + renouvelables reste débattu."
+      },
+      "statement": {
+        "en": "France should accelerate the phase-out of fossil fuels by prioritizing energy sufficiency and renewable generation, even if this requires stricter regulatory limits on consumption.",
+        "fr": "Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": -0.5
+      },
+      "candidate_positions": [],
+      "domain": "europe_foreign",
+      "id": "q-core-08",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-10-eu-treaties-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Leading trade-gravity models (Mayer, Vicard & Zignago, 2019; in ’t Veld, 2019; Fontagné & Yotov, 2027) estimate France’s EU Single Market membership yields a 4%–9% long-run real GDP gain, while debates focus on coordinated EU-level industrial and border instruments.",
+        "fr": "Les modèles commerciaux de référence (Mayer, Vicard et Zignago, 2019 ; in ’t Veld, 2019 ; Fontagné et Yotov, 2027) estiment que l’appartenance au marché unique procure à la France un gain de PIB réel de long terme compris entre 4 % et 9 %, tout en laissant ouvert le débat sur des instruments commerciaux européens coordonnés."
+      },
+      "statement": {
+        "en": "The French state should establish national tariff protections and directly steer strategic industries, even if this requires derogating from EU Single Market rules.",
+        "fr": "L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "europe_foreign",
+      "id": "q-core-10",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-10-eu-treaties-fiscal"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Economic research confirms substantial trade and scale gains from European integration (Mayer et al., 2019; Fontagné & Yotov, 2027), while the trade-off between deeper EU pooling and national sovereignty remains fundamentally a democratic institutional choice.",
+        "fr": "La littérature économique confirme d’importants gains commerciaux et d’échelle issus de l’intégration européenne (Mayer et al., 2019 ; Fontagné et Yotov, 2027), tandis que l’arbitrage entre fédéralisme européen et souveraineté nationale relève principalement d’un choix institutionnel et démocratique."
+      },
+      "statement": {
+        "en": "France should deepen the European Union’s political, economic, and defense integration, including strengthening the Single Market and the powers of the European Parliament.",
+        "fr": "Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "health",
+      "id": "q-core-05",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-07-healthcare"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "France spends over 11% of GDP on health with out-of-pocket costs below 10% (Eurostat/OECD). Higher primary-care physician density correlates with lower preventable mortality (Basu et al., 2019), yet the net causal impact of coercive installation zoning in France under aggregate physician shortages remains unproven.",
+        "fr": "La France consacre plus de 11 % de son PIB à la santé tout en maintenant un reste à charge inférieur à 10 % (Eurostat/OCDE). La densité en soins primaires est associée à une mortalité évitable plus faible (Basu et al., 2019), mais l’effet net en France d’une régulation coercitive de l’installation en période de pénurie globale de médecins reste non établi causalement."
+      },
+      "statement": {
+        "en": "France should permanently increase public hospital funding and restrict new private-practice medical installations in well-served areas to address medical deserts.",
+        "fr": "Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "immigration",
+      "id": "q-core-11",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-05-immigration-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "According to INSEE, immigrants represent ~10–11% of France’s population. Accounting evaluations (Chojnicki, Ragot & Sokhna, 2022; OECD, 2021) place immigration’s net fiscal effect near neutrality (-0.5% to +0.5% of GDP), alongside a cushioning effect on working-age demographics.",
+        "fr": "Selon l’INSEE, les personnes immigrées représentent environ 10 % à 11 % de la population en France. Les études comptables (Chojnicki, Ragot et Sokhna, 2022 ; OCDE, 2021) situent l’impact budgétaire net de l’immigration autour de la neutralité (-0,5 % à +0,5 % du PIB), avec un rôle positif sur la démographie active."
+      },
+      "statement": {
+        "en": "France should substantially tighten entry, family-reunification, and residency requirements for non-EU nationals in order to sharply reduce immigration inflows.",
+        "fr": "Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "immigration",
+      "id": "q-core-12",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-05-immigration-fiscal"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "European empirical studies (Bell, Fasani & Machin, 2013; OECD, 2024) find legal labor-market access increases tax contributions and lowers economic-distress offenses, while public-health research highlights higher emergency hospital costs when primary care is denied.",
+        "fr": "Les études empiriques européennes (Bell, Fasani et Machin, 2013 ; OCDE, 2024) indiquent que l’accès légal au marché du travail accroît les recettes fiscales et réduit les comportements délictueux liés à la précarité, et la littérature de santé publique souligne le coût hospitalier d’urgence d’un renoncement aux soins primaires."
+      },
+      "statement": {
+        "en": "France should expand work-based regularization pathways for undocumented residents employed in shortage occupations and preserve universal access to State Medical Aid (AME).",
+        "fr": "Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME)."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "security_justice",
+      "id": "q-core-13",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-09-crime-justice"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Petrich et al.’s meta-analysis (2021, 116 studies) shows incarceration does not lower individual recidivism compared with non-custodial sanctions, while Nagin (2013) and Chalfin & McCrary (2017) show apprehension certainty deters crime far more effectively than marginal sentence severity.",
+        "fr": "La méta-analyse de Petrich et al. (2021, 116 études) montre que l’incarcération ne réduit pas la récidive individuelle par rapport aux sanctions non carcérales, tandis que Nagin (2013) et Chalfin et McCrary (2017) soulignent que la certitude d’interpellation dissuade nettement plus que la sévérité marginale des peines."
+      },
+      "statement": {
+        "en": "France should reinstate mandatory minimum sentences, massively expand prison capacity, and restrict sentence adjustments to enforce stricter penal severity.",
+        "fr": "Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "security_justice",
+      "id": "q-core-14",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-09-crime-justice"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Braga et al.’s Campbell review (2019) notes targeted policing works best when paired with procedural legitimacy and community trust, while balancing preventive surveillance against civil liberties remains primarily a normative and constitutional trade-off.",
+        "fr": "La revue Campbell de Braga et al. (2019) montre que le déploiement policier ciblé est d’autant plus efficace qu’il repose sur la légitimité procédurale et la confiance locale, tandis que l’arbitrage entre surveillance préventive et libertés fondamentales demeure avant tout normatif et constitutionnel."
+      },
+      "statement": {
+        "en": "France should impose stricter legal safeguards on identity checks, ban algorithmic video surveillance in public spaces, and strengthen independent oversight of law enforcement.",
+        "fr": "Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre."
+      },
+      "tier": "core_15"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "budget_debt",
+      "id": "q-deep-04",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-01-pensions"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "OECD (2025) and Bozio et al. (2025) note funded pillars hedge demographic risk with financial returns, yet create a double-financing transition burden for active cohorts and shift market volatility onto retirees.",
+        "fr": "L’OCDE (2025) et Bozio et al. (2025) soulignent que la capitalisation diversifie le risque démographique par le rendement financier, mais crée un coût de transition de double financement pour les générations actives et expose les retraités à la volatilité des marchés."
+      },
+      "statement": {
+        "en": "France should introduce a mandatory or strongly incentivized funded pension pillar to diversify retirement financing amid demographic aging.",
+        "fr": "Il faut introduire une part obligatoire ou fortement incitée de retraite par capitalisation afin de diversifier le financement face au vieillissement démographique."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "budget_debt",
+      "id": "q-deep-05",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-03-public-debt"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Blanchard, Leandro & Zettelmeyer (2021) find rigid numerical ceilings often prove pro-cyclical and squeeze public investment, favoring debt-sustainability standards monitored by independent fiscal councils.",
+        "fr": "Blanchard, Leandro et Zettelmeyer (2021) montrent que les règles numériques rigides tendent à devenir pro-cycliques et à pénaliser l’investissement public, leur préférant des standards de soutenabilité de la dette assortis de conseils budgétaires indépendants."
+      },
+      "statement": {
+        "en": "France should enshrine a binding fiscal rule in the Constitution to cap public expenditure growth and permanently bring the budget deficit below 3% of GDP.",
+        "fr": "Il faut instaurer une règle d’or budgétaire contraignante dans la Constitution afin de plafonner la dépense publique et de revenir durablement sous 3 % de déficit."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.5
+      },
+      "candidate_positions": [],
+      "domain": "budget_debt",
+      "id": "q-deep-06",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-03-public-debt"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Macroeconomic research (Ramey, 2019; Blanchard, 2019) finds productive public investment generally carries higher multipliers than current transfers, though sustainability depends on sovereign interest-growth spreads and EU fiscal rules.",
+        "fr": "La littérature macroéconomique (Ramey, 2019 ; Blanchard, 2019) montre que les multiplicateurs de l’investissement public productif sont généralement plus élevés que ceux des dépenses courantes, mais que leur soutenabilité dépend de l’écart entre taux d’emprunt souverain et croissance ainsi que du cadre européen."
+      },
+      "statement": {
+        "en": "The state should launch a major public investment plan in ecological transition and public services financed through borrowing and higher capital taxes, even if that delays returning below a 3% deficit.",
+        "fr": "L’État doit lancer un grand plan d’investissement public dans la transition écologique et les services publics financé par l’emprunt et par une taxation accrue du capital, quitte à reporter le retour sous 3 % de déficit."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "economy_tax",
+      "id": "q-deep-01",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-11-housing-rent-control"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Kholodilin’s systematic review (2024) confirms rent caps moderate covered rents (-2% to -6%), while warning of long-run reductions in private rental supply and residential mobility (Diamond et al., 2019) without parallel housing construction.",
+        "fr": "La revue systématique de Kholodilin (2024) confirme que l’encadrement modère les loyers régulés (-2 % à -6 %), mais alerte sur des risques à long terme pour l’offre locative privée et la mobilité résidentielle (Diamond et al., 2019) s’il n’est pas couplé à une hausse de la construction."
+      },
+      "statement": {
+        "en": "France should make strict rent controls permanent across all tight urban housing markets and massively expand public social-housing construction.",
+        "fr": "Il faut généraliser et pérenniser l’encadrement strict des loyers dans toutes les zones urbaines tendues ainsi que construire massivement des logements sociaux publics."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "economy_tax",
+      "id": "q-deep-02",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-11-housing-rent-control"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Urban economics confirms that easing zoning bottlenecks and expanding construction in tight metros moderates prices over the long run, though construction lags are long and private supply alone may not reach the lowest-income renters (Eurostat).",
+        "fr": "L’économie urbaine confirme que lever les freins fonciers et construire davantage en zones tendues modère durablement les prix immobiliers, mais les délais de construction sont longs et n’assurent pas seuls l’accessibilité pour les ménages les plus modestes (Eurostat)."
+      },
+      "statement": {
+        "en": "France should abolish rent controls, streamline zoning rules, and lower property taxation to trigger a private-sector housing supply expansion.",
+        "fr": "Il faut supprimer l’encadrement des loyers, simplifier les règles d’urbanisme et alléger la fiscalité immobilière afin de provoquer un choc d’offre de construction privée."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "economy_tax",
+      "id": "q-deep-03",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-04-wealth-taxation"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "IPP evaluations (2023) document a sharp short-run surge in dividend payouts after France’s 2018 flat-tax reform, alongside concentrated gains at the top of the income distribution and inconclusive effects on domestic productive investment.",
+        "fr": "Les évaluations de l’IPP (2023) montrent que l’instauration du PFU en 2018 a entraîné une forte hausse immédiate des versements de dividendes (forte élasticité de court terme) tout en accentuant la concentration des gains fiscaux en haut de la distribution, avec un effet incertain sur l’investissement productif."
+      },
+      "statement": {
+        "en": "France should abolish the flat tax on capital income and tax dividends and capital gains under the same progressive rate schedule as labor income.",
+        "fr": "Il faut supprimer le prélèvement forfaitaire unique (flat tax) sur les revenus du capital afin de les soumettre au barème progressif de l’impôt sur le revenu, au même titre que les salaires."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "education",
+      "id": "q-deep-16",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-08-education-pisa"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "OECD Education at a Glance 2024 confirms French teacher pay lags peers in early and mid-career; causal research finds positive returns to teacher quality (Chetty et al., 2014) and targeted early-primary class-size reductions (Krueger, 1999; Filges et al., 2018).",
+        "fr": "L’OCDE (Regards sur l’éducation 2024) confirme le retard salarial des enseignants français en début et milieu de carrière ; la recherche causale montre des rendements positifs pour la qualité enseignante (Chetty et al., 2014) et la réduction ciblée des effectifs dès le CP (Krueger, 1999 ; Filges et al., 2018)."
+      },
+      "statement": {
+        "en": "France should substantially expand the national education budget, raise teacher salaries significantly, and broaden small-class splits to narrow socio-economic achievement gaps.",
+        "fr": "Il faut augmenter fortement le budget de l’Éducation nationale, revaloriser massivement les salaires des enseignants et étendre le dédoublement des classes afin de réduire les inégalités sociales scolaires."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "education",
+      "id": "q-deep-17",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-08-education-pisa"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "International PISA analyses (OECD, 2023) indicate early tracking tends to widen socio-economic inequality without reliably raising national average scores, while university-fee effects depend heavily on grants and income-contingent loans.",
+        "fr": "Les analyses internationales de PISA (OCDE, 2023) montrent que la sélection précoce tend à accentuer l’impact de l’origine sociale sans accroître de façon fiable la moyenne nationale, tandis que les effets des frais universitaires dépendent fortement de l’existence de bourses et prêts remboursables sous condition de revenu."
+      },
+      "statement": {
+        "en": "France should implement earlier academic tracking and strict ability grouping in middle school, alongside tiered university tuition fees, to improve academic excellence.",
+        "fr": "Il faut instaurer une sélection plus précoce et des groupes de niveau stricts au collège ainsi que des frais d’inscription modulés à l’université pour améliorer l’excellence académique."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "education",
+      "id": "q-deep-18",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-08-education-pisa"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "France exhibits one of the OECD’s highest between-school socio-economic segregation indices (PISA 2022; Le Mener et al., 2017). Local desegregation evaluations show improved mixing without harming advantaged pupils’ scores, though residential sorting remains a challenge.",
+        "fr": "La France présente l’un des indices de ségrégation sociale entre collèges les plus élevés de l’OCDE (PISA 2022 ; Le Mener et al., 2017). Les évaluations d’expérimentations locales montrent des gains de mixité sans dégradation des résultats des élèves favorisés, mais soulèvent des résistances résidentielles et familiales."
+      },
+      "statement": {
+        "en": "France should enforce binding socio-economic mixing quotas for admissions to both public and state-funded private middle schools.",
+        "fr": "Il faut imposer des quotas contraignants de mixité sociale dans l’affectation aux collèges publics et privés sous contrat financés par l’État."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "energy_climate",
+      "id": "q-deep-07",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-02-nuclear-renewables"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "RTE (2022) and Sepulveda et al. (2018) estimate firm nuclear capacity lowers 2050 grid-flexibility costs if construction stays on budget, while all RTE scenarios underscore that rapid renewables deployment remains indispensable regardless.",
+        "fr": "RTE (2022) et Sepulveda et al. (2018) estiment qu’un socle nucléaire pilotable réduit les coûts de flexibilité du système électrique en 2050 sous maîtrise des coûts de construction, mais tous les scénarios RTE soulignent qu’un développement accéléré des renouvelables reste néanmoins indispensable."
+      },
+      "statement": {
+        "en": "France should extend existing nuclear reactors as long as safely possible and build a large fleet of new nuclear reactors rather than pursuing a 100% renewable grid.",
+        "fr": "La France doit prolonger au maximum ses réacteurs nucléaires existants et lancer un vaste programme de construction de nouveaux réacteurs plutôt que de viser un mix électrique 100 % renouvelable."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -0.5,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "energy_climate",
+      "id": "q-deep-08",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-12-agriculture-ecology"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "The Haut Conseil pour le climat (2024) and Springmann et al. (2018) emphasize reducing nitrogen inputs and redirecting subsidies to decarbonize farming, provided farmer incomes are protected and lower-standard imports are addressed.",
+        "fr": "Le Haut Conseil pour le climat (2024) et Springmann et al. (2018) soulignent que la baisse des intrants azotés et la réorientation des aides publiques sont déterminantes pour décarboner l’agriculture, à condition de sécuriser le revenu des exploitants et d’éviter les importations moins exigeantes."
+      },
+      "statement": {
+        "en": "All public agricultural subsidies should be strictly conditioned on binding reductions in pesticides, synthetic nitrogen fertilizers, and greenhouse gas emissions.",
+        "fr": "Il faut conditionner l’ensemble des subventions agricoles publiques à des objectifs contraignants de réduction des pesticides, des engrais azotés et des émissions de gaz à effet de serre."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "energy_climate",
+      "id": "q-deep-09",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-02-nuclear-renewables"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Transport is France’s largest GHG source (~34% per HCC, 2025). Vehicle electrification delivers steep lifecycle emissions cuts given France’s low-carbon electricity grid, while posing major distributional challenges for lower-income suburban households.",
+        "fr": "Les transports constituent le premier poste d’émissions de gaz à effet de serre en France (environ 34 % selon le HCC, 2025). L’électrification du parc réduit fortement les émissions sur cycle de vie dans un pays à électricité décarbonée, mais pose d’importants enjeux d’équité sociale pour les ménages périurbains modestes."
+      },
+      "statement": {
+        "en": "France should uphold the 2035 phase-out of new combustion-engine car sales and enforce strict low-emission zones in major metropolitan areas to cut pollution and climate emissions.",
+        "fr": "Il faut interdire la vente de véhicules thermiques neufs d’ici 2035 et instaurer des zones à faibles émissions strictes dans les grandes métropoles pour réduire la pollution et les émissions climatiques."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.5
+      },
+      "candidate_positions": [],
+      "domain": "europe_foreign",
+      "id": "q-deep-23",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-10-eu-treaties-fiscal"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Econometric studies (in ’t Veld, 2019; Mayer et al., 2019) confirm that lowering intra-EU regulatory barriers in services offers significant aggregate productivity gains, alongside sector-specific distributional impacts requiring adjustment policies.",
+        "fr": "Les études économétriques (in ’t Veld, 2019 ; Mayer et al., 2019) confirment que l’abaissement des barrières réglementaires intra-européennes sur les services recèle d’importants gains agrégés de productivité, tout en générant des effets redistributifs sectoriels nécessitant des politiques d’accompagnement."
+      },
+      "statement": {
+        "en": "France should further liberalize the European single market in services and capital and pursue new free-trade agreements to boost French exports.",
+        "fr": "Il faut libéraliser davantage le marché européen des services et des capitaux et conclure de nouveaux accords de libre-échange afin de dynamiser les exportations françaises."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "europe_foreign",
+      "id": "q-deep-24",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-10-eu-treaties-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Legally, repudiating EU-law primacy and permanently suspending Schengen directly conflicts with treaties ratified under Article 88-1 of France’s Constitution; economically, reintroducing border frictions carries documented trade costs (Mayer et al., 2019).",
+        "fr": "Juridiquement, remettre en cause la primauté du droit de l’Union et suspendre de manière permanente Schengen entre en conflit direct avec les traités ratifiés par la France (article 88-1 de la Constitution) ; économiquement, le rétablissement de frontières douanières et réglementaires comporte un coût commercial documenté (Mayer et al., 2019)."
+      },
+      "statement": {
+        "en": "France should assert the absolute primacy of national law over EU law, reduce its contribution to the EU budget, and re-establish permanent national border controls.",
+        "fr": "La France doit affirmer la primauté absolue de son droit national sur le droit européen, réduire sa contribution au budget de l’UE et rétablir des contrôles permanents aux frontières nationales."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "europe_foreign",
+      "id": "q-deep-25",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-10-eu-treaties-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Defense spending reflects a sovereign priority choice between external security and civilian budgets; under the 2024 reformed EU fiscal framework, reconciling higher defense outlays, joint European procurement, and deficit reduction remains an active policy debate.",
+        "fr": "Les dépenses de défense relèvent d’un arbitrage souverain entre sécurité extérieure et priorités budgétaires civiles ; dans le cadre européen réformé de 2024, l’articulation entre effort de réarmement national, achats européens communs et trajectoire de déficit public fait l’objet de discussions actives à Bruxelles."
+      },
+      "statement": {
+        "en": "France should sharply increase its defense budget and strengthen national strategic autonomy and military deterrence against geopolitical threats.",
+        "fr": "La France doit accroître fortement son budget militaire et renforcer son autonomie stratégique nationale ainsi que sa dissuasion face aux menaces géopolitiques."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "health",
+      "id": "q-deep-19",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-07-healthcare"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "In France, supplemental insurers finance ~12.3% of current health spending with markedly higher administrative overhead than statutory public insurance (Eurostat/OECD), though absorption would raise headline mandatory taxes and displace a major insurance sector.",
+        "fr": "En France, les organismes complémentaires financent environ 12,3 % des dépenses courantes de santé avec des frais de gestion nettement supérieurs à ceux de l’Assurance maladie obligatoire (Eurostat/OCDE), mais leur intégration accroîtrait les prélèvements obligatoires apparents et supprimerait un secteur employeur important."
+      },
+      "statement": {
+        "en": "France should merge private supplemental health insurers into a unified public Social Security system providing 100% coverage of prescribed medical care.",
+        "fr": "Il faut fusionner les complémentaires santé dans une grande Sécurité sociale publique assurant un remboursement intégral des soins prescrits."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "candidate_positions": [],
+      "domain": "health",
+      "id": "q-deep-20",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-07-healthcare"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Health economics shows co-payments reduce utilization of both low-value and medically necessary care among low-income patients, whereas multidisciplinary hubs and task delegation expand clinical capacity without coercive location mandates (OECD, 2025).",
+        "fr": "L’économie de la santé montre que les franchises réduisent la consommation de soins mais affectent à la fois les soins superflus et les soins nécessaires chez les ménages modestes, tandis que les incitations d’exercice coordonné et la délégation de tâches accroissent l’offre médicale sans contrainte coercitive (OCDE, 2025)."
+      },
+      "statement": {
+        "en": "France should preserve private physicians’ freedom of location, expand private hospital participation, and encourage patient cost-awareness through targeted medical co-payments.",
+        "fr": "Il faut préserver la liberté d’installation des médecins libéraux, développer la place du secteur privé hospitalier et responsabiliser les patients via des franchises médicales ciblées."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "health",
+      "id": "q-deep-21",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Medical assistance in dying is primarily an ethical trade-off between individual autonomy and vulnerability safeguards; international evidence (Belgium, Netherlands, Canada) highlights the parallel necessity of universal palliative-care access, which remains geographically uneven in France.",
+        "fr": "La question de l’aide active à mourir relève d’un arbitrage éthique et sociétal entre autonomie individuelle et protection de la vulnérabilité ; les études internationales (Belgique, Pays-Bas, Canada) soulignent l’importance parallèle d’un accès universel aux soins palliatifs, encore inégalement répartis sur le territoire français."
+      },
+      "statement": {
+        "en": "France should legalize medical assistance in dying (assisted suicide or euthanasia) under strict clinical safeguards for adults suffering from severe, incurable illnesses.",
+        "fr": "Il faut ouvrir légalement l’aide active à mourir (suicide assisté ou euthanasie) sous conditions médicales strictes pour les personnes majeures atteintes d’une maladie grave et incurable."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "health",
+      "id": "q-deep-22",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Early palliative care is well documented to improve end-of-life quality, whereas principled opposition to assisted dying or bioethical expansions represents a normative philosophical position not reducible to empirical veracity scoring.",
+        "fr": "Les soins palliatifs précoces améliorent de façon documentée la qualité de vie en fin de vie, tandis que l’opposition de principe à l’aide active à mourir ou à certaines évolutions bioéthiques constitue un positionnement normatif et philosophique non réductible à un score empirique."
+      },
+      "statement": {
+        "en": "France should focus exclusively on expanding palliative care while maintaining the legal ban on medical assistance in dying and traditional bioethical boundaries on family filiation.",
+        "fr": "Il faut privilégier exclusivement le développement des soins palliatifs et maintenir l’interdiction légale de toute aide active à mourir ainsi qu’un encadrement bioéthique traditionnel de la filiation."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.5,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "immigration",
+      "id": "q-deep-10",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-05-immigration-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Legally, blanket nationality preferences in social benefits conflict with French constitutional equality jurisprudence and EU law for EU citizens; economically, non-contributory benefits represent a minor fraction of overall welfare outlays (Chojnicki et al., 2022).",
+        "fr": "Sur le plan juridique, une préférence nationale générale sur les prestations sociales se heurte au principe constitutionnel d’égalité et au droit européen pour les ressortissants de l’UE ; sur le plan économique, les prestations non contributives ne représentent qu’une fraction réduite des dépenses sociales globales (Chojnicki et al., 2022)."
+      },
+      "statement": {
+        "en": "Non-contributory welfare benefits and priority access to social housing should be reserved for French citizens or conditioned on several years of legal residency and employment.",
+        "fr": "Il faut réserver les prestations sociales non contributives et la priorité d’accès au logement social aux citoyens français ou après plusieurs années de résidence légale et de travail."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "immigration",
+      "id": "q-deep-11",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-05-immigration-fiscal"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Comparative OECD research (2024) indicates secure citizenship pathways are generally associated with stronger long-run labor-market and educational integration, while nationality criteria remain fundamentally a political and constitutional choice.",
+        "fr": "Les études d’économie et de sociologie comparées (OCDE, 2024) indiquent que l’accès sécurisé à la citoyenneté est généralement associé à une meilleure intégration sur le marché du travail et scolaire à long terme, tandis que la définition des critères de nationalité demeure avant tout un choix politique et identitaire."
+      },
+      "statement": {
+        "en": "France should abolish automatic birthright citizenship (jus soli) for children born in France to foreign-national parents.",
+        "fr": "Il faut supprimer l’acquisition automatique de la nationalité française par le droit du sol pour les enfants nés en France de parents étrangers."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "immigration",
+      "id": "q-deep-12",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-05-immigration-fiscal"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Economic literature (Peri, 2016; Dustmann et al., 2016) finds labor migration tends to raise aggregate GDP and skill complementarity, while cultural integration models (republican assimilation vs. pluralism) represent normative choices.",
+        "fr": "La littérature économique (Peri, 2016 ; Dustmann et al., 2016) montre que l’immigration de travail tend à accroître le PIB global et la complémentarité des compétences, tandis que les modèles d’intégration culturelle (assimilation républicaine versus pluralisme) relèvent de choix normatifs."
+      },
+      "statement": {
+        "en": "France should expand legal labor-migration and refugee-reception pathways and positively recognize cultural diversity within French society.",
+        "fr": "Il faut ouvrir plus largement les voies légales d’immigration de travail et d’accueil des réfugiés, et reconnaître positivement la diversité culturelle dans la société française."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": -1.0
+      },
+      "candidate_positions": [],
+      "domain": "security_justice",
+      "id": "q-deep-13",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-09-crime-justice"
+      ],
+      "polarity": -1,
+      "scientific_context": {
+        "en": "Criminological syntheses (Petrich et al., 2021; Nagin, 2013) show transferring juveniles into adult courts or prisons fails to reduce reoffending and tends to raise subsequent recidivism via custodial peer effects.",
+        "fr": "Les synthèses criminologiques (Petrich et al., 2021 ; Nagin, 2013) montrent que le transfert des mineurs vers les juridictions ou prisons pour adultes n’abaisse pas la récidive et tend au contraire à l’accroître par effet de socialisation carcérale."
+      },
+      "statement": {
+        "en": "France should lower the age of criminal majority to 16 and eliminate juvenile sentencing mitigations for repeat youth offenders involved in serious crimes.",
+        "fr": "Il faut abaisser la majorité pénale à 16 ans et supprimer l’excuse de minorité pour les mineurs récidivistes impliqués dans des délits graves."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "security_justice",
+      "id": "q-deep-14",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-09-crime-justice"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Evaluations from legalizing jurisdictions (Canada, US states) show reduced simple-possession arrests and new tax revenues, alongside partial persistence of illicit markets in the short run and ongoing public-health study of youth consumption.",
+        "fr": "Les évaluations des juridictions ayant légalisé le cannabis (Canada, États américains) montrent une réduction des poursuites pour usage simple et des recettes fiscales nouvelles, mais une persistance partielle du marché illicite à court terme et des effets sanitaires encore étudiés chez les jeunes adultes."
+      },
+      "statement": {
+        "en": "France should legalize and state-regulate the production and sale of cannabis for adults in order to refocus police resources on violent trafficking.",
+        "fr": "Il faut légaliser et encadrer par l’État la production et la vente de cannabis pour les adultes afin de recentrer les forces de police sur les trafics violents."
+      },
+      "tier": "deepen_pool"
+    },
+    {
+      "axis_weights": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "candidate_positions": [],
+      "domain": "security_justice",
+      "id": "q-deep-15",
+      "information_gain": null,
+      "linked_claim_ids": [],
+      "linked_topic_brief_ids": [
+        "brief-09-crime-justice"
+      ],
+      "polarity": 1,
+      "scientific_context": {
+        "en": "Meta-analyses converge on the inefficacy of short prison spells for reducing recidivism (Petrich et al., 2021) and on the crime-reducing effectiveness of targeted hot-spots policing combined with structured probation (Braga et al., 2019).",
+        "fr": "Les méta-analyses convergent sur l’inefficacité des courtes peines d’emprisonnement contre la récidive (Petrich et al., 2021) et sur l’efficacité dissuasive d’une présence policière ciblée sur les points chauds couplée à un suivi probatoire structuré (Braga et al., 2019)."
+      },
+      "statement": {
+        "en": "France should prioritize community-based alternative sentences, neighborhood policing, and crime-prevention budgets over expanding the prison population.",
+        "fr": "Il faut privilégier les peines alternatives en milieu ouvert, le renforcement de la police de proximité et les budgets de prévention plutôt que l’augmentation du nombre de détenus."
+      },
+      "tier": "deepen_pool"
+    }
+  ],
+  "schema_version": "0.1.0"
+}
