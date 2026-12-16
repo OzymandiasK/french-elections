@@ -68,24 +68,24 @@ french-elections/
 │   ├── shared/                      # Core pure dataset & calculation engine (data.js, engine.js)
 │   ├── index.html                   # Phase 0 v1 archive launcher
 │   └── 01..05-*.html                # Phase 0 v1 initial 5-direction archive (superseded by mockups/v2/)
-├── pipeline/                        # Python uv + Pydantic v2 pipeline (Phase 7A verified)
-│   ├── README.md                    # Pipeline installation, CLI, CELLAR fallback & test reference
-│   ├── src/french_elections/        # Schemas, D05 polls, CELLAR citations, blinding, AN/Sénat/EP ingestion, math, audits, exports, portraits, CLI
-│   └── tests/                       # 503 deterministic offline unit & CLI tests
-├── data/                            # Verified Corpus (Phase 7A integrated; exports/v0.2.0 pending Phase 7B)
+├── pipeline/                        # Python uv + Pydantic v2 pipeline (v0.2.0 verified)
+│   ├── README.md                    # Pipeline installation, CLI, domain registry, CELLAR fallback & test reference
+│   ├── src/french_elections/        # Schemas, D05 polls, expanded Tier 2/3 & CELLAR citations, blinding, AN/Sénat/EP ingestion, math, audits, exports, portraits, CLI
+│   └── tests/                       # 534 deterministic offline unit & CLI tests
+├── data/                            # Verified v0.2.0 Corpus (108 claims, 802 attached / 777 unique citations, v0.2.0 bundle published)
 │   ├── README.md                    # Corpus schemas, provenance & zero-hallucination rules
-│   ├── raw/                         # Primary sources, Batch 001/002 seeds, parliamentary claims, Wayback & D15 audits
+│   ├── raw/                         # Primary sources, Batch 001/002 seeds, parliamentary claims (Batch 003 queue), Wayback & D15 audits
 │   ├── calibration/                 # 28 Contract A v2 calibration claims (3 nullable insufficient_data + 28 P/P frames)
 │   ├── seeds/                       # 12 topic briefs, 40 blind quiz items & 40/40 candidate stances (480 slots)
-│   ├── processed/                   # Loi 1977 polls, 12-active D05 snapshot, 32 archived claims & AN/Sénat/EP consistency
-│   ├── exports/                     # Published `v0.1.0/` bundle (15 files) & `latest/audit_report.json` (`v0.2.0/` pending Phase 7B)
+│   ├── processed/                   # Loi 1977 polls, 12-active D05 snapshot, 108 reconciled claims (108 Wayback, 16 YT) & AN/Sénat/EP consistency
+│   ├── exports/                     # Published `v0.2.0/` (15 files, 0 mismatches) & `v0.1.0/` bundles + `latest/audit_report.json` (`audit-v0.2.0`)
 │   └── portraits/                   # Baked enquete assets: 27 WebP plates, 26 Guilloché seals & manifest.json
 ├── web/                             # Bilingual FR/EN Next.js App Router (L’Enquête) + Standalone Docker
 │   ├── README.md                    # Web architecture, commands, Contract D env vars, routes & Docker guide
 │   ├── Dockerfile                   # Multi-stage Node 22-alpine standalone image (Contract D build args, non-root :8080)
 │   ├── messages/                    # Bilingual FR/EN UI copy (Imprimerie nationale micro-typography)
 │   ├── scripts/sync-portraits.mjs   # Build-time copy from data/portraits/ -> gitignored public/portraits/
-│   ├── tests/                       # 51 deterministic offline unit, contract & Phase 7A integration tests
+│   ├── tests/                       # 54 deterministic offline unit, contract & v0.2.0 integration tests
 │   └── src/                         # App Router routes (95 SSG pages incl. /mentions-legales + /robots.txt + /sitemap.xml + 2 API routes)
 ├── infra/                           # GCP europe-west9 Cloud Run + Firestore + Monitoring IaC (locally verified)
 │   ├── README.md                    # Operator runbook, EU data residency, staging→prod flow, cost & rollback guide
@@ -111,7 +111,7 @@ npm install
 npm run dev                        # Starts local FR/EN dev server (auto-syncs portraits)
 # Open http://localhost:3000/fr (or /en)
 
-# Verification gates (51 unit/contract/integration tests, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
+# Verification gates (54 unit/contract/integration tests, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
 npm test && npx next typegen && npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -130,8 +130,8 @@ See [`web/README.md`](web/README.md) for routes, Firestore adapter environment v
 
 ```bash
 cd pipeline
-uv run fe-pipeline validate-all    # 11/11 cross-file corpus, D05, Contract A, 40/40 stances, provenance & FR typography gates
-uv run pytest -q                   # 503 deterministic offline unit & CLI tests
+uv run fe-pipeline validate-all    # 11/11 cross-file corpus (108 claims, 108 archived), D05, Contract A, 40/40 stances, provenance & FR typography gates
+uv run pytest -q                   # 534 deterministic offline unit & CLI tests
 uv run ruff check src tests        # Lint verification
 ```
 
@@ -166,7 +166,11 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
   - **Live AN / Sénat / EP Voting Records ([`docs/v0.2.0-parliamentary-records.md`](docs/v0.2.0-parliamentary-records.md)):** Hardened `ingestion/parliament.py`, ingested `36,627` roll-call votes across Assemblée nationale, Sénat, and European Parliament, published `193` curated flagship votes across `8` parliamentarians (`64` domain checks) in `data/processed/parliamentary_consistency.json` (hydrated live into `ParliamentaryRecordPanel`), and staged `12` balanced `parliamentary_record` claims in `data/raw/parliamentary_claims_seed.json`.
   - **Web Production Hardening ([`docs/v0.2.0-web-hardening.md`](docs/v0.2.0-web-hardening.md)):** Added bilingual LCEN `/[locale]/mentions-legales`, `/robots.txt`, 88-URL `/sitemap.xml`, canonical/`hreflang`/OG SEO, strict `Content-Security-Policy` + `Strict-Transport-Security`, lazy opt-in reCAPTCHA Enterprise + `/api/quiz/stats` corpus allowlists & `deepen_delta` burst limiter, `< 50%` partial-coverage (`riner` `7/40`) and `N < 8` pilot-veracity caveats, optional GCS archive strip, and Contract D `web/Dockerfile` build args (`51/51` tests, `95` SSG pages + `2` API routes).
   - **CI & GCP `europe-west9` IaC Hardening ([`docs/v0.2.0-infra-ci.md`](docs/v0.2.0-infra-ci.md)):** Added 3-job `.github/workflows/ci.yml` (`pipeline-check`, `web-check`, `hygiene-check`), post-2024 Cloud Build dual-SA IAM & Billing Budgets (`infra/01-bootstrap-gcp.sh`), `--private`/`--public` staging & Contract D propagation (`infra/02-deploy-cloud-run.sh`, `infra/cloudbuild.yaml`), offline `overall_passed: true` audit gate (`infra/03-publish-exports.sh`), authenticated Contract D verifier (`infra/04-verify-production.sh`), and idempotent Cloud Monitoring `/api/health` uptime check (`infra/05-setup-monitoring.sh`). Verified `503/503` pipeline tests and `11/11` `fe-pipeline validate-all` gates.
-- **`v0.2.0` Phase 7B (Pending):** Independent Claude Max blinded pass on staged Batch 002 (`76` claims), Stage-4 Gemini × Claude reconciliation & relink into `data/processed/claims.json`, publication of `data/exports/v0.2.0/` & `audit-v0.2.0`, final `v0.2.0` release entry in `docs/changelog.md`, and operator-gated GCP `europe-west9` staging/launch.
+- **`v0.2.0` Phase 7B (Completed — 108-Claim Corpus, Full 4-Pillar `audit-v0.2.0` & `data/exports/v0.2.0/` Open-Data Bundle):**
+  - **Expanded Official Institutional Citation Registry & Batch 002 Live CitationGate:** Expanded `pipeline/src/french_elections/citations.py` (`+18` `TIER_2_DOMAINS`, `+2` `TIER_2_PATH_PREFIXES` for constitutional text on `elysee.fr`, `+2` `TIER_3_WORKING_PAPER_DOMAINS`, `+1` `TIER_3_MACRO_MODEL_DOMAINS`, plus ECHR/CEDH venue patterns; `5` advocacy/news/mirror domains strictly retained as Tier 4), paired with `--cellar-fallback` (`13/15` Claude + `10/10` Gemini CELEX EUR-Lex rescues). Live Batch 002 CitationGate passed **`271/288` (`94.10%`, `0` dead/fabricated, `0` artificial `insufficient_data` downgrades)** for Claude (`claude-opus-5-5`) and **`280/289` (`96.89%`, `0` downgrades)** for Gemini (`gemini-4-neon-xhigh`).
+  - **Blind Stage-4 Reconciliation & Stage-5 Relink (`108` Live Verified Claims):** Independently reconciled all **`76/76`** Batch 002 claims (pre-reconciliation IRR on `68` numeric pairs: Krippendorff’s $\alpha = \mathbf{0.9101}$ interval / `0.8962` ordinal, mean $|\Delta S| = 7.99$ pts, `34/76` escalated; post-reconciliation Gemini $\alpha = 0.9751$ / Claude $\alpha = 0.9772$; `526` deduplicated Batch 002 citations) and relinked alongside the `32` Batch 001 claims into `data/processed/claims.json` (`schema_version: "0.2.0"`): **`108` verified claims** across all `12` active declared contenders (`108/108` Wayback `archive_url`s, `16/16` `yt-dlp`-verified YouTube timestamped claims, `32` `ClaimRevision` logs, `802` claim-attached verified citations, `0` normative claims scored, `0` FR micro-typography issues). `data/raw/parliamentary_claims_seed.json` (`12` claims) remains queued for `batch_003`.
+  - **Full 4-Pillar `audit-v0.2.0` & `data/exports/v0.2.0/` Bundle:** Added `--documented-domains` and Contract A nullable framing support to `fe-pipeline audit run`, publishing `audit-v0.2.0` (`overall_passed=false` honestly retained under strict Contract A `100.0`-pt null penalties): Combined IRR **PASS** (`99` numeric pairs, $\alpha = \mathbf{0.9037}$, mean $|\Delta S| = 8.39$ pts, bias $+0.66$ pts, escalation `43.4%`), 12-Candidate Coverage Symmetry **PASS** (`index = 0.8776`, `0` blocking gaps, `1` transparent partial-program note for `riner` `4/8` domains), Calibration v2 (`n=28`, strict `MAE = 8.39` / numeric-25 `MAE = 1.40` pts, `max_drift = 8.50` pts), and Counterfactual Framing v2 (`n=28`, strict `mean |Δ| = 9.64` / 26 non-asymmetric pairs `mean |Δ| = 2.69` pts, `bias = -0.19` pts, $\alpha = 0.994$). Published the `15`-file `data/exports/v0.2.0/` bundle (`4,676,266` bytes, `777` unique citations in `citations.bib`/`citations_apa.txt`, `0` SHA-256 manifest mismatches) and mirrored `audit_report.json` verbatim to `data/exports/latest/audit_report.json` (SHA-256 `0a79b638...`).
+  - **Live Web Hydration & End-to-End Verification Gates:** Hydrated all `108` claims, `16` click-to-load `youtube-nocookie.com` facades, `40/40` Deepen quiz stances, live parliamentary matrices, and `audit-v0.2.0` blocking-vs-partial-program gap separation + *Mode Masqué* audit-note veiling in `web/` (`CoverageSymmetryVisualizer`, `CalibrationExplorer`, `OpenDataExporterHub`, `coverage.ts`, `data.ts`). Verified **`534/534` pipeline tests**, **`11/11` `fe-pipeline validate-all`**, **`802/802` offline citation verify**, **`ruff` clean**, **`54/54` web tests (`19` suites)**, **`0` TS/ESLint errors**, **`95/95` SSG pages + `2` API routes**, **`59/59` standalone Docker (`:8089`) CNIL/security checks** (with clean image exclusion audit), and **`32/32` Playwright desktop (`1440×900`) + mobile (`390×844`) `/fr` & `/en` E2E checks** (`0` console/page/HTTP/overflow/*Mode Masqué*/`Set-Cookie` errors), ready for operator-gated GCP `europe-west9` staging/launch.
 
 ---
 
@@ -176,6 +180,7 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 - [Design Taste, Editorial Craft & Anti-Slop Reference (`docs/design-taste-research.md`)](docs/design-taste-research.md)
 - [Scientific Methodology (`docs/methodology.md`)](docs/methodology.md)
 - [Technical & GCP Architecture (`docs/architecture.md`)](docs/architecture.md)
+- [Visual Project Rollout Schema (`docs/project-roadmap-schema.png`)](docs/project-roadmap-schema.png)
 - [Phase-0 Visual Mockups Guide (`mockups/README.md`)](mockups/README.md)
 - [Phase-1 Python Pipeline Guide (`pipeline/README.md` & `docs/phase1-pipeline.md`)](pipeline/README.md)
 - [Phase-2 Bilingual Web Application Guide (`web/README.md`)](web/README.md)
