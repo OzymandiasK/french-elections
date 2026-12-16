@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "generated_at": "2026-12-15T22:08:29.627352Z",
+  "generated_at": "2026-12-16T15:40:05.115594Z",
   "as_of_date": "2026-12-15",
   "window_days": 90,
   "half_life_days": 21.0,
@@ -2536,66 +2536,6 @@
             "voting_intention_pct": 15.5,
             "is_primary_hypothesis": false,
             "hypothesis_label": "Configuration 5 — É. Philippe candidat unique droite et centre"
-          }
-        ]
-      }
-    },
-    {
-      "candidate_id": "hollande",
-      "status": "active",
-      "polling": {
-        "weighted_pct": 7.775343624269292,
-        "as_of_date": "2026-12-15",
-        "wave_count_90d": 3,
-        "institute_count_90d": 3,
-        "qualifying_waves_90d": 3,
-        "qualifying_institutes_90d": 3,
-        "alt_hypothesis_min_pct": 6.5,
-        "alt_hypothesis_max_pct": 8.0,
-        "scenario_notes": {
-          "fr": "Aucune hypothèse principale n'a testé cette candidature sur les 90 derniers jours. La moyenne affichée repose exclusivement sur 3 hypothèses alternatives (Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard ; Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard ; Hypothèse É. Philippe et F. Hollande candidat PS–PP), où les intentions de vote varient de 6,5 % à 8,0 %.",
-          "en": "No primary hypothesis tested this candidate within the trailing 90 days. The displayed average is derived solely from 3 alternative hypotheses (Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard; Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard; Hypothèse É. Philippe et F. Hollande candidat PS–PP), where voting intention ranges from 6.5% to 8.0%."
-        },
-        "historical_waves": [
-          {
-            "poll_id": "elabe-2025-04-04-h1",
-            "pollster": "Elabe",
-            "fieldwork_end": "2025-04-04",
-            "voting_intention_pct": 5.5,
-            "is_primary_hypothesis": true,
-            "hypothesis_label": "Configuration 1 — Hollande / Philippe / Retailleau / Le Pen"
-          },
-          {
-            "poll_id": "elabe-2025-04-04-h2",
-            "pollster": "Elabe",
-            "fieldwork_end": "2025-04-04",
-            "voting_intention_pct": 6.0,
-            "is_primary_hypothesis": false,
-            "hypothesis_label": "Configuration 2 — Hollande / Philippe / Retailleau / Bardella (test A/B RN)"
-          },
-          {
-            "poll_id": "ifop-2026-09-29-h9",
-            "pollster": "Ifop-Fiducial",
-            "fieldwork_end": "2026-09-29",
-            "voting_intention_pct": 8.0,
-            "is_primary_hypothesis": false,
-            "hypothesis_label": "Hypothèse É. Philippe et F. Hollande candidat PS–PP"
-          },
-          {
-            "poll_id": "cluster17-2026-10-22-h3",
-            "pollster": "Cluster17",
-            "fieldwork_end": "2026-10-22",
-            "voting_intention_pct": 6.5,
-            "is_primary_hypothesis": false,
-            "hypothesis_label": "Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard"
-          },
-          {
-            "poll_id": "elabe-2026-12-11-h3",
-            "pollster": "Elabe",
-            "fieldwork_end": "2026-12-11",
-            "voting_intention_pct": 8.0,
-            "is_primary_hypothesis": false,
-            "hypothesis_label": "Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard"
           }
         ]
       }
@@ -5637,6 +5577,66 @@
       }
     },
     {
+      "candidate_id": "hollande",
+      "status": "non_qualified",
+      "polling": {
+        "weighted_pct": 7.775343624269292,
+        "as_of_date": "2026-12-15",
+        "wave_count_90d": 3,
+        "institute_count_90d": 3,
+        "qualifying_waves_90d": 3,
+        "qualifying_institutes_90d": 3,
+        "alt_hypothesis_min_pct": 6.5,
+        "alt_hypothesis_max_pct": 8.0,
+        "scenario_notes": {
+          "fr": "Aucune hypothèse principale n’a testé cette candidature sur les 90 derniers jours ; les tests en hypothèse alternative seule ne confèrent pas le statut actif au titre de la règle D05. La moyenne indicative affichée repose exclusivement sur 3 hypothèses alternatives (Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard ; Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard ; Hypothèse É. Philippe et F. Hollande candidat PS–PP), où les intentions de vote varient de 6,5 % à 8,0 %.",
+          "en": "No primary hypothesis tested this candidate within the trailing 90 days; alternative-hypothesis testing alone does not confer active D05 eligibility. The indicative average displayed is derived solely from 3 alternative hypotheses (Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard; Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard; Hypothèse É. Philippe et F. Hollande candidat PS–PP), where voting intention ranges from 6.5% to 8.0%."
+        },
+        "historical_waves": [
+          {
+            "poll_id": "elabe-2025-04-04-h1",
+            "pollster": "Elabe",
+            "fieldwork_end": "2025-04-04",
+            "voting_intention_pct": 5.5,
+            "is_primary_hypothesis": true,
+            "hypothesis_label": "Configuration 1 — Hollande / Philippe / Retailleau / Le Pen"
+          },
+          {
+            "poll_id": "elabe-2025-04-04-h2",
+            "pollster": "Elabe",
+            "fieldwork_end": "2025-04-04",
+            "voting_intention_pct": 6.0,
+            "is_primary_hypothesis": false,
+            "hypothesis_label": "Configuration 2 — Hollande / Philippe / Retailleau / Bardella (test A/B RN)"
+          },
+          {
+            "poll_id": "ifop-2026-09-29-h9",
+            "pollster": "Ifop-Fiducial",
+            "fieldwork_end": "2026-09-29",
+            "voting_intention_pct": 8.0,
+            "is_primary_hypothesis": false,
+            "hypothesis_label": "Hypothèse É. Philippe et F. Hollande candidat PS–PP"
+          },
+          {
+            "poll_id": "cluster17-2026-10-22-h3",
+            "pollster": "Cluster17",
+            "fieldwork_end": "2026-10-22",
+            "voting_intention_pct": 6.5,
+            "is_primary_hypothesis": false,
+            "hypothesis_label": "Hypothèse 3 — F. Hollande, É. Philippe, B. Retailleau et D. Lisnard"
+          },
+          {
+            "poll_id": "elabe-2026-12-11-h3",
+            "pollster": "Elabe",
+            "fieldwork_end": "2026-12-11",
+            "voting_intention_pct": 8.0,
+            "is_primary_hypothesis": false,
+            "hypothesis_label": "Configuration 3 — F. Hollande (sans R. Glucksmann), É. Philippe et D. Lisnard"
+          }
+        ]
+      }
+    },
+    {
       "candidate_id": "faure",
       "status": "non_qualified",
       "polling": {
@@ -5649,8 +5649,8 @@
         "alt_hypothesis_min_pct": 3.0,
         "alt_hypothesis_max_pct": 3.0,
         "scenario_notes": {
-          "fr": "Aucune hypothèse principale n'a testé cette candidature sur les 90 derniers jours. La moyenne affichée repose exclusivement sur 1 hypothèse alternative (Hypothèse É. Philippe et O. Faure candidat PS–PP), où les intentions de vote s'établissent à 3,0 %.",
-          "en": "No primary hypothesis tested this candidate within the trailing 90 days. The displayed average is derived solely from 1 alternative hypothesis (Hypothèse É. Philippe et O. Faure candidat PS–PP), where voting intention stands at 3.0%."
+          "fr": "Aucune hypothèse principale n’a testé cette candidature sur les 90 derniers jours ; les tests en hypothèse alternative seule ne confèrent pas le statut actif au titre de la règle D05. La moyenne indicative affichée repose exclusivement sur 1 hypothèse alternative (Hypothèse É. Philippe et O. Faure candidat PS–PP), où les intentions de vote s’établissent à 3,0 %.",
+          "en": "No primary hypothesis tested this candidate within the trailing 90 days; alternative-hypothesis testing alone does not confer active D05 eligibility. The indicative average displayed is derived solely from 1 alternative hypothesis (Hypothèse É. Philippe et O. Faure candidat PS–PP), where voting intention stands at 3.0%."
         },
         "historical_waves": [
           {
@@ -5677,8 +5677,8 @@
         "alt_hypothesis_min_pct": 3.0,
         "alt_hypothesis_max_pct": 3.0,
         "scenario_notes": {
-          "fr": "Aucune hypothèse principale n'a testé cette candidature sur les 90 derniers jours. La moyenne affichée repose exclusivement sur 3 hypothèses alternatives (Configuration 4 — F. Ruffin, G. Attal, B. Retailleau et D. Lisnard ; Hypothèse élargie avec F. Ruffin, D. de Villepin et D. Lisnard), où les intentions de vote s'établissent à 3,0 %.",
-          "en": "No primary hypothesis tested this candidate within the trailing 90 days. The displayed average is derived solely from 3 alternative hypotheses (Configuration 4 — F. Ruffin, G. Attal, B. Retailleau et D. Lisnard; Hypothèse élargie avec F. Ruffin, D. de Villepin et D. Lisnard), where voting intention stands at 3.0%."
+          "fr": "Aucune hypothèse principale n’a testé cette candidature sur les 90 derniers jours ; les tests en hypothèse alternative seule ne confèrent pas le statut actif au titre de la règle D05. La moyenne indicative affichée repose exclusivement sur 3 hypothèses alternatives (Configuration 4 — F. Ruffin, G. Attal, B. Retailleau et D. Lisnard ; Hypothèse élargie avec F. Ruffin, D. de Villepin et D. Lisnard), où les intentions de vote s’établissent à 3,0 %.",
+          "en": "No primary hypothesis tested this candidate within the trailing 90 days; alternative-hypothesis testing alone does not confer active D05 eligibility. The indicative average displayed is derived solely from 3 alternative hypotheses (Configuration 4 — F. Ruffin, G. Attal, B. Retailleau et D. Lisnard; Hypothèse élargie avec F. Ruffin, D. de Villepin et D. Lisnard), where voting intention stands at 3.0%."
         },
         "historical_waves": [
           {
@@ -6972,7 +6972,7 @@
         "alt_hypothesis_min_pct": 1.0,
         "alt_hypothesis_max_pct": 1.0,
         "scenario_notes": {
-          "fr": "Moyenne principale calculée sur 3 hypothèses de référence. Dans 1 hypothèse alternative (Hypothèse 2 — Sans Teddy Riner), les intentions de vote s'établissent à 1,0 %.",
+          "fr": "Moyenne principale calculée sur 3 hypothèses de référence. Dans 1 hypothèse alternative (Hypothèse 2 — Sans Teddy Riner), les intentions de vote s’établissent à 1,0 %.",
           "en": "Headline average computed over 3 primary-hypothesis waves. Across 1 alternative hypothesis (Hypothèse 2 — Sans Teddy Riner), voting intention stands at 1.0%."
         },
         "historical_waves": [
