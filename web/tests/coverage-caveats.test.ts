@@ -6,7 +6,10 @@ import {
   isPartialStanceCoverage,
   isPilotVeracitySample,
   MIN_RELIABLE_VERACITY_CLAIMS,
+  parsePartialProgramNote,
   PARTIAL_COVERAGE_THRESHOLD,
+  partitionSymmetryGaps,
+  veilAuditNoteForMaskedMode,
 } from "@/lib/coverage";
 import { getCorpusData } from "@/lib/data";
 
@@ -145,6 +148,58 @@ describe("coverage & pilot-veracity methodological caveats", () => {
       const en = formatPilotVeracityLabel(4, "en");
       assert.equal(fr, "Échantillon pilote · N\u202F=\u202F4");
       assert.equal(en, "Pilot sample · N = 4");
+    });
+  });
+
+  describe("partitionSymmetryGaps & Mode Masqué audit note veiling", () => {
+    it("separates non-blocking partial_program notes from blocking coverage gaps", () => {
+      const parsed = parsePartialProgramNote(
+        "partial_program:riner:4/8_domains:undocumented=energy_climate,health,immigration,security_justice",
+      );
+      assert.ok(parsed);
+      assert.equal(parsed.candidateId, "riner");
+      assert.equal(parsed.documentedCount, 4);
+      assert.equal(parsed.totalDomains, 8);
+      assert.deepEqual(parsed.undocumentedDomains, [
+        "energy_climate",
+        "health",
+        "immigration",
+        "security_justice",
+      ]);
+
+      assert.equal(parsePartialProgramNote("missing:lepen:health"), null);
+
+      const partitioned = partitionSymmetryGaps([
+        "missing:lepen:health",
+        "partial_program:riner:4/8_domains:undocumented=energy_climate,health",
+        "candidate:zemmour:no_claims",
+        "partial_program:custom:unstructured",
+      ]);
+      assert.deepEqual(partitioned.blockingGaps, [
+        "missing:lepen:health",
+        "candidate:zemmour:no_claims",
+      ]);
+      assert.equal(partitioned.partialProgramNotes.length, 2);
+      assert.equal(partitioned.partialProgramNotes[0]?.candidateId, "riner");
+      assert.equal(partitioned.partialProgramNotes[1]?.candidateId, "custom");
+      assert.equal(partitioned.partialProgramNotes[1]?.documentedCount, null);
+    });
+
+    it("veils candidate slugs inside audit notes under Mode Masqué without disturbing metrics", () => {
+      const frNote =
+        "Symétrie (0,878, 0 lacune) : 1 programme partiel (riner, 4/8 domaines) ; dupont-aignan 8/8.";
+      const enNote =
+        "Symmetry (0.878, 0 gaps): 1 partial program (riner, 4/8 domains); dupont-aignan 8/8.";
+      const ids = ["riner", "dupont-aignan", "lepen"];
+
+      const maskedFr = veilAuditNoteForMaskedMode(frNote, ids, "fr");
+      const maskedEn = veilAuditNoteForMaskedMode(enNote, ids, "en");
+      assert.equal(/\b(riner|dupont-aignan)\b/i.test(maskedFr), false);
+      assert.equal(/\b(riner|dupont-aignan)\b/i.test(maskedEn), false);
+      assert.ok(maskedFr.includes("0,878"));
+      assert.ok(maskedFr.includes("candidature voilée"));
+      assert.ok(maskedEn.includes("0.878"));
+      assert.ok(maskedEn.includes("veiled contender"));
     });
   });
 });

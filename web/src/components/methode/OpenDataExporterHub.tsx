@@ -69,6 +69,26 @@ export function OpenDataExporterHub({
     () => corpus.claims.some((c) => c.citations.length > 0),
     [corpus.claims],
   );
+  const evaluatedClaimsCount = useMemo(
+    () => corpus.claims.filter((c) => c.auditStatus === "evaluated").length,
+    [corpus.claims],
+  );
+  const resolvedDatasets = useMemo(
+    () =>
+      copy.exporterDatasets.map((ds) =>
+        ds.id === "claims"
+          ? {
+              ...ds,
+              label: copy.exporterClaimsLabel(corpus.claims.length),
+              description: copy.exporterClaimsDescription(
+                corpus.claims.length,
+                evaluatedClaimsCount,
+              ),
+            }
+          : ds,
+      ),
+    [copy, corpus.claims.length, evaluatedClaimsCount],
+  );
 
   const selectedCandidateOptionValue = useMemo(() => {
     if (candidateId === "all") return "all";
@@ -93,9 +113,8 @@ export function OpenDataExporterHub({
 
   const activeDatasetMeta = useMemo(
     () =>
-      copy.exporterDatasets.find((d) => d.id === dataset) ??
-      copy.exporterDatasets[0],
-    [copy.exporterDatasets, dataset],
+      resolvedDatasets.find((d) => d.id === dataset) ?? resolvedDatasets[0],
+    [resolvedDatasets, dataset],
   );
 
   const domainApplies = dataset !== "polls";
@@ -186,7 +205,7 @@ export function OpenDataExporterHub({
           role="radiogroup"
           aria-label={copy.exporterDatasetLabel}
         >
-          {copy.exporterDatasets.map((ds) => {
+          {resolvedDatasets.map((ds) => {
             const active = ds.id === dataset;
             return (
               <button

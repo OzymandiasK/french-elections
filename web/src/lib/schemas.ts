@@ -648,6 +648,8 @@ export const InitialClaimSeedSchema = z.object({
   source_url: z.string().url(),
   source_outlet: NON_EMPTY_STR,
   archive_url: z.string().url().nullable().optional(),
+  youtube_video_id: YOUTUBE_ID_STR.nullable().optional(),
+  youtube_timestamp_seconds: z.number().int().nonnegative().nullable().optional(),
   statement_date: NON_EMPTY_STR,
   neutral_proposition: BilingualTextSchema,
 });

@@ -232,6 +232,10 @@ function loadCorpusUncached(): CorpusData {
     "raw/initial_claims_seed.json",
     InitialClaimsSeedFileSchema,
   );
+  const batch002ClaimsFile = readOptionalJsonFile(
+    "raw/claims_batch_002_seed.json",
+    InitialClaimsSeedFileSchema,
+  );
   const portraitManifest = readOptionalJsonFile(
     "portraits/manifest.json",
     PortraitManifestFileSchema,
@@ -283,9 +287,14 @@ function loadCorpusUncached(): CorpusData {
     : [];
 
   const evaluatedById = new Map(evaluatedClaims.map((c) => [c.id, c]));
-  const seedOutletById = new Map(
-    (initialClaimsFile?.claims ?? []).map((c) => [c.id, c.source_outlet]),
-  );
+  // Resolve exact French source outlet names across both Batch 001 and Batch 002 seed files
+  const seedOutletById = new Map<string, string>();
+  for (const seedClaim of [
+    ...(initialClaimsFile?.claims ?? []),
+    ...(batch002ClaimsFile?.claims ?? []),
+  ]) {
+    seedOutletById.set(seedClaim.id, seedClaim.source_outlet);
+  }
   const claims: HydratedClaim[] = [];
 
   for (const evaluated of evaluatedClaims) {

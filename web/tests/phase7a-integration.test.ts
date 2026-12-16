@@ -4,6 +4,10 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { getCorpusData } from "@/lib/data";
 import {
+  partitionSymmetryGaps,
+  veilAuditNoteForMaskedMode,
+} from "@/lib/coverage";
+import {
   computeCoordinates,
   computeItemStanceVariance,
   rankCandidateMatches,
@@ -17,7 +21,9 @@ import {
   QuizItemSchema,
   type LikertValue,
 } from "@/lib/schemas";
+import { extractYouTubeInfo } from "@/components/candidates/copy";
 import { collectCheckCitations } from "@/components/candidates/parliamentary-copy";
+import { parseYouTubeSource } from "@/components/compass/timeline";
 
 // ---------------------------------------------------------------------------
 // Schema Contracts — CandidateStancesSeedFileSchema vs QuizItemSchema
@@ -392,30 +398,106 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates 32/32 claims with Wayback archive_url, D15 source_type corrections, and revisions[]", () => {
+  it("hydrates 108/108 v0.2.0 claims with Wayback archives, source outlets, 16 YouTube timestamps, and preserved Batch 001 revisions", () => {
     const corpus = getCorpusData();
-    assert.equal(corpus.claims.length, 32);
+    assert.equal(corpus.claims.length, 108);
+    assert.equal(corpus.summary.totalExtractedClaims, 108);
+    assert.equal(corpus.summary.totalEvaluatedClaims, 108);
 
     const sourceTypeCounts: Record<string, number> = {};
+    const candidateClaimCounts: Record<string, number> = {};
+    let youtubeClaimsCount = 0;
+    let claimsWithRevisionsCount = 0;
+    let pairedCrossModelCount = 0;
+    let nullCrossModelCount = 0;
+    let insufficientDataCount = 0;
+
     for (const claim of corpus.claims) {
+      assert.equal(claim.auditStatus, "evaluated");
+      assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
       assert.ok(
         claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
         `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
       );
       assert.ok(
-        claim.revisions.length >= 1,
-        `Expected at least one D16 revision entry on ${claim.id}`,
+        claim.sourceOutlet && claim.sourceOutlet.trim().length > 0,
+        `Expected resolved French sourceOutlet on ${claim.id}`,
       );
+
       sourceTypeCounts[claim.sourceType] =
         (sourceTypeCounts[claim.sourceType] ?? 0) + 1;
+      candidateClaimCounts[claim.candidateId] =
+        (candidateClaimCounts[claim.candidateId] ?? 0) + 1;
+
+      if (claim.revisions.length >= 1) {
+        claimsWithRevisionsCount += 1;
+      }
+
+      if (claim.evaluation.cross_model_scores) {
+        pairedCrossModelCount += 1;
+      } else {
+        nullCrossModelCount += 1;
+      }
+
+      if (claim.evaluation.consensus_strength === "insufficient_data") {
+        insufficientDataCount += 1;
+        assert.equal(claim.evaluation.empirical_support_score, null);
+      }
+
+      if (claim.youtubeVideoId !== null) {
+        youtubeClaimsCount += 1;
+        assert.equal(
+          typeof claim.youtubeTimestampSeconds,
+          "number",
+          `Expected numeric youtubeTimestampSeconds on ${claim.id}`,
+        );
+        const explorerEmbed = extractYouTubeInfo(
+          claim.sourceUrl,
+          claim.youtubeVideoId,
+          claim.youtubeTimestampSeconds,
+        );
+        const sheetEmbed = parseYouTubeSource(
+          claim.sourceUrl,
+          claim.youtubeVideoId,
+          claim.youtubeTimestampSeconds,
+        );
+        assert.ok(explorerEmbed, `Expected ClaimExplorer YouTube info on ${claim.id}`);
+        assert.ok(sheetEmbed, `Expected ClaimSheet YouTube info on ${claim.id}`);
+        assert.equal(explorerEmbed.videoId, claim.youtubeVideoId);
+        assert.equal(sheetEmbed.videoId, claim.youtubeVideoId);
+        assert.equal(explorerEmbed.startSeconds, claim.youtubeTimestampSeconds);
+        assert.equal(sheetEmbed.startSeconds, claim.youtubeTimestampSeconds);
+      }
     }
 
-    assert.equal(sourceTypeCounts.official_program, 15);
-    assert.equal(sourceTypeCounts.public_statement, 15);
-    assert.equal(sourceTypeCounts.party_platform, 2);
-    assert.equal(sourceTypeCounts.parliamentary_record ?? 0, 0);
+    assert.equal(youtubeClaimsCount, 16);
+    assert.equal(claimsWithRevisionsCount, 32);
+    assert.equal(pairedCrossModelCount, 99);
+    assert.equal(nullCrossModelCount, 9);
+    assert.equal(insufficientDataCount, 6);
 
-    // Verify all 5 D15 reclassified claims now hydrate as public_statement
+    assert.equal(sourceTypeCounts.official_program, 40);
+    assert.equal(sourceTypeCounts.public_statement, 54);
+    assert.equal(sourceTypeCounts.party_platform, 12);
+    assert.equal(sourceTypeCounts.parliamentary_record, 2);
+
+    // All 12 active declared contenders have verified claims (11 full-program 9-10, riner 4)
+    assert.deepEqual(candidateClaimCounts, {
+      attal: 9,
+      "dupont-aignan": 9,
+      glucksmann: 10,
+      lepen: 10,
+      lisnard: 9,
+      melenchon: 10,
+      philippe: 9,
+      retailleau: 10,
+      riner: 4,
+      roussel: 10,
+      villepin: 9,
+      zemmour: 9,
+    });
+
+    // Verify all 5 D15 reclassified Batch 001 claims preserve public_statement + revisions[]
     for (const reclassifiedId of [
       "clm-2025-roussel-03",
       "clm-2025-attal-02",
@@ -426,6 +508,62 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       const cl = corpus.claims.find((c) => c.id === reclassifiedId);
       assert.ok(cl, `Expected claim ${reclassifiedId} in hydrated corpus`);
       assert.equal(cl.sourceType, "public_statement");
+      assert.ok(cl.revisions.length >= 1);
     }
+  });
+
+  it("hydrates the published 4-pillar audit-v0.2.0 report with 0 blocking gaps and riner partial-program caveat", () => {
+    const corpus = getCorpusData();
+    const audit = corpus.auditReport;
+    assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
+
+    assert.equal(audit.report_id, "audit-v0.2.0");
+    assert.equal(audit.corpus_version, "0.2.0");
+    assert.equal(audit.total_candidates, 12);
+    assert.equal(audit.total_claims, 108);
+    assert.equal(audit.total_citations, 802);
+    assert.equal(audit.citation_gate_pass_rate, 1);
+    assert.equal(audit.bilingual_parity_pass_rate, 1);
+    assert.equal(audit.french_typography_issue_count, 0);
+    assert.equal(audit.overall_passed, false);
+
+    // Pillar 1: Combined Batch 001 + Batch 002 IRR (99 doubly-numeric pairs)
+    assert.ok(audit.inter_rater_reliability);
+    assert.equal(audit.inter_rater_reliability.paired_claim_count, 99);
+    assert.ok(audit.inter_rater_reliability.krippendorff_alpha >= 0.85);
+
+    // Pillar 2: 12-candidate Coverage Symmetry (0 blocking gaps, 1 non-blocking riner partial_program note)
+    assert.equal(audit.coverage_symmetry.min_claims_per_candidate, 4);
+    assert.equal(audit.coverage_symmetry.max_claims_per_candidate, 10);
+    assert.ok(audit.coverage_symmetry.symmetry_index >= 0.85);
+
+    const { blockingGaps, partialProgramNotes } = partitionSymmetryGaps(
+      audit.coverage_symmetry.gaps,
+    );
+    assert.equal(blockingGaps.length, 0);
+    assert.equal(partialProgramNotes.length, 1);
+    assert.equal(partialProgramNotes[0]?.candidateId, "riner");
+    assert.equal(partialProgramNotes[0]?.documentedCount, 4);
+    assert.equal(partialProgramNotes[0]?.totalDomains, 8);
+    assert.deepEqual(partialProgramNotes[0]?.undocumentedDomains, [
+      "energy_climate",
+      "health",
+      "immigration",
+      "security_justice",
+    ]);
+
+    // Pillars 3 & 4: Calibration v2 & Counterfactual Framing v2
+    assert.equal(audit.calibration_benchmark?.benchmark_size, 28);
+    assert.equal(audit.counterfactual_framing?.sample_size, 28);
+
+    // Mode Masqué redaction removes candidate slugs from auditReport.notes
+    assert.ok(audit.notes);
+    const ids = Object.keys(audit.coverage_symmetry.candidate_domain_counts);
+    const maskedFr = veilAuditNoteForMaskedMode(audit.notes.fr, ids, "fr");
+    const maskedEn = veilAuditNoteForMaskedMode(audit.notes.en, ids, "en");
+    assert.equal(/\briner\b/i.test(maskedFr), false);
+    assert.equal(/\briner\b/i.test(maskedEn), false);
+    assert.ok(maskedFr.includes("candidature voilée"));
+    assert.ok(maskedEn.includes("veiled contender"));
   });
 });

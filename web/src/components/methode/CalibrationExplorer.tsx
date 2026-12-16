@@ -18,6 +18,8 @@ import {
   formatQuote,
   pickLocaleText,
 } from "@/lib/typography";
+import { veilAuditNoteForMaskedMode } from "@/lib/coverage";
+import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { getMethodeCopy } from "./copy";
 
 interface CalibrationExplorerProps {
@@ -83,7 +85,16 @@ export function CalibrationExplorer({
   const tTiers = useTranslations("supportTiers");
   const tConsensus = useTranslations("consensus");
   const tClaimTypes = useTranslations("claimTypes");
+  const { masked } = useModeMasque();
   const copy = getMethodeCopy(locale);
+
+  const auditedCandidateIds = useMemo(
+    () =>
+      auditReport
+        ? Object.keys(auditReport.coverage_symmetry.candidate_domain_counts)
+        : [],
+    [auditReport],
+  );
 
   const [domainFilter, setDomainFilter] = useState<PolicyDomain | "all">("all");
   const [tierFilter, setTierFilter] = useState<
@@ -416,7 +427,13 @@ export function CalibrationExplorer({
               <span className="editorial-kicker mr-1.5 text-[var(--ink)]">
                 {copy.calAuditNotesLabel}
               </span>
-              {pickLocaleText(auditReport.notes, locale)}
+              {masked
+                ? veilAuditNoteForMaskedMode(
+                    pickLocaleText(auditReport.notes, locale),
+                    auditedCandidateIds,
+                    locale,
+                  )
+                : pickLocaleText(auditReport.notes, locale)}
             </p>
           )}
         </section>

@@ -11,6 +11,7 @@ import {
   type PolicyDomain,
 } from "@/lib/schemas";
 import { formatEditorialDate, formatNumber } from "@/lib/typography";
+import { partitionSymmetryGaps } from "@/lib/coverage";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { getMethodeCopy } from "./copy";
 import type { LightweightCandidate } from "./exporters";
@@ -179,6 +180,29 @@ export function CoverageSymmetryVisualizer({
   const publishedCandidateCount = publishedSymmetry
     ? Object.keys(publishedSymmetry.candidate_domain_counts).length
     : 0;
+  const { blockingGaps, partialProgramNotes } = useMemo(
+    () => partitionSymmetryGaps(publishedSymmetry?.gaps ?? []),
+    [publishedSymmetry],
+  );
+  const candidateById = useMemo(
+    () => new Map(activeCandidates.map((cand) => [cand.id, cand])),
+    [activeCandidates],
+  );
+  const coveredActiveClaimsCandidates = useMemo(() => {
+    const claimCandidateIds = new Set(claims.map((c) => c.candidateId));
+    return activeCandidates.filter((cand) => claimCandidateIds.has(cand.id))
+      .length;
+  }, [activeCandidates, claims]);
+
+  const getModeLabel = (mode: CoverageLayerMode): string => {
+    if (mode === "claims") {
+      return `${copy.symmetryModes.claims} (${claims.length})`;
+    }
+    if (mode === "stances") {
+      return `${copy.symmetryModes.stances} (${quizItems.length})`;
+    }
+    return copy.symmetryModes.combined;
+  };
 
   return (
     <div className="border-t border-[var(--rule)] pt-7">
@@ -226,7 +250,7 @@ export function CoverageSymmetryVisualizer({
                   : "pb-0.5 text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--ink)]"
               }
             >
-              {copy.symmetryModes[mode]}
+              {getModeLabel(mode)}
             </button>
           ))}
         </div>
@@ -481,11 +505,9 @@ export function CoverageSymmetryVisualizer({
             <p className="mb-0 mt-1 text-[0.79rem] text-[var(--ink-faint)]">
               {layer === "claims"
                 ? copy.symmetryClaimsCohortNote(
-                    Math.max(
-                      0,
-                      activeCandidates.length -
-                        new Set(claims.map((c) => c.candidateId)).size,
-                    ),
+                    claims.length,
+                    coveredActiveClaimsCandidates,
+                    activeCandidates.length,
                   )
                 : copy.symmetryActiveCohortNote(
                     activeCandidates.length,
@@ -533,7 +555,11 @@ export function CoverageSymmetryVisualizer({
               </span>
             </div>
 
-            <div className="tabular mt-2.5 grid grid-cols-3 gap-4 text-[0.82rem]">
+            <div
+              className={`tabular mt-2.5 grid grid-cols-2 gap-4 text-[0.82rem] ${
+                partialProgramNotes.length > 0 ? "sm:grid-cols-4" : "sm:grid-cols-3"
+              }`}
+            >
               <div>
                 <div className="editorial-kicker">
                   {copy.symmetryAuditIndexLabel}
@@ -555,16 +581,77 @@ export function CoverageSymmetryVisualizer({
                 <div className="editorial-kicker">
                   {copy.symmetryAuditGapsLabel}
                 </div>
-                <div className="mt-0.5 font-serif text-[1.25rem] text-[var(--ink)]">
-                  {publishedSymmetry.gaps.length}
+                <div
+                  data-testid="symmetry-blocking-gaps-count"
+                  className={`mt-0.5 font-serif text-[1.25rem] ${
+                    blockingGaps.length === 0
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--ink)]"
+                  }`}
+                >
+                  {blockingGaps.length}
                 </div>
               </div>
+              {partialProgramNotes.length > 0 && (
+                <div>
+                  <div className="editorial-kicker">
+                    {copy.symmetryAuditPartialProgramLabel}
+                  </div>
+                  <div
+                    data-testid="symmetry-partial-program-count"
+                    className="mt-0.5 font-serif text-[1.25rem] text-[var(--ink)]"
+                  >
+                    {partialProgramNotes.length}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {publishedSymmetry.gaps.length > 0 && masked && (
+            {blockingGaps.length > 0 && masked && (
               <p className="mb-0 mt-2 text-[0.75rem] italic text-[var(--ink-faint)]">
-                {copy.symmetryAuditGapsMaskedNote(publishedSymmetry.gaps.length)}
+                {copy.symmetryAuditGapsMaskedNote(blockingGaps.length)}
               </p>
+            )}
+
+            {partialProgramNotes.length > 0 && (
+              <div
+                data-testid="symmetry-partial-program-caveats"
+                className="mt-3 border-l-[1.5px] border-[var(--ochre)] pl-3 text-[0.77rem] leading-[1.48] text-[var(--ink-muted)]"
+              >
+                <div className="font-medium text-[var(--ink)]">
+                  {copy.symmetryAuditPartialProgramHeading(
+                    partialProgramNotes.length,
+                  )}
+                </div>
+                <ul className="mb-0 mt-1 list-none space-y-1 p-0">
+                  {partialProgramNotes.map((note, idx) => {
+                    const matchedCandidate = candidateById.get(note.candidateId);
+                    const candidateLabel = masked
+                      ? matchedCandidate
+                        ? tMask("candidateCode", {
+                            letter: matchedCandidate.maskedLetter,
+                          })
+                        : copy.symmetryAuditPartialProgramFallbackLabel
+                      : (matchedCandidate?.name ?? note.candidateId);
+                    const undocLabels = note.undocumentedDomains.map((dom) =>
+                      tDomains(dom),
+                    );
+                    return (
+                      <li key={masked ? `partial-${idx}` : note.raw}>
+                        {copy.symmetryAuditPartialProgramEntry(
+                          candidateLabel,
+                          note.documentedCount,
+                          note.totalDomains,
+                          undocLabels,
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mb-0 mt-1 font-serif text-[0.75rem] italic text-[var(--ink-faint)]">
+                  {copy.symmetryAuditPartialProgramExplain}
+                </p>
+              </div>
             )}
           </div>
         )}

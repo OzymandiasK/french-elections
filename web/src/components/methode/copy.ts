@@ -92,7 +92,11 @@ export interface MethodologyCopy {
   symmetryIndexLabel: string;
   symmetryFormulaNote: string;
   symmetryActiveCohortNote: (candidateCount: number, totalCells: number) => string;
-  symmetryClaimsCohortNote: (remainingActiveCount: number) => string;
+  symmetryClaimsCohortNote: (
+    claimsCount: number,
+    coveredCandidateCount: number,
+    activeCandidateCount: number,
+  ) => string;
   symmetryRowTotal: string;
   symmetryColTotal: string;
   symmetryGapCountLabel: string;
@@ -103,6 +107,16 @@ export interface MethodologyCopy {
   symmetryAuditMinMaxLabel: string;
   symmetryAuditGapsLabel: string;
   symmetryAuditGapsMaskedNote: (count: number) => string;
+  symmetryAuditPartialProgramLabel: string;
+  symmetryAuditPartialProgramHeading: (count: number) => string;
+  symmetryAuditPartialProgramExplain: string;
+  symmetryAuditPartialProgramEntry: (
+    candidateLabel: string,
+    documentedCount: number | null,
+    totalDomains: number | null,
+    undocumentedDomainLabels: readonly string[],
+  ) => string;
+  symmetryAuditPartialProgramFallbackLabel: string;
   symmetryHoverPrompt: string;
   symmetryMaskedNotice: string;
   symmetryLegendLow: string;
@@ -205,6 +219,8 @@ export interface MethodologyCopy {
     label: string;
     description: string;
   }>;
+  exporterClaimsLabel: (count: number) => string;
+  exporterClaimsDescription: (count: number, evaluatedCount: number) => string;
   exporterDomainNotApplicable: string;
   exporterCandidateNotApplicable: string;
   exporterTierPendingNote: string;
@@ -463,15 +479,24 @@ const FR_COPY: MethodologyCopy = {
   symmetryModeLabel: "Couche mesurée\u202F:",
   symmetryModes: {
     combined: "Couverture combinée (positions + affirmations)",
-    claims: "Affirmations extraites (lot 001)",
-    stances: "Positions codées (40 propositions)",
+    claims: "Affirmations vérifiées",
+    stances: "Positions codées",
   },
   symmetryIndexLabel: "Indice de symétrie (1 − Gini)",
   symmetryFormulaNote: "1,00 = répartition strictement uniforme · Seuil cible ≥ 0,70",
   symmetryActiveCohortNote: (candidateCount, totalCells) =>
     `Calculé sur les ${candidateCount} candidatures actives qualifiées × 8 domaines (${totalCells} cellules).`,
-  symmetryClaimsCohortNote: (remainingActiveCount) =>
-    `Lot 001 symétrique 8×4\u202F: 4 affirmations par candidat sur les 8 têtes de sondage (indice intra-lot = 0,50 sur 64 cellules car chaque candidat couvre 4 domaines complémentaires, 4 candidats par domaine)\u202F; les ${remainingActiveCount} autres candidats actifs sont planifiés pour le lot 002.`,
+  symmetryClaimsCohortNote: (
+    claimsCount,
+    coveredCandidateCount,
+    activeCandidateCount,
+  ) => {
+    const remaining = Math.max(0, activeCandidateCount - coveredCandidateCount);
+    if (remaining === 0) {
+      return `${claimsCount} affirmations vérifiées réparties sur les ${coveredCandidateCount} candidatures actives qualifiées × 8 domaines (les candidatures au programme partiel restent documentées strictement sur leurs domaines publics vérifiés).`;
+    }
+    return `${claimsCount} affirmations vérifiées couvrant ${coveredCandidateCount} des ${activeCandidateCount} candidatures actives qualifiées\u202F; ${remaining} candidature${remaining > 1 ? "s" : ""} active${remaining > 1 ? "s" : ""} supplémentaire${remaining > 1 ? "s" : ""} en cours d’intégration.`;
+  },
   symmetryRowTotal: "Total",
   symmetryColTotal: "Total domaine",
   symmetryGapCountLabel: "Cellules vides",
@@ -480,9 +505,31 @@ const FR_COPY: MethodologyCopy = {
   symmetryAuditStripTitle: "Rapport d’auto-audit publié (affirmations arbitrées)",
   symmetryAuditIndexLabel: "Indice publié (1 − Gini)",
   symmetryAuditMinMaxLabel: "Min / Max par candidat",
-  symmetryAuditGapsLabel: "Écarts signalés (cellules vides)",
+  symmetryAuditGapsLabel: "Écarts bloquants",
   symmetryAuditGapsMaskedNote: (count) =>
-    `${count} écart${count > 1 ? "s" : ""} de couverture candidat × domaine (identifiants voilés en Mode Masqué).`,
+    `${count} écart${count > 1 ? "s" : ""} bloquant${count > 1 ? "s" : ""} candidat × domaine (identifiants voilés en Mode Masqué).`,
+  symmetryAuditPartialProgramLabel: "Programmes partiels (non bloquant)",
+  symmetryAuditPartialProgramHeading: (count) =>
+    `${count > 1 ? "Notes non bloquantes — programmes partiels documentés" : "Note non bloquante — programme partiel documenté"}\u202F:`,
+  symmetryAuditPartialProgramExplain:
+    "Aucun énoncé n’est fabriqué pour les domaines sans prise de position publique vérifiée\u202F; l’indice de symétrie est calculé sur les domaines effectivement documentés.",
+  symmetryAuditPartialProgramEntry: (
+    candidateLabel,
+    documentedCount,
+    totalDomains,
+    undocumentedDomainLabels,
+  ) => {
+    const ratio =
+      documentedCount !== null && totalDomains !== null
+        ? `${documentedCount}/${totalDomains} domaines documentés`
+        : "couverture thématique partielle";
+    const undoc =
+      undocumentedDomainLabels.length > 0
+        ? ` (non documentés\u202F: ${undocumentedDomainLabels.join(", ")})`
+        : "";
+    return `${candidateLabel} — ${ratio}${undoc}`;
+  },
+  symmetryAuditPartialProgramFallbackLabel: "Candidature au programme partiel",
   symmetryHoverPrompt: "Survolez ou sélectionnez une cellule de la matrice pour inspecter le détail par candidat et par domaine.",
   symmetryMaskedNotice: "Mode Masqué actif\u202F: les candidatures sont affichées sous leurs codes anonymes.",
   symmetryLegendLow: "0",
@@ -506,9 +553,9 @@ const FR_COPY: MethodologyCopy = {
   irrTargetLabel: "Seuil de publication visé",
   irrFloorLabel: "Plancher d’acceptation",
   irrEscalationLabel: "Déclenchement d’arbitrage",
-  irrPendingHeadline: "«\u202FEn attente de réconciliation Gemini × Claude du lot 001\u202F»",
+  irrPendingHeadline: "«\u202FEn attente de réconciliation croisée Gemini × Claude\u202F»",
   irrPendingBody:
-    "Aucun score de véracité individuel ni aucun coefficient α n’est fabriqué avant l’achèvement des deux passes indépendantes. Les 32 propositions neutralisées du lot 001 ont terminé leur passe Gemini à l’aveugle et attendent la passe Claude pour le calcul réel d’α et la réconciliation des écarts supérieurs à 15 points.",
+    "Aucun score de véracité individuel ni aucun coefficient α n’est fabriqué avant l’achèvement des deux passes indépendantes. Les propositions neutralisées du lot en cours attendent la clôture des deux passes aveugles pour le calcul réel d’α et la réconciliation des écarts supérieurs à 15 points.",
   irrBatchIdLabel: "Identifiant du lot",
   irrBatchCreatedLabel: "Enveloppe scellée",
   irrPropositionsLabel: "Propositions anonymisées",
@@ -619,14 +666,19 @@ const FR_COPY: MethodologyCopy = {
     },
     {
       id: "claims",
-      label: "Affirmations (32)",
-      description: "32 citations primaires vérifiées du lot 001 et leurs propositions neutres anonymisées.",
+      label: "Affirmations vérifiées",
+      description: "Citations primaires vérifiées, propositions neutres anonymisées, sources archivées et verdicts arbitrés.",
     },
   ],
+  exporterClaimsLabel: (count) => `Affirmations (${count})`,
+  exporterClaimsDescription: (count, evaluatedCount) =>
+    evaluatedCount > 0
+      ? `${count} citations primaires vérifiées (${evaluatedCount} arbitrées Gemini × Claude), propositions neutres anonymisées et sources archivées.`
+      : `${count} citations primaires vérifiées et leurs propositions neutres anonymisées.`,
   exporterDomainNotApplicable: "Non applicable aux vagues de sondages (données nationales tous thèmes).",
   exporterCandidateNotApplicable: "Filtre candidat appliqué aux jeux nominatifs (candidats, sondages, quiz, affirmations).",
   exporterTierPendingNote:
-    "Les 32 affirmations du lot 001 sont en attente de réappariement des citations\u202F; restreindre aux niveaux 1–3 retourne donc 0 affirmation tant que la passe Claude n’est pas clôturée.",
+    "Les affirmations en attente de réappariement ne comportent pas encore de citations vérifiées\u202F; restreindre aux niveaux 1–3 retourne donc 0 affirmation tant que la réconciliation n’est pas clôturée.",
   exporterRecordsLabel: "Enregistrements filtrés",
   exporterCitationsLabel: "Citations vérifiées dédupliquées",
   exporterCitationsScopeDirect: "Issues directement du jeu filtré",
@@ -906,15 +958,24 @@ const EN_COPY: MethodologyCopy = {
   symmetryModeLabel: "Measured layer:",
   symmetryModes: {
     combined: "Combined coverage (stances + claims)",
-    claims: "Extracted claims (Batch 001)",
-    stances: "Documented stances (40 items)",
+    claims: "Verified claims",
+    stances: "Documented stances",
   },
   symmetryIndexLabel: "Coverage Symmetry Index (1 − Gini)",
   symmetryFormulaNote: "1.00 = perfectly uniform distribution · Target threshold ≥ 0.70",
   symmetryActiveCohortNote: (candidateCount, totalCells) =>
     `Computed over all ${candidateCount} active qualifying contenders × 8 domains (${totalCells} cells).`,
-  symmetryClaimsCohortNote: (remainingActiveCount) =>
-    `Symmetric 8×4 Batch 001: 4 claims per contender across the top 8 polling contenders (within-batch index = 0.50 across 64 cells since each contender spans 4 complementary domains, 4 contenders per domain); the remaining ${remainingActiveCount} active contenders are queued for Batch 002.`,
+  symmetryClaimsCohortNote: (
+    claimsCount,
+    coveredCandidateCount,
+    activeCandidateCount,
+  ) => {
+    const remaining = Math.max(0, activeCandidateCount - coveredCandidateCount);
+    if (remaining === 0) {
+      return `${claimsCount} verified claims across all ${coveredCandidateCount} active qualifying contenders × 8 domains (partial-program contenders remain documented strictly across their verified public domains).`;
+    }
+    return `${claimsCount} verified claims covering ${coveredCandidateCount} of ${activeCandidateCount} active qualifying contenders; ${remaining} additional active ${remaining === 1 ? "contender is" : "contenders are"} queued for ingestion.`;
+  },
   symmetryRowTotal: "Total",
   symmetryColTotal: "Domain total",
   symmetryGapCountLabel: "Empty cells",
@@ -923,9 +984,31 @@ const EN_COPY: MethodologyCopy = {
   symmetryAuditStripTitle: "Published self-audit report (audited claims)",
   symmetryAuditIndexLabel: "Published index (1 − Gini)",
   symmetryAuditMinMaxLabel: "Min / Max per contender",
-  symmetryAuditGapsLabel: "Flagged coverage gaps",
+  symmetryAuditGapsLabel: "Blocking coverage gaps",
   symmetryAuditGapsMaskedNote: (count) =>
-    `${count} contender × domain coverage ${count === 1 ? "gap" : "gaps"} (candidate identifiers veiled in Masked Mode).`,
+    `${count} blocking contender × domain coverage ${count === 1 ? "gap" : "gaps"} (candidate identifiers veiled in Masked Mode).`,
+  symmetryAuditPartialProgramLabel: "Partial programs (non-blocking)",
+  symmetryAuditPartialProgramHeading: (count) =>
+    `${count > 1 ? "Non-blocking caveats — documented partial programs" : "Non-blocking caveat — documented partial program"}:`,
+  symmetryAuditPartialProgramExplain:
+    "Zero claims are fabricated for domains lacking verified public positions; the symmetry index is evaluated over documented domains only.",
+  symmetryAuditPartialProgramEntry: (
+    candidateLabel,
+    documentedCount,
+    totalDomains,
+    undocumentedDomainLabels,
+  ) => {
+    const ratio =
+      documentedCount !== null && totalDomains !== null
+        ? `${documentedCount}/${totalDomains} documented domains`
+        : "partial domain coverage";
+    const undoc =
+      undocumentedDomainLabels.length > 0
+        ? ` (undocumented: ${undocumentedDomainLabels.join(", ")})`
+        : "";
+    return `${candidateLabel} — ${ratio}${undoc}`;
+  },
+  symmetryAuditPartialProgramFallbackLabel: "Partial-program contender",
   symmetryHoverPrompt: "Hover or focus any cell in the matrix to inspect counts by contender and policy domain.",
   symmetryMaskedNotice: "Masked Mode active: contenders are displayed under anonymous letter codes.",
   symmetryLegendLow: "0",
@@ -949,9 +1032,9 @@ const EN_COPY: MethodologyCopy = {
   irrTargetLabel: "Publication target",
   irrFloorLabel: "Acceptance floor",
   irrEscalationLabel: "Reconciliation trigger",
-  irrPendingHeadline: "“Awaiting Gemini × Claude reconciliation for Batch 001”",
+  irrPendingHeadline: "“Awaiting Gemini × Claude cross-model reconciliation”",
   irrPendingBody:
-    "No individual veracity score or Krippendorff’s α value is ever fabricated before both independent passes finish. All 32 blinded propositions in Batch 001 have completed their Gemini blind pass and await the Claude blind pass for live α computation and reconciliation of deltas above 15 points.",
+    "No individual veracity score or Krippendorff’s α value is ever fabricated before both independent passes finish. Blinded propositions in the active batch await completion of both blind passes for live α computation and reconciliation of deltas above 15 points.",
   irrBatchIdLabel: "Batch identifier",
   irrBatchCreatedLabel: "Envelope sealed",
   irrPropositionsLabel: "Blinded propositions",
@@ -1062,14 +1145,19 @@ const EN_COPY: MethodologyCopy = {
     },
     {
       id: "claims",
-      label: "Claims (32)",
-      description: "32 verified Stage-1 primary quotes from Batch 001 and their anonymized neutral propositions.",
+      label: "Verified claims",
+      description: "Verified primary quotes, anonymized neutral propositions, archived sources, and audited verdicts.",
     },
   ],
+  exporterClaimsLabel: (count) => `Claims (${count})`,
+  exporterClaimsDescription: (count, evaluatedCount) =>
+    evaluatedCount > 0
+      ? `${count} verified primary quotes (${evaluatedCount} Gemini × Claude audited), anonymized neutral propositions, and archived sources.`
+      : `${count} verified primary quotes and their anonymized neutral propositions.`,
   exporterDomainNotApplicable: "Not applicable to national first-round polling waves.",
   exporterCandidateNotApplicable: "Candidate filter applies to candidate-linked datasets (candidates, polls, quiz, claims).",
   exporterTierPendingNote:
-    "Batch 001 Stage-1 claims are awaiting Stage-3 citation relinking; narrowing to Tiers 1–3 therefore returns 0 claims until reconciliation completes.",
+    "Claims awaiting citation relinking do not yet carry verified citations; narrowing to Tiers 1–3 therefore returns 0 claims until reconciliation completes.",
   exporterRecordsLabel: "Matching records",
   exporterCitationsLabel: "Deduplicated verified citations",
   exporterCitationsScopeDirect: "Extracted directly from filtered dataset",

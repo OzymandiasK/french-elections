@@ -1,4 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
+import { CORE_DOMAINS, type PolicyDomain } from "./schemas";
 import { NNBSP } from "./typography";
 
 /**
@@ -82,4 +83,118 @@ export function formatPilotVeracityLabel(
     return `Pilot sample · N = ${scoredClaimCount}`;
   }
   return `Échantillon pilote · N${NNBSP}=${NNBSP}${scoredClaimCount}`;
+}
+
+export const PARTIAL_PROGRAM_GAP_PREFIX = "partial_program:";
+
+export interface ParsedPartialProgramNote {
+  raw: string;
+  candidateId: string;
+  documentedCount: number | null;
+  totalDomains: number | null;
+  undocumentedDomains: PolicyDomain[];
+}
+
+export interface PartitionedSymmetryGaps {
+  blockingGaps: string[];
+  partialProgramNotes: ParsedPartialProgramNote[];
+}
+
+const VALID_POLICY_DOMAIN_SET = new Set<string>(CORE_DOMAINS);
+const PARTIAL_PROGRAM_GAP_RE =
+  /^partial_program:([^:]+):(\d+)\/(\d+)_domains(?::undocumented=(.*))?$/;
+
+/**
+ * Parses a non-blocking `partial_program:` annotation emitted by
+ * `compute_coverage_symmetry()` in `pipeline/src/french_elections/audits.py`.
+ * Returns `null` for blocking coverage gaps (e.g. `missing:*`, `candidate:*`).
+ */
+export function parsePartialProgramNote(
+  gap: string,
+): ParsedPartialProgramNote | null {
+  if (!gap.startsWith(PARTIAL_PROGRAM_GAP_PREFIX)) {
+    return null;
+  }
+  const match = PARTIAL_PROGRAM_GAP_RE.exec(gap);
+  if (match) {
+    const candidateId = match[1] ?? "";
+    const documentedCount = Number.parseInt(match[2] ?? "", 10);
+    const totalDomains = Number.parseInt(match[3] ?? "", 10);
+    const rawUndoc = (match[4] ?? "").trim();
+    const undocumentedDomains = rawUndoc
+      ? rawUndoc
+          .split(",")
+          .map((domain) => domain.trim())
+          .filter((domain): domain is PolicyDomain =>
+            VALID_POLICY_DOMAIN_SET.has(domain),
+          )
+      : [];
+
+    return {
+      raw: gap,
+      candidateId,
+      documentedCount: Number.isFinite(documentedCount) ? documentedCount : null,
+      totalDomains: Number.isFinite(totalDomains) ? totalDomains : null,
+      undocumentedDomains,
+    };
+  }
+
+  const parts = gap.split(":");
+  return {
+    raw: gap,
+    candidateId: parts[1] ?? "",
+    documentedCount: null,
+    totalDomains: null,
+    undocumentedDomains: [],
+  };
+}
+
+/**
+ * Partitions `CoverageSymmetryResult.gaps` into blocking coverage gaps vs.
+ * non-blocking `partial_program:` notes (mirroring `audits.py`).
+ */
+export function partitionSymmetryGaps(
+  gaps: readonly string[],
+): PartitionedSymmetryGaps {
+  const blockingGaps: string[] = [];
+  const partialProgramNotes: ParsedPartialProgramNote[] = [];
+
+  for (const gap of gaps) {
+    const parsed = parsePartialProgramNote(gap);
+    if (parsed !== null) {
+      partialProgramNotes.push(parsed);
+    } else {
+      blockingGaps.push(gap);
+    }
+  }
+
+  return { blockingGaps, partialProgramNotes };
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Redacts candidate slug tokens inside published `AuditReport.notes` while
+ * Mode Masqué is active so diagnostic footnotes never leak candidate identities
+ * (e.g. `riner` in partial-program notes) into masked DOM views.
+ */
+export function veilAuditNoteForMaskedMode(
+  note: string,
+  candidateIds: readonly string[],
+  locale: AppLocale,
+): string {
+  const uniqueIds = [...new Set(candidateIds.filter((id) => id.trim().length > 0))]
+    .sort((a, b) => b.length - a.length);
+  if (uniqueIds.length === 0) {
+    return note;
+  }
+  const replacement =
+    locale === "en" ? "veiled contender" : "candidature voilée";
+  const pattern = new RegExp(
+    `\\b(?:${uniqueIds.map(escapeRegExp).join("|")})\\b`,
+    "gi",
+  );
+  return note.replace(pattern, replacement);
 }
