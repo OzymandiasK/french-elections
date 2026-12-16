@@ -1,0 +1,285 @@
+{
+  "metadata": {
+    "schema_version": "0.2.0",
+    "project": "France 2027 — Bas les masques (french-elections)",
+    "dataset": "Parliamentary Voting Record Claims Seed Batch (Session 4 / Wave 2 Batch 003)",
+    "as_of_date": "2026-12-16",
+    "methodology_refs": [
+      "D06",
+      "D11",
+      "D12",
+      "D15",
+      "D16",
+      "D24"
+    ],
+    "total_claims": 12,
+    "candidates_covered": [
+      "lepen",
+      "attal",
+      "retailleau",
+      "glucksmann",
+      "melenchon",
+      "roussel",
+      "dupont-aignan"
+    ],
+    "domains_covered": [
+      "economy_tax",
+      "immigration",
+      "budget_debt",
+      "energy_climate",
+      "security_justice",
+      "health",
+      "europe_foreign",
+      "education"
+    ],
+    "chambers_covered": [
+      "assemblee_nationale",
+      "senat",
+      "european_parliament"
+    ],
+    "blinding_ready": true,
+    "notes": "Lot parlementaire v0.2.0 (Session 4) composé de 12 propositions vérifiables de type parliamentary_record couvrant les 7 candidats disposant d’un mandat parlementaire sur la fenêtre 2020–2026 compatible avec BlindProposition.statement_year >= 2020 (5 gauche/centre-gauche, 2 centre, 5 droite/extrême droite ; Assemblée nationale, Sénat, Parlement européen ; 8/8 domaines politiques), équilibré entre alignements majeurs, nuances et contradictions documentées (100 % HTTP 200, 0 fuite d’identité, 0 erreur typographique). Le bilan législatif 14e législature (2012–2016) d’Édouard Philippe, incluant sa contradiction sur la loi renseignement de 2015 (an-14-1109), est intégralement audité dans data/processed/parliamentary_consistency.json."
+  },
+  "claims": [
+    {
+      "id": "clm-2025-lepen-parl-01",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "economy_tax",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Scrutin public n° 3300 (31 octobre 2025, 17e législature) sur l’amendement n° 2359 instaurant un impôt plancher annuel de 2 % sur les patrimoines supérieurs à 100 millions d’euros (taxe Zucman) au PLF 2026 : Marine Le Pen (groupe RN) a voté Contre (amendement rejeté par 228 voix contre 172), tout en votant Pour le même jour l’amendement n° 3796 remplaçant l’IFI par un impôt sur la fortune financière.",
+      "verbatim_quote_en": "Public roll-call vote No. 3300 (31 October 2025, 17th legislature) on Amendment No. 2359 creating a 2% annual floor tax on net fortunes above €100 million (Zucman tax) in the 2026 Finance Bill: Marine Le Pen (RN group) voted Against (amendment rejected 228–172), while voting For Amendment No. 3796 replacing the IFI with a financial-wealth tax the same day.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 3300 (17e législature)",
+      "archive_url": "https://web.archive.org/web/20261116161546/https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+      "statement_date": "2025-10-31",
+      "neutral_proposition": {
+        "fr": "En France, un impôt plancher national de 2 % sur les patrimoines nets supérieurs à 100 millions d’euros présente des risques juridiques et d’expatriation fiscale qui en compromettent le rendement net par rapport à une taxation ciblée sur la seule fortune financière hors outil productif.",
+        "en": "In France, a unilateral 2% national floor tax on net fortunes above €100 million faces legal and tax-mobility risks that undermine its net revenue yield compared with a narrower tax restricted to financial wealth excluding business assets."
+      }
+    },
+    {
+      "id": "clm-2023-lepen-parl-02",
+      "candidate_id": "lepen",
+      "candidate_name": "Marine Le Pen",
+      "party": "Rassemblement national (RN)",
+      "party_short": "RN",
+      "domain": "immigration",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Scrutin public n° 3213 (19 décembre 2023, 16e législature) sur l’ensemble du projet de loi pour contrôler l’immigration, améliorer l’intégration (texte de la commission mixte paritaire) : Marine Le Pen (groupe RN) a voté Pour un texte durcissant le regroupement familial, créant des quotas migratoires et conditionnant les prestations sociales non contributives à une durée de résidence.",
+      "verbatim_quote_en": "Public roll-call vote No. 3213 (19 December 2023, 16th legislature) on the joint committee text of the Immigration and Integration Control Bill: Marine Le Pen (RN group) voted For a bill tightening family reunification, creating migration quotas, and conditioning non-contributory welfare benefits on residency duration.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 3213 (16e législature)",
+      "archive_url": "https://web.archive.org/web/20261207211807/https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
+      "statement_date": "2023-12-19",
+      "neutral_proposition": {
+        "fr": "En droit constitutionnel français et en droit de l’Union européenne, la loi ordinaire peut instaurer des délais de carence de plusieurs années avant l’accès des étrangers en situation régulière aux prestations sociales non contributives et fixer des quotas migratoires annuels contraignants.",
+        "en": "Under French constitutional law and European Union law, ordinary legislation can impose multi-year residency waiting periods on legally resident foreign nationals for non-contributory social benefits and set binding annual immigration quotas."
+      }
+    },
+    {
+      "id": "clm-2025-attal-parl-01",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "budget_debt",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Scrutin public n° 3684 (12 novembre 2025, 17e législature) sur l’article 45 bis du PLFSS pour 2026 suspendant jusqu’en janvier 2028 le relèvement progressif de l’âge légal de départ à la retraite vers 64 ans : Gabriel Attal (groupe EPR) s’est abstenu lors de l’adoption de cette suspension (255 voix pour, 146 contre).",
+      "verbatim_quote_en": "Public roll-call vote No. 3684 (12 November 2025, 17th legislature) on Article 45 bis of the 2026 Social Security Finance Bill suspending the phased increase in the statutory retirement age toward 64 until January 2028: Gabriel Attal (EPR group) abstained as the suspension passed (255 in favor, 146 against).",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3684",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 3684 (17e législature)",
+      "archive_url": "https://web.archive.org/web/20261125222405/https://www.assemblee-nationale.fr/dyn/17/scrutins/3684",
+      "statement_date": "2025-11-12",
+      "neutral_proposition": {
+        "fr": "Suspendre jusqu’en 2028 le relèvement progressif de l’âge légal de départ à la retraite vers 64 ans dégrade de plusieurs milliards d’euros par an le solde financier des régimes de retraite à moyen terme en l’absence de recettes ou d’économies compensatoires équivalentes.",
+        "en": "Suspending the phased increase of France's statutory retirement age toward 64 until 2028 worsens the medium-term financial balance of public pension schemes by several billion euros per year absent equivalent offsetting revenues or spending reductions."
+      }
+    },
+    {
+      "id": "clm-2025-attal-parl-02",
+      "candidate_id": "attal",
+      "candidate_name": "Gabriel Attal",
+      "party": "Renaissance (RE)",
+      "party_short": "RE",
+      "domain": "energy_climate",
+      "source_type": "parliamentary_record",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Scrutin public n° 2957 (8 juillet 2025, 17e législature) sur l’ensemble de la proposition de loi visant à lever les contraintes à l’exercice du métier d’agriculteur (texte de la commission mixte paritaire, dite loi Duplomb) : Gabriel Attal (groupe EPR) a voté Pour l’adoption définitive allégeant les normes phytosanitaires et les seuils environnementaux pesant sur l’élevage.",
+      "verbatim_quote_en": "Public roll-call vote No. 2957 (8 July 2025, 17th legislature) on final passage of the joint committee bill lifting constraints on farming (Duplomb Act): Gabriel Attal (EPR group) voted For final adoption easing pesticide restrictions and environmental thresholds for livestock farms.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2957",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 2957 (17e législature)",
+      "archive_url": "https://web.archive.org/web/20261208231945/https://www.assemblee-nationale.fr/dyn/17/scrutins/2957",
+      "statement_date": "2025-07-08",
+      "neutral_proposition": {
+        "fr": "Alléger les restrictions phytosanitaires et relever les seuils d’autorisation environnementale applicables aux exploitations agricoles et d’élevage renforce la compétitivité agricole française sans compromettre les objectifs nationaux de biodiversité et de qualité de l’eau.",
+        "en": "Easing pesticide restrictions and raising environmental-permitting thresholds for agricultural and livestock operations strengthens French farm competitiveness without undermining national biodiversity and water-quality objectives."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-parl-01",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "security_justice",
+      "source_type": "parliamentary_record",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Scrutin public n° 260 (10 décembre 2026, Sénat) sur les amendements identiques n° 4 rectifié, n° 32, n° 35 et n° 56 tendant à supprimer l’article unique de la proposition de loi visant à instaurer des peines planchers pour les crimes et délits commis contre les membres de la force publique et les pompiers : Bruno Retailleau (groupe Les Républicains) a voté Pour la suppression du texte, en décalage avec son programme présidentiel 2027 favorable aux peines minimales.",
+      "verbatim_quote_en": "Public roll-call vote No. 260 (10 December 2026, French Senate) on identical amendments deleting the sole article of the bill establishing mandatory minimum sentences for crimes and offenses committed against police officers and firefighters: Bruno Retailleau (Les Républicains group) voted For deleting the bill, contrasting with his 2027 presidential platform backing minimum sentences.",
+      "source_url": "https://www.senat.fr/scrutin-public/2026/scr2026-260.html",
+      "source_outlet": "Sénat — Scrutin public n° 260 (session 2026-2027)",
+      "archive_url": null,
+      "statement_date": "2026-12-10",
+      "neutral_proposition": {
+        "fr": "En droit pénal français et au regard de la littérature criminologique, rejeter l’instauration de peines planchers automatiques pour les infractions contre les forces de l’ordre est conforme au principe constitutionnel d’individualisation des peines et reflète l’absence de preuve empirique que les peines planchers réduisent la récidive davantage que des peines individualisées effectivement exécutées.",
+        "en": "Under French criminal law and criminological research, rejecting automatic mandatory minimum sentences for offenses against law-enforcement officers aligns with the constitutional principle of individualized sentencing and reflects the lack of empirical evidence that mandatory minimums reduce recidivism more than reliably enforced individualized sentences."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-parl-02",
+      "candidate_id": "retailleau",
+      "candidate_name": "Bruno Retailleau",
+      "party": "Les Républicains (LR)",
+      "party_short": "LR",
+      "domain": "health",
+      "source_type": "parliamentary_record",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Scrutin public n° 305 (11 juin 2026, Sénat) sur les amendements identiques n° 3, n° 19 et n° 34 rétablissant l’article 1er de la proposition de loi transpartisane Garot instaurant une régulation contraignante de l’installation des médecins libéraux : Bruno Retailleau (groupe Les Républicains) a voté Contre.",
+      "verbatim_quote_en": "Public roll-call vote No. 305 (11 June 2026, French Senate) on identical amendments reinstating Article 1 of the cross-party Garot bill introducing binding geographic regulation of private-practice physician installations: Bruno Retailleau (Les Républicains group) voted Against.",
+      "source_url": "https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
+      "source_outlet": "Sénat — Scrutin public n° 305 (session 2025-2026)",
+      "archive_url": "https://web.archive.org/web/20261107122559/https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
+      "statement_date": "2026-06-11",
+      "neutral_proposition": {
+        "fr": "En période de pénurie globale de médecins en France, instaurer une régulation contraignante de l’installation des médecins libéraux dans les zones déjà dotées est moins efficace pour résorber les déserts médicaux que des incitations financières et l’augmentation du nombre de médecins formés.",
+        "en": "During an aggregate physician shortage in France, imposing binding geographic restrictions on private-practice medical installations in well-served areas is less effective at reducing medical deserts than financial incentives and expanding medical-school training capacity."
+      }
+    },
+    {
+      "id": "clm-2024-glucksmann-parl-01",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "budget_debt",
+      "source_type": "parliamentary_record",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Scrutin par appel nominal n° 168426 (23 avril 2024, Parlement européen, rapport A9-0444/2023) sur la réforme de la gouvernance économique de l’UE et la procédure de déficit excessif : Raphaël Glucksmann (groupe S&D) a voté Contre, se démarquant de la majorité de son groupe (adopté par 368 voix contre 166).",
+      "verbatim_quote_en": "Roll-call vote No. 168426 (23 April 2024, European Parliament, Report A9-0444/2023) on the reform of EU economic governance and the Excessive Deficit Procedure: Raphaël Glucksmann (S&D group) voted Against, breaking with his group's majority (adopted 368–166).",
+      "source_url": "https://howtheyvote.eu/votes/168426",
+      "source_outlet": "Parlement européen — Scrutin par appel nominal n° 168426 (HowTheyVote.eu)",
+      "archive_url": "https://web.archive.org/web/20240611152552/https://howtheyvote.eu/votes/168426",
+      "statement_date": "2024-04-23",
+      "neutral_proposition": {
+        "fr": "Les règles budgétaires révisées du pacte de stabilité européen et de la procédure de déficit excessif adoptées en 2024 contraignent excessivement l’investissement public dans la transition écologique et tendent à avoir un effet pro-cyclique sur la croissance des États membres très endettés.",
+        "en": "The revised European Union Stability and Growth Pact fiscal rules and Excessive Deficit Procedure adopted in 2024 overly constrain public investment in the ecological transition and tend to exert a pro-cyclical drag on growth in heavily indebted member states."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-parl-02",
+      "candidate_id": "glucksmann",
+      "candidate_name": "Raphaël Glucksmann",
+      "party": "Place publique (PP) — soutenu par le Parti socialiste (PS)",
+      "party_short": "PP",
+      "domain": "europe_foreign",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Scrutin par appel nominal n° 183884 (21 janvier 2026, Parlement européen, résolution B10-0060/2026) demandant l’avis de la Cour de justice de l’UE sur la compatibilité avec les traités de l’accord commercial UE–Mercosur : Raphaël Glucksmann (groupe S&D) a voté Pour la saisine de la CJUE (adoptée par 334 voix contre 324).",
+      "verbatim_quote_en": "Roll-call vote No. 183884 (21 January 2026, European Parliament, Resolution B10-0060/2026) requesting an opinion from the EU Court of Justice on the treaty compatibility of the EU–Mercosur trade agreement: Raphaël Glucksmann (S&D group) voted For the CJEU referral (adopted 334–324).",
+      "source_url": "https://howtheyvote.eu/votes/183884",
+      "source_outlet": "Parlement européen — Scrutin par appel nominal n° 183884 (HowTheyVote.eu)",
+      "archive_url": "https://web.archive.org/web/20261205213810/https://howtheyvote.eu/votes/183884",
+      "statement_date": "2026-01-21",
+      "neutral_proposition": {
+        "fr": "En droit de l’Union européenne, une saisine de la Cour de justice de l’UE par le Parlement européen au titre de l’article 218, paragraphe 11, du TFUE suspend juridiquement la conclusion définitive de l’accord commercial UE–Mercosur tant que la Cour n’a pas statué sur sa compatibilité avec les traités.",
+        "en": "Under European Union law, a referral by the European Parliament to the EU Court of Justice under Article 218(11) TFEU legally prevents final conclusion of the EU–Mercosur trade agreement until the Court issues its opinion on treaty compatibility."
+      }
+    },
+    {
+      "id": "clm-2020-melenchon-parl-01",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "security_justice",
+      "source_type": "parliamentary_record",
+      "claim_type": "fiscal_legal_feasibility",
+      "verbatim_quote_fr": "Scrutin public n° 3254 (24 novembre 2020, 15e législature) sur l’ensemble de la proposition de loi relative à la sécurité globale étendant les pouvoirs de la police municipale, l’usage des drones policiers et restreignant la diffusion d’images des forces de l’ordre (article 24) : Jean-Luc Mélenchon (groupe FI) a voté Contre après avoir défendu une motion de rejet préalable.",
+      "verbatim_quote_en": "Public roll-call vote No. 3254 (24 November 2020, 15th legislature) on first-reading passage of the Global Security Bill expanding municipal police powers, police drone surveillance, and restricting the filming of officers (Article 24): Jean-Luc Mélenchon (FI group) voted Against after moving a prior motion to reject.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/3254",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 3254 (15e législature)",
+      "archive_url": "https://web.archive.org/web/20250827113814/https://www.assemblee-nationale.fr/dyn/15/scrutins/3254",
+      "statement_date": "2020-11-24",
+      "neutral_proposition": {
+        "fr": "Restreindre pénalement la diffusion d’images identifiant les forces de l’ordre en intervention et autoriser la captation généralisée par drones policiers sans encadrement légal strict se heurte au droit constitutionnel français et aux exigences de la jurisprudence du Conseil constitutionnel.",
+        "en": "Criminally restricting the publication of images identifying law-enforcement officers on duty and authorizing broad police drone surveillance without strict statutory safeguards conflict with French constitutional law and Constitutional Council jurisprudence."
+      }
+    },
+    {
+      "id": "clm-2020-melenchon-parl-02",
+      "candidate_id": "melenchon",
+      "candidate_name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise (LFI)",
+      "party_short": "LFI",
+      "domain": "health",
+      "source_type": "parliamentary_record",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Scrutin public n° 2760 (18 juin 2020, 15e législature) sur l’article unique de la proposition de loi en faveur d’une loi de programmation pluriannuelle pour l’hôpital public et les établissements médico-sociaux : Jean-Luc Mélenchon (groupe FI) a voté Pour un engagement pluriannuel de recrutement et de financement hospitalier.",
+      "verbatim_quote_en": "Public roll-call vote No. 2760 (18 June 2020, 15th legislature) on the sole article of the bill calling for a multi-year programming law for public hospitals and medico-social facilities: Jean-Luc Mélenchon (FI group) voted For a multi-year hospital staffing and funding commitment.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/2760",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 2760 (15e législature)",
+      "archive_url": "https://web.archive.org/web/20250715080657/https://www.assemblee-nationale.fr/dyn/15/scrutins/2760",
+      "statement_date": "2020-06-18",
+      "neutral_proposition": {
+        "fr": "Depuis les années 2000, la réduction continue du nombre de lits d’hospitalisation complète dans les hôpitaux publics français et la contrainte annuelle de l’ONDAM ont accru les tensions sur les services d’urgences et les difficultés de recrutement des personnels soignants.",
+        "en": "Since the 2000s, the sustained reduction in full-time inpatient beds in French public hospitals and annual national health-spending caps (ONDAM) have intensified pressures on emergency departments and healthcare-staff recruitment."
+      }
+    },
+    {
+      "id": "clm-2023-roussel-parl-01",
+      "candidate_id": "roussel",
+      "candidate_name": "Fabien Roussel",
+      "party": "Parti communiste français (PCF)",
+      "party_short": "PCF",
+      "domain": "energy_climate",
+      "source_type": "parliamentary_record",
+      "claim_type": "causal_policy",
+      "verbatim_quote_fr": "Scrutin public n° 1533 (16 mai 2023, 16e législature) sur l’ensemble du projet de loi relatif à l’accélération des procédures liées à la construction de nouvelles installations nucléaires (texte de la commission mixte paritaire) : Fabien Roussel (groupe GDR-NUPES) a voté Pour l’adoption définitive supprimant le plafond légal de 50 % de nucléaire dans le mix électrique.",
+      "verbatim_quote_en": "Public roll-call vote No. 1533 (16 May 2023, 16th legislature) on final passage of the joint committee bill accelerating construction procedures for new nuclear reactors: Fabien Roussel (GDR-NUPES group) voted For final adoption repealing the statutory 50% cap on nuclear electricity.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 1533 (16e législature)",
+      "archive_url": "https://web.archive.org/web/20261020082615/https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
+      "statement_date": "2023-05-16",
+      "neutral_proposition": {
+        "fr": "Maintenir un socle électronucléaire pilotable important en construisant de nouveaux réacteurs en France réduit le coût complet d’équilibre du système électrique à l’horizon 2050 par rapport à un scénario 100 % énergies renouvelables, à condition de maîtriser les coûts de construction et de financement.",
+        "en": "Maintaining a substantial dispatchable nuclear baseload by building new reactors in France lowers total electricity-system balancing costs through 2050 compared with a 100% renewables pathway, provided construction and financing costs are kept under control."
+      }
+    },
+    {
+      "id": "clm-2023-dupont-aignan-parl-01",
+      "candidate_id": "dupont-aignan",
+      "candidate_name": "Nicolas Dupont-Aignan",
+      "party": "Debout la France (DLF)",
+      "party_short": "DLF",
+      "domain": "education",
+      "source_type": "parliamentary_record",
+      "claim_type": "empirical_fact",
+      "verbatim_quote_fr": "Scrutin public n° 830 (12 janvier 2023, 16e législature) sur l’amendement de suppression n° 1 à l’article unique de la proposition de loi visant à instituer dans les écoles et collèges publics le port d’une tenue uniforme : Nicolas Dupont-Aignan (député non inscrit) a voté Pour la suppression de l’article unique (sans mise au point ultérieure), en décalage avec son programme 2027 prônant l’uniforme obligatoire.",
+      "verbatim_quote_en": "Public roll-call vote No. 830 (12 January 2023, 16th legislature) on Deletion Amendment No. 1 to the sole article of the bill instituting mandatory school uniforms in public primary and middle schools: Nicolas Dupont-Aignan (non-attached deputy) voted For deleting the sole article (with no subsequent vote correction recorded), contrasting with his 2027 platform advocating mandatory school uniforms.",
+      "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/830",
+      "source_outlet": "Assemblée nationale — Scrutin public n° 830 (16e législature)",
+      "archive_url": "https://web.archive.org/web/20261213025544/https://www.assemblee-nationale.fr/dyn/16/scrutins/830",
+      "statement_date": "2023-01-12",
+      "neutral_proposition": {
+        "fr": "Aucune étude causale évaluée par les pairs en France ne démontre que l’instauration du port obligatoire de l’uniforme scolaire dans les écoles et collèges publics améliore les résultats scolaires des élèves ou réduit significativement les inégalités sociales mesurées à l’école.",
+        "en": "No peer-reviewed causal study in France demonstrates that mandating school uniforms in public primary and middle schools improves student academic achievement or significantly reduces measured socioeconomic inequality in schools."
+      }
+    }
+  ]
+}

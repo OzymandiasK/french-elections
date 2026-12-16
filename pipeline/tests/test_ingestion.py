@@ -51,6 +51,16 @@ from french_elections.ingestion import (
     tag_pre_manifesto_context,
     verify_quote_against_transcript,
 )
+from french_elections.ingestion.parliament import (
+    build_senat_scrutin_url,
+    parse_assemblee_scrutins_payload,
+    parse_ep_api_v2_votes,
+    parse_ep_rcv_xml,
+    parse_howtheyvote_bulk_csv,
+    parse_howtheyvote_votes,
+    parse_senat_scrutin_html,
+    parse_senat_votes,
+)
 from french_elections.schemas import (
     BilingualText,
     Citation,
@@ -803,6 +813,561 @@ class TestParliamentIngestion:
             )
             is None
         )
+
+    def test_parse_assemblee_scrutins_14e_bundle_and_singular_buckets(self) -> None:
+        """14e Scrutins_XIV bundles wrap scrutins[] and use singular pour/contre keys."""
+        l14_bundle: dict[str, Any] = {
+            "scrutins": {
+                "scrutin": [
+                    {
+                        "uid": "VTANR5L14V30",
+                        "numero": "30",
+                        "legislature": "14",
+                        "dateScrutin": "2012-10-09",
+                        "titre": (
+                            "l'ensemble du projet de loi autorisant la ratification du "
+                            "traité sur la stabilité, la coordination et la gouvernance "
+                            "au sein de l'Union économique et monétaire (1re lecture)."
+                        ),
+                        "ventilationVotes": {
+                            "organe": {
+                                "groupes": {
+                                    "groupe": [
+                                        {
+                                            "organeRef": "PO656006",
+                                            "vote": {
+                                                "decompteNominatif": {
+                                                    "pour": {
+                                                        "votant": {"acteurRef": "PA345619"},
+                                                    }
+                                                }
+                                            },
+                                        },
+                                        {
+                                            "organeRef": "PO645633",
+                                            "vote": {
+                                                "decompteNominatif": {
+                                                    "contre": {
+                                                        "votant": {"acteurRef": "PA1206"},
+                                                    }
+                                                }
+                                            },
+                                        },
+                                    ]
+                                }
+                            }
+                        },
+                    },
+                    {
+                        "uid": "VTANR5L14V1109",
+                        "numero": "1109",
+                        "legislature": "14",
+                        "dateScrutin": "2015-05-05",
+                        "titre": (
+                            "l'ensemble du projet de loi relatif au renseignement "
+                            "(première lecture)"
+                        ),
+                        "ventilationVotes": {
+                            "organe": {
+                                "groupes": {
+                                    "groupe": [
+                                        {
+                                            "organeRef": "PO656006",
+                                            "vote": {
+                                                "decompteNominatif": {
+                                                    "contre": {
+                                                        "votant": {"acteurRef": "PA345619"},
+                                                    }
+                                                }
+                                            },
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                    },
+                ]
+            }
+        }
+        records = parse_assemblee_scrutins_payload(
+            l14_bundle,
+            actor_pa_id="PA345619",
+            candidate_id="philippe",
+            member_name="Édouard Philippe",
+            organe_labels={"PO656006": "UMP"},
+        )
+        assert len(records) == 2
+        assert records[0].vote_id == "an-14-30"
+        assert records[0].position == "for"
+        assert records[0].group_or_party == "UMP"
+        assert records[0].domain == PolicyDomain.EUROPE_FOREIGN
+        assert records[0].source_url == "https://www.assemblee-nationale.fr/dyn/14/scrutins/30"
+
+        assert records[1].vote_id == "an-14-1109"
+        assert records[1].position == "against"
+        assert records[1].group_or_party == "UMP"
+        assert records[1].domain == PolicyDomain.SECURITY_JUSTICE
+
+    def test_parse_assemblee_scrutin_congres_guard_po0_and_voluntary_non_voters(self) -> None:
+        """Congrès VTCGR ballots must not collide with an-16-1, and PO0 coerces to None."""
+        congres_payload = {
+            "scrutin": {
+                "uid": "VTCGR5L16V1",
+                "numero": "1",
+                "legislature": "16",
+                "dateScrutin": "2024-03-04",
+                "titre": (
+                    "le projet de loi constitutionnelle relatif à la liberté de recourir "
+                    "à l'interruption volontaire de grossesse."
+                ),
+                "ventilationVotes": {
+                    "organe": {
+                        "groupes": {
+                            "groupe": [
+                                {
+                                    "organeRef": "PO800520",
+                                    "vote": {
+                                        "decompteNominatif": {
+                                            "pour": {"votant": {"acteurRef": "PA720614"}},
+                                        }
+                                    },
+                                }
+                            ]
+                        }
+                    }
+                },
+            }
+        }
+        assert (
+            parse_assemblee_scrutin_json(
+                congres_payload,
+                actor_pa_id="PA720614",
+                candidate_id="lepen",
+            )
+            is None
+        )
+        congres_rec = parse_assemblee_scrutin_json(
+            congres_payload,
+            actor_pa_id="PA720614",
+            candidate_id="lepen",
+            organe_labels={"PO800520": "RN"},
+            include_congres=True,
+        )
+        assert congres_rec is not None
+        assert congres_rec.vote_id == "congres-16-1"
+        assert congres_rec.position == "for"
+        assert congres_rec.group_or_party == "RN"
+
+        po0_payload = {
+            "scrutin": {
+                "uid": "VTANR5L17V501",
+                "numero": "501",
+                "legislature": "17",
+                "dateScrutin": "2024-12-02",
+                "titre": "Amendement sur les maladies affectant les cultures végétales",
+                "ventilationVotes": {
+                    "organe": {
+                        "groupes": {
+                            "groupe": [
+                                {
+                                    "organeRef": "PO0",
+                                    "vote": {
+                                        "decompteNominatif": {
+                                            "contres": {"votant": {"acteurRef": "PA722190"}},
+                                            "nonVotantsVolontaires": {
+                                                "votant": {"acteurRef": "PA720614"}
+                                            },
+                                        }
+                                    },
+                                }
+                            ]
+                        }
+                    }
+                },
+            }
+        }
+        attal_rec = parse_assemblee_scrutin_json(
+            po0_payload,
+            actor_pa_id="PA722190",
+            candidate_id="attal",
+            member_name="Gabriel Attal",
+        )
+        assert attal_rec is not None
+        assert attal_rec.position == "against"
+        assert attal_rec.group_or_party is None
+
+        non_voter_rec = parse_assemblee_scrutin_json(
+            po0_payload,
+            actor_pa_id="PA720614",
+            candidate_id="lepen",
+        )
+        assert non_voter_rec is not None
+        assert non_voter_rec.position == "non_voting"
+
+    def test_infer_policy_domain_an_live_title_regressions(self) -> None:
+        assert (
+            infer_policy_domain(
+                "l'ensemble de la proposition de loi visant à reconnaître une présomption "
+                "de légitime défense pour les forces de l'ordre"
+            )
+            == PolicyDomain.SECURITY_JUSTICE
+        )
+        assert (
+            infer_policy_domain("l'ensemble du projet de loi relatif au renseignement")
+            == PolicyDomain.SECURITY_JUSTICE
+        )
+        assert (
+            infer_policy_domain(
+                "l'ensemble de la proposition de loi relative au droit à l'aide à mourir"
+            )
+            == PolicyDomain.HEALTH
+        )
+        assert (
+            infer_policy_domain(
+                "l'ensemble de la proposition de loi relative à la lutte contre "
+                "l'antisémitisme dans l'enseignement supérieur"
+            )
+            == PolicyDomain.EDUCATION
+        )
+        assert (
+            infer_policy_domain(
+                "l'ensemble du projet de loi spéciale prévue par l'article 45 de la loi "
+                "organique relative aux lois de finances"
+            )
+            == PolicyDomain.BUDGET_DEBT
+        )
+
+    def test_build_senat_scrutin_url_and_fallback_format(self) -> None:
+        assert (
+            build_senat_scrutin_url("2023-2024", "109")
+            == "https://www.senat.fr/scrutin-public/2023/scr2023-109.html"
+        )
+        assert (
+            build_senat_scrutin_url("2026-2027", "260")
+            == "https://www.senat.fr/scrutin-public/2026/scr2026-260.html"
+        )
+        parsed = parse_senat_votes(
+            {
+                "scrutins": [
+                    {
+                        "numero": "112",
+                        "session": "2023-2024",
+                        "date_scrutin": "2024-03-14",
+                        "intitule": "Budget rectificatif finances publiques",
+                        "vote": "Pour",
+                        "senateur": "Bruno Retailleau",
+                    }
+                ]
+            },
+            candidate_id="retailleau",
+        )
+        assert len(parsed) == 1
+        assert parsed[0].source_url == "https://www.senat.fr/scrutin-public/2023/scr2023-112.html"
+
+    @respx.mock
+    def test_parse_and_fetch_senat_scrutin_html_filters_ministerial_leave(self) -> None:
+        senat_html = """<!DOCTYPE html>
+<html lang="fr">
+<body><main>
+  <header class="page-header">
+    <h1 class="page-title">Scrutin n&deg;109 - s&eacute;ance du 19 d&eacute;cembre 2023</h1>
+    <p class="page-lead">
+      sur l'ensemble du texte &eacute;labor&eacute; par la commission mixte paritaire
+      sur le projet de loi pour contr&ocirc;ler l'immigration, am&eacute;liorer l'int&eacute;gration
+    </p>
+  </header>
+  <section class="section">
+    <h2>Analyse par groupes politiques</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <h3>Groupe Les R&eacute;publicains&nbsp;: 132</h3>
+        <div><p>Pour : M. Bruno Retailleau.</p></div>
+      </div>
+      <div class="accordion-item">
+        <h3>Groupe Socialiste, &Eacute;cologiste et R&eacute;publicain&nbsp;: 64</h3>
+        <div><p>Contre : M. Patrick Kanner.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Analyse d&eacute;taill&eacute;e</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <h3><button>Ont vot&eacute; pour</button></h3>
+        <ul>
+          <li><a href="/senateur/retailleau_bruno04033b.html">
+            <span>Bruno Retailleau</span></a></li>
+        </ul>
+      </div>
+      <div class="accordion-item">
+        <h3><button>Ont vot&eacute; contre</button></h3>
+        <ul>
+          <li><a href="/senateur/kanner_patrick14155r.html">
+            <span>Patrick Kanner</span></a></li>
+        </ul>
+      </div>
+      <div class="accordion-item">
+        <h3><button>Abstentions</button></h3>
+        <ul>
+          <li><a href="/senateur/carrere_maryse17065v.html">
+            <span>Maryse Carr&egrave;re</span></a></li>
+        </ul>
+      </div>
+      <div class="accordion-item">
+        <h3><button>N'ont pas pris part au vote</button></h3>
+        <ul>
+          <li><a href="/senateur/larcher_gerard86034e.html">
+            <span>G&eacute;rard Larcher</span></a></li>
+        </ul>
+        <p>
+          Ne peut prendre part au vote en application de l'article L.O.153
+          du code &eacute;lectoral - membre du Gouvernement&nbsp;:
+        </p>
+        <ul>
+          <li><a href="/senateur/ministre_exemple00001a.html">
+            <span>Exemple Ministre</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main></body></html>"""
+
+        rec_for = parse_senat_scrutin_html(
+            senat_html,
+            senator_slug="retailleau_bruno04033b",
+            candidate_id="retailleau",
+        )
+        assert rec_for is not None
+        assert rec_for.vote_id == "senat-2023-2024-109"
+        assert rec_for.vote_date == date(2023, 12, 19)
+        assert rec_for.position == "for"
+        assert rec_for.domain == PolicyDomain.IMMIGRATION
+        assert rec_for.group_or_party == "Groupe Les Républicains"
+        assert rec_for.source_url == "https://www.senat.fr/scrutin-public/2023/scr2023-109.html"
+
+        rec_against = parse_senat_scrutin_html(
+            senat_html, senator_slug="kanner_patrick14155r", candidate_id="kanner"
+        )
+        assert rec_against is not None
+        assert rec_against.position == "against"
+        assert rec_against.group_or_party == "Groupe Socialiste, Écologiste et Républicain"
+
+        rec_abstain = parse_senat_scrutin_html(
+            senat_html, senator_slug="carrere_maryse17065v", candidate_id="carrere"
+        )
+        assert rec_abstain is not None
+        assert rec_abstain.position == "abstain"
+
+        rec_nv = parse_senat_scrutin_html(
+            senat_html, senator_slug="larcher_gerard86034e", candidate_id="larcher"
+        )
+        assert rec_nv is not None
+        assert rec_nv.position == "non_voting"
+
+        # Ministerial leave (L.O.153) excluded by default, opt-in when flag is False
+        assert (
+            parse_senat_scrutin_html(
+                senat_html, senator_slug="ministre_exemple00001a", candidate_id="ministre"
+            )
+            is None
+        )
+        rec_minister = parse_senat_scrutin_html(
+            senat_html,
+            senator_slug="ministre_exemple00001a",
+            candidate_id="ministre",
+            exclude_constitutional_incompatibility=False,
+        )
+        assert rec_minister is not None
+        assert rec_minister.position == "non_voting"
+        assert (
+            parse_senat_scrutin_html(
+                senat_html, senator_slug="inexistant_00000x", candidate_id="none"
+            )
+            is None
+        )
+
+        # Client fetch_senat_scrutin_html offline via respx
+        respx.get("https://www.senat.fr/scrutin-public/2023/scr2023-109.html").mock(
+            return_value=httpx.Response(200, text=senat_html)
+        )
+        with ParliamentaryVoteClient() as client:
+            fetched = client.fetch_senat_scrutin_html(
+                "2023-2024",
+                109,
+                senator_slug="retailleau_bruno04033b",
+                candidate_id="retailleau",
+            )
+        assert fetched is not None
+        assert fetched.vote_id == "senat-2023-2024-109"
+        assert fetched.position == "for"
+
+    def test_parse_howtheyvote_votes_handles_live_dict_lists_and_ep9_inference(self) -> None:
+        live_payload: dict[str, Any] = {
+            "results": [
+                {
+                    "id": "201618",
+                    "timestamp": "2026-12-16T12:14:17",
+                    "display_title": "Dock dues scheme in the French outermost regions",
+                    "description": "Proposition de la Commission au Conseil",
+                    "reference": "A10-0325/2026",
+                    "geo_areas": [{"code": "FRA", "label": "France"}],
+                    "oeil_subjects": [{"code": "2.70.02", "label": "Indirect taxation, VAT"}],
+                    "topics": [{"code": "taxation", "label": "Taxation"}],
+                    "position": "DID_NOT_VOTE",
+                },
+                {
+                    "id": "164499",
+                    "timestamp": "2024-02-27T12:28:30",
+                    "display_title": "Nature restoration",
+                    "description": "Accord provisoire - Am 137",
+                    "reference": "A9-0220/2023",
+                    "geo_areas": [{"code": "EUR", "label": "European Union"}],
+                    "topics": [
+                        {"code": "climate-and-environment", "label": "Climate and environment"}
+                    ],
+                    "position": "FOR",
+                },
+            ]
+        }
+        records = parse_howtheyvote_votes(
+            live_payload,
+            candidate_id="glucksmann",
+            member_name="Raphaël Glucksmann",
+        )
+        assert len(records) == 2
+        assert records[0].vote_id == "ep-htv-201618"
+        assert records[0].legislature_or_term == "EP10"
+        assert records[0].position == "absent"
+        assert records[0].domain == PolicyDomain.ECONOMY_TAX
+
+        assert records[1].vote_id == "ep-htv-164499"
+        assert records[1].legislature_or_term == "EP9"
+        assert records[1].position == "for"
+        assert records[1].domain == PolicyDomain.ENERGY_CLIMATE
+
+    def test_parse_howtheyvote_bulk_csv_extracts_target_mep(self) -> None:
+        votes_csv = (
+            "id,timestamp,display_title,reference,description,is_main,procedure_title\n"
+            "164499,2024-02-27 12:28:30,Nature restoration,A9-0220/2023,"
+            "Accord provisoire - Am 137,True,Nature restoration climate\n"
+            "181587,2025-11-25 12:29:35,European Defence Industry Programme (EDIP),"
+            "A10-0084/2025,Accord provisoire - Am 2,True,European Defence Industry\n"
+        )
+        member_votes_csv = (
+            "vote_id,member_id,position,group_code,group_short_label\n"
+            "164499,131580,AGAINST,ID,ID\n"
+            "164499,197694,FOR,SD,S&D\n"
+            "181587,131580,AGAINST,PFE,PfE\n"
+            "181587,197694,FOR,SD,S&D\n"
+        )
+        records = parse_howtheyvote_bulk_csv(
+            votes_csv,
+            member_votes_csv,
+            mep_id=197694,
+            candidate_id="glucksmann",
+            member_name="Raphaël Glucksmann",
+            main_only=True,
+        )
+        assert len(records) == 2
+        assert [r.vote_id for r in records] == ["ep-htv-164499", "ep-htv-181587"]
+        assert [r.legislature_or_term for r in records] == ["EP9", "EP10"]
+        assert all(r.group_or_party == "S&D" for r in records)
+        assert records[0].domain == PolicyDomain.ENERGY_CLIMATE
+        assert records[1].domain == PolicyDomain.EUROPE_FOREIGN
+
+    @respx.mock
+    def test_ep_api_v2_meeting_decisions_and_ep8_rcv_xml_disambiguation(self) -> None:
+        decisions_payload: dict[str, Any] = {
+            "data": [
+                {
+                    "id": "eli/dl/event/MTG-PL-2025-03-12-DEC-172284",
+                    "activity_date": "2025-03-12",
+                    "activity_id": "MTG-PL-2025-03-12-DEC-172284",
+                    "activity_label": {"fr": "§ 35"},
+                    "decision_method": "def/ep-decision-methods/VOTE_HAND",
+                },
+                {
+                    "id": "eli/dl/event/MTG-PL-2025-03-12-DEC-172648",
+                    "activity_date": "2025-03-12",
+                    "activity_id": "MTG-PL-2025-03-12-DEC-172648",
+                    "activity_label": {"fr": "RC-B10-0156/2025 - Am 29"},
+                    "headingLabel": {"fr": "Défense européenne et soutien à l'Ukraine"},
+                    "decision_method": "def/ep-decision-methods/VOTE_ELECTRONIC_ROLLCALL",
+                    "had_voter_favor": ["person/197694", "person/257117"],
+                    "had_voter_against": ["person/131580"],
+                    "had_voter_abstention": ["person/257133"],
+                },
+            ]
+        }
+        direct = parse_ep_api_v2_votes(
+            decisions_payload,
+            candidate_id="glucksmann",
+            member_name="Raphaël Glucksmann",
+            mep_id=197694,
+        )
+        assert len(direct) == 1
+        assert direct[0].vote_id == "ep-v2-MTG-PL-2025-03-12-DEC-172648"
+        assert direct[0].position == "for"
+        assert direct[0].domain == PolicyDomain.EUROPE_FOREIGN
+
+        respx.get(f"{EP_API_V2_BASE_URL}/meetings/MTG-PL-2025-03-12/decisions").mock(
+            return_value=httpx.Response(200, json=decisions_payload)
+        )
+        with ParliamentaryVoteClient() as client:
+            via_client = client.fetch_ep_api_v2_meeting_decisions(
+                "MTG-PL-2025-03-12",
+                mep_id=197694,
+                candidate_id="glucksmann",
+                member_name="Raphaël Glucksmann",
+            )
+        assert len(via_client) == 1
+        assert via_client[0].position == "for"
+
+        ep8_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<PV.RollCallVoteResults Sitting.Date="2017-02-15" EP.Reference="PV-8-2017-02-15-RCV">'
+            '<RollCallVote.Result Identifier="77143" Date="2017-02-15 12:14:57">'
+            "<RollCallVote.Description.Text>"
+            "A8-0009/2017 - Approbation CETA UE-Canada"
+            "</RollCallVote.Description.Text>"
+            "<Result.For>"
+            '<Result.PoliticalGroup.List Identifier="PPE">'
+            '<PoliticalGroup.Member.Name MepId="4501">Alliot-Marie</PoliticalGroup.Member.Name>'
+            "</Result.PoliticalGroup.List></Result.For>"
+            "<Result.Against>"
+            '<Result.PoliticalGroup.List Identifier="ENF">'
+            '<PoliticalGroup.Member.Name MepId="5332">Le Pen Marine</PoliticalGroup.Member.Name>'
+            "</Result.PoliticalGroup.List>"
+            '<Result.PoliticalGroup.List Identifier="GUE/NGL">'
+            '<PoliticalGroup.Member.Name MepId="5916">Mélenchon</PoliticalGroup.Member.Name>'
+            "</Result.PoliticalGroup.List>"
+            '<Result.PoliticalGroup.List Identifier="NI">'
+            '<PoliticalGroup.Member.Name MepId="1529">Le Pen Jean-Marie'
+            "</PoliticalGroup.Member.Name>"
+            "</Result.PoliticalGroup.List></Result.Against>"
+            "</RollCallVote.Result></PV.RollCallVoteResults>"
+        )
+        mlp_recs = parse_ep_rcv_xml(
+            ep8_xml,
+            candidate_id="lepen",
+            member_name="Marine Le Pen",
+            mep_xml_id="5332",
+        )
+        assert len(mlp_recs) == 1
+        assert mlp_recs[0].vote_id == "ep-ep8-77143"
+        assert mlp_recs[0].position == "against"
+        assert mlp_recs[0].group_or_party == "ENF"
+        assert mlp_recs[0].source_url.endswith("PV-8-2017-02-15-RCV-FNL_fr.xhtml")
+
+        jlm_recs = parse_ep_rcv_xml(
+            ep8_xml,
+            candidate_id="melenchon",
+            member_name="Jean-Luc Mélenchon",
+            mep_xml_id="5916",
+        )
+        assert len(jlm_recs) == 1
+        assert jlm_recs[0].position == "against"
+        assert jlm_recs[0].group_or_party == "GUE/NGL"
 
 
 # ===========================================================================

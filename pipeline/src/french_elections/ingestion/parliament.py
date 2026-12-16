@@ -13,12 +13,16 @@ with structured discrepancy citations.
 
 from __future__ import annotations
 
+import csv
+import io
 import math
 import re
 import unicodedata
+import xml.etree.ElementTree as ET
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
+from html import unescape
 from typing import Any, Final, Literal
 
 import httpx
@@ -42,9 +46,25 @@ NOSPARLEMENTAIRES_DATASET_URL: Final[str] = (
 )
 SENAT_BASE_URL: Final[str] = "https://data.senat.fr"
 SENAT_API_BASE_URL: Final[str] = "https://www.senat.fr/api-senat"
+SENAT_WEB_BASE_URL: Final[str] = "https://www.senat.fr"
 HOWTHEYVOTE_BASE_URL: Final[str] = "https://howtheyvote.eu/api"
 EP_API_V2_BASE_URL: Final[str] = "https://data.europarl.europa.eu/api/v2"
 DEFAULT_HTTP_TIMEOUT_SEC: Final[float] = 15.0
+
+_FRENCH_MONTHS: Final[dict[str, int]] = {
+    "janvier": 1,
+    "fevrier": 2,
+    "mars": 3,
+    "avril": 4,
+    "mai": 5,
+    "juin": 6,
+    "juillet": 7,
+    "aout": 8,
+    "septembre": 9,
+    "octobre": 10,
+    "novembre": 11,
+    "decembre": 12,
+}
 
 # Word-boundary regex patterns used as fallback when upstream parliamentary feeds
 # omit an explicit PolicyDomain. Short acronyms/tokens require full word boundaries
@@ -56,7 +76,7 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
         for pattern in (
             r"\bplf\b",
             r"\bplfr\b",
-            r"\bloi de finances\b",
+            r"\blois? de finances\b",
             r"\bbudget\w*",
             r"\bdette\w*",
             r"\bdeficit\w*",
@@ -122,6 +142,9 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
             r"\bnationalite\w*",
             r"\btitres? de sejour\b",
             r"\basylum\b",
+            r"\bdroit du sol\b",
+            r"\bretention administrative\b",
+            r"\baccords? franco-algeriens?\b",
         )
     ),
     PolicyDomain.SECURITY_JUSTICE: tuple(
@@ -140,6 +163,12 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
             r"\bdelinquance\b",
             r"\barmes?\b",
             r"\bsecurity\b",
+            r"\bjuridiction\w*",
+            r"\bcriminel\w*",
+            r"\brecidive\b",
+            r"\brenseignement\b",
+            r"\bforces de l[' ]ordre\b",
+            r"\bsurete\b",
         )
     ),
     PolicyDomain.EDUCATION: tuple(
@@ -155,6 +184,9 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
             r"\brecherche\b",
             r"\bformation professionnelle\b",
             r"\bscolaire\w*",
+            r"\benseignement\w*",
+            r"\betudiant\w*",
+            r"\beleves?\b",
         )
     ),
     PolicyDomain.HEALTH: tuple(
@@ -171,6 +203,10 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
             r"\bsoins?\b",
             r"\behpad\b",
             r"\bhealth\b",
+            r"\baide a mourir\b",
+            r"\bsoins? palliatifs?\b",
+            r"\bmaladies?\b",
+            r"\bdeserts? medicaux?\b",
         )
     ),
     PolicyDomain.EUROPE_FOREIGN: tuple(
@@ -179,7 +215,7 @@ _DOMAIN_PATTERNS: Final[dict[PolicyDomain, tuple[re.Pattern[str], ...]]] = {
             r"\beurope\w*",
             r"\bunion europeenne\b",
             r"\bukraine\b",
-            r"\bdefense\b",
+            r"(?<!legitime\s)\bdefen[cs]e\b",
             r"\botan\b",
             r"\bdiplomatie\w*",
             r"\baffaires etrangeres\b",
@@ -551,12 +587,18 @@ def parse_assemblee_scrutin_json(
     candidate_id: str,
     member_name: str = "",
     domain_override: PolicyDomain | str | None = None,
+    organe_labels: Mapping[str, str] | None = None,
+    include_congres: bool = False,
 ) -> VoteRecord | None:
-    """Parse an official Assemblée nationale 17e législature ``Scrutins.json.zip`` record.
+    """Parse an official Assemblée nationale ``Scrutins*.json.zip`` record (14e–17e législatures).
 
     Extracts the roll-call vote of a specific deputy identified by their official
-    ``acteurRef`` (e.g. ``"PA720614"``) across ``pours``, ``contres``, ``abstentions``,
-    and ``nonVotants`` buckets.
+    ``acteurRef`` (e.g. ``"PA720614"``) across plural (15e–17e: ``pours``, ``contres``,
+    ``abstentions``), singular (14e & Congrès: ``pour``, ``contre``, ``abstention``),
+    ``nonVotants``, and ``nonVotantsVolontaires`` buckets. Coerces the ``"PO0"``
+    unclassified group sentinel to ``None``, optionally maps ``organeRef`` via
+    ``organe_labels``, and guards against Congrès de Versailles (``VTCGR...``) ID
+    collisions with regular Assemblée nationale scrutins.
 
     Args:
         payload: Deserialized JSON object from an official AN scrutin file
@@ -565,6 +607,10 @@ def parse_assemblee_scrutin_json(
         candidate_id: Canonical candidate slug.
         member_name: Human-readable deputy name for attribution.
         domain_override: Optional forced ``PolicyDomain``.
+        organe_labels: Optional mapping from ``organeRef`` IDs (e.g. ``"PO845401"``)
+            to human-readable group acronyms (e.g. ``"RN"``).
+        include_congres: If ``False`` (default), skips Congrès de Versailles ballots
+            (``VTCGR...``) so they never collide with regular ``an-{leg}-{num}`` IDs.
 
     Returns:
         Normalized ``VoteRecord`` if ``actor_pa_id`` appears in the scrutin, else ``None``.
@@ -576,6 +622,11 @@ def parse_assemblee_scrutin_json(
     target_pa = actor_pa_id.strip()
     if not target_pa:
         raise ValueError("actor_pa_id must be non-empty")
+
+    uid = str(scrutin.get("uid") or "").strip()
+    is_congres = uid.upper().startswith("VTCGR")
+    if is_congres and not include_congres:
+        return None
 
     ventilation = scrutin.get("ventilationVotes")
     if not isinstance(ventilation, Mapping):
@@ -589,9 +640,13 @@ def parse_assemblee_scrutin_json(
 
     bucket_to_position: tuple[tuple[str, VotePosition], ...] = (
         ("pours", "for"),
+        ("pour", "for"),
         ("contres", "against"),
+        ("contre", "against"),
         ("abstentions", "abstain"),
+        ("abstention", "abstain"),
         ("nonVotants", "non_voting"),
+        ("nonVotantsVolontaires", "non_voting"),
     )
 
     matched_position: VotePosition | None = None
@@ -617,7 +672,13 @@ def parse_assemblee_scrutin_json(
                     and str(votant.get("acteurRef", "")).strip() == target_pa
                 ):
                     matched_position = position
-                    matched_group = str(groupe.get("organeRef") or "").strip() or None
+                    raw_ref = str(groupe.get("organeRef") or "").strip()
+                    if not raw_ref or raw_ref == "PO0":
+                        matched_group = None
+                    elif organe_labels is not None:
+                        matched_group = organe_labels.get(raw_ref, raw_ref)
+                    else:
+                        matched_group = raw_ref
                     break
             if matched_position is not None:
                 break
@@ -628,16 +689,21 @@ def parse_assemblee_scrutin_json(
         return None
 
     legislature = str(scrutin.get("legislature") or "17").strip()
-    numero = str(scrutin.get("numero") or scrutin.get("uid") or "").strip()
+    numero = str(scrutin.get("numero") or uid or "").strip()
     raw_date = scrutin.get("dateScrutin")
     title = str(scrutin.get("titre") or "").strip()
     if not numero or not raw_date or not title:
         return None
 
-    vote_id = f"an-{legislature}-{numero}" if not numero.startswith("an-") else numero
-    source_url = (
-        f"https://www.assemblee-nationale.fr/dyn/{legislature}/scrutins/{numero}"
-    )
+    if is_congres:
+        vote_id = f"congres-{legislature}-{numero}"
+        source_url = (
+            f"https://www.assemblee-nationale.fr/dyn/{legislature}/congres/scrutins/{numero}"
+        )
+    else:
+        vote_id = f"an-{legislature}-{numero}" if not numero.startswith("an-") else numero
+        source_url = f"https://www.assemblee-nationale.fr/dyn/{legislature}/scrutins/{numero}"
+
     domain = infer_policy_domain(title, explicit_domain=domain_override)
 
     return VoteRecord(
@@ -653,6 +719,45 @@ def parse_assemblee_scrutin_json(
         source_url=source_url,
         group_or_party=matched_group,
     )
+
+
+def parse_assemblee_scrutins_payload(
+    payload: Mapping[str, Any] | Sequence[Mapping[str, Any]],
+    *,
+    actor_pa_id: str,
+    candidate_id: str,
+    member_name: str = "",
+    domain_override: PolicyDomain | str | None = None,
+    organe_labels: Mapping[str, str] | None = None,
+    include_congres: bool = False,
+) -> list[VoteRecord]:
+    """Parse single-scrutin or multi-scrutin (e.g. 14e ``Scrutins_XIV.json``) AN payloads."""
+    items: list[Mapping[str, Any]]
+    if isinstance(payload, Mapping):
+        scrutins_wrap = payload.get("scrutins")
+        if isinstance(scrutins_wrap, Mapping):
+            items = [s for s in _as_list(scrutins_wrap.get("scrutin")) if isinstance(s, Mapping)]
+        elif isinstance(scrutins_wrap, Sequence) and not isinstance(scrutins_wrap, (str, bytes)):
+            items = [s for s in scrutins_wrap if isinstance(s, Mapping)]
+        else:
+            items = [payload]
+    else:
+        items = [s for s in payload if isinstance(s, Mapping)]
+
+    records: list[VoteRecord] = []
+    for item in items:
+        rec = parse_assemblee_scrutin_json(
+            item,
+            actor_pa_id=actor_pa_id,
+            candidate_id=candidate_id,
+            member_name=member_name,
+            domain_override=domain_override,
+            organe_labels=organe_labels,
+            include_congres=include_congres,
+        )
+        if rec is not None:
+            records.append(rec)
+    return records
 
 
 def parse_datan_votes(
@@ -839,6 +944,28 @@ def parse_nosdeputes_votes(
     return records
 
 
+def build_senat_scrutin_url(session: str, numero: str) -> str:
+    """Build the live official ``senat.fr`` scrutin-public HTML URL.
+
+    Official Sénat URLs use the 4-digit session start year in both directory and
+    filename: ``https://www.senat.fr/scrutin-public/2023/scr2023-109.html``.
+    """
+    clean_session = session.strip()
+    start_year = clean_session.split("-", 1)[0]
+    clean_num = numero.strip()
+    if clean_num.startswith("senat-"):
+        clean_num = clean_num.rsplit("-", 1)[-1]
+    if clean_num.startswith("scr"):
+        clean_num = clean_num[3:]
+    if start_year and clean_num.startswith(f"{start_year}-"):
+        scr_stem = clean_num
+    elif start_year.isdigit() and len(start_year) == 4:
+        scr_stem = f"{start_year}-{clean_num}"
+    else:
+        scr_stem = clean_num
+    return f"{SENAT_WEB_BASE_URL}/scrutin-public/{start_year}/scr{scr_stem}.html"
+
+
 def parse_senat_votes(
     payload: Mapping[str, Any] | Sequence[Mapping[str, Any]],
     *,
@@ -850,7 +977,7 @@ def parse_senat_votes(
     """Parse French Sénat open data JSON vote payloads into ``VoteRecord`` objects.
 
     Args:
-        payload: Deserialized JSON payload from ``data.senat.fr``.
+        payload: Deserialized JSON payload from ``data.senat.fr`` or civic mirrors.
         candidate_id: Canonical candidate slug.
         member_name: Fallback senator name.
         default_session: Fallback parliamentary session label.
@@ -880,7 +1007,7 @@ def parse_senat_votes(
         source_url = str(
             raw.get("url_scrutin")
             or raw.get("url")
-            or f"https://www.senat.fr/scrutin-public/{session}/scr{numero}.html"
+            or build_senat_scrutin_url(session, numero)
         ).strip()
         senator = str(
             raw.get("senateur") or raw.get("nom") or member_name or candidate_id
@@ -916,6 +1043,223 @@ def parse_senat_votes(
     return records
 
 
+def _parse_french_senat_date(text: str) -> date:
+    """Parse a French Sénat séance date (e.g. ``'séance du 19 décembre 2023'``)."""
+    folded = _strip_accents_lower(text)
+    match = re.search(r"seance du\s+(\d{1,2})(?:er)?\s+([a-z]+)\s+(\d{4})", folded)
+    if not match:
+        raise ValueError(f"Could not extract French séance date from: {text!r}")
+    day = int(match.group(1))
+    month_name = match.group(2)
+    year = int(match.group(3))
+    month = _FRENCH_MONTHS.get(month_name)
+    if month is None:
+        raise ValueError(f"Unrecognized French month name: {month_name!r}")
+    return date(year, month, day)
+
+
+def _senat_session_for_date(vote_date: date) -> str:
+    """Return the French Sénat ordinary session label (Oct–Sept), e.g. ``'2023-2024'``."""
+    start_year = vote_date.year if vote_date.month >= 10 else vote_date.year - 1
+    return f"{start_year}-{start_year + 1}"
+
+
+def parse_senat_scrutin_html(
+    html: str,
+    *,
+    senator_slug: str,
+    candidate_id: str,
+    member_name: str = "",
+    source_url: str = "",
+    domain_override: PolicyDomain | str | None = None,
+    bill_polarity: float = 1.0,
+    exclude_constitutional_incompatibility: bool = True,
+) -> VoteRecord | None:
+    """Parse an official ``www.senat.fr/scrutin-public/{year}/scr{year}-{n}.html`` page.
+
+    Matches a specific senator deterministically via their canonical profile link
+    ``/senateur/{senator_slug}.html`` inside the ``Analyse détaillée`` accordion
+    buckets (``Ont voté pour``, ``Ont voté contre``, ``Abstentions``, and
+    ``N'ont pas pris part au vote``).
+
+    Args:
+        html: Raw HTML body from an official ``senat.fr`` scrutin-public page.
+        senator_slug: Official Sénat profile slug (e.g. ``"retailleau_bruno04033b"``).
+        candidate_id: Canonical candidate slug.
+        member_name: Optional fallback senator display name.
+        source_url: Optional explicit canonical scrutin URL (auto-built if omitted).
+        domain_override: Optional forced ``PolicyDomain``.
+        bill_polarity: Orientation of a ``"for"`` vote relative to the linked stance.
+        exclude_constitutional_incompatibility: When ``True`` (default), returns
+            ``None`` if the senator is listed under a constitutional-incompatibility
+            sub-heading (e.g. cabinet minister under L.O.153 or MEP under L.O.297).
+
+    Returns:
+        Normalized ``VoteRecord`` if the senator appears in the scrutin, else ``None``.
+    """
+    target_slug = senator_slug.strip().removesuffix(".html").rsplit("/", 1)[-1]
+    if not target_slug:
+        raise ValueError("senator_slug must be non-empty")
+
+    m_h1 = re.search(r'<h1[^>]*class="[^"]*page-title[^"]*"[^>]*>(.*?)</h1>', html, re.S | re.I)
+    if not m_h1:
+        m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
+    if not m_h1:
+        return None
+    h1_text = " ".join(re.sub(r"<[^>]+>", " ", unescape(m_h1.group(1))).split())
+    m_num = re.search(r"scrutin\s+n[°o]\s*(\d+)", _strip_accents_lower(h1_text))
+    if not m_num:
+        return None
+    numero = m_num.group(1)
+    vote_date = _parse_french_senat_date(h1_text)
+    session = _senat_session_for_date(vote_date)
+
+    m_lead = re.search(r'<p[^>]*class="[^"]*page-lead[^"]*"[^>]*>(.*?)</p>', html, re.S | re.I)
+    if not m_lead:
+        return None
+    bill_title = " ".join(re.sub(r"<[^>]+>", " ", unescape(m_lead.group(1))).split())
+    if not bill_title:
+        return None
+
+    m_det = re.search(r"Analyse d[^<]*</h2>(.*?)</section>", html, re.S | re.I)
+    if not m_det:
+        return None
+
+    bucket_to_position: tuple[tuple[str, VotePosition], ...] = (
+        ("ont vote pour", "for"),
+        ("ont vote contre", "against"),
+        ("abstentions", "abstain"),
+        ("n'ont pas pris part au vote", "non_voting"),
+    )
+    needle = f"/senateur/{target_slug}.html"
+    matched_position: VotePosition | None = None
+    parsed_name = ""
+
+    for item in re.split(r'<div[^>]*class="[^"]*accordion-item[^"]*"[^>]*>', m_det.group(1))[1:]:
+        idx = item.find(needle)
+        if idx == -1:
+            continue
+        m_hdr = re.search(r"<h3[^>]*>(.*?)</h3>", item, re.S | re.I)
+        if not m_hdr:
+            continue
+        hdr_folded = _strip_accents_lower(re.sub(r"<[^>]+>", " ", unescape(m_hdr.group(1))))
+        for key, pos in bucket_to_position:
+            if key in hdr_folded:
+                matched_position = pos
+                break
+        if matched_position is None:
+            continue
+
+        if exclude_constitutional_incompatibility and matched_position == "non_voting":
+            prior_paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", item[:idx], re.S | re.I)
+            if prior_paragraphs:
+                last_p = _strip_accents_lower(
+                    re.sub(r"<[^>]+>", " ", unescape(prior_paragraphs[-1]))
+                )
+                if "ne peut prendre part au vote" in last_p or "membre du gouvernement" in last_p:
+                    return None
+
+        m_span = re.search(
+            rf'href="{re.escape(needle)}"[^>]*>.*?<span[^>]*>(.*?)</span>',
+            item,
+            re.S | re.I,
+        )
+        if m_span:
+            parsed_name = " ".join(unescape(m_span.group(1)).split())
+        break
+
+    if matched_position is None:
+        return None
+
+    resolved_name = parsed_name or member_name.strip() or target_slug
+    group_name: str | None = None
+    m_grp = re.search(r"Analyse par groupes politiques(.*?)Analyse d", html, re.S | re.I)
+    if m_grp:
+        folded_name = _strip_accents_lower(resolved_name)
+        last_token = folded_name.split()[-1] if folded_name else ""
+        for gitem in re.split(
+            r'<div[^>]*class="[^"]*accordion-item[^"]*"[^>]*>', m_grp.group(1)
+        )[1:]:
+            unesc = unescape(gitem)
+            folded_item = _strip_accents_lower(re.sub(r"<[^>]+>", " ", unesc))
+            if (folded_name and folded_name in folded_item) or (
+                last_token and re.search(rf"\b{re.escape(last_token)}\b", folded_item)
+            ):
+                m_gh = re.search(r"<h3[^>]*>(.*?)</h3>", unesc, re.S | re.I)
+                if m_gh:
+                    gh = " ".join(re.sub(r"<[^>]+>", " ", m_gh.group(1)).split())
+                    group_name = gh.split(":", 1)[0].strip() or None
+                break
+
+    resolved_url = source_url.strip() or build_senat_scrutin_url(session, numero)
+    domain = infer_policy_domain(bill_title, explicit_domain=domain_override)
+
+    return VoteRecord(
+        vote_id=f"senat-{session}-{numero}",
+        chamber="senat",
+        legislature_or_term=session,
+        vote_date=vote_date,
+        bill_title=bill_title,
+        domain=domain,
+        candidate_id=candidate_id,
+        member_name=resolved_name,
+        position=matched_position,
+        source_url=resolved_url,
+        bill_polarity=bill_polarity,
+        group_or_party=group_name,
+    )
+
+
+def _extract_label_strings(raw_items: Any) -> list[str]:
+    """Extract strings from HowTheyVote scalar or dict lists (geo_areas, topics, subjects)."""
+    if not raw_items:
+        return []
+    if isinstance(raw_items, str):
+        return [raw_items.strip()] if raw_items.strip() else []
+    if not isinstance(raw_items, Sequence):
+        return []
+    labels: list[str] = []
+    for item in raw_items:
+        if isinstance(item, str) and item.strip():
+            labels.append(item.strip())
+        elif isinstance(item, Mapping):
+            val = item.get("label") or item.get("short_label") or item.get("code")
+            if isinstance(val, str) and val.strip():
+                labels.append(val.strip())
+    return labels
+
+
+def _infer_ep_term(
+    explicit_term: Any,
+    *,
+    reference: str = "",
+    vote_date: date | None = None,
+    default_term: str = "EP10",
+) -> str:
+    """Resolve EP term label from explicit field, document reference, or vote date."""
+    if explicit_term and str(explicit_term).strip():
+        return str(explicit_term).strip()
+    ref_upper = reference.strip().upper()
+    for prefixes, term_label in (
+        (("A10-", "B10-", "C10-", "RC-B10-"), "EP10"),
+        (("A9-", "B9-", "C9-", "RC-B9-"), "EP9"),
+        (("A8-", "B8-", "C8-", "RC-B8-"), "EP8"),
+        (("A7-", "B7-", "C7-", "RC-B7-"), "EP7"),
+    ):
+        if ref_upper.startswith(prefixes):
+            return term_label
+    if vote_date is not None:
+        if vote_date >= date(2024, 7, 16):
+            return "EP10"
+        if vote_date >= date(2019, 7, 2):
+            return "EP9"
+        if vote_date >= date(2014, 7, 1):
+            return "EP8"
+        if vote_date >= date(2009, 7, 14):
+            return "EP7"
+    return default_term
+
+
 def parse_howtheyvote_votes(
     payload: Mapping[str, Any] | Sequence[Mapping[str, Any]],
     *,
@@ -925,6 +1269,10 @@ def parse_howtheyvote_votes(
     domain_override: PolicyDomain | str | None = None,
 ) -> list[VoteRecord]:
     """Parse European Parliament ``howtheyvote.eu`` JSON payloads into ``VoteRecord`` objects.
+
+    Handles both live ``/api/members/{mep_id}/votes`` payloads (where ``geo_areas``,
+    ``topics``, ``oeil_subjects``, and ``eurovoc_concepts`` are lists of dicts and ``term``
+    is omitted) and legacy nested ``{"vote": {...}, "member": {...}}`` envelopes.
 
     Args:
         payload: Deserialized JSON payload from ``howtheyvote.eu``.
@@ -959,6 +1307,7 @@ def parse_howtheyvote_votes(
 
         vote_id = raw_id if raw_id.startswith("ep-") else f"ep-htv-{raw_id}"
         position = normalize_vote_position(raw_pos)
+        parsed_date = _parse_iso_date(raw_ts)
         source_url = str(
             vote_meta.get("url")
             or raw.get("source_url")
@@ -971,27 +1320,40 @@ def parse_howtheyvote_votes(
             last = str(member_obj.get("last_name") or "").strip()
             mep_name = f"{first} {last}".strip() or member_name or candidate_id
             grp_obj = member_obj.get("group")
-            group = (
-                str(grp_obj.get("code") or grp_obj.get("label") or "").strip()
-                if isinstance(grp_obj, Mapping)
-                else str(grp_obj or "").strip()
-            ) or None
+            if isinstance(grp_obj, Mapping):
+                raw_grp = grp_obj.get("short_label") or grp_obj.get("code") or grp_obj.get("label")
+                group = str(raw_grp or "").strip() or None
+            else:
+                group = str(grp_obj or "").strip() or None
         else:
             mep_name = str(raw.get("member_name") or member_name or candidate_id).strip()
             group = str(raw["group"]).strip() if raw.get("group") else None
 
-        term = str(vote_meta.get("term") or raw.get("term") or default_term).strip()
+        reference = str(vote_meta.get("reference") or "").strip()
+        term = _infer_ep_term(
+            vote_meta.get("term") or raw.get("term"),
+            reference=reference,
+            vote_date=parsed_date,
+            default_term=default_term,
+        )
+
+        geo_labels = _extract_label_strings(vote_meta.get("geo_areas"))
+        topic_labels = _extract_label_strings(vote_meta.get("topics"))
+        oeil_labels = _extract_label_strings(vote_meta.get("oeil_subjects"))
+        eurovoc_labels = _extract_label_strings(vote_meta.get("eurovoc_concepts"))
+
         theme_hint = " ".join(
-            str(x)
-            for x in (
+            part
+            for part in (
                 title,
-                vote_meta.get("description") or "",
-                vote_meta.get("reference") or "",
-                " ".join(vote_meta.get("geo_areas") or [])
-                if isinstance(vote_meta.get("geo_areas"), list)
-                else "",
+                str(vote_meta.get("description") or ""),
+                reference,
+                " ".join(geo_labels),
+                " ".join(topic_labels),
+                " ".join(oeil_labels),
+                " ".join(eurovoc_labels),
             )
-            if x
+            if part
         )
         explicit_dom = domain_override or raw.get("domain") or vote_meta.get("domain")
         domain = infer_policy_domain(
@@ -999,7 +1361,8 @@ def parse_howtheyvote_votes(
             explicit_domain=explicit_dom,
             default=PolicyDomain.EUROPE_FOREIGN,
         )
-        tags = _extract_tags(raw.get("topic_tags") or vote_meta.get("tags"))
+        raw_tags = raw.get("topic_tags") or vote_meta.get("tags") or topic_labels
+        tags = _extract_tags(raw_tags)
         polarity = float(raw.get("bill_polarity", vote_meta.get("bill_polarity", 1.0)))
 
         records.append(
@@ -1007,7 +1370,7 @@ def parse_howtheyvote_votes(
                 vote_id=vote_id,
                 chamber="european_parliament",
                 legislature_or_term=term,
-                vote_date=_parse_iso_date(raw_ts),
+                vote_date=parsed_date,
                 bill_title=title,
                 domain=domain,
                 candidate_id=candidate_id,
@@ -1028,20 +1391,103 @@ def parse_howtheyvote_votes(
     return records
 
 
+def parse_howtheyvote_bulk_csv(
+    votes_csv: str,
+    member_votes_csv: str,
+    *,
+    mep_id: str | int,
+    candidate_id: str,
+    member_name: str = "",
+    main_only: bool = False,
+    domain_override: PolicyDomain | str | None = None,
+) -> list[VoteRecord]:
+    """Parse weekly ``HowTheyVote/data`` GitHub bulk CSV exports for a specific MEP."""
+    target_mep = str(mep_id).strip()
+    if not target_mep:
+        raise ValueError("mep_id must be non-empty")
+
+    votes_by_id: dict[str, dict[str, str]] = {}
+    for row in csv.DictReader(io.StringIO(votes_csv)):
+        vid = (row.get("id") or "").strip()
+        if vid:
+            votes_by_id[vid] = row
+
+    records: list[VoteRecord] = []
+    for mv in csv.DictReader(io.StringIO(member_votes_csv)):
+        if (mv.get("member_id") or "").strip() != target_mep:
+            continue
+        vid = (mv.get("vote_id") or "").strip()
+        vmeta = votes_by_id.get(vid)
+        if not vmeta:
+            continue
+        if main_only and (vmeta.get("is_main") or "").strip().lower() != "true":
+            continue
+        raw_ts = (vmeta.get("timestamp") or "").strip()
+        title = (
+            vmeta.get("display_title")
+            or vmeta.get("procedure_title")
+            or vmeta.get("description")
+            or ""
+        ).strip()
+        raw_pos = (mv.get("position") or "").strip()
+        if not raw_ts or not title or not raw_pos:
+            continue
+
+        parsed_date = _parse_iso_date(raw_ts)
+        reference = (vmeta.get("reference") or "").strip()
+        term = _infer_ep_term(None, reference=reference, vote_date=parsed_date)
+        group = (mv.get("group_short_label") or mv.get("group_code") or "").strip() or None
+        theme_parts = (
+            title,
+            vmeta.get("description") or "",
+            vmeta.get("procedure_title") or "",
+        )
+        theme_hint = " ".join(part for part in theme_parts if part)
+        domain = infer_policy_domain(
+            theme_hint,
+            explicit_domain=domain_override,
+            default=PolicyDomain.EUROPE_FOREIGN,
+        )
+        records.append(
+            VoteRecord(
+                vote_id=f"ep-htv-{vid}",
+                chamber="european_parliament",
+                legislature_or_term=term,
+                vote_date=parsed_date,
+                bill_title=title,
+                domain=domain,
+                candidate_id=candidate_id,
+                member_name=member_name.strip() or target_mep,
+                position=normalize_vote_position(raw_pos),
+                source_url=f"https://howtheyvote.eu/votes/{vid}",
+                summary=(vmeta.get("description") or "").strip() or None,
+                group_or_party=group,
+            )
+        )
+    return records
+
+
 def parse_ep_api_v2_votes(
     payload: Mapping[str, Any] | Sequence[Mapping[str, Any]],
     *,
     candidate_id: str,
     member_name: str = "",
+    mep_id: str | int | None = None,
     default_term: str = "EP10",
     domain_override: PolicyDomain | str | None = None,
 ) -> list[VoteRecord]:
     """Parse European Parliament Open Data API v2 JSON-LD payloads into ``VoteRecord`` objects.
 
+    Supports both pre-attributed vote records (``vote_position``) and live
+    ``/api/v2/meetings/{meeting_id}/decisions`` JSON-LD responses containing
+    ``had_voter_favor`` / ``had_voter_against`` / ``had_voter_abstention`` arrays
+    when ``mep_id`` is provided.
+
     Args:
         payload: Deserialized JSON-LD payload from ``data.europarl.europa.eu/api/v2``.
         candidate_id: Canonical candidate slug.
         member_name: Fallback MEP name.
+        mep_id: Optional numeric MEP ID to extract roll-call votes from meeting decisions.
         default_term: Parliamentary term label.
         domain_override: Optional forced ``PolicyDomain``.
 
@@ -1054,29 +1500,59 @@ def parse_ep_api_v2_votes(
     else:
         items = payload
 
+    mep_str = str(mep_id).strip() if mep_id is not None else ""
+    target_person_uri = f"person/{mep_str}" if mep_str else None
+
     records: list[VoteRecord] = []
     for raw in items:
-        raw_id = str(raw.get("identifier") or raw.get("id") or "").strip()
+        raw_id = str(
+            raw.get("activity_id") or raw.get("identifier") or raw.get("id") or ""
+        ).strip()
         raw_date = raw.get("activity_date") or raw.get("date")
-        title = _extract_localized_str(
+        heading = _extract_localized_str(raw.get("headingLabel"))
+        label = _extract_localized_str(
             raw.get("activity_label") or raw.get("label") or raw.get("title")
         )
+        if heading and label and label not in heading:
+            title = f"{heading} — {label}"
+        else:
+            title = label or heading
+
         raw_pos = str(
             raw.get("vote_position") or raw.get("position") or raw.get("decision") or ""
         ).strip()
+        if not raw_pos and target_person_uri is not None:
+            method = str(raw.get("decision_method") or "")
+            if method and "ROLLCALL" not in method.upper():
+                continue
+            for field_name, pos_str in (
+                ("had_voter_favor", "for"),
+                ("had_voter_against", "against"),
+                ("had_voter_abstention", "abstain"),
+            ):
+                voters = raw.get(field_name)
+                if isinstance(voters, Sequence) and target_person_uri in voters:
+                    raw_pos = pos_str
+                    break
+
         if not raw_id or not raw_date or not title or not raw_pos:
             continue
 
         clean_id = raw_id.rsplit("/", 1)[-1]
         vote_id = clean_id if clean_id.startswith("ep-") else f"ep-v2-{clean_id}"
         position = normalize_vote_position(raw_pos)
+        parsed_date = _parse_iso_date(raw_date)
         raw_id_url = (
             raw["id"] if isinstance(raw.get("id"), str) and raw["id"].startswith("http") else ""
         )
         source_url = str(
             raw.get("source_url") or raw_id_url or f"{EP_API_V2_BASE_URL}/meetings/{clean_id}"
         ).strip()
-        term = str(raw.get("parliamentary_term") or default_term).strip()
+        term = _infer_ep_term(
+            raw.get("parliamentary_term"),
+            vote_date=parsed_date,
+            default_term=default_term,
+        )
         mep_name = str(raw.get("mep_name") or raw.get("participant") or member_name or candidate_id)
         group = str(raw["political_group"]).strip() if raw.get("political_group") else None
         explicit_dom = domain_override or raw.get("domain")
@@ -1093,7 +1569,7 @@ def parse_ep_api_v2_votes(
                 vote_id=vote_id,
                 chamber="european_parliament",
                 legislature_or_term=term,
-                vote_date=_parse_iso_date(raw_date),
+                vote_date=parsed_date,
                 bill_title=title,
                 domain=domain,
                 candidate_id=candidate_id,
@@ -1105,6 +1581,105 @@ def parse_ep_api_v2_votes(
                 archive_url=str(raw["archive_url"]).strip() if raw.get("archive_url") else None,
                 group_or_party=group,
                 topic_tags=tags,
+            )
+        )
+    return records
+
+
+def parse_ep_rcv_xml(
+    xml_text: str,
+    *,
+    candidate_id: str,
+    member_name: str,
+    mep_xml_id: str | None = None,
+    pers_id: str | None = None,
+    exact_member_label: str | None = None,
+    term: str = "EP8",
+    source_url: str | None = None,
+    domain_override: PolicyDomain | str | None = None,
+) -> list[VoteRecord]:
+    """Parse official EP plenary Roll-Call Vote XML (``PV-{term}-YYYY-MM-DD-RCV-FNL_fr.xml``).
+
+    Supports EP8 ``MepId`` attributes (e.g. ``"5332"`` for ``Le Pen Marine`` vs ``"1529"``
+    for ``Le Pen Jean-Marie``), EP9/EP10 ``PersId`` attributes, and exact normalized name
+    label matching.
+    """
+    if not any((mep_xml_id, pers_id, exact_member_label)):
+        raise ValueError("Provide at least one of mep_xml_id, pers_id, or exact_member_label")
+
+    root = ET.fromstring(xml_text)
+    sitting_date = (root.attrib.get("Sitting.Date") or "").strip()
+    ep_ref = (root.attrib.get("EP.Reference") or "").strip()
+    default_url = source_url or (
+        f"https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/{ep_ref}/{ep_ref}-FNL_fr.xhtml"
+        if ep_ref
+        else f"{EP_API_V2_BASE_URL}/plenary-session-documents"
+    )
+    term_slug = term.strip().lower()
+    want_label = _strip_accents_lower(exact_member_label) if exact_member_label else None
+    result_buckets: tuple[tuple[str, str], ...] = (
+        ("Result.For", "for"),
+        ("Result.Against", "against"),
+        ("Result.Abstention", "abstain"),
+    )
+
+    records: list[VoteRecord] = []
+    for res in root.findall(".//RollCallVote.Result"):
+        vid = (res.attrib.get("Identifier") or "").strip()
+        raw_dt = (res.attrib.get("Date") or sitting_date).strip()
+        desc_el = res.find("RollCallVote.Description.Text")
+        title = " ".join("".join(desc_el.itertext()).split()) if desc_el is not None else ""
+        if not vid or not raw_dt or not title:
+            continue
+
+        matched_pos: str | None = None
+        matched_group: str | None = None
+        for tag, pos in result_buckets:
+            sec = res.find(tag)
+            if sec is None:
+                continue
+            for grp in sec.findall("Result.PoliticalGroup.List"):
+                gcode = (grp.attrib.get("Identifier") or "").strip() or None
+                for mem in grp.findall("PoliticalGroup.Member.Name"):
+                    m_pers = (mem.attrib.get("PersId") or "").strip()
+                    m_xml = (mem.attrib.get("MepId") or "").strip()
+                    m_txt = _strip_accents_lower((mem.text or "").strip())
+                    is_match = (
+                        (pers_id and m_pers == str(pers_id).strip())
+                        or (mep_xml_id and m_xml == str(mep_xml_id).strip())
+                        or (want_label and m_txt == want_label)
+                    )
+                    if is_match:
+                        matched_pos = pos
+                        matched_group = gcode
+                        break
+                if matched_pos is not None:
+                    break
+            if matched_pos is not None:
+                break
+
+        if matched_pos is None:
+            continue
+
+        parsed_date = _parse_iso_date(raw_dt)
+        domain = infer_policy_domain(
+            title,
+            explicit_domain=domain_override,
+            default=PolicyDomain.EUROPE_FOREIGN,
+        )
+        records.append(
+            VoteRecord(
+                vote_id=f"ep-{term_slug}-{vid}",
+                chamber="european_parliament",
+                legislature_or_term=term,
+                vote_date=parsed_date,
+                bill_title=title,
+                domain=domain,
+                candidate_id=candidate_id,
+                member_name=member_name.strip(),
+                position=normalize_vote_position(matched_pos),
+                source_url=default_url,
+                group_or_party=matched_group,
             )
         )
     return records
@@ -1213,7 +1788,12 @@ class ParliamentaryVoteClient:
         session: str = "2024-2025",
         domain_override: PolicyDomain | str | None = None,
     ) -> list[VoteRecord]:
-        """Fetch and parse Sénat open data JSON votes for a senator."""
+        """Fetch and parse Sénat open data JSON votes for a senator.
+
+        Note: Live probes on 2026-12-16 confirmed ``data.senat.fr/api/senateurs/.../votes.json``
+        returns HTTP 404 (the Sénat publishes no JSON votes REST API). Prefer
+        ``fetch_senat_scrutin_html()`` against official ``www.senat.fr/scrutin-public/`` pages.
+        """
         url = f"{self.senat_base_url}/api/senateurs/{senator_id}/votes.json"
         response = self._client.get(url, params={"session": session})
         response.raise_for_status()
@@ -1225,6 +1805,33 @@ class ParliamentaryVoteClient:
             domain_override=domain_override,
         )
 
+    def fetch_senat_scrutin_html(
+        self,
+        session: str,
+        numero: str | int,
+        *,
+        senator_slug: str,
+        candidate_id: str,
+        member_name: str = "",
+        domain_override: PolicyDomain | str | None = None,
+        bill_polarity: float = 1.0,
+        exclude_constitutional_incompatibility: bool = True,
+    ) -> VoteRecord | None:
+        """Fetch and parse an official ``senat.fr`` HTML scrutin page for a senator."""
+        url = build_senat_scrutin_url(session, str(numero))
+        response = self._client.get(url, headers={"Accept": "text/html"})
+        response.raise_for_status()
+        return parse_senat_scrutin_html(
+            response.text,
+            senator_slug=senator_slug,
+            candidate_id=candidate_id,
+            member_name=member_name,
+            source_url=url,
+            domain_override=domain_override,
+            bill_polarity=bill_polarity,
+            exclude_constitutional_incompatibility=exclude_constitutional_incompatibility,
+        )
+
     def fetch_howtheyvote_votes(
         self,
         mep_id: str | int,
@@ -1232,16 +1839,21 @@ class ParliamentaryVoteClient:
         candidate_id: str,
         member_name: str = "",
         term: str = "EP10",
+        page: int = 1,
         page_size: int = 100,
         domain_override: PolicyDomain | str | None = None,
     ) -> list[VoteRecord]:
         """Fetch and parse European Parliament votes from ``howtheyvote.eu``.
 
-        Note: For large batch syncs, prefer weekly ``HowTheyVote/data`` GitHub bulk
-        releases or the live-verified ``/api/votes`` feed (`fetch_howtheyvote_votes_feed`).
+        Note: Only EP9/EP10 (from 2019-07-15) are indexed by HowTheyVote; for full bulk
+        syncs prefer weekly ``HowTheyVote/data`` GitHub CSV releases via
+        ``parse_howtheyvote_bulk_csv()``.
         """
         url = f"{self.howtheyvote_base_url}/members/{mep_id}/votes"
-        response = self._client.get(url, params={"page_size": page_size})
+        params: dict[str, int] = {"page_size": page_size}
+        if page != 1:
+            params["page"] = page
+        response = self._client.get(url, params=params)
         response.raise_for_status()
         return parse_howtheyvote_votes(
             response.json(),
@@ -1261,7 +1873,11 @@ class ParliamentaryVoteClient:
         term: str = "EP10",
         domain_override: PolicyDomain | str | None = None,
     ) -> list[VoteRecord]:
-        """Fetch and parse the live-verified ``howtheyvote.eu/api/votes`` paginated feed."""
+        """Fetch and parse the ``howtheyvote.eu/api/votes`` paginated catalog feed.
+
+        Note: Live ``/api/votes`` items omit per-MEP ``position``; use
+        ``fetch_howtheyvote_votes()`` or ``parse_howtheyvote_bulk_csv()`` for member votes.
+        """
         url = f"{self.howtheyvote_base_url}/votes"
         response = self._client.get(url, params={"page": page, "page_size": page_size})
         response.raise_for_status()
@@ -1282,7 +1898,12 @@ class ParliamentaryVoteClient:
         term: str = "EP10",
         domain_override: PolicyDomain | str | None = None,
     ) -> list[VoteRecord]:
-        """Fetch and parse European Parliament Open Data API v2 votes for an MEP."""
+        """Fetch and parse European Parliament Open Data API v2 votes for an MEP.
+
+        Note: Live probes on 2026-12-16 confirmed ``/api/v2/meps/{mep_id}/votes`` returns
+        HTTP 404; use ``fetch_ep_api_v2_meeting_decisions()`` for EP9/EP10 JSON-LD
+        roll-call decisions or ``parse_ep_rcv_xml()`` for official EP8 RCV XML archives.
+        """
         url = f"{self.ep_api_v2_base_url}/meps/{mep_id}/votes"
         response = self._client.get(url, params={"format": "application/ld+json"})
         response.raise_for_status()
@@ -1290,6 +1911,33 @@ class ParliamentaryVoteClient:
             response.json(),
             candidate_id=candidate_id,
             member_name=member_name,
+            default_term=term,
+            domain_override=domain_override,
+        )
+
+    def fetch_ep_api_v2_meeting_decisions(
+        self,
+        meeting_id: str,
+        *,
+        mep_id: str | int,
+        candidate_id: str,
+        member_name: str = "",
+        term: str = "EP10",
+        limit: int = 500,
+        domain_override: PolicyDomain | str | None = None,
+    ) -> list[VoteRecord]:
+        """Fetch live EP Open Data API v2 ``/meetings/{meeting_id}/decisions`` roll-call votes."""
+        url = f"{self.ep_api_v2_base_url}/meetings/{meeting_id}/decisions"
+        response = self._client.get(
+            url,
+            params={"format": "application/ld+json", "limit": limit},
+        )
+        response.raise_for_status()
+        return parse_ep_api_v2_votes(
+            response.json(),
+            candidate_id=candidate_id,
+            member_name=member_name,
+            mep_id=mep_id,
             default_term=term,
             domain_override=domain_override,
         )
@@ -1625,17 +2273,23 @@ __all__ = [
     "ParliamentaryVoteClient",
     "SENAT_API_BASE_URL",
     "SENAT_BASE_URL",
+    "SENAT_WEB_BASE_URL",
     "StatedStance",
     "VotePosition",
     "VoteRecord",
+    "build_senat_scrutin_url",
     "coerce_policy_domain",
     "compare_program_vs_votes",
     "infer_policy_domain",
     "normalize_vote_position",
     "parse_assemblee_scrutin_json",
+    "parse_assemblee_scrutins_payload",
     "parse_datan_votes",
     "parse_ep_api_v2_votes",
+    "parse_ep_rcv_xml",
+    "parse_howtheyvote_bulk_csv",
     "parse_howtheyvote_votes",
     "parse_nosdeputes_votes",
+    "parse_senat_scrutin_html",
     "parse_senat_votes",
 ]
