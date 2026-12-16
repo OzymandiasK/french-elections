@@ -213,13 +213,55 @@ function buildPublicSnapshot(
   };
 }
 
+function sanitizeLogField(value: string, maxLen = 500): string {
+  return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLen);
+}
+
+/**
+ * Emit a strictly non-PII storage error diagnostic to stderr containing ONLY
+ * error name, optional error code, and error message — NEVER request payload,
+ * headers, IP address, cookies, or user data.
+ */
+function logStorageError(method: "GET" | "POST", err: unknown): void {
+  let name = "UnknownError";
+  let code: string | number | undefined;
+  let message = "Non-Error thrown";
+
+  if (err instanceof Error) {
+    name = sanitizeLogField(err.name || "Error", 120);
+    message = sanitizeLogField(err.message || "(empty message)", 500);
+    const maybeCode = (err as Error & { code?: unknown }).code;
+    if (typeof maybeCode === "string" || typeof maybeCode === "number") {
+      code = maybeCode;
+    }
+  } else if (typeof err === "object" && err !== null) {
+    const rec = err as { name?: unknown; code?: unknown; message?: unknown };
+    if (typeof rec.name === "string" && rec.name.trim().length > 0) {
+      name = sanitizeLogField(rec.name, 120);
+    }
+    if (typeof rec.code === "string" || typeof rec.code === "number") {
+      code = rec.code;
+    }
+    if (typeof rec.message === "string" && rec.message.trim().length > 0) {
+      message = sanitizeLogField(rec.message, 500);
+    }
+  }
+
+  const codePart =
+    code !== undefined ? ` code=${sanitizeLogField(String(code), 64)}` : "";
+  console.error(
+    `[quiz-stats] ${method} storage_unavailable: ${name}${codePart}: ${message}`,
+  );
+}
+
 export async function GET(): Promise<NextResponse> {
   try {
     const store = getQuizStatsStore();
     const totals = await store.readAggregates();
     const body = buildPublicSnapshot(totals, store.backendId);
     return NextResponse.json(body, { status: 200, headers: PRIVACY_HEADERS });
-  } catch {
+  } catch (err: unknown) {
+    logStorageError("GET", err);
     return NextResponse.json(
       {
         error: "storage_unavailable",
@@ -415,7 +457,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         },
         { status: 200, headers: PRIVACY_HEADERS },
       );
-    } catch {
+    } catch (err: unknown) {
+      logStorageError("POST", err);
       return NextResponse.json(
         {
           error: "storage_unavailable",

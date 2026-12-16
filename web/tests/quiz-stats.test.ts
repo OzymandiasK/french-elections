@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { NextRequest } from "next/server";
 import { getCorpusData } from "@/lib/data";
@@ -32,6 +33,7 @@ import {
   type RecaptchaWindowLike,
 } from "@/lib/recaptcha-client";
 import {
+  createFirestoreClientFromEnv,
   DEFAULT_CACHE_TTL_MS,
   FirestoreShardedQuizStatsStore,
   fromFirestoreLikertKey,
@@ -43,6 +45,7 @@ import {
   MIN_CACHE_TTL_MS,
   resetQuizStatsStoreForTests,
   resolveCacheTtlMs,
+  resolveFirestoreExports,
   resolveQuizStatsBackend,
   setQuizStatsStoreForTests,
   SHARD_COUNT,
@@ -53,6 +56,7 @@ import {
   type FirestoreClientLike,
   type FirestoreDocumentRefLike,
   type FirestoreDocumentSnapshotLike,
+  type FirestoreSdkSettings,
   type FirestoreWriteBatchLike,
 } from "@/lib/quiz-stats-store";
 import {
@@ -372,6 +376,158 @@ describe("quiz-stats-store config and dot-safe key mapping", () => {
     assert.equal(toFirestoreLikertKey("0.5"), "p05");
     assert.equal(toFirestoreLikertKey("1"), "p1");
     assert.equal(toFirestoreLikertKey("skip"), "skip");
+  });
+
+  it("unwraps Firestore and FieldValue across webpack CJS default-function interop and ESM named exports", async () => {
+    const capturedSettings: Array<FirestoreSdkSettings | undefined> = [];
+    const backingMock = new MockFirestoreClient(
+      () => Date.parse("2026-12-16T18:00:00.000Z"),
+    );
+
+    class MockFieldValue {
+      static increment(delta: number) {
+        return backingMock.fieldValue.increment(delta);
+      }
+      static serverTimestamp() {
+        return backingMock.fieldValue.serverTimestamp();
+      }
+    }
+
+    class MockFirestoreCjs {
+      static Firestore = MockFirestoreCjs;
+      static FieldValue = MockFieldValue;
+
+      constructor(settings?: FirestoreSdkSettings) {
+        capturedSettings.push(settings);
+      }
+      doc(path: string) {
+        return backingMock.doc(path);
+      }
+      batch() {
+        return backingMock.batch();
+      }
+      getAll(...refs: FirestoreDocumentRefLike[]) {
+        return backingMock.getAll(...refs);
+      }
+    }
+
+    // 1. Webpack CJS function interop shape: top-level Firestore/FieldValue are undefined;
+    //    both live ONLY on `.default` (exact Next.js 15 standalone bundle behavior).
+    const webpackNamespace = {
+      default: MockFirestoreCjs,
+      Firestore: undefined,
+      FieldValue: undefined,
+    };
+    const fromWebpack = resolveFirestoreExports(webpackNamespace);
+    assert.equal(fromWebpack.Firestore, MockFirestoreCjs);
+    assert.equal(fromWebpack.FieldValue, MockFieldValue);
+
+    // 1b. Webpack CJS function interop where `.default` is the constructor function
+    //     with `.FieldValue` attached but NO `.Firestore` self-property.
+    class MockFirestoreNoSelfProp {
+      static FieldValue = MockFieldValue;
+      doc(path: string) {
+        return backingMock.doc(path);
+      }
+      batch() {
+        return backingMock.batch();
+      }
+      getAll(...refs: FirestoreDocumentRefLike[]) {
+        return backingMock.getAll(...refs);
+      }
+    }
+    const fromDefaultFnOnly = resolveFirestoreExports({
+      default: MockFirestoreNoSelfProp,
+    });
+    assert.equal(fromDefaultFnOnly.Firestore, MockFirestoreNoSelfProp);
+    assert.equal(fromDefaultFnOnly.FieldValue, MockFieldValue);
+
+    // 2. ESM named-export shape (Node / tsx): top-level Firestore + FieldValue, no `.default`.
+    const fromEsm = resolveFirestoreExports({
+      Firestore: MockFirestoreCjs,
+      FieldValue: MockFieldValue,
+    });
+    assert.equal(fromEsm.Firestore, MockFirestoreCjs);
+    assert.equal(fromEsm.FieldValue, MockFieldValue);
+
+    // 3. CJS object default and direct function export shapes.
+    const fromDefaultObj = resolveFirestoreExports({
+      default: { Firestore: MockFirestoreCjs, FieldValue: MockFieldValue },
+    });
+    assert.equal(fromDefaultObj.Firestore, MockFirestoreCjs);
+    assert.equal(fromDefaultObj.FieldValue, MockFieldValue);
+
+    const fromDirectFn = resolveFirestoreExports(MockFirestoreCjs);
+    assert.equal(fromDirectFn.Firestore, MockFirestoreCjs);
+    assert.equal(fromDirectFn.FieldValue, MockFieldValue);
+
+    // 4. Real installed `@google-cloud/firestore` CJS export wrapped in webpack's `{ default }`.
+    const cjsRequire = createRequire(import.meta.url);
+    const realFirestoreCjs: unknown = cjsRequire("@google-cloud/firestore");
+    const fromRealWebpack = resolveFirestoreExports({
+      default: realFirestoreCjs,
+    });
+    assert.equal(typeof fromRealWebpack.Firestore, "function");
+    assert.equal(typeof fromRealWebpack.FieldValue.increment, "function");
+    assert.equal(typeof fromRealWebpack.FieldValue.serverTimestamp, "function");
+    assert.ok(fromRealWebpack.FieldValue.increment(1));
+    assert.ok(fromRealWebpack.FieldValue.serverTimestamp());
+
+    // 5. End-to-end `createFirestoreClientFromEnv` with webpack `{ default: MockFirestoreCjs }`
+    //    wires cleanly into `FirestoreShardedQuizStatsStore` for atomic writes + reads.
+    const clientFromWebpack = await createFirestoreClientFromEnv(
+      {
+        FIRESTORE_PROJECT_ID: "france-2027-staging",
+        FIRESTORE_DATABASE_ID: "(default)",
+      } as unknown as NodeJS.ProcessEnv,
+      async () => ({ default: MockFirestoreCjs }),
+    );
+    const store = new FirestoreShardedQuizStatsStore({
+      client: clientFromWebpack,
+      shardCount: SHARD_COUNT,
+      cacheTtlMs: 45_000,
+      pickShardIndex: () => 0,
+    });
+    await store.recordCoreCompletion(makeCorePayload());
+    const totals = await store.readAggregates();
+    assert.equal(totals.totalCompletions, 1);
+    assert.equal(totals.topMatchCounts["lepen"], 1);
+
+    // 6. End-to-end `createFirestoreClientFromEnv` with ESM named exports.
+    await createFirestoreClientFromEnv(
+      {
+        GOOGLE_CLOUD_PROJECT: "france-2027-esm",
+      } as unknown as NodeJS.ProcessEnv,
+      async () => ({
+        Firestore: MockFirestoreCjs,
+        FieldValue: MockFieldValue,
+      }),
+    );
+
+    assert.deepEqual(capturedSettings, [
+      { databaseId: "(default)", projectId: "france-2027-staging" },
+      { databaseId: "(default)", projectId: "france-2027-esm" },
+    ]);
+
+    // 7. Missing constructor or FieldValue fails with a clear diagnostic Error.
+    assert.throws(() => resolveFirestoreExports(null), /Firestore constructor/);
+    assert.throws(() => resolveFirestoreExports({}), /Firestore constructor/);
+    assert.throws(
+      () => resolveFirestoreExports({ default: {} }),
+      /Firestore constructor/,
+    );
+    assert.throws(
+      () => resolveFirestoreExports({ Firestore: MockFirestoreCjs }),
+      /FieldValue/,
+    );
+    assert.throws(
+      () =>
+        resolveFirestoreExports({
+          Firestore: MockFirestoreCjs,
+          FieldValue: { increment: () => ({}) },
+        }),
+      /FieldValue/,
+    );
   });
 });
 
@@ -1520,24 +1676,65 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     assert.equal(body500.error, "internal_error");
     resetQuizCorpusAllowlistOverrideForTests();
 
-    // 503 (storage unavailable on GET and POST)
-    setQuizStatsStoreForTests({
-      backendId: "memory_sharded",
-      readAggregates: async () => {
-        throw new Error("simulated store outage");
-      },
-      recordCoreCompletion: async () => {
-        throw new Error("simulated store outage");
-      },
-      recordDeepenDelta: async () => {
-        throw new Error("simulated store outage");
-      },
-    });
-    const get503 = await GET();
-    assert.equal(get503.status, 503);
-    assertZeroSetCookieAndPrivacyHeaders(get503);
-    const post503 = await POST(makeJsonPostRequest(makeCorePayload()));
-    assert.equal(post503.status, 503);
-    assertZeroSetCookieAndPrivacyHeaders(post503);
+    // 503 (storage unavailable on GET and POST) + non-PII stderr diagnostic logging
+    const capturedErrorLogs: string[] = [];
+    const originalConsoleError = console.error;
+    console.error = (...args: unknown[]) => {
+      capturedErrorLogs.push(args.map(String).join(" "));
+    };
+    try {
+      const simulatedGetError = Object.assign(
+        new Error("7 PERMISSION_DENIED: simulated store outage"),
+        { code: 7 },
+      );
+      const simulatedPostError = Object.assign(
+        new TypeError("simulated write failure"),
+        { code: "ERR_STORE_WRITE" },
+      );
+      setQuizStatsStoreForTests({
+        backendId: "memory_sharded",
+        readAggregates: async () => {
+          throw simulatedGetError;
+        },
+        recordCoreCompletion: async () => {
+          throw simulatedPostError;
+        },
+        recordDeepenDelta: async () => {
+          throw simulatedPostError;
+        },
+      });
+      const get503 = await GET();
+      assert.equal(get503.status, 503);
+      assertZeroSetCookieAndPrivacyHeaders(get503);
+      const post503 = await POST(
+        makeJsonPostRequest(makeCorePayload(), {
+          "X-Forwarded-For": "203.0.113.99",
+          "User-Agent": "SensitiveAgent/9.9",
+          Cookie: "secret_session=do_not_log",
+        }),
+      );
+      assert.equal(post503.status, 503);
+      assertZeroSetCookieAndPrivacyHeaders(post503);
+    } finally {
+      console.error = originalConsoleError;
+    }
+
+    assert.equal(capturedErrorLogs.length, 2);
+    assert.match(
+      capturedErrorLogs[0] ?? "",
+      /^\[quiz-stats\] GET storage_unavailable: Error code=7: 7 PERMISSION_DENIED: simulated store outage$/,
+    );
+    assert.match(
+      capturedErrorLogs[1] ?? "",
+      /^\[quiz-stats\] POST storage_unavailable: TypeError code=ERR_STORE_WRITE: simulated write failure$/,
+    );
+    // Strict CNIL zero-PII check: logs never leak headers, IP, cookies, or payload fields
+    for (const line of capturedErrorLogs) {
+      assert.ok(!line.includes("203.0.113.99"));
+      assert.ok(!line.includes("SensitiveAgent"));
+      assert.ok(!line.includes("secret_session"));
+      assert.ok(!line.includes("lepen"));
+      assert.ok(!line.includes("q-core-01"));
+    }
   });
 });

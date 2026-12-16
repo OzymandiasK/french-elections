@@ -642,6 +642,102 @@ export interface FirestoreStoreOptions {
   pickShardIndex?: (shardCount: number) => number;
 }
 
+export interface FirestoreSdkSettings {
+  databaseId?: string;
+  projectId?: string;
+}
+
+export interface FirestoreSdkWriteBatchLike {
+  set(
+    ref: FirestoreDocumentRefLike,
+    data: Record<string, unknown>,
+    options: { merge: true },
+  ): unknown;
+  commit(): Promise<unknown>;
+}
+
+export interface FirestoreSdkInstanceLike {
+  doc(path: string): FirestoreDocumentRefLike;
+  batch(): FirestoreSdkWriteBatchLike;
+  getAll(
+    ...refs: FirestoreDocumentRefLike[]
+  ): Promise<FirestoreDocumentSnapshotLike[]>;
+}
+
+export type FirestoreConstructorLike = new (
+  settings?: FirestoreSdkSettings,
+) => FirestoreSdkInstanceLike;
+
+export interface ResolvedFirestoreExports {
+  Firestore: FirestoreConstructorLike;
+  FieldValue: FirestoreFieldValueLike;
+}
+
+interface FirestoreModuleCandidate {
+  Firestore?: unknown;
+  FieldValue?: unknown;
+  default?: unknown;
+}
+
+function isObjectOrFunction(value: unknown): value is FirestoreModuleCandidate {
+  return (
+    (typeof value === "object" && value !== null) || typeof value === "function"
+  );
+}
+
+/**
+ * Safely unwrap `Firestore` and `FieldValue` from `await import("@google-cloud/firestore")`
+ * across both ESM named-export loaders (Node / `tsx`) and Next.js 15 webpack
+ * CJS-function interop bundles.
+ *
+ * `@google-cloud/firestore` sets `module.exports = Firestore` (a constructor
+ * function with `.Firestore` and `.FieldValue` attached, and no `__esModule`
+ * marker). Next.js 15 webpack's `createFakeNamespaceObject` only copies named
+ * properties when `typeof mod === "object"`, producing `{ default: Firestore }`
+ * with top-level `Firestore` and `FieldValue` set to `undefined`.
+ */
+export function resolveFirestoreExports(
+  firestoreMod: unknown,
+): ResolvedFirestoreExports {
+  const mod = isObjectOrFunction(firestoreMod) ? firestoreMod : undefined;
+  const cjsDefault =
+    mod && isObjectOrFunction(mod.default) ? mod.default : undefined;
+
+  const rawFirestore =
+    mod?.Firestore ??
+    cjsDefault?.Firestore ??
+    (typeof cjsDefault === "function"
+      ? cjsDefault
+      : typeof mod === "function"
+        ? mod
+        : undefined);
+
+  const rawFieldValue = mod?.FieldValue ?? cjsDefault?.FieldValue;
+
+  if (typeof rawFirestore !== "function") {
+    throw new Error(
+      "Failed to resolve Firestore constructor from @google-cloud/firestore module.",
+    );
+  }
+
+  if (
+    !isObjectOrFunction(rawFieldValue) ||
+    typeof (rawFieldValue as Partial<FirestoreFieldValueLike>).increment !==
+      "function" ||
+    typeof (rawFieldValue as Partial<FirestoreFieldValueLike>)
+      .serverTimestamp !== "function"
+  ) {
+    throw new Error(
+      "Failed to resolve FieldValue (increment/serverTimestamp) from @google-cloud/firestore module.",
+    );
+  }
+
+  return {
+    Firestore: rawFirestore as FirestoreConstructorLike,
+    FieldValue: rawFieldValue as FirestoreFieldValueLike,
+  };
+}
+
 /**
  * Lazily construct a real `@google-cloud/firestore` client configured for:
  * - Cloud Run Application Default Credentials (ADC) in `europe-west9`
@@ -651,9 +747,12 @@ export interface FirestoreStoreOptions {
  */
 export async function createFirestoreClientFromEnv(
   env: NodeJS.ProcessEnv = process.env,
+  loadFirestoreModule?: () => Promise<unknown>,
 ): Promise<FirestoreClientLike> {
-  const firestoreMod = await import("@google-cloud/firestore");
-  const { Firestore, FieldValue } = firestoreMod;
+  const firestoreMod = loadFirestoreModule
+    ? await loadFirestoreModule()
+    : await import("@google-cloud/firestore");
+  const { Firestore, FieldValue } = resolveFirestoreExports(firestoreMod);
 
   const databaseId = env.FIRESTORE_DATABASE_ID?.trim() || "(default)";
   const projectId =
@@ -661,7 +760,7 @@ export async function createFirestoreClientFromEnv(
     env.GOOGLE_CLOUD_PROJECT?.trim() ||
     (env.FIRESTORE_EMULATOR_HOST?.trim() ? "demo-french-elections" : undefined);
 
-  const settings: ConstructorParameters<typeof Firestore>[0] = {
+  const settings: FirestoreSdkSettings = {
     databaseId,
   };
   if (projectId) {
@@ -680,20 +779,14 @@ export async function createFirestoreClientFromEnv(
       const writeBatch = db.batch();
       return {
         set: (ref, data, options) => {
-          writeBatch.set(
-            ref as ReturnType<typeof db.doc>,
-            data,
-            options,
-          );
+          writeBatch.set(ref, data, options);
           return writeBatch;
         },
         commit: () => writeBatch.commit(),
       };
     },
     getAll: async (...refs) => {
-      const snapshots = await db.getAll(
-        ...(refs as Array<ReturnType<typeof db.doc>>),
-      );
+      const snapshots = await db.getAll(...refs);
       return snapshots;
     },
   };

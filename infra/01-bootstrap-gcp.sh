@@ -344,7 +344,7 @@ if gcloud storage buckets describe "gs://${EXPORT_BUCKET}" --project="$GCP_PROJE
   echo "    Bucket gs://${EXPORT_BUCKET} already exists — reconciling security, versioning, CORS, and lifecycle."
 else
   if [[ "$EXPORT_BUCKET_PUBLIC_READ" == "true" ]]; then
-    PAP_FLAG="--public-access-prevention=inherited"
+    PAP_FLAG="--no-public-access-prevention"
   else
     PAP_FLAG="--public-access-prevention"
   fi
