@@ -37,11 +37,11 @@ data/
 │   ├── manifest.json                # Deterministic SHA-256 & Wikimedia attribution manifest (27 credits)
 │   ├── plates/                      # 27 monochrome copperplate-lithograph WebP plates (220×220)
 │   └── seals/                       # 26 Engraved Archival Guilloché Blind Seals (seal_a.svg–seal_z.svg)
-├── blind/                           # Stage-3 envelopes/prompts; relink_vault.json (0600) & scores LOCAL ONLY
-└── cache/                           # LOCAL ONLY (gitignored): Wikimedia/API/caption download caches
+├── blind/                           # LOCAL ONLY (entire dir gitignored & dockerignored): envelopes, prompts, 0600 relink_vault.json & raw model scores
+└── cache/                           # LOCAL ONLY (gitignored & dockerignored): Wikimedia/API/caption download caches
 ```
 
-> **Security & Blinding Rule (`D03`, `D12`):** Never commit `data/blind/` (especially `relink_vault.json`, written with `chmod 0600`) or `data/cache/` to Git.
+> **Security & Blinding Rule (`D03`, `D12`):** Both `.gitignore` and `.dockerignore` exclude the entire `data/blind/` directory (including `relink_vault.json`, written with `chmod 0600`, envelopes, prompts, and raw single-model score files) and `data/cache/`. Never force-add or commit them to Git.
 
 ---
 

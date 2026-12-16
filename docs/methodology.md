@@ -1,7 +1,7 @@
 # Scientific Methodology & Epistemic Specification
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
-**Version:** 0.1.1 (Updated 2026-12-15)
+**Version:** 0.7.0 (Updated 2026-12-15)
 
 ---
 
@@ -115,3 +115,25 @@ To avoid opposing stances cancelling out along a 1D axis average, ranked candida
 $$\text{Match}(u, k) = 100 \times \left(1 - \frac{\sum_{j \in J_k} p_j \cdot |u_j - c_{k,j}|}{2 \sum_{j \in J_k} p_j}\right)$$
 
 Users see their live $(X, Y)$ placement on the 2D compass alongside their ranked $\text{Match}(u, k)$ list and an item-by-item agreement breakdown.
+
+### 5.4 Privacy-Preserving Anonymous Quiz Analytics (`D30`, CNIL / GDPR Art. 9)
+Because political opinions constitute sensitive personal data under **GDPR Art. 9 / CNIL**, anonymous respondent statistics are engineered for strict privacy by design (`web/src/lib/quiz-stats-store.ts`, `web/src/lib/quiz-protection.ts`, `/api/quiz/stats`):
+
+- **Zero Cookies, Zero IP Storage, Zero PII:** No user accounts, no session/analytics/consent cookies (`localeCookie: false` in `web/src/i18n/routing.ts`, verified `0` `Set-Cookie` headers across all routes), no IP address or `User-Agent` logging, no device fingerprints, and no persistent `localStorage` tracking IDs.
+- **10-Shard Aggregate Counter Architecture (Firestore Native `europe-west9` / Local Memory Parity):**
+  - `stats/global_summary/shards/{0..9}` stores `completions`, a flat `grid` map keyed by `"${y}_${x}"` (`20 × 20` binned `(X, Y)` counts, avoiding Firestore nested arrays), `topMatch` candidate-slug counts, and `updatedAt: FieldValue.serverTimestamp()`.
+  - `stats/question_histograms/shards/{0..9}` stores per-question counters under **dot-safe field keys** (`m1`, `m05`, `z0`, `p05`, `p1`, `skip`, `priority2x`, `total`) mapped cleanly back to public API keys `"-1" | "-0.5" | "0" | "0.5" | "1" | "skip"` on read so Firestore dot notation never splits decimal keys.
+  - Every write uses an atomic `WriteBatch` `set(..., { merge: true })` + `FieldValue.increment(±1)` on a randomly chosen shard (`0..9`), and merged reads clamp every counter at `>= 0`.
+- **Zero Double-Counting on Deepen Precision (`deepen_delta`):** Completing the Core-15 quiz records one `core_completion` (`completions + 1`). Continuing into Deepen Precision (`+1..25` items) submits only incremental question counts plus atomic `+1 / -1` shifts for `(old_bin → new_bin)` and `(old_top_match → new_top_match)` without incrementing `completions`.
+- **Server-Side Caching, Anonymity Threshold & Abuse Protection:**
+  - Merged shard reads are served through a configurable server-side cache (`QUIZ_STATS_CACHE_TTL_MS`, default `45s`, clamped `5–60s`) with single-flight promise deduplication and generation-safe invalidation on local writes.
+  - Respondent density contours, per-question histograms, and top-match charts remain strictly redacted (`null`) until reaching **$N \ge 25$** completions (`MIN_ANON_RESPONDENTS`) and carry an explicit disclaimer that they represent an opt-in web sample rather than a representative French poll.
+  - Write abuse protection combines strict `.strict()` Zod validation (HTTP `400` on unknown/PII fields), a `16 KiB` POST body ceiling, an unkeyed per-instance aggregate burst limiter (`QUIZ_STATS_BURST_LIMIT_PER_MIN`, default `600/min`, zero IP/cookie keying), deny-all direct client Firestore security rules (`infra/firestore.rules`), and an optional invisible reCAPTCHA Enterprise gate (`RECAPTCHA_ENTERPRISE_ENABLED=false` by default to maintain zero third-party cookies).
+
+---
+
+## 6. Open-Data Exports, Blinding Hygiene & Reproducibility (`D03`, `D18`, `D25`)
+
+- **Versioned Offline Release Bundles (`pipeline/src/french_elections/exports.py`):** `fe-pipeline export bundle` produces deterministic, sorted open-data releases containing UTF-8 JSON, RFC-4180 CSV, Snappy-compressed Apache Parquet (with Arrow metadata), pure-ASCII BibTeX (with explicit Tier 4 orientation disclosures), bilingual APA 7th bibliographies, optional `AuditReport` JSON, and a SHA-256 `manifest.json` self-checked via `verify_bundle_manifest()`.
+- **Centralized Interactive Web Exports (`/[locale]/methode`):** All visitor-facing filtered downloads (**JSON**, RFC-4180 **CSV** with UTF-8 BOM, **BibTeX**, and **APA 7th**) live exclusively on the Methodology & Open Data hub (`D25`).
+- **Strict Anti-Peek Blinding Boundary (`D03`, `D12`):** The entire `data/blind/` workspace (blind envelopes, handoff prompts, `0600` `relink_vault.json`, and raw single-model score files) along with `data/cache/` and `infra/config.env` are excluded from version control via `.gitignore` and stripped from container builds via `.dockerignore`.

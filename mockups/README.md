@@ -5,7 +5,7 @@
 
 This directory houses two generations of zero-dependency, browser-global HTML/CSS/JS Home-Page Political Compass prototypes:
 - **`mockups/v2/` (Locked Visual System & Retained Reserve):** **3 deeply contrasting, anti-slop editorial prototypes** verified against all [12 Testable Anti-Slop Design Laws](../docs/design-taste-research.md), featuring **12 monochrome copperplate-lithograph portraits** adapted from verified Wikimedia Commons sources (`mode: "engraved-photo"`), **Engraved Archival Guilloché Blind Seals** for *Mode Masqué*, and a quiet `34px` editorial folio switcher.
-  - **Selected Flagship (Locked for Phase 2):** **Edition I — *L’Enquête*** ([`v2/01-le-monde-enquete.html`](./v2/01-le-monde-enquete.html))
+  - **Selected Flagship (Locked & Implemented in `web/`):** **Edition I — *L’Enquête*** ([`v2/01-le-monde-enquete.html`](./v2/01-le-monde-enquete.html))
   - **Retained Reserve Reference:** **Edition III — *L’Instrument*** ([`v2/03-l-instrument-clarte.html`](./v2/03-l-instrument-clarte.html))
 - **`mockups/` root (`01`–`05`, `index.html`) (v1 Archive):** The initial 5 Phase-0 prototypes retained intact for forensic comparison and reuse of the pure calculation & dataset core (`mockups/shared/data.js` and `mockups/shared/engine.js`).
 
@@ -119,4 +119,4 @@ Preserved in the `mockups/` root for transparent design-evolution reference (see
 
 ## Illustrative Scope Notice
 
-All candidate coordinates, polling averages, claim counts, and veracity scores in `mockups/shared/data.js` are **Phase-0 illustrative prototype data** engineered solely to evaluate visual craft, legibility, collision behavior, and interactive UX. Real certified *Commission des sondages* polls, verbatim manifestos, YouTube/TV transcripts, and Gemini × Claude blinded verifications will be produced by the Python pipeline in **Phase 1**.
+All candidate coordinates, polling averages, claim counts, and veracity scores in `mockups/shared/data.js` are **Phase-0 illustrative prototype data** engineered solely to evaluate visual craft, legibility, collision behavior, and interactive UX. Real certified *Commission des sondages* polls, CHES-calibrated candidate stances, flagship scientific evidence briefs, baked `enquete` portraits, and verbatim 2025–2026 campaign claims now live in [`data/`](../data/) (generated and validated by [`pipeline/`](../pipeline/)) and hydrate the production bilingual Next.js *L’Enquête* web application in [`web/`](../web/).

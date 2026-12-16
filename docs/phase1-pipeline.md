@@ -86,6 +86,9 @@ See [`data/README.md`](../data/README.md) for full schemas:
 - `data/calibration/benchmark_claims.json` — 28 canonical verifiable claims with 84 live-verified citations and paired left/right counterfactual frames.
 - `data/seeds/topic_briefs_seed.json` — 12 flagship 2027 scientific evidence briefs (80 live-verified Tier 1–3 citations).
 - `data/seeds/quiz_items_seed.json` — 40 candidate-blind bilingual quiz propositions (`15 core_15` + `25 deepen_pool`, exact zero-sum X/Y balance).
+- `data/seeds/candidate_stances_seed.json` — 180 Core-15 candidate stance slots across 12 active declared contenders (`162` cited across `145` live HTTP 200 URLs; CHES cross-validation Pearson $r = 0.9592$ on $X$, $r = 0.9582$ on $Y$).
+- `data/raw/initial_claims_seed.json` — 32 symmetric verbatim 2025–2026 campaign claims (`8` contenders × `4` claims across all `8` core domains; `30/30` live HTTP 200 URLs).
+- `data/portraits/` — 27 baked `enquete` copperplate-lithograph WebP plates (`220×220`), 26 Engraved Archival Guilloché Blind Seals (`seal_a.svg`–`seal_z.svg`), and SHA-256 `manifest.json`.
 
 ---
 
@@ -185,12 +188,12 @@ uv run fe-pipeline export bundle \
 ```
 
 ### 3.7 `fe-pipeline portraits seals` & `fe-pipeline portraits render`
-Generates pure-SVG **Engraved Archival Guilloché Seals** (`A`–`L`) for *Mode Masqué* (`D39`) and renders parameterized monochrome printmaking plates (`D19`). Production candidate portrait batch plates wait on Phase 0 direction sign-off (`enquete`, `revue`, or `instrument`).
+Generates pure-SVG **Engraved Archival Guilloché Seals** (`A`–`Z`) for *Mode Masqué* (`D39`) and renders parameterized monochrome printmaking plates (`D19`). Phase 0 locked the **`enquete`** preset (`D35`), and all `27` production WebP plates + `26` Guilloché seals (`A`–`Z`) + `manifest.json` are baked in [`data/portraits/`](../data/portraits/).
 
 ```bash
-# Generate Mode Masqué blind seals A–L matching a Phase 0 v2 palette
+# Generate Mode Masqué blind seals matching the locked L’Enquête palette
 uv run fe-pipeline portraits seals \
-  --preset revue \
+  --preset enquete \
   --out-dir ../data/portraits/seals
 
 # Render a single parameterized test plate (copperplate, stipple, or lithograph)
@@ -224,7 +227,7 @@ To eliminate single-model bias at minimal marginal API cost, LLM verification ru
    - Reject unverified DOIs/URLs and ensure any Tier 4 source includes a bilingual `orientation_disclosure`.
 3. **Stage 3A — Blind Envelope & Vault Creation:**
    - Run `fe-pipeline blind prepare <raw_claims.json> --batch-id <id> --out-envelope data/blind/<id>_envelope.json --vault data/blind/relink_vault.json --shuffle-seed 2027 --prompts-dir data/blind/prompts`.
-   - `assert_no_identity_leak` blocks any candidate name, party, acronym, or slogan from entering the envelope. Keep `data/blind/relink_vault.json` (`0600`) strictly local and uncommitted.
+   - `assert_no_identity_leak` blocks any candidate name, party, acronym, or slogan from entering the envelope. The entire `data/blind/` directory (including `0600` `data/blind/relink_vault.json`, envelopes, prompts, and raw model score files) is excluded via `.gitignore` and `.dockerignore` and must remain strictly local and uncommitted.
 4. **Stage 3B — Independent Cross-Model Adversarial Passes:**
    - Feed `<id>_steelman_prompt.md` (Pass A) and `<id>_critique_prompt.md` (Pass B) into separate local **Gemini AI Ultra** and **Claude Max x5** sessions. Neither model sees candidate names, party labels, or verbatim quotes.
    - Generate the blinded 2D scoring prompt via `blinding.build_blind_scoring_prompt(envelope, steelman_map, critique_map)` and score independently on both model families.
@@ -248,13 +251,13 @@ To eliminate single-model bias at minimal marginal API cost, LLM verification ru
 
 ---
 
-## 6. Phase 0 → Phase 2 Handoff Contract
+## 6. Phase 0 → Phase 2 Handoff Contract *(Implemented in `web/` & `infra/`)*
 
-When Phase 0 selects the winning visual identity and Phase 2 (`web/` — Next.js App Router + TypeScript + Tailwind + D3/SVG + `next-intl` + Zod) begins:
+> **Status (2026-12-15):** Phase 0 locked **Edition I — *L’Enquête*** (`enquete`), all `27` production plates + `26` Guilloché seals (`A`–`Z`) are baked in [`data/portraits/`](../data/portraits/), and this handoff contract is fully implemented in [`web/`](../web/) (Phase 2) and [`infra/`](../infra/) (Phase 3).
 
-1. **Schema Parity (Pydantic v2 ↔ Zod):** Mirror every model in [`pipeline/src/french_elections/schemas.py`](../pipeline/src/french_elections/schemas.py) (`Candidate`, `Poll`, `Claim`, `TopicBrief`, `QuizItem`, `AuditReport`, `PortraitCredit`) in TypeScript Zod schemas so Next.js SSG fails fast on any contract drift.
+1. **Schema Parity (Pydantic v2 ↔ Zod):** Mirror every model in [`pipeline/src/french_elections/schemas.py`](../pipeline/src/french_elections/schemas.py) (`Candidate`, `Poll`, `Claim`, `TopicBrief`, `QuizItem`, `AuditReport`, `PortraitCredit`) in TypeScript Zod schemas (`web/src/lib/schemas.ts`) so Next.js SSG fails fast on any contract drift.
 2. **Design-Direction Lock → Production Portrait Plates (`D19`, `D39`):**
-   - Once the user selects a Phase 0 visual direction (`enquete`, `revue`, or `instrument`), lock the corresponding `PortraitStylePreset` in `portraits.py`, fetch all 27 cleared portraits from `data/raw/portrait_sources.json` via `fetch_wikimedia_portrait()`, render uniform monochrome WebP plates via `fe-pipeline portraits render`, generate the credit manifest via `build_credit_manifest()`, and generate *Mode Masqué* blind seals `A`–`L` via `fe-pipeline portraits seals --preset <selected>`.
+   - Locked to `enquete` (`D35`): all 27 cleared portraits from `data/raw/portrait_sources.json` are rendered as uniform `220×220` monochrome WebP plates with `manifest.json` and 26 *Mode Masqué* blind seals `A`–`Z` in [`data/portraits/`](../data/portraits/) (synced into gitignored `web/public/portraits/` at build time via `web/scripts/sync-portraits.mjs`).
 3. **Veracity & Compass Math Parity (`D07`, `D08`, `D20`, `D23`, `D29`):**
    - Client-side interactive filtering (`web/`) must reproduce the exact consensus weights in `veracity.py` (`high=1.00`, `moderate=0.60`, `contested=0.25`, `insufficient_data=0.00`) and the exact weighted 2D projection & multi-dimensional L1 match equations in `compass_math.py`.
 4. **Privacy-by-Design Controls (`D30`, `D37`):**

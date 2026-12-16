@@ -108,7 +108,7 @@ $$\sum_{j \in J} a_{j,X} = 0 \quad \text{and} \quad \sum_{j \in J} a_{j,Y} = 0$$
 
 Every item carries a primary loading in $\{-1.0, +1.0\}$ (matching its `polarity`) and a secondary loading in $\{-0.5, 0.0, +0.5\}$. Exact signed and absolute weight sums verified programmatically over [`data/seeds/quiz_items_seed.json`](../data/seeds/quiz_items_seed.json):
 
-| Subset | $N$ | $\sum a_{j,X}$ | $\sum a_{j,X}^+$ / $\sum a_{j,X}^-$ | $\sum |a_{j,X}|$ | $\sum a_{j,Y}$ | $\sum a_{j,Y}^+$ / $\sum a_{j,Y}^-$ | $\sum |a_{j,Y}|$ | Uniform $u=+1$ | Uniform $u=-1$ |
+| Subset | $N$ | $\sum a_{j,X}$ | $\sum a_{j,X}^+$ / $\sum a_{j,X}^-$ | $\sum \lvert a_{j,X} \rvert$ | $\sum a_{j,Y}$ | $\sum a_{j,Y}^+$ / $\sum a_{j,Y}^-$ | $\sum \lvert a_{j,Y} \rvert$ | Uniform $u=+1$ | Uniform $u=-1$ |
 |---|---:|---:|---|---:|---:|---|---:|---|---|
 | **`core_15`** | 15 | **`0.0`** | `+4.5` / `-4.5` | `9.0` | **`0.0`** | `+4.0` / `-4.0` | `8.0` | `(0.0, 0.0)` | `(0.0, 0.0)` |
 | **`deepen_pool`** | 25 | **`0.0`** | `+6.5` / `-6.5` | `13.0` | **`0.0`** | `+7.0` / `-7.0` | `14.0` | `(0.0, 0.0)` | `(0.0, 0.0)` |

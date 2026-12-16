@@ -183,16 +183,16 @@ All programmatic checks were executed inside [`pipeline/`](../pipeline/) via `uv
 
 ## 7. Next Steps — Running Stage 2 & Stage 3 Blinded Evaluation (`D34`)
 
-To prepare a local blinded Gemini AI Ultra × Claude Max x5 handoff batch from this seed file (keeping the private relink vault strictly outside Git):
+To prepare a local blinded Gemini AI Ultra × Claude Max x5 handoff batch from this seed file (keeping all blind envelopes, prompts, and the `0600` relink vault inside gitignored `data/blind/`):
 
 ```bash
 cd pipeline
 uv run fe-pipeline blind prepare ../data/raw/initial_claims_seed.json \
-  --batch-id phase1-batch-001 \
-  --out-envelope ../data/blind_batches/phase1-batch-001_envelope.json \
-  --vault /tmp/fe_private_relink_vault_001.json \
+  --batch-id batch-2026-12-15-001 \
+  --out-envelope ../data/blind/batch_001_envelope.json \
+  --vault ../data/blind/relink_vault.json \
   --shuffle-seed 2027 \
-  --prompts-dir ../data/blind_batches/prompts
+  --prompts-dir ../data/blind/prompts
 ```
 
 1. **Stage 2 (Citation Gate):** Retrieve and verify Tier 1–3 institutional/peer-reviewed citations (INSEE, Eurostat, OECD, DREES, SSMSI, RTE, Cour des comptes, Conseil constitutionnel, OpenAlex/Crossref) and populate Wayback Machine `archive_url` snapshots (`D14`, `D16`).

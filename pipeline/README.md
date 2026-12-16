@@ -6,6 +6,8 @@ All constants, schemas, and epistemic gates in this package mirror the foundatio
 - [`docs/architecture.md`](../docs/architecture.md)
 - [`docs/methodology.md`](../docs/methodology.md)
 - [`docs/decisions.md`](../docs/decisions.md) (`D01–D39`)
+- [`docs/phase1-pipeline.md`](../docs/phase1-pipeline.md) (detailed CLI & Gemini × Claude handoff runbook)
+- [`data/README.md`](../data/README.md) (corpus inventory, schemas & zero-hallucination policy)
 
 ---
 
@@ -21,34 +23,40 @@ uv sync
 Common commands:
 
 ```bash
-# Run unit tests
-cd pipeline && uv run pytest
+# Run full cross-file corpus, Loi 1977, citation & FR micro-typography gate (9/9 gates)
+cd pipeline && uv run fe-pipeline validate-all
+
+# Run deterministic offline unit & CLI test suite (414 tests)
+cd pipeline && uv run pytest -q
 
 # Run linter
 cd pipeline && uv run ruff check src tests
 
-# CLI entry point (implemented in Wave 2: french_elections.cli:app)
+# CLI entry point (french_elections.cli:app)
 cd pipeline && uv run fe-pipeline --help
 ```
 
 ---
 
-## 2. Module Map
+## 2. Module Map (Phase 1 — Built & Verified)
 
 | Module | Status | Responsibility |
 |---|---|---|
-| `src/french_elections/config.py` | Ready (Phase 1 Foundation) | Methodology constants (polling thresholds, consensus weights, quiz & privacy thresholds) and canonical repo/data `Path` constants (zero filesystem side effects on import). |
-| `src/french_elections/schemas.py` | Ready (Phase 1 Foundation) | Strict Pydantic v2 contracts (`extra="forbid"`) for candidates, polls, claims, 2D evaluations, 4-tier citations, topic briefs, adaptive quiz items, blinded LLM batch envelopes, self-audit reports, portrait credits, and editorial annotations. |
-| `src/french_elections/typography.py` | Ready (Phase 1 Foundation) | *Imprimerie nationale* French micro-typography formatter & linter (`\u202F` before `: ; ! ? %`, `«\u202F...\u202F»`, French decimal/thousands formatting, URL/DOI/timestamp-safe `check_french_typography`). |
-| `src/french_elections/portraits.py` | Ready (Phase 1 — `D19` & `D39`) | Parameterized editorial portrait printmaking engine (`enquete`, `revue`, `instrument`), Wikimedia Commons fetcher/manifest, and *Mode Masqué* archival Guilloché SVG seals. |
-| `src/french_elections/polls.py` | Wave 2 | Commission des sondages poll ingestion, 90-day eligibility gating, and 21-day half-life recency weighting. |
-| `src/french_elections/citations.py` | Wave 2 | Programmatic citation gate (OpenAlex, Crossref, HAL, INSEE, Eurostat, passage verification). |
-| `src/french_elections/ingestion/` | Wave 2 | Multi-source ingestion (`parliament.py`, `youtube.py`, `manifestos.py` for `D15`, `D16`, `D37`). |
-| `src/french_elections/blinding.py` | Wave 2 | Candidate-masking neutralizer and Gemini × Claude `BlindBatchEnvelope` handoff workflow. |
-| `src/french_elections/veracity.py` | Wave 2 | Consensus-weighted veracity scoring and `D23` compass filter lenses. |
-| `src/french_elections/audit.py` | Wave 2 | Coverage symmetry, calibration benchmark, counterfactual framing, and Krippendorff's $\alpha$ self-audit suite. |
-| `src/french_elections/exports.py` | Wave 2 | Versioned CSV, JSON, Parquet, and BibTeX/APA open-data export bundles (`D18`, `D25`). |
-| `src/french_elections/cli.py` | Wave 2 | Typer + Rich CLI exposed as `fe-pipeline`. |
+| `src/french_elections/config.py` | Ready (Verified) | Methodology constants (polling thresholds, consensus weights, quiz & privacy thresholds) and canonical repo/data `Path` constants (zero filesystem side effects on import). |
+| `src/french_elections/schemas.py` | Ready (Verified) | Strict Pydantic v2 contracts (`extra="forbid"`) for candidates, polls, claims, 2D evaluations, 4-tier citations, topic briefs, adaptive quiz items, blinded LLM batch envelopes, self-audit reports, portrait credits, and editorial annotations. |
+| `src/french_elections/typography.py` | Ready (Verified) | *Imprimerie nationale* French micro-typography formatter & linter (`\u202F` before `: ; ! ? %`, `«\u202F...\u202F»`, French decimal/thousands formatting, URL/DOI/timestamp-safe `check_french_typography`). |
+| `src/french_elections/portraits.py` | Ready (Verified — `D19` & `D39`) | Parameterized editorial portrait printmaking engine (`enquete`, `revue`, `instrument`), Wikimedia Commons fetcher/manifest, and *Mode Masqué* archival Guilloché SVG seals (rendered `27` WebP plates + `26` seals `A`–`Z` in `data/portraits/`). |
+| `src/french_elections/polls.py` | Ready (Verified) | *Commission des sondages* poll ingestion, *Loi du 19 juillet 1977* metadata validation, 90-day `D05` eligibility gating, and 21-day half-life recency weighting. |
+| `src/french_elections/citations.py` | Ready (Verified) | Programmatic anti-hallucination citation gate (OpenAlex, Crossref, HAL, live HTTP, Wayback, passage overlap) and deterministic 4-tier evidence classifier (`D09`, `D14`). |
+| `src/french_elections/ingestion/` | Ready (Verified) | Multi-source ingestion (`parliament.py`, `youtube.py`, `manifestos.py` for `D15`, `D16`, `D37`). |
+| `src/french_elections/blinding.py` | Ready (Verified) | Candidate/party/slogan identity-leak detector, `0600` private relink vaults, Gemini × Claude `BlindBatchEnvelope` handoffs, and $\lvert \Delta S \rvert > 15$ reconciliation (`D12`, `D13`, `D34`). |
+| `src/french_elections/veracity.py` | Ready (Verified) | Consensus-weighted veracity scoring (`1.0 / 0.6 / 0.25 / 0.0`) and `D23` compass filter lenses. |
+| `src/french_elections/compass_math.py` | Ready (Verified) | Weighted 2D coordinate projection, CHES/MARPOR deltas, hybrid multi-dimensional L1 matching, variance-maximizing Deepen Precision selector, and CNIL `N >= 25` aggregate gating (`D20`, `D27`, `D29`, `D30`). |
+| `src/french_elections/audits.py` | Ready (Verified) | Published Methodology-tab self-audit suite: Coverage Symmetry (`1 − Gini`), Calibration Benchmark drift, Counterfactual Left/Right Framing sensitivity, and exact Krippendorff's $\alpha$ (`D17`). |
+| `src/french_elections/exports.py` | Ready (Verified) | Deterministic versioned JSON, CSV, Snappy Parquet, pure-ASCII BibTeX, APA 7th, and SHA-256 `manifest.json` open-data export bundles (`D18`, `D25`). |
+| `src/french_elections/cli.py` | Ready (Verified) | Typer + Rich CLI exposed as `fe-pipeline` (`polls`, `citations`, `blind`, `youtube`, `audit`, `export`, `portraits`, `validate-all`). |
+
+**Verification Status:** `414 / 414` deterministic offline unit & CLI tests passing across `9` test modules (`tests/test_*.py`), `ruff check src tests` clean, and `fe-pipeline validate-all` passing `9 / 9` integrity gates.
 
 ---
 
@@ -69,5 +77,5 @@ All models inherit from `StrictModel` (`extra="forbid"`, `validate_assignment=Tr
 ## 4. Parallel Session Non-Interference & Git Workflow
 
 - **Explicit staging only:** Always stage explicit file paths (`git add <file1> <file2> ...`). **Never** run `git add .` or `git add -A` so concurrent work in `mockups/` or root documentation is never inadvertently staged or overwritten.
-- **No secrets or caches in Git:** `.env`, `.env.*`, `pipeline/.venv/`, and `data/cache/` are ignored via `.gitignore`.
-- **Verification before commit:** Run both `uv run pytest` and `uv run ruff check src tests` inside `pipeline/` before committing any pipeline change.
+- **No secrets, blind vaults, or caches in Git (`D03`, `D12`):** `.env`, `.env.*`, `infra/config.env`, `pipeline/.venv/`, `data/cache/`, and the entire `data/blind/` directory (envelopes, handoff prompts, `0600` `relink_vault.json`, and raw model score files) are ignored via `.gitignore` (and stripped from container builds via `.dockerignore`).
+- **Verification before commit:** Run `uv run pytest -q`, `uv run ruff check src tests`, and `uv run fe-pipeline validate-all` inside `pipeline/` before committing any pipeline or corpus change.

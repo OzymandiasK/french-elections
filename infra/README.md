@@ -2,6 +2,7 @@
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
 **Target Region:** `europe-west9` (Paris, France — strict EU data residency & low latency)  
+**Status:** Built & Locally Verified (`43/43` standalone Docker + CNIL zero-cookie checks passing; live GCP provisioning intentionally deferred until full completion)  
 **Design Decisions:** `D03`, `D30`, `D33`, `D36` ([`docs/decisions.md`](../docs/decisions.md), [`docs/architecture.md`](../docs/architecture.md))
 
 ---
@@ -127,7 +128,7 @@ Checks `/api/health`, `/fr`, `/en`, `/fr/themes`, `/fr/quiz`, `/fr/methode`, `/p
 
 ### Step 5 — Publish Versioned Open-Data Export Bundles
 
-After generating a release bundle in `data/exports/<version>/`:
+After generating a release bundle in `data/exports/<version>/` (via `cd pipeline && uv run fe-pipeline export bundle --out-dir ../data/exports/v0.1.0 ...`):
 
 ```bash
 infra/03-publish-exports.sh v0.1.0 --update-latest
@@ -146,7 +147,7 @@ Political opinion is sensitive personal data under **GDPR Art. 9 / CNIL**. This 
    - No session, analytics, or consent cookies are emitted anywhere; `04-verify-production.sh` enforces `Set-Cookie` absence on every route.
 2. **Zero-PII Abuse Protection (Active by Default):**
    - Strict `.strict()` Zod schema rejects unknown/PII fields with HTTP `400`.
-   - `16 KB` request payload ceiling + global aggregate per-instance burst token bucket (`QUIZ_STATS_BURST_LIMIT_PER_MIN=600`) with zero IP or device-fingerprint keying.
+   - `16 KiB` request payload ceiling + global aggregate per-instance burst token bucket (`QUIZ_STATS_BURST_LIMIT_PER_MIN=600`) with zero IP or device-fingerprint keying.
    - Cloud Run `--max-instances=10` and `--concurrency=80` bound peak blast radius.
    - Respondent distributions remain redacted (`null`) until `N >= 25` completions.
 3. **Optional Invisible reCAPTCHA Enterprise (`RECAPTCHA_ENTERPRISE_ENABLED=false` by Default):**

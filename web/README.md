@@ -70,8 +70,8 @@ Zero GCP credentials are needed during `npm run dev`, `npm test`, or `npm run bu
 | `FIRESTORE_EMULATOR_HOST` | unset | Point Firestore client at a local emulator for integration testing |
 | `QUIZ_STATS_CACHE_TTL_MS` | `45000` (clamped `5000..60000`) | Server-side shard-merge read cache TTL (ms) with single-flight dedupe |
 | `QUIZ_STATS_BURST_LIMIT_PER_MIN` | `600` | Unkeyed per-instance aggregate POST burst cap (zero IP/cookie keying) |
-| `GCP_REGION` | `local` | Region string reported by `GET /api/health` (`europe-west9` on Cloud Run) |
-| `RECAPTCHA_ENTERPRISE_ENABLED` | `false` | Optional opt-in invisible reCAPTCHA Enterprise gate (requires `RECAPTCHA_PROJECT_ID` + `RECAPTCHA_SITE_KEY`; disabled by default for zero third-party cookies) |
+| `GCP_REGION` / `CLOUD_RUN_REGION` | `local` | Region string reported by `GET /api/health` (`europe-west9` on Cloud Run) |
+| `RECAPTCHA_ENTERPRISE_ENABLED` | `false` | Optional opt-in invisible reCAPTCHA Enterprise gate (requires `RECAPTCHA_PROJECT_ID` + `RECAPTCHA_SITE_KEY`; optional `RECAPTCHA_API_KEY`, `RECAPTCHA_MIN_SCORE` default `0.5`, `RECAPTCHA_EXPECTED_ACTION` default `quiz_stats_submit`; disabled by default for zero third-party cookies) |
 
 ---
 
@@ -99,7 +99,7 @@ Zero GCP credentials are needed during `npm run dev`, `npm test`, or `npm run bu
 | `src/lib/math.ts` | Client & Server | Exact TypeScript port of `compass_math.py`, `veracity.py`, `resolveCollisions`, `computePollingRadius`, and `mineralSpectrum`. |
 | `src/lib/typography.ts` | Client & Server | *Imprimerie nationale* formatting (`formatNumber`, `formatPercent`, `formatCoord`, `formatQuote`, `formatEditorialDate`, `pickLocaleText`). |
 | `src/lib/data.ts` | Server only | Memoized (`React.cache`) build-time loader reading real validated JSON directly from `../data/`. Honestly surfaces `"Évaluation à l’aveugle en cours"` / `"Blinded audit in progress"` for un-relinked claims rather than fabricating verdicts. |
-| `src/lib/quiz-stats-store.ts` | Server only | Pluggable 10-shard anonymous quiz stats adapter (`InMemoryShardedQuizStatsStore` & `FirestoreShardedQuizStatsStore`) using atomic `WriteBatch` `FieldValue.increment(±1)`, dot-safe Likert keys (`m1|m05|z0|p05|p1|skip`), `deepen_delta` non-double-counting, and `45s` single-flight read caching. |
+| `src/lib/quiz-stats-store.ts` | Server only | Pluggable 10-shard anonymous quiz stats adapter (`InMemoryShardedQuizStatsStore` & `FirestoreShardedQuizStatsStore`) using atomic `WriteBatch` `FieldValue.increment(±1)`, dot-safe Likert keys (`m1`, `m05`, `z0`, `p05`, `p1`, `skip`), `deepen_delta` non-double-counting, and `45s` single-flight read caching. |
 | `src/lib/quiz-protection.ts` | Server only | Zero-PII abuse protection for `/api/quiz/stats`: `16 KiB` payload cap, unkeyed global aggregate burst token bucket (`600/min` default), and opt-in invisible reCAPTCHA Enterprise verifier (`false` by default). |
 
 ---
@@ -114,4 +114,4 @@ Each of the 5 *L’Enquête* views is cleanly isolated under its own component d
 4. **Adaptive Quiz & Share Card (`src/components/quiz/` + `src/app/api/quiz/stats/route.ts`)**: `QuizWorkspace`, `DeepenPrecisionPanel`, `QuizResultsCompass` (4-slot collision-free `"Vous"`/`"You"` label halo + CNIL `N >= 25` `d3.contours` density overlay), `CandidateMatchList`, `RespondentDistributions`, `ShareAndSciencePanel`, `shareCard.ts`, `copy.ts`.
 5. **Methodology, Self-Audit & Exports (`src/components/methode/`)**: `MethodologyView`, `EditorialMethodologySections`, `CoverageSymmetryVisualizer`, `CrossModelReliabilityPanel`, `CalibrationExplorer`, `OpenDataExporterHub`, `RegistriesSection`, `exporters.ts`, `copy.ts`.
 
-> **Verified Invariants:** 12 Anti-Slop Design Laws (`../docs/design-taste-research.md`) audited across desktop (`1440×900`) and mobile (`390×844`), zero `ModeMasqueContext` DOM/ARIA leaks, zero *Imprimerie nationale* French micro-typography errors across `messages/fr.json` and all 5 `copy.ts` modules, and `0` TypeScript / ESLint / build / console / HTTP defects across all `91` SSG pages + `/api/quiz/stats`.
+> **Verified Invariants:** 12 Anti-Slop Design Laws (`../docs/design-taste-research.md`) audited across desktop (`1440×900`) and mobile (`390×844`), zero `ModeMasqueContext` DOM/ARIA leaks, zero *Imprimerie nationale* French micro-typography errors across `messages/fr.json` and all 5 `copy.ts` modules, `14/14` offline unit/route tests passing, `0` TypeScript / ESLint / build / console / HTTP defects across all `91` SSG pages + `2` API routes (`/api/quiz/stats` & `/api/health`), and `43/43` standalone Docker `infra/04-verify-production.sh --smoke-write` + `N=25` anonymity threshold checks passing with `0` `Set-Cookie` headers.
