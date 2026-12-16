@@ -4,6 +4,28 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.2.2] — 2026-12-16
+
+### Delivered — Editorial Dark Mode (*Édition Nuit*), Unified `#F8F9FA` Light Ground, Hero Quiz CTA & Roussel Annotation Fix
+Completed the `v0.2.2` product and visual upgrade across the portrait pipeline and bilingual Next.js web application ([`docs/v0.2.2-dark-mode-and-hero-cta.md`](./v0.2.2-dark-mode-and-hero-cta.md)):
+
+- **Unified `#F8F9FA` Cool Light Ground & Zero-Tint-Shift *Mode Masqué* (`D45`):**
+  - Standardized Light Mode (`web/src/app/globals.css`, `web/src/app/icon.svg`, `web/src/components/quiz/shareCard.ts`) to neutral-cool archival mist `--paper: #F8F9FA` (`--paper-recessed: #F1F3F5`, `--chart-empty-cell: #ECEFF2`) and locked `--paper-masked: var(--paper)` and `--masthead-bg-masked: var(--masthead-bg)` in both Light (`#F8F9FA`) and Dark (`#12161B`) editions, eliminating background jumps when toggling *À l’aveugle* / *Bas les masques*.
+  - Updated `STYLE_PRESETS["enquete"]` (`paper_hex="#F8F9FA"`, `vellum_hex="#F8F9FA"`) in `pipeline/src/french_elections/portraits.py` and `pipeline/tests/test_portraits.py`, re-baked all **`27/27`** `.webp` candidate portrait plates (`220×220`, `419,854` bytes total, 27/27 SHA-256 checksums refreshed in `data/portraits/manifest.json`), verified all **`26/26`** `#F8F9FA` Guilloché blind seals, and synced all `54` assets byte-identically to gitignored `web/public/portraits/`.
+- **Editorial Dark Mode — *Édition Nuit* (`#12161B`, `D46`):**
+  - Added zero-FOUC OS-aware Dark Mode (`@media (prefers-color-scheme: dark) :root:not([data-theme="light"])`) paired with explicit `:root[data-theme="dark"]` / `:root[data-theme="light"]` overrides, strictly in-memory `ThemeContext.tsx` (zero cookies, zero `localStorage`/`sessionStorage`, live `matchMedia` sync, zero hydration drift), and a whisper-quiet Sun/Moon icon toggle in `MastheadNav.tsx` with single-row `390px`/`375px` mobile masthead fit even in *Mode Masqué*.
+  - Calibrated every route, SVG chart, slide-over drawer, `<option>` control, and `1200×630` `<canvas>` Share Card (`shareCard.ts` + `ShareAndSciencePanel.tsx`) to `#12161B` / `#181D24` / `#1C222B` slate-obsidian surfaces, luminance-lifted accents (`#4DA6D4` / `#DDA932`), and dark-safe mineral spectrum rings (`mineralSpectrum()` / `ringColorDark`), keeping candidate `.webp` portraits non-inverted (`brightness(0.90) contrast(1.04)`) and rendering Guilloché seals as crisp silver-on-obsidian (`invert(0.88) hue-rotate(180deg) brightness(0.95)`).
+- **Paired Editorial Hero Quiz CTA (`D47`) & Compass Annotation Clearance Fix:**
+  - Placed **`Découvrir mon candidat`** / **`Find my candidate`** (with matching blind-quiz whisper caption in `web/messages/{fr,en}.json`, zero em dashes) side-by-side with `« Juger à l’aveugle »` in `CompassStage.tsx` + `compass.module.css` (symmetric 2-column mobile grid down to `375px`, compact single-baseline desktop layout keeping the 2D compass above the fold on `1440×900`).
+  - Repositioned `left-economic-gap` (`(-0.77, 0.66)`, `labelX: 286, labelY: 214`) and nudged `market-right-cluster` (`labelX: 822, labelY: 336`) in `web/src/components/compass/copy.ts` for generous clearance around Fabien Roussel's portrait and Teddy Riner's partial-coverage ring.
+- **Full `v0.2.2` Verification Sign-Off:**
+  - **Pipeline:** `uv run pytest -q` **`534/534` passed** (`2.27s`); `uv run fe-pipeline validate-all` **`11/11` passed**.
+  - **Web:** `npm test` **`115/115` passed** (`39` suites, including expanded `web/tests/theme-and-cta.test.ts`), `npx next typegen` OK, `npx tsc --noEmit` `0` errors, `npm run lint` `0` errors/warnings, `npm run build` **`95/95` static pages** + `54` synced portrait/seal assets.
+  - **Docker & CNIL Gate:** Built `french-elections-web:v0.2.2` and passed **`59/59`** `infra/04-verify-production.sh --smoke-write` checks (`0` `Set-Cookie`, full CSP + HSTS, `/api/health`, strict PII/allowlist 400 checks, zero double-counting).
+  - **Playwright 4-State Desktop (`1440×900`), Mobile (`390×844`) & Tablet (`1024×900`) Visual QA:** **`147/147` assertions PASS (`0` failed)** across `9` routes × `4` states (Light, Light + *Mode Masqué*, Dark, Dark + *Mode Masqué*) + **`44/44`** visually inspected screenshots (`rgb(248, 249, 250)` & `rgb(18, 22, 27)` exact zero tint shift, OS dark zero-FOUC, zero cookies/storage/errors/overflow/em dashes, Roussel clearance, non-inverted portraits, and silver-on-obsidian seals).
+
+---
+
 ## [v0.2.1] — 2026-12-16
 
 ### Delivered — Editorial Polish, Anti-Bias Unified Quiz, Kernel-Smoothed Polling Curve, Contract P Palette, Visual Remediation & Keyless GCP WIF CD

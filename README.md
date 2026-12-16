@@ -64,7 +64,8 @@ french-elections/
 │   ├── v0.2.1-polling-chart.md      # v0.2.1: Primary-default kernel-smoothed candidate polling curve
 │   ├── v0.2.1-visual-artifact-audit.md # v0.2.1: Contract P palette, Mode Masqué audit & Playwright QA sign-off
 │   ├── v0.2.1-gcp-cicd.md           # v0.2.1: Keyless GitHub Actions WIF CD & NEXT_PUBLIC_CONTACT_EMAIL propagation
-│   └── v0.2.1-launch-report.md      # v0.2.1: Live GCP europe-west9 launch report, verification matrix & rollback guide
+│   ├── v0.2.1-launch-report.md      # v0.2.1: Live GCP europe-west9 launch report, verification matrix & rollback guide
+│   └── v0.2.2-dark-mode-and-hero-cta.md # v0.2.2: Editorial Dark Mode (Édition Nuit), #F8F9FA ground, hero quiz CTA & QA report
 ├── mockups/                         # Phase 0 (Completed): locked L’Enquête visual reference
 │   ├── README.md                    # v2 & v1 mockup guide, shared JS contract & portrait credits
 │   ├── v2/                          # Phase 0 v2: locked flagship, retained reserve & Sommaire
@@ -93,7 +94,7 @@ french-elections/
 │   ├── Dockerfile                   # Multi-stage Node 22-alpine standalone image (Contract D build args, non-root :8080)
 │   ├── messages/                    # Bilingual FR/EN UI copy (Imprimerie nationale micro-typography)
 │   ├── scripts/sync-portraits.mjs   # Build-time copy from data/portraits/ -> gitignored public/portraits/
-│   ├── tests/                       # 98 deterministic offline unit, contract & integration tests (32 suites)
+│   ├── tests/                       # 115 deterministic offline unit, contract & integration tests (39 suites)
 │   └── src/                         # App Router routes (95 SSG pages incl. /mentions-legales + /robots.txt + /sitemap.xml + 2 API routes)
 ├── infra/                           # GCP europe-west9 Cloud Run + Firestore + Monitoring + WIF IaC (locally verified)
 │   ├── README.md                    # Operator runbook, EU data residency, staging→prod flow, cost & rollback guide
@@ -101,9 +102,10 @@ french-elections/
 │   ├── firestore.rules              # Deny-all direct client Firestore security rules
 │   ├── cloudbuild.yaml              # Cloud Build spec pushing to europe-west9 Artifact Registry with Contract D args
 │   └── 01..06-*.sh                  # Bootstrap/IAM/budgets, staging/prod deploy, audit-gated exports, E2E verifier, monitoring & WIF setup
-└── prompts/                         # Parallel `/swarm` execution runbooks & session prompts (`v0.2.0` & `v0.2.1`)
+└── prompts/                         # Parallel `/swarm` execution runbooks & session prompts (`v0.2.0`, `v0.2.1` & `v0.2.2`)
     ├── v0.2.0/                      # Master contracts + 6 parallel Wave 1, Wave 2 integration & Wave 3 launch prompts
-    └── v0.2.1/                      # Contract P + 4 parallel Wave 1 polish/CD buckets & Wave 2 visual QA/release prompt
+    ├── v0.2.1/                      # Contract P + 4 parallel Wave 1 polish/CD buckets & Wave 2 visual QA/release prompt
+    └── v0.2.2/                      # Editorial Dark Mode (Édition Nuit), unified #F8F9FA light ground & hero quiz CTA prompt
 ```
 
 ---
@@ -120,7 +122,7 @@ npm install
 npm run dev                        # Starts local FR/EN dev server (auto-syncs portraits)
 # Open http://localhost:3000/fr (or /en)
 
-# Verification gates (98 unit/contract/integration tests across 32 suites, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
+# Verification gates (115 unit/contract/integration tests across 39 suites, 0 TS errors, 0 ESLint warnings, 95 SSG pages + 2 API routes)
 npm test && npx next typegen && npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -186,6 +188,11 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
   - **Primary-Default Kernel-Smoothed Candidate Polling Curve ([`docs/v0.2.1-polling-chart.md`](docs/v0.2.1-polling-chart.md)):** Defaulted `PollingTrendChart` to `Hypothèses principales` (with automatic alt-only fallback) and a Nadaraya–Watson Gaussian kernel-smoothed trend line (`14–18` day adaptive bandwidth, weighted dispersion whisper band, *Mode Masqué* `redactHypothesisLabel`).
   - **Keyless GitHub Actions WIF CD & `NEXT_PUBLIC_CONTACT_EMAIL` ([`docs/v0.2.1-gcp-cicd.md`](docs/v0.2.1-gcp-cicd.md)):** Added `.github/workflows/cd.yml` and `infra/06-setup-github-wif.sh` for keyless OIDC staging → human-approved production promotion on GCP `europe-west9`, and wired `NEXT_PUBLIC_CONTACT_EMAIL` end-to-end across all 6 layers.
   - **Wave 3 Live Launch ([`docs/v0.2.1-launch-report.md`](docs/v0.2.1-launch-report.md)):** Deployed live on GCP `europe-west9` (`french-elections-web-00001-g2l`, `sha-67a3493`) with Firestore Native deny-all rules, public GCS `v0.2.0` + `latest/` open-data exports, Cloud Monitoring `/api/health` uptime check + email alert policy, `20 EUR/month` budget alert, public GitHub repository (`D03`), and `production` Environment Required Reviewers. Verified `534/534` pytest, `11/11` `fe-pipeline validate-all`, `99/99` web tests (`32` suites), `59/59` live staging Firestore `--smoke-write` (+ verified `0`-doc shard reset), `53/53` keyless WIF CD staging dispatch, `53/53` strictly read-only live production checks (`totalCompletions === 0`), and `85/85` live Playwright Desktop + Mobile smoke checks (`0` cookies/errors/overflow).
+- **`v0.2.2` Editorial Dark Mode (*Édition Nuit*), Unified `#F8F9FA` Ground & Hero Quiz CTA (Completed & Verified — Ready for Release Push):**
+  - **Unified Cool `#F8F9FA` Ground & Zero-Tint-Shift *Mode Masqué* (`D45`, [`docs/v0.2.2-dark-mode-and-hero-cta.md`](docs/v0.2.2-dark-mode-and-hero-cta.md)):** Standardized Light Mode ground to `#F8F9FA` (`--paper-recessed: #F1F3F5`) with `--paper-masked: var(--paper)` in both Light (`#F8F9FA`) and Dark (`#12161B`) editions; re-baked all `27` `.webp` candidate plates (`419,854` bytes) to `paper_hex="#F8F9FA"` alongside `26/26` verified `#F8F9FA` Guilloché seals (`534/534` pytest, `11/11` `fe-pipeline validate-all`).
+  - **Zero-Cookie OS-Aware Editorial Dark Mode (*Édition Nuit*, `#12161B`, `D46`):** Added zero-FOUC `@media (prefers-color-scheme: dark)` CSS + explicit `[data-theme="dark"]` / `[data-theme="light"]` overrides via in-memory `ThemeContext.tsx` (zero cookies, zero `localStorage`/`sessionStorage`) and a compact Sun/Moon toggle in `MastheadNav.tsx`; calibrated all routes, SVG charts, ClaimSheet drawer, dark-mode `shareCard.ts` PNG exports, non-inverted candidate portraits, and silver-on-obsidian Guilloché seals.
+  - **Paired Hero Quiz CTA (`D47`) & Roussel Clearance Fix:** Added `Découvrir mon candidat` / `Find my candidate` side-by-side with `« Juger à l’aveugle »` in `CompassStage.tsx` (2-column mobile grid, above-the-fold desktop compass) and repositioned `left-economic-gap` & `market-right-cluster` annotations for clean portrait/ring clearance.
+  - **Full `v0.2.2` Verification:** `115/115` web tests (`39` suites), `next typegen` / `tsc` / `eslint` / `next build` (`95/95` SSG pages), `59/59` standalone Docker (`french-elections-web:v0.2.2`) CNIL/security checks, and `147/147` Playwright 4-state Desktop/Mobile/Tablet assertions with `44` visually inspected screenshots (`0` failures).
 
 ---
 
@@ -213,6 +220,8 @@ Use the whisper-quiet `34px` top editorial folio bar to compare the locked flags
 - [`v0.2.1` Contract P Palette, Visual Artifact Audit & Playwright QA Sign-Off (`docs/v0.2.1-visual-artifact-audit.md`)](docs/v0.2.1-visual-artifact-audit.md)
 - [`v0.2.1` Keyless GitHub Actions WIF CD & `NEXT_PUBLIC_CONTACT_EMAIL` (`docs/v0.2.1-gcp-cicd.md`)](docs/v0.2.1-gcp-cicd.md)
 - [`v0.2.1` Live Production Launch Report & Rollback Runbook (`docs/v0.2.1-launch-report.md`)](docs/v0.2.1-launch-report.md)
+- [`v0.2.2` Editorial Dark Mode (*Édition Nuit*), Unified `#F8F9FA` Ground & Hero Quiz CTA Report (`docs/v0.2.2-dark-mode-and-hero-cta.md`)](docs/v0.2.2-dark-mode-and-hero-cta.md)
+- [`v0.2.2` Editorial Dark Mode & Hero Quiz CTA Swarm Prompt (`prompts/v0.2.2/01-dark-mode-and-hero-quiz-cta.md`)](prompts/v0.2.2/01-dark-mode-and-hero-quiz-cta.md)
 - [`v0.2.1` Parallel Polish, Anti-Bias Quiz, Polling Chart, Visual Artifact Audit & GCP WIF CD Swarm Prompts (`prompts/v0.2.1/README.md`)](prompts/v0.2.1/README.md)
 - [`v0.2.0` Parallel `/swarm` Orchestration Prompts (`prompts/v0.2.0/README.md`)](prompts/v0.2.0/README.md)
 - [Consolidated Changelog (`docs/changelog.md`)](docs/changelog.md)
