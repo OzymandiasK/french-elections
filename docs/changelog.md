@@ -4,6 +4,17 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [0.8.2] — 2026-12-16
+
+### Added — `v0.2.0` Parallel `/swarm` Execution Prompts & Shared Cross-Session Contracts (`prompts/v0.2.0/`)
+Authored a conflict-free, wave-orchestrated set of 8 `/swarm` session prompts for parallel Gemini 4 Neon (Extra High) execution targeting the `v0.2.0` epistemic, UX, legal, CI, and GCP production launch milestones:
+- **Master Runbook & Frozen Cross-Session Contracts ([`prompts/v0.2.0/README.md`](../prompts/v0.2.0/README.md)):** Enforces strict disjoint file ownership, zero concurrent Wave-1 `git commit`s, isolated `pytest`/`ruff` caches, and 4 frozen JSON/env contracts (`Contract A` nullable `insufficient_data` calibration bands, `Contract B` `parliamentary_consistency.json`, `Contract C` `deepen_stances_seed.json`, `Contract D` web↔infra env vars, `/mentions-legales`, `/robots.txt`, `/sitemap.xml`, CSP/HSTS).
+- **Wave 1 (6 Parallel Zero-Overlap Sessions):** `01-epistemology-calibration-roster.md` (`hollande` D05 eligibility fix, `benchmark_claims_v2.json` + 14 polarity fixes, consensus rubric tightening), `02-deepen-quiz-stances.md` (`300` verified `deepen_pool` candidate stances), `03-corpus-scaleup-claims-youtube.md` (Batch 002 claims, `≥ 12` `yt-dlp`-verified YouTube debate claims, Wayback snapshots, Gemini blind scoring + Claude Max handoff), `04-parliamentary-voting-records.md` (live AN/Sénat/EP roll-call ingestion + `parliamentary_consistency.json`), `05-web-hardening-legal-ux.md` (LCEN `/mentions-legales`, SEO/OG/sitemap/robots, CSP+HSTS, lazy opt-in reCAPTCHA frontend, `riner` partial-coverage & min-`N` caveats, parliamentary + GCS export hydration), and `06-infra-ci-gcp-staging.md` (GitHub Actions CI, Cloud Build SA IAM, `--private` staging, budget/uptime monitoring, audit-gate export safeguard).
+- **Wave 2 & Wave 3 Prompts:** `07-integration-reconciliation-release.md` (cross-track integration, genuine Gemini × Claude Stage-4 reconciliation, `audit-v0.2.0`, full E2E/Docker verification, atomic commits) and `08-gcp-live-staging-and-launch.md` (operator-gated GitHub push, private GCP `europe-west9` staging, and public launch).
+- **Container Hygiene & Docs Sync:** Added `prompts` to `.dockerignore` and updated `README.md` project structure and documentation index.
+
+---
+
 ## [0.8.1] — 2026-12-15
 
 ### Delivered — Full 4-Pillar `AuditReport` (`audit-v0.1.0`), Live `/[locale]/methode` Calibration KPIs & Standalone Container Re-Verification

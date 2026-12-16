@@ -14,6 +14,7 @@ pipeline
 mockups
 docs
 infra
+prompts
 infra/config.env
 
 # Python / local environment artifacts
