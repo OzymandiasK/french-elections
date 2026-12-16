@@ -64,11 +64,13 @@ from french_elections.citations import (
     get_tier_4_orientation_disclosure,
     normalize_doi,
 )
+from french_elections.compass_math import compute_item_stance_variance
 from french_elections.config import (
     CORE_DOMAINS,
     CORE_QUIZ_COUNT,
     DATA_DIR,
     DATA_RAW_DIR,
+    MIN_DEEPEN_STANCE_VARIANCE,
     POLL_HALF_LIFE_DAYS,
     POLL_WINDOW_DAYS,
     PROJECT_NAME,
@@ -111,19 +113,24 @@ from french_elections.portraits import (
     render_portrait_file,
 )
 from french_elections.schemas import (
+    VALID_STANCES_SEED_TIERS,
     AuditReport,
     BilingualText,
     Candidate,
+    CandidatePolling,
+    CandidateStance,
     CandidateStatus,
     Citation,
     Claim,
     ConsensusRange,
+    ConsensusStrength,
     EvidenceTier,
     PolicyDomain,
     Poll,
     PortraitCredit,
     QuizItem,
     QuizTier,
+    SupportTier,
     TopicBrief,
 )
 from french_elections.typography import (
@@ -135,6 +142,13 @@ from french_elections.typography import (
 
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _DEFAULT_SEAL_LABELS = "A,B,C,D,E,F,G,H,I,J,K,L"
+_NON_EDITORIAL_TYPOGRAPHY_CONTAINERS = frozenset({"youtube_verification_audit"})
+_NON_EDITORIAL_TYPOGRAPHY_KEYS = frozenset({"matched_text_fr"})
+_VALID_CHAMBERS = frozenset({"assemblee_nationale", "senat", "european_parliament"})
+_VALID_CONSISTENCY_STATUSES = frozenset(
+    {"aligned", "contradicted", "nuanced", "no_vote_record"}
+)
+_VALID_VOTE_POSITIONS = frozenset({"for", "against", "abstain", "absent", "non_voting"})
 
 app = typer.Typer(
     name="fe-pipeline",
@@ -439,13 +453,21 @@ def _walk_french_typography(
     *,
     path: str = "",
 ) -> list[tuple[str, list[TypographyIssue]]]:
-    """Recursively lint all French editorial text fields (`fr`, `*_fr`) in a JSON structure."""
+    """Recursively lint all French editorial text fields (`fr`, `*_fr`) in a JSON structure.
+
+    Excludes verbatim external YouTube ASR caption telemetry (`youtube_verification_audit` /
+    `matched_text_fr`), which stores unmodified caption text rather than editorial French prose.
+    """
     findings: list[tuple[str, list[TypographyIssue]]] = []
     if isinstance(payload, Mapping):
         for key, value in payload.items():
             key_str = str(key)
+            if key_str in _NON_EDITORIAL_TYPOGRAPHY_CONTAINERS:
+                continue
             child_path = f"{path}.{key_str}" if path else key_str
             if isinstance(value, str) and (key_str == "fr" or key_str.endswith("_fr")):
+                if key_str in _NON_EDITORIAL_TYPOGRAPHY_KEYS:
+                    continue
                 issues = check_french_typography(value)
                 if issues:
                     findings.append((child_path, issues))
@@ -455,6 +477,32 @@ def _walk_french_typography(
         for idx, item in enumerate(payload):
             findings.extend(_walk_french_typography(item, path=f"{path}[{idx}]"))
     return findings
+
+
+def _check_claim_editorial_typography(claim: Claim) -> int:
+    """Count French micro-typography issues across editorial fields of a validated `Claim`."""
+    texts: list[str] = [claim.verbatim_quote_fr, claim.neutral_proposition.fr]
+    if claim.evaluation is not None:
+        ev = claim.evaluation
+        texts.extend([ev.synthesis.fr, ev.steelman.fr, ev.counter_evidence.fr])
+        for school in ev.schools_of_thought:
+            texts.extend(
+                [
+                    school.label.fr,
+                    school.core_assumptions.fr,
+                    school.empirical_estimate_summary.fr,
+                ]
+            )
+        if ev.cross_model_scores is not None and ev.cross_model_scores.reconciliation_notes:
+            texts.append(ev.cross_model_scores.reconciliation_notes.fr)
+    for cit in claim.citations:
+        if cit.orientation_disclosure is not None:
+            texts.append(cit.orientation_disclosure.fr)
+    for rev in claim.revisions:
+        texts.append(rev.reason.fr)
+    for ann in claim.editorial_annotations:
+        texts.append(ann.rationale.fr)
+    return sum(len(check_french_typography(text)) for text in texts)
 
 
 def _audit_quiz_items(quiz_items: Sequence[QuizItem]) -> dict[str, Any]:
@@ -827,11 +875,12 @@ async def _verify_citations_live(
     entries: Sequence[tuple[str, Mapping[str, Any]]],
     *,
     check_archive: bool,
+    enable_cellar_fallback: bool = True,
 ) -> list[dict[str, Any]]:
     """Run live `CitationGate` verification across a sequence of raw citation dicts."""
     now = datetime.now(UTC)
     outcomes: list[dict[str, Any]] = []
-    async with CitationGate() as gate:
+    async with CitationGate(enable_cellar_fallback=enable_cellar_fallback) as gate:
         for context_id, raw in entries:
             cit_id = str(raw.get("id") or "<missing-id>").strip()
             try:
@@ -849,28 +898,34 @@ async def _verify_citations_live(
                         "verified": False,
                         "errors": [str(exc)],
                         "warnings": [],
+                        "notes": [],
                     }
                 )
                 continue
 
             res = await gate.verify_citation(citation, check_archive=check_archive)
             status = "FAIL" if not res.verified else ("WARN" if res.warnings else "PASS")
-            outcomes.append(
-                {
-                    "context_id": context_id,
-                    "citation_id": res.citation_id,
-                    "declared_tier": int(citation.tier),
-                    "classified_tier": int(res.classified_tier),
-                    "doi": res.normalized_doi,
-                    "domain": extract_domain(res.resolved_url or str(citation.url)) or "",
-                    "verification_source": res.verification_source,
-                    "archive_url": res.archive_url,
-                    "status": status,
-                    "verified": res.verified,
-                    "errors": list(res.rejection_reasons),
-                    "warnings": list(res.warnings),
-                }
-            )
+            outcome: dict[str, Any] = {
+                "context_id": context_id,
+                "citation_id": res.citation_id,
+                "declared_tier": int(citation.tier),
+                "classified_tier": int(res.classified_tier),
+                "doi": res.normalized_doi,
+                "domain": extract_domain(res.resolved_url or str(citation.url)) or "",
+                "verification_source": res.verification_source,
+                "archive_url": res.archive_url,
+                "status": status,
+                "verified": res.verified,
+                "errors": list(res.rejection_reasons),
+                "warnings": list(res.warnings),
+                "notes": list(res.notes),
+            }
+            if res.cellar_fallback_used:
+                outcome["cellar_fallback_used"] = True
+                outcome["cellar_celex_id"] = res.cellar_celex_id
+                outcome["cellar_url"] = res.cellar_url
+                outcome["cellar_http_status"] = res.cellar_http_status
+            outcomes.append(outcome)
     return outcomes
 
 
@@ -899,6 +954,16 @@ def citations_verify(
             help="Query Wayback Machine snapshots during --live verification (D16).",
         ),
     ] = False,
+    cellar_fallback: Annotated[
+        bool,
+        typer.Option(
+            "--cellar-fallback/--no-cellar-fallback",
+            help=(
+                "Enable EU Publications Office CELLAR REST/RDF fallback when EUR-Lex CELEX "
+                "URLs encounter WAF/bot-challenge responses during --live checks (default on)."
+            ),
+        ),
+    ] = True,
     out: Annotated[
         Path | None,
         typer.Option(
@@ -913,7 +978,8 @@ def citations_verify(
     4-tier evidence classification, think-tank misclassification prevention (`D09`), and
     mandatory bilingual `orientation_disclosure` enforcement for Tier 4 sources. In `--live`
     mode, executes real `CitationGate` resolution against Crossref, OpenAlex, and institutional
-    HTTP endpoints (plus optional Wayback Machine lookups via `--check-archive`).
+    HTTP endpoints (including EU Publications Office CELLAR fallback for EUR-Lex CELEX URLs
+    and optional Wayback Machine lookups via `--check-archive`).
     """
     console = _console()
     payload = _load_json_file(json_path, label="Citations JSON")
@@ -922,7 +988,13 @@ def citations_verify(
         _fail(f"No citations found in {json_path}.")
 
     if live:
-        outcomes = asyncio.run(_verify_citations_live(entries, check_archive=check_archive))
+        outcomes = asyncio.run(
+            _verify_citations_live(
+                entries,
+                check_archive=check_archive,
+                enable_cellar_fallback=cellar_fallback,
+            )
+        )
     else:
         outcomes = [_verify_citation_dry_run(ctx, raw) for ctx, raw in entries]
 
@@ -953,7 +1025,7 @@ def citations_verify(
             if st == "WARN"
             else "[bold red]FAIL[/bold red]"
         )
-        notes = "; ".join(item["errors"] or item["warnings"]) or "OK"
+        notes = "; ".join(item["errors"] or item["warnings"] or item.get("notes") or []) or "OK"
         table.add_row(
             str(item["citation_id"]),
             str(item["context_id"]),
@@ -976,6 +1048,7 @@ def citations_verify(
             "source_file": str(json_path),
             "mode": "live" if live else "dry_run",
             "check_archive": check_archive,
+            "cellar_fallback": cellar_fallback,
             "checked_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "total": len(outcomes),
             "passed": passed,
@@ -2319,7 +2392,7 @@ def validate_all(
             summary += " | " + "; ".join(slug_notes)
         checks.append(("SlugStr & Cross-File Alignment", "PASS", summary))
 
-    # 4. Calibration benchmark integrity
+    # 4. Calibration benchmark integrity (including Contract A nullable insufficient_data bands)
     bench_path = cal_dir / "benchmark_claims.json"
     if bench_path.is_file() and bench_path in parsed_files:
         bench_data = parsed_files[bench_path]
@@ -2328,6 +2401,9 @@ def validate_all(
         seen_bids: set[str] = set()
         covered_domains: set[str] = set()
         cit_count = 0
+        nullable_band_count = 0
+        valid_consensus_vals = {c.value for c in ConsensusStrength}
+        valid_tier_vals = {t.value for t in SupportTier}
         for idx, item in enumerate(bench_items):
             if not isinstance(item, Mapping):
                 bench_errors.append(f"claims[{idx}] is not an object")
@@ -2341,6 +2417,45 @@ def validate_all(
                 bench_errors.append(f"{bid}: invalid domain {dom!r}")
             else:
                 covered_domains.add(str(dom))
+
+            # Contract A nullability validation
+            exp_min = item.get("expected_support_min")
+            exp_max = item.get("expected_support_max")
+            exp_tier = item.get("expected_support_tier")
+            exp_cons = item.get("expected_consensus_strength", item.get("expected_consensus"))
+            if exp_cons is not None and exp_cons not in valid_consensus_vals:
+                bench_errors.append(f"{bid}: invalid expected_consensus_strength {exp_cons!r}")
+            if exp_tier is not None and exp_tier not in valid_tier_vals:
+                bench_errors.append(f"{bid}: invalid expected_support_tier {exp_tier!r}")
+            if (exp_min is None) != (exp_max is None):
+                bench_errors.append(
+                    f"{bid}: expected_support_min and expected_support_max must be both null "
+                    "or both numeric (Contract A)"
+                )
+            elif exp_cons == ConsensusStrength.INSUFFICIENT_DATA.value:
+                if exp_min is not None or exp_max is not None or exp_tier is not None:
+                    bench_errors.append(
+                        f"{bid}: insufficient_data must have null min/max/tier (Contract A)"
+                    )
+                else:
+                    nullable_band_count += 1
+            elif exp_cons is not None:
+                if exp_min is None or exp_max is None:
+                    bench_errors.append(
+                        f"{bid}: consensus {exp_cons!r} requires numeric support bounds "
+                        "(Contract A)"
+                    )
+                elif (
+                    isinstance(exp_min, bool)
+                    or isinstance(exp_max, bool)
+                    or not isinstance(exp_min, (int, float))
+                    or not isinstance(exp_max, (int, float))
+                    or not (0.0 <= float(exp_min) <= float(exp_max) <= 100.0)
+                ):
+                    bench_errors.append(
+                        f"{bid}: invalid support bounds [{exp_min!r}, {exp_max!r}]"
+                    )
+
             for cit in item.get("citations", []):
                 cit_count += 1
                 res = _verify_citation_dry_run(bid, cit)
@@ -2356,7 +2471,8 @@ def validate_all(
                 (
                     "Calibration Benchmark",
                     "PASS",
-                    f"{len(bench_items)} claims across {len(covered_domains)}/8 domains, "
+                    f"{len(bench_items)} claims across {len(covered_domains)}/8 domains "
+                    f"({nullable_band_count} Contract A nullable), "
                     f"{cit_count} citations verified offline",
                 )
             )
@@ -2425,6 +2541,7 @@ def validate_all(
 
     # 6. Core-15 Quiz schema & polarity balance (optional until quiz_items_seed.json lands)
     quiz_path = seeds_dir / "quiz_items_seed.json"
+    quiz_models: list[QuizItem] = []
     if quiz_path.is_file() and quiz_path in parsed_files:
         raw_quiz_items = _extract_record_list(
             parsed_files[quiz_path],
@@ -2614,6 +2731,342 @@ def validate_all(
     else:
         checks.append(
             ("French Micro-Typography", "PASS", "0 issues across calibration/, seeds/, and raw/")
+        )
+
+    # 10. Candidate Stances Seed (40/40 all_40 / core_15 / deepen_pool & variance >= 0.15)
+    stances_path = seeds_dir / "candidate_stances_seed.json"
+    if stances_path.is_file() and stances_path in parsed_files:
+        stances_data = parsed_files[stances_path]
+        stances_errors: list[str] = []
+        if not isinstance(stances_data, Mapping):
+            stances_errors.append("candidate_stances_seed.json root must be a JSON object")
+        else:
+            seed_tier = stances_data.get("quiz_tier")
+            if seed_tier not in VALID_STANCES_SEED_TIERS:
+                stances_errors.append(
+                    f"Invalid quiz_tier {seed_tier!r} (expected one of {VALID_STANCES_SEED_TIERS})"
+                )
+            stances_map = stances_data.get("stances_by_quiz_item")
+            if not isinstance(stances_map, Mapping) or not stances_map:
+                stances_errors.append("Missing non-empty 'stances_by_quiz_item' mapping")
+                stances_map = {}
+
+            known_union = poll_candidate_ids | candidates_seed_ids | parl_ids | portrait_ids
+            validated_stances: dict[str, list[CandidateStance]] = {}
+            total_slots = 0
+            coded_slots = 0
+            discovered_cands: list[str] = []
+            for qid, raw_entries in stances_map.items():
+                if not isinstance(raw_entries, list):
+                    stances_errors.append(f"{qid}: stances entry must be a list")
+                    continue
+                seen_q_cands: set[str] = set()
+                parsed_entries: list[CandidateStance] = []
+                for idx, entry in enumerate(raw_entries):
+                    try:
+                        stance_obj = CandidateStance.model_validate(entry)
+                    except ValidationError as exc:
+                        stances_errors.append(
+                            f"{qid}[{idx}]: CandidateStance schema error ({exc.error_count()})"
+                        )
+                        continue
+                    if stance_obj.candidate_id in seen_q_cands:
+                        stances_errors.append(
+                            f"{qid}: duplicate candidate_id {stance_obj.candidate_id!r}"
+                        )
+                    seen_q_cands.add(stance_obj.candidate_id)
+                    if known_union and stance_obj.candidate_id not in known_union:
+                        stances_errors.append(
+                            f"{qid}: unknown candidate slug {stance_obj.candidate_id!r}"
+                        )
+                    if stance_obj.candidate_id not in discovered_cands:
+                        discovered_cands.append(stance_obj.candidate_id)
+                    total_slots += 1
+                    if stance_obj.stance is not None:
+                        coded_slots += 1
+                    parsed_entries.append(stance_obj)
+                validated_stances[str(qid)] = parsed_entries
+
+            deepen_checked = 0
+            if quiz_models:
+                quiz_by_id = {q.id: q for q in quiz_models}
+                unknown_qids = sorted(set(validated_stances) - set(quiz_by_id))
+                if unknown_qids:
+                    stances_errors.append(f"Unknown quiz_item IDs in stances seed: {unknown_qids}")
+                if seed_tier == "all_40":
+                    missing_qids = sorted(set(quiz_by_id) - set(validated_stances))
+                    if missing_qids:
+                        stances_errors.append(
+                            f"quiz_tier='all_40' missing quiz items: {missing_qids[:5]}"
+                        )
+
+                meta = stances_data.get("metadata")
+                active_ids: list[str] = (
+                    [str(c) for c in meta["active_candidate_ids"]]
+                    if isinstance(meta, Mapping)
+                    and isinstance(meta.get("active_candidate_ids"), list)
+                    and meta["active_candidate_ids"]
+                    else discovered_cands
+                )
+                for q_item in quiz_models:
+                    if q_item.tier != QuizTier.DEEPEN_POOL or q_item.id not in validated_stances:
+                        continue
+                    deepen_checked += 1
+                    hydrated = q_item.model_copy(
+                        update={"candidate_positions": validated_stances[q_item.id]}
+                    )
+                    var = compute_item_stance_variance(hydrated, active_ids)
+                    if var < MIN_DEEPEN_STANCE_VARIANCE:
+                        stances_errors.append(
+                            f"{q_item.id}: deepen stance variance {var:.4f} < "
+                            f"{MIN_DEEPEN_STANCE_VARIANCE:.2f}"
+                        )
+
+            if stances_errors:
+                checks.append(("Candidate Stances Seed", "FAIL", "; ".join(stances_errors[:5])))
+            else:
+                null_slots = total_slots - coded_slots
+                deepen_note = (
+                    f", {deepen_checked} deepen var>={MIN_DEEPEN_STANCE_VARIANCE:.2f}"
+                    if deepen_checked
+                    else ""
+                )
+                checks.append(
+                    (
+                        "Candidate Stances Seed",
+                        "PASS",
+                        f"{len(validated_stances)} items (quiz_tier={seed_tier}, "
+                        f"{total_slots} slots: {coded_slots} coded / {null_slots} null"
+                        f"{deepen_note})",
+                    )
+                )
+    else:
+        checks.append(
+            ("Candidate Stances Seed", "SKIP", "seeds/candidate_stances_seed.json absent")
+        )
+
+    # 11. Processed Corpus & Provenance (`claims.json`, `candidates_polling.json`,
+    # `parliamentary_consistency.json`)
+    processed_dir = root / "processed"
+    proc_claims_path = processed_dir / "claims.json"
+    proc_polling_path = processed_dir / "candidates_polling.json"
+    proc_parl_path = processed_dir / "parliamentary_consistency.json"
+    if (
+        proc_claims_path.is_file()
+        or proc_polling_path.is_file()
+        or proc_parl_path.is_file()
+    ):
+        proc_errors: list[str] = []
+        proc_parts: list[str] = []
+
+        if proc_polling_path.is_file():
+            try:
+                poll_proc = json.loads(proc_polling_path.read_text(encoding="utf-8"))
+                cands_proc = (
+                    poll_proc.get("candidates") if isinstance(poll_proc, Mapping) else None
+                )
+                if not isinstance(cands_proc, list) or not cands_proc:
+                    proc_errors.append(
+                        "processed/candidates_polling.json: missing non-empty 'candidates' list"
+                    )
+                else:
+                    active_proc = 0
+                    for idx, entry in enumerate(cands_proc):
+                        if not isinstance(entry, Mapping):
+                            proc_errors.append(
+                                f"processed/candidates_polling.json[{idx}] is not an object"
+                            )
+                            continue
+                        cid = entry.get("candidate_id")
+                        if not _is_valid_slug(cid):
+                            proc_errors.append(
+                                f"processed/candidates_polling.json[{idx}]: invalid slug {cid!r}"
+                            )
+                        try:
+                            st = CandidateStatus(entry.get("status"))
+                            polling_obj = CandidatePolling.model_validate(entry.get("polling"))
+                            if st == CandidateStatus.ACTIVE:
+                                active_proc += 1
+                            if polling_obj.scenario_notes is not None and check_french_typography(
+                                polling_obj.scenario_notes.fr
+                            ):
+                                proc_errors.append(
+                                    f"processed/candidates_polling.json ({cid}): "
+                                    "FR typography issue in scenario_notes.fr"
+                                )
+                        except (ValueError, ValidationError) as exc:
+                            proc_errors.append(
+                                f"processed/candidates_polling.json ({cid}): {exc}"
+                            )
+                    proc_parts.append(f"polling={active_proc} active/{len(cands_proc)} total")
+            except (OSError, json.JSONDecodeError) as exc:
+                proc_errors.append(f"processed/candidates_polling.json: {exc}")
+
+        if proc_claims_path.is_file():
+            try:
+                claims_payload = json.loads(proc_claims_path.read_text(encoding="utf-8"))
+                raw_claims = (
+                    claims_payload
+                    if isinstance(claims_payload, list)
+                    else claims_payload.get("records", claims_payload.get("claims", []))
+                    if isinstance(claims_payload, Mapping)
+                    else None
+                )
+                if not isinstance(raw_claims, list):
+                    proc_errors.append("processed/claims.json: expected list or 'records' array")
+                else:
+                    seen_cids: set[str] = set()
+                    seen_bids_proc: set[str] = set()
+                    archived_claims = 0
+                    revision_count = 0
+                    claims_typo_issues = 0
+                    for idx, rec in enumerate(raw_claims):
+                        try:
+                            claim_obj = Claim.model_validate(rec)
+                        except ValidationError as exc:
+                            proc_errors.append(
+                                f"processed/claims.json[{idx}]: Claim schema error "
+                                f"({exc.error_count()})"
+                            )
+                            continue
+                        if claim_obj.id in seen_cids:
+                            proc_errors.append(
+                                f"processed/claims.json: duplicate id {claim_obj.id!r}"
+                            )
+                        seen_cids.add(claim_obj.id)
+                        bid_str = str(claim_obj.blind_id)
+                        if bid_str in seen_bids_proc:
+                            proc_errors.append(
+                                f"processed/claims.json: duplicate blind_id {bid_str!r}"
+                            )
+                        seen_bids_proc.add(bid_str)
+                        if claim_obj.archive_url is not None:
+                            archived_claims += 1
+                        revision_count += len(claim_obj.revisions)
+                        claims_typo_issues += _check_claim_editorial_typography(claim_obj)
+                    if claims_typo_issues > 0:
+                        proc_errors.append(
+                            f"processed/claims.json: {claims_typo_issues} FR typography issue(s)"
+                        )
+                    proc_parts.append(
+                        f"claims={len(seen_cids)} ({archived_claims} archived, "
+                        f"{revision_count} revisions)"
+                    )
+            except (OSError, json.JSONDecodeError) as exc:
+                proc_errors.append(f"processed/claims.json: {exc}")
+
+        if proc_parl_path.is_file():
+            try:
+                parl_payload = json.loads(proc_parl_path.read_text(encoding="utf-8"))
+                if not isinstance(parl_payload, Mapping):
+                    proc_errors.append("processed/parliamentary_consistency.json: root not object")
+                else:
+                    for req_key in ("schema_version", "generated_at", "as_of_date", "candidates"):
+                        if req_key not in parl_payload:
+                            proc_errors.append(
+                                f"processed/parliamentary_consistency.json: missing {req_key!r}"
+                            )
+                    cands_list = parl_payload.get("candidates")
+                    if not isinstance(cands_list, list):
+                        proc_errors.append(
+                            "processed/parliamentary_consistency.json: 'candidates' must be a list"
+                        )
+                    else:
+                        parl_checks_total = 0
+                        for idx, cand_rec in enumerate(cands_list):
+                            if not isinstance(cand_rec, Mapping):
+                                proc_errors.append(
+                                    f"parliamentary_consistency.json[{idx}] is not an object"
+                                )
+                                continue
+                            cid = cand_rec.get("candidate_id")
+                            if not _is_valid_slug(cid):
+                                proc_errors.append(
+                                    f"parliamentary_consistency.json[{idx}]: invalid slug {cid!r}"
+                                )
+                            chambers = cand_rec.get("chambers_audited", [])
+                            if not isinstance(chambers, list) or any(
+                                ch not in _VALID_CHAMBERS for ch in chambers
+                            ):
+                                proc_errors.append(
+                                    f"parliamentary_consistency.json ({cid}): invalid chambers"
+                                )
+                            for chk in cand_rec.get("checks", []):
+                                parl_checks_total += 1
+                                try:
+                                    PolicyDomain(chk.get("domain"))
+                                except ValueError:
+                                    proc_errors.append(
+                                        f"parliamentary_consistency.json ({cid}): "
+                                        f"invalid domain {chk.get('domain')!r}"
+                                    )
+                                if chk.get("status") not in _VALID_CONSISTENCY_STATUSES:
+                                    proc_errors.append(
+                                        f"parliamentary_consistency.json ({cid}): "
+                                        f"invalid status {chk.get('status')!r}"
+                                    )
+                                sum_fr = chk.get("summary_fr")
+                                sum_en = chk.get("summary_en")
+                                if not isinstance(sum_fr, str) or not sum_fr.strip():
+                                    proc_errors.append(
+                                        f"parliamentary_consistency.json ({cid}): empty summary_fr"
+                                    )
+                                elif check_french_typography(sum_fr):
+                                    proc_errors.append(
+                                        f"parliamentary_consistency.json ({cid}/{chk.get('domain')}"
+                                        "): FR typography issue in summary_fr"
+                                    )
+                                if not isinstance(sum_en, str) or not sum_en.strip():
+                                    proc_errors.append(
+                                        f"parliamentary_consistency.json ({cid}): empty summary_en"
+                                    )
+                                for vote_key in (
+                                    "supporting_votes",
+                                    "discrepancy_votes",
+                                    "abstain_or_absent_votes",
+                                    "neutral_context_votes",
+                                ):
+                                    for vote in chk.get(vote_key) or []:
+                                        if vote.get("chamber") not in _VALID_CHAMBERS:
+                                            proc_errors.append(
+                                                f"parliamentary_consistency.json ({cid}): "
+                                                f"invalid vote chamber {vote.get('chamber')!r}"
+                                            )
+                                        if vote.get("position") not in _VALID_VOTE_POSITIONS:
+                                            proc_errors.append(
+                                                f"parliamentary_consistency.json ({cid}): "
+                                                f"invalid vote position {vote.get('position')!r}"
+                                            )
+                                        if not _is_valid_http_url(vote.get("source_url")):
+                                            bad_src = vote.get("source_url")
+                                            proc_errors.append(
+                                                f"parliamentary_consistency.json ({cid}): "
+                                                f"invalid vote source_url {bad_src!r}"
+                                            )
+                                        arch = vote.get("archive_url")
+                                        if arch is not None and not _is_valid_http_url(arch):
+                                            proc_errors.append(
+                                                f"parliamentary_consistency.json ({cid}): "
+                                                f"invalid vote archive_url {arch!r}"
+                                            )
+                        proc_parts.append(
+                            f"parliamentary={len(cands_list)} candidates "
+                            f"({parl_checks_total} checks)"
+                        )
+            except (OSError, json.JSONDecodeError) as exc:
+                proc_errors.append(f"processed/parliamentary_consistency.json: {exc}")
+
+        if proc_errors:
+            checks.append(("Processed Corpus & Provenance", "FAIL", "; ".join(proc_errors[:5])))
+        else:
+            checks.append(("Processed Corpus & Provenance", "PASS", "; ".join(proc_parts)))
+    else:
+        checks.append(
+            (
+                "Processed Corpus & Provenance",
+                "SKIP",
+                "processed/claims.json & parliamentary_consistency.json absent",
+            )
         )
 
     table = Table(

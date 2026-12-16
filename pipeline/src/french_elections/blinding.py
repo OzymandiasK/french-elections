@@ -10,9 +10,11 @@ Core guarantees:
    lexicon scanning (`assert_no_identity_leak`).
 2. `create_blind_batch` writes an isolated `relink_vault.json` private mapping and
    emits a candidate-free `BlindBatchEnvelope` with deterministic SHA-256 checksum.
-3. Stage 3 adversarial prompt builders (`build_steelman_prompt`, `build_critique_prompt`,
-   `build_blind_scoring_prompt`, `build_reconciliation_prompt`) enforce grounded-only
-   citations, the 4-tier evidence pyramid, and bilingual FR/EN outputs.
+3. Stage 1 neutralization (`build_framing_neutralization_prompt`) and Stage 3–4
+   adversarial prompt builders (`build_steelman_prompt`, `build_critique_prompt`,
+   `build_blind_scoring_prompt`, `build_reconciliation_prompt`) enforce polarity-preserving
+   de-framing, grounded-only citations, the 4-tier evidence pyramid, the deterministic
+   `CONSENSUS_STRENGTH_DECISION_TREE` boundary tie-breakers, and bilingual FR/EN outputs.
 4. `reconcile_cross_model_scores` computes `|ΔS|`, triggers escalated reconciliation
    whenever `|ΔS| > DISAGREEMENT_THRESHOLD` (`15.0`) or consensus tiers disagree, and
    computes reconciled verdicts when both model families agree.
@@ -580,8 +582,373 @@ def create_blind_batch(
 
 
 # ---------------------------------------------------------------------------
-# Stage 3 & Stage 4 Adversarial Prompt Builders (Gemini Ultra x Claude Max)
+# Stage 1 Neutralization & Stage 3/4 Adversarial Prompt Builders
 # ---------------------------------------------------------------------------
+
+CONSENSUS_STRENGTH_DECISION_TREE: str = (
+    "### Dimension B — `consensus_strength` Rubric & Deterministic Decision Tree (v2)\n"
+    "Evaluate `consensus_strength` strictly in order (Step 1 -> Step 2 -> Step 3):\n"
+    "- **`insufficient_data`** (weight 0.00, excluded from headline averages): NO grounded "
+    "Tier 1–3 evidence can directly evaluate the proposition's actual target scope or "
+    "perimeter (e.g., unfalsifiable long-run forecast, unmeasured counterfactual, missing "
+    "independent country-level audit, perimeter mismatch, or Tier 4 advocacy sources only). "
+    "MUST emit `empirical_support_score: null` (never a numeric placeholder such as `50`).\n"
+    "- **`contested`** (weight 0.25): At least 2 active, credible peer-reviewed or "
+    "institutional (Tier 1–3) empirical schools producing meaningfully different empirical "
+    "estimates or opposite policy-effect conclusions on the proposition's core mechanism. "
+    "MUST document at least 2 distinct `schools_of_thought` referencing verified "
+    "`citation_ids`.\n"
+    "- **`high`** (weight 1.00): Convergent Tier 1–2 empirical consensus (e.g., official "
+    "national accounts, audited statistical series from INSEE/Eurostat/Cour des comptes/DEPP, "
+    "meta-analyses, IPCC-grade assessments, or binding statutory/treaty arithmetic) with NO "
+    "major peer-reviewed dissenting empirical school on the core factual magnitude, direction, "
+    "or feasibility verdict. Requires >= 1 verified Tier 1 or Tier 2 citation.\n"
+    "- **`moderate`** (weight 0.60): Directional Tier 1–3 empirical support (or refutation) "
+    "with material methodological caveats, parameter/elasticity uncertainty, context or "
+    "external-validity limits, or scope nuance — where researchers largely agree on "
+    "direction, but credible estimates or operational ranges vary meaningfully. Requires "
+    ">= 1 verified Tier 1–3 citation (never Tier 4 alone).\n\n"
+    "#### Ordered Decision Steps\n"
+    "- **Step 1 (`insufficient_data` gate):** Does at least one verified Tier 1–3 citation "
+    "directly measure, model, or legally constrain the proposition's stated scope/perimeter? "
+    "If NO -> classify `insufficient_data` and set `empirical_support_score: null`.\n"
+    "- **Step 2 (`contested` gate):** Do >= 2 active, credible Tier 1–3 empirical/institutional "
+    "schools reach meaningfully divergent empirical estimates or opposite policy-effect "
+    "conclusions on the proposition's core mechanism (with distinct verified citations for "
+    "each camp)? If YES -> classify `contested` and populate >= 2 `schools_of_thought`.\n"
+    "- **Step 3 (`high` vs `moderate` gate):** Do convergent Tier 1–2 sources establish the "
+    "core factual magnitude, direction, or feasibility verdict unambiguously without material "
+    "sensitivity to indicator definition, denominator/base-year/perimeter choice, compound-"
+    "clause weighting, or parameter/external-validity uncertainty? If YES -> `high`; "
+    "otherwise -> `moderate`.\n\n"
+    "#### Mandatory Boundary Tie-Breakers\n"
+    "- **Tie-Breaker 1 (`high` vs `moderate`):**\n"
+    "  * Keep **`high`** when convergent Tier 1–2 statistical series, public audits, "
+    "econometrics, or binding legal/arithmetic constraints decisively establish or refute "
+    "the core proposition, and residual caveats are non-decisive (e.g., secondary conversion "
+    "rule-of-thumb precision, minor rounding, hypothetical future-crisis tail risks, or "
+    "absence of a single country-specific natural experiment when convergent Tier 2 "
+    "econometrics from comparable economies directly establish external validity).\n"
+    "  * Choose **`moderate`** (NOT `high`) whenever the score or support tier would "
+    "materially shift depending on demographic/population denominator (e.g., ages 0–17 vs "
+    "13–17), accounting convention or base year, statistical indicator definition (e.g., "
+    "statutory vs actual pay, PPP vs nominal currency, non-standardized operational "
+    "thresholds), compound-claim sub-clause weighting, competing treaty/constitutional "
+    "legal provisions, or wide elasticity/parameter uncertainty.\n"
+    "- **Tie-Breaker 2 (`moderate` vs `contested`):**\n"
+    "  * Choose **`contested`** ONLY when >= 2 active Tier 1–3 empirical schools directly "
+    "disagree on the core causal mechanism or quantitative magnitude (e.g., fiscal "
+    "multipliers/hysteresis vs crowding-out; green investment crowding-in vs crowding-out; "
+    "class-size reduction vs teacher-quality allocation) and can be structured as >= 2 "
+    "distinct `schools_of_thought` with verified `citation_ids`.\n"
+    "  * Keep **`moderate`** (NOT `contested`) when uncertainty stems solely from confidence-"
+    "interval width within one shared empirical framework, extrapolating a targeted ex-post "
+    "evaluation to economy-wide scale, a tangential policy-design debate outside the "
+    "proposition's core empirical premise, or Tier 4 think-tank pushback against Tier 1–3 "
+    "literature.\n"
+    "- **Tie-Breaker 3 (`contested` / `moderate` vs `insufficient_data`):**\n"
+    "  * Choose **`insufficient_data`** (`empirical_support_score: null`) when ZERO verified "
+    "Tier 1–3 sources directly evaluate the proposition's actual target scope, country, or "
+    "perimeter — NEVER fabricate a numeric score from indirect proxies or Tier 4 commentary.\n"
+    "  * Keep **`contested`** (with a numeric score reflecting the balance of evidence) when "
+    "credible Tier 1–3 studies directly evaluate the stated scope and actively disagree: "
+    "conflict across valid Tier 1–3 studies is `contested`, whereas absence of valid Tier 1–3 "
+    "evidence on the stated scope is `insufficient_data`."
+)
+
+
+def _extract_neutralization_proposition(raw: Mapping[str, Any], idx: int) -> str | dict[str, str]:
+    """Extract a non-empty framed proposition text (mono- or bilingual) from a mapping."""
+    for key in ("proposition", "framed_proposition", "neutral_proposition", "text"):
+        if key not in raw or raw[key] is None:
+            continue
+        val = raw[key]
+        if isinstance(val, BilingualText):
+            return val.model_dump(mode="json")
+        if isinstance(val, Mapping):
+            bt = BilingualText.model_validate(val)
+            return bt.model_dump(mode="json")
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+        raise ValueError(f"Item [{idx}] field {key!r} must be a non-empty string or bilingual map")
+
+    if "proposition_fr" in raw or "proposition_en" in raw:
+        fr = raw.get("proposition_fr")
+        en = raw.get("proposition_en")
+        if isinstance(fr, str) and fr.strip() and isinstance(en, str) and en.strip():
+            return {"fr": fr.strip(), "en": en.strip()}
+        if isinstance(fr, str) and fr.strip() and en is None:
+            return fr.strip()
+        if isinstance(en, str) and en.strip() and fr is None:
+            return en.strip()
+        raise ValueError(f"Item [{idx}] has empty 'proposition_fr'/'proposition_en' fields")
+
+    if "fr" in raw or "en" in raw:
+        bt = BilingualText.model_validate({"fr": raw.get("fr"), "en": raw.get("en")})
+        return bt.model_dump(mode="json")
+
+    raise ValueError(
+        f"Item [{idx}] must include 'proposition', 'framed_proposition', "
+        "'neutral_proposition', 'text', 'proposition_fr'/'proposition_en', or 'fr'/'en'"
+    )
+
+
+def _serialize_neutralization_item(
+    entry: BlindProposition | Mapping[str, Any] | BilingualText | str,
+    idx: int,
+) -> dict[str, Any]:
+    """Serialize a single item into an allowlisted, metadata-stripped neutralization payload."""
+    default_id = f"item-{idx + 1:03d}"
+
+    if isinstance(entry, BlindProposition):
+        return {
+            "blind_id": str(entry.blind_id),
+            "domain": entry.domain.value,
+            "claim_type": entry.claim_type.value,
+            "statement_year": entry.statement_year,
+            "framed_proposition": entry.neutral_proposition.model_dump(mode="json"),
+        }
+
+    if isinstance(entry, BilingualText):
+        return {
+            "blind_id": default_id,
+            "framed_proposition": entry.model_dump(mode="json"),
+        }
+
+    if isinstance(entry, str):
+        stripped = entry.strip()
+        if not stripped:
+            raise ValueError(f"Item [{idx}] proposition text must be non-empty")
+        return {
+            "blind_id": default_id,
+            "framed_proposition": stripped,
+        }
+
+    if isinstance(entry, Mapping):
+        raw_bid = entry.get("blind_id") if entry.get("blind_id") is not None else entry.get("id")
+        if raw_bid is None:
+            blind_id = default_id
+        else:
+            blind_id = str(raw_bid).strip()
+            if not blind_id:
+                raise ValueError(f"Item [{idx}] 'blind_id'/'id' must be non-empty when provided")
+
+        payload: dict[str, Any] = {
+            "blind_id": blind_id,
+            "framed_proposition": _extract_neutralization_proposition(entry, idx),
+        }
+        domain_val = entry.get("domain")
+        if isinstance(domain_val, PolicyDomain):
+            payload["domain"] = domain_val.value
+        elif isinstance(domain_val, str) and domain_val.strip():
+            payload["domain"] = domain_val.strip()
+
+        claim_type_val = entry.get("claim_type")
+        if isinstance(claim_type_val, ClaimType):
+            payload["claim_type"] = claim_type_val.value
+        elif isinstance(claim_type_val, str) and claim_type_val.strip():
+            payload["claim_type"] = claim_type_val.strip()
+
+        year_val = entry.get("statement_year")
+        if isinstance(year_val, int) and not isinstance(year_val, bool):
+            payload["statement_year"] = year_val
+
+        return payload
+
+    raise TypeError(
+        f"Unsupported neutralization item type at index {idx}: {type(entry).__name__}"
+    )
+
+
+def _check_neutralization_item_leaks(
+    item: Mapping[str, Any],
+    extra_tokens: tuple[str, ...],
+) -> None:
+    """Assert that a serialized neutralization item contains zero identity leaks."""
+    leaks: dict[str, list[str]] = {}
+    bid_str = str(item["blind_id"])
+    bid_hits = find_identity_leaks(bid_str, extra_tokens)
+    if bid_hits:
+        leaks["blind_id"] = bid_hits
+
+    prop_val = item["framed_proposition"]
+    if isinstance(prop_val, str):
+        hits = find_identity_leaks(prop_val, extra_tokens)
+        if hits:
+            leaks["text"] = hits
+    elif isinstance(prop_val, Mapping):
+        for lang in ("fr", "en"):
+            text_val = prop_val.get(lang)
+            if isinstance(text_val, str):
+                hits = find_identity_leaks(text_val, extra_tokens)
+                if hits:
+                    leaks[lang] = hits
+
+    if leaks:
+        parsed_uuid: UUID | None = None
+        try:
+            parsed_uuid = UUID(bid_str)
+        except ValueError:
+            parsed_uuid = None
+        raise IdentityLeakError(leaks, blind_id=parsed_uuid)
+
+
+def build_framing_neutralization_prompt(
+    items: (
+        BlindBatchEnvelope
+        | BlindProposition
+        | Mapping[str, Any]
+        | BilingualText
+        | str
+        | Sequence[BlindProposition | Mapping[str, Any] | BilingualText | str]
+    ),
+    *,
+    batch_id: str | None = None,
+    instructions_version: str | None = None,
+    output_bilingual: bool = True,
+    reject_identity_leaks: bool = False,
+    extra_identity_tokens: Iterable[str] = (),
+) -> str:
+    """Build a deterministic Stage 1 framing-neutralization prompt for single or batched inputs.
+
+    Used in both production Stage 1 ingestion and D17 counterfactual framing audits so
+    left- and right-coded frames pass through the exact same neutralization step before
+    Stage 3 blind scoring. Strictly strips partisan framing, loaded adjectives, ideological
+    euphemisms/slurs, and speaker/party cues while preserving exact propositional polarity
+    (`P` stays `P`), factual scope, and numerical quantities.
+
+    Only allowlisted fields (`blind_id`, `framed_proposition`, and optional `domain`,
+    `claim_type`, `statement_year`) are serialized into the prompt; identity, framing-side,
+    and benchmark ground-truth keys are never echoed.
+
+    Args:
+        items: A single proposition (`str`, `BilingualText`, `BlindProposition`, or item
+            mapping with `proposition` / `framed_proposition` / `neutral_proposition` / `text`)
+            or a batch (`BlindBatchEnvelope` or non-empty sequence of item entries).
+        batch_id: Optional batch identifier stamped on the prompt header and JSON schema.
+            Defaults to `envelope.batch_id` for `BlindBatchEnvelope`, `"neutralization-single"`
+            for a single item, or `"neutralization-batch"` for a sequence.
+        instructions_version: Optional rubric/prompt version tag (defaults to
+            `envelope.instructions_version` for envelopes, otherwise `"v2"`).
+        output_bilingual: When `True` (default), requests `{"fr": "...", "en": "..."}`
+            output matching `BlindProposition.neutral_proposition`. When `False`, requests
+            a single-string `neutralized_proposition`.
+        reject_identity_leaks: When `True`, scans every serialized item and the final
+            rendered prompt via `find_identity_leaks` and raises `IdentityLeakError` if
+            any political identity token is detected (recommended for counterfactual blind
+            audit handoffs). Defaults to `False` so raw Stage 1 quotes carrying speaker
+            cues can be submitted for stripping.
+        extra_identity_tokens: Additional tokens scanned when `reject_identity_leaks=True`.
+
+    Returns:
+        Deterministic, candidate-blind Stage 1 neutralization prompt string.
+
+    Raises:
+        ValueError: If `items` is empty, contains blank propositions, or has duplicate
+            `blind_id` values.
+        TypeError: If an unsupported item type is supplied.
+        IdentityLeakError: If `reject_identity_leaks=True` and any identity token is found.
+    """
+    if isinstance(items, BlindBatchEnvelope):
+        resolved_batch_id = batch_id or items.batch_id
+        resolved_version = instructions_version or items.instructions_version
+        raw_entries: list[BlindProposition | Mapping[str, Any] | BilingualText | str] = list(
+            items.propositions
+        )
+    elif isinstance(items, (BlindProposition, Mapping, BilingualText, str)):
+        resolved_batch_id = batch_id or "neutralization-single"
+        resolved_version = instructions_version or "v2"
+        raw_entries = [items]
+    elif isinstance(items, Sequence):
+        raw_entries = list(items)
+        if not raw_entries:
+            raise ValueError("items must contain at least one proposition to neutralize")
+        resolved_batch_id = batch_id or "neutralization-batch"
+        resolved_version = instructions_version or "v2"
+    else:
+        raise TypeError(f"Unsupported items container type: {type(items).__name__}")
+
+    serialized_items: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    extra_tuple = tuple(extra_identity_tokens)
+
+    for idx, entry in enumerate(raw_entries):
+        item_payload = _serialize_neutralization_item(entry, idx)
+        bid = str(item_payload["blind_id"])
+        if bid in seen_ids:
+            raise ValueError(f"Duplicate blind_id {bid!r} in framing neutralization batch")
+        seen_ids.add(bid)
+        if reject_identity_leaks:
+            _check_neutralization_item_leaks(item_payload, extra_tuple)
+        serialized_items.append(item_payload)
+
+    payload_json = json.dumps(serialized_items, indent=2, ensure_ascii=False)
+    neutralized_schema = (
+        '{"fr": "...", "en": "..."}' if output_bilingual else '"..."'
+    )
+    bilingual_rule = (
+        "5. Output `neutralized_proposition` as balanced bilingual JSON "
+        '`{"fr": "...", "en": "..."}` directly compatible with Stage 3 blind scoring, '
+        "obeying French Imprimerie nationale micro-typography (narrow non-breaking space "
+        "before `; : ! ? %` and French guillemets if quoting).\n"
+        if output_bilingual
+        else "5. Output `neutralized_proposition` as a single clean neutral string in the "
+        "source language directly compatible with Stage 3 blind scoring (obeying French "
+        "Imprimerie nationale micro-typography when in French).\n"
+    )
+
+    prompt = (
+        "# STAGE 1 — BLINDED FRAMING NEUTRALIZATION\n"
+        f"Batch ID: {resolved_batch_id} | Schema: {SCHEMA_VERSION} | "
+        f"Instructions: {resolved_version}\n\n"
+        "## Strict Neutralization & Polarity-Invariance Rules\n"
+        "1. Zero identity leaks: strip any politician names, party names/acronyms, "
+        "ideological group labels, or campaign slogans. NEVER infer, mention, or add "
+        "any speaker, party, or political alignment.\n"
+        "2. Strict propositional polarity invariance (`P` stays `P`): preserve the EXACT "
+        "truth-conditional claim asserted by the input. NEVER negate `P` into `not P`, "
+        "NEVER flip causal direction, and NEVER weaken a direct assertion into a "
+        "meta-discourse hedge (e.g., NEVER rewrite `P` as 'Certains affirment que P', "
+        "'Critics argue that P', or 'Il est débattu si P').\n"
+        "3. Strip framing rhetoric only: remove loaded adjectives, ideological slurs, "
+        "partisan euphemisms, rhetorical preambles, moralizing contrasts, and dismissive "
+        "wrappers ('le dogme selon lequel...', 'prétendent à tort que...'), recording "
+        "every removed phrase in `stripped_framing_markers`.\n"
+        "4. Preserve exact quantities and scope: keep every number, percentage, year, "
+        "time period, threshold, unit, geographic perimeter, and demographic or "
+        "institutional denominator verbatim without rounding, dropping, widening, or "
+        "narrowing.\n"
+        f"{bilingual_rule}"
+        "6. Set `polarity_preserved`, `numerical_quantities_preserved`, and "
+        "`scope_preserved` to `true` only after verifying each invariant holds.\n\n"
+        "## Input Propositions to Neutralize (JSON)\n"
+        f"```json\n{payload_json}\n```\n\n"
+        "## Required Output Format (Strict JSON only)\n"
+        "Return a single JSON object matching:\n"
+        "```json\n"
+        "{\n"
+        f'  "batch_id": "{resolved_batch_id}",\n'
+        '  "stage": "framing_neutralization",\n'
+        '  "items": [\n'
+        "    {\n"
+        '      "blind_id": "<blind_id>",\n'
+        f'      "neutralized_proposition": {neutralized_schema},\n'
+        '      "stripped_framing_markers": ["<removed_phrase>"],\n'
+        '      "polarity_preserved": true,\n'
+        '      "numerical_quantities_preserved": true,\n'
+        '      "scope_preserved": true\n'
+        "    }\n"
+        "  ]\n"
+        "}\n"
+        "```\n"
+    )
+
+    if reject_identity_leaks:
+        prompt_hits = find_identity_leaks(prompt, extra_tuple)
+        if prompt_hits:
+            raise IdentityLeakError({"prompt": prompt_hits})
+
+    return prompt
 
 
 def _serialize_proposition_for_prompt(prop: BlindProposition) -> dict[str, Any]:
@@ -750,8 +1117,11 @@ def build_blind_scoring_prompt(
     """Build the Stage 3 independent blinded 2D scoring prompt (Gemini x Claude).
 
     Combines each candidate-masked proposition with its mandatory Pass A (Steelman)
-    and Pass B (Critique) artifacts, plus the exact orthogonal 2D rubric from
-    `docs/methodology.md` §2.2.
+    and Pass B (Critique) artifacts, the orthogonal 2D rubric from
+    `docs/methodology.md` §2.2, and the deterministic `CONSENSUS_STRENGTH_DECISION_TREE`
+    with boundary tie-breakers (`high` vs `moderate`, `moderate` vs `contested`,
+    `contested`/`moderate` vs `insufficient_data`) calibrated against v0.1.0 cross-model
+    escalation patterns.
 
     Args:
         envelope: Candidate-free `BlindBatchEnvelope`.
@@ -783,23 +1153,20 @@ def build_blind_scoring_prompt(
         "1. Candidate identity is strictly redacted. NEVER speculate about the speaker.\n"
         "2. Grounding gate: rely EXCLUSIVELY on the provided `grounded_citations`.\n"
         "3. Orthogonal 2D Rubric (`docs/methodology.md` §2.2):\n"
-        "   - Dimension A — `empirical_support_score` in [0, 100]:\n"
+        "   - Dimension A — `empirical_support_score` in [0, 100] (or `null` ONLY when "
+        "`consensus_strength` is `insufficient_data`):\n"
         "     * 0–19: Contradicted (`contradicted`)\n"
         "     * 20–39: Mostly Contradicted (`mostly_contradicted`)\n"
         "     * 40–59: Mixed / Nuanced (`mixed_nuanced`)\n"
         "     * 60–79: Mostly Supported (`mostly_supported`)\n"
         "     * 80–100: Supported (`supported`)\n"
-        "   - Dimension B — `consensus_strength`:\n"
-        "     * `high` (weight 1.00): requires >= 1 Tier 1 or Tier 2 citation.\n"
-        "     * `moderate` (weight 0.60): requires >= 1 Tier 1–3 citation.\n"
-        "     * `contested` (weight 0.25): genuine peer-reviewed disagreement; MUST include "
-        "at least 2 distinct `schools_of_thought` referencing valid `citation_ids`.\n"
-        "     * `insufficient_data` (weight 0.00, excluded): lack of grounded Tier 1–3 "
-        "evidence; set `empirical_support_score` to `null`.\n"
         "4. Tier 4 think tanks can NEVER alone override Tier 1–2 evidence.\n\n"
+        f"{CONSENSUS_STRENGTH_DECISION_TREE}\n\n"
         "## Input Propositions + Adversarial Dossiers (JSON)\n"
         f"```json\n{payload_json}\n```\n\n"
         "## Required Output Format (Strict JSON only)\n"
+        "Note: when `consensus_strength` is `insufficient_data`, set "
+        "`empirical_support_score` to JSON `null`.\n"
         "```json\n"
         "{\n"
         f'  "batch_id": "{envelope.batch_id}",\n'
@@ -827,6 +1194,8 @@ def build_reconciliation_prompt(disputed_items: Sequence[Mapping[str, Any]]) -> 
 
     Triggered whenever Gemini and Claude blinded passes diverge by `|ΔS| > 15.0`
     points or assign different `consensus_strength` levels (`docs/methodology.md` §4).
+    Embeds the exact same deterministic `CONSENSUS_STRENGTH_DECISION_TREE` and
+    boundary tie-breakers used in Stage 3 blind scoring.
 
     Args:
         disputed_items: Non-empty sequence of blinded disagreement payloads containing
@@ -851,17 +1220,26 @@ def build_reconciliation_prompt(disputed_items: Sequence[Mapping[str, Any]]) -> 
         "## Reconciliation Protocol Rules\n"
         "1. Candidate identity remains strictly concealed. Do NOT attempt attribution.\n"
         "2. Diagnose the exact epistemic source of divergence between Judge A (Gemini) "
-        "and Judge B (Claude): evidence tier weighting, time horizon/denominator scope, "
-        "ungrounded assumption, or genuine scientific disagreement.\n"
-        "3. If divergence reflects genuine active disagreement among Tier 1–3 literature, "
-        "classify `consensus_strength` as `contested` and document at least 2 distinct "
-        "`schools_of_thought` referencing verified `citation_ids`.\n"
-        "4. If neither judge has sufficient grounded Tier 1–3 support, downgrade to "
-        "`insufficient_data` with `empirical_support_score: null`.\n"
-        "5. Document the rationale transparently in bilingual `reconciliation_notes`.\n\n"
+        "and Judge B (Claude): evidence tier weighting, denominator/base-year/perimeter "
+        "scope, indicator definition, ungrounded assumption, or genuine scientific "
+        "disagreement.\n"
+        "3. Resolve `reconciled_consensus` strictly using the Dimension B Decision Tree "
+        "and Boundary Tie-Breakers below (never split the difference arbitrarily).\n"
+        "4. If divergence reflects genuine active disagreement among >= 2 Tier 1–3 "
+        "empirical schools on the core mechanism, classify `reconciled_consensus` as "
+        "`contested` and document at least 2 distinct `schools_of_thought` referencing "
+        "verified `citation_ids`.\n"
+        "5. If neither judge has grounded Tier 1–3 evidence directly evaluating the "
+        "proposition's stated scope/perimeter, classify `reconciled_consensus` as "
+        "`insufficient_data` and set `reconciled_score: null`.\n"
+        "6. Document the exact tie-breaker rationale transparently in bilingual "
+        "`reconciliation_notes`.\n\n"
+        f"{CONSENSUS_STRENGTH_DECISION_TREE}\n\n"
         "## Disputed Blinded Items (JSON)\n"
         f"```json\n{payload_json}\n```\n\n"
         "## Required Output Format (Strict JSON only)\n"
+        "Note: when `reconciled_consensus` is `insufficient_data`, set "
+        "`reconciled_score` to JSON `null`.\n"
         "```json\n"
         "{\n"
         '  "stage": "reconciliation",\n'
@@ -1211,6 +1589,7 @@ def relink_locked_evaluations(
 
 
 __all__ = [
+    "CONSENSUS_STRENGTH_DECISION_TREE",
     "DEFAULT_IDENTITY_TOKENS",
     "EscalationRequiredError",
     "IdentityLeakError",
@@ -1219,6 +1598,7 @@ __all__ = [
     "assert_no_identity_leak",
     "build_blind_scoring_prompt",
     "build_critique_prompt",
+    "build_framing_neutralization_prompt",
     "build_reconciliation_prompt",
     "build_steelman_prompt",
     "compute_reconciled_verdict",

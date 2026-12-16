@@ -14,7 +14,9 @@ France 2027 — Bas les masques (`french-elections`):
   scenarios from the same survey wave never inflate eligibility wave counts.
 - Candidate lifecycle state evaluation (``active``, ``below_threshold``,
   ``withdrawn``, ``non_qualified``) before and after the official 500-*parrainages*
-  list.
+  list, enforcing D05's primary-hypothesis qualification requirement by default so
+  undeclared alternative-hypothesis-only figures remain ``non_qualified`` while
+  preserving their alternative-hypothesis range and disclosure notes.
 - Primary vs. alternative hypothesis separation with bilingual French/English
   disclosure notes compliant with *Imprimerie nationale* micro-typography.
 - Tolerant raw seed JSON normalizer (``load_polls_seed``) converting seed files
@@ -546,13 +548,19 @@ def _summarize_window_waves(
     window_certified_polls: Sequence[Poll],
     threshold_pct: float,
 ) -> dict[str, Any]:
-    """Compute distinct wave and institute counts for ``candidate_id`` in a window."""
+    """Compute overall and primary-only distinct wave/institute counts in a window."""
     wave_keys = _assign_wave_keys(window_certified_polls)
     waves_tested: set[_WaveKey] = set()
     institutes_tested: set[str] = set()
     waves_qualifying: set[_WaveKey] = set()
     institutes_qualifying: set[str] = set()
     qualifying_poll_ids: list[str] = []
+
+    primary_waves_tested: set[_WaveKey] = set()
+    primary_institutes_tested: set[str] = set()
+    primary_waves_qualifying: set[_WaveKey] = set()
+    primary_institutes_qualifying: set[str] = set()
+    primary_qualifying_poll_ids: list[str] = []
 
     for poll in window_certified_polls:
         result = _candidate_result(poll, candidate_id)
@@ -564,10 +572,17 @@ def _summarize_window_waves(
         wave_key = wave_keys[poll.id]
         waves_tested.add(wave_key)
         institutes_tested.add(canonical)
+        if poll.is_primary_hypothesis:
+            primary_waves_tested.add(wave_key)
+            primary_institutes_tested.add(canonical)
         if result.voting_intention_pct >= threshold_pct:
             waves_qualifying.add(wave_key)
             institutes_qualifying.add(canonical)
             qualifying_poll_ids.append(poll.id)
+            if poll.is_primary_hypothesis:
+                primary_waves_qualifying.add(wave_key)
+                primary_institutes_qualifying.add(canonical)
+                primary_qualifying_poll_ids.append(poll.id)
 
     return {
         "wave_count_90d": len(waves_tested),
@@ -577,6 +592,12 @@ def _summarize_window_waves(
         "all_institutes_90d": sorted(institutes_tested),
         "qualifying_institutes": sorted(institutes_qualifying),
         "qualifying_poll_ids": sorted(qualifying_poll_ids),
+        "primary_wave_count_90d": len(primary_waves_tested),
+        "primary_institute_count_90d": len(primary_institutes_tested),
+        "primary_qualifying_waves_90d": len(primary_waves_qualifying),
+        "primary_qualifying_institutes_90d": len(primary_institutes_qualifying),
+        "primary_qualifying_institutes": sorted(primary_institutes_qualifying),
+        "primary_qualifying_poll_ids": sorted(primary_qualifying_poll_ids),
     }
 
 
@@ -597,6 +618,7 @@ def evaluate_candidate_eligibility(
     min_waves: int = POLL_MIN_WAVES,
     min_institutes: int = POLL_MIN_INSTITUTES,
     window_days: int = POLL_WINDOW_DAYS,
+    require_primary_hypothesis: bool = True,
 ) -> tuple[CandidateStatus, dict[str, Any]]:
     """Evaluate a candidate's lifecycle status and D04/D05 qualification diagnostics.
 
@@ -606,11 +628,19 @@ def evaluate_candidate_eligibility(
        constitutionnel 500-*parrainages* list):
        - in list -> ``CandidateStatus.ACTIVE``
        - not in list -> ``CandidateStatus.NON_QUALIFIED``
-    3. Otherwise (rolling 90-day polling qualification):
+    3. Otherwise (rolling 90-day polling qualification under D05):
        - Achieves ``>= threshold_pct`` (default ``2.0%``) in ``>= min_waves``
          (default ``3``) distinct certified poll waves across ``>= min_institutes``
          (default ``2``) distinct certified institutes within
-         ``[as_of - window_days, as_of]`` -> ``CandidateStatus.ACTIVE``
+         ``[as_of - window_days, as_of]``, **and** (when
+         ``require_primary_hypothesis=True``, the default) achieves at least
+         ``1`` qualifying wave in a primary hypothesis
+         (``is_primary_hypothesis=True``) within that same rolling window ->
+         ``CandidateStatus.ACTIVE``.
+       - Alternative-hypothesis-only figures (e.g., undeclared political figures
+         tested solely in counterfactual scenarios) therefore remain
+         ``CandidateStatus.NON_QUALIFIED`` under ``require_primary_hypothesis=True``
+         while retaining their full polling history and scenario disclosures.
        - Below threshold with ``previous_qualified=True`` ->
          ``CandidateStatus.BELOW_THRESHOLD``
        - Below threshold with ``previous_qualified=False`` ->
@@ -631,6 +661,11 @@ def evaluate_candidate_eligibility(
         min_waves: Minimum distinct qualifying waves required.
         min_institutes: Minimum distinct certified institutes required.
         window_days: Rolling window length in days.
+        require_primary_hypothesis: If ``True`` (default per D05), require at least
+            one qualifying wave (``>= threshold_pct``) in a primary hypothesis
+            within the rolling window in addition to ``min_waves`` and
+            ``min_institutes``. Set ``False`` for legacy all-hypothesis sensitivity
+            analysis.
 
     Returns:
         Tuple ``(status, diagnostics)`` containing the resolved ``CandidateStatus``
@@ -654,9 +689,13 @@ def evaluate_candidate_eligibility(
         window_certified_polls,
         threshold_pct=threshold_pct,
     )
-    meets_polling_threshold = (
+    has_primary_qualification = counts["primary_qualifying_waves_90d"] >= 1
+    meets_wave_and_institute_threshold = (
         counts["qualifying_waves_90d"] >= min_waves
         and counts["qualifying_institutes_90d"] >= min_institutes
+    )
+    meets_polling_threshold = meets_wave_and_institute_threshold and (
+        not require_primary_hypothesis or has_primary_qualification
     )
     latest_fw = get_latest_fieldwork_date(candidate_id, certified_polls, as_of=ref_date)
 
@@ -690,8 +729,10 @@ def evaluate_candidate_eligibility(
             reason = "insufficient_waves_and_institutes"
         elif counts["qualifying_waves_90d"] < min_waves:
             reason = "insufficient_waves"
-        else:
+        elif counts["qualifying_institutes_90d"] < min_institutes:
             reason = "insufficient_institutes"
+        else:
+            reason = "no_primary_hypothesis_qualification"
 
     diagnostics: dict[str, Any] = {
         "candidate_id": candidate_id,
@@ -704,13 +745,21 @@ def evaluate_candidate_eligibility(
         "threshold_pct": threshold_pct,
         "min_waves": min_waves,
         "min_institutes": min_institutes,
+        "require_primary_hypothesis": require_primary_hypothesis,
+        "has_primary_qualification": has_primary_qualification,
         "wave_count_90d": counts["wave_count_90d"],
         "institute_count_90d": counts["institute_count_90d"],
         "qualifying_waves_90d": counts["qualifying_waves_90d"],
         "qualifying_institutes_90d": counts["qualifying_institutes_90d"],
+        "primary_wave_count_90d": counts["primary_wave_count_90d"],
+        "primary_institute_count_90d": counts["primary_institute_count_90d"],
+        "primary_qualifying_waves_90d": counts["primary_qualifying_waves_90d"],
+        "primary_qualifying_institutes_90d": counts["primary_qualifying_institutes_90d"],
         "all_institutes_90d": counts["all_institutes_90d"],
         "qualifying_institutes": counts["qualifying_institutes"],
         "qualifying_poll_ids": counts["qualifying_poll_ids"],
+        "primary_qualifying_institutes": counts["primary_qualifying_institutes"],
+        "primary_qualifying_poll_ids": counts["primary_qualifying_poll_ids"],
         "excluded_uncertified_count": excluded_uncertified_count,
         "excluded_outside_window_count": excluded_outside_window_count,
         "latest_fieldwork_date": latest_fw,
@@ -733,12 +782,13 @@ def _build_scenario_notes(
     alt_min_pct: float,
     alt_max_pct: float,
     window_days: int,
+    require_primary_hypothesis: bool = True,
 ) -> BilingualText:
     """Build bilingual FR/EN multi-hypothesis disclosure notes.
 
     French copy strictly follows *Imprimerie nationale* micro-typography
-    (narrow no-break space ``\\u202F`` before ``%`` / ``;`` / ``:``, French
-    decimal comma via ``format_french_percent``).
+    (narrow no-break space ``\\u202F`` before ``%`` / ``;`` / ``:``, typographic
+    apostrophe ``’``, French decimal comma via ``format_french_percent``).
     """
     unique_labels: list[str] = []
     seen_labels: set[str] = set()
@@ -764,7 +814,7 @@ def _build_scenario_notes(
     min_fr = format_french_percent(alt_min_pct, decimals=1)
     max_fr = format_french_percent(alt_max_pct, decimals=1)
     if math.isclose(alt_min_pct, alt_max_pct, abs_tol=1e-9):
-        range_fr = f"s'établissent à {min_fr}"
+        range_fr = f"s’établissent à {min_fr}"
         range_en = f"stands at {alt_min_pct:.1f}%"
     else:
         range_fr = f"varient de {min_fr} à {max_fr}"
@@ -785,9 +835,23 @@ def _build_scenario_notes(
             f"Across {n_alt} {alt_word_en} ({labels_en}), "
             f"voting intention {range_en}."
         )
+    elif require_primary_hypothesis:
+        fr_raw = (
+            f"Aucune hypothèse principale n’a testé cette candidature sur les "
+            f"{window_days} derniers jours{NNBSP}; les tests en hypothèse alternative seule "
+            f"ne confèrent pas le statut actif au titre de la règle D05. La moyenne "
+            f"indicative affichée repose exclusivement sur {n_alt} {alt_word_fr} "
+            f"({labels_fr}), où les intentions de vote {range_fr}."
+        )
+        en_raw = (
+            f"No primary hypothesis tested this candidate within the trailing "
+            f"{window_days} days; alternative-hypothesis testing alone does not confer "
+            f"active D05 eligibility. The indicative average displayed is derived solely "
+            f"from {n_alt} {alt_word_en} ({labels_en}), where voting intention {range_en}."
+        )
     else:
         fr_raw = (
-            f"Aucune hypothèse principale n'a testé cette candidature sur les "
+            f"Aucune hypothèse principale n’a testé cette candidature sur les "
             f"{window_days} derniers jours. La moyenne affichée repose exclusivement sur "
             f"{n_alt} {alt_word_fr} ({labels_fr}), où les intentions de vote {range_fr}."
         )
@@ -811,6 +875,7 @@ def aggregate_candidate_polling(
     window_days: int = POLL_WINDOW_DAYS,
     half_life_days: float = POLL_HALF_LIFE_DAYS,
     threshold_pct: float = POLL_THRESHOLD_PCT,
+    require_primary_hypothesis: bool = True,
 ) -> CandidatePolling:
     """Compute a candidate's recency-weighted polling snapshot and wave history.
 
@@ -820,9 +885,11 @@ def aggregate_candidate_polling(
       **primary-hypothesis** waves in ``[as_of - window_days, as_of]``.
       Alternative hypotheses never distort the primary headline average.
     - If a candidate is tested exclusively in alternative hypotheses within the
-      rolling window (e.g., substitute bloc candidates), ``weighted_pct`` falls
-      back to a wave-averaged recency-weighted average over those alternative
-      hypotheses with an explicit bilingual disclosure in ``scenario_notes``.
+      rolling window (e.g., undeclared or substitute bloc figures),
+      ``weighted_pct`` falls back to an indicative wave-averaged recency-weighted
+      mean over those alternative hypotheses, with an explicit bilingual
+      disclosure in ``scenario_notes`` (noting D05 non-eligibility when
+      ``require_primary_hypothesis=True``).
     - ``alt_hypothesis_min_pct`` and ``alt_hypothesis_max_pct`` capture the full
       spread of alternative-hypothesis results in the rolling window, accompanied
       by bilingual ``scenario_notes``.
@@ -837,6 +904,9 @@ def aggregate_candidate_polling(
         window_days: Rolling eligibility/aggregation window length in days.
         half_life_days: Exponential decay half-life in days.
         threshold_pct: Qualification threshold used for ``qualifying_*_90d`` counts.
+        require_primary_hypothesis: Whether D05 active eligibility requires a
+            primary-hypothesis qualification (propagated to ``scenario_notes``
+            disclosure wording for alternative-hypothesis-only figures).
 
     Returns:
         Validated ``CandidatePolling`` Pydantic model.
@@ -921,6 +991,7 @@ def aggregate_candidate_polling(
             alt_min_pct=alt_min_pct,
             alt_max_pct=alt_max_pct,
             window_days=window_days,
+            require_primary_hypothesis=require_primary_hypothesis,
         )
 
     historical_entries: list[PollWaveEntry] = []
@@ -973,6 +1044,7 @@ def aggregate_all_candidates(
     min_institutes: int = POLL_MIN_INSTITUTES,
     window_days: int = POLL_WINDOW_DAYS,
     half_life_days: float = POLL_HALF_LIFE_DAYS,
+    require_primary_hypothesis: bool = True,
 ) -> dict[str, tuple[CandidateStatus, CandidatePolling]]:
     """Evaluate eligibility and aggregate polling for all candidates in a corpus.
 
@@ -993,6 +1065,10 @@ def aggregate_all_candidates(
         min_institutes: Minimum distinct certified institutes required.
         window_days: Rolling window length in days.
         half_life_days: Exponential decay half-life in days.
+        require_primary_hypothesis: If ``True`` (default per D05), require at least
+            one qualifying primary-hypothesis wave within the rolling window for
+            ``active`` status and reflect that rule in alternative-only disclosure
+            notes.
 
     Returns:
         Dictionary mapping sorted ``candidate_id`` -> ``(CandidateStatus, CandidatePolling)``.
@@ -1030,6 +1106,7 @@ def aggregate_all_candidates(
             min_waves=min_waves,
             min_institutes=min_institutes,
             window_days=window_days,
+            require_primary_hypothesis=require_primary_hypothesis,
         )
         polling = aggregate_candidate_polling(
             cid,
@@ -1038,6 +1115,7 @@ def aggregate_all_candidates(
             window_days=window_days,
             half_life_days=half_life_days,
             threshold_pct=threshold_pct,
+            require_primary_hypothesis=require_primary_hypothesis,
         )
         aggregated[cid] = (status, polling)
 

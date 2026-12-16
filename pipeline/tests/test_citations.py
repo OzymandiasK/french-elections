@@ -14,15 +14,19 @@ import pytest
 import respx
 
 from french_elections.citations import (
+    CELLAR_ACCEPT_HEADER,
+    CELLAR_CELEX_API,
     CROSSREF_WORKS_API,
     HAL_SEARCH_API,
     OPENALEX_WORKS_API,
     TIER_4_ORIENTATION_DISCLOSURES,
     WAYBACK_AVAILABILITY_API,
     CitationGate,
+    build_cellar_celex_url,
     classify_evidence_tier,
     compute_passage_overlap,
     extract_domain,
+    extract_eurlex_celex_id,
     get_tier_4_orientation_disclosure,
     normalize_doi,
     reconstruct_openalex_abstract,
@@ -1330,3 +1334,487 @@ class TestSyncWrappers:
 
         snap = gate.check_wayback_snapshot_sync(insee_url)
         assert snap.available is True
+
+
+# ---------------------------------------------------------------------------
+# 7. EU Publications Office CELLAR API fallback for EUR-Lex CELEX URLs
+# ---------------------------------------------------------------------------
+
+
+class TestEurlexCellarFallback:
+    """Offline tests for EUR-Lex CELEX extraction and CELLAR REST/RDF fallback."""
+
+    @pytest.mark.parametrize(
+        ("url", "expected"),
+        [
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263",
+                "32024R1263",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A12012E123",
+                "12012E123",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E/TXT",
+                "12012E/TXT",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A12012E%2FTXT",
+                "12012E/TXT",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E/PRO/22",
+                "12016E/PRO/22",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R1747&qid=17123456&from=FR#art_1",
+                "32024R1747",
+            ),
+            (
+                "https://www.eur-lex.europa.eu/legal-content/FR/ALL/?uri=celex:32006l0112",
+                "32006L0112",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:61964CJ0006",
+                "61964CJ0006",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52024AS106107",
+                "52024AS106107",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20250101",
+                "02006L0112-20250101",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0575R(01)",
+                "32013R0575R(01)",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/CELEX:32024R1263",
+                "32024R1263",
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/CELEX%3A12012E123#art_1",
+                "12012E123",
+            ),
+            (
+                "https://eur-lex.europa.eu/resource/celex/32024R1263",
+                "32024R1263",
+            ),
+            # Rejected: non-EUR-Lex hosts, non-CELEX URIs, and malformed CELEX IDs
+            ("https://www.insee.fr/fr/statistiques/7728903?uri=CELEX:32024R1263", None),
+            ("https://evil-eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263", None),
+            ("https://eur-lex.europa.eu.evil.org/?uri=CELEX:32024R1263", None),
+            ("https://publications.europa.eu/resource/celex/32024R1263", None),
+            (
+                "https://web.archive.org/web/20260501/https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263",
+                None,
+            ),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=LEGISSUM%3Aprimacy_of_eu_law",
+                None,
+            ),
+            ("https://eur-lex.europa.eu/eli/reg/2024/1747/oj", None),
+            ("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:", None),
+            ("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:not-a-celex", None),
+            ("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R", None),
+            (
+                "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263/../secret",
+                None,
+            ),
+            ("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:99999999", None),
+            ("https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263/", None),
+            ("ftp://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263", None),
+            ("", None),
+            (None, None),
+        ],
+    )
+    def test_extract_eurlex_celex_id(self, url: str | None, expected: str | None) -> None:
+        assert extract_eurlex_celex_id(url) == expected
+
+    def test_build_cellar_celex_url(self) -> None:
+        assert (
+            build_cellar_celex_url("32024R1263")
+            == f"{CELLAR_CELEX_API}/32024R1263"
+        )
+        assert (
+            build_cellar_celex_url("12012E/TXT")
+            == f"{CELLAR_CELEX_API}/12012E%2FTXT"
+        )
+        with pytest.raises(ValueError, match="Invalid EU CELEX"):
+            build_cellar_celex_url("not-a-celex")
+
+    async def test_direct_eurlex_200_does_not_call_cellar(self) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263"
+        seen_urls: list[str] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_urls.append(str(request.url))
+            assert request.url.host == "eur-lex.europa.eu"
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "text/html; charset=utf-8"},
+                text=(
+                    "<html><head><title>Règlement (UE) 2024/1263 — gouvernance économique</title>"
+                    "</head><body><p>Coordination efficace des politiques économiques et "
+                    "surveillance budgétaire multilatérale.</p></body></html>"
+                ),
+            )
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, retry_backoff_seconds=0.0)
+            cit = _make_citation(
+                citation_id="cit-eu-direct-200",
+                title="Règlement (UE) 2024/1263 sur la gouvernance économique",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+            )
+            res = await gate.verify_citation(cit)
+
+        assert seen_urls == [eurlex_url]
+        assert res.verified is True
+        assert res.verification_source == "http"
+        assert res.cellar_fallback_used is False
+        assert res.cellar_celex_id is None
+        assert res.notes == []
+        assert res.resolved_url == eurlex_url
+
+    async def test_eurlex_202_waf_falls_back_to_cellar_200_with_redirect(self) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263"
+        cellar_url = f"{CELLAR_CELEX_API}/32024R1263"
+        cellar_final = (
+            "https://publications.europa.eu/resource/cellar/"
+            "11111111-2222-3333-4444-555555555555.0009.03/DOC_1"
+        )
+        seen_requests: list[httpx.Request] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_requests.append(request)
+            req_url = str(request.url)
+            if req_url == eurlex_url:
+                return httpx.Response(
+                    202,
+                    headers={
+                        "Content-Type": "text/html",
+                        "x-amzn-waf-action": "challenge",
+                    },
+                    text=(
+                        "<html><script src='challenge.js'>"
+                        "window.awsWafCookieDomainList=[]</script></html>"
+                    ),
+                )
+            if req_url == cellar_url:
+                assert request.headers["Accept"] == CELLAR_ACCEPT_HEADER
+                assert "fr" in request.headers["Accept-Language"].lower()
+                assert "french-elections/" in request.headers["User-Agent"]
+                return httpx.Response(303, headers={"Location": cellar_final})
+            if req_url == cellar_final:
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "application/xhtml+xml; charset=utf-8"},
+                    text=(
+                        '<?xml version="1.0" encoding="UTF-8"?>'
+                        '<html xmlns="http://www.w3.org/1999/xhtml"><head>'
+                        "<title>L_202401263FR.000101.fmx.xml</title></head><body>"
+                        "<p>RÈGLEMENT (UE) 2024/1263 DU PARLEMENT EUROPÉEN ET DU CONSEIL "
+                        "relatif à la coordination efficace des politiques économiques et à "
+                        "la surveillance budgétaire multilatérale.</p></body></html>"
+                    ),
+                )
+            raise AssertionError(f"Unexpected URL requested: {req_url}")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, retry_backoff_seconds=0.0)
+            cit = _make_citation(
+                citation_id="cit-eu-202",
+                title="Règlement (UE) 2024/1263 relatif à la surveillance budgétaire multilatérale",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+                excerpt=(
+                    "Coordination efficace des politiques économiques et surveillance budgétaire."
+                ),
+            )
+            res = await gate.verify_citation(cit)
+
+        assert [str(r.url) for r in seen_requests] == [eurlex_url, cellar_url, cellar_final]
+        assert res.verified is True
+        assert res.http_status == 200
+        assert res.verification_source == "eurlex_cellar"
+        assert res.classified_tier == EvidenceTier.TIER_2
+        assert res.resolved_url == eurlex_url
+        assert res.verified_citation is not None
+        assert str(res.verified_citation.url) == eurlex_url
+        assert res.verified_citation.verification_source == "eurlex_cellar"
+        assert res.cellar_fallback_used is True
+        assert res.cellar_celex_id == "32024R1263"
+        assert res.cellar_url == cellar_url
+        assert res.cellar_http_status == 200
+        assert res.passage_verified is True
+        assert res.warnings == []
+        assert len(res.notes) == 1
+        assert "CELLAR" in res.notes[0]
+        assert "32024R1263" in res.notes[0]
+        assert cellar_url in res.notes[0]
+        assert "200" in res.notes[0]
+        # Formex filename `<title>` was promoted to readable opening legal notice text.
+        assert res.resolved_title is not None
+        assert "2024/1263" in res.resolved_title
+
+    @pytest.mark.parametrize("direct_status", [403, 429])
+    async def test_eurlex_403_and_429_fall_back_to_cellar_rdf_200(
+        self,
+        direct_status: int,
+    ) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A12012E%2FTXT"
+        cellar_url = f"{CELLAR_CELEX_API}/12012E%2FTXT"
+        called_cellar = False
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            nonlocal called_cellar
+            if request.url.host == "eur-lex.europa.eu":
+                return httpx.Response(direct_status, text="Access denied / rate limited")
+            if str(request.url) == cellar_url:
+                called_cellar = True
+                assert request.headers["Accept-Language"].startswith("en")
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "application/rdf+xml; charset=utf-8"},
+                    text=(
+                        '<?xml version="1.0" encoding="UTF-8"?>'
+                        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+                        'xmlns:cdm="http://publications.europa.eu/ontology/cdm#">'
+                        "<rdf:Description>"
+                        '<cdm:expression_title xml:lang="en">'
+                        "Consolidated version of the Treaty on the Functioning "
+                        "of the European Union"
+                        "</cdm:expression_title>"
+                        "</rdf:Description></rdf:RDF>"
+                    ),
+                )
+            raise AssertionError(f"Unexpected URL: {request.url}")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, max_retries=0, retry_backoff_seconds=0.0)
+            cit = _make_citation(
+                citation_id=f"cit-eu-{direct_status}",
+                title="Treaty on the Functioning of the European Union (TFEU)",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+            )
+            res = await gate.verify_citation(cit)
+
+        assert called_cellar is True
+        assert res.verified is True
+        assert res.verification_source == "eurlex_cellar"
+        assert res.cellar_fallback_used is True
+        assert res.cellar_celex_id == "12012E/TXT"
+        assert res.cellar_url == cellar_url
+        assert res.cellar_http_status == 200
+        assert res.resolved_url == eurlex_url
+        assert res.resolved_title == (
+            "Consolidated version of the Treaty on the Functioning of the European Union"
+        )
+
+    async def test_eurlex_200_waf_challenge_page_triggers_cellar_fallback(self) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016E123"
+        cellar_url = f"{CELLAR_CELEX_API}/12016E123"
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.host == "eur-lex.europa.eu":
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "text/html"},
+                    text=(
+                        "<html><head><title>Verification</title></head>"
+                        "<body><script>AwsWafIntegration.getToken()</script></body></html>"
+                    ),
+                )
+            if str(request.url) == cellar_url:
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "application/xhtml+xml; charset=utf-8"},
+                    text=(
+                        "<html><head><title>Article 123 TFUE</title></head>"
+                        "<body><p>Il est interdit à la Banque centrale européenne d'accorder "
+                        "des découverts ou tout autre type de crédit aux gouvernements.</p>"
+                        "</body></html>"
+                    ),
+                )
+            raise AssertionError(f"Unexpected URL: {request.url}")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, retry_backoff_seconds=0.0)
+            res = await gate.resolve_url(eurlex_url)
+
+        assert res.ok is True
+        assert res.cellar_fallback_used is True
+        assert res.cellar_celex_id == "12016E123"
+        assert res.verification_source == "eurlex_cellar"
+        assert res.final_url == eurlex_url
+
+    @pytest.mark.parametrize(
+        "cellar_behavior",
+        ["404", "500", "timeout", "empty", "soft_404"],
+    )
+    async def test_eurlex_202_with_failing_cellar_stays_failed(
+        self,
+        cellar_behavior: str,
+    ) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32099R9999"
+        cellar_url = f"{CELLAR_CELEX_API}/32099R9999"
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.host == "eur-lex.europa.eu":
+                return httpx.Response(202, text="")
+            if str(request.url) == cellar_url:
+                if cellar_behavior == "404":
+                    return httpx.Response(404, text="Resource not found")
+                if cellar_behavior == "500":
+                    return httpx.Response(500, text="Internal Server Error")
+                if cellar_behavior == "timeout":
+                    raise httpx.ConnectTimeout("CELLAR timed out")
+                if cellar_behavior == "empty":
+                    return httpx.Response(
+                        200,
+                        headers={"Content-Type": "application/xhtml+xml"},
+                        text="   ",
+                    )
+                if cellar_behavior == "soft_404":
+                    return httpx.Response(
+                        200,
+                        headers={"Content-Type": "text/html"},
+                        text=(
+                            "<html><head><title>404 Not Found</title></head>"
+                            "<body>Resource not found</body></html>"
+                        ),
+                    )
+            raise AssertionError(f"Unexpected URL: {request.url}")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, max_retries=0, retry_backoff_seconds=0.0)
+            cit = _make_citation(
+                citation_id=f"cit-fail-{cellar_behavior}",
+                title="Fabricated Regulation 2099/9999",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+            )
+            res = await gate.verify_citation(cit)
+
+        assert res.verified is False
+        assert res.verified_citation is None
+        assert res.cellar_fallback_used is True
+        assert res.cellar_celex_id == "32099R9999"
+        assert res.cellar_url == cellar_url
+        assert any("CELLAR" in reason for reason in res.rejection_reasons)
+
+    async def test_disable_cellar_fallback_on_eurlex_202_fails_without_calling_cellar(
+        self,
+    ) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263"
+        seen_hosts: list[str] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_hosts.append(request.url.host)
+            if request.url.host == "publications.europa.eu":
+                raise AssertionError("CELLAR must NOT be called when enable_cellar_fallback=False")
+            return httpx.Response(202, headers={"x-amzn-waf-action": "challenge"}, text="")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            # Gate-level disable
+            gate_off = CitationGate(
+                client=client,
+                enable_cellar_fallback=False,
+                retry_backoff_seconds=0.0,
+            )
+            cit = _make_citation(
+                citation_id="cit-eu-disabled",
+                title="Règlement (UE) 2024/1263",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+            )
+            res_gate_off = await gate_off.verify_citation(cit)
+
+            # Per-call disable override on a gate with default enable_cellar_fallback=True
+            gate_on = CitationGate(client=client, retry_backoff_seconds=0.0)
+            res_call_off = await gate_on.verify_citation(cit, enable_cellar_fallback=False)
+
+        assert seen_hosts == ["eur-lex.europa.eu", "eur-lex.europa.eu"]
+        assert res_gate_off.verified is False
+        assert res_gate_off.cellar_fallback_used is False
+        assert res_gate_off.http_status == 202
+        assert res_call_off.verified is False
+        assert res_call_off.cellar_fallback_used is False
+        assert res_call_off.http_status == 202
+
+    @pytest.mark.parametrize("status_code", [202, 403])
+    async def test_non_eurlex_202_and_403_fail_and_never_call_cellar(
+        self,
+        status_code: int,
+    ) -> None:
+        insee_url = "https://www.insee.fr/fr/statistiques/8000001?uri=CELEX:32024R1263"
+        seen_hosts: list[str] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_hosts.append(request.url.host)
+            if request.url.host == "publications.europa.eu":
+                raise AssertionError("CELLAR must NEVER be called for non-EUR-Lex hosts")
+            return httpx.Response(status_code, text="Blocked")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, max_retries=0, retry_backoff_seconds=0.0)
+            cit = _make_citation(
+                citation_id=f"cit-non-eu-{status_code}",
+                title="Statistiques INSEE",
+                venue="INSEE",
+                tier=EvidenceTier.TIER_2,
+                url=insee_url,
+            )
+            res = await gate.verify_citation(cit)
+
+        assert seen_hosts == ["www.insee.fr"]
+        assert res.verified is False
+        assert res.cellar_fallback_used is False
+        assert res.http_status == status_code
+
+    async def test_cellar_fallback_still_rejects_spoofed_unrelated_excerpt(self) -> None:
+        eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016E123"
+        cellar_url = f"{CELLAR_CELEX_API}/12016E123"
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.host == "eur-lex.europa.eu":
+                return httpx.Response(202, text="")
+            if str(request.url) == cellar_url:
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "application/xhtml+xml; charset=utf-8"},
+                    text=(
+                        "<html><head><title>Article 123 TFUE</title></head>"
+                        "<body><p>Interdiction du financement monétaire des déficits publics "
+                        "par la Banque centrale européenne.</p></body></html>"
+                    ),
+                )
+            raise AssertionError(f"Unexpected URL: {request.url}")
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            gate = CitationGate(client=client, retry_backoff_seconds=0.0)
+            spoofed = _make_citation(
+                citation_id="cit-eu-spoofed",
+                title="Article 123 TFUE",
+                venue="EUR-Lex",
+                tier=EvidenceTier.TIER_2,
+                url=eurlex_url,
+                excerpt="Unrelated fabricated quote about agricultural milk quotas in Brittany.",
+            )
+            res = await gate.verify_citation(spoofed)
+
+        assert res.verified is False
+        assert res.passage_verified is False
+        assert res.cellar_fallback_used is True
+        assert any("overlap" in reason.lower() for reason in res.rejection_reasons)

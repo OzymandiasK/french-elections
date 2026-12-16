@@ -10,7 +10,13 @@ from typing import Any
 
 import pytest
 
-from french_elections.config import CERTIFIED_POLLSTERS, POLL_HALF_LIFE_DAYS, POLL_WINDOW_DAYS
+from french_elections.config import (
+    CERTIFIED_POLLSTERS,
+    DATA_DIR,
+    DATA_RAW_DIR,
+    POLL_HALF_LIFE_DAYS,
+    POLL_WINDOW_DAYS,
+)
 from french_elections.polls import (
     PollSeedError,
     PollValidationError,
@@ -29,7 +35,7 @@ from french_elections.polls import (
     validate_loi_1977_metadata,
 )
 from french_elections.schemas import CandidateStatus, Poll, PollResult
-from french_elections.typography import NNBSP, is_valid_french_typography
+from french_elections.typography import NNBSP, check_french_typography, is_valid_french_typography
 
 # ---------------------------------------------------------------------------
 # Shared test builders
@@ -569,6 +575,227 @@ class TestCandidateEligibility:
         assert diag["qualifying_waves_90d"] == 2
         assert diag["excluded_uncertified_count"] == 2
 
+    def test_alternative_hypothesis_only_candidate_non_qualified_by_default(self) -> None:
+        """D05 regression: undeclared alt-only figures (e.g., Hollande) must not become active."""
+        polls = [
+            _make_poll(
+                "ifop-alt",
+                pollster="IFOP-Fiducial",
+                fieldwork_end=AS_OF - timedelta(days=5),
+                hypothesis_label="Hypothèse B — Candidature alternative",
+                is_primary_hypothesis=False,
+                results={"alt-figure": 8.0},
+            ),
+            _make_poll(
+                "cluster-alt",
+                pollster="Cluster17",
+                fieldwork_end=AS_OF - timedelta(days=20),
+                hypothesis_label="Hypothèse 3 — Candidature alternative",
+                is_primary_hypothesis=False,
+                results={"alt-figure": 6.5},
+            ),
+            _make_poll(
+                "elabe-alt",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=35),
+                hypothesis_label="Configuration 3 — Candidature alternative",
+                is_primary_hypothesis=False,
+                results={"alt-figure": 8.0},
+            ),
+        ]
+
+        # Default D05 rule (require_primary_hypothesis=True): NON_QUALIFIED
+        status_default, diag_default = evaluate_candidate_eligibility("alt-figure", polls, AS_OF)
+        assert status_default is CandidateStatus.NON_QUALIFIED
+        assert diag_default["eligible"] is False
+        assert diag_default["meets_polling_threshold"] is False
+        assert diag_default["require_primary_hypothesis"] is True
+        assert diag_default["has_primary_qualification"] is False
+        assert diag_default["qualifying_waves_90d"] == 3
+        assert diag_default["qualifying_institutes_90d"] == 3
+        assert diag_default["primary_wave_count_90d"] == 0
+        assert diag_default["primary_qualifying_waves_90d"] == 0
+        assert diag_default["primary_qualifying_institutes_90d"] == 0
+        assert diag_default["primary_qualifying_poll_ids"] == []
+        assert diag_default["reason"] == "no_primary_hypothesis_qualification"
+
+        # Legacy sensitivity toggle (require_primary_hypothesis=False): ACTIVE
+        status_legacy, diag_legacy = evaluate_candidate_eligibility(
+            "alt-figure",
+            polls,
+            AS_OF,
+            require_primary_hypothesis=False,
+        )
+        assert status_legacy is CandidateStatus.ACTIVE
+        assert diag_legacy["eligible"] is True
+        assert diag_legacy["meets_polling_threshold"] is True
+        assert diag_legacy["require_primary_hypothesis"] is False
+        assert diag_legacy["has_primary_qualification"] is False
+        assert diag_legacy["reason"] == "meets_polling_threshold"
+
+        # Lifecycle overrides still take precedence over require_primary_hypothesis=True
+        status_prev, diag_prev = evaluate_candidate_eligibility(
+            "alt-figure",
+            polls,
+            AS_OF,
+            previous_qualified=True,
+        )
+        assert status_prev is CandidateStatus.BELOW_THRESHOLD
+        assert diag_prev["reason"] == "below_threshold_previously_qualified"
+
+        status_withdrawn, _ = evaluate_candidate_eligibility(
+            "alt-figure",
+            polls,
+            AS_OF,
+            withdrawn_ids={"alt-figure"},
+        )
+        assert status_withdrawn is CandidateStatus.WITHDRAWN
+
+        status_parr, diag_parr = evaluate_candidate_eligibility(
+            "alt-figure",
+            polls,
+            AS_OF,
+            official_parrainages_ids={"alt-figure"},
+        )
+        assert status_parr is CandidateStatus.ACTIVE
+        assert diag_parr["reason"] == "official_parrainages_qualified"
+
+    def test_sub_threshold_primary_wave_does_not_satisfy_primary_qualification(self) -> None:
+        """A primary wave below 2.0% does not qualify as a primary-hypothesis qualification."""
+        polls = [
+            _make_poll(
+                "w1-prim-low",
+                pollster="OpinionWay",
+                fieldwork_end=AS_OF - timedelta(days=3),
+                hypothesis_label="Hypothèse principale",
+                is_primary_hypothesis=True,
+                results={"cand-mixed": 1.5},
+            ),
+            _make_poll(
+                "w2-alt",
+                pollster="IFOP",
+                fieldwork_end=AS_OF - timedelta(days=10),
+                hypothesis_label="Hypothèse B",
+                is_primary_hypothesis=False,
+                results={"cand-mixed": 4.0},
+            ),
+            _make_poll(
+                "w3-alt",
+                pollster="Ipsos",
+                fieldwork_end=AS_OF - timedelta(days=20),
+                hypothesis_label="Hypothèse B",
+                is_primary_hypothesis=False,
+                results={"cand-mixed": 3.5},
+            ),
+            _make_poll(
+                "w4-alt",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=30),
+                hypothesis_label="Hypothèse B",
+                is_primary_hypothesis=False,
+                results={"cand-mixed": 3.0},
+            ),
+        ]
+        status, diag = evaluate_candidate_eligibility("cand-mixed", polls, AS_OF)
+        assert status is CandidateStatus.NON_QUALIFIED
+        assert diag["primary_wave_count_90d"] == 1
+        assert diag["primary_qualifying_waves_90d"] == 0
+        assert diag["has_primary_qualification"] is False
+        assert diag["qualifying_waves_90d"] == 3
+        assert diag["qualifying_institutes_90d"] == 3
+        assert diag["reason"] == "no_primary_hypothesis_qualification"
+
+    def test_one_primary_qualification_plus_two_alt_waves_qualifies(self) -> None:
+        """Newly promoted declared contender with 1 primary >=2% + 2 alt >=2% across 2+ inst."""
+        polls = [
+            _make_poll(
+                "w1-prim",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=3),
+                hypothesis_label="Hypothèse principale",
+                is_primary_hypothesis=True,
+                results={"cand-new": 2.5},
+            ),
+            _make_poll(
+                "w2-alt",
+                pollster="IFOP",
+                fieldwork_end=AS_OF - timedelta(days=15),
+                hypothesis_label="Hypothèse alternative",
+                is_primary_hypothesis=False,
+                results={"cand-new": 3.0},
+            ),
+            _make_poll(
+                "w3-alt",
+                pollster="Ipsos",
+                fieldwork_end=AS_OF - timedelta(days=30),
+                hypothesis_label="Hypothèse alternative",
+                is_primary_hypothesis=False,
+                results={"cand-new": 2.0},
+            ),
+        ]
+        status, diag = evaluate_candidate_eligibility("cand-new", polls, AS_OF)
+        assert status is CandidateStatus.ACTIVE
+        assert diag["eligible"] is True
+        assert diag["has_primary_qualification"] is True
+        assert diag["primary_qualifying_waves_90d"] == 1
+        assert diag["primary_qualifying_institutes"] == ["Elabe"]
+        assert diag["primary_qualifying_poll_ids"] == ["w1-prim"]
+        assert diag["qualifying_waves_90d"] == 3
+        assert diag["qualifying_institutes_90d"] == 3
+        assert diag["reason"] == "meets_polling_threshold"
+
+    def test_stale_or_uncertified_primary_wave_does_not_unlock_alt_only_candidate(self) -> None:
+        """Primary wave >90d old or from an uncertified institute cannot satisfy D05."""
+        polls = [
+            _make_poll(
+                "old-prim",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=120),
+                hypothesis_label="Hypothèse principale historique",
+                is_primary_hypothesis=True,
+                results={"cand-hist": 5.5},
+            ),
+            _make_poll(
+                "uncert-prim",
+                pollster="YouGov",
+                fieldwork_end=AS_OF - timedelta(days=4),
+                hypothesis_label="Hypothèse principale non certifiée",
+                is_primary_hypothesis=True,
+                results={"cand-hist": 7.0},
+            ),
+            _make_poll(
+                "alt-1",
+                pollster="IFOP",
+                fieldwork_end=AS_OF - timedelta(days=10),
+                hypothesis_label="Hypothèse alternative",
+                is_primary_hypothesis=False,
+                results={"cand-hist": 8.0},
+            ),
+            _make_poll(
+                "alt-2",
+                pollster="Cluster17",
+                fieldwork_end=AS_OF - timedelta(days=25),
+                hypothesis_label="Hypothèse alternative",
+                is_primary_hypothesis=False,
+                results={"cand-hist": 6.5},
+            ),
+            _make_poll(
+                "alt-3",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=40),
+                hypothesis_label="Hypothèse alternative",
+                is_primary_hypothesis=False,
+                results={"cand-hist": 8.0},
+            ),
+        ]
+        status, diag = evaluate_candidate_eligibility("cand-hist", polls, AS_OF)
+        assert status is CandidateStatus.NON_QUALIFIED
+        assert diag["primary_qualifying_waves_90d"] == 0
+        assert diag["has_primary_qualification"] is False
+        assert diag["excluded_uncertified_count"] == 1
+        assert diag["excluded_outside_window_count"] == 1
+        assert diag["reason"] == "no_primary_hypothesis_qualification"
+
 
 # ---------------------------------------------------------------------------
 # 4. Multi-hypothesis separation, recency aggregation & batch helper
@@ -777,8 +1004,160 @@ class TestPollingAggregation:
         assert agg.alt_hypothesis_max_pct == pytest.approx(34.0)
         assert agg.scenario_notes is not None
         assert "Aucune hypothèse principale" in agg.scenario_notes.fr
+        assert "règle D05" in agg.scenario_notes.fr
         assert "No primary hypothesis" in agg.scenario_notes.en
+        assert "D05" in agg.scenario_notes.en
+        assert check_french_typography(agg.scenario_notes.fr) == []
         assert is_valid_french_typography(agg.scenario_notes.fr) is True
+
+        # Legacy sensitivity mode omits the D05 primary-requirement caveat
+        agg_legacy = aggregate_candidate_polling(
+            "jordan-bardella",
+            polls,
+            AS_OF,
+            require_primary_hypothesis=False,
+        )
+        assert agg_legacy.weighted_pct == pytest.approx(expected)
+        assert agg_legacy.alt_hypothesis_min_pct == pytest.approx(30.0)
+        assert agg_legacy.alt_hypothesis_max_pct == pytest.approx(34.0)
+        assert agg_legacy.scenario_notes is not None
+        assert "règle D05" not in agg_legacy.scenario_notes.fr
+        assert "D05" not in agg_legacy.scenario_notes.en
+        assert is_valid_french_typography(agg_legacy.scenario_notes.fr) is True
+
+    def test_aggregate_all_candidates_alt_only_preservation_and_toggle(self) -> None:
+        """aggregate_all_candidates marks alt-only figures non_qualified while preserving range."""
+        polls = [
+            _make_poll(
+                "w1-prim",
+                pollster="IFOP",
+                fieldwork_end=AS_OF,
+                results={"cand-declared": 12.0},
+            ),
+            _make_poll(
+                "w2-prim",
+                pollster="Ipsos",
+                fieldwork_end=AS_OF - timedelta(days=14),
+                results={"cand-declared": 11.0},
+            ),
+            _make_poll(
+                "w3-prim",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=28),
+                results={"cand-declared": 10.0},
+            ),
+            _make_poll(
+                "w1-alt",
+                pollster="IFOP",
+                fieldwork_end=AS_OF,
+                hypothesis_label="Hypothèse alternative B",
+                is_primary_hypothesis=False,
+                results={"cand-alt-only": 8.0},
+            ),
+            _make_poll(
+                "w2-alt",
+                pollster="Cluster17",
+                fieldwork_end=AS_OF - timedelta(days=14),
+                hypothesis_label="Hypothèse alternative C",
+                is_primary_hypothesis=False,
+                results={"cand-alt-only": 6.5},
+            ),
+            _make_poll(
+                "w3-alt",
+                pollster="Elabe",
+                fieldwork_end=AS_OF - timedelta(days=28),
+                hypothesis_label="Hypothèse alternative D",
+                is_primary_hypothesis=False,
+                results={"cand-alt-only": 7.5},
+            ),
+        ]
+
+        default_summary = aggregate_all_candidates(polls, AS_OF)
+        assert default_summary["cand-declared"][0] is CandidateStatus.ACTIVE
+        alt_status, alt_polling = default_summary["cand-alt-only"]
+        assert alt_status is CandidateStatus.NON_QUALIFIED
+        assert alt_polling.alt_hypothesis_min_pct == pytest.approx(6.5)
+        assert alt_polling.alt_hypothesis_max_pct == pytest.approx(8.0)
+        assert alt_polling.qualifying_waves_90d == 3
+        assert alt_polling.qualifying_institutes_90d == 3
+        assert alt_polling.scenario_notes is not None
+        assert "règle D05" in alt_polling.scenario_notes.fr
+        assert check_french_typography(alt_polling.scenario_notes.fr) == []
+
+        legacy_summary = aggregate_all_candidates(
+            polls,
+            AS_OF,
+            require_primary_hypothesis=False,
+        )
+        assert legacy_summary["cand-alt-only"][0] is CandidateStatus.ACTIVE
+        assert legacy_summary["cand-alt-only"][1].alt_hypothesis_min_pct == pytest.approx(6.5)
+        assert legacy_summary["cand-alt-only"][1].alt_hypothesis_max_pct == pytest.approx(8.0)
+
+    def test_real_seed_roster_emits_12_active_matching_stances_and_hollande_non_qualified(
+        self,
+    ) -> None:
+        """End-to-end D05 verification against real 2027 seed polls and candidate stances."""
+        polls_seed_path = DATA_RAW_DIR / "polls_2027_seed.json"
+        candidates_seed_path = DATA_RAW_DIR / "candidates_2027_seed.json"
+        stances_seed_path = DATA_DIR / "seeds" / "candidate_stances_seed.json"
+
+        polls = load_polls_seed(polls_seed_path, require_certified=True)
+        candidates_seed = json.loads(candidates_seed_path.read_text(encoding="utf-8"))
+        stances_seed = json.loads(stances_seed_path.read_text(encoding="utf-8"))
+
+        seed_candidate_ids = [c["id"] for c in candidates_seed["candidates"]]
+        expected_active_ids = set(stances_seed["metadata"]["active_candidate_ids"])
+        assert len(expected_active_ids) == 12
+
+        summary = aggregate_all_candidates(
+            polls,
+            date(2026, 12, 15),
+            candidate_ids=seed_candidate_ids,
+            withdrawn_ids={"tondelier", "ruffin", "bouamrane"},
+        )
+
+        active_ids = {cid for cid, (st, _) in summary.items() if st is CandidateStatus.ACTIVE}
+        assert len(active_ids) == 12
+        assert active_ids == expected_active_ids
+
+        # Hollande: undeclared alt-hypothesis-only figure -> non_qualified with preserved bounds
+        hollande_status, hollande_polling = summary["hollande"]
+        assert hollande_status is CandidateStatus.NON_QUALIFIED
+        assert hollande_polling.alt_hypothesis_min_pct == pytest.approx(6.5)
+        assert hollande_polling.alt_hypothesis_max_pct == pytest.approx(8.0)
+        assert hollande_polling.qualifying_waves_90d == 3
+        assert hollande_polling.qualifying_institutes_90d == 3
+        assert hollande_polling.scenario_notes is not None
+        assert "règle D05" in hollande_polling.scenario_notes.fr
+        assert "D05" in hollande_polling.scenario_notes.en
+        assert f"6,5{NNBSP}%" in hollande_polling.scenario_notes.fr
+        assert f"8,0{NNBSP}%" in hollande_polling.scenario_notes.fr
+
+        # Every candidate's French scenario_notes must have 0 Imprimerie nationale lint issues
+        for cid, (_, polling) in summary.items():
+            if polling.scenario_notes is not None:
+                assert check_french_typography(polling.scenario_notes.fr) == [], (
+                    f"French typography issue in scenario_notes for {cid!r}"
+                )
+
+        # Withdrawn candidates stay withdrawn per D04 precedence
+        for withdrawn_cid in ("tondelier", "ruffin", "bouamrane"):
+            assert summary[withdrawn_cid][0] is CandidateStatus.WITHDRAWN
+
+        # Legacy toggle flips Hollande back to ACTIVE (13 active total)
+        legacy_summary = aggregate_all_candidates(
+            polls,
+            date(2026, 12, 15),
+            candidate_ids=seed_candidate_ids,
+            withdrawn_ids={"tondelier", "ruffin", "bouamrane"},
+            require_primary_hypothesis=False,
+        )
+        assert legacy_summary["hollande"][0] is CandidateStatus.ACTIVE
+        legacy_active = {
+            cid for cid, (st, _) in legacy_summary.items() if st is CandidateStatus.ACTIVE
+        }
+        assert len(legacy_active) == 13
+        assert legacy_active == expected_active_ids | {"hollande"}
 
     def test_aggregate_all_candidates_end_to_end(self) -> None:
         polls = [

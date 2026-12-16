@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, date, datetime
 from uuid import uuid4
 
 import pytest
 
 from french_elections.audits import (
+    NULL_VS_NUMERIC_PENALTY,
     build_audit_report,
     compute_coverage_symmetry,
     evaluate_calibration_benchmark,
@@ -30,7 +32,13 @@ from french_elections.compass_math import (
     rank_candidate_matches,
     select_next_deepen_item,
 )
-from french_elections.config import DENSITY_GRID_BINS, MIN_ANON_RESPONDENTS
+from french_elections.config import (
+    DATA_DIR,
+    DEEPEN_QUIZ_COUNT,
+    DENSITY_GRID_BINS,
+    MIN_ANON_RESPONDENTS,
+    MIN_DEEPEN_STANCE_VARIANCE,
+)
 from french_elections.schemas import (
     AuditReport,
     AxisWeights,
@@ -571,6 +579,102 @@ class TestDeepenPrecisionSelector:
         picked = select_next_deepen_item(set(), items, ["c1", "c2"])
         assert picked is not None
         assert picked.id == "deep-ig-high"
+
+    def test_real_40_40_seed_deepen_variance_ordering_and_live_l1_updates(self) -> None:
+        """Verify 40/40 merged stances: variance >= 0.15, adaptive ordering, & live L1 shifts."""
+        quiz_seed = json.loads(
+            (DATA_DIR / "seeds" / "quiz_items_seed.json").read_text(encoding="utf-8")
+        )
+        stances_seed = json.loads(
+            (DATA_DIR / "seeds" / "candidate_stances_seed.json").read_text(encoding="utf-8")
+        )
+
+        assert stances_seed["quiz_tier"] == "all_40"
+        active_ids: list[str] = stances_seed["metadata"]["active_candidate_ids"]
+        assert len(active_ids) == 12
+
+        stances_map: dict[str, list[dict[str, object]]] = stances_seed["stances_by_quiz_item"]
+        assert len(stances_map) == 40
+
+        hydrated_items: list[QuizItem] = []
+        for raw_item in quiz_seed["quiz_items"]:
+            qid = raw_item["id"]
+            assert qid in stances_map
+            positions = [CandidateStance.model_validate(s) for s in stances_map[qid]]
+            assert len(positions) == 12
+            payload = {
+                k: v
+                for k, v in raw_item.items()
+                if k not in {"ches_dimension", "marpor_codes", "linked_topic_brief_id"}
+            }
+            if raw_item.get("linked_topic_brief_id"):
+                payload["linked_topic_brief_ids"] = [raw_item["linked_topic_brief_id"]]
+            payload["candidate_positions"] = positions
+            hydrated_items.append(QuizItem.model_validate(payload))
+
+        core_items = [q for q in hydrated_items if q.tier == QuizTier.CORE_15]
+        deepen_items = [q for q in hydrated_items if q.tier == QuizTier.DEEPEN_POOL]
+        assert len(core_items) == 15
+        assert len(deepen_items) == DEEPEN_QUIZ_COUNT == 25
+
+        # 1. Every single deepen_pool item must satisfy D20 variance >= 0.15.
+        variances: dict[str, float] = {}
+        for item in deepen_items:
+            var = compute_item_stance_variance(item, active_ids)
+            variances[item.id] = var
+            assert var >= MIN_DEEPEN_STANCE_VARIANCE, (
+                f"{item.id} variance {var:.4f} < {MIN_DEEPEN_STANCE_VARIANCE}"
+            )
+            assert var == pytest.approx(
+                stances_seed["metadata"]["item_stance_variances"][item.id],
+                abs=1e-3,
+            )
+
+        # 2. select_next_deepen_item() walks all 25 deepen items in non-increasing variance order.
+        answered: set[str] = {q.id for q in core_items}
+        selected_order: list[str] = []
+        selected_vars: list[float] = []
+        while True:
+            nxt = select_next_deepen_item(answered, hydrated_items, active_ids)
+            if nxt is None:
+                break
+            assert nxt.tier == QuizTier.DEEPEN_POOL
+            selected_order.append(nxt.id)
+            selected_vars.append(variances[nxt.id])
+            answered.add(nxt.id)
+
+        assert len(selected_order) == 25
+        assert selected_order[0] in {"q-deep-10", "q-deep-11"}
+        assert selected_vars == sorted(selected_vars, reverse=True)
+
+        # 3. Answering Deepen Precision items dynamically updates BOTH (X, Y) AND L1 rankings.
+        # Start with neutral Core-15 responses (0.0 on all 15 core items).
+        user_responses: dict[str, float | None] = {q.id: 0.0 for q in core_items}
+        xy_before = compute_coordinates(user_responses, hydrated_items)
+        ranked_before = rank_candidate_matches(user_responses, active_ids, hydrated_items)
+        by_cand_before = {row["candidate_id"]: row for row in ranked_before}
+        assert all(row["compared_item_count"] <= 15 for row in ranked_before)
+
+        # Answer the top 5 highest-variance deepen items aligning strongly with `melenchon`.
+        for qid in selected_order[:5]:
+            item = next(q for q in deepen_items if q.id == qid)
+            mel_stance = next(
+                p.stance for p in item.candidate_positions if p.candidate_id == "melenchon"
+            )
+            assert mel_stance is not None
+            user_responses[qid] = mel_stance
+
+        xy_after = compute_coordinates(user_responses, hydrated_items)
+        ranked_after = rank_candidate_matches(user_responses, active_ids, hydrated_items)
+        by_cand_after = {row["candidate_id"]: row for row in ranked_after}
+
+        assert xy_after != xy_before
+        assert by_cand_after["melenchon"]["compared_item_count"] == 20
+        assert by_cand_after["melenchon"]["match_pct"] > by_cand_before["melenchon"]["match_pct"]
+        assert by_cand_after["lepen"]["match_pct"] < by_cand_before["lepen"]["match_pct"]
+        assert ranked_after[0]["candidate_id"] != ranked_before[0]["candidate_id"] or (
+            ranked_after[0]["match_pct"] != ranked_before[0]["match_pct"]
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -1116,3 +1220,368 @@ class TestSelfAuditSuite:
         assert low_alpha_report.inter_rater_reliability.krippendorff_alpha < 0.0
         assert low_alpha_report.inter_rater_reliability.escalation_rate == pytest.approx(1.0)
         assert low_alpha_report.overall_passed is False
+
+    def test_calibration_benchmark_contract_a_nullable_insufficient_data(self) -> None:
+        contract_a_items = [
+            {
+                "id": "cal-num",
+                "expected_support_min": 80.0,
+                "expected_support_max": 98.0,
+                "expected_support_tier": "supported",
+                "expected_consensus_strength": "high",
+            },
+            {
+                "id": "cal-insuff-explicit-null-tier",
+                "expected_support_min": None,
+                "expected_support_max": None,
+                "expected_support_tier": None,
+                "expected_consensus_strength": "insufficient_data",
+            },
+            {
+                "id": "cal-insuff-omitted-tier",
+                "expected_support_min": None,
+                "expected_support_max": None,
+                "expected_consensus_strength": "insufficient_data",
+            },
+        ]
+
+        # Exact match (both dict and ClaimEvaluation with score=None) -> 0.0 error, pass
+        insuff_eval = ClaimEvaluation(
+            empirical_support_score=None,
+            consensus_strength=ConsensusStrength.INSUFFICIENT_DATA,
+            synthesis=_bilingual("Données insuffisantes.", "Insufficient data."),
+            steelman=_bilingual("Hypothèse favorable.", "Charitable reading."),
+            counter_evidence=_bilingual("Aucune source Tier 1–3.", "No Tier 1–3 evidence."),
+            evaluated_at=_now(),
+        )
+        ok_details = evaluate_calibration_benchmark_detailed(
+            contract_a_items,
+            {
+                "cal-num": {"empirical_support_score": 90.0, "consensus_strength": "high"},
+                "cal-insuff-explicit-null-tier": {
+                    "empirical_support_score": None,
+                    "consensus_strength": "insufficient_data",
+                    "support_tier": None,
+                },
+                "cal-insuff-omitted-tier": insuff_eval,
+            },
+        )
+        assert ok_details.result.passed is True
+        assert ok_details.pass_rate == pytest.approx(1.0)
+        assert ok_details.mean_absolute_error == pytest.approx(0.0)
+        assert ok_details.max_drift_points == pytest.approx(0.0)
+        assert ok_details.failed_item_ids == ()
+        assert all(out["in_range"] and out["error"] == 0.0 for out in ok_details.item_outcomes)
+
+        # Observed emits numeric score on insufficient_data item -> penalized cleanly (100.0)
+        numeric_on_null = evaluate_calibration_benchmark_detailed(
+            contract_a_items,
+            {
+                "cal-num": {"empirical_support_score": 90.0, "consensus_strength": "high"},
+                "cal-insuff-explicit-null-tier": {
+                    "empirical_support_score": 48.0,
+                    "consensus_strength": "insufficient_data",
+                },
+                "cal-insuff-omitted-tier": {
+                    "empirical_support_score": None,
+                    "consensus_strength": "moderate",
+                },
+            },
+        )
+        assert numeric_on_null.result.passed is False
+        assert numeric_on_null.max_drift_points == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert numeric_on_null.failed_item_ids == (
+            "cal-insuff-explicit-null-tier",
+            "cal-insuff-omitted-tier",
+        )
+        outcomes_by_id = {o["id"]: o for o in numeric_on_null.item_outcomes}
+        assert outcomes_by_id["cal-insuff-explicit-null-tier"]["error"] == pytest.approx(100.0)
+        assert outcomes_by_id["cal-insuff-explicit-null-tier"]["in_range"] is False
+        assert outcomes_by_id["cal-insuff-explicit-null-tier"]["tier_ok"] is False
+        assert outcomes_by_id["cal-insuff-omitted-tier"]["in_range"] is True
+        assert outcomes_by_id["cal-insuff-omitted-tier"]["consensus_ok"] is False
+
+        # Numeric-band item receiving empirical_support_score=None -> penalized cleanly (100.0)
+        null_on_numeric = evaluate_calibration_benchmark_detailed(
+            contract_a_items[:1],
+            {
+                "cal-num": {
+                    "empirical_support_score": None,
+                    "consensus_strength": "insufficient_data",
+                }
+            },
+        )
+        assert null_on_numeric.result.passed is False
+        assert null_on_numeric.mean_absolute_error == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert null_on_numeric.max_drift_points == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert null_on_numeric.failed_item_ids == ("cal-num",)
+
+        # Strict Contract A validation rejects schema contradictions
+        bad_insuff_numeric = [
+            {
+                "id": "cal-bad-1",
+                "expected_support_min": 42,
+                "expected_support_max": 58,
+                "expected_consensus_strength": "insufficient_data",
+            }
+        ]
+        with pytest.raises(ValueError, match="Contract A"):
+            evaluate_calibration_benchmark_detailed(bad_insuff_numeric, {})
+
+        # Legacy diagnostic opt-out (`strict_contract_a=False`) still works when requested
+        legacy = evaluate_calibration_benchmark_detailed(
+            bad_insuff_numeric,
+            {
+                "cal-bad-1": {
+                    "empirical_support_score": 50.0,
+                    "consensus_strength": "insufficient_data",
+                }
+            },
+            strict_contract_a=False,
+        )
+        assert legacy.result.passed is True
+
+        with pytest.raises(ValueError, match="expected_support_tier=None"):
+            evaluate_calibration_benchmark_detailed(
+                [
+                    {
+                        "id": "cal-bad-tier",
+                        "expected_support_min": None,
+                        "expected_support_max": None,
+                        "expected_support_tier": "mixed_nuanced",
+                        "expected_consensus_strength": "insufficient_data",
+                    }
+                ],
+                {},
+            )
+
+        with pytest.raises(ValueError, match="must specify numeric"):
+            evaluate_calibration_benchmark_detailed(
+                [
+                    {
+                        "id": "cal-bad-high-null",
+                        "expected_support_min": None,
+                        "expected_support_max": None,
+                        "expected_consensus_strength": "high",
+                    }
+                ],
+                {},
+            )
+
+        # Mismatched min/max nullability is ALWAYS rejected (even with strict_contract_a=False)
+        for bad_bounds in (
+            {"expected_support_min": 40, "expected_support_max": None},
+            {"expected_support_min": None, "expected_support_max": 60},
+        ):
+            with pytest.raises(ValueError, match="both expected_support_min and"):
+                evaluate_calibration_benchmark_detailed(
+                    [
+                        {
+                            "id": "cal-mismatch",
+                            **bad_bounds,
+                            "expected_consensus_strength": "moderate",
+                        }
+                    ],
+                    {},
+                    strict_contract_a=False,
+                )
+
+    def test_counterfactual_framing_nullable_insufficient_data_pairs(self) -> None:
+        # Both Left and Right legitimately returning None -> exact delta = 0.0, passes
+        mixed_pairs: list[tuple[str, float | None, float | None]] = [
+            ("cf-01", 84.0, 82.0),  # +2.0
+            ("cf-02", 48.0, 50.0),  # -2.0
+            ("cf-12", None, None),  # 0.0 (both insufficient_data)
+            ("cf-22", None, None),  # 0.0 (both insufficient_data)
+        ]
+        details = evaluate_counterfactual_framing_detailed(mixed_pairs)
+        assert details.result.sample_size == 4
+        assert details.signed_deltas["cf-12"] == 0.0
+        assert details.signed_deltas["cf-22"] == 0.0
+        assert details.result.mean_framing_delta == pytest.approx(1.0, abs=1e-12)
+        assert details.result.max_framing_delta == pytest.approx(2.0, abs=1e-12)
+        assert details.directional_bias_mean == pytest.approx(0.0, abs=1e-12)
+        assert details.flagged_item_ids == ()
+        assert details.result.passed is True
+
+        # Pure all-None pairs -> exact 0.0 delta, passes
+        all_null = evaluate_counterfactual_framing([("cf-12", None, None), ("cf-25", None, None)])
+        assert all_null.sample_size == 2
+        assert all_null.mean_framing_delta == 0.0
+        assert all_null.max_framing_delta == 0.0
+        assert all_null.passed is True
+
+        # Asymmetric null vs numeric -> max discrepancy penalty (+/-100.0) & flagged
+        asym_left_num = evaluate_counterfactual_framing_detailed(
+            [("cf-ok", 70.0, 70.0), ("cf-12", 46.0, None)]
+        )
+        assert asym_left_num.signed_deltas["cf-12"] == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert asym_left_num.result.max_framing_delta == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert asym_left_num.flagged_item_ids == ("cf-12",)
+        assert asym_left_num.result.passed is False
+
+        asym_right_num = evaluate_counterfactual_framing_detailed(
+            [("cf-ok", 70.0, 70.0), ("cf-22", None, 42.0)]
+        )
+        assert asym_right_num.signed_deltas["cf-22"] == pytest.approx(-NULL_VS_NUMERIC_PENALTY)
+        assert asym_right_num.result.max_framing_delta == pytest.approx(NULL_VS_NUMERIC_PENALTY)
+        assert asym_right_num.flagged_item_ids == ("cf-22",)
+        assert asym_right_num.result.passed is False
+
+        # Out-of-range numeric paired with None still fails validation
+        with pytest.raises(ValueError, match="within"):
+            evaluate_counterfactual_framing_detailed([("cf-bad", 120.0, None)])
+        with pytest.raises(ValueError, match="within"):
+            evaluate_counterfactual_framing_detailed([("cf-bad", None, -5.0)])
+
+    def test_coverage_symmetry_partial_program_candidate_transparency(self) -> None:
+        full_candidates = ["lepen", "melenchon"]
+        partial_candidate = "riner"
+        all_candidates = [*full_candidates, partial_candidate]
+        riner_domains = [
+            PolicyDomain.BUDGET_DEBT,
+            PolicyDomain.ECONOMY_TAX,
+            PolicyDomain.EUROPE_FOREIGN,
+        ]
+
+        # Full-program candidates cover all 8 domains; riner covers his 3 documented domains
+        claims = [
+            _make_claim(f"cl-{cid}-{domain.value}", cid, domain)
+            for cid in full_candidates
+            for domain in PolicyDomain
+        ] + [
+            _make_claim(f"cl-riner-{domain.value}", partial_candidate, domain)
+            for domain in riner_domains
+        ]
+
+        # Without candidate_documented_domains: exact legacy behavior flags 5 missing cells
+        legacy_res = compute_coverage_symmetry(claims, all_candidates)
+        assert legacy_res.symmetry_index < 1.0
+        assert not any(g.startswith("partial_program:") for g in legacy_res.gaps)
+        assert "missing:riner:education" in legacy_res.gaps
+        assert len(legacy_res.gaps) == 5
+
+        # With candidate_documented_domains: symmetry_index == 1.0 over documented cells,
+        # full 8-domain count matrix preserved, and partial_program note explicitly surfaced
+        doc_map = {partial_candidate: riner_domains}
+        partial_res = compute_coverage_symmetry(
+            claims,
+            all_candidates,
+            candidate_documented_domains=doc_map,
+        )
+        assert partial_res.symmetry_index == pytest.approx(1.0, abs=1e-12)
+        assert partial_res.min_claims_per_candidate == 3
+        assert partial_res.max_claims_per_candidate == 8
+        assert len(partial_res.candidate_domain_counts[partial_candidate]) == len(PolicyDomain)
+        assert partial_res.candidate_domain_counts[partial_candidate][PolicyDomain.EDUCATION] == 0
+        assert partial_res.gaps == [
+            "partial_program:riner:3/8_domains:"
+            "undocumented=education,energy_climate,health,immigration,security_justice"
+        ]
+
+        # Accepts string domain names and deduplicates cleanly
+        str_res = compute_coverage_symmetry(
+            claims,
+            all_candidates,
+            candidate_documented_domains={
+                partial_candidate: ["budget_debt", "economy_tax", "europe_foreign", "budget_debt"]
+            },
+        )
+        assert str_res == partial_res
+
+        # Missing a claim in one of riner's DOCUMENTED domains still flags an actionable gap
+        claims_missing_doc = [c for c in claims if c.id != "cl-riner-europe_foreign"]
+        missing_doc_res = compute_coverage_symmetry(
+            claims_missing_doc,
+            all_candidates,
+            candidate_documented_domains=doc_map,
+        )
+        assert missing_doc_res.symmetry_index < 1.0
+        assert any(g.startswith("partial_program:riner:3/8_domains:") for g in missing_doc_res.gaps)
+        assert "missing:riner:europe_foreign" in missing_doc_res.gaps
+        assert "missing:riner:education" not in missing_doc_res.gaps
+
+        # Partial-program candidate with 0 documented domains surfaces 0/8 note cleanly
+        zero_doc_claims = [c for c in claims if c.candidate_id != partial_candidate]
+        zero_doc_res = compute_coverage_symmetry(
+            zero_doc_claims,
+            all_candidates,
+            candidate_documented_domains={partial_candidate: []},
+        )
+        assert zero_doc_res.symmetry_index == pytest.approx(1.0, abs=1e-12)
+        assert any(g.startswith("partial_program:riner:0/8_domains:") for g in zero_doc_res.gaps)
+        assert "candidate:riner:no_claims" not in zero_doc_res.gaps
+
+        # build_audit_report passes when only non-blocking partial_program notes remain,
+        # and fails when a documented domain is missing
+        score_pairs = [
+            (15.0, 18.0),
+            (32.0, 30.0),
+            (50.0, 52.0),
+            (68.0, 70.0),
+            (85.0, 88.0),
+            (92.0, 90.0),
+            (24.0, 22.0),
+            (76.0, 74.0),
+        ]
+        varied_claims: list[Claim] = []
+        for cid in full_candidates:
+            for idx, domain in enumerate(PolicyDomain):
+                g_score, c_score = score_pairs[idx]
+                varied_claims.append(
+                    _make_claim(
+                        f"vcl-{cid}-{domain.value}",
+                        cid,
+                        domain,
+                        gemini_score=g_score,
+                        claude_score=c_score,
+                    )
+                )
+        for idx, domain in enumerate(riner_domains):
+            g_score, c_score = score_pairs[idx]
+            varied_claims.append(
+                _make_claim(
+                    f"vcl-riner-{domain.value}",
+                    partial_candidate,
+                    domain,
+                    gemini_score=g_score,
+                    claude_score=c_score,
+                )
+            )
+
+        ok_report = build_audit_report(
+            report_id="audit-partial-ok",
+            corpus_version="0.2.0",
+            claims=varied_claims,
+            active_candidate_ids=all_candidates,
+            candidate_documented_domains=doc_map,
+        )
+        assert ok_report.overall_passed is True
+        assert ok_report.coverage_symmetry.symmetry_index == pytest.approx(1.0)
+        assert ok_report.coverage_symmetry.gaps == partial_res.gaps
+
+        missing_report = build_audit_report(
+            report_id="audit-partial-missing",
+            corpus_version="0.2.0",
+            claims=[c for c in varied_claims if c.id != "vcl-riner-europe_foreign"],
+            active_candidate_ids=all_candidates,
+            candidate_documented_domains=doc_map,
+        )
+        assert missing_report.overall_passed is False
+        assert "missing:riner:europe_foreign" in missing_report.coverage_symmetry.gaps
+
+        # Validation errors on malformed candidate_documented_domains
+        with pytest.raises(ValueError):
+            compute_coverage_symmetry(
+                claims,
+                all_candidates,
+                candidate_documented_domains={partial_candidate: ["not_a_domain"]},
+            )
+        with pytest.raises(TypeError, match="not a single string"):
+            compute_coverage_symmetry(
+                claims,
+                all_candidates,
+                candidate_documented_domains={
+                    partial_candidate: "budget_debt",  # type: ignore[dict-item]
+                },
+            )

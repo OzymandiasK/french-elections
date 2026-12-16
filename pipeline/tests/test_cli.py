@@ -467,6 +467,91 @@ def test_citations_verify_live_mode_mocked_offline(
     assert "1 passed" in res.output
 
 
+def test_citations_verify_live_cellar_fallback_cli_flag_and_report(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`citations verify --live --cellar-fallback/--no-cellar-fallback` threads flag cleanly."""
+    eurlex_url = "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1263"
+    cits_file = tmp_path / "eu_cits.json"
+    cits_file.write_text(
+        json.dumps(
+            {
+                "citations": [
+                    _sample_citation_dict(
+                        "cit-eu-1",
+                        tier=2,
+                        url=eurlex_url,
+                        venue="EUR-Lex",
+                    )
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    seen_flags: list[bool] = []
+
+    async def _fake_verify(
+        self: Any,
+        citation: Citation,
+        *,
+        check_archive: bool = False,
+    ) -> CitationVerificationResult:
+        seen_flags.append(self.enable_cellar_fallback)
+        if not self.enable_cellar_fallback:
+            return CitationVerificationResult(
+                citation_id=citation.id,
+                verified=False,
+                resolved_url=str(citation.url),
+                http_status=202,
+                classified_tier=EvidenceTier.TIER_2,
+                rejection_reasons=["URL resolution failed (HTTP 202 WAF challenge)"],
+            )
+        return CitationVerificationResult(
+            citation_id=citation.id,
+            verified=True,
+            resolved_url=str(citation.url),
+            verification_source="eurlex_cellar",
+            http_status=200,
+            classified_tier=EvidenceTier.TIER_2,
+            cellar_fallback_used=True,
+            cellar_celex_id="32024R1263",
+            cellar_url="https://publications.europa.eu/resource/celex/32024R1263",
+            cellar_http_status=200,
+            notes=[
+                "Verified via EU Publications Office CELLAR API fallback "
+                "(celex_id=32024R1263, "
+                "fallback_url=https://publications.europa.eu/resource/celex/32024R1263, "
+                "cellar_http_status=200, direct_http_status=202)"
+            ],
+            verified_citation=citation,
+        )
+
+    monkeypatch.setattr(cli.CitationGate, "verify_citation", _fake_verify)
+    report_out = tmp_path / "eu_report.json"
+
+    res_on = runner.invoke(
+        cli.app,
+        ["citations", "verify", str(cits_file), "--live", "--out", str(report_out)],
+    )
+    assert res_on.exit_code == 0, res_on.output
+    assert "PASS" in res_on.output
+    assert "CELLAR" in res_on.output
+    report = json.loads(report_out.read_text(encoding="utf-8"))
+    assert report["cellar_fallback"] is True
+    assert report["results"][0]["status"] == "PASS"
+    assert report["results"][0]["cellar_fallback_used"] is True
+    assert report["results"][0]["cellar_celex_id"] == "32024R1263"
+
+    res_off = runner.invoke(
+        cli.app,
+        ["citations", "verify", str(cits_file), "--live", "--no-cellar-fallback"],
+    )
+    assert res_off.exit_code == 1
+    assert seen_flags == [True, False]
+
+
 # ---------------------------------------------------------------------------
 # 4. `fe-pipeline blind prepare` & `fe-pipeline blind relink`
 # ---------------------------------------------------------------------------
@@ -1103,11 +1188,17 @@ def test_portraits_seals_and_render(tmp_path: Path) -> None:
 
 
 def test_validate_all_real_data_tree_passes() -> None:
-    """`validate-all` passes all 9 integrity checks cleanly on the real repository `data/` tree."""
+    """`validate-all` passes all 11 integrity checks cleanly on the real repository `data/` tree."""
     res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(DATA_DIR)])
     assert res.exit_code == 0, res.output
-    assert "0 failed" in res.output
-    assert "9 passed" in res.output
+    normalized = " ".join(res.output.split())
+    assert "0 failed" in normalized
+    assert "11 passed" in normalized
+    assert "Contract A nullable" in normalized
+    assert "quiz_tier=all_40" in normalized
+    assert "25 deepen var>=0.15" in normalized
+    assert "claims=32" in normalized
+    assert "parliamentary=8" in normalized
 
 
 def test_validate_all_catches_errors_and_handles_optional_quiz(tmp_path: Path) -> None:
@@ -1290,3 +1381,166 @@ def test_validate_all_catches_missing_polled_slug_in_parl_or_portraits_and_tier4
     assert "portrait_sources.json" in res.output
     assert "riner" in res.output
     assert "Tier 1–3" in res.output
+
+
+def test_validate_all_excludes_raw_youtube_asr_matched_text_but_lints_editorial_fr(
+    tmp_path: Path,
+) -> None:
+    """Raw YouTube ASR `matched_text_fr` audit telemetry is excluded; editorial FR is strict."""
+    raw = tmp_path / "raw"
+    raw.mkdir()
+
+    # Raw ASR caption text has normal ASCII spaces before '%' and '?' (not editorial prose),
+    # while editorial fields (`verbatim_quote_fr`, `neutral_proposition.fr`) obey Imprimerie nat.
+    (raw / "claims_batch_sample.json").write_text(
+        json.dumps(
+            {
+                "metadata": {
+                    "youtube_verification_audit": [
+                        {
+                            "claim_id": "clm-yt-1",
+                            "matched_text_fr": "C'est 5 % seulement ? Oui, 11 % de profs !",
+                        }
+                    ]
+                },
+                "claims": [
+                    {
+                        "id": "clm-yt-1",
+                        "verbatim_quote_fr": "C'est 5\u202f% seulement\u202f?",
+                        "neutral_proposition": {
+                            "fr": "La part évoquée est de 5\u202f%\u202f: évaluation empirique.",
+                            "en": "The cited share is 5%: empirical assessment.",
+                        },
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    ok_res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert ok_res.exit_code == 0, ok_res.output
+    assert "0 issues" in ok_res.output
+
+    # Editorial `verbatim_quote_fr` with missing narrow no-break space MUST still fail!
+    (raw / "claims_batch_sample.json").write_text(
+        json.dumps(
+            {
+                "metadata": {
+                    "youtube_verification_audit": [
+                        {
+                            "claim_id": "clm-yt-1",
+                            "matched_text_fr": "C'est 5 % seulement ?",
+                        }
+                    ]
+                },
+                "claims": [
+                    {
+                        "id": "clm-yt-1",
+                        "verbatim_quote_fr": "C'est 5 % seulement ?",
+                        "neutral_proposition": {
+                            "fr": "Proposition neutre : 5 % sans espace fine.",
+                            "en": "Neutral proposition.",
+                        },
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    fail_res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert fail_res.exit_code == 1
+    assert "French Micro-Typography" in fail_res.output
+
+
+def test_validate_all_enforces_contract_a_stances_variance_and_claim_revisions(
+    tmp_path: Path,
+) -> None:
+    """`validate-all` catches Contract A violations, low deepen variance, and bad revisions."""
+    raw = tmp_path / "raw"
+    cal = tmp_path / "calibration"
+    seeds = tmp_path / "seeds"
+    processed = tmp_path / "processed"
+    for folder in (raw, cal, seeds, processed):
+        folder.mkdir()
+
+    # 1. Contract A violation: insufficient_data with legacy numeric bounds
+    (cal / "benchmark_claims.json").write_text(
+        json.dumps(
+            {
+                "claims": [
+                    {
+                        "id": "cal-bad-contract-a",
+                        "domain": "energy_climate",
+                        "expected_support_min": 42,
+                        "expected_support_max": 58,
+                        "expected_support_tier": "mixed_nuanced",
+                        "expected_consensus_strength": "insufficient_data",
+                        "citations": [_sample_citation_dict()],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # 2. Quiz + Candidate stances seed with zero-variance deepen item (< 0.15)
+    (seeds / "quiz_items_seed.json").write_text(
+        json.dumps(
+            {
+                "quiz_items": [
+                    {
+                        "id": "q-deep-flat",
+                        "tier": "deepen_pool",
+                        "domain": "economy_tax",
+                        "statement": {"fr": "Proposition uniforme.", "en": "Uniform statement."},
+                        "axis_weights": {"x": 1.0, "y": 0.0},
+                        "polarity": 1,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    (seeds / "candidate_stances_seed.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "0.2.0",
+                "as_of_date": "2026-12-16",
+                "quiz_tier": "deepen_pool",
+                "metadata": {"active_candidate_ids": ["lepen", "melenchon"]},
+                "stances_by_quiz_item": {
+                    "q-deep-flat": [
+                        {
+                            "candidate_id": "lepen",
+                            "stance": 0.5,
+                            "source_urls": ["https://example.org/lepen"],
+                        },
+                        {
+                            "candidate_id": "melenchon",
+                            "stance": 0.5,
+                            "source_urls": ["https://example.org/melenchon"],
+                        },
+                    ]
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # 3. Processed claims.json with malformed revision entry (missing required bilingual reason)
+    bad_claim = _build_symmetric_claims()[0].model_dump(mode="json")
+    bad_claim["revisions"] = [{"revision_id": "rev-bad", "revised_at": "2026-12-16T00:00:00Z"}]
+    (processed / "claims.json").write_text(
+        json.dumps({"records": [bad_claim]}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    res = runner.invoke(cli.app, ["validate-all", "--data-dir", str(tmp_path)])
+    assert res.exit_code == 1
+    normalized = " ".join(res.output.split())
+    assert "Contract A" in normalized
+    assert "Candidate Stances Seed" in normalized
+    assert "deepen stance variance" in normalized
+    assert "Processed Corpus & Provenance" in normalized

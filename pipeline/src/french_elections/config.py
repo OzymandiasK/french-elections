@@ -90,6 +90,8 @@ CALIBRATION_BENCHMARK_MAX_SIZE: Final[int] = 30
 # Quiz psychometrics & privacy thresholds (Methodology §5, Architecture §2.3)
 # ---------------------------------------------------------------------------
 CORE_QUIZ_COUNT: Final[int] = 15
+DEEPEN_QUIZ_COUNT: Final[int] = 25
+MIN_DEEPEN_STANCE_VARIANCE: Final[float] = 0.15
 MIN_ANON_RESPONDENTS: Final[int] = 25
 DENSITY_GRID_BINS: Final[int] = 20
 VALID_LIKERT_VALUES: Final[tuple[float, ...]] = (-1.0, -0.5, 0.0, 0.5, 1.0)
@@ -126,10 +128,12 @@ __all__ = [
     "DATA_EXPORTS_DIR",
     "DATA_PUBLISHED_DIR",
     "DATA_RAW_DIR",
+    "DEEPEN_QUIZ_COUNT",
     "DENSITY_GRID_BINS",
     "DISAGREEMENT_THRESHOLD",
     "DOCS_DIR",
     "MIN_ANON_RESPONDENTS",
+    "MIN_DEEPEN_STANCE_VARIANCE",
     "PIPELINE_DIR",
     "POLL_HALF_LIFE_DAYS",
     "POLL_MIN_INSTITUTES",

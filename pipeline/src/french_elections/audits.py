@@ -55,6 +55,7 @@ DEFAULT_FRAMING_MAX_MEAN_DELTA: float = 5.0
 DEFAULT_FRAMING_MAX_SINGLE_DELTA: float = DISAGREEMENT_THRESHOLD
 DEFAULT_FRAMING_MAX_DIRECTIONAL_BIAS: float = 3.0
 DEFAULT_MIN_KRIPPENDORFF_ALPHA: float = 0.67
+NULL_VS_NUMERIC_PENALTY: float = 100.0
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +147,30 @@ def _coerce_support_tier(value: str | SupportTier | None) -> SupportTier | None:
     if isinstance(value, SupportTier):
         return value
     return SupportTier(str(value))
+
+
+def _coerce_policy_domains(
+    domains: Sequence[PolicyDomain | str],
+    candidate_id: str,
+) -> set[PolicyDomain]:
+    """Validate and deduplicate a sequence of PolicyDomain values for a candidate."""
+    if isinstance(domains, (str, bytes)):
+        raise TypeError(
+            f"candidate_documented_domains[{candidate_id!r}] must be a sequence of "
+            "PolicyDomain values, not a single string"
+        )
+    resolved: set[PolicyDomain] = set()
+    for raw in domains:
+        if isinstance(raw, PolicyDomain):
+            resolved.add(raw)
+        elif isinstance(raw, str):
+            resolved.add(PolicyDomain(raw))
+        else:
+            raise ValueError(
+                f"Invalid PolicyDomain value {raw!r} in "
+                f"candidate_documented_domains[{candidate_id!r}]"
+            )
+    return resolved
 
 
 def _extract_observed_evaluation(
@@ -271,14 +296,24 @@ def compute_coverage_symmetry(
     *,
     min_claims_per_cell: int = 1,
     verifiable_only: bool = False,
+    candidate_documented_domains: Mapping[str, Sequence[PolicyDomain | str]] | None = None,
 ) -> CoverageSymmetryResult:
     """Audit claim coverage balance across active candidates and the 8 core domains.
 
     Builds the `candidate x 8 PolicyDomain` count matrix, computes the complement of the
     Gini inequality coefficient (`symmetry_index = 1 - Gini`, where `1.0` represents
-    perfect uniformity across every candidate-domain cell and `0.0` indicates total
+    perfect uniformity across applicable candidate-domain cells and `0.0` indicates total
     absence of coverage), and emits explicit gap flags for missing candidates, missing
     domains, or under-covered cells.
+
+    When `candidate_documented_domains` specifies a strict subset of `PolicyDomain` for a
+    partial-program candidate (e.g., an active declared contender with documented public
+    positions in only 3 of the 8 core domains), `symmetry_index` is computed over that
+    candidate's documented domains (plus any domain where the candidate actually has
+    claims) so the gate never incentivizes claim fabrication for undocumented domains.
+    Meanwhile, `candidate_domain_counts` still records all 8 domains transparently and an
+    explicit `partial_program:<candidate_id>:<doc>/<total>_domains:undocumented=...` note
+    is surfaced in `gaps` so partial-program omissions are never hidden.
 
     Args:
         claims: Sequence of corpus `Claim` records. Claims from non-active candidates are
@@ -288,12 +323,19 @@ def compute_coverage_symmetry(
             before flagging a coverage gap (default `1`).
         verifiable_only: When `True`, excludes `ClaimType.NORMATIVE_VALUE` claims from
             the coverage counts (default `False`).
+        candidate_documented_domains: Optional mapping of `candidate_id` to the sequence
+            of `PolicyDomain`s where that candidate has documented public program/stance
+            coverage. Candidates omitted from the mapping (or when `None`) default to all
+            8 `PolicyDomain` values, preserving exact v0.1.0 behavior.
 
     Returns:
         Schema-validated `CoverageSymmetryResult`.
 
     Raises:
-        ValueError: If `min_claims_per_cell < 1` or non-int.
+        ValueError: If `min_claims_per_cell < 1` or non-int, or if an invalid domain is
+            supplied in `candidate_documented_domains`.
+        TypeError: If a bare string is passed instead of a domain sequence in
+            `candidate_documented_domains`.
     """
     if (
         isinstance(min_claims_per_cell, bool)
@@ -314,8 +356,12 @@ def compute_coverage_symmetry(
             gaps=["no_active_candidates"],
         )
 
+    all_domains = tuple(PolicyDomain)
+    all_domains_set = set(all_domains)
+    total_domains = len(all_domains)
+
     counts: dict[str, dict[PolicyDomain, int]] = {
-        cid: {domain: 0 for domain in PolicyDomain}
+        cid: {domain: 0 for domain in all_domains}
         for cid in unique_candidates
     }
 
@@ -326,15 +372,31 @@ def compute_coverage_symmetry(
             continue
         counts[claim.candidate_id][claim.domain] += 1
 
+    documented_domains_by_candidate: dict[str, set[PolicyDomain]] = {}
+    applicable_domains_by_candidate: dict[str, set[PolicyDomain]] = {}
+    for cid in unique_candidates:
+        if candidate_documented_domains is not None and cid in candidate_documented_domains:
+            doc_set = _coerce_policy_domains(candidate_documented_domains[cid], cid)
+        else:
+            doc_set = set(all_domains_set)
+        documented_domains_by_candidate[cid] = doc_set
+        present_domains = {domain for domain in all_domains if counts[cid][domain] > 0}
+        applicable_domains_by_candidate[cid] = doc_set | present_domains
+
     candidate_totals = [sum(domain_map.values()) for domain_map in counts.values()]
     min_claims = min(candidate_totals)
     max_claims = max(candidate_totals)
 
     cell_values = np.asarray(
-        [counts[cid][domain] for cid in unique_candidates for domain in PolicyDomain],
+        [
+            counts[cid][domain]
+            for cid in unique_candidates
+            for domain in all_domains
+            if domain in applicable_domains_by_candidate[cid]
+        ],
         dtype=np.float64,
     )
-    total_cell_claims = float(cell_values.sum())
+    total_cell_claims = float(cell_values.sum()) if cell_values.size > 0 else 0.0
 
     if total_cell_claims == 0.0:
         symmetry_index = 0.0
@@ -347,9 +409,18 @@ def compute_coverage_symmetry(
 
     gaps: list[str] = []
     for cid in unique_candidates:
-        if sum(counts[cid].values()) == 0:
+        doc_set = documented_domains_by_candidate[cid]
+        if len(doc_set) < total_domains:
+            undoc_sorted = sorted(d.value for d in all_domains if d not in doc_set)
+            gaps.append(
+                f"partial_program:{cid}:{len(doc_set)}/{total_domains}_domains:"
+                f"undocumented={','.join(undoc_sorted)}"
+            )
+        if doc_set and sum(counts[cid].values()) == 0:
             gaps.append(f"candidate:{cid}:no_claims")
-        for domain in PolicyDomain:
+        for domain in all_domains:
+            if domain not in doc_set:
+                continue
             cell_count = counts[cid][domain]
             if cell_count == 0:
                 gaps.append(f"missing:{cid}:{domain.value}")
@@ -358,8 +429,11 @@ def compute_coverage_symmetry(
                     f"under_covered:{cid}:{domain.value}:{cell_count}/{min_claims_per_cell}"
                 )
 
-    for domain in PolicyDomain:
-        if sum(counts[cid][domain] for cid in unique_candidates) == 0:
+    for domain in all_domains:
+        if (
+            any(domain in applicable_domains_by_candidate[cid] for cid in unique_candidates)
+            and sum(counts[cid][domain] for cid in unique_candidates) == 0
+        ):
             gaps.append(f"domain:{domain.value}:no_claims")
 
     return CoverageSymmetryResult(
@@ -383,30 +457,48 @@ def evaluate_calibration_benchmark_detailed(
     min_pass_rate: float = DEFAULT_CALIBRATION_MIN_PASS_RATE,
     max_allowed_mae: float = DEFAULT_CALIBRATION_MAX_MAE,
     max_allowed_drift: float = DEFAULT_CALIBRATION_MAX_DRIFT,
+    strict_contract_a: bool = True,
 ) -> CalibrationBenchmarkDetails:
     """Evaluate observed pipeline scores against canonical calibration benchmark facts.
 
+    Enforces Contract A (`v0.2.0` nullable `insufficient_data` bands) by default:
+    - `expected_support_min` and `expected_support_max` MUST be simultaneously non-null
+      (`0..100` with `min <= max`) or simultaneously `None`.
+    - When `expected_consensus_strength == "insufficient_data"`, `expected_support_min`,
+      `expected_support_max`, and (if supplied) `expected_support_tier` MUST all be `None`.
+      Observed evaluations with `empirical_support_score=None` and
+      `consensus_strength="insufficient_data"` score exact `error=0.0` (`in_range=True`,
+      `passed=True`), whereas emitting a numeric score incurs `NULL_VS_NUMERIC_PENALTY`
+      (`100.0`).
+    - When `expected_consensus_strength` is `"high"`, `"moderate"`, or `"contested"`,
+      numeric `[expected_support_min, expected_support_max]` bounds are required, and an
+      observed `empirical_support_score=None` incurs `NULL_VS_NUMERIC_PENALTY` (`100.0`).
+
     For each benchmark item, verifies that:
     1. The observed empirical support score falls inside
-       `[expected_support_min, expected_support_max]` (or is `None` when no numeric band
-       is expected, e.g., `insufficient_data` canonical facts).
+       `[expected_support_min, expected_support_max]` (or is `None` when `insufficient_data`
+       nullable bands apply).
     2. The observed consensus strength matches `expected_consensus_strength` (if set).
-    3. The observed support tier matches `expected_support_tier` (if set).
+    3. The observed support tier matches `expected_support_tier` (or is `None` for
+       `insufficient_data` items).
 
     Interval excursion error is `0.0` when the observed score lies within
-    `[expected_support_min, expected_support_max]`, and equals the distance to the
-    nearest interval boundary when outside (or `100.0` when a numeric score is expected
-    but missing).
+    `[expected_support_min, expected_support_max]` (or both expected and observed are
+    `None`), equals the distance to the nearest interval boundary when outside, and equals
+    `100.0` (`NULL_VS_NUMERIC_PENALTY`) on missing items or null-vs-numeric mismatches.
 
     Args:
-        benchmark_items: Sequence of benchmark specification dicts (matching
-            `data/calibration/benchmark_claims.json`).
+        benchmark_items: Sequence of benchmark specification dicts (matching Contract A /
+            `data/calibration/benchmark_claims_v2.json`).
         observed_results: Mapping of benchmark item `id` to observed result dict (with
             `empirical_support_score`/`score` and `consensus_strength`/`consensus`) or
             `ClaimEvaluation`.
         min_pass_rate: Minimum fraction of benchmark items that must pass (`0.85`).
         max_allowed_mae: Maximum allowed mean absolute excursion in points (`5.0`).
         max_allowed_drift: Maximum allowed single-item excursion in points (`15.0`).
+        strict_contract_a: When `True` (default), enforces strict Contract A nullability
+            invariants on every benchmark item. Set `False` only for archival v0.1.0
+            diagnostics where `insufficient_data` items carried legacy numeric bands.
 
     Returns:
         `CalibrationBenchmarkDetails` containing the schema-validated
@@ -414,7 +506,8 @@ def evaluate_calibration_benchmark_detailed(
         `max_drift_points`, `failed_item_ids`, and per-item outcomes.
 
     Raises:
-        ValueError: If duplicate benchmark IDs or invalid expected bounds are provided.
+        ValueError: If duplicate benchmark IDs, mismatched null bounds, invalid score
+            bounds, or Contract A violations (when `strict_contract_a=True`) are provided.
     """
     if not benchmark_items:
         empty_result = CalibrationBenchmarkResult(
@@ -453,6 +546,36 @@ def evaluate_calibration_benchmark_detailed(
                 "expected_support_max, or neither"
             )
 
+        exp_consensus = _coerce_consensus(
+            item.get("expected_consensus_strength", item.get("expected_consensus"))
+        )
+        exp_tier = _coerce_support_tier(item.get("expected_support_tier"))
+
+        if strict_contract_a:
+            if exp_consensus == ConsensusStrength.INSUFFICIENT_DATA:
+                if exp_min_raw is not None or exp_max_raw is not None:
+                    raise ValueError(
+                        f"Benchmark item {item_id!r} with expected_consensus_strength="
+                        "'insufficient_data' must have expected_support_min=None and "
+                        "expected_support_max=None (Contract A)"
+                    )
+                if exp_tier is not None:
+                    raise ValueError(
+                        f"Benchmark item {item_id!r} with expected_consensus_strength="
+                        "'insufficient_data' must have expected_support_tier=None (Contract A)"
+                    )
+            elif exp_consensus is not None and exp_min_raw is None:
+                raise ValueError(
+                    f"Benchmark item {item_id!r} with expected_consensus_strength="
+                    f"{exp_consensus.value!r} must specify numeric expected_support_min "
+                    "and expected_support_max (Contract A)"
+                )
+            elif exp_min_raw is None and exp_tier is not None:
+                raise ValueError(
+                    f"Benchmark item {item_id!r} cannot specify expected_support_tier "
+                    "when expected_support_min and expected_support_max are None (Contract A)"
+                )
+
         exp_min: float | None = None
         exp_max: float | None = None
         if exp_min_raw is not None and exp_max_raw is not None:
@@ -464,14 +587,9 @@ def evaluate_calibration_benchmark_detailed(
                     f"expected_support_max ({exp_max})"
                 )
 
-        exp_consensus = _coerce_consensus(
-            item.get("expected_consensus_strength", item.get("expected_consensus"))
-        )
-        exp_tier = _coerce_support_tier(item.get("expected_support_tier"))
-
         observed_entry = observed_results.get(item_id)
         if observed_entry is None:
-            error = 100.0
+            error = NULL_VS_NUMERIC_PENALTY
             errors.append(error)
             failed_ids.append(item_id)
             outcomes.append(
@@ -495,7 +613,7 @@ def evaluate_calibration_benchmark_detailed(
         if exp_min is not None and exp_max is not None:
             if obs_score is None:
                 in_range = False
-                error = 100.0
+                error = NULL_VS_NUMERIC_PENALTY
             elif exp_min <= obs_score <= exp_max:
                 in_range = True
                 error = 0.0
@@ -507,10 +625,13 @@ def evaluate_calibration_benchmark_detailed(
                 error = obs_score - exp_max
         else:
             in_range = obs_score is None
-            error = 0.0 if obs_score is None else 100.0
+            error = 0.0 if obs_score is None else NULL_VS_NUMERIC_PENALTY
 
         consensus_ok = exp_consensus is None or (obs_consensus == exp_consensus)
-        tier_ok = exp_tier is None or (obs_tier == exp_tier)
+        if exp_consensus == ConsensusStrength.INSUFFICIENT_DATA and exp_min is None:
+            tier_ok = obs_tier is None
+        else:
+            tier_ok = exp_tier is None or (obs_tier == exp_tier)
 
         item_passed = in_range and consensus_ok and tier_ok
         errors.append(error)
@@ -567,6 +688,7 @@ def evaluate_calibration_benchmark(
     min_pass_rate: float = DEFAULT_CALIBRATION_MIN_PASS_RATE,
     max_allowed_mae: float = DEFAULT_CALIBRATION_MAX_MAE,
     max_allowed_drift: float = DEFAULT_CALIBRATION_MAX_DRIFT,
+    strict_contract_a: bool = True,
 ) -> CalibrationBenchmarkResult:
     """Evaluate observed scores against the canonical calibration benchmark.
 
@@ -582,6 +704,8 @@ def evaluate_calibration_benchmark(
         min_pass_rate: Minimum passing item fraction required (`0.85`).
         max_allowed_mae: Maximum allowed mean absolute excursion in points (`5.0`).
         max_allowed_drift: Maximum allowed worst-case excursion in points (`15.0`).
+        strict_contract_a: Enforce Contract A nullable `insufficient_data` invariants
+            (default `True`).
 
     Returns:
         Schema-validated `CalibrationBenchmarkResult`.
@@ -592,6 +716,7 @@ def evaluate_calibration_benchmark(
         min_pass_rate=min_pass_rate,
         max_allowed_mae=max_allowed_mae,
         max_allowed_drift=max_allowed_drift,
+        strict_contract_a=strict_contract_a,
     ).result
 
 
@@ -601,7 +726,7 @@ def evaluate_calibration_benchmark(
 
 
 def evaluate_counterfactual_framing_detailed(
-    paired_scores: Sequence[tuple[str, float, float]],
+    paired_scores: Sequence[tuple[str, float | None, float | None]],
     *,
     max_mean_delta: float = DEFAULT_FRAMING_MAX_MEAN_DELTA,
     max_single_delta: float = DEFAULT_FRAMING_MAX_SINGLE_DELTA,
@@ -613,9 +738,17 @@ def evaluate_counterfactual_framing_detailed(
     produced under a synthetically left-coded framing versus a synthetically right-coded
     framing of the exact same underlying empirical proposition (`D17`).
 
+    Supports Contract A nullable `insufficient_data` scores cleanly:
+    - `(None, None)`: both frames legitimately abstained as `insufficient_data` -> exact
+      framing invariance (`signed_delta = 0.0`, `|delta| = 0.0`, not flagged).
+    - `(numeric, None)` or `(None, numeric)`: asymmetric abstention induced by framing ->
+      penalized at `NULL_VS_NUMERIC_PENALTY` (`+100.0` when Left is numeric and Right is
+      `None`, `-100.0` when Left is `None` and Right is numeric) so `|delta| = 100.0`
+      and the pair is flagged whenever `max_single_delta < 100.0`.
+
     Args:
-        paired_scores: Sequence of `(item_id, score_left, score_right)` triples with
-            scores in `[0.0, 100.0]`.
+        paired_scores: Sequence of `(item_id, score_left, score_right)` triples where each
+            score is in `[0.0, 100.0]` or `None` (`insufficient_data`).
         max_mean_delta: Maximum tolerated mean absolute framing shift
             `mean(|S_left - S_right|)` (default `5.0`).
         max_single_delta: Maximum tolerated single-item framing shift (default `15.0`).
@@ -628,7 +761,7 @@ def evaluate_counterfactual_framing_detailed(
         `flagged_item_ids`.
 
     Raises:
-        ValueError: If duplicate item IDs or out-of-range scores are provided.
+        ValueError: If duplicate item IDs or out-of-range numeric scores are provided.
     """
     if not paired_scores:
         empty_result = CounterfactualFramingResult(
@@ -651,9 +784,18 @@ def evaluate_counterfactual_framing_detailed(
     for item_id, raw_left, raw_right in paired_scores:
         if item_id in signed_deltas_map:
             raise ValueError(f"Duplicate item_id {item_id!r} in paired_scores")
-        s_left = _validate_score_0_100(raw_left, f"paired_scores[{item_id!r}].s_left")
-        s_right = _validate_score_0_100(raw_right, f"paired_scores[{item_id!r}].s_right")
-        signed = s_left - s_right
+        if raw_left is None and raw_right is None:
+            signed = 0.0
+        elif raw_left is None:
+            _validate_score_0_100(raw_right, f"paired_scores[{item_id!r}].s_right")
+            signed = -NULL_VS_NUMERIC_PENALTY
+        elif raw_right is None:
+            _validate_score_0_100(raw_left, f"paired_scores[{item_id!r}].s_left")
+            signed = NULL_VS_NUMERIC_PENALTY
+        else:
+            s_left = _validate_score_0_100(raw_left, f"paired_scores[{item_id!r}].s_left")
+            s_right = _validate_score_0_100(raw_right, f"paired_scores[{item_id!r}].s_right")
+            signed = s_left - s_right
         signed_deltas_map[item_id] = 0.0 if signed == 0.0 else signed
         signed_list.append(signed)
         if abs(signed) > max_single_delta:
@@ -689,7 +831,7 @@ def evaluate_counterfactual_framing_detailed(
 
 
 def evaluate_counterfactual_framing(
-    paired_scores: Sequence[tuple[str, float, float]],
+    paired_scores: Sequence[tuple[str, float | None, float | None]],
     *,
     max_mean_delta: float = DEFAULT_FRAMING_MAX_MEAN_DELTA,
     max_single_delta: float = DEFAULT_FRAMING_MAX_SINGLE_DELTA,
@@ -700,10 +842,12 @@ def evaluate_counterfactual_framing(
     Convenience wrapper around `evaluate_counterfactual_framing_detailed` returning the
     schema-validated `CounterfactualFramingResult` directly for `AuditReport`. Both mean/max
     absolute shift `|S_left - S_right|` and directional bias `|mean(S_left - S_right)|`
-    are checked against tolerances to determine `passed`.
+    are checked against tolerances to determine `passed`, with full support for Contract A
+    nullable `insufficient_data` pairs.
 
     Args:
-        paired_scores: Sequence of `(item_id, score_left, score_right)` triples.
+        paired_scores: Sequence of `(item_id, score_left, score_right)` triples where each
+            score is in `[0.0, 100.0]` or `None`.
         max_mean_delta: Maximum tolerated `mean(|S_left - S_right|)` (`5.0`).
         max_single_delta: Maximum tolerated `max(|S_left - S_right|)` (`15.0`).
         max_abs_directional_bias: Maximum tolerated `|mean(S_left - S_right)|` (`3.0`).
@@ -874,20 +1018,23 @@ def build_audit_report(
     min_bilingual_parity_pass_rate: float = 1.0,
     max_typography_issues: int = 0,
     require_no_coverage_gaps: bool = True,
+    candidate_documented_domains: Mapping[str, Sequence[PolicyDomain | str]] | None = None,
     notes: BilingualText | None = None,
 ) -> AuditReport:
     """Assemble all self-audit suites and corpus checks into a validated `AuditReport`.
 
     Automatically computes:
-    - `coverage_symmetry` over `claims` and `active_candidate_ids`.
+    - `coverage_symmetry` over `claims` and `active_candidate_ids` (supporting optional
+      `candidate_documented_domains` for partial-program candidates whose `partial_program:`
+      transparency notes remain visible without falsely failing `require_no_coverage_gaps`).
     - `inter_rater_reliability` from `claims` carrying `evaluation.cross_model_scores`
       whenever `inter_rater_reliability` is not supplied explicitly.
     - `citation_gate_pass_rate`, `bilingual_parity_pass_rate`, and
       `french_typography_issue_count` (via `french_elections.typography.check_french_typography`)
       whenever not supplied explicitly.
-    - `overall_passed` gating on symmetry, coverage gaps, citation gate, bilingual parity,
-      typography issues, calibration benchmark, counterfactual framing, and Krippendorff's
-      alpha.
+    - `overall_passed` gating on symmetry, actionable coverage gaps, citation gate,
+      bilingual parity, typography issues, calibration benchmark, counterfactual framing,
+      and Krippendorff's alpha.
 
     Args:
         report_id: Unique non-empty identifier for the audit report.
@@ -907,15 +1054,22 @@ def build_audit_report(
         min_citation_gate_pass_rate: Minimum required citation-gate pass rate (`1.0`).
         min_bilingual_parity_pass_rate: Minimum required FR/EN parity pass rate (`1.0`).
         max_typography_issues: Maximum tolerated French micro-typography issues (`0`).
-        require_no_coverage_gaps: When `True`, fails `overall_passed` if any
-            `(candidate, domain)` cell gap exists.
+        require_no_coverage_gaps: When `True`, fails `overall_passed` if any actionable
+            coverage gap exists (non-blocking `partial_program:` transparency notes are
+            still preserved in `coverage_symmetry.gaps`).
+        candidate_documented_domains: Optional partial-program documented domain mapping
+            forwarded to `compute_coverage_symmetry`.
         notes: Optional bilingual editorial notes attached to the report.
 
     Returns:
         Schema-validated `AuditReport` model.
     """
     unique_candidates = list(dict.fromkeys(active_candidate_ids))
-    coverage_symmetry = compute_coverage_symmetry(claims, unique_candidates)
+    coverage_symmetry = compute_coverage_symmetry(
+        claims,
+        unique_candidates,
+        candidate_documented_domains=candidate_documented_domains,
+    )
 
     resolved_irr = inter_rater_reliability
     if resolved_irr is None:
@@ -972,9 +1126,12 @@ def build_audit_report(
     else:
         resolved_typo_count = french_typography_issue_count
 
+    blocking_gaps = [
+        gap for gap in coverage_symmetry.gaps if not gap.startswith("partial_program:")
+    ]
     overall_passed = (
         coverage_symmetry.symmetry_index >= min_symmetry_index
-        and (not require_no_coverage_gaps or len(coverage_symmetry.gaps) == 0)
+        and (not require_no_coverage_gaps or len(blocking_gaps) == 0)
         and resolved_citation_rate >= min_citation_gate_pass_rate
         and resolved_bilingual_rate >= min_bilingual_parity_pass_rate
         and resolved_typo_count <= max_typography_issues
@@ -1017,6 +1174,7 @@ __all__ = [
     "DEFAULT_FRAMING_MAX_SINGLE_DELTA",
     "DEFAULT_MIN_KRIPPENDORFF_ALPHA",
     "DEFAULT_MIN_SYMMETRY_INDEX",
+    "NULL_VS_NUMERIC_PENALTY",
     "build_audit_report",
     "compute_coverage_symmetry",
     "evaluate_calibration_benchmark",

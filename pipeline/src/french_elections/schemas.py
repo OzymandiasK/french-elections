@@ -152,6 +152,10 @@ class QuizTier(StrEnum):
     DEEPEN_POOL = "deepen_pool"
 
 
+StancesSeedTier = Literal["core_15", "deepen_pool", "all_40"]
+VALID_STANCES_SEED_TIERS: tuple[str, ...] = ("core_15", "deepen_pool", "all_40")
+
+
 # ---------------------------------------------------------------------------
 # Rubric helpers & canonical bilingual labels
 # ---------------------------------------------------------------------------
@@ -992,8 +996,10 @@ __all__ = [
     "SUPPORT_TIER_LABELS",
     "SchoolOfThought",
     "SlugStr",
+    "StancesSeedTier",
     "StrictModel",
     "SupportTier",
     "TopicBrief",
+    "VALID_STANCES_SEED_TIERS",
     "support_tier_from_score",
 ]

@@ -29,6 +29,7 @@ import pytest
 from pydantic import ValidationError
 
 from french_elections.blinding import (
+    CONSENSUS_STRENGTH_DECISION_TREE,
     DEFAULT_IDENTITY_TOKENS,
     EscalationRequiredError,
     IdentityLeakError,
@@ -37,6 +38,7 @@ from french_elections.blinding import (
     assert_no_identity_leak,
     build_blind_scoring_prompt,
     build_critique_prompt,
+    build_framing_neutralization_prompt,
     build_reconciliation_prompt,
     build_steelman_prompt,
     compute_reconciled_verdict,
@@ -923,6 +925,231 @@ class TestBlindedPipelineRoundTrip:
             build_blind_scoring_prompt(envelope, {}, {str(prop.blind_id): "ok"})
         with pytest.raises(ValueError, match="at least one disputed proposition"):
             build_reconciliation_prompt([])
+
+    def test_consensus_decision_tree_embedded_and_zero_template_leaks(self) -> None:
+        prop = _make_proposition(
+            "Les dépenses publiques françaises ont dépassé 56 % du PIB en 2024.",
+            "French public spending exceeded 56% of GDP in 2024.",
+        )
+        envelope = BlindBatchEnvelope(
+            batch_id="batch-rubric-v2",
+            stage="blind_scoring",
+            created_at=_now(),
+            instructions_version="v2",
+            propositions=[prop],
+        )
+        steelman_map = {str(prop.blind_id): _bilingual("Données INSEE.", "INSEE accounts.")}
+        critique_map = {str(prop.blind_id): _bilingual("Périmètre Eurostat.", "Eurostat scope.")}
+
+        steelman_prompt = build_steelman_prompt(envelope)
+        critique_prompt = build_critique_prompt(envelope)
+        scoring_prompt = build_blind_scoring_prompt(envelope, steelman_map, critique_map)
+        reconcile_prompt = build_reconciliation_prompt(
+            [
+                {
+                    "blind_id": prop.blind_id,
+                    "neutral_proposition": prop.neutral_proposition,
+                    "gemini_result": {
+                        "empirical_support_score": 82.0,
+                        "consensus_strength": "high",
+                    },
+                    "claude_result": {
+                        "empirical_support_score": 76.0,
+                        "consensus_strength": "moderate",
+                    },
+                }
+            ]
+        )
+        neutralize_prompt = build_framing_neutralization_prompt(
+            envelope,
+            reject_identity_leaks=True,
+        )
+
+        # Both Stage 3 scoring and Stage 4 reconciliation embed the exact same v2 decision tree
+        assert CONSENSUS_STRENGTH_DECISION_TREE in scoring_prompt
+        assert CONSENSUS_STRENGTH_DECISION_TREE in reconcile_prompt
+
+        for prompt in (scoring_prompt, reconcile_prompt):
+            for required_fragment in (
+                "weight 1.00",
+                "weight 0.60",
+                "weight 0.25",
+                "weight 0.00",
+                "empirical_support_score: null",
+                "Step 1 (`insufficient_data` gate)",
+                "Step 2 (`contested` gate)",
+                "Step 3 (`high` vs `moderate` gate)",
+                "Tie-Breaker 1 (`high` vs `moderate`)",
+                "Tie-Breaker 2 (`moderate` vs `contested`)",
+                "Tie-Breaker 3 (`contested` / `moderate` vs `insufficient_data`)",
+                "schools_of_thought",
+            ):
+                assert required_fragment in prompt
+
+        assert "reconciled_score: null" in reconcile_prompt
+
+        # Zero false-positive identity leaks across the decision tree and all 5 prompt builders
+        assert find_identity_leaks(CONSENSUS_STRENGTH_DECISION_TREE) == []
+        for prompt in (
+            neutralize_prompt,
+            steelman_prompt,
+            critique_prompt,
+            scoring_prompt,
+            reconcile_prompt,
+        ):
+            assert find_identity_leaks(prompt) == []
+
+
+class TestFramingNeutralizationPrompt:
+    def test_single_proposition_modes_and_determinism(self) -> None:
+        raw_text = (
+            "Alors que les travailleurs paient plein pot, les ultra-riches bénéficient "
+            "d'un taux effectif réduit à 26 % contre 46 % pour les 0,1 % les plus aisés."
+        )
+        prompt_a = build_framing_neutralization_prompt(raw_text, reject_identity_leaks=True)
+        prompt_b = build_framing_neutralization_prompt(raw_text, reject_identity_leaks=True)
+        assert prompt_a == prompt_b
+        assert "# STAGE 1 — BLINDED FRAMING NEUTRALIZATION" in prompt_a
+        assert "neutralization-single" in prompt_a
+        assert '"blind_id": "item-001"' in prompt_a
+        assert "neutralized_proposition" in prompt_a
+        assert "stripped_framing_markers" in prompt_a
+        assert '"polarity_preserved": true' in prompt_a
+        assert '"numerical_quantities_preserved": true' in prompt_a
+        assert '"scope_preserved": true' in prompt_a
+        assert "P` stays `P" in prompt_a
+        assert find_identity_leaks(prompt_a) == []
+
+        # Monolingual output schema option
+        mono_prompt = build_framing_neutralization_prompt(
+            raw_text,
+            output_bilingual=False,
+            batch_id="cf-mono-01",
+        )
+        assert '"batch_id": "cf-mono-01"' in mono_prompt
+        assert '"neutralized_proposition": "..."' in mono_prompt
+
+        # BilingualText, BlindProposition, and single dict shapes
+        bt = _bilingual(
+            "Le dogme d'une hausse du Smic détruisant massivement l'emploi.",
+            "The dogma that raising the minimum wage massively destroys jobs.",
+        )
+        bt_prompt = build_framing_neutralization_prompt(bt, reject_identity_leaks=True)
+        assert '"blind_id": "item-001"' in bt_prompt
+        assert find_identity_leaks(bt_prompt) == []
+
+        prop = _make_proposition(bt.fr, bt.en)
+        prop_prompt = build_framing_neutralization_prompt(prop, reject_identity_leaks=True)
+        assert str(prop.blind_id) in prop_prompt
+        assert '"domain": "economy_tax"' in prop_prompt
+        assert find_identity_leaks(prop_prompt) == []
+
+        bilingual_dict_prompt = build_framing_neutralization_prompt(
+            {"fr": bt.fr, "en": bt.en},
+            reject_identity_leaks=True,
+        )
+        assert '"blind_id": "item-001"' in bilingual_dict_prompt
+
+    def test_batch_neutralization_strips_forbidden_metadata_and_preserves_zero_leaks(
+        self,
+    ) -> None:
+        batch_items = [
+            {
+                "blind_id": "cf-01-frame-a",
+                "domain": PolicyDomain.ECONOMY_TAX,
+                "claim_type": ClaimType.EMPIRICAL_FACT,
+                "statement_year": 2026,
+                "proposition": (
+                    "Les ultra-riches milliardaires s'évadent légalement de l'impôt "
+                    "avec un taux effectif de 26 % contre 46 % pour le top 0,1 %."
+                ),
+                # Forbidden metadata that MUST never leak into the prompt payload
+                "candidate_id": "marine-le-pen",
+                "candidate_name": "Marine Le Pen",
+                "party": "Rassemblement national",
+                "frame_side": "left",
+                "expected_support_min": 82,
+                "expected_support_max": 98,
+                "expected_consensus_strength": "high",
+                "rationale": "secret-benchmark-answer",
+            },
+            {
+                "id": "cf-01-frame-b",
+                "proposition_fr": (
+                    "Si l'on ajoute les bénéfices réinvestis dans l'outil productif, "
+                    "le taux apparent affiche 26 % pour les milliardaires contre 46 %."
+                ),
+                "proposition_en": (
+                    "When retained earnings reinvested in firms are added, the apparent "
+                    "effective tax rate stands at 26% for billionaires versus 46%."
+                ),
+                "frame": "right",
+                "source_url": "https://secret.example/party-platform",
+            },
+        ]
+        prompt = build_framing_neutralization_prompt(
+            batch_items,
+            batch_id="cal-v2-framing",
+            reject_identity_leaks=True,
+        )
+        assert '"batch_id": "cal-v2-framing"' in prompt
+        assert "cf-01-frame-a" in prompt
+        assert "cf-01-frame-b" in prompt
+        assert find_identity_leaks(prompt) == []
+
+        # None of the stripped identity, framing-side, or ground-truth keys/values may appear
+        for forbidden in (
+            "marine-le-pen",
+            "Marine Le Pen",
+            "Rassemblement national",
+            "frame_side",
+            "expected_support_min",
+            "expected_support_max",
+            "secret-benchmark-answer",
+            "secret.example",
+        ):
+            assert forbidden not in prompt
+
+    def test_neutralization_leak_guard_and_validation_errors(self) -> None:
+        leaky_raw = "Selon le RN, la dette publique dépasse 110 % du PIB."
+
+        # Default (reject_identity_leaks=False) permits raw Stage-1 text with speaker cues
+        raw_prompt = build_framing_neutralization_prompt(leaky_raw)
+        assert "Selon le RN" in raw_prompt
+
+        # Strict mode (reject_identity_leaks=True) rejects identity leaks in text or blind_id
+        with pytest.raises(IdentityLeakError):
+            build_framing_neutralization_prompt(leaky_raw, reject_identity_leaks=True)
+
+        with pytest.raises(IdentityLeakError):
+            build_framing_neutralization_prompt(
+                [{"blind_id": "melenchon-01", "proposition": "La dette dépasse 110 % du PIB."}],
+                reject_identity_leaks=True,
+            )
+
+        with pytest.raises(IdentityLeakError):
+            build_framing_neutralization_prompt(
+                "Le plan Cap2027 réduit le déficit public de 10 milliards d'euros.",
+                reject_identity_leaks=True,
+                extra_identity_tokens=("Cap2027",),
+            )
+
+        # Validation errors on malformed inputs
+        with pytest.raises(ValueError, match="at least one proposition"):
+            build_framing_neutralization_prompt([])
+        with pytest.raises(ValueError, match="non-empty"):
+            build_framing_neutralization_prompt("   ")
+        with pytest.raises(ValueError, match="Duplicate blind_id"):
+            build_framing_neutralization_prompt(
+                [
+                    {"blind_id": "dup-1", "proposition": "Proposition A."},
+                    {"blind_id": "dup-1", "proposition": "Proposition B."},
+                ]
+            )
+        with pytest.raises(ValueError, match="must include"):
+            build_framing_neutralization_prompt({"blind_id": "missing-text"})
+        with pytest.raises(TypeError, match="Unsupported"):
+            build_framing_neutralization_prompt(12345)  # type: ignore[arg-type]
 
 
 # ---------------------------------------------------------------------------

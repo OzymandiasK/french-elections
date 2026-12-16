@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from typing import Any, Final, Literal
-from urllib.parse import quote, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import httpx
 
@@ -45,6 +45,10 @@ CROSSREF_WORKS_API: Final[str] = "https://api.crossref.org/works"
 OPENALEX_WORKS_API: Final[str] = "https://api.openalex.org/works"
 HAL_SEARCH_API: Final[str] = "https://api.archives-ouvertes.fr/search/"
 WAYBACK_AVAILABILITY_API: Final[str] = "https://archive.org/wayback/available"
+CELLAR_CELEX_API: Final[str] = "https://publications.europa.eu/resource/celex"
+CELLAR_ACCEPT_HEADER: Final[str] = (
+    "application/xhtml+xml, text/html, application/xml, application/rdf+xml;q=0.9"
+)
 
 _ASCII_PROJECT_NAME: Final[str] = (
     PROJECT_NAME.replace("\u2014", "-").encode("ascii", "ignore").decode("ascii").strip()
@@ -53,7 +57,11 @@ DEFAULT_USER_AGENT: Final[str] = (
     f"{PROJECT_SLUG}/{SCHEMA_VERSION} ({_ASCII_PROJECT_NAME}; anti-hallucination-citation-gate)"
 )
 RETRYABLE_HTTP_STATUS_CODES: Final[frozenset[int]] = frozenset({429, 500, 502, 503, 504})
+CELLAR_FALLBACK_TRIGGER_STATUS_CODES: Final[frozenset[int]] = frozenset(
+    {202, 403, 429, 500, 502, 503, 504}
+)
 MAX_HTML_SNIPPET_CHARS: Final[int] = 50_000
+MAX_CELLAR_READ_BYTES: Final[int] = 512_000
 
 # ---------------------------------------------------------------------------
 # Regular expressions for DOI normalization, archiving, and tokenization
@@ -70,6 +78,42 @@ _WAYBACK_UNWRAP_RE: Final[re.Pattern[str]] = re.compile(
 )
 _XML_TAG_RE: Final[re.Pattern[str]] = re.compile(r"<[^>]+>")
 _TOKEN_RE: Final[re.Pattern[str]] = re.compile(r"[a-z0-9]+")
+_EURLEX_HOSTS: Final[frozenset[str]] = frozenset({"eur-lex.europa.eu", "www.eur-lex.europa.eu"})
+_CELEX_ID_RE: Final[re.Pattern[str]] = re.compile(
+    r"^[0-9CE](?:19|20)\d{2}"
+    r"(?:[A-Z]{1,4}(?:[0-9A-Z_-]+(?:\([0-9A-Z]+\))?|/[0-9A-Z_-]+)+|/\d{1,6})$"
+)
+_EURLEX_PATH_CELEX_RE: Final[re.Pattern[str]] = re.compile(
+    r"/(?:celex:|resource/celex/|celex/)([^?#]+)$",
+    re.IGNORECASE,
+)
+_EURLEX_LANG_PATH_RE: Final[re.Pattern[str]] = re.compile(
+    r"/legal-content/([A-Za-z]{2})/",
+    re.IGNORECASE,
+)
+_XML_TITLE_TAG_RE: Final[re.Pattern[str]] = re.compile(
+    r"<(?:[A-Za-z0-9._-]+:)?(?P<tag>expression_title|work_title|title|prefLabel)"
+    r"(?P<attrs>[^>]*)>(?P<value>.*?)</(?:[A-Za-z0-9._-]+:)?(?P=tag)>",
+    re.IGNORECASE | re.DOTALL,
+)
+_XML_LANG_ATTR_RE: Final[re.Pattern[str]] = re.compile(
+    r'xml:lang\s*=\s*["\']([A-Za-z-]+)["\']',
+    re.IGNORECASE,
+)
+_CELLAR_ERROR_MARKERS: Final[tuple[str, ...]] = (
+    "resource not found",
+    "404 not found",
+    "page not found",
+    "celex not found",
+    "no resource found",
+    "<title>404",
+    "<title>error</title>",
+    "http status 404",
+)
+_CELLAR_FILENAME_TITLE_RE: Final[re.Pattern[str]] = re.compile(
+    r"^[A-Za-z0-9_.-]+\.(?:fmx\.xml|xml|xhtml|html?)$",
+    re.IGNORECASE,
+)
 
 # Bilingual French & English stopwords excluded from passage/title overlap scoring.
 _STOPWORDS: Final[frozenset[str]] = frozenset(
@@ -692,6 +736,161 @@ def extract_domain(url: str | None) -> str | None:
     return host
 
 
+def _validate_celex_id(raw: str) -> str | None:
+    """Validate and normalize a candidate EU CELEX identifier to canonical uppercase form."""
+    candidate = raw.strip().upper()
+    if not candidate or ".." in candidate or "//" in candidate:
+        return None
+    if not _CELEX_ID_RE.match(candidate):
+        return None
+    return candidate
+
+
+def extract_eurlex_celex_id(url: str | None) -> str | None:
+    """Extract a canonical EU CELEX identifier from an `eur-lex.europa.eu` URL.
+
+    Supports canonical EUR-Lex hostnames (`eur-lex.europa.eu` / `www.eur-lex.europa.eu`)
+    and CELEX URI forms in query parameters (`?uri=CELEX:32024R1263`,
+    `?uri=CELEX%3A12012E123`, `?uri=CELEX:12012E/TXT`,
+    `/legal-content/FR/TXT/HTML/?uri=CELEX:12016E/PRO/22&qid=1#art_1`) or path segments
+    (`/legal-content/FR/TXT/CELEX:32024R1263`, `/resource/celex/32024R1263`).
+
+    Rejects non-EUR-Lex hosts, non-CELEX EUR-Lex URIs (such as `LEGISSUM:` or `OJ:`),
+    and malformed CELEX identifiers.
+
+    Args:
+        url: Candidate URL string.
+
+    Returns:
+        Canonical uppercase CELEX ID (e.g. `"32024R1263"`, `"12012E123"`, `"12012E/TXT"`),
+        or `None` if the URL is not a valid EUR-Lex CELEX URL.
+    """
+    if not url or not isinstance(url, str):
+        return None
+    parsed = urlparse(url.strip())
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return None
+    host = (parsed.hostname or "").lower()
+    if host not in _EURLEX_HOSTS:
+        return None
+
+    # 1. Inspect query parameters (`?uri=CELEX:...` or percent-encoded `?uri=CELEX%3A...`)
+    if parsed.query:
+        query_params = parse_qs(parsed.query, keep_blank_values=False)
+        for key, values in query_params.items():
+            if key.lower() != "uri":
+                continue
+            for raw_val in values:
+                cleaned = raw_val.strip()
+                if "#" in cleaned:
+                    cleaned = cleaned.split("#", 1)[0].strip()
+                if cleaned.lower().startswith("celex:"):
+                    return _validate_celex_id(cleaned[6:])
+
+    # 2. Inspect path-based CELEX forms (`/legal-content/.../CELEX:...` or `/celex/...`)
+    decoded_path = unquote(parsed.path or "").strip()
+    if decoded_path:
+        match = _EURLEX_PATH_CELEX_RE.search(decoded_path)
+        if match:
+            raw_path_celex = match.group(1).strip()
+            # Allow a single trailing slash on path-terminated CELEX URLs if clean,
+            # while rejecting double slashes or malformed segments.
+            if raw_path_celex.endswith("/") and not raw_path_celex.endswith("//"):
+                raw_path_celex = raw_path_celex[:-1]
+            return _validate_celex_id(raw_path_celex)
+
+    return None
+
+
+def build_cellar_celex_url(celex_id: str) -> str:
+    """Build the official EU Publications Office CELLAR REST URI for a CELEX ID.
+
+    Percent-encodes internal slashes (e.g. `12012E/TXT` -> `12012E%2FTXT`), which the
+    Publications Office CELLAR endpoint requires for treaty and protocol CELEX IDs.
+
+    Args:
+        celex_id: Validated canonical CELEX identifier.
+
+    Returns:
+        Official CELLAR endpoint URL `https://publications.europa.eu/resource/celex/<id>`.
+    """
+    validated = _validate_celex_id(celex_id)
+    if validated is None:
+        raise ValueError(f"Invalid EU CELEX identifier: {celex_id!r}")
+    return f"{CELLAR_CELEX_API}/{quote(validated, safe='')}"
+
+
+def _extract_eurlex_accept_language(url: str) -> str:
+    """Derive a polite `Accept-Language` header from an EUR-Lex URL path (`/FR/`, `/EN/`)."""
+    match = _EURLEX_LANG_PATH_RE.search(urlparse(url).path or "")
+    if match:
+        lang = match.group(1).lower()
+        if lang == "en":
+            return "en, fr;q=0.9"
+        if lang == "fr":
+            return "fr, en;q=0.9"
+        return f"{lang}, fr;q=0.9, en;q=0.8"
+    return "fr, en;q=0.9"
+
+
+def _is_waf_challenge_response(
+    status_code: int,
+    headers: Mapping[str, str],
+    body_prefix: str = "",
+) -> bool:
+    """Return True if an HTTP response is a WAF/bot-challenge stub (e.g. AWS WAF 202)."""
+    if status_code == 202:
+        return True
+    lower_headers = {k.lower(): v.lower() for k, v in headers.items()}
+    if lower_headers.get("x-amzn-waf-action") in {"challenge", "captcha"}:
+        return True
+    if lower_headers.get("cf-mitigated") in {"challenge", "captcha"}:
+        return True
+    if body_prefix:
+        sample = body_prefix[:8192].lower()
+        if any(
+            marker in sample
+            for marker in (
+                "awswafintegration",
+                "awswafcookiedomainlist",
+                "gokuprops",
+                "cdn-cgi/challenge-platform",
+                "<title>just a moment...</title>",
+            )
+        ):
+            return True
+        if "challenge.js" in sample and ("aws" in sample or "waf" in sample):
+            return True
+        if "verify that you're not a robot" in sample and "javascript" in sample:
+            return True
+    return False
+
+
+def _extract_xml_or_rdf_metadata(text: str) -> tuple[str | None, str | None]:
+    """Extract a representative title and cleaned text snippet from CELLAR XML/RDF payloads."""
+    candidates: list[tuple[int, str]] = []
+    for match in _XML_TITLE_TAG_RE.finditer(text[:200_000]):
+        val = _strip_markup(match.group("value"))
+        if not val:
+            continue
+        attrs = match.group("attrs") or ""
+        lang_match = _XML_LANG_ATTR_RE.search(attrs)
+        lang = lang_match.group(1).lower() if lang_match else ""
+        # Prefer French or English legal titles when multiple language tags exist.
+        priority = 0 if lang.startswith("fr") else (1 if lang.startswith("en") else 2)
+        candidates.append((priority, val))
+
+    title: str | None = None
+    if candidates:
+        candidates.sort(key=lambda item: item[0])
+        title = candidates[0][1]
+
+    snippet = _strip_markup(text[: MAX_HTML_SNIPPET_CHARS * 4])
+    if snippet:
+        snippet = snippet[:MAX_HTML_SNIPPET_CHARS]
+    return title, snippet
+
+
 def _host_matches(host: str | None, domains: Sequence[str] | frozenset[str]) -> bool:
     """Return True if `host` equals or is a subdomain of any domain in `domains`."""
     if not host:
@@ -1014,6 +1213,13 @@ class UrlResolutionResult:
     title: str | None = None
     text_snippet: str | None = None
     error: str | None = None
+    verification_source: str = "http"
+    cellar_fallback_used: bool = False
+    cellar_celex_id: str | None = None
+    cellar_url: str | None = None
+    cellar_http_status: int | None = None
+    direct_http_status: int | None = None
+    fallback_note: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1046,6 +1252,11 @@ class CitationVerificationResult:
     orientation_disclosure_attached: bool = False
     rejection_reasons: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    cellar_fallback_used: bool = False
+    cellar_celex_id: str | None = None
+    cellar_url: str | None = None
+    cellar_http_status: int | None = None
     verified_citation: Citation | None = None
     verified_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
@@ -1312,6 +1523,7 @@ class CitationGate:
         openalex_api_key: str | None = None,
         min_passage_overlap: float = 0.25,
         auto_attach_tier4_disclosure: bool = True,
+        enable_cellar_fallback: bool = True,
     ) -> None:
         """Initialize the CitationGate HTTP configuration and verification thresholds.
 
@@ -1329,6 +1541,11 @@ class CitationGate:
                 an explicit `orientation_disclosure` receive the canonical bilingual
                 disclosure from `TIER_4_ORIENTATION_DISCLOSURES`. Unknown Tier 4 sources
                 without disclosure are always rejected.
+            enable_cellar_fallback: When `True` (default), EUR-Lex CELEX URLs that fail
+                direct HTTP verification with WAF/challenge or bot-block responses
+                (`202`, `403`, `429`, `5xx`, or WAF challenge HTML) fall back to the
+                official EU Publications Office CELLAR REST/RDF API
+                (`https://publications.europa.eu/resource/celex/<CELEX_ID>`).
         """
         if timeout <= 0:
             raise ValueError(f"timeout must be > 0, got {timeout}")
@@ -1354,6 +1571,7 @@ class CitationGate:
             self.user_agent = DEFAULT_USER_AGENT
         self.min_passage_overlap = min_passage_overlap
         self.auto_attach_tier4_disclosure = auto_attach_tier4_disclosure
+        self.enable_cellar_fallback = enable_cellar_fallback
 
     def _build_client(self) -> httpx.AsyncClient:
         """Create a configured `httpx.AsyncClient` with polite headers and timeouts."""
@@ -1412,6 +1630,54 @@ class CitationGate:
                         await asyncio.sleep(self.retry_backoff_seconds * (2**attempt))
                         continue
                     return response
+                except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                    last_exc = exc
+                    if attempt < self.max_retries:
+                        await asyncio.sleep(self.retry_backoff_seconds * (2**attempt))
+                        continue
+                    raise
+        assert last_exc is not None  # pragma: no cover
+        raise last_exc
+
+    async def _get_bounded_with_retry(
+        self,
+        url: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        max_bytes: int = MAX_CELLAR_READ_BYTES,
+    ) -> tuple[httpx.Response, bytes]:
+        """Execute a bounded-read HTTP GET request with redirects and exponential backoff.
+
+        Prevents very large EU Publications Office CELLAR manifestations (some Commission
+        XHTML communications exceed tens of megabytes with embedded graphics) from
+        exhausting memory or per-request timeouts while preserving full headers and
+        opening legal text/metadata.
+        """
+        last_exc: Exception | None = None
+        async with self._http_client() as client:
+            for attempt in range(self.max_retries + 1):
+                try:
+                    async with client.stream(
+                        "GET",
+                        url,
+                        headers=headers,
+                        follow_redirects=True,
+                    ) as response:
+                        if (
+                            response.status_code in RETRYABLE_HTTP_STATUS_CODES
+                            and attempt < self.max_retries
+                        ):
+                            await asyncio.sleep(self.retry_backoff_seconds * (2**attempt))
+                            continue
+                        buf = bytearray()
+                        async for chunk in response.aiter_bytes():
+                            remaining = max_bytes - len(buf)
+                            if remaining <= 0:
+                                break
+                            buf.extend(chunk[:remaining])
+                            if len(buf) >= max_bytes:
+                                break
+                        return response, bytes(buf)
                 except (httpx.TimeoutException, httpx.NetworkError) as exc:
                     last_exc = exc
                     if attempt < self.max_retries:
@@ -1607,16 +1873,251 @@ class CitationGate:
             if isinstance(doc, Mapping)
         ]
 
-    async def resolve_url(self, url: str) -> UrlResolutionResult:
+    async def _resolve_eurlex_cellar(
+        self,
+        celex_id: str,
+        *,
+        original_url: str,
+        direct_http_status: int | None,
+    ) -> UrlResolutionResult:
+        """Verify an EUR-Lex CELEX document via the official EU Publications Office CELLAR API.
+
+        Used strictly as an authenticated-source fallback when `eur-lex.europa.eu` blocks
+        direct automated retrieval with AWS WAF `202 Accepted`, `403`, `429`, or challenge
+        pages. Preserves `original_url` as `final_url` and requires HTTP `200 OK` with real
+        non-empty legal/RDF/HTML/XML content (never passing 404s, errors, or empty pages).
+        """
+        cellar_url = build_cellar_celex_url(celex_id)
+        request_headers = {
+            "User-Agent": self.user_agent,
+            "Accept": CELLAR_ACCEPT_HEADER,
+            "Accept-Language": _extract_eurlex_accept_language(original_url),
+        }
+        try:
+            response, raw_bytes = await self._get_bounded_with_retry(
+                cellar_url,
+                headers=request_headers,
+                max_bytes=MAX_CELLAR_READ_BYTES,
+            )
+        except httpx.HTTPError as exc:
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=direct_http_status,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback failed ({type(exc).__name__}: {exc})"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=None,
+                direct_http_status=direct_http_status,
+            )
+
+        content_type = response.headers.get("content-type", "")
+        lower_ct = content_type.lower()
+        if response.status_code != 200:
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=response.status_code,
+                content_type=content_type or None,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback returned HTTP {response.status_code} for CELEX:{celex_id}"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=response.status_code,
+                direct_http_status=direct_http_status,
+            )
+
+        if not raw_bytes or not raw_bytes.strip():
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=response.status_code,
+                content_type=content_type or None,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback returned empty body for CELEX:{celex_id}"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=response.status_code,
+                direct_http_status=direct_http_status,
+            )
+
+        is_pdf = "application/pdf" in lower_ct or raw_bytes[:5] == b"%PDF-"
+        encoding = response.encoding or "utf-8"
+        decoded_text = "" if is_pdf else raw_bytes.decode(encoding, errors="replace")
+
+        if not is_pdf and _is_waf_challenge_response(
+            response.status_code, response.headers, decoded_text
+        ):
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=response.status_code,
+                content_type=content_type or None,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback returned WAF/bot challenge for CELEX:{celex_id}"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=response.status_code,
+                direct_http_status=direct_http_status,
+            )
+
+        stripped_text = decoded_text.strip()
+        if not is_pdf:
+            lower_sample = stripped_text[:2048].lower()
+            if len(stripped_text) < 1024 and any(
+                marker in lower_sample for marker in _CELLAR_ERROR_MARKERS
+            ):
+                return UrlResolutionResult(
+                    ok=False,
+                    requested_url=original_url,
+                    final_url=original_url,
+                    status_code=response.status_code,
+                    content_type=content_type or None,
+                    error=(
+                        f"Direct EUR-Lex HTTP {direct_http_status}; "
+                        f"CELLAR fallback returned error/not-found content for CELEX:{celex_id}"
+                    ),
+                    verification_source="eurlex_cellar",
+                    cellar_fallback_used=True,
+                    cellar_celex_id=celex_id,
+                    cellar_url=cellar_url,
+                    cellar_http_status=response.status_code,
+                    direct_http_status=direct_http_status,
+                )
+
+        title: str | None = None
+        text_snippet: str | None = None
+        if is_pdf:
+            pass
+        elif "rdf" in lower_ct or "<rdf:rdf" in stripped_text[:1024].lower():
+            title, text_snippet = _extract_xml_or_rdf_metadata(stripped_text)
+        elif "html" in lower_ct or "<html" in stripped_text[:1024].lower():
+            parser = _HtmlMetadataExtractor()
+            parser.feed(stripped_text[:MAX_CELLAR_READ_BYTES])
+            parser.close()
+            title = parser.title
+            text_snippet = parser.text_snippet
+            # Official Journal CELLAR XHTML often puts Formex filenames (e.g.
+            # `L_202401747FR.000101.fmx.xml`) in `<title>`; promote opening text when available.
+            if title and _CELLAR_FILENAME_TITLE_RE.match(title) and text_snippet:
+                title = text_snippet[:180].strip()
+        elif "xml" in lower_ct or stripped_text.startswith("<?xml"):
+            title, text_snippet = _extract_xml_or_rdf_metadata(stripped_text)
+        elif lower_ct.startswith("text/") or "json" in lower_ct:
+            cleaned = " ".join(stripped_text.split())
+            text_snippet = cleaned[:MAX_HTML_SNIPPET_CHARS] or None
+        else:
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=response.status_code,
+                content_type=content_type or None,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback returned unrecognized content-type {content_type!r}"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=response.status_code,
+                direct_http_status=direct_http_status,
+            )
+
+        if not is_pdf and not title and not text_snippet:
+            return UrlResolutionResult(
+                ok=False,
+                requested_url=original_url,
+                final_url=original_url,
+                status_code=response.status_code,
+                content_type=content_type or None,
+                error=(
+                    f"Direct EUR-Lex HTTP {direct_http_status}; "
+                    f"CELLAR fallback returned no extractable legal content for CELEX:{celex_id}"
+                ),
+                verification_source="eurlex_cellar",
+                cellar_fallback_used=True,
+                cellar_celex_id=celex_id,
+                cellar_url=cellar_url,
+                cellar_http_status=response.status_code,
+                direct_http_status=direct_http_status,
+            )
+
+        fallback_note = (
+            f"Verified via EU Publications Office CELLAR API fallback "
+            f"(celex_id={celex_id}, fallback_url={cellar_url}, "
+            f"cellar_http_status={response.status_code}, "
+            f"direct_http_status={direct_http_status})"
+        )
+        return UrlResolutionResult(
+            ok=True,
+            requested_url=original_url,
+            final_url=original_url,
+            status_code=response.status_code,
+            content_type=content_type or None,
+            title=title,
+            text_snippet=text_snippet,
+            verification_source="eurlex_cellar",
+            cellar_fallback_used=True,
+            cellar_celex_id=celex_id,
+            cellar_url=cellar_url,
+            cellar_http_status=response.status_code,
+            direct_http_status=direct_http_status,
+            fallback_note=fallback_note,
+        )
+
+    async def resolve_url(
+        self,
+        url: str,
+        *,
+        enable_cellar_fallback: bool | None = None,
+    ) -> UrlResolutionResult:
         """Check live HTTP reachability, redirect destination, and HTML title/body text.
+
+        When `enable_cellar_fallback` is active (default `True` via `CitationGate`) and a
+        canonical `eur-lex.europa.eu` CELEX URL fails direct retrieval due to WAF/bot
+        challenge or non-200 status (`202`, `403`, `429`, `5xx`, or WAF challenge HTML),
+        automatically verifies the document against the official EU Publications Office
+        CELLAR REST/RDF API (`https://publications.europa.eu/resource/celex/<CELEX_ID>`)
+        while preserving the original canonical `eur-lex.europa.eu` URL.
 
         Args:
             url: Target institutional or publication URL.
+            enable_cellar_fallback: Optional per-call override for EUR-Lex CELLAR fallback.
 
         Returns:
             `UrlResolutionResult` capturing status code, final redirected URL, HTML
-            title, extracted visible text snippet, and any network/HTTP error.
+            title, extracted visible text snippet, CELLAR fallback metadata, and any error.
         """
+        use_cellar = (
+            self.enable_cellar_fallback
+            if enable_cellar_fallback is None
+            else enable_cellar_fallback
+        )
+        celex_id = extract_eurlex_celex_id(url)
+
         try:
             response = await self._get_with_retry(url)
         except httpx.HTTPError as exc:
@@ -1627,21 +2128,50 @@ class CitationGate:
             )
 
         final_url = str(response.url)
+        if celex_id is None:
+            celex_id = extract_eurlex_celex_id(final_url)
+
         content_type = response.headers.get("content-type", "")
-        ok = 200 <= response.status_code < 300
+        lower_ct = content_type.lower()
+        status_code = response.status_code
+
+        waf_sample = ""
+        if status_code == 200 and (
+            not lower_ct
+            or "html" in lower_ct
+            or "xml" in lower_ct
+            or lower_ct.startswith("text/")
+        ):
+            waf_sample = response.text[:8192]
+        is_waf = _is_waf_challenge_response(status_code, response.headers, waf_sample)
+        ok = status_code in {200, 203, 206} and not is_waf
+
         if not ok:
+            if (
+                use_cellar
+                and celex_id is not None
+                and (is_waf or status_code in CELLAR_FALLBACK_TRIGGER_STATUS_CODES)
+            ):
+                return await self._resolve_eurlex_cellar(
+                    celex_id,
+                    original_url=url,
+                    direct_http_status=status_code,
+                )
+            error_msg = (
+                f"HTTP {status_code} (WAF/bot challenge)" if is_waf else f"HTTP {status_code}"
+            )
             return UrlResolutionResult(
                 ok=False,
                 requested_url=url,
                 final_url=final_url,
-                status_code=response.status_code,
+                status_code=status_code,
                 content_type=content_type or None,
-                error=f"HTTP {response.status_code}",
+                error=error_msg,
+                direct_http_status=status_code,
             )
 
         title: str | None = None
         text_snippet: str | None = None
-        lower_ct = content_type.lower()
         if "html" in lower_ct or "xml" in lower_ct or (
             not lower_ct and "<html" in response.text[:512].lower()
         ):
@@ -1658,10 +2188,12 @@ class CitationGate:
             ok=True,
             requested_url=url,
             final_url=final_url,
-            status_code=response.status_code,
+            status_code=status_code,
             content_type=content_type or None,
             title=title,
             text_snippet=text_snippet,
+            verification_source="http",
+            direct_http_status=status_code,
         )
 
     async def check_wayback_snapshot(self, url: str) -> WaybackSnapshot:
@@ -1725,13 +2257,16 @@ class CitationGate:
         citation: Citation,
         *,
         check_archive: bool = False,
+        enable_cellar_fallback: bool | None = None,
     ) -> CitationVerificationResult:
         """Verify a single `Citation` against live bibliographic/institutional sources.
 
         Verification pipeline:
         1. Normalizes any DOI; rejects malformed DOIs immediately.
         2. Resolves DOIs via Crossref first, falling back to OpenAlex on miss/404.
-           Resolves DOI-free institutional citations via live HTTP GET with redirects.
+           Resolves DOI-free institutional citations via live HTTP GET with redirects
+           (plus optional EU Publications Office CELLAR API fallback for EUR-Lex CELEX
+           URLs encountering WAF/bot-challenge responses).
         3. Classifies the citation deterministically on the 4-Tier Evidence Pyramid.
         4. When `citation.excerpt` is provided and remote text/title is available,
            enforces passage/title token overlap to catch hallucinated quotes or spoofed DOIs.
@@ -1743,6 +2278,7 @@ class CitationGate:
         Args:
             citation: Candidate `Citation` model to verify.
             check_archive: If `True`, queries `archive.org` when `archive_url` is unset.
+            enable_cellar_fallback: Optional per-call override for EUR-Lex CELLAR fallback.
 
         Returns:
             `CitationVerificationResult` containing verification status, reasons,
@@ -1751,6 +2287,11 @@ class CitationGate:
         now = datetime.now(UTC)
         rejection_reasons: list[str] = []
         warnings: list[str] = []
+        notes: list[str] = []
+        cellar_fallback_used = False
+        cellar_celex_id: str | None = None
+        cellar_url: str | None = None
+        cellar_http_status: int | None = None
 
         raw_url = str(citation.url)
         norm_doi: str | None = None
@@ -1826,10 +2367,19 @@ class CitationGate:
             elif work.source == "crossref":
                 crossref_missing_abstract = True
         else:
-            url_res = await self.resolve_url(raw_url)
+            url_res = await self.resolve_url(
+                raw_url,
+                enable_cellar_fallback=enable_cellar_fallback,
+            )
             http_status = url_res.status_code
-            resolved_url = url_res.final_url or raw_url
+            resolved_url = (
+                raw_url if url_res.cellar_fallback_used else (url_res.final_url or raw_url)
+            )
             resolved_title = url_res.title
+            cellar_fallback_used = url_res.cellar_fallback_used
+            cellar_celex_id = url_res.cellar_celex_id
+            cellar_url = url_res.cellar_url
+            cellar_http_status = url_res.cellar_http_status
             if not url_res.ok:
                 classified = classify_evidence_tier(
                     url=resolved_url,
@@ -1844,12 +2394,18 @@ class CitationGate:
                     http_status=http_status,
                     classified_tier=classified,
                     tier_reclassified=classified != citation.tier,
+                    cellar_fallback_used=cellar_fallback_used,
+                    cellar_celex_id=cellar_celex_id,
+                    cellar_url=cellar_url,
+                    cellar_http_status=cellar_http_status,
                     rejection_reasons=[
                         f"URL resolution failed for '{raw_url}' ({url_res.error or 'unreachable'})"
                     ],
                     verified_at=now,
                 )
-            verification_source = "http"
+            verification_source = url_res.verification_source
+            if url_res.fallback_note:
+                notes.append(url_res.fallback_note)
             # Only infer Tier 1 from page title on non-Tier-4 institutional/academic hosts;
             # think-tank commentary or arbitrary blogs titled "meta-analysis" stay Tier 4.
             base_tier = classify_evidence_tier(
@@ -1947,6 +2503,8 @@ class CitationGate:
                 )
         elif resolved_title:
             title_overlap, _ = compute_passage_overlap(citation.title, [resolved_title])
+            if title_overlap == 0.0 and cellar_fallback_used and remote_texts:
+                title_overlap, _ = compute_passage_overlap(citation.title, remote_texts)
             if title_overlap == 0.0:
                 warnings.append(
                     f"Citation title has zero token overlap with resolved title "
@@ -2018,6 +2576,11 @@ class CitationGate:
             orientation_disclosure_attached=orientation_disclosure_attached,
             rejection_reasons=rejection_reasons,
             warnings=warnings,
+            notes=notes,
+            cellar_fallback_used=cellar_fallback_used,
+            cellar_celex_id=cellar_celex_id,
+            cellar_url=cellar_url,
+            cellar_http_status=cellar_http_status,
             verified_citation=verified_citation,
             verified_at=now,
         )
@@ -2028,6 +2591,7 @@ class CitationGate:
         proposed_consensus: ConsensusStrength,
         *,
         check_archive: bool = False,
+        enable_cellar_fallback: bool | None = None,
     ) -> tuple[list[Citation], list[CitationVerificationResult], ConsensusStrength]:
         """Verify all citations for a claim and enforce epistemic consensus gating rules.
 
@@ -2058,7 +2622,11 @@ class CitationGate:
         verified_pairs: list[tuple[Citation, CitationVerificationResult]] = []
 
         for citation in citations:
-            result = await self.verify_citation(citation, check_archive=check_archive)
+            result = await self.verify_citation(
+                citation,
+                check_archive=check_archive,
+                enable_cellar_fallback=enable_cellar_fallback,
+            )
             results.append(result)
             if result.verified and result.verified_citation is not None:
                 verified_pairs.append((result.verified_citation, result))
@@ -2139,9 +2707,16 @@ class CitationGate:
         """Synchronous wrapper for `search_hal`."""
         return self._run_sync(self.search_hal(query, limit=limit))
 
-    def resolve_url_sync(self, url: str) -> UrlResolutionResult:
+    def resolve_url_sync(
+        self,
+        url: str,
+        *,
+        enable_cellar_fallback: bool | None = None,
+    ) -> UrlResolutionResult:
         """Synchronous wrapper for `resolve_url`."""
-        return self._run_sync(self.resolve_url(url))
+        return self._run_sync(
+            self.resolve_url(url, enable_cellar_fallback=enable_cellar_fallback)
+        )
 
     def check_wayback_snapshot_sync(self, url: str) -> WaybackSnapshot:
         """Synchronous wrapper for `check_wayback_snapshot`."""
@@ -2152,9 +2727,16 @@ class CitationGate:
         citation: Citation,
         *,
         check_archive: bool = False,
+        enable_cellar_fallback: bool | None = None,
     ) -> CitationVerificationResult:
         """Synchronous wrapper for `verify_citation`."""
-        return self._run_sync(self.verify_citation(citation, check_archive=check_archive))
+        return self._run_sync(
+            self.verify_citation(
+                citation,
+                check_archive=check_archive,
+                enable_cellar_fallback=enable_cellar_fallback,
+            )
+        )
 
     def gate_claim_citations_sync(
         self,
@@ -2162,6 +2744,7 @@ class CitationGate:
         proposed_consensus: ConsensusStrength,
         *,
         check_archive: bool = False,
+        enable_cellar_fallback: bool | None = None,
     ) -> tuple[list[Citation], list[CitationVerificationResult], ConsensusStrength]:
         """Synchronous wrapper for `gate_claim_citations`."""
         return self._run_sync(
@@ -2169,17 +2752,22 @@ class CitationGate:
                 citations,
                 proposed_consensus,
                 check_archive=check_archive,
+                enable_cellar_fallback=enable_cellar_fallback,
             )
         )
 
 
 __all__ = [
     "AcademicWorkRecord",
+    "CELLAR_ACCEPT_HEADER",
+    "CELLAR_CELEX_API",
+    "CELLAR_FALLBACK_TRIGGER_STATUS_CODES",
     "CROSSREF_WORKS_API",
     "CitationGate",
     "CitationVerificationResult",
     "DEFAULT_USER_AGENT",
     "HAL_SEARCH_API",
+    "MAX_CELLAR_READ_BYTES",
     "OPENALEX_WORKS_API",
     "TIER_1_DOMAINS",
     "TIER_2_DOMAINS",
@@ -2193,9 +2781,11 @@ __all__ = [
     "UrlResolutionResult",
     "WAYBACK_AVAILABILITY_API",
     "WaybackSnapshot",
+    "build_cellar_celex_url",
     "classify_evidence_tier",
     "compute_passage_overlap",
     "extract_domain",
+    "extract_eurlex_celex_id",
     "get_tier_4_orientation_disclosure",
     "normalize_doi",
     "reconstruct_openalex_abstract",
