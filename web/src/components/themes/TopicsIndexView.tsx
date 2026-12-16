@@ -353,7 +353,7 @@ export function TopicsIndexView({
                       {t("consensusRangeLabel")}
                     </div>
                     <div className="tabular font-serif text-[1.24rem] leading-tight text-[var(--ink)]">
-                      {lowFormatted} — {highFormatted}{" "}
+                      {lowFormatted} – {highFormatted}{" "}
                       <span className="text-[0.86rem] font-normal text-[var(--ink-muted)]">
                         {unitText}
                       </span>

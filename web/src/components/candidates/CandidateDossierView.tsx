@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -107,12 +108,12 @@ function CoordinateMeter({
         {chesPct !== null && (
           <span
             title="CHES 2024"
-            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[var(--ink-muted)] bg-[var(--paper)]"
+            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[var(--ink-muted)] bg-[var(--surface-canvas)]"
             style={{ left: `${chesPct}%` }}
           />
         )}
         <span
-          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--paper)]"
+          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--surface-canvas)]"
           style={{ left: `${posPct}%`, backgroundColor: color }}
         />
       </div>
@@ -146,6 +147,24 @@ export function CandidateDossierView({
     ? tMask("candidateCode", { letter: candidate.maskedLetter })
     : candidate.name;
   const displayParty = masked ? tMask("partyMasked") : candidate.party;
+
+  const originalTitleRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (originalTitleRef.current === null) {
+      originalTitleRef.current = document.title;
+    }
+    if (masked) {
+      document.title = `${displayName} · France 2027 · Bas les masques`;
+    } else if (originalTitleRef.current !== null) {
+      document.title = originalTitleRef.current;
+    }
+    return () => {
+      if (originalTitleRef.current !== null) {
+        document.title = originalTitleRef.current;
+      }
+    };
+  }, [masked, displayName]);
 
   const hasAltRange =
     candidate.polling.alt_hypothesis_min_pct != null &&
@@ -205,7 +224,8 @@ export function CandidateDossierView({
           <div className="rubrique-left">
             <span className="rubrique-mark" aria-hidden="true" />
             <span className="rubrique-text">
-              {t("rubrique")} · {tStatus(candidate.status)}
+              {t("rubrique")}
+              {!masked ? ` · ${tStatus(candidate.status)}` : ""}
             </span>
           </div>
           <span className="tabular text-[0.8rem] text-[var(--ink-faint)]">
@@ -475,8 +495,9 @@ export function CandidateDossierView({
                       candidate.veracity.scored_claim_count,
                       locale,
                     )}
-                  </span>{" "}
-                  — {copy.veracityPilotNote}
+                  </span>
+                  {locale === "fr" ? "\u202F: " : ": "}
+                  {copy.veracityPilotNote}
                 </p>
               )}
 
@@ -565,8 +586,9 @@ export function CandidateDossierView({
                       {candidate.extractedClaimsCount === 1
                         ? copy.veracityExtractedSingular
                         : copy.veracityExtractedPlural}
-                    </strong>{" "}
-                    — {copy.veracityPendingDetail}
+                    </strong>
+                    {locale === "fr" ? "\u202F: " : ": "}
+                    {copy.veracityPendingDetail}
                   </>
                 ) : (
                   copy.veracityNoClaimsYet

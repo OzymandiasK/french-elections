@@ -269,7 +269,7 @@ export function MiniCompassPlot({
               className="tabular fill-[var(--ink)] text-[10.5px] font-medium"
               style={{
                 paintOrder: "stroke",
-                stroke: "var(--paper)",
+                stroke: "var(--surface-canvas)",
                 strokeWidth: 4,
                 strokeLinejoin: "round",
               }}
@@ -309,14 +309,23 @@ export function MiniCompassPlot({
           const labelBelow =
             !hasCloseBelow && node.y < HEIGHT - PAD.bottom - 30;
           const labelY = labelBelow ? node.y + node.r + 14 : node.y - node.r - 8;
+          const labelX = Math.max(
+            PAD.left + 38,
+            Math.min(WIDTH - PAD.right - 38, node.x),
+          );
 
           return (
             <g
               key={idx}
               opacity={isHighlighted ? 1 : 0.42}
-              className="transition-opacity duration-150 cursor-pointer"
+              tabIndex={0}
+              role="button"
+              aria-label={shortLabel}
+              className="candidate-pos transition-opacity duration-150 cursor-pointer"
               onMouseEnter={() => onHoverCandidate?.(cand.id)}
               onMouseLeave={() => onHoverCandidate?.(null)}
+              onFocus={() => onHoverCandidate?.(cand.id)}
+              onBlur={() => onHoverCandidate?.(null)}
             >
               {/* Exact coordinate tether when displaced */}
               {node.displaced && (
@@ -343,7 +352,7 @@ export function MiniCompassPlot({
                 cx={node.x}
                 cy={node.y}
                 r={node.r + 2}
-                fill="var(--paper)"
+                fill="var(--surface-canvas)"
               />
               <image
                 href={imgHref}
@@ -377,13 +386,13 @@ export function MiniCompassPlot({
               )}
 
               <text
-                x={node.x}
+                x={labelX}
                 y={labelY}
                 textAnchor="middle"
                 className="fill-[var(--ink)] font-serif text-[12px] font-medium"
                 style={{
                   paintOrder: "stroke",
-                  stroke: "var(--paper)",
+                  stroke: "var(--surface-canvas)",
                   strokeWidth: 4,
                   strokeLinejoin: "round",
                 }}

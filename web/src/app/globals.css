@@ -8,9 +8,10 @@
 
 :root {
   /* Paper & Ink */
-  --paper: #FBF9F5;
-  --paper-recessed: #F2EEE6;
-  --paper-masked: #F5F1E8;
+  --paper: #FEFDFC;
+  --paper-recessed: #FBFAF7;
+  --paper-masked: #F8F9FA;
+  --surface-canvas: var(--paper);
   --paper-elevated: #FFFFFF;
   --ink: #161D24;
   --ink-muted: #57544D;
@@ -109,6 +110,7 @@ body {
 }
 
 body[data-masked="true"] {
+  --surface-canvas: var(--paper-masked);
   background-color: var(--paper-masked);
 }
 
@@ -258,14 +260,14 @@ select:focus-visible,
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: rgba(251, 249, 245, 0.94);
+  background-color: rgba(254, 253, 252, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
   transition: background-color 240ms var(--ease-ui);
 }
 
 body[data-masked="true"] .masthead-bar {
-  background-color: rgba(245, 241, 232, 0.95);
+  background-color: rgba(248, 249, 250, 0.96);
   border-bottom-color: rgba(198, 146, 20, 0.35);
 }
 
@@ -458,7 +460,7 @@ body[data-masked="true"] .mask-trigger {
   gap: 16px;
   padding: 8px 0;
   border-bottom: 1px solid rgba(198, 146, 20, 0.35);
-  background: linear-gradient(90deg, rgba(242, 238, 230, 0.72), rgba(242, 238, 230, 0.12));
+  background: linear-gradient(90deg, rgba(236, 240, 244, 0.78), rgba(248, 249, 250, 0.15));
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.92rem;

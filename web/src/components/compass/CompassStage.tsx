@@ -1179,7 +1179,7 @@ export function CompassStage({
                 x2={plot.right}
                 y1={yPlusHalf}
                 y2={yPlusHalf}
-                stroke="rgba(22, 29, 36, 0.085)"
+                stroke="var(--rule-grid)"
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
@@ -1188,7 +1188,7 @@ export function CompassStage({
                 x2={plot.right}
                 y1={yMinusHalf}
                 y2={yMinusHalf}
-                stroke="rgba(22, 29, 36, 0.085)"
+                stroke="var(--rule-grid)"
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
@@ -1199,7 +1199,7 @@ export function CompassStage({
                 x2={plot.right}
                 y1={centerY}
                 y2={centerY}
-                stroke="rgba(22, 29, 36, 0.22)"
+                stroke="var(--rule-axis)"
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
@@ -1208,7 +1208,7 @@ export function CompassStage({
                 x2={centerX}
                 y1={plot.top}
                 y2={plot.bottom}
-                stroke="rgba(22, 29, 36, 0.22)"
+                stroke="var(--rule-axis)"
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
@@ -1224,7 +1224,7 @@ export function CompassStage({
                     x2={pos}
                     y1={centerY - 3.5}
                     y2={centerY + 3.5}
-                    stroke="rgba(22, 29, 36, 0.2)"
+                    stroke="var(--rule-axis)"
                     strokeWidth={1}
                   />
                   <text
@@ -1248,7 +1248,7 @@ export function CompassStage({
                     x2={centerX + 3.5}
                     y1={pos}
                     y2={pos}
-                    stroke="rgba(22, 29, 36, 0.2)"
+                    stroke="var(--rule-axis)"
                     strokeWidth={1}
                   />
                   <text
@@ -1419,7 +1419,7 @@ export function CompassStage({
                 const partialAria = isPartialCoverage
                   ? `, ${copy.tooltip.partialCoverage(cand.codedStanceCount, cand.stanceItemsTotal)}`
                   : "";
-                const ariaLabel = `${safeName} — ${copy.tooltip.pollingLabel} ${pollingAria}, ${veracityAria}${partialAria}`;
+                const ariaLabel = `${safeName} · ${copy.tooltip.pollingLabel} ${pollingAria}, ${veracityAria}${partialAria}`;
 
                 const imageHref = masked
                   ? cand.blindSealUrl
@@ -1619,7 +1619,7 @@ export function CompassStage({
                     key={snap.id}
                     type="button"
                     aria-pressed={isCurrent}
-                    aria-label={`${fullLabel} — ${copy.snapshotWaveTag(
+                    aria-label={`${fullLabel} · ${copy.snapshotWaveTag(
                       snap.windowWavesTotal,
                       snap.cumulativeWavesTotal,
                     )}`}
@@ -1939,7 +1939,7 @@ export function CompassStage({
                     </div>
                     <div className="font-serif text-[1.05rem] text-[var(--ink)]">
                       {untestedInWindow
-                        ? "—"
+                        ? "–"
                         : formatPercent(snapshotPolling.weightedPct, locale)}
                     </div>
                   </div>

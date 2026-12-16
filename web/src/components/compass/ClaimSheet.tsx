@@ -144,7 +144,7 @@ function ExhibitItem({
               <div className="tabular font-serif text-[1.28rem] font-medium text-[var(--ink)]">
                 {evaluation.empirical_support_score != null
                   ? formatPercent(evaluation.empirical_support_score, locale, 0)
-                  : "—"}
+                  : "–"}
               </div>
               {evaluation.support_tier && (
                 <div className="font-serif text-[0.8rem] italic text-[var(--accent)]">
@@ -466,7 +466,7 @@ export function ClaimSheet({
               </div>
               <div className="tabular font-serif text-[1.36rem] font-medium text-[var(--ink)]">
                 {entry.untestedInWindow
-                  ? "—"
+                  ? "–"
                   : formatPercent(snapshotPolling.weightedPct, locale)}
               </div>
               <div className="tabular mt-0.5 text-[0.73rem] text-[var(--ink-muted)]">

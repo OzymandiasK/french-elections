@@ -40,7 +40,7 @@ export function CandidatePortrait({
 
   return (
     <span
-      className={`inline-block shrink-0 overflow-hidden rounded-full bg-[var(--paper)] ${className}`}
+      className={`inline-block shrink-0 overflow-hidden rounded-full bg-[var(--surface-canvas)] ${className}`}
       style={{
         width: size,
         height: size,

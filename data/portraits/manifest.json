@@ -4,8 +4,8 @@
   "preset": "enquete",
   "engraving_mode": "copperplate",
   "palette": {
-    "paper_hex": "#FBF9F5",
-    "vellum_hex": "#F2EEE6",
+    "paper_hex": "#FEFDFC",
+    "vellum_hex": "#F8F9FA",
     "ink_hex": "#161D24",
     "accent_hex": "#025E8A"
   },
@@ -48,12 +48,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg",
       "asset_path": "data/portraits/plates/arthaud.webp",
-      "sha256": "862e35f0385a60177f20bf61b0ad368a81d40c49fbb229b89fc5c7b6771818c2",
+      "sha256": "15372e83652b46eee9b89979c0007bd47e7501cec071d7b2daf9e66d5be7fa1d",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 18010
     },
     {
       "candidate_id": "asselineau",
@@ -62,12 +63,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg",
       "asset_path": "data/portraits/plates/asselineau.webp",
-      "sha256": "6813baaee21237f2fd5992e7d144e7e6698d65c29474aedd13067aef7e34557c",
+      "sha256": "264688855c4b789f9c0ce00a5281230a0e85406c42d43247d793b77ea7bbc8b7",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 14822
     },
     {
       "candidate_id": "attal",
@@ -76,12 +78,13 @@
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg",
       "asset_path": "data/portraits/plates/attal.webp",
-      "sha256": "c3443475f4b8819555025d0996fc4d5ac3d1d6bc509d76be3c5681dd977c7766",
+      "sha256": "df033648880fca321dfac01153f613e064ce905c72df3893ad30696eee22effa",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/4.0"
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "bytes_size": 15306
     },
     {
       "candidate_id": "bardella",
@@ -90,12 +93,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_(Cropped).jpg",
       "asset_path": "data/portraits/plates/bardella.webp",
-      "sha256": "ad1979108d97b93550e3ce7521dabe08631d3602301909ec015eeeeae8badc67",
+      "sha256": "6cd57b68398e5ce16f7b678162144201155daa9acf07f55326914d3eb2ed090d",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 16080
     },
     {
       "candidate_id": "bertrand",
@@ -104,12 +108,13 @@
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
       "asset_path": "data/portraits/plates/bertrand.webp",
-      "sha256": "db83bbed1cbfb8e4fbc2195314a73082bb32d1308e8966b9aa975599f5252ee5",
+      "sha256": "3c55a0ad6aa752765379e2c84d7ce9e3aa89a20a53063725356887b2f69075ab",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/4.0"
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "bytes_size": 16530
     },
     {
       "candidate_id": "bouamrane",
@@ -118,12 +123,13 @@
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026.jpg",
       "asset_path": "data/portraits/plates/bouamrane.webp",
-      "sha256": "2e4ebc2798df3b88607b5968d0afc71e0bcac679d7914ba5a4ff0f5a08e4d1e5",
+      "sha256": "cc5e198b11029f12ea516b17fadf5a7fe5e457046c7e9b36f469cf7be504bd22",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/4.0"
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "bytes_size": 17404
     },
     {
       "candidate_id": "darmanin",
@@ -132,12 +138,13 @@
       "license": "CC BY 2.5",
       "source_url": "https://commons.wikimedia.org/wiki/File:G%C3%A9rald_Darmanin_in_2022.jpg",
       "asset_path": "data/portraits/plates/darmanin.webp",
-      "sha256": "44def08ae5a4f61fe900f00a254f3e2979a00d6947a6403c12cd677ab06aec95",
+      "sha256": "5537047274ae58503fab07fd1a5ed534f9a08a085d565b715ec5ce0a58cf50e8",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/2.5"
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "bytes_size": 17042
     },
     {
       "candidate_id": "dupont-aignan",
@@ -146,12 +153,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg",
       "asset_path": "data/portraits/plates/dupont-aignan.webp",
-      "sha256": "d21dab59145ff22e82886bf168f72a7187a52d69e061616c566a6d4bf5db21f1",
+      "sha256": "5d1668bb9b64bdae571c13184bdf98d2918e301e5249ce42fafaf2b61d859189",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 16550
     },
     {
       "candidate_id": "faure",
@@ -160,12 +168,13 @@
       "license": "CC BY 2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Olivier_Faure_PSE-CARCA--1194_(cropped).jpg",
       "asset_path": "data/portraits/plates/faure.webp",
-      "sha256": "d2d37371481b0515f71ac9cf87449d4abafe2502d15b56e18a9c5e4c55bf9bfb",
+      "sha256": "ace25426144f1bc831f28a3ce772a7210e875730bec33711d949116fad59d819",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/2.0"
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "bytes_size": 15034
     },
     {
       "candidate_id": "glucksmann",
@@ -174,12 +183,13 @@
       "license": "European Parliament (editorial reuse)",
       "source_url": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
       "asset_path": "data/portraits/plates/glucksmann.webp",
-      "sha256": "fdb9a16d84b1486840bd6e83164960553c0506a7b11505134a70e8ddea1fe7cf",
+      "sha256": "bfda3c71c3bef9f59e3e60714f8c21d55e2fbd8f4983f543c12112f3112cefdb",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://www.europarl.europa.eu/legal-notice/"
+      "license_url": "https://www.europarl.europa.eu/legal-notice/",
+      "bytes_size": 13820
     },
     {
       "candidate_id": "hollande",
@@ -188,12 +198,13 @@
       "license": "CC BY 2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hollande_-_2017_(27869823159)_(cropped_2).jpg",
       "asset_path": "data/portraits/plates/hollande.webp",
-      "sha256": "abf2ff863b4b969ac169b2b27f92a4cd165fed09eb1b809e249df67ea3fda404",
+      "sha256": "f15c3d6a7e0f80755f4cdfdf9d911316f1e6430450a2bb963b2ff5eb5c5a3355",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/2.0"
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "bytes_size": 14352
     },
     {
       "candidate_id": "knafo",
@@ -202,12 +213,13 @@
       "license": "European Parliament (editorial reuse)",
       "source_url": "https://commons.wikimedia.org/wiki/File:1719930258552_20240702_KNAFO_Sarah_FR_021.jpg",
       "asset_path": "data/portraits/plates/knafo.webp",
-      "sha256": "746301e6b754518cdafcf40735179bb4ee9c608068fff5443efc7f36c080bd87",
+      "sha256": "67fdc0c84c95764125fc26c48f6867b4893930d8e5801ccb3748f66e34471366",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://www.europarl.europa.eu/legal-notice/"
+      "license_url": "https://www.europarl.europa.eu/legal-notice/",
+      "bytes_size": 15584
     },
     {
       "candidate_id": "lecornu",
@@ -216,12 +228,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es.jpg",
       "asset_path": "data/portraits/plates/lecornu.webp",
-      "sha256": "52b7ba269326b660c00ff5dca988cb285ee5dcfa0e43a8579154cd3857a008de",
+      "sha256": "7320c2bedd8d7f518fc5ff37e106af3f74ad3bf26e5e3b21adf2be7cdae453d7",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 13634
     },
     {
       "candidate_id": "lepen",
@@ -230,12 +243,13 @@
       "license": "CC0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
       "asset_path": "data/portraits/plates/lepen.webp",
-      "sha256": "189793ae09f1fe11c5a96d56b886646af85c72cb7b1e88468d1861f273514f28",
+      "sha256": "572ee70d7a1b4bf748760a0768008d8275f9c99586c50b22d4e7e592cf13ff95",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "bytes_size": 17136
     },
     {
       "candidate_id": "lisnard",
@@ -244,12 +258,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "asset_path": "data/portraits/plates/lisnard.webp",
-      "sha256": "e0991a758376edcfedd33721d243431184af3ad936cff65db171370a98ba98a7",
+      "sha256": "6392dad79cedc0a241c78936a3c3e3191d3f1b9d8d52f094c6332c01ea73b6da",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 16834
     },
     {
       "candidate_id": "melenchon",
@@ -258,12 +273,13 @@
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg",
       "asset_path": "data/portraits/plates/melenchon.webp",
-      "sha256": "2d5b354eb114c1acaf433e6fa8ecfe6085611aa2b36184a1ac872d675bf2b0e7",
+      "sha256": "4c0a32d6ca88723eaabbe40b085ed7134f5b0f4d096007e58f7b30c707af31cd",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by/4.0"
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "bytes_size": 14208
     },
     {
       "candidate_id": "philippe",
@@ -272,12 +288,13 @@
       "license": "CC0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg",
       "asset_path": "data/portraits/plates/philippe.webp",
-      "sha256": "7fbfa1a58d24d53d8d3ff0db3c0d77407761d7b73548f7ca710540b515e455cb",
+      "sha256": "26d637ae321d64c4f305b7269ad27979923bda778f41407a93c7712e3ad288be",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "bytes_size": 15684
     },
     {
       "candidate_id": "polony",
@@ -286,12 +303,13 @@
       "license": "CC BY-SA 3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
       "asset_path": "data/portraits/plates/polony.webp",
-      "sha256": "53d4e55ccfddd8afebe930bb254a1397a4c75fc1112a46015044fb82c64b1f2b",
+      "sha256": "1ae14172e575b90ae5c1cbd76e88fe94c1c6b397585daa655ca1c9187e75543c",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "bytes_size": 17868
     },
     {
       "candidate_id": "poutou",
@@ -300,12 +318,13 @@
       "license": "CC BY-SA 2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Philippe_Poutou_-_Gilets_jaunes_(2019).jpg",
       "asset_path": "data/portraits/plates/poutou.webp",
-      "sha256": "70ab3c05ecd4468ee3e99f972270b5cd422634bba7aa880c12c4d2eb25d4f0e4",
+      "sha256": "9b77a7ebaaa60141894a759f0d454b26a1cc23f872a9189bc913e5ac73db38ad",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "bytes_size": 15546
     },
     {
       "candidate_id": "retailleau",
@@ -314,12 +333,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau.png",
       "asset_path": "data/portraits/plates/retailleau.webp",
-      "sha256": "c8e9778622c78fe6ab299c528de2d15a087a3b4787ca234195b8b7c9af402993",
+      "sha256": "688a0f8944d11065ffda056d7cf43436f81514e4b2792049043f106f46223263",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 17070
     },
     {
       "candidate_id": "riner",
@@ -328,12 +348,13 @@
       "license": "CC BY-SA 3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
       "asset_path": "data/portraits/plates/riner.webp",
-      "sha256": "c76e562d56189c502b2be9cf226a0da769d1d123c356a7058f93bb2ebc2fecd0",
+      "sha256": "4a30d14ac2a4a4e29c4bad8e5c8583bbf2461cc6b601e213b8b0bc77c019310c",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "bytes_size": 14890
     },
     {
       "candidate_id": "roussel",
@@ -342,12 +363,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Fabien_Roussel_2022_(cropped).jpg",
       "asset_path": "data/portraits/plates/roussel.webp",
-      "sha256": "e1be709bb2fc3a88dc4fdd357d72b69a2dd3ad4ccda15296987b618010a83a6d",
+      "sha256": "17c6b593c0d1ccfc6a6f0c7ccea795f051a8e06071ab23a915e0b613edd1bf5d",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 17188
     },
     {
       "candidate_id": "ruffin",
@@ -356,12 +378,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg",
       "asset_path": "data/portraits/plates/ruffin.webp",
-      "sha256": "74101c04008e1012caf451233c32fd67359ac02141b2cae2e2b1a94d83f99f6a",
+      "sha256": "716597db4e13a8f68bfc75386673f9ebcd698ebb8d12ca2f9bd086679cfd734b",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 13922
     },
     {
       "candidate_id": "tondelier",
@@ -370,12 +393,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:20210819_tondelier.m-cr3.jpg",
       "asset_path": "data/portraits/plates/tondelier.webp",
-      "sha256": "01ad5db30a9cd8d0ee983043bf460e25edde145f2f32d9340d21b9f8d5e5146f",
+      "sha256": "3948294f4993c98244c0f5248a4e6d6879e5a9f1594e98dd0a1fb6ec4106732f",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 15432
     },
     {
       "candidate_id": "villepin",
@@ -384,12 +408,13 @@
       "license": "CC BY-SA 3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
       "asset_path": "data/portraits/plates/villepin.webp",
-      "sha256": "bafce3a21cd173afcefd5aa05d3188d86efcf38fe76f7f3d9a690a972c90729f",
+      "sha256": "d5bb1d1ed04cb16d72c97db9fc59dd09b760517fb7d633edbdd931e55ff794d0",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "bytes_size": 15286
     },
     {
       "candidate_id": "wauquiez",
@@ -398,12 +423,13 @@
       "license": "CC BY-SA 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Laurent_Wauquiez_2021.jpg",
       "asset_path": "data/portraits/plates/wauquiez.webp",
-      "sha256": "4d7c1bbae1968805d327d41bf4060964914da58186df28ba55e9cd40a9442e93",
+      "sha256": "ea497060686fe6fe4a9458aa3e014dca10f801ef86376556f6fe9dd48f1cde09",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "bytes_size": 15662
     },
     {
       "candidate_id": "zemmour",
@@ -412,12 +438,13 @@
       "license": "CC0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg",
       "asset_path": "data/portraits/plates/zemmour.webp",
-      "sha256": "4db3dd5061101e877f08953128b023adb0b8254149a721dc8cc5e10ccae4a82b",
+      "sha256": "631309698272632c89769b91f58f4c1d958ac73ba4dc84343aea9d9d335fca3a",
       "preset": "enquete",
       "engraving_mode": "copperplate",
       "width": 220,
       "height": 220,
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "bytes_size": 15146
     }
   ]
 }

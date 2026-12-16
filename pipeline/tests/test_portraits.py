@@ -87,7 +87,9 @@ class TestStylePresets:
         assert set(STYLE_PRESETS) == {"enquete", "revue", "instrument"}
 
         enquete = STYLE_PRESETS["enquete"]
-        assert enquete.paper_hex == "#FBF9F5"
+        assert enquete.paper_hex == "#FEFDFC"
+        assert enquete.vellum_hex == "#F8F9FA"
+        assert enquete.masked_paper_hex == "#F8F9FA"
         assert enquete.ink_hex == "#161D24"
         assert enquete.accent_hex == "#025E8A"
 

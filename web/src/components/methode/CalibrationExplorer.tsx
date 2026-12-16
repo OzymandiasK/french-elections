@@ -510,7 +510,7 @@ export function CalibrationExplorer({
         )}
       </div>
 
-      {/* Benchmark Claims Ledger (All 28 inspectable — zero truncation) */}
+      {/* Benchmark Claims Ledger (All 28 inspectable, zero truncation) */}
       {filtered.length === 0 ? (
         <p className="border-b border-[var(--rule)] py-6 font-serif italic text-[var(--ink-muted)]">
           {copy.calEmptyState}
@@ -701,7 +701,7 @@ export function CalibrationExplorer({
                               <span>{cit.authors.slice(0, 3).join(", ")}{cit.authors.length > 3 ? " et al." : ""}</span>
                             )}
                             {cit.year ? ` (${cit.year})` : ""}
-                            {" — "}
+                            {" · "}
                             <a
                               href={cit.doi ? `https://doi.org/${cit.doi}` : cit.url}
                               target="_blank"

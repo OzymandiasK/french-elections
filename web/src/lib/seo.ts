@@ -3,7 +3,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 
 /**
  * Canonical SEO, OpenGraph, Twitter Card, and hreflang metadata helpers for
- * France 2027 — Bas les masques (Contract D).
+ * France 2027 · Bas les masques (Contract D).
  *
  * Uses `NEXT_PUBLIC_SITE_URL` when configured and safely falls back to the
  * canonical production domain so SSG builds, `robots.ts`, `sitemap.ts`, and
@@ -11,7 +11,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
  */
 
 export const DEFAULT_SITE_URL = "https://france2027-baslesmasques.fr";
-export const DEFAULT_SITE_NAME = "France 2027 — Bas les masques";
+export const DEFAULT_SITE_NAME = "France 2027 · Bas les masques";
 export const DEFAULT_CONTACT_EMAIL = "contact@france2027-baslesmasques.fr";
 
 /**

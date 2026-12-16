@@ -11,7 +11,7 @@ import type {
 
 /**
  * Bilingual FR/EN copy catalog for the Production Home 2D Political Compass
- * (Edition I — L’Enquête). Enforces strict Imprimerie nationale French
+ * (Edition I · L’Enquête). Enforces strict Imprimerie nationale French
  * micro-typography: U+202F narrow no-break spaces before `: ; ! ? %`,
  * French guillemets `«\u202F…\u202F»`, typographic apostrophes `’`,
  * and mandatory accented capitals (`É È À Ç`).
@@ -284,7 +284,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Note d’hypothèses sondagières volontairement voilée en Mode Masqué afin de préserver l’anonymat politique.",
       coordsHeading: "Positionnement et calibrage",
       coordsIndicativeNote:
-        "Position indicative (repère de famille politique / CHES) — le codage complet sur les 40 propositions de la boussole porte prioritairement sur les candidatures actives qualifiées.",
+        "Position indicative (repère de famille politique / CHES)\u202F: le codage complet sur les 40 propositions de la boussole porte prioritairement sur les candidatures actives qualifiées.",
       coordsPartialCoverageNote: (coded, total) =>
         `Couverture partielle (${coded}/${total} propositions documentées)${NNBSP}: la position sur la boussole repose sur un nombre limité de prises de position publiques vérifiées et pourra évoluer à mesure que le programme se précise.`,
       domainActiveNote: (domainLabel) =>
@@ -301,7 +301,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       noMatchingExhibits:
         "Aucune affirmation de ce candidat ne correspond à la combinaison de filtres sélectionnée.",
       noExtractedExhibits:
-        "Évaluation à l’aveugle en cours — les déclarations de cette candidature rejoindront le prochain lot d’extraction symétrique.",
+        "Évaluation à l’aveugle en cours\u202F: les déclarations de cette candidature rejoindront le prochain lot d’extraction symétrique.",
       verbatimLabel: "Extrait sourcé",
       neutralPropLabel: "Proposition neutre évaluée à l’aveugle",
       maskedQuoteNotice:
@@ -309,7 +309,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       sourceLinkLabel: "Source primaire",
       archiveLinkLabel: "Archive",
       auditInProgressExhibit:
-        "Évaluation croisée à l’aveugle en cours (arbitrage contradictoire indépendant) — aucun score affiché avant réconciliation.",
+        "Évaluation croisée à l’aveugle en cours (arbitrage contradictoire indépendant)\u202F: aucun score affiché avant réconciliation.",
       empiricalSupportLabel: "Soutien empirique",
       consensusStrengthLabel: "Consensus",
       synthesisLabel: "Synthèse scientifique",
@@ -325,10 +325,10 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       hideAnalysisCta: "Replier l’analyse",
       citationsHeading: "Références vérifiées",
       tierLabels: {
-        1: "Niveau 1 — Méta-analyse ou revue systématique",
-        2: "Niveau 2 — Institution statistique publique ou étude évaluée",
-        3: "Niveau 3 — Base internationale ou rapport de référence",
-        4: "Niveau 4 — Étude de think tank (orientation précisée)",
+        1: "Niveau 1 · Méta-analyse ou revue systématique",
+        2: "Niveau 2 · Institution statistique publique ou étude évaluée",
+        3: "Niveau 3 · Base internationale ou rapport de référence",
+        4: "Niveau 4 · Étude de think tank (orientation précisée)",
       },
       tier4DisclosurePrefix: `Orientation déclarée${NNBSP}:`,
       fullDossierCta: "Consulter le dossier complet",
@@ -340,7 +340,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         playLabel: "Charger l’extrait vidéo",
         timestampPrefix: "Repère",
         privacyNotice:
-          "Chargement à la demande via youtube-nocookie.com — aucune requête tierce avant votre clic.",
+          "Chargement à la demande via youtube-nocookie.com\u202F: aucune requête tierce avant votre clic.",
         openExternal: "Ouvrir sur YouTube ↗",
       },
     },
@@ -531,7 +531,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Polling hypothesis notes are veiled in Masked Mode to preserve political anonymity.",
       coordsHeading: "Positioning & calibration",
       coordsIndicativeNote:
-        "Indicative party-family / CHES reference — full 40-proposition coding prioritizes active qualifying contenders.",
+        "Indicative party-family / CHES reference: full 40-proposition coding prioritizes active qualifying contenders.",
       coordsPartialCoverageNote: (coded, total) =>
         `Partial coverage (${coded}/${total} documented positions): compass placement rests on a limited set of verified public stances and may shift as fuller manifesto positions are documented.`,
       domainActiveNote: (domainLabel) =>
@@ -548,7 +548,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       noMatchingExhibits:
         "No tracked claims for this contender match the active lens combination.",
       noExtractedExhibits:
-        "Blinded audit in progress — statements for this contender are queued for the next symmetric extraction batch.",
+        "Blinded audit in progress: statements for this contender are queued for the next symmetric extraction batch.",
       verbatimLabel: "Verified statement",
       neutralPropLabel: "Neutral proposition evaluated blind",
       maskedQuoteNotice:
@@ -556,7 +556,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       sourceLinkLabel: "Primary source",
       archiveLinkLabel: "Archive",
       auditInProgressExhibit:
-        "Independent cross-model blind audit in progress — no score is displayed prior to reconciliation.",
+        "Independent cross-model blind audit in progress: no score is displayed prior to reconciliation.",
       empiricalSupportLabel: "Empirical support",
       consensusStrengthLabel: "Consensus",
       synthesisLabel: "Scientific synthesis",
@@ -572,10 +572,10 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
       hideAnalysisCta: "Collapse analysis",
       citationsHeading: "Verified references",
       tierLabels: {
-        1: "Tier 1 — Meta-analysis or systematic review",
-        2: "Tier 2 — Public statistical body or peer-reviewed study",
-        3: "Tier 3 — International database or reference report",
-        4: "Tier 4 — Think-tank study (orientation disclosed)",
+        1: "Tier 1 · Meta-analysis or systematic review",
+        2: "Tier 2 · Public statistical body or peer-reviewed study",
+        3: "Tier 3 · International database or reference report",
+        4: "Tier 4 · Think-tank study (orientation disclosed)",
       },
       tier4DisclosurePrefix: "Disclosed orientation:",
       fullDossierCta: "Read full candidate dossier",
@@ -587,7 +587,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         playLabel: "Load video excerpt",
         timestampPrefix: "Timestamp",
         privacyNotice:
-          "Loads on demand from youtube-nocookie.com — zero third-party requests prior to your click.",
+          "Loads on demand from youtube-nocookie.com: zero third-party requests prior to your click.",
         openExternal: "Open on YouTube ↗",
       },
     },

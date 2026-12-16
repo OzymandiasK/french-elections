@@ -79,7 +79,7 @@ export function MastheadNav() {
             type="button"
             onClick={toggleMasked}
             aria-pressed={masked}
-            className="hidden sm:inline-flex items-center gap-1.5 text-[0.78rem] text-[var(--accent)] border-b border-[var(--ochre)] pb-[1px] transition-colors duration-150 hover:text-[var(--accent-hover)]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.74rem] sm:text-[0.78rem] text-[var(--accent)] border-b border-[var(--ochre)] pb-[1px] transition-colors duration-150 hover:text-[var(--accent-hover)]"
           >
             <span>{masked ? t("unmaskShort") : t("maskShort")}</span>
           </button>

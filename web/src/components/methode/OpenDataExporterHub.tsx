@@ -127,7 +127,12 @@ export function OpenDataExporterHub({
   function makeSlugSuffix(): string {
     const parts: string[] = [dataset];
     if (domainApplies && domain !== "all") parts.push(domain);
-    if (candidateApplies && candidateId !== "all") parts.push(candidateId);
+    if (candidateApplies && candidateId !== "all") {
+      const safeCandidateSlug = masked
+        ? `candidat-${(candidateById.get(candidateId)?.maskedLetter ?? "x").toLowerCase()}`
+        : candidateId;
+      parts.push(safeCandidateSlug);
+    }
     if (minEvidenceTier < 4) parts.push(`tier1-${minEvidenceTier}`);
     return parts.join("-");
   }
@@ -411,7 +416,7 @@ export function OpenDataExporterHub({
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="group border-l-2 border-[var(--accent)] bg-[var(--paper)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
+              className="group border-l-2 border-[var(--accent)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--accent)] group-hover:underline">
@@ -429,7 +434,7 @@ export function OpenDataExporterHub({
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="group border-l-2 border-[var(--accent)] bg-[var(--paper)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
+              className="group border-l-2 border-[var(--accent)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--accent)] group-hover:underline">
@@ -448,7 +453,7 @@ export function OpenDataExporterHub({
               type="button"
               onClick={handleDownloadBibtex}
               disabled={filtered.citations.length === 0}
-              className="group border-l-2 border-[var(--ochre)] bg-[var(--paper)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+              className="group border-l-2 border-[var(--ochre)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] group-hover:underline">
@@ -467,7 +472,7 @@ export function OpenDataExporterHub({
               type="button"
               onClick={handleDownloadApa}
               disabled={filtered.citations.length === 0}
-              className="group border-l-2 border-[var(--ochre)] bg-[var(--paper)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+              className="group border-l-2 border-[var(--ochre)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] group-hover:underline">

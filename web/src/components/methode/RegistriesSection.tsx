@@ -136,6 +136,11 @@ export function RegistriesSection({
           {copy.pollRegistryIntro}
         </p>
 
+        <p className="mb-1.5 mt-0 text-[0.73rem] italic text-[var(--ink-faint)] sm:hidden">
+          {locale === "fr"
+            ? "Faites glisser horizontalement pour voir toutes les colonnes →"
+            : "Swipe horizontally to view all columns →"}
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] border-collapse text-left text-[0.83rem]">
             <thead>
@@ -214,8 +219,14 @@ export function RegistriesSection({
           </button>
 
           {showFullPollLedger && (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[740px] border-collapse text-left text-[0.8rem]">
+            <div className="mt-4">
+              <p className="mb-1.5 mt-0 text-[0.73rem] italic text-[var(--ink-faint)] sm:hidden">
+                {locale === "fr"
+                  ? "Faites glisser horizontalement pour voir toutes les colonnes →"
+                  : "Swipe horizontally to view all columns →"}
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[740px] border-collapse text-left text-[0.8rem]">
                 <thead>
                   <tr className="border-b border-[var(--rule-axis)]">
                     <th className="editorial-kicker py-2 pr-3 font-semibold">
@@ -282,6 +293,7 @@ export function RegistriesSection({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           )}
         </div>
@@ -311,8 +323,14 @@ export function RegistriesSection({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-left text-[0.82rem]">
+          <div>
+            <p className="mb-1.5 mt-0 text-[0.73rem] italic text-[var(--ink-faint)] sm:hidden">
+              {locale === "fr"
+                ? "Faites glisser horizontalement pour voir toutes les colonnes →"
+                : "Swipe horizontally to view all columns →"}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] border-collapse text-left text-[0.82rem]">
               <thead>
                 <tr className="border-b border-[var(--rule-axis)]">
                   <th className="editorial-kicker py-2.5 pr-4 font-semibold">
@@ -372,6 +390,7 @@ export function RegistriesSection({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
       </div>

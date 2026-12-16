@@ -58,15 +58,18 @@ export function EmpiricalRangeMicroBar({
     const showZero = dMin < 0 && dMax > 0;
     const xZero = showZero ? xScale(0) : null;
 
-    // Prevent endpoint labels from colliding with the central label
+    // Prevent endpoint labels from colliding with the central label or clipping SVG edges
     const lowLabelAnchor = xCentral - xLow < 54 ? "end" : "middle";
     const lowLabelX =
-      lowLabelAnchor === "end" ? Math.max(PAD_L + 26, xLow - 4) : xLow;
+      lowLabelAnchor === "end"
+        ? Math.max(PAD_L + 26, Math.min(BAR_W - 22, xLow - 4))
+        : Math.max(22, Math.min(BAR_W - 22, xLow));
     const highLabelAnchor = xHigh - xCentral < 54 ? "start" : "middle";
     const highLabelX =
       highLabelAnchor === "start"
-        ? Math.min(BAR_W - PAD_R - 26, xHigh + 4)
-        : xHigh;
+        ? Math.min(BAR_W - PAD_R - 26, Math.max(22, xHigh + 4))
+        : Math.max(22, Math.min(BAR_W - 22, xHigh));
+    const centralLabelX = Math.max(22, Math.min(BAR_W - 22, xCentral));
 
     const showZeroLabel =
       xZero !== null &&
@@ -77,6 +80,7 @@ export function EmpiricalRangeMicroBar({
       xLow,
       xHigh,
       xCentral,
+      centralLabelX,
       xZero,
       showZeroLabel,
       lowLabelX,
@@ -97,7 +101,7 @@ export function EmpiricalRangeMicroBar({
         viewBox={`0 0 ${BAR_W} ${BAR_H}`}
         className="block h-auto w-full max-w-[380px] overflow-visible select-none"
         role="img"
-        aria-label={`${briefTitle} — ${copy.lowBoundLabel} ${lowText}, ${copy.centralLabel} ${centralText}, ${copy.highBoundLabel} ${highText} ${unitText}`}
+        aria-label={`${briefTitle} · ${copy.lowBoundLabel} ${lowText}, ${copy.centralLabel} ${centralText}, ${copy.highBoundLabel} ${highText} ${unitText}`}
       >
         {/* Subtle full-track baseline rule */}
         <line
@@ -185,13 +189,13 @@ export function EmpiricalRangeMicroBar({
         <polygon
           points={`${geometry.xCentral},18 ${geometry.xCentral + 4},22 ${geometry.xCentral},26 ${geometry.xCentral - 4},22`}
           fill="var(--ink)"
-          stroke="var(--paper)"
+          stroke="var(--surface-canvas)"
           strokeWidth={1}
         />
 
         {/* Direct tabular numeric callouts */}
         <text
-          x={geometry.xCentral}
+          x={geometry.centralLabelX}
           y={11}
           textAnchor="middle"
           fill="var(--ink)"

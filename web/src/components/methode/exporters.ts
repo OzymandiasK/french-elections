@@ -84,7 +84,7 @@ export function resolveExportArchiveLinks(
 }
 
 const SCHEMA_VERSION = "0.2.0";
-const PROJECT_NAME = "France 2027 — Bas les masques";
+const PROJECT_NAME = "France 2027 · Bas les masques";
 const PROJECT_SLUG = "french-elections";
 const NNBSP = "\u202F";
 
@@ -706,8 +706,8 @@ export function buildApaDocument(
   const deduped = deduplicateCitations(citations);
   const header =
     locale === "fr"
-      ? `# Bibliographie APA 7e édition — ${PROJECT_NAME}\n# Corpus au ${asOfDate} | Références dédupliquées${NNBSP}: ${deduped.length}\n`
-      : `# APA 7th Bibliography — ${PROJECT_NAME}\n# Corpus as of ${asOfDate} | Deduplicated references: ${deduped.length}\n`;
+      ? `# Bibliographie APA 7e édition · ${PROJECT_NAME}\n# Corpus au ${asOfDate} | Références dédupliquées${NNBSP}: ${deduped.length}\n`
+      : `# APA 7th Bibliography · ${PROJECT_NAME}\n# Corpus as of ${asOfDate} | Deduplicated references: ${deduped.length}\n`;
   if (deduped.length === 0) return header;
   const entries = deduped.map((c) => formatApaEntry(c, locale));
   return `${header}\n${entries.join("\n\n")}\n`;
@@ -898,7 +898,7 @@ export function buildJsonExport(
     provenance: {
       methodology_url: "/fr/methode",
       polling_compliance: "Loi n° 77-808 du 19 juillet 1977 (Commission des sondages)",
-      privacy_compliance: "CNIL / RGPD Art. 9 — Zero PII",
+      privacy_compliance: "CNIL / RGPD Art. 9 · Zero PII",
     },
     filters_applied: {
       domain: filters.domain,

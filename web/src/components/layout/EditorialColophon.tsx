@@ -65,7 +65,7 @@ export function EditorialColophon({
                     <span className="text-[var(--ink-muted)]">
                       {credit.name}
                     </span>
-                    {" — "}
+                    {" · "}
                     <a
                       href={credit.source_url}
                       target="_blank"

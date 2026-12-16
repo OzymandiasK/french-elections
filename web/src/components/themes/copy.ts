@@ -229,7 +229,7 @@ const FR_COPY: ThemesCopy = {
     "Aucun score n’est affiché avant réconciliation indépendante entre modèles.",
   claimsEvaluatedSummary: (evaluated, total) =>
     evaluated === total
-      ? `${evaluated} sur ${total} évaluées à l’aveugle (Gemini × Claude).`
+      ? `${evaluated} sur ${total} évaluées à l’aveugle (double arbitrage indépendant).`
       : `${evaluated} sur ${total} évaluées à l’aveugle (les restantes en cours d’arbitrage).`,
   claimCitationsCount: (count) =>
     count === 1 ? "1 source vérifiée" : `${count} sources vérifiées`,
@@ -388,7 +388,7 @@ const EN_COPY: ThemesCopy = {
     "No empirical score publishes prior to independent cross-model reconciliation.",
   claimsEvaluatedSummary: (evaluated, total) =>
     evaluated === total
-      ? `${evaluated} of ${total} evaluated blind (Gemini × Claude).`
+      ? `${evaluated} of ${total} evaluated blind (independent cross-check).`
       : `${evaluated} of ${total} evaluated blind (remaining items under cross-model review).`,
   claimCitationsCount: (count) =>
     count === 1 ? "1 verified source" : `${count} verified sources`,

@@ -234,7 +234,7 @@
 .anchorPin {
   fill: var(--ink);
   fill-opacity: 0.62;
-  stroke: var(--paper);
+  stroke: var(--surface-canvas);
   stroke-width: 1.1;
   pointer-events: none;
   transition: fill 160ms var(--ease-ui), fill-opacity 160ms var(--ease-ui);
@@ -249,7 +249,7 @@
 }
 
 .rimAnchorPin {
-  fill: var(--paper);
+  fill: var(--surface-canvas);
   stroke: rgba(22, 29, 36, 0.72);
   stroke-width: 1.3;
   pointer-events: none;
@@ -415,7 +415,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--surface-canvas);
   border: 1.5px solid rgba(22, 29, 36, 0.34);
   transition:
     background-color 140ms var(--ease-ui),
@@ -425,7 +425,7 @@
 
 .timelineStopPast .timelineDot {
   border-color: var(--ochre);
-  background: var(--paper);
+  background: var(--surface-canvas);
 }
 
 .timelineStopCurrent .timelineDot {
@@ -737,7 +737,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #161d24;
+  background: var(--ink);
   margin-top: 10px;
   border: 1px solid var(--rule);
 }
@@ -801,6 +801,11 @@
 
   .timelineLabel {
     display: none;
+  }
+
+  .timelineTrackWrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .timelineStop {

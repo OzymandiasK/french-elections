@@ -39,7 +39,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: resolvedLocale,
     routePath: `/themes/${brief.slug}`,
-    title: `${pickLocaleText(brief.title, resolvedLocale)} — France 2027 · Bas les masques`,
+    title: `${pickLocaleText(brief.title, resolvedLocale)} · France 2027 · Bas les masques`,
     description: pickLocaleText(brief.scientific_question, resolvedLocale),
     siteName: t("siteTitle"),
     openGraphType: "article",

@@ -94,7 +94,7 @@ function StanceBar({ stance }: { stance: LikertValue | null }) {
       <span className="block h-[1px] w-full bg-[var(--rule-axis)]" />
       <span className="absolute left-1/2 top-0.5 h-2 w-[1px] -translate-x-1/2 bg-[var(--rule-strong)]" />
       <span
-        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--paper)]"
+        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--surface-canvas)]"
         style={{
           left: `${pct}%`,
           backgroundColor:
@@ -176,10 +176,26 @@ export function ComparatorView({
   // Synchronize selected candidates cleanly into URL query (?c=lepen,melenchon,philippe)
   // without leaking real slugs while Mode Masqué is active.
   useEffect(() => {
-    if (typeof window === "undefined" || masked || selectedIds.length < 2) {
+    if (typeof window === "undefined") {
       return;
     }
     const url = new URL(window.location.href);
+    if (masked) {
+      if (
+        url.searchParams.has("c") ||
+        url.searchParams.has("a") ||
+        url.searchParams.has("b")
+      ) {
+        url.searchParams.delete("c");
+        url.searchParams.delete("a");
+        url.searchParams.delete("b");
+        window.history.replaceState(null, "", url.toString());
+      }
+      return;
+    }
+    if (selectedIds.length < 2) {
+      return;
+    }
     const targetValue = selectedIds.join(",");
     if (
       url.searchParams.get("c") === targetValue &&
@@ -544,8 +560,9 @@ export function ComparatorView({
                         `${shortLabelOf(c)} (${c.codedStanceCount}/${c.stanceItemsTotal})`,
                     )
                     .join(" · ")}
-                </span>{" "}
-                — {copy.compPartialCoverageDetail}
+                </span>
+                {locale === "fr" ? "\u202F: " : ": "}
+                {copy.compPartialCoverageDetail}
               </p>
             )}
 
@@ -573,7 +590,7 @@ export function ComparatorView({
                     <span className="tabular font-serif text-[1.9rem] font-normal leading-none text-[var(--ink)]">
                       {match.matchPct != null
                         ? formatPercent(match.matchPct, locale, 0)
-                        : "—"}
+                        : "–"}
                     </span>
                     {dist2d !== null && (
                       <span className="tabular text-[0.76rem] text-[var(--ink-faint)]">
@@ -654,7 +671,7 @@ export function ComparatorView({
                       <td key={idx} className="py-2.5 pr-4 text-[var(--ink)]">
                         {cand.coordinates
                           ? formatCoord(cand.coordinates.x, locale)
-                          : "—"}
+                          : "–"}
                       </td>
                     ))}
                   </tr>
@@ -666,7 +683,7 @@ export function ComparatorView({
                       <td key={idx} className="py-2.5 pr-4 text-[var(--ink)]">
                         {cand.coordinates
                           ? formatCoord(cand.coordinates.y, locale)
-                          : "—"}
+                          : "–"}
                       </td>
                     ))}
                   </tr>
@@ -805,7 +822,7 @@ export function ComparatorView({
                 {copy.compMatrixFilterPrefix}
               </span>
 
-              <label className="inline-flex items-center">
+              <label className="relative inline-flex items-center">
                 <span className="sr-only">{tDomains("all")}</span>
                 <select
                   value={domainFilter}
@@ -813,7 +830,7 @@ export function ComparatorView({
                     setDomainFilter(e.target.value as PolicyDomain | "all")
                   }
                   data-filtered={domainFilter !== "all" ? "true" : "false"}
-                  className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
+                  className="lens-phrase cursor-pointer appearance-none bg-transparent pr-4 outline-none"
                 >
                   <option value="all">{tDomains("all")}</option>
                   {CORE_DOMAINS.map((dom) => (
@@ -822,6 +839,12 @@ export function ComparatorView({
                     </option>
                   ))}
                 </select>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none -ml-3 text-[0.68rem] text-[var(--ink-faint)]"
+                >
+                  ▾
+                </span>
               </label>
 
               <span aria-hidden="true" className="text-[var(--rule-strong)]">

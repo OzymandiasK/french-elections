@@ -279,7 +279,7 @@ export function TopicBriefDetailView({
                 {t("consensusRangeLabel")}
               </dt>
               <dd className="tabular m-0 font-serif text-[1.08rem] text-[var(--ink)]">
-                {lowFormatted} — {highFormatted}
+                {lowFormatted} – {highFormatted}
               </dd>
             </div>
             <div>
@@ -466,7 +466,7 @@ export function TopicBriefDetailView({
                           locale,
                         )}{" "}
                         <span className="not-italic text-[0.78rem] text-[var(--ink-faint)]">
-                          {claim.sourceOutlet ? `— ${claim.sourceOutlet} ` : ""}
+                          {claim.sourceOutlet ? `· ${claim.sourceOutlet} ` : ""}
                           <a
                             href={claim.sourceUrl}
                             target="_blank"
@@ -550,15 +550,15 @@ export function TopicBriefDetailView({
                             locale,
                             range,
                           )
-                        : "—"}
-                      {" — "}
+                        : "–"}
+                      {" – "}
                       {school.estimate_high != null
                         ? formatEmpiricalValue(
                             school.estimate_high,
                             locale,
                             range,
                           )
-                        : "—"}{" "}
+                        : "–"}{" "}
                       {unitText}
                     </div>
                   )}

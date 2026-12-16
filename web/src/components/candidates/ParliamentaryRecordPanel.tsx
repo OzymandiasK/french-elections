@@ -65,7 +65,7 @@ function StanceMicroTrack({ stance }: { stance: LikertValue | null }) {
       <span className="block h-[1px] w-full bg-[var(--rule-axis)]" />
       <span className="absolute left-1/2 top-0.5 h-2 w-[1px] -translate-x-1/2 bg-[var(--rule-strong)]" />
       <span
-        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--paper)]"
+        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--surface-canvas)]"
         style={{
           left: `${pct}%`,
           backgroundColor:
@@ -562,7 +562,7 @@ export function ParliamentaryRecordPanel({
                         ? consistency.chambers_audited
                             .map((ch) => formatChamberLabel(ch, locale))
                             .join(" · ")
-                        : "—"}
+                        : "–"}
                     </dd>
                   </div>
                   <div>

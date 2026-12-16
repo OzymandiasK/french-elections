@@ -8,6 +8,12 @@ import {
   summarizeCandidateVeracity,
 } from "./math";
 import {
+  neutralizeAiModelNames,
+  scrubCrossModelBrand,
+  stripEmDashes,
+  stripEmDashesBilingual,
+} from "./typography";
+import {
   AuditReportSchema,
   CalibrationBenchmarkFileSchema,
   CandidateStancesSeedFileSchema,
@@ -190,6 +196,104 @@ function deriveShortName(name: string): string {
   return parts.slice(1).join(" ");
 }
 
+const PRESERVE_RAW_KEYS = new Set([
+  "id",
+  "slug",
+  "blind_id",
+  "candidate_id",
+  "source_url",
+  "archive_url",
+  "url",
+  "doi",
+  "youtube_video_id",
+  "gemini_model_id",
+  "claude_model_id",
+  "report_id",
+  "corpus_version",
+]);
+
+function isBilingualRecord(value: unknown): value is BilingualText {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const keys = Object.keys(value);
+  return (
+    keys.length === 2 &&
+    typeof (value as Record<string, unknown>).fr === "string" &&
+    typeof (value as Record<string, unknown>).en === "string"
+  );
+}
+
+/**
+ * Recursively normalize literal em dashes (`\u2014`) in hydrated corpus objects
+ * without mutating immutable JSON artifacts on disk or touching IDs/URLs.
+ */
+function stripEmDashesDeep<T>(value: T): T {
+  if (typeof value === "string") {
+    return stripEmDashes(value, "fr") as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => stripEmDashesDeep(item)) as T;
+  }
+  if (value !== null && typeof value === "object") {
+    if (isBilingualRecord(value)) {
+      return stripEmDashesBilingual(value) as T;
+    }
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (PRESERVE_RAW_KEYS.has(k)) {
+        out[k] = v;
+      } else {
+        out[k] = stripEmDashesDeep(v);
+      }
+    }
+    return out as T;
+  }
+  return value;
+}
+
+function sanitizeClaimEvaluation(
+  evaluation: Claim["evaluation"] | null | undefined,
+): Claim["evaluation"] | null {
+  if (!evaluation) return null;
+  const cleaned = stripEmDashesDeep(evaluation);
+  const cross = cleaned.cross_model_scores;
+  return {
+    ...cleaned,
+    synthesis: {
+      fr: neutralizeAiModelNames(cleaned.synthesis.fr, "fr"),
+      en: neutralizeAiModelNames(cleaned.synthesis.en, "en"),
+    },
+    cross_model_scores: cross
+      ? {
+          ...cross,
+          reconciliation_notes: cross.reconciliation_notes
+            ? {
+                fr: neutralizeAiModelNames(cross.reconciliation_notes.fr, "fr"),
+                en: neutralizeAiModelNames(cross.reconciliation_notes.en, "en"),
+              }
+            : cross.reconciliation_notes,
+        }
+      : cross,
+  };
+}
+
+function sanitizeAuditReport(
+  report: AuditReport | null,
+): AuditReport | null {
+  if (!report) return null;
+  const cleaned = stripEmDashesDeep(report);
+  return {
+    ...cleaned,
+    notes: cleaned.notes
+      ? {
+          fr: scrubCrossModelBrand(cleaned.notes.fr, "fr"),
+          en: scrubCrossModelBrand(cleaned.notes.en, "en"),
+        }
+      : cleaned.notes,
+  };
+}
+
 const ProcessedClaimsEnvelopeSchema = z.union([
   z.array(ClaimSchema),
   z.object({ records: z.array(ClaimSchema) }),
@@ -244,10 +348,11 @@ function loadCorpusUncached(): CorpusData {
     "processed/claims.json",
     ProcessedClaimsEnvelopeSchema,
   );
-  const auditReport = readOptionalJsonFile(
+  const auditReportRaw = readOptionalJsonFile(
     "exports/latest/audit_report.json",
     AuditReportSchema,
   );
+  const auditReport = sanitizeAuditReport(auditReportRaw);
   const parliamentaryConsistencyFile = readOptionalJsonFile(
     "processed/parliamentary_consistency.json",
     ParliamentaryConsistencyFileSchema,
@@ -255,17 +360,19 @@ function loadCorpusUncached(): CorpusData {
 
   // Merge quiz items with verified candidate stances from candidate_stances_seed.json
   const quizItems: HydratedQuizItem[] = quizItemsFile.quiz_items.map((item) => {
-    const positions = stancesSeed.stances_by_quiz_item[item.id] ?? [];
+    const positions = stripEmDashesDeep(
+      stancesSeed.stances_by_quiz_item[item.id] ?? [],
+    );
     return {
       id: item.id,
       tier: item.tier,
       domain: item.domain,
-      statement: item.statement,
+      statement: stripEmDashesBilingual(item.statement),
       axis_weights: item.axis_weights,
       polarity: item.polarity,
       information_gain: null,
       candidate_positions: positions,
-      scientific_context: item.scientific_context,
+      scientific_context: stripEmDashesBilingual(item.scientific_context),
       linked_topic_brief_ids: item.linked_topic_brief_id
         ? [item.linked_topic_brief_id]
         : [],
@@ -277,7 +384,7 @@ function loadCorpusUncached(): CorpusData {
   });
 
   // Load evaluated claims if available, otherwise expose extracted Stage-1 claims honestly
-  // with evaluation=null ("Blinded audit in progress") — never inventing scores.
+  // with evaluation=null ("Blinded audit in progress"), never inventing scores.
   const evaluatedClaims: Claim[] = processedClaimsRaw
     ? Array.isArray(processedClaimsRaw)
       ? processedClaimsRaw
@@ -298,6 +405,7 @@ function loadCorpusUncached(): CorpusData {
   const claims: HydratedClaim[] = [];
 
   for (const evaluated of evaluatedClaims) {
+    const rawOutlet = seedOutletById.get(evaluated.id) ?? null;
     claims.push({
       id: evaluated.id,
       blindId: evaluated.blind_id,
@@ -305,18 +413,18 @@ function loadCorpusUncached(): CorpusData {
       domain: evaluated.domain,
       sourceType: evaluated.source_type,
       claimType: evaluated.claim_type,
-      verbatimQuoteFr: evaluated.verbatim_quote_fr,
-      verbatimQuoteEn: evaluated.verbatim_quote_en,
+      verbatimQuoteFr: stripEmDashes(evaluated.verbatim_quote_fr, "fr"),
+      verbatimQuoteEn: stripEmDashes(evaluated.verbatim_quote_en, "en"),
       sourceUrl: evaluated.source_url,
-      sourceOutlet: seedOutletById.get(evaluated.id) ?? null,
+      sourceOutlet: rawOutlet ? stripEmDashes(rawOutlet, "fr") : null,
       archiveUrl: evaluated.archive_url ?? null,
       youtubeVideoId: evaluated.youtube_video_id ?? null,
       youtubeTimestampSeconds: evaluated.youtube_timestamp_seconds ?? null,
       statementDate: evaluated.statement_date,
-      neutralProposition: evaluated.neutral_proposition,
-      evaluation: evaluated.evaluation ?? null,
-      citations: evaluated.citations,
-      revisions: evaluated.revisions,
+      neutralProposition: stripEmDashesBilingual(evaluated.neutral_proposition),
+      evaluation: sanitizeClaimEvaluation(evaluated.evaluation),
+      citations: stripEmDashesDeep(evaluated.citations),
+      revisions: stripEmDashesDeep(evaluated.revisions),
       auditStatus: evaluated.evaluation
         ? "evaluated"
         : "blind_audit_in_progress",
@@ -332,15 +440,15 @@ function loadCorpusUncached(): CorpusData {
       domain: seedClaim.domain,
       sourceType: seedClaim.source_type,
       claimType: seedClaim.claim_type,
-      verbatimQuoteFr: seedClaim.verbatim_quote_fr,
-      verbatimQuoteEn: seedClaim.verbatim_quote_en,
+      verbatimQuoteFr: stripEmDashes(seedClaim.verbatim_quote_fr, "fr"),
+      verbatimQuoteEn: stripEmDashes(seedClaim.verbatim_quote_en, "en"),
       sourceUrl: seedClaim.source_url,
-      sourceOutlet: seedClaim.source_outlet,
+      sourceOutlet: stripEmDashes(seedClaim.source_outlet, "fr"),
       archiveUrl: seedClaim.archive_url ?? null,
       youtubeVideoId: null,
       youtubeTimestampSeconds: null,
       statementDate: seedClaim.statement_date,
-      neutralProposition: seedClaim.neutral_proposition,
+      neutralProposition: stripEmDashesBilingual(seedClaim.neutral_proposition),
       evaluation: null,
       citations: [],
       revisions: [],
@@ -425,7 +533,8 @@ function loadCorpusUncached(): CorpusData {
 
       const maskedLetter = BLIND_LETTERS[idx % BLIND_LETTERS.length] ?? "A";
       const name = seed?.name ?? parl?.name ?? entry.candidate_id;
-      const party = seed?.party ?? parl?.party ?? "";
+      const party = stripEmDashes(seed?.party ?? parl?.party ?? "", "fr");
+      const rawParlConsistency = parlConsistencyById.get(entry.candidate_id) ?? null;
 
       return {
         id: entry.candidate_id,
@@ -435,16 +544,16 @@ function loadCorpusUncached(): CorpusData {
         partyShort: derivePartyShort(party),
         politicalFamily: seed?.political_family ?? "unclassified",
         status: entry.status,
-        currentRole: {
+        currentRole: stripEmDashesBilingual({
           fr: seed?.current_role_fr ?? party,
           en: seed?.current_role_en ?? party,
-        },
+        }),
         maskedLetter,
         portraitPlateUrl: `/portraits/plates/${entry.candidate_id}.webp`,
         blindSealUrl: `/portraits/seals/seal_${maskedLetter.toLowerCase()}.svg`,
         hasBakedPlate: portraitCredit !== null,
         portraitCredit,
-        polling: entry.polling,
+        polling: stripEmDashesDeep(entry.polling),
         coordinates: coords,
         hasCoordinates: coords !== null,
         ringColor: coords ? mineralSpectrum(coords.x) : "#6E6A62",
@@ -454,7 +563,9 @@ function loadCorpusUncached(): CorpusData {
         coreCodedStanceCount,
         coreItemsTotal,
         parliamentary: parl,
-        parliamentaryConsistency: parlConsistencyById.get(entry.candidate_id) ?? null,
+        parliamentaryConsistency: rawParlConsistency
+          ? stripEmDashesDeep(rawParlConsistency)
+          : null,
         veracity,
         extractedClaimsCount: candidateClaims.length,
         claims: candidateClaims,
@@ -483,10 +594,10 @@ function loadCorpusUncached(): CorpusData {
     activeCandidates,
     compassCandidates,
     archivedCandidates,
-    polls: pollsFile.records,
-    topicBriefs: topicBriefsFile.topic_briefs,
+    polls: stripEmDashesDeep(pollsFile.records),
+    topicBriefs: stripEmDashesDeep(topicBriefsFile.topic_briefs),
     quizItems,
-    calibrationClaims: calibrationFile.claims,
+    calibrationClaims: stripEmDashesDeep(calibrationFile.claims),
     claims,
     portraitCredits: portraitManifest?.credits ?? [],
     auditReport,

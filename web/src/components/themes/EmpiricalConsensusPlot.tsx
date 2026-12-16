@@ -365,7 +365,7 @@ export function EmpiricalConsensusPlot({
           {pickLocaleText(range.metric_label, locale)}
         </span>
         <span className="tabular text-[var(--ink-faint)]">
-          {lowFormatted} — {highFormatted} {unitText}
+          {lowFormatted} – {highFormatted} {unitText}
         </span>
       </div>
 
@@ -556,11 +556,14 @@ export function EmpiricalConsensusPlot({
             <polygon
               points={`${empiricalScaleData.xCentral},81 ${empiricalScaleData.xCentral + 6.5},88 ${empiricalScaleData.xCentral},95 ${empiricalScaleData.xCentral - 6.5},88`}
               fill="var(--ink)"
-              stroke="var(--paper)"
+              stroke="var(--surface-canvas)"
               strokeWidth={1.5}
             />
             <text
-              x={empiricalScaleData.xCentral}
+              x={Math.max(
+                PLOT_L + 72,
+                Math.min(PLOT_R - 72, empiricalScaleData.xCentral),
+              )}
               y={30}
               textAnchor="middle"
               fill="var(--ink-faint)"
@@ -571,7 +574,10 @@ export function EmpiricalConsensusPlot({
               {copy.centralLabel.toUpperCase()}
             </text>
             <text
-              x={empiricalScaleData.xCentral}
+              x={Math.max(
+                PLOT_L + 72,
+                Math.min(PLOT_R - 72, empiricalScaleData.xCentral),
+              )}
               y={49}
               textAnchor="middle"
               fill="var(--ink)"
@@ -700,7 +706,7 @@ export function EmpiricalConsensusPlot({
                     key={candidate.id}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${displayName} — ${stanceLabel}`}
+                    aria-label={`${displayName} · ${stanceLabel}`}
                     aria-pressed={lockedCandidateId === candidate.id}
                     className="candidate-pos"
                     style={{ opacity: isDimmed ? 0.42 : 1 }}
@@ -751,7 +757,7 @@ export function EmpiricalConsensusPlot({
                         cx={cx}
                         cy={cy}
                         r={PORTRAIT_R}
-                        fill="var(--paper)"
+                        fill="var(--surface-canvas)"
                       />
                       <image
                         href={imgHref}

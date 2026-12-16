@@ -159,7 +159,7 @@ export function CoverageSymmetryVisualizer({
     return d3
       .scaleLinear<string>()
       .domain([0, 1, Math.max(2, maxVal * 0.55), Math.max(3, maxVal)])
-      .range(["#F4F1EA", "#D7E6EE", "#5E93AE", "#025E8A"])
+      .range(["#F3F4F6", "#D7E6EE", "#5E93AE", "#025E8A"])
       .clamp(true);
   }, [matrix.maxCell]);
 
@@ -262,7 +262,7 @@ export function CoverageSymmetryVisualizer({
         >
           <span>{copy.symmetryLegendLow}</span>
           <div className="flex h-2.5 w-24 overflow-hidden border border-[var(--rule)]">
-            <span className="h-full flex-1 bg-[#F4F1EA]" />
+            <span className="h-full flex-1 bg-[#F3F4F6]" />
             <span className="h-full flex-1 bg-[#D7E6EE]" />
             <span className="h-full flex-1 bg-[#5E93AE]" />
             <span className="h-full flex-1 bg-[#025E8A]" />
@@ -279,6 +279,11 @@ export function CoverageSymmetryVisualizer({
 
       {/* D3 / SVG Coverage Heatmap Matrix */}
       <figure className="m-0 mt-5">
+        <p className="mb-1.5 mt-0 text-[0.73rem] italic text-[var(--ink-faint)] sm:hidden">
+          {locale === "fr"
+            ? "Faites glisser horizontalement pour explorer toute la matrice →"
+            : "Swipe horizontally to inspect the full matrix →"}
+        </p>
         <div className="overflow-x-auto pb-2">
           <svg
             viewBox={`0 0 ${svgW} ${svgH}`}
@@ -316,7 +321,7 @@ export function CoverageSymmetryVisualizer({
               x2={svgW}
               y1={padTop - 8}
               y2={padTop - 8}
-              stroke="rgba(22, 29, 36, 0.16)"
+              stroke="var(--rule-axis)"
               strokeWidth={1}
             />
 
@@ -345,7 +350,7 @@ export function CoverageSymmetryVisualizer({
                   {/* 8 domain heatmap cells */}
                   {row.cells.map((cell, colIdx) => {
                     const cx = labelColW + colIdx * cellW;
-                    const fill = cell.value === 0 ? "#F4F1EA" : colorScale(cell.value);
+                    const fill = cell.value === 0 ? "#F3F4F6" : colorScale(cell.value);
                     const isDark = cell.value >= Math.max(2, matrix.maxCell * 0.65);
                     const isHovered =
                       hovered?.candidateId === row.candidate.id &&
@@ -358,8 +363,8 @@ export function CoverageSymmetryVisualizer({
                         role="button"
                         aria-label={
                           locale === "fr"
-                            ? `${displayName} — ${tDomains(cell.domain)}\u202F: ${cell.value}`
-                            : `${displayName} — ${tDomains(cell.domain)}: ${cell.value}`
+                            ? `${displayName} · ${tDomains(cell.domain)}\u202F: ${cell.value}`
+                            : `${displayName} · ${tDomains(cell.domain)}: ${cell.value}`
                         }
                         className="cursor-pointer outline-none"
                         onMouseEnter={() =>
@@ -404,7 +409,7 @@ export function CoverageSymmetryVisualizer({
                               ? "#161D24"
                               : cell.value === 0
                                 ? "rgba(22, 29, 36, 0.08)"
-                                : "rgba(251, 249, 245, 0.75)"
+                                : "var(--surface-canvas)"
                           }
                           strokeWidth={isHovered ? 1.5 : 1}
                         />
@@ -417,7 +422,7 @@ export function CoverageSymmetryVisualizer({
                             cell.value === 0
                               ? "#9B968D"
                               : isDark
-                                ? "#FBF9F5"
+                                ? "#FEFDFC"
                                 : "#161D24"
                           }
                         >
@@ -446,7 +451,7 @@ export function CoverageSymmetryVisualizer({
               x2={svgW}
               y1={padTop + matrix.rows.length * cellH + 4}
               y2={padTop + matrix.rows.length * cellH + 4}
-              stroke="rgba(22, 29, 36, 0.16)"
+              stroke="var(--rule-axis)"
               strokeWidth={1}
             />
 

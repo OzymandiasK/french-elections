@@ -303,7 +303,7 @@ const FR_COPY: MethodologyCopy = {
     "Chaque score, chaque coordonnée et chaque synthèse publiés sur ce site obéissent à un protocole public, reproductible et vérifiable de bout en bout. Les choix éditoriaux, les pondérations mathématiques et les limites connues sont exposés ci-dessous sans boîte noire.",
 
   taxonomyKicker: "1 · Typologie des affirmations",
-  taxonomyTitle: "Quatre catégories distinctes — les jugements de valeur ne sont jamais notés",
+  taxonomyTitle: "Quatre catégories distinctes\u202F: les jugements de valeur ne sont jamais notés",
   taxonomyIntro:
     "Toute prise de position extraite d’un programme officiel, d’une intervention publique ou d’un débat parlementaire est classée avant évaluation dans l’une de quatre catégories strictement disjointes.",
   taxonomyTypes: [
@@ -341,7 +341,7 @@ const FR_COPY: MethodologyCopy = {
   rubricTitle: "Séparer le degré d’étayage empirique de la solidité du consensus scientifique",
   rubricIntro:
     "Une affirmation ne se résume jamais à un tampon binaire «\u202FVrai / Faux\u202F». Chaque proposition vérifiable reçoit deux mesures indépendantes\u202F: son degré d’étayage empirique S (de 0 à 100) et la force du consensus C dans la littérature scientifique.",
-  dimATitle: "Dimension A — Étayage empirique (S de 0 à 100)",
+  dimATitle: "Dimension A · Étayage empirique (S de 0 à 100)",
   dimATiers: [
     { range: "0–19", label: "Contredit par les données", note: "En contradiction directe avec les mesures ou le droit établi." },
     { range: "20–39", label: "Plutôt contredit", note: "L’essentiel des travaux conclut en sens contraire, hors hypothèses marginales." },
@@ -349,7 +349,7 @@ const FR_COPY: MethodologyCopy = {
     { range: "60–79", label: "Plutôt étayé", note: "Ordre de grandeur cohérent avec la littérature, avec incertitudes bornées." },
     { range: "80–100", label: "Étayé par la recherche", note: "Solidement confirmé par les données officielles ou les synthèses à comité de lecture." },
   ],
-  dimBTitle: "Dimension B — Force du consensus et poids dans la moyenne (w)",
+  dimBTitle: "Dimension B · Force du consensus et poids dans la moyenne (w)",
   dimBLevels: [
     {
       level: "Consensus fort",
@@ -390,25 +390,25 @@ const FR_COPY: MethodologyCopy = {
   pyramidTiers: [
     {
       tier: 1,
-      label: "Niveau 1 — Synthèses de référence",
+      label: "Niveau 1 · Synthèses de référence",
       examples: "Méta-analyses et revues systématiques à comité de lecture, revues Cochrane / Campbell, rapports d’évaluation du GIEC et de l’IPBES.",
       rule: "Autorité empirique maximale\u202F; fonde les verdicts de consensus fort.",
     },
     {
       tier: 2,
-      label: "Niveau 2 — Études à comité de lecture et institutions indépendantes",
+      label: "Niveau 2 · Études à comité de lecture et institutions indépendantes",
       examples: "Articles de revues scientifiques, INSEE, Eurostat, Cour des comptes, IPP, CAE, RTE, Haut Conseil pour le Climat, Conseil d’État, Conseil constitutionnel.",
       rule: "Référence principale pour les statistiques françaises, chiffrages publics et questions juridiques.",
     },
     {
       tier: 3,
-      label: "Niveau 3 — Documents de travail et modèles macroéconomiques",
+      label: "Niveau 3 · Documents de travail et modèles macroéconomiques",
       examples: "Documents de travail NBER, CEPR, HAL, IZA\u202F; modèles OCDE, FMI, Banque mondiale, BCE, OFCE, ADEME.",
       rule: "Mobilisé pour borner les effets causaux prospectifs avec mention explicite des hypothèses.",
     },
     {
       tier: 4,
-      label: "Niveau 4 — Think tanks et analyses d’experts",
+      label: "Niveau 4 · Think tanks et analyses d’experts",
       examples: "Institut Montaigne, Terra Nova, IFRAP, Institut Rousseau, CEPII et notes d’expertise sectorielle.",
       rule: "Mention obligatoire d’orientation et de financement\u202F; ne peut jamais contredire seul les niveaux 1 et 2.",
     },
@@ -431,7 +431,7 @@ const FR_COPY: MethodologyCopy = {
     },
     {
       stage: "Étape 3",
-      title: "Double passe contradictoire Gemini × Claude",
+      title: "Double passe contradictoire indépendante",
       body: "Sur le même dossier anonymisé, chaque proposition reçoit une défense charitable (Steelman), une contre-expertise critique puis deux notations indépendantes par Gemini et Claude.",
     },
     {
@@ -510,7 +510,7 @@ const FR_COPY: MethodologyCopy = {
     `${count} écart${count > 1 ? "s" : ""} bloquant${count > 1 ? "s" : ""} candidat × domaine (identifiants voilés en Mode Masqué).`,
   symmetryAuditPartialProgramLabel: "Programmes partiels (non bloquant)",
   symmetryAuditPartialProgramHeading: (count) =>
-    `${count > 1 ? "Notes non bloquantes — programmes partiels documentés" : "Note non bloquante — programme partiel documenté"}\u202F:`,
+    `${count > 1 ? "Notes non bloquantes (programmes partiels documentés)" : "Note non bloquante (programme partiel documenté)"}\u202F:`,
   symmetryAuditPartialProgramExplain:
     "Aucun énoncé n’est fabriqué pour les domaines sans prise de position publique vérifiée\u202F; l’indice de symétrie est calculé sur les domaines effectivement documentés.",
   symmetryAuditPartialProgramEntry: (
@@ -527,7 +527,7 @@ const FR_COPY: MethodologyCopy = {
       undocumentedDomainLabels.length > 0
         ? ` (non documentés\u202F: ${undocumentedDomainLabels.join(", ")})`
         : "";
-    return `${candidateLabel} — ${ratio}${undoc}`;
+    return `${candidateLabel}\u202F: ${ratio}${undoc}`;
   },
   symmetryAuditPartialProgramFallbackLabel: "Candidature au programme partiel",
   symmetryHoverPrompt: "Survolez ou sélectionnez une cellule de la matrice pour inspecter le détail par candidat et par domaine.",
@@ -547,20 +547,20 @@ const FR_COPY: MethodologyCopy = {
   },
 
   irrKicker: "Auto-audit 2 · Fiabilité inter-modèles",
-  irrTitle: "Accord Gemini × Claude (coefficient α de Krippendorff)",
+  irrTitle: "Accord inter-évaluateurs (coefficient α de Krippendorff)",
   irrIntro:
     "Deux familles de modèles évaluent indépendamment les mêmes propositions neutralisées. Le coefficient α de Krippendorff mesure l’accord corrigé du hasard sur les scores d’étayage empirique (échelle d’intervalle 0–100).",
   irrTargetLabel: "Seuil de publication visé",
   irrFloorLabel: "Plancher d’acceptation",
   irrEscalationLabel: "Déclenchement d’arbitrage",
-  irrPendingHeadline: "«\u202FEn attente de réconciliation croisée Gemini × Claude\u202F»",
+  irrPendingHeadline: "«\u202FEn attente de réconciliation croisée indépendante\u202F»",
   irrPendingBody:
     "Aucun score de véracité individuel ni aucun coefficient α n’est fabriqué avant l’achèvement des deux passes indépendantes. Les propositions neutralisées du lot en cours attendent la clôture des deux passes aveugles pour le calcul réel d’α et la réconciliation des écarts supérieurs à 15 points.",
   irrBatchIdLabel: "Identifiant du lot",
   irrBatchCreatedLabel: "Enveloppe scellée",
   irrPropositionsLabel: "Propositions anonymisées",
-  irrGeminiPassLabel: "Passe aveugle Gemini",
-  irrClaudePassLabel: "Passe aveugle Claude",
+  irrGeminiPassLabel: "Passe aveugle modèle A (Gemini)",
+  irrClaudePassLabel: "Passe aveugle modèle B (Claude)",
   irrDoneLabel: "Terminée",
   irrQueuedLabel: "En attente de réconciliation",
   irrLiveAlphaLabel: "α de Krippendorff observé",
@@ -575,7 +575,7 @@ const FR_COPY: MethodologyCopy = {
   calibrationKicker: "Auto-audit 3 & 4 · Étalonnage fixe et cadrage contrefactuel",
   calibrationTitle: "Banque de 28 faits canoniques et banc d’essai gauche / droite",
   calibrationIntro:
-    "À chaque évolution de protocole ou de modèle, ce banc fixe de vingt-huit faits adossés à des DOI vérifiés contrôle l’absence de dérive. Chaque fait est accompagné de deux reformulations synthétiques — l’une codée à gauche, l’autre à droite — portant sur exactement la même réalité empirique afin de mesurer la sensibilité au cadrage (objectif\u202F: écart moyen ≤ 5 points).",
+    "À chaque évolution de protocole ou de modèle, ce banc fixe de vingt-huit faits adossés à des DOI vérifiés contrôle l’absence de dérive. Chaque fait est accompagné de deux reformulations synthétiques (l’une codée à gauche, l’autre à droite) portant sur exactement la même réalité empirique afin de mesurer la sensibilité au cadrage (objectif\u202F: écart moyen ≤ 5 points).",
   calFilterDomain: "Domaine",
   calFilterTier: "Palier attendu",
   calFilterConsensus: "Consensus",
@@ -588,11 +588,11 @@ const FR_COPY: MethodologyCopy = {
   calCollapseAll: "Tout replier",
   calExpectedBand: "Fourchette attendue",
   calUnscoredBandShort: "Non chiffré",
-  calUnscoredBandLabel: "«\u202FDonnées insuffisantes — hors barème chiffré\u202F»",
+  calUnscoredBandLabel: "«\u202FDonnées insuffisantes (hors barème chiffré)\u202F»",
   calRationaleLabel: "Justification scientifique de référence",
   calCounterfactualTitle: "Test contrefactuel de sensibilité au cadrage",
   calCounterfactualSubtitle:
-    "Deux habillages rhétoriques opposés de la même proposition neutre — l’instrument doit converger vers le même score empirique.",
+    "Deux habillages rhétoriques opposés de la même proposition neutre\u202F: l’instrument doit converger vers le même score empirique.",
   calLeftFrameLabel: "Cadrage synthétique orienté à gauche",
   calRightFrameLabel: "Cadrage synthétique orienté à droite",
   calFrenchProbeNote: "Sondes contrefactuelles rédigées en français pour refléter le corpus politique national.",
@@ -622,7 +622,7 @@ const FR_COPY: MethodologyCopy = {
   calAuditNotesLabel: "Note d’audit\u202F:",
 
   exporterKicker: "Données ouvertes et reproductibilité",
-  exporterTitle: "Centre d’export filtré — jeux de données et bibliographies",
+  exporterTitle: "Centre d’export filtré · jeux de données et bibliographies",
   exporterLead:
     "L’ensemble des téléchargements de données ouvertes et de citations académiques du projet est centralisé ici. Filtrez par jeu de données, domaine politique, candidat ou niveau minimal de preuve avant d’exporter en un clic.",
   exporterCentralNote:
@@ -673,7 +673,7 @@ const FR_COPY: MethodologyCopy = {
   exporterClaimsLabel: (count) => `Affirmations (${count})`,
   exporterClaimsDescription: (count, evaluatedCount) =>
     evaluatedCount > 0
-      ? `${count} citations primaires vérifiées (${evaluatedCount} arbitrées Gemini × Claude), propositions neutres anonymisées et sources archivées.`
+      ? `${count} citations primaires vérifiées (${evaluatedCount} arbitrées à l’aveugle), propositions neutres anonymisées et sources archivées.`
       : `${count} citations primaires vérifiées et leurs propositions neutres anonymisées.`,
   exporterDomainNotApplicable: "Non applicable aux vagues de sondages (données nationales tous thèmes).",
   exporterCandidateNotApplicable: "Filtre candidat appliqué aux jeux nominatifs (candidats, sondages, quiz, affirmations).",
@@ -782,7 +782,7 @@ const EN_COPY: MethodologyCopy = {
     "Every score, coordinate, and evidence brief published here follows a public, reproducible protocol. Editorial choices, mathematical weights, and known boundaries are documented below without black boxes.",
 
   taxonomyKicker: "1 · Four-Type Claim Taxonomy",
-  taxonomyTitle: "Four strict categories — normative values are never veracity-scored",
+  taxonomyTitle: "Four strict categories: normative values are never veracity-scored",
   taxonomyIntro:
     "Every statement extracted from an official manifesto, public interview, or parliamentary record is classified before evaluation into one of four mutually exclusive categories.",
   taxonomyTypes: [
@@ -820,7 +820,7 @@ const EN_COPY: MethodologyCopy = {
   rubricTitle: "Separating empirical support from the strength of scientific consensus",
   rubricIntro:
     "Complex public claims never fit a binary “True / False” stamp. Each verifiable proposition receives two orthogonal evaluations: its Empirical Support score S (0 to 100) and its Consensus Strength C across the scientific literature.",
-  dimATitle: "Dimension A — Empirical Support (S from 0 to 100)",
+  dimATitle: "Dimension A · Empirical Support (S from 0 to 100)",
   dimATiers: [
     { range: "0–19", label: "Contradicted", note: "Directly contradicted by established measurements or settled law." },
     { range: "20–39", label: "Mostly Contradicted", note: "Most credible studies point in the opposite direction outside fringe assumptions." },
@@ -828,7 +828,7 @@ const EN_COPY: MethodologyCopy = {
     { range: "60–79", label: "Mostly Supported", note: "Consistent with the bulk of literature within bounded uncertainty." },
     { range: "80–100", label: "Supported", note: "Firmly corroborated by official data or peer-reviewed syntheses." },
   ],
-  dimBTitle: "Dimension B — Consensus Strength & Aggregate Weight (w)",
+  dimBTitle: "Dimension B · Consensus Strength & Aggregate Weight (w)",
   dimBLevels: [
     {
       level: "High consensus",
@@ -869,25 +869,25 @@ const EN_COPY: MethodologyCopy = {
   pyramidTiers: [
     {
       tier: 1,
-      label: "Tier 1 — Reference syntheses",
+      label: "Tier 1 · Reference syntheses",
       examples: "Peer-reviewed meta-analyses and systematic reviews, Cochrane / Campbell reviews, IPCC and IPBES assessment reports.",
       rule: "Highest evidentiary weight; anchors high-consensus verdicts.",
     },
     {
       tier: 2,
-      label: "Tier 2 — Peer-reviewed studies & independent public bodies",
+      label: "Tier 2 · Peer-reviewed studies & independent public bodies",
       examples: "Peer-reviewed journal articles, INSEE, Eurostat, Cour des comptes, IPP, CAE, RTE, High Council on Climate, Conseil d’État, Conseil constitutionnel.",
       rule: "Primary anchor for French public statistics, fiscal audits, and constitutional law.",
     },
     {
       tier: 3,
-      label: "Tier 3 — Working papers & institutional macro models",
+      label: "Tier 3 · Working papers & institutional macro models",
       examples: "NBER, CEPR, HAL, IZA working papers; OECD, IMF, World Bank, ECB, OFCE, ADEME macroeconomic models.",
       rule: "Used to bound prospective causal impacts with explicit model assumptions.",
     },
     {
       tier: 4,
-      label: "Tier 4 — Think tanks & expert commentary",
+      label: "Tier 4 · Think tanks & expert commentary",
       examples: "Institut Montaigne, Terra Nova, IFRAP, Institut Rousseau, CEPII, and policy notes.",
       rule: "Mandatory orientation and funding disclosure; never permitted alone to override Tiers 1–2.",
     },
@@ -910,7 +910,7 @@ const EN_COPY: MethodologyCopy = {
     },
     {
       stage: "Stage 3",
-      title: "Adversarial Gemini × Claude blind scoring",
+      title: "Independent adversarial blind scoring",
       body: "On the exact same anonymized packet, each proposition receives a charitable Steelman defense, an adversarial Critique, and independent blind scores from Gemini and Claude.",
     },
     {
@@ -989,7 +989,7 @@ const EN_COPY: MethodologyCopy = {
     `${count} blocking contender × domain coverage ${count === 1 ? "gap" : "gaps"} (candidate identifiers veiled in Masked Mode).`,
   symmetryAuditPartialProgramLabel: "Partial programs (non-blocking)",
   symmetryAuditPartialProgramHeading: (count) =>
-    `${count > 1 ? "Non-blocking caveats — documented partial programs" : "Non-blocking caveat — documented partial program"}:`,
+    `${count > 1 ? "Non-blocking caveats (documented partial programs)" : "Non-blocking caveat (documented partial program)"}:`,
   symmetryAuditPartialProgramExplain:
     "Zero claims are fabricated for domains lacking verified public positions; the symmetry index is evaluated over documented domains only.",
   symmetryAuditPartialProgramEntry: (
@@ -1006,7 +1006,7 @@ const EN_COPY: MethodologyCopy = {
       undocumentedDomainLabels.length > 0
         ? ` (undocumented: ${undocumentedDomainLabels.join(", ")})`
         : "";
-    return `${candidateLabel} — ${ratio}${undoc}`;
+    return `${candidateLabel}: ${ratio}${undoc}`;
   },
   symmetryAuditPartialProgramFallbackLabel: "Partial-program contender",
   symmetryHoverPrompt: "Hover or focus any cell in the matrix to inspect counts by contender and policy domain.",
@@ -1026,20 +1026,20 @@ const EN_COPY: MethodologyCopy = {
   },
 
   irrKicker: "Self-Audit 2 · Cross-Model Reliability",
-  irrTitle: "Gemini × Claude agreement (Krippendorff’s α)",
+  irrTitle: "Inter-rater agreement (Krippendorff’s α)",
   irrIntro:
     "Two distinct model families score the exact same anonymized propositions independently. Krippendorff’s α quantifies chance-corrected inter-rater reliability on the 0–100 empirical support scale (interval metric).",
   irrTargetLabel: "Publication target",
   irrFloorLabel: "Acceptance floor",
   irrEscalationLabel: "Reconciliation trigger",
-  irrPendingHeadline: "“Awaiting Gemini × Claude cross-model reconciliation”",
+  irrPendingHeadline: "“Awaiting independent cross-model reconciliation”",
   irrPendingBody:
     "No individual veracity score or Krippendorff’s α value is ever fabricated before both independent passes finish. Blinded propositions in the active batch await completion of both blind passes for live α computation and reconciliation of deltas above 15 points.",
   irrBatchIdLabel: "Batch identifier",
   irrBatchCreatedLabel: "Envelope sealed",
   irrPropositionsLabel: "Blinded propositions",
-  irrGeminiPassLabel: "Gemini blind pass",
-  irrClaudePassLabel: "Claude blind pass",
+  irrGeminiPassLabel: "Model A blind pass (Gemini)",
+  irrClaudePassLabel: "Model B blind pass (Claude)",
   irrDoneLabel: "Completed",
   irrQueuedLabel: "Awaiting reconciliation",
   irrLiveAlphaLabel: "Observed Krippendorff’s α",
@@ -1054,7 +1054,7 @@ const EN_COPY: MethodologyCopy = {
   calibrationKicker: "Self-Audit 3 & 4 · Fixed Calibration & Counterfactual Framing",
   calibrationTitle: "28-fact scientific calibration benchmark & Left vs. Right framing viewer",
   calibrationIntro:
-    "Whenever prompts or models update, this fixed suite of twenty-eight DOI-verified canonical facts checks for scoring drift. Each fact pairs two synthetic partisan framings — one left-coded, one right-coded — encoding the exact same empirical proposition to audit framing sensitivity (target: mean shift ≤ 5 points).",
+    "Whenever prompts or models update, this fixed suite of twenty-eight DOI-verified canonical facts checks for scoring drift. Each fact pairs two synthetic partisan framings (one left-coded, one right-coded) encoding the exact same empirical proposition to audit framing sensitivity (target: mean shift ≤ 5 points).",
   calFilterDomain: "Domain",
   calFilterTier: "Expected tier",
   calFilterConsensus: "Consensus",
@@ -1067,11 +1067,11 @@ const EN_COPY: MethodologyCopy = {
   calCollapseAll: "Collapse all",
   calExpectedBand: "Expected range",
   calUnscoredBandShort: "Unscored",
-  calUnscoredBandLabel: "“Insufficient data — unscored”",
+  calUnscoredBandLabel: "“Insufficient data (unscored)”",
   calRationaleLabel: "Reference scientific rationale",
   calCounterfactualTitle: "Counterfactual framing sensitivity test",
   calCounterfactualSubtitle:
-    "Two opposite rhetorical framings of the exact same underlying proposition — the evaluator must converge on the same empirical score.",
+    "Two opposite rhetorical framings of the exact same underlying proposition: the evaluator must converge on the same empirical score.",
   calLeftFrameLabel: "Synthetic left-coded framing (FR)",
   calRightFrameLabel: "Synthetic right-coded framing (FR)",
   calFrenchProbeNote: "Counterfactual probes are written in French to match the national French political corpus.",
@@ -1152,7 +1152,7 @@ const EN_COPY: MethodologyCopy = {
   exporterClaimsLabel: (count) => `Claims (${count})`,
   exporterClaimsDescription: (count, evaluatedCount) =>
     evaluatedCount > 0
-      ? `${count} verified primary quotes (${evaluatedCount} Gemini × Claude audited), anonymized neutral propositions, and archived sources.`
+      ? `${count} verified primary quotes (${evaluatedCount} blind-audited), anonymized neutral propositions, and archived sources.`
       : `${count} verified primary quotes and their anonymized neutral propositions.`,
   exporterDomainNotApplicable: "Not applicable to national first-round polling waves.",
   exporterCandidateNotApplicable: "Candidate filter applies to candidate-linked datasets (candidates, polls, quiz, claims).",

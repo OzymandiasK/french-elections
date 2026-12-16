@@ -85,7 +85,7 @@ export function CrossModelReliabilityPanel({
             y={26}
             width={512}
             height={8}
-            fill="#EDE9DF"
+            fill="#EAECEF"
           />
           {/* Floor-to-target band [0.67, 0.80] */}
           <rect
@@ -155,7 +155,7 @@ export function CrossModelReliabilityPanel({
                 cy={30}
                 r={5.5}
                 fill="#025E8A"
-                stroke="#FBF9F5"
+                stroke="var(--surface-canvas)"
                 strokeWidth={1.5}
               />
             </g>

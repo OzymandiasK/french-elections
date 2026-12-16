@@ -369,8 +369,8 @@ class PortraitCreditEntry:
 STYLE_PRESETS: dict[str, PortraitStylePreset] = {
     "enquete": PortraitStylePreset(
         name="enquete",
-        paper_hex="#FBF9F5",
-        vellum_hex="#F2EEE6",
+        paper_hex="#FEFDFC",
+        vellum_hex="#F8F9FA",
         ink_hex="#161D24",
         accent_hex="#025E8A",
         size_px=220,

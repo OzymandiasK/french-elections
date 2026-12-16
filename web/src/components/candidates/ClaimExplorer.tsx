@@ -692,7 +692,7 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                           locale,
                                         )}
                                       </time>
-                                      <span>—</span>
+                                      <span>·</span>
                                       <span>
                                         {pickLocaleText(rev.reason, locale)}
                                       </span>

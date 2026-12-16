@@ -59,8 +59,8 @@ export default async function MentionsLegalesPage({
 
   const mailtoSubject =
     resolvedLocale === "fr"
-      ? "France 2027 — Signalement d’erreur / Droit de réponse"
-      : "France 2027 — Error Report / Right of Reply";
+      ? "France 2027 · Signalement d’erreur / Droit de réponse"
+      : "France 2027 · Error Report / Right of Reply";
 
   return (
     <article>
