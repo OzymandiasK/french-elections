@@ -4,6 +4,31 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [0.7.0] — 2026-12-15
+
+### Delivered — Phase 3 Firestore Sharded Adapter, Standalone Container & GCP `europe-west9` IaC (Verified Locally; Live GCP Deferred)
+Built and locally verified the full production backend, CNIL Art. 9 zero-cookie/zero-PII hardening, standalone Docker containerization, and idempotent GCP `europe-west9` (Paris) deployment suite while keeping live GCP provisioning deferred until full project completion:
+
+- **Firestore Native 10-Shard Quiz Stats Adapter & Zero-PII Protection (`web/src/lib/`, `web/src/app/api/quiz/stats/route.ts`, `web/tests/`):**
+  - Implemented `QuizStatsStoreAdapter`, `InMemoryShardedQuizStatsStore`, `FirestoreShardedQuizStatsStore`, and lazy `getQuizStatsStore()` in `web/src/lib/quiz-stats-store.ts` backed by `@google-cloud/firestore` (ADC on Cloud Run, optional `FIRESTORE_PROJECT_ID`/`GOOGLE_CLOUD_PROJECT`/`FIRESTORE_DATABASE_ID`/`FIRESTORE_EMULATOR_HOST`, zero GCP credentials required for local dev or `next build`).
+  - Persists strictly anonymous aggregates across 10 shards (`stats/global_summary/shards/{0..9}` with flat `"${y}_${x}"` grid maps; `stats/question_histograms/shards/{0..9}` with dot-safe keys `m1|m05|z0|p05|p1|skip|priority2x|total` mapped cleanly back to `"-1" | "-0.5" | "0" | "0.5" | "1" | "skip"` on read) using atomic `WriteBatch` `set(..., { merge: true })` + `FieldValue.increment(±1)`, zero double-counting on `deepen_delta`, non-negative clamping, and a configurable `45s` server-side read cache (`QUIZ_STATS_CACHE_TTL_MS`, clamped `5000..60000`) with single-flight promise deduplication and generation-safe write invalidation.
+  - Added `web/src/lib/quiz-protection.ts` enforcing a `16 KiB` POST payload cap, an unkeyed per-instance aggregate burst token bucket (`QUIZ_STATS_BURST_LIMIT_PER_MIN`, default `600/min`, zero IP/cookie/User-Agent inspection), and opt-in invisible reCAPTCHA Enterprise verification (`RECAPTCHA_ENTERPRISE_ENABLED=false` by default).
+  - Added `14` deterministic offline unit & route tests in `web/tests/quiz-stats.test.ts` (`npm test` via `tsx --test`), passing `14/14` with `0` TS/ESLint errors.
+- **CNIL Zero-Cookie Hardening, Security Headers & Standalone Containerization (`web/`, `.gitignore`, `.dockerignore`):**
+  - Hardened `.gitignore` to ignore the entire `data/blind/` directory and `infra/config.env` (`D03` public-ready hygiene).
+  - Set `localeCookie: false` in `web/src/i18n/routing.ts` so `next-intl` never emits `Set-Cookie: NEXT_LOCALE` on `/fr` or `/en`.
+  - Updated `web/next.config.ts` with `output: "standalone"`, `serverExternalPackages: ["@google-cloud/firestore"]`, strict security/privacy HTTP headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy`), and long-lived public caching for `/portraits/:path*`.
+  - Added lightweight zero-cookie `GET /api/health` (`web/src/app/api/health/route.ts`, `Cache-Control: no-store`).
+  - Added multi-stage Node 22-alpine `web/Dockerfile` (repo-root build context, non-root `nextjs:nodejs` runtime on port `8080`, `npm ci --legacy-peer-deps` for npm 10/11 lockfile parity, copying `.next/standalone`, `.next/static`, synced `public/`, and `/app/data`) and root `.dockerignore` stripping `data/blind/`, `data/cache/`, `pipeline/`, `mockups/`, `docs/`, `infra/`, and `.env*`.
+- **GCP `europe-west9` (Paris) Idempotent IaC & Verification Suite (`infra/`):**
+  - Added `infra/config.env.example`, deny-all client `infra/firestore.rules`, `infra/cloudbuild.yaml`, idempotent provisioning/deploy/export scripts (`infra/01-bootstrap-gcp.sh`, `infra/02-deploy-cloud-run.sh`, `infra/03-publish-exports.sh`), automated E2E + CNIL zero-cookie/zero-PII verifier (`infra/04-verify-production.sh`), and comprehensive operator runbook (`infra/README.md`).
+  - Live GCP provisioning and Git push remain intentionally deferred until full project completion (local Docker + CNIL verification only for now).
+- **Local Phase 3 Verification Summary:**
+  - `cd web && npm test && npx tsc --noEmit && npm run lint && npm run build`: **14/14** offline unit & route tests passing, **0** TypeScript errors, **0** ESLint errors/warnings, and **91/91** static/SSG pages + Next.js standalone output compiled cleanly.
+  - Production Docker container (`web/Dockerfile`, non-root `nextjs` `uid=1001`, zero `data/blind`/`data/cache`/`infra` inside image): **43/43** `infra/04-verify-production.sh --smoke-write` checks passed, plus fresh-container `N=25` anonymity threshold & `deepen_delta` zero-double-count verification (`N=1` & `N=24` redacted, `N=25` unlocked with exact 20×20 grid shift and `"-0.5"`/`"0.5"` histograms) with **0** `Set-Cookie` headers across every request.
+
+---
+
 ## [0.6.0] — 2026-12-15
 
 ### Delivered — Phase 2 Bilingual Next.js *L’Enquête* Web Application (`web/`)

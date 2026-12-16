@@ -1,0 +1,36 @@
+# Git & OS metadata
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+*.log
+
+# Blind evaluation vaults/scores & ephemeral caches (NEVER enter container image)
+data/blind
+data/cache
+
+# Non-web directories not required for Next.js build or runtime
+pipeline
+mockups
+docs
+infra
+infra/config.env
+
+# Python / local environment artifacts
+.venv
+.pytest_cache
+.ruff_cache
+.mypy_cache
+**/__pycache__
+
+# Environment & secrets
+.env
+.env.*
+
+# Next.js local build/install artifacts (regenerated cleanly inside Docker stages)
+web/node_modules
+web/.next
+web/out
+web/public/portraits
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts

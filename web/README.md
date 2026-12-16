@@ -12,10 +12,11 @@ Bilingual French/English (`fr` default, `en`) Next.js App Router web application
   - Accent & mineral scales: `#025E8A` institutional press blue, `#C69214` ochre hairline highlight, desaturated left-to-right mineral spectrum (`#9A3434` → `#B5674A` → `#7B7263` → `#3D6A73` → `#1E4B7A`).
   - Typography via `next/font/google`: **Spectral** (display & editorial prose), **Libre Franklin** (utility/tabular data), **Barlow Condensed** (tracked uppercase rubriques) — zero banned default sans stacks (`Inter`, `Space Grotesk`, `Plus Jakarta Sans`, `Roboto`).
   - Motion curves: `--ease-ui`, `--ease-glide`, `--ease-sheet` (zero `transition: all`, zero `scale(0)`, full `prefers-reduced-motion` compliance).
-- **Internationalization (`next-intl`):** Locale-prefixed routing (`/fr/...`, `/en/...`) backed by `messages/fr.json` (strict *Imprimerie nationale* micro-typography: `\u202F` before `: ; ! ? %`, `«\u202F…\u202F»`, accented capitals `É È À Ç Œ`) and `messages/en.json`.
+- **Internationalization (`next-intl`):** Locale-prefixed routing (`/fr/...`, `/en/...`) with `localeCookie: false` (`src/i18n/routing.ts`, enforcing zero `NEXT_LOCALE` cookies) backed by `messages/fr.json` (strict *Imprimerie nationale* micro-typography: `\u202F` before `: ; ! ? %`, `«\u202F…\u202F»`, accented capitals `É È À Ç Œ`) and `messages/en.json`.
+- **Production Runtime & Security Headers (`next.config.ts`):** Configured with `output: "standalone"` and `serverExternalPackages: ["@google-cloud/firestore"]`, enforcing `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and `Permissions-Policy` across all routes plus long-lived public caching on `/portraits/:path*`.
 - **Visualization:** `d3` v7 + React SVG with deterministic tethered collision resolution (`resolveCollisions`) and `√poll%` area scaling.
 - **Validation & Parity:** Strict Zod schemas (`src/lib/schemas.ts`) mirroring `../pipeline/src/french_elections/schemas.py`, paired with exact TypeScript ports of `compass_math.py` and `veracity.py` (`src/lib/math.ts`).
-- **Privacy (CNIL / GDPR Art. 9):** Zero cookies, zero tracking scripts, zero accounts, zero persistent `localStorage` identifiers. `ModeMasqueContext` keeps blind-audit state strictly in ephemeral React state across client navigation.
+- **Privacy (CNIL / GDPR Art. 9):** Zero cookies, zero tracking scripts, zero accounts, zero IP logging, zero persistent `localStorage` identifiers. `ModeMasqueContext` keeps blind-audit state strictly in ephemeral React state across client navigation.
 
 ---
 
@@ -30,22 +31,51 @@ npm run sync-portraits
 # Local development server (runs predev portrait sync automatically)
 npm run dev
 
+# Offline unit & route tests (14 tests covering 10-shard Firestore mocks & CNIL gates)
+npm test
+
 # Strict TypeScript verification
 npx tsc --noEmit
 
 # ESLint check
 npm run lint
 
-# Production build (runs prebuild portrait sync + SSG across /fr and /en)
+# Production standalone build (runs prebuild portrait sync + 91 SSG pages + API routes)
 npm run build
 
 # Serve production build locally
 npm run start -- -p 3101
 ```
 
+### Production Standalone Docker Build (from Repository Root)
+
+Build from the repository root so `web/scripts/sync-portraits.mjs` and `web/src/lib/data.ts` resolve `../data/` deterministically while `.dockerignore` strips `data/blind/` and `data/cache/`:
+
+```bash
+docker build -f web/Dockerfile -t french-elections-web:local .
+docker run --rm -d --name fe-local -p 8089:8080 -e QUIZ_STATS_BACKEND=memory french-elections-web:local
+infra/04-verify-production.sh http://127.0.0.1:8089 --smoke-write
+docker stop fe-local
+```
+
+### Runtime Environment Variables (Firestore Adapter & Protection)
+
+Zero GCP credentials are needed during `npm run dev`, `npm test`, or `npm run build`. In production on Cloud Run (`europe-west9`), the following optional environment variables configure `/api/quiz/stats` and `/api/health`:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `QUIZ_STATS_BACKEND` | auto (`firestore` if `FIRESTORE_PROJECT_ID` or `K_SERVICE` is set, else `memory`) | Explicitly force `memory` or `firestore` 10-shard store |
+| `FIRESTORE_PROJECT_ID` / `GOOGLE_CLOUD_PROJECT` | ADC project | Target GCP project ID for Firestore Native |
+| `FIRESTORE_DATABASE_ID` | `(default)` | Firestore Native database ID |
+| `FIRESTORE_EMULATOR_HOST` | unset | Point Firestore client at a local emulator for integration testing |
+| `QUIZ_STATS_CACHE_TTL_MS` | `45000` (clamped `5000..60000`) | Server-side shard-merge read cache TTL (ms) with single-flight dedupe |
+| `QUIZ_STATS_BURST_LIMIT_PER_MIN` | `600` | Unkeyed per-instance aggregate POST burst cap (zero IP/cookie keying) |
+| `GCP_REGION` | `local` | Region string reported by `GET /api/health` (`europe-west9` on Cloud Run) |
+| `RECAPTCHA_ENTERPRISE_ENABLED` | `false` | Optional opt-in invisible reCAPTCHA Enterprise gate (requires `RECAPTCHA_PROJECT_ID` + `RECAPTCHA_SITE_KEY`; disabled by default for zero third-party cookies) |
+
 ---
 
-## 3. Routes (`/fr` & `/en` — 91 SSG Pages + 1 API Route)
+## 3. Routes (`/fr` & `/en` — 91 SSG Pages + 2 API Routes)
 
 | Route | Purpose | Data Hydrated (Validated via Zod) |
 |---|---|---|
@@ -56,7 +86,8 @@ npm run start -- -p 3101
 | `/[locale]/comparer` | 2–3 Candidate Side-by-Side Comparator with URL sync (`?c=...`), live Weighted L1 Agreement, `MiniCompassPlot` & divergences-only Core-15 matrix | `compassCandidates` + Core-15 propositions |
 | `/[locale]/quiz` | Candidate-Blind Adaptive `15 + 25` Quiz, 5-widget Results Dashboard (D3 compass + CNIL `N >= 25` density overlay, ranked matches, histograms, `1200×630` Canvas PNG Share Card, opt-in scientific accordion) | `quiz_items_seed.json` (40 items) + `candidate_stances_seed.json` + `topic_briefs_seed.json` |
 | `/[locale]/methode` | Editorial Methodology, Self-Audit Suite (Coverage Symmetry heatmap, Krippendorff’s $\alpha$ panel, 28-Fact Calibration & Counterfactual Framing Explorer), Centralized 6-Dataset JSON/CSV/BibTeX/APA Exporter & Registries | `benchmark_claims.json`, `polls.json`, `initial_claims_seed.json`, `portraits/manifest.json` |
-| `/api/quiz/stats` | Zero-cookie CNIL-compliant `GET`/`POST` anonymous quiz aggregate endpoint (`.strict()` Zod, `N >= 25` redaction, atomic `deepen_delta`, 10-shard in-memory adapter with Phase 3 Firestore hook) | Ephemeral sharded counters (no cookies, IPs, or PII) |
+| `/api/quiz/stats` | Zero-cookie CNIL-compliant `GET`/`POST` anonymous quiz aggregate endpoint (`runtime = "nodejs"`, `.strict()` Zod, `N >= 25` redaction, atomic `deepen_delta`, 10-shard `memory` / `firestore` adapter, 16 KiB + aggregate burst protection) | Sharded counters (`stats/global_summary/shards/{0..9}`, `stats/question_histograms/shards/{0..9}`; zero cookies, IPs, or PII) |
+| `/api/health` | Lightweight zero-cookie `GET` liveness/readiness probe (`dynamic = "force-dynamic"`, `Cache-Control: no-store`) returning `{ status, service, region, quizStatsBackend, timestamp }` | Zero upstream I/O; safe for scale-to-zero Cloud Run probes |
 
 ---
 
@@ -68,6 +99,8 @@ npm run start -- -p 3101
 | `src/lib/math.ts` | Client & Server | Exact TypeScript port of `compass_math.py`, `veracity.py`, `resolveCollisions`, `computePollingRadius`, and `mineralSpectrum`. |
 | `src/lib/typography.ts` | Client & Server | *Imprimerie nationale* formatting (`formatNumber`, `formatPercent`, `formatCoord`, `formatQuote`, `formatEditorialDate`, `pickLocaleText`). |
 | `src/lib/data.ts` | Server only | Memoized (`React.cache`) build-time loader reading real validated JSON directly from `../data/`. Honestly surfaces `"Évaluation à l’aveugle en cours"` / `"Blinded audit in progress"` for un-relinked claims rather than fabricating verdicts. |
+| `src/lib/quiz-stats-store.ts` | Server only | Pluggable 10-shard anonymous quiz stats adapter (`InMemoryShardedQuizStatsStore` & `FirestoreShardedQuizStatsStore`) using atomic `WriteBatch` `FieldValue.increment(±1)`, dot-safe Likert keys (`m1|m05|z0|p05|p1|skip`), `deepen_delta` non-double-counting, and `45s` single-flight read caching. |
+| `src/lib/quiz-protection.ts` | Server only | Zero-PII abuse protection for `/api/quiz/stats`: `16 KiB` payload cap, unkeyed global aggregate burst token bucket (`600/min` default), and opt-in invisible reCAPTCHA Enterprise verifier (`false` by default). |
 
 ---
 

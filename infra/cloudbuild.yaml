@@ -1,0 +1,35 @@
+# =============================================================================
+# France 2027 — Bas les masques (`french-elections-web`)
+# Google Cloud Build Specification (`europe-west9` Paris Artifact Registry)
+#
+# Invoked from the repository root by `infra/02-deploy-cloud-run.sh`:
+#   gcloud builds submit --region=europe-west9 --config=infra/cloudbuild.yaml \
+#     --substitutions=_AR_REPO=french-elections,_IMAGE_TAG=<tag> .
+# =============================================================================
+
+substitutions:
+  _REGION: europe-west9
+  _AR_REPO: french-elections
+  _IMAGE_TAG: latest
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    id: build-web-image
+    env:
+      - DOCKER_BUILDKIT=1
+    args:
+      - build
+      - -f
+      - web/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/web:${_IMAGE_TAG}
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/web:latest
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/web:${_IMAGE_TAG}
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/web:latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY
