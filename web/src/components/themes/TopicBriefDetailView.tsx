@@ -20,6 +20,7 @@ import {
   formatShortCitationLabel,
   getConsensusColor,
   getTierColor,
+  resolveDarkRingColor,
   useThemesCopy,
 } from "./copy";
 import { EmpiricalConsensusPlot } from "./EmpiricalConsensusPlot";
@@ -377,6 +378,10 @@ export function TopicBriefDetailView({
                         portraitPlateUrl={cand.portraitPlateUrl}
                         blindSealUrl={cand.blindSealUrl}
                         ringColor={cand.ringColor}
+                        ringColorDark={resolveDarkRingColor(
+                          cand.ringColor,
+                          cand.ringColorDark,
+                        )}
                         size={38}
                         dashedRing={cand.status !== "active"}
                       />
@@ -607,7 +612,7 @@ export function TopicBriefDetailView({
                             className={`tabular inline-flex items-baseline gap-1 pb-[1px] transition-colors duration-150 ${
                               isActiveCit
                                 ? "border-b-[1.5px] border-[var(--ochre)] font-medium text-[var(--ink)]"
-                                : "border-b border-[rgba(2,94,138,0.34)] text-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-hover)]"
+                                : "border-b border-[var(--link-underline)] text-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-hover)]"
                             }`}
                           >
                             <span className="text-[0.72rem] text-[var(--ink-faint)]">
@@ -757,7 +762,7 @@ export function TopicBriefDetailView({
                 data-highlighted={isHighlighted ? "true" : "false"}
                 className={`scroll-mt-24 grid grid-cols-1 gap-3 py-4 transition-colors duration-200 md:grid-cols-[44px_minmax(0,1fr)_210px] md:gap-6 ${
                   isHighlighted
-                    ? "border-l-[3px] border-l-[var(--ochre)] bg-[var(--paper-recessed)]/75 pl-4 pr-3"
+                    ? "border-l-[3px] border-l-[var(--ochre)] bg-[var(--paper-recessed)] pl-4 pr-3"
                     : ""
                 }`}
               >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { scaleLinear } from "d3";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -9,11 +9,13 @@ import type { HydratedQuizItem } from "@/lib/data";
 import type { CandidateStance, LikertValue, TopicBriefSeed } from "@/lib/schemas";
 import { formatLocalizedUnit, formatPercent, pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import {
   formatEmpiricalValue,
   getConsensusColor,
   getEmpiricalDecimals,
+  resolveDarkRingColor,
   stanceToKey,
   useThemesCopy,
 } from "./copy";
@@ -66,6 +68,7 @@ export function EmpiricalConsensusPlot({
   const copy = useThemesCopy();
   const tMask = useTranslations("mask");
   const { masked, toggleMasked, unmaskVersion } = useModeMasque();
+  const { isDark } = useTheme();
 
   const coreItemsWithStances = useMemo(
     () =>
@@ -403,7 +406,7 @@ export function EmpiricalConsensusPlot({
               )}
               height={EMPIRICAL_BAND_H}
               fill={consensusColor}
-              fillOpacity={0.14}
+              fillOpacity={isDark ? 0.22 : 0.14}
             />
             {/* Crisp top band edge */}
             <line
@@ -450,7 +453,7 @@ export function EmpiricalConsensusPlot({
                     x={empiricalScaleData.xZero}
                     y={EMPIRICAL_BAND_TOP - 14}
                     textAnchor="middle"
-                    fill="var(--ink-faint)"
+                    fill="var(--chart-tick-ink)"
                     fontSize={10.5}
                     fontStyle="italic"
                     fontFamily="var(--font-serif)"
@@ -488,7 +491,7 @@ export function EmpiricalConsensusPlot({
                     x={tx}
                     y={EMPIRICAL_AXIS_Y + 21}
                     textAnchor="middle"
-                    fill="var(--ink-faint)"
+                    fill="var(--chart-tick-ink)"
                     fontSize={11}
                     className="tabular"
                   >
@@ -658,7 +661,7 @@ export function EmpiricalConsensusPlot({
                       fill={
                         stop === -1 || stop === 0 || stop === 1
                           ? "var(--ink)"
-                          : "var(--ink-faint)"
+                          : "var(--chart-tick-ink)"
                       }
                       fontSize={
                         stop === -1 || stop === 0 || stop === 1 ? 12 : 10.5
@@ -695,9 +698,21 @@ export function EmpiricalConsensusPlot({
                 const imgHref = masked
                   ? candidate.blindSealUrl
                   : candidate.portraitPlateUrl;
+                const ringDark = resolveDarkRingColor(
+                  candidate.ringColor,
+                  candidate.ringColorDark,
+                );
                 const ringStroke = masked
                   ? "var(--masked-ring)"
-                  : candidate.ringColor;
+                  : isDark
+                    ? ringDark
+                    : candidate.ringColor;
+                const ringStyle = masked
+                  ? undefined
+                  : ({
+                      "--ring-light": candidate.ringColor,
+                      "--ring-dark": ringDark,
+                    } as CSSProperties);
                 const stanceLabel =
                   copy.stanceFullLabels[stanceToKey(stance)] ?? "";
 
@@ -767,6 +782,7 @@ export function EmpiricalConsensusPlot({
                         height={(PORTRAIT_R - 1) * 2}
                         clipPath={`url(#${clipId})`}
                         preserveAspectRatio="xMidYMid slice"
+                        className={masked ? "portrait-seal" : "portrait-plate"}
                       />
                       <circle
                         cx={cx}
@@ -775,6 +791,8 @@ export function EmpiricalConsensusPlot({
                         fill="none"
                         stroke={ringStroke}
                         strokeWidth={isInspected ? 2.6 : 2}
+                        className={masked ? undefined : "svg-ring-stroke"}
+                        style={ringStyle}
                       />
                     </g>
                   </g>
@@ -808,6 +826,10 @@ export function EmpiricalConsensusPlot({
                     portraitPlateUrl={inspectedNode.candidate.portraitPlateUrl}
                     blindSealUrl={inspectedNode.candidate.blindSealUrl}
                     ringColor={inspectedNode.candidate.ringColor}
+                    ringColorDark={resolveDarkRingColor(
+                      inspectedNode.candidate.ringColor,
+                      inspectedNode.candidate.ringColorDark,
+                    )}
                     size={42}
                     dashedRing={inspectedNode.candidate.status !== "active"}
                   />

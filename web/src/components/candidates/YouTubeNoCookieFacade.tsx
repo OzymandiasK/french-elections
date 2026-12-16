@@ -57,7 +57,7 @@ export function YouTubeNoCookieFacade({
       </div>
 
       {!loaded ? (
-        <div className="mt-2.5 flex flex-col items-start justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/65 px-4 py-3.5 sm:flex-row sm:items-center">
+        <div className="mt-2.5 flex flex-col items-start justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-4 py-3.5 sm:flex-row sm:items-center">
           <p className="m-0 max-w-[54ch] text-[0.8rem] leading-[1.45] text-[var(--ink-muted)]">
             {copy.ytPrivacyNote}
           </p>
@@ -70,7 +70,7 @@ export function YouTubeNoCookieFacade({
           </button>
         </div>
       ) : (
-        <div className="mt-2.5 aspect-video w-full max-w-[640px] border border-[var(--rule-axis)] bg-[var(--ink)]">
+        <div className="mt-2.5 aspect-video w-full max-w-[640px] border border-[var(--rule-axis)] bg-[var(--paper-recessed)]">
           <iframe
             src={iframeSrc}
             title={title}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { contours as d3Contours, geoPath, geoTransform } from "d3";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
@@ -19,6 +19,7 @@ import {
 } from "@/lib/math";
 import { formatCoord, formatNumber, formatPercent } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { getQuizCopy } from "./copy";
 import type { QuizStatsSnapshot, SharedQuizPlacement } from "./types";
 
@@ -114,6 +115,7 @@ export function QuizResultsCompass({
   const tAxes = useTranslations("axes");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
+  const { theme, isDark } = useTheme();
 
   const [showDensity, setShowDensity] = useState(true);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -136,7 +138,9 @@ export function QuizResultsCompass({
         x,
         y,
         r,
-        ringColor: mineralSpectrum(x),
+        ringColor: mineralSpectrum(x, "light"),
+        ringColorDark: mineralSpectrum(x, "dark"),
+        activeRingColor: mineralSpectrum(x, theme),
         anchorX: mapX(x),
         anchorY: mapY(y),
       };
@@ -168,7 +172,7 @@ export function QuizResultsCompass({
         displaced: layout?.displaced ?? false,
       };
     });
-  }, [candidates]);
+  }, [candidates, theme]);
 
   // D3 topographic density contour paths (computed strictly when CNIL N >= 25 threshold is met)
   const contourPaths = useMemo(() => {
@@ -434,7 +438,7 @@ export function QuizResultsCompass({
                 x={mapX(tick)}
                 y={centerY + 14}
                 textAnchor="middle"
-                className="tabular fill-[rgba(22,29,36,0.42)] text-[10px]"
+                className="tabular fill-[var(--chart-tick-ink)] text-[10px]"
               >
                 {formatCoord(tick, locale, 1)}
               </text>
@@ -445,13 +449,18 @@ export function QuizResultsCompass({
           {contourPaths.length > 0 && (
             <g aria-hidden="true">
               {contourPaths.map(({ d, levelIndex, totalLevels }) => {
-                const alpha = 0.055 + (levelIndex / Math.max(1, totalLevels)) * 0.095;
+                const ratio = levelIndex / Math.max(1, totalLevels);
+                const alpha = isDark
+                  ? 0.075 + ratio * 0.115
+                  : 0.055 + ratio * 0.095;
                 return (
                   <path
                     key={`contour-${levelIndex}`}
                     d={d}
-                    fill={`rgba(2, 94, 138, ${alpha.toFixed(3)})`}
-                    stroke="rgba(2, 94, 138, 0.24)"
+                    fill="var(--accent)"
+                    fillOpacity={Number(alpha.toFixed(3))}
+                    stroke="var(--accent)"
+                    strokeOpacity={isDark ? 0.34 : 0.24}
                     strokeWidth={0.8}
                   />
                 );
@@ -565,30 +574,39 @@ export function QuizResultsCompass({
           </g>
 
           {/* Exact-coordinate anchor tethers for displaced portraits */}
-          {plotted.map(({ cand, anchorX, anchorY, px, py, displaced, ringColor }) =>
-            displaced ? (
-              <g key={`qtether-${cand.id}`} aria-hidden="true">
-                <line
-                  x1={anchorX}
-                  y1={anchorY}
-                  x2={px}
-                  y2={py}
-                  stroke="rgba(22, 29, 36, 0.24)"
-                  strokeWidth={1}
-                  strokeDasharray="2 2.5"
-                />
-                <circle
-                  cx={anchorX}
-                  cy={anchorY}
-                  r={2.5}
-                  fill={masked ? "var(--masked-ring)" : ringColor}
-                />
-              </g>
-            ) : null,
+          {plotted.map(
+            ({
+              cand,
+              anchorX,
+              anchorY,
+              px,
+              py,
+              displaced,
+              activeRingColor,
+            }) =>
+              displaced ? (
+                <g key={`qtether-${cand.id}`} aria-hidden="true">
+                  <line
+                    x1={anchorX}
+                    y1={anchorY}
+                    x2={px}
+                    y2={py}
+                    stroke="var(--rule-axis)"
+                    strokeWidth={1}
+                    strokeDasharray="2 2.5"
+                  />
+                  <circle
+                    cx={anchorX}
+                    cy={anchorY}
+                    r={2.5}
+                    fill={masked ? "var(--masked-ring)" : activeRingColor}
+                  />
+                </g>
+              ) : null,
           )}
 
           {/* Active Contender Portrait Nodes */}
-          {plotted.map(({ cand, px, py, r, ringColor }) => {
+          {plotted.map(({ cand, px, py, r, ringColor, ringColorDark, activeRingColor }) => {
             const isHovered = hoveredId === cand.id;
             const isSelected = selectedCandidateId === cand.id;
             const isPartial = isPartialStanceCoverage(
@@ -653,9 +671,20 @@ export function QuizResultsCompass({
                         ? "var(--accent)"
                         : masked
                           ? "var(--masked-ring)"
-                          : ringColor
+                          : activeRingColor
                     }
                     strokeWidth={isSelected || isHovered ? 2.6 : 1.9}
+                    className={
+                      !isSelected && !masked ? "svg-ring-stroke" : undefined
+                    }
+                    style={
+                      !isSelected && !masked
+                        ? ({
+                            "--ring-light": ringColor,
+                            "--ring-dark": ringColorDark,
+                          } as CSSProperties)
+                        : undefined
+                    }
                   />
                   <image
                     href={imgSrc}
@@ -665,6 +694,7 @@ export function QuizResultsCompass({
                     height={(r - 1.5) * 2}
                     preserveAspectRatio="xMidYMid slice"
                     clipPath={`url(#quiz-clip-${cand.maskedLetter})`}
+                    className={masked ? "portrait-seal" : "portrait-plate"}
                   />
                 </g>
               </g>
@@ -681,7 +711,7 @@ export function QuizResultsCompass({
             >
               <polygon
                 points="0,-9 9,0 0,9 -9,0"
-                fill="rgba(198, 146, 20, 0.22)"
+                fill="var(--ochre-tint)"
                 stroke="var(--ochre)"
                 strokeWidth={1.6}
               />
@@ -718,7 +748,8 @@ export function QuizResultsCompass({
               y1={centerY}
               x2={userPxX}
               y2={userPxY}
-              stroke="rgba(2, 94, 138, 0.3)"
+              stroke="var(--accent)"
+              strokeOpacity={isDark ? 0.42 : 0.3}
               strokeWidth={1}
               strokeDasharray="3 3"
             />
@@ -727,7 +758,8 @@ export function QuizResultsCompass({
               y1={userPxY}
               x2={userPxX}
               y2={userPxY}
-              stroke="rgba(2, 94, 138, 0.3)"
+              stroke="var(--accent)"
+              strokeOpacity={isDark ? 0.42 : 0.3}
               strokeWidth={1}
               strokeDasharray="3 3"
             />
@@ -744,7 +776,7 @@ export function QuizResultsCompass({
               cx={0}
               cy={0}
               r={16}
-              fill="rgba(198, 146, 20, 0.16)"
+              fill="var(--ochre-tint)"
               stroke="var(--ochre)"
               strokeWidth={1.5}
             />

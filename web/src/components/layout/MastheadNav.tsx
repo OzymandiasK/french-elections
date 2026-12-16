@@ -3,12 +3,19 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useModeMasque } from "./ModeMasqueContext";
+import { useTheme } from "./ThemeContext";
 
 export function MastheadNav() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
   const { masked, toggleMasked } = useModeMasque();
+  const { isDark, mounted, toggleTheme } = useTheme();
+  const themeLabel = mounted
+    ? isDark
+      ? t("themeToLight")
+      : t("themeToDark")
+    : t("themeToggleAria");
 
   const items = [
     { href: "/", label: t("compass"), match: (p: string) => p === "/" },
@@ -82,6 +89,46 @@ export function MastheadNav() {
             className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.74rem] sm:text-[0.78rem] text-[var(--accent)] border-b border-[var(--ochre)] pb-[1px] transition-colors duration-150 hover:text-[var(--accent-hover)]"
           >
             <span>{masked ? t("unmaskShort") : t("maskShort")}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle-btn"
+            data-testid="theme-toggle"
+            aria-label={themeLabel}
+            title={themeLabel}
+            aria-pressed={mounted ? isDark : undefined}
+          >
+            <svg
+              className="theme-icon-sun"
+              width={16}
+              height={16}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+            </svg>
+            <svg
+              className="theme-icon-moon"
+              width={16}
+              height={16}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.2 14.3A8.2 8.2 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" />
+            </svg>
           </button>
 
           <div

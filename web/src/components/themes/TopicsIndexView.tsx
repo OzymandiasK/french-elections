@@ -128,14 +128,21 @@ export function TopicsIndexView({
               data-filtered={domainFilter !== "all"}
               className="lens-phrase cursor-pointer appearance-none bg-transparent pr-4 outline-none"
             >
-              <option value="all">
+              <option
+                value="all"
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {tDomains("all")} ({briefs.length})
               </option>
               {CORE_DOMAINS.map((domain) => {
                 const count = domainCounts[domain] ?? 0;
                 if (count === 0) return null;
                 return (
-                  <option key={domain} value={domain}>
+                  <option
+                    key={domain}
+                    value={domain}
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
                     {tDomains(domain)} ({count})
                   </option>
                 );

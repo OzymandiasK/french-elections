@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import * as d3 from "d3";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
@@ -9,6 +9,7 @@ import type { HydratedCandidate } from "@/lib/data";
 import { resolveCollisions } from "@/lib/math";
 import { formatNumber } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { getCandidateCopy } from "./copy";
 
 interface MiniCompassPlotProps {
@@ -33,6 +34,7 @@ export function MiniCompassPlot({
   const tAxes = useTranslations("axes");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
+  const { isDark } = useTheme();
   const copy = getCandidateCopy(locale);
 
   const selectedIdSet = useMemo(
@@ -220,7 +222,7 @@ export function MiniCompassPlot({
           x={PAD.left}
           y={plot.cy - 8}
           textAnchor="start"
-          className="fill-[var(--ink-faint)] font-serif text-[10px] italic"
+          className="fill-[var(--chart-tick-ink)] font-serif text-[10px] italic"
         >
           ← {copy.axisXLeft}
         </text>
@@ -228,7 +230,7 @@ export function MiniCompassPlot({
           x={WIDTH - PAD.right}
           y={plot.cy - 8}
           textAnchor="end"
-          className="fill-[var(--ink-faint)] font-serif text-[10px] italic"
+          className="fill-[var(--chart-tick-ink)] font-serif text-[10px] italic"
         >
           {copy.axisXRight} →
         </text>
@@ -243,8 +245,8 @@ export function MiniCompassPlot({
               cx={bx}
               cy={by}
               r={3.8}
-              fill="var(--ink-faint)"
-              opacity={0.24}
+              fill="var(--chart-tick-ink)"
+              opacity={isDark ? 0.34 : 0.24}
             />
           );
         })}
@@ -291,7 +293,17 @@ export function MiniCompassPlot({
             cand.stanceItemsTotal,
           );
           const imgHref = masked ? cand.blindSealUrl : cand.portraitPlateUrl;
-          const strokeColor = masked ? "var(--masked-ring)" : cand.ringColor;
+          const strokeColor = masked
+            ? "var(--masked-ring)"
+            : isDark
+              ? cand.ringColorDark
+              : cand.ringColor;
+          const ringStyle = masked
+            ? undefined
+            : ({
+                "--ring-light": cand.ringColor,
+                "--ring-dark": cand.ringColorDark,
+              } as CSSProperties);
           const shortLabel = masked
             ? tMask("candidateCode", { letter: cand.maskedLetter })
             : cand.shortName;
@@ -362,6 +374,7 @@ export function MiniCompassPlot({
                 height={node.r * 2}
                 clipPath={`url(#mini-comp-clip-${idx})`}
                 preserveAspectRatio="xMidYMid slice"
+                className={masked ? "portrait-seal" : "portrait-plate"}
               />
               <circle
                 cx={node.x}
@@ -370,6 +383,8 @@ export function MiniCompassPlot({
                 fill="none"
                 stroke={strokeColor}
                 strokeWidth={2.2}
+                className={masked ? undefined : "svg-ring-stroke"}
+                style={ringStyle}
               />
               {isPartial && (
                 <circle

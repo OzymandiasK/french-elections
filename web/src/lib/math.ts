@@ -47,6 +47,15 @@ const MINERAL_STOPS: ReadonlyArray<{ pos: number; rgb: [number, number, number] 
   { pos: 1.0, rgb: [30, 75, 122] }, // #1E4B7A deep Prussian blue
 ];
 
+// Luminous Édition Nuit dark-ground mineral-pigment spectrum (calibrated for #12161B paper)
+const MINERAL_STOPS_DARK: ReadonlyArray<{ pos: number; rgb: [number, number, number] }> = [
+  { pos: -1.0, rgb: [217, 104, 104] }, // #D96868 mineral carmine
+  { pos: -0.45, rgb: [223, 142, 110] }, // #DF8E6E warm sienna
+  { pos: 0.0, rgb: [156, 150, 138] }, // #9C968A parchment-ash neutral
+  { pos: 0.45, rgb: [94, 154, 166] }, // #5E9AA6 slate-verdigris
+  { pos: 1.0, rgb: [88, 142, 201] }, // #588EC9 nocturnal Prussian cerulean
+];
+
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
@@ -640,12 +649,20 @@ export function computePollingRadius(
 
 /**
  * Desaturated L’Enquête mineral-pigment left-to-right ring color for x in [-1, +1].
+ *
+ * Defaults to the light-paper spectrum (`#9A3434` to `#1E4B7A`) for backwards
+ * compatibility, and supports the luminance-lifted Édition Nuit dark-ground
+ * spectrum (`#D96868` to `#588EC9`) when `theme === "dark"`.
  */
-export function mineralSpectrum(x: number): string {
+export function mineralSpectrum(
+  x: number,
+  theme: "light" | "dark" = "light",
+): string {
+  const stops = theme === "dark" ? MINERAL_STOPS_DARK : MINERAL_STOPS;
   const val = clamp(Number(x) || 0, -1, 1);
-  for (let i = 0; i < MINERAL_STOPS.length - 1; i += 1) {
-    const a = MINERAL_STOPS[i];
-    const b = MINERAL_STOPS[i + 1];
+  for (let i = 0; i < stops.length - 1; i += 1) {
+    const a = stops[i];
+    const b = stops[i + 1];
     if (!a || !b) continue;
     if (val >= a.pos && val <= b.pos) {
       const span = b.pos - a.pos || 1;
@@ -656,7 +673,9 @@ export function mineralSpectrum(x: number): string {
       return `#${toHexByte(r)}${toHexByte(g)}${toHexByte(bl)}`;
     }
   }
-  const last = MINERAL_STOPS[MINERAL_STOPS.length - 1]?.rgb ?? [30, 75, 122];
+  const fallback: readonly [number, number, number] =
+    theme === "dark" ? [88, 142, 201] : [30, 75, 122];
+  const last = stops[stops.length - 1]?.rgb ?? fallback;
   return `#${toHexByte(last[0])}${toHexByte(last[1])}${toHexByte(last[2])}`;
 }
 

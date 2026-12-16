@@ -113,7 +113,7 @@ export function EditorialMethodologySections() {
                       <span className="tabular font-sans text-[0.82rem] font-medium text-[var(--ink)]">
                         {tier.range}
                       </span>
-                      <div className="mt-1.5 h-[3px] w-full bg-[var(--rule)]">
+                      <div className="mt-1.5 h-[3px] w-full bg-[var(--chart-rail)]">
                         <div
                           className="h-full"
                           style={{
@@ -173,7 +173,7 @@ export function EditorialMethodologySections() {
         </div>
 
         {/* Public Mathematical Equations Block (Open Recessed Paper Band) */}
-        <div className="mt-7 grid grid-cols-1 gap-8 border-y border-[var(--rule)] bg-[var(--paper-recessed)]/55 px-5 py-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="mt-7 grid grid-cols-1 gap-8 border-y border-[var(--rule)] bg-[var(--paper-recessed)] px-5 py-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div className="border-l-2 border-[var(--accent)] pl-4">
             <div className="editorial-kicker text-[var(--ink)]">
               {copy.formulaHeading}
@@ -278,7 +278,7 @@ export function EditorialMethodologySections() {
                   <div className="font-serif text-[0.98rem] font-medium text-[var(--ink)]">
                     {tierItem.label}
                   </div>
-                  <div className="mt-2 h-[3px] w-full max-w-[180px] bg-[var(--rule)]">
+                  <div className="mt-2 h-[3px] w-full max-w-[180px] bg-[var(--chart-rail)]">
                     <div
                       className="h-full"
                       style={{

@@ -14,6 +14,7 @@ import type { ConsensusStrength } from "@/lib/schemas";
 import { formatPercent, pickLocaleText } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { formatLikertLabel, getQuizCopy } from "./copy";
 
 interface CandidateMatchListProps {
@@ -55,6 +56,7 @@ export function CandidateMatchList({
   const tMask = useTranslations("mask");
   const tConsensus = useTranslations("consensus");
   const { masked } = useModeMasque();
+  const { isDark } = useTheme();
 
   const [drawerFilter, setDrawerFilter] = useState<DrawerFilter>("all");
 
@@ -161,6 +163,7 @@ export function CandidateMatchList({
                     portraitPlateUrl={cand.portraitPlateUrl}
                     blindSealUrl={cand.blindSealUrl}
                     ringColor={cand.ringColor}
+                    ringColorDark={cand.ringColorDark}
                     size={38}
                     dashedRing={partialCoverage}
                   />
@@ -217,7 +220,7 @@ export function CandidateMatchList({
                       : "–"}
                   </div>
                   <div
-                    className="mt-1.5 h-[3px] w-full overflow-hidden bg-[var(--rule)]"
+                    className="mt-1.5 h-[3px] w-full overflow-hidden bg-[var(--chart-rail)]"
                     aria-hidden="true"
                   >
                     <div
@@ -229,7 +232,9 @@ export function CandidateMatchList({
                             ? "var(--accent)"
                             : masked
                               ? "var(--masked-ring)"
-                              : cand.ringColor,
+                              : isDark
+                                ? cand.ringColorDark
+                                : cand.ringColor,
                       }}
                     />
                   </div>
@@ -249,7 +254,7 @@ export function CandidateMatchList({
                       </div>
                       {consensusTotal > 0 && (
                         <div
-                          className="mt-1.5 flex h-[3px] w-full overflow-hidden bg-[var(--rule)]"
+                          className="mt-1.5 flex h-[3px] w-full overflow-hidden bg-[var(--chart-rail)]"
                           title={consensusTitle}
                         >
                           {CONSENSUS_SEGMENTS.map((seg) => {
@@ -302,7 +307,7 @@ export function CandidateMatchList({
                     veracityScore !== undefined &&
                     consensusTotal > 0 && (
                       <span
-                        className="inline-flex h-[3px] w-12 overflow-hidden bg-[var(--rule)]"
+                        className="inline-flex h-[3px] w-12 overflow-hidden bg-[var(--chart-rail)]"
                         title={consensusTitle}
                       >
                         {CONSENSUS_SEGMENTS.map((seg) => {

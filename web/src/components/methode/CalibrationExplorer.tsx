@@ -202,7 +202,7 @@ export function CalibrationExplorer({
       {hasLiveAuditSummary && auditReport && (
         <section
           aria-label={copy.calAuditPanelAria}
-          className="mt-5 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/50 px-4 py-4 sm:px-5"
+          className="mt-5 border-t border-[var(--rule)] bg-[var(--paper-recessed)] px-4 py-4 sm:px-5"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="editorial-kicker text-[var(--ink)]">
@@ -449,9 +449,18 @@ export function CalibrationExplorer({
             onChange={(e) => setDomainFilter(e.target.value as PolicyDomain | "all")}
             className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
           >
-            <option value="all">{tDomains("all")}</option>
+            <option
+              value="all"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {tDomains("all")}
+            </option>
             {CORE_DOMAINS.map((dom) => (
-              <option key={dom} value={dom}>
+              <option
+                key={dom}
+                value={dom}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {tDomains(dom)}
               </option>
             ))}
@@ -470,13 +479,27 @@ export function CalibrationExplorer({
             }
             className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
           >
-            <option value="all">{copy.calAllTiers}</option>
+            <option
+              value="all"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {copy.calAllTiers}
+            </option>
             {SUPPORT_TIERS.map((tier) => (
-              <option key={tier} value={tier}>
+              <option
+                key={tier}
+                value={tier}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {tTiers(tier)}
               </option>
             ))}
-            <option value="unscored">{copy.calUnscoredTierOption}</option>
+            <option
+              value="unscored"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {copy.calUnscoredTierOption}
+            </option>
           </select>
         </label>
 
@@ -490,9 +513,18 @@ export function CalibrationExplorer({
             }
             className="border-b-[1.5px] border-[var(--ochre-soft)] bg-transparent py-0.5 pr-1 font-sans text-[0.84rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
           >
-            <option value="all">{copy.calAllConsensus}</option>
+            <option
+              value="all"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {copy.calAllConsensus}
+            </option>
             {CONSENSUS_LEVELS.map((lvl) => (
-              <option key={lvl} value={lvl}>
+              <option
+                key={lvl}
+                value={lvl}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {tConsensus(lvl)}
               </option>
             ))}
@@ -578,7 +610,7 @@ export function CalibrationExplorer({
                       type="button"
                       onClick={() => toggleRow(claim.id)}
                       aria-expanded={isOpen}
-                      className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] text-[var(--accent)] underline decoration-[rgba(2,94,138,0.35)] underline-offset-3 transition-colors duration-150 hover:text-[var(--accent-hover)]"
+                      className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] text-[var(--accent)] underline decoration-[var(--link-underline)] underline-offset-3 transition-colors duration-150 hover:text-[var(--accent-hover)]"
                     >
                       <span>{isOpen ? copy.calHideAction : copy.calInspectAction}</span>
                       <span className="tabular text-[0.75rem] text-[var(--ink-faint)]">
@@ -604,7 +636,7 @@ export function CalibrationExplorer({
                     </div>
                     {hasNumericBand ? (
                       <div
-                        className="mt-1.5 h-[5px] w-full max-w-[190px] bg-[var(--paper-recessed)]"
+                        className="mt-1.5 h-[5px] w-full max-w-[190px] bg-[var(--chart-rail)]"
                         aria-hidden="true"
                       >
                         <div
@@ -635,7 +667,7 @@ export function CalibrationExplorer({
 
                 {/* Expanded Documentary Dossier: Rationale + Left/Right Counterfactual Viewer + Citations */}
                 {isOpen && (
-                  <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/45 px-4 py-4 sm:px-5">
+                  <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)] px-4 py-4 sm:px-5">
                     {/* Scientific Rationale */}
                     <div>
                       <div className="editorial-kicker text-[var(--ink)]">

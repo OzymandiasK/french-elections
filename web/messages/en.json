@@ -29,7 +29,10 @@
     "languageLabel": "Switch language",
     "maskShort": "Judge blind",
     "unmaskShort": "Masks off",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode",
+    "themeToggleAria": "Toggle color theme"
   },
   "mask": {
     "inviteCta": "“Judge blind”",
@@ -72,7 +75,10 @@
     "sheetNoEvaluatedClaims": "Blinded audit in progress: extracted statements from this corpus are undergoing independent cross-model evaluation and publish only once reconciled.",
     "sheetFullDossierCta": "Read full dossier",
     "otherTrackedHeading": "Other figures tracked in certified polls",
-    "otherTrackedNote": "Contenders tested only in alternative hypotheses, withdrawn, or below the default inclusion threshold (2% across at least 3 waves and 2 institutes)."
+    "otherTrackedNote": "Contenders tested only in alternative hypotheses, withdrawn, or below the default inclusion threshold (2% across at least 3 waves and 2 institutes).",
+    "quizInviteCta": "Find my candidate",
+    "quizInviteWhisper": "Map your views in 15 blind questions.",
+    "quizInviteAriaLabel": "Political compass quiz"
   },
   "axes": {
     "xLeft": "State intervention & redistribution",

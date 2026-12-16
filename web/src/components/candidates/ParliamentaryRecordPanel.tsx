@@ -342,7 +342,7 @@ export function ParliamentaryRecordPanel({
             </div>
 
             {masked ? (
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/50 px-4 py-3 text-[0.84rem] italic text-[var(--ink-muted)]">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-4 py-3 text-[0.84rem] italic text-[var(--ink-muted)]">
                 <span>{copy.parlMaskedNotice}</span>
                 <button
                   type="button"
@@ -541,7 +541,7 @@ export function ParliamentaryRecordPanel({
                 {parlCopy.auditStripKicker}
               </div>
               {masked ? (
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/50 px-4 py-3 text-[0.83rem] italic text-[var(--ink-muted)]">
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-4 py-3 text-[0.83rem] italic text-[var(--ink-muted)]">
                   <span>{parlCopy.maskedAuditStripNotice}</span>
                   <button
                     type="button"
@@ -552,7 +552,7 @@ export function ParliamentaryRecordPanel({
                   </button>
                 </div>
               ) : (
-                <dl className="m-0 grid grid-cols-1 gap-x-8 gap-y-3 border-y border-[var(--rule)] bg-[var(--paper-recessed)]/35 px-4 py-3.5 sm:grid-cols-3">
+                <dl className="m-0 grid grid-cols-1 gap-x-8 gap-y-3 border-y border-[var(--rule)] bg-[var(--paper-recessed)] px-4 py-3.5 sm:grid-cols-3">
                   <div>
                     <dt className="editorial-kicker">
                       {parlCopy.chambersAuditedLabel}
@@ -1036,9 +1036,18 @@ export function ParliamentaryRecordPanel({
                       }
                       className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
                     >
-                      <option value="all">{copy.parlStancesAllDomains}</option>
+                      <option
+                        value="all"
+                        className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                      >
+                        {copy.parlStancesAllDomains}
+                      </option>
                       {CORE_DOMAINS.map((dom) => (
-                        <option key={dom} value={dom}>
+                        <option
+                          key={dom}
+                          value={dom}
+                          className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                        >
                           {tDomains(dom)}
                         </option>
                       ))}

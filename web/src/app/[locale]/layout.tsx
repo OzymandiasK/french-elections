@@ -15,6 +15,7 @@ import { EditorialColophon } from "@/components/layout/EditorialColophon";
 import { MastheadNav } from "@/components/layout/MastheadNav";
 import { ModeMasqueBanner } from "@/components/layout/ModeMasqueBanner";
 import { ModeMasqueProvider } from "@/components/layout/ModeMasqueContext";
+import { ThemeProvider } from "@/components/layout/ThemeContext";
 
 const spectral = Spectral({
   subsets: ["latin"],
@@ -85,17 +86,19 @@ export default async function LocaleLayout({
     >
       <body data-masked="false">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ModeMasqueProvider>
-            <MastheadNav />
-            <ModeMasqueBanner />
-            <main id="main-content" className="enquete-sheet">
-              {children}
-            </main>
-            <EditorialColophon
-              credits={corpus.portraitCredits}
-              totalCredits={corpus.summary.totalPortraitCredits}
-            />
-          </ModeMasqueProvider>
+          <ThemeProvider>
+            <ModeMasqueProvider>
+              <MastheadNav />
+              <ModeMasqueBanner />
+              <main id="main-content" className="enquete-sheet">
+                {children}
+              </main>
+              <EditorialColophon
+                credits={corpus.portraitCredits}
+                totalCredits={corpus.summary.totalPortraitCredits}
+              />
+            </ModeMasqueProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

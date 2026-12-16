@@ -16,6 +16,8 @@ export interface BriefCandidateSummary {
   portraitPlateUrl: string;
   blindSealUrl: string;
   ringColor: string;
+  /** Optional calibrated Édition Nuit ring stroke color. */
+  ringColorDark?: string;
   pollingPct: number;
 }
 

@@ -925,7 +925,7 @@ export function QuizWorkspace({
 
           {/* Hairline Progress Indicator */}
           <div
-            className="h-[2px] w-full bg-[var(--rule)]"
+            className="h-[2px] w-full bg-[var(--chart-rail)]"
             role="progressbar"
             aria-valuenow={displayQuestionNum}
             aria-valuemin={1}
@@ -982,8 +982,8 @@ export function QuizWorkspace({
                   aria-pressed={selected}
                   className={`group flex w-full items-center justify-between gap-4 border-l-2 py-3.5 pl-3.5 pr-2 text-left text-[0.97rem] transition-colors duration-150 active:scale-[0.99] ${
                     selected
-                      ? "border-l-[var(--accent)] bg-[var(--paper-recessed)] font-medium text-[var(--accent)]"
-                      : "border-l-transparent text-[var(--ink)] hover:border-l-[var(--ochre)] hover:bg-[var(--paper-recessed)] hover:text-[var(--accent)]"
+                      ? "border-l-[var(--accent)] bg-[var(--accent-tint)] font-medium text-[var(--accent)]"
+                      : "border-l-transparent text-[var(--ink)] hover:border-l-[var(--ochre)] hover:bg-[var(--hover-surface)] hover:text-[var(--accent)]"
                   }`}
                 >
                   <span className="flex items-baseline gap-3.5">
@@ -1097,7 +1097,7 @@ export function QuizWorkspace({
             </span>
           </div>
           <div
-            className="h-[2px] w-full bg-[var(--rule)]"
+            className="h-[2px] w-full bg-[var(--chart-rail)]"
             role="progressbar"
             aria-valuenow={coreOrder.length}
             aria-valuemin={1}
@@ -1138,7 +1138,7 @@ export function QuizWorkspace({
               onClick={() =>
                 finalizeToResults(responses, priorities, visitedIds, deepenOrder)
               }
-              className="border border-[var(--rule-strong)] px-4 py-2 text-[0.9rem] font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.99]"
+              className="border border-[var(--rule-strong)] px-4 py-2 text-[0.9rem] font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:bg-[var(--hover-surface)] hover:text-[var(--accent)] active:scale-[0.99]"
             >
               {copy.checkpointResultsCta}
             </button>

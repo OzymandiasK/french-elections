@@ -270,9 +270,18 @@ export function OpenDataExporterHub({
             }}
             className="mt-1.5 w-full border-b-[1.5px] border-[var(--rule-axis)] bg-transparent pb-1.5 font-sans text-[0.88rem] font-medium text-[var(--ink)] focus:border-[var(--accent)] disabled:opacity-45"
           >
-            <option value="all">{tDomains("all")}</option>
+            <option
+              value="all"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {tDomains("all")}
+            </option>
             {CORE_DOMAINS.map((dom) => (
-              <option key={dom} value={dom}>
+              <option
+                key={dom}
+                value={dom}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {tDomains(dom)}
               </option>
             ))}
@@ -308,11 +317,17 @@ export function OpenDataExporterHub({
             }}
             className="mt-1.5 w-full border-b-[1.5px] border-[var(--rule-axis)] bg-transparent pb-1.5 font-sans text-[0.88rem] font-medium text-[var(--ink)] focus:border-[var(--accent)] disabled:opacity-45"
           >
-            <option value="all">{copy.exporterAllCandidates}</option>
+            <option
+              value="all"
+              className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+            >
+              {copy.exporterAllCandidates}
+            </option>
             {corpus.candidates.map((cand) => (
               <option
                 key={masked ? cand.maskedLetter : cand.id}
                 value={masked ? cand.maskedLetter : cand.id}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
               >
                 {masked
                   ? tMask("candidateCode", { letter: cand.maskedLetter })
@@ -344,7 +359,11 @@ export function OpenDataExporterHub({
             className="mt-1.5 w-full border-b-[1.5px] border-[var(--rule-axis)] bg-transparent pb-1.5 font-sans text-[0.88rem] font-medium text-[var(--ink)] focus:border-[var(--accent)]"
           >
             {copy.exporterTierOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
+              <option
+                key={opt.value}
+                value={opt.value}
+                className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+              >
                 {opt.label}
               </option>
             ))}
@@ -364,7 +383,7 @@ export function OpenDataExporterHub({
       )}
 
       {/* Live Pre-Download Counts & 4 One-Click Download Actions */}
-      <div className="mt-6 grid grid-cols-1 gap-8 bg-[var(--paper-recessed)]/55 px-5 py-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
+      <div className="mt-6 grid grid-cols-1 gap-8 bg-[var(--paper-recessed)] px-5 py-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
         {/* Live Counts */}
         <div className="grid grid-cols-2 gap-6 border-b border-[var(--rule)] pb-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6">
           <div>
@@ -416,7 +435,7 @@ export function OpenDataExporterHub({
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="group border-l-2 border-[var(--accent)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
+              className="group border-l-2 border-[var(--accent)] bg-[var(--paper-elevated)] px-3.5 py-2.5 text-left transition-colors duration-100 hover:bg-[var(--hover-surface)] active:scale-[0.98]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--accent)] group-hover:underline">
@@ -434,7 +453,7 @@ export function OpenDataExporterHub({
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="group border-l-2 border-[var(--accent)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98]"
+              className="group border-l-2 border-[var(--accent)] bg-[var(--paper-elevated)] px-3.5 py-2.5 text-left transition-colors duration-100 hover:bg-[var(--hover-surface)] active:scale-[0.98]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--accent)] group-hover:underline">
@@ -453,7 +472,7 @@ export function OpenDataExporterHub({
               type="button"
               onClick={handleDownloadBibtex}
               disabled={filtered.citations.length === 0}
-              className="group border-l-2 border-[var(--ochre)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+              className="group border-l-2 border-[var(--ochre)] bg-[var(--paper-elevated)] px-3.5 py-2.5 text-left transition-colors duration-100 hover:bg-[var(--hover-surface)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] group-hover:underline">
@@ -472,7 +491,7 @@ export function OpenDataExporterHub({
               type="button"
               onClick={handleDownloadApa}
               disabled={filtered.citations.length === 0}
-              className="group border-l-2 border-[var(--ochre)] bg-[var(--surface-canvas)] px-3.5 py-2.5 text-left transition-transform duration-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+              className="group border-l-2 border-[var(--ochre)] bg-[var(--paper-elevated)] px-3.5 py-2.5 text-left transition-colors duration-100 hover:bg-[var(--hover-surface)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-[1rem] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] group-hover:underline">
@@ -560,7 +579,7 @@ export function OpenDataExporterHub({
             })}
           </div>
 
-          <div className="mt-4 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/45 px-3.5 py-2.5 text-[0.78rem] leading-[1.5] text-[var(--ink-muted)]">
+          <div className="mt-4 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-3.5 py-2.5 text-[0.78rem] leading-[1.5] text-[var(--ink-muted)]">
             <span className="editorial-kicker mr-2 text-[var(--ink)]">
               {copy.exporterArchiveVerifyLabel}
             </span>

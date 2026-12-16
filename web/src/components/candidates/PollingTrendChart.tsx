@@ -9,6 +9,7 @@ import {
   formatPercent,
 } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import {
   formatHostLabel,
   getCandidateCopy,
@@ -20,6 +21,8 @@ interface PollingTrendChartProps {
   waves: readonly CandidatePollWave[];
   weightedPct: number;
   ringColor: string;
+  /** Calibrated Édition Nuit stroke color (>= 4.5:1 visibility on #12161B). */
+  ringColorDark?: string;
   windowMeta: PollingWindowMeta;
   locale: AppLocale;
 }
@@ -555,10 +558,12 @@ export function PollingTrendChart({
   waves,
   weightedPct,
   ringColor,
+  ringColorDark,
   windowMeta,
   locale,
 }: PollingTrendChartProps) {
   const { masked } = useModeMasque();
+  const { isDark } = useTheme();
   const copy = getCandidateCopy(locale);
 
   const hasAltWaves = useMemo(
@@ -766,7 +771,11 @@ export function PollingTrendChart({
     activePoint?.wave.pollId === pinnedWaveId &&
     hoveredWaveId === null;
 
-  const primaryStrokeColor = masked ? "var(--masked-ring)" : ringColor;
+  const primaryStrokeColor = masked
+    ? "var(--masked-ring)"
+    : isDark
+      ? (ringColorDark ?? ringColor)
+      : ringColor;
 
   const ledgerWaves = useMemo(() => {
     const desc = [...filteredWaves].reverse();
@@ -883,7 +892,10 @@ export function PollingTrendChart({
               <span
                 aria-hidden="true"
                 className="inline-block h-2.5 w-3.5 rounded-[1px]"
-                style={{ backgroundColor: primaryStrokeColor, opacity: 0.16 }}
+                style={{
+                  backgroundColor: primaryStrokeColor,
+                  opacity: isDark ? 0.24 : 0.16,
+                }}
               />
               {copy.pollsDispersionLegend}
             </span>
@@ -893,7 +905,10 @@ export function PollingTrendChart({
               <span
                 aria-hidden="true"
                 className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: primaryStrokeColor, opacity: 0.45 }}
+                style={{
+                  backgroundColor: primaryStrokeColor,
+                  opacity: isDark ? 0.56 : 0.45,
+                }}
               />
               {copy.pollsPrimaryLegend}
             </span>
@@ -941,7 +956,7 @@ export function PollingTrendChart({
                     x={MARGIN.left - 10}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="tabular fill-[var(--ink-faint)] text-[11px]"
+                    className="tabular fill-[var(--chart-tick-ink)] text-[11px]"
                   >
                     {formatPercent(tick, locale, 0)}
                   </text>
@@ -964,7 +979,7 @@ export function PollingTrendChart({
                   x={x}
                   y={chartModel.plotBottom + 20}
                   textAnchor="middle"
-                  className="tabular fill-[var(--ink-faint)] text-[11px]"
+                  className="tabular fill-[var(--chart-tick-ink)] text-[11px]"
                 >
                   {label}
                 </text>
@@ -976,7 +991,7 @@ export function PollingTrendChart({
               <path
                 d={chartModel.dispersionBandPath}
                 fill={primaryStrokeColor}
-                fillOpacity={0.09}
+                fillOpacity={isDark ? 0.16 : 0.09}
                 stroke="none"
                 pointerEvents="none"
               />
@@ -1123,7 +1138,7 @@ export function PollingTrendChart({
                       cy={cy}
                       r={isActive ? 5.6 : 3.8}
                       fill={primaryStrokeColor}
-                      fillOpacity={isActive ? 1 : 0.42}
+                      fillOpacity={isActive ? 1 : isDark ? 0.54 : 0.42}
                       stroke="var(--surface-canvas)"
                       strokeOpacity={isActive ? 1 : 0.72}
                       strokeWidth={isActive ? 1.4 : 1}
@@ -1157,7 +1172,7 @@ export function PollingTrendChart({
             <div
               className={`${
                 isPinnedInteractive ? "pointer-events-auto" : "pointer-events-none"
-              } hidden sm:block absolute z-20 w-[290px] border border-[var(--rule-axis)] bg-[var(--paper-elevated)] px-3.5 py-3 shadow-[0_6px_20px_rgba(22,29,36,0.08)]`}
+              } hidden sm:block absolute z-20 w-[290px] border border-[var(--rule-axis)] bg-[var(--paper-elevated)] px-3.5 py-3 shadow-[var(--shadow-popover)]`}
               style={{
                 left: `${Math.min(
                   Math.max((activePoint.cx / CHART_WIDTH) * 100, 10),
@@ -1350,7 +1365,7 @@ export function PollingTrendChart({
                         onMouseLeave={() => setHoveredWaveId(null)}
                         className={
                           activeWaveId === wave.pollId
-                            ? "bg-[var(--paper-recessed)]/60"
+                            ? "bg-[var(--hover-surface)]"
                             : undefined
                         }
                       >

@@ -5,6 +5,7 @@ import { scaleLinear } from "d3";
 import type { AppLocale } from "@/i18n/routing";
 import type { TopicBriefSeed } from "@/lib/schemas";
 import { formatLocalizedUnit } from "@/lib/typography";
+import { useTheme } from "@/components/layout/ThemeContext";
 import {
   formatEmpiricalValue,
   getConsensusColor,
@@ -35,6 +36,7 @@ export function EmpiricalRangeMicroBar({
   briefTitle,
 }: EmpiricalRangeMicroBarProps) {
   const copy = useThemesCopy();
+  const { isDark } = useTheme();
   const color = getConsensusColor(range.consensus_strength);
 
   const geometry = useMemo(() => {
@@ -130,7 +132,7 @@ export function EmpiricalRangeMicroBar({
                 x={geometry.xZero}
                 y={51}
                 textAnchor="middle"
-                fill="var(--ink-faint)"
+                fill="var(--chart-tick-ink)"
                 fontSize={9.5}
                 className="tabular"
               >
@@ -147,7 +149,7 @@ export function EmpiricalRangeMicroBar({
           width={Math.max(2, geometry.xHigh - geometry.xLow)}
           height={16}
           fill={color}
-          fillOpacity={0.18}
+          fillOpacity={isDark ? 0.25 : 0.18}
         />
         {/* Crisp top band edge */}
         <line

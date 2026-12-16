@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties as ReactCSSProperties,
   type FocusEvent as ReactFocusEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
@@ -68,6 +69,11 @@ interface PlotMetrics {
   minR: number;
   maxR: number;
   pad: number;
+}
+
+/** Local extension carrying both light and dark mineral spectrum ring hexes for zero-FOUC SVG/portrait theming. */
+interface StagePlottedNode extends PlottedCandidateNode {
+  ringColorDark: string;
 }
 
 const BASE_NODE_R = 40;
@@ -434,7 +440,7 @@ export function CompassStage({
   );
 
   // Compute live coordinates, recency-weighted snapshot polling, claim filters, veracity & collision resolution
-  const plotted: PlottedCandidateNode[] = useMemo(() => {
+  const plotted: StagePlottedNode[] = useMemo(() => {
     const sourceFilter = expandSourceFilter(selectedSource);
     const claimTypeFilter =
       selectedClaimType === "all" ? "all" : selectedClaimType;
@@ -497,7 +503,8 @@ export function CompassStage({
         plot.minR,
         plot.maxR,
       );
-      const ringColor = mineralSpectrum(x);
+      const ringColor = mineralSpectrum(x, "light");
+      const ringColorDark = mineralSpectrum(x, "dark");
 
       return {
         cand,
@@ -513,6 +520,7 @@ export function CompassStage({
         mutedByClaimLens,
         r,
         ringColor,
+        ringColorDark,
         anchorX: xScale(x),
         anchorY: yScale(y),
       };
@@ -535,7 +543,7 @@ export function CompassStage({
     );
 
     const byId = new Map(resolved.map((n) => [n.id, n]));
-    const merged: PlottedCandidateNode[] = raw.map((item) => {
+    const merged: StagePlottedNode[] = raw.map((item) => {
       const layout = byId.get(item.cand.id);
       return {
         ...item,
@@ -997,33 +1005,66 @@ export function CompassStage({
             <p className="enquete-chapo">{t("chapo")}</p>
           </div>
 
-          <aside className="mask-invitation" aria-label={tMask("ariaLabel")}>
-            <button
-              type="button"
-              onClick={toggleMasked}
-              aria-pressed={masked}
-              className="mask-trigger"
+          {/* Paired side-by-side editorial action group: Mode Masqué toggle + Citizen Quiz entry */}
+          <div className={styles.heroActions}>
+            <aside
+              className={`mask-invitation ${styles.heroActionCard}`}
+              aria-label={tMask("ariaLabel")}
             >
-              <svg
-                className="h-[17px] w-[17px] shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+              <button
+                type="button"
+                onClick={toggleMasked}
+                aria-pressed={masked}
+                className={`mask-trigger ${styles.heroActionTrigger}`}
               >
-                <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
-                <circle cx="12" cy="12" r="2.6" />
-                {masked && <line x1="4" y1="20" x2="20" y2="4" />}
-              </svg>
-              <span>{masked ? tMask("unmaskCta") : tMask("inviteCta")}</span>
-            </button>
-            <p className={styles.maskWhisper}>
-              {masked ? copy.sheet.maskWhisperOff : tMask("inviteWhisper")}
-            </p>
-          </aside>
+                <svg
+                  className="h-[17px] w-[17px] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                  <circle cx="12" cy="12" r="2.6" />
+                  {masked && <line x1="4" y1="20" x2="20" y2="4" />}
+                </svg>
+                <span>{masked ? tMask("unmaskCta") : tMask("inviteCta")}</span>
+              </button>
+              <p className={styles.maskWhisper}>
+                {masked ? copy.sheet.maskWhisperOff : tMask("inviteWhisper")}
+              </p>
+            </aside>
+
+            <aside
+              className={`quiz-invitation ${styles.heroActionCard}`}
+              aria-label={t("quizInviteAriaLabel")}
+            >
+              <Link
+                href="/quiz"
+                className={`quiz-trigger ${styles.heroActionTrigger}`}
+                data-testid="hero-quiz-cta"
+              >
+                <svg
+                  className="h-[17px] w-[17px] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="8.5" />
+                  <polygon points="15.6,8.4 13.5,13.5 8.4,15.6 10.5,10.5" />
+                </svg>
+                <span>{t("quizInviteCta")}</span>
+              </Link>
+              <p className={styles.maskWhisper}>{t("quizInviteWhisper")}</p>
+            </aside>
+          </div>
         </div>
       </header>
 
@@ -1231,7 +1272,7 @@ export function CompassStage({
                     x={pos}
                     y={centerY + 16}
                     textAnchor="middle"
-                    className="tabular fill-[rgba(22,29,36,0.42)] text-[10.5px]"
+                    className={`tabular ${styles.axisTickText}`}
                   >
                     {formatCoord(val, locale, 1)}
                   </text>
@@ -1255,7 +1296,7 @@ export function CompassStage({
                     x={centerX + 7}
                     y={pos + 3.5}
                     textAnchor="start"
-                    className="tabular fill-[rgba(22,29,36,0.42)] text-[10.5px]"
+                    className={`tabular ${styles.axisTickText}`}
                   >
                     {formatCoord(val, locale, 1)}
                   </text>
@@ -1393,6 +1434,7 @@ export function CompassStage({
                   py,
                   r,
                   ringColor,
+                  ringColorDark,
                   isArchived,
                   isPartialCoverage,
                   untestedInWindow,
@@ -1424,7 +1466,12 @@ export function CompassStage({
                 const imageHref = masked
                   ? cand.blindSealUrl
                   : cand.portraitPlateUrl;
-                const strokeColor = masked ? "var(--masked-ring)" : ringColor;
+                const ringVars = masked
+                  ? undefined
+                  : ({
+                      "--ring-light": ringColor,
+                      "--ring-dark": ringColorDark,
+                    } as ReactCSSProperties);
 
                 const posClass = [
                   "candidate-pos",
@@ -1522,14 +1569,15 @@ export function CompassStage({
                             className={styles.nodeRingPartialOuter}
                           />
                         )}
-                        {/* Paper medallion backing */}
+                        {/* Surface-canvas medallion backing (tracks light/dark and Mode Masqué ground) */}
                         <circle
                           cx={0}
                           cy={0}
                           r={BASE_NODE_R}
-                          fill={masked ? "var(--paper-masked)" : "var(--paper)"}
+                          fill="var(--surface-canvas)"
                         />
-                        {/* Monochrome Copperplate Portrait OR Engraved Guilloché Blind Seal */}
+                        {/* Monochrome Copperplate Portrait (.portrait-plate: restrained luminance, never inverted)
+                            OR Engraved Guilloché Blind Seal (.portrait-seal: luminous silver-on-obsidian in dark) */}
                         <image
                           href={imageHref}
                           x={-BASE_NODE_R}
@@ -1538,21 +1586,27 @@ export function CompassStage({
                           height={BASE_NODE_R * 2}
                           preserveAspectRatio="xMidYMid slice"
                           clipPath="url(#compass-medallion-clip)"
+                          className={masked ? "portrait-seal" : "portrait-plate"}
                         />
-                        {/* Desaturated Mineral-Ink Ring (dashed for withdrawn/archived or untested) */}
+                        {/* Desaturated Mineral-Ink Ring (.svg-ring-stroke switches --ring-light/--ring-dark with zero FOUC) */}
                         <circle
                           cx={0}
                           cy={0}
                           r={BASE_NODE_R}
-                          stroke={strokeColor}
+                          stroke={masked ? "var(--masked-ring)" : undefined}
+                          style={ringVars}
                           vectorEffect="non-scaling-stroke"
-                          className={`${styles.nodeRing} ${
+                          className={[
+                            styles.nodeRing,
+                            masked ? "" : "svg-ring-stroke",
                             untestedInWindow
                               ? styles.nodeRingUntested
                               : isArchived
                                 ? styles.nodeRingArchived
-                                : ""
-                          }`}
+                                : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")}
                         />
                       </g>
                     </g>
@@ -1885,6 +1939,7 @@ export function CompassStage({
               x,
               y,
               ringColor,
+              ringColorDark,
               isArchived,
               isIndicativeCoord,
               isPartialCoverage,
@@ -1893,6 +1948,10 @@ export function CompassStage({
               filteredClaims,
               veracity,
             } = node;
+            const portraitRingDark =
+              cand.hasCoordinates && selectedDomain === "all"
+                ? cand.ringColorDark
+                : ringColorDark;
             const isPilotVeracity =
               veracity.weighted_score != null &&
               isPilotVeracitySample(veracity.scored_claim_count);
@@ -1908,6 +1967,7 @@ export function CompassStage({
                     portraitPlateUrl={cand.portraitPlateUrl}
                     blindSealUrl={cand.blindSealUrl}
                     ringColor={ringColor}
+                    ringColorDark={portraitRingDark}
                     size={44}
                     dashedRing={isArchived || isPartialCoverage}
                   />

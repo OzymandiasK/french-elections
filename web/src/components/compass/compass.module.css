@@ -4,7 +4,7 @@
  * Governed by the 12 Anti-Slop Design Laws (docs/design-taste-research.md)
  * ============================================================================ */
 
-/* 1. Front-Page Broadsheet Titraille */
+/* 1. Front-Page Broadsheet Titraille & Paired Editorial Action Group */
 .titraille {
   padding-bottom: 8px;
 }
@@ -12,12 +12,44 @@
 .mastheadGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(1.25rem, 3.6vw, 3.75rem);
+  gap: clamp(1.15rem, 2vw, 2rem);
   align-items: end;
 }
 
 .headlineCol {
   min-width: 0;
+}
+
+/* Paired side-by-side editorial action group (Mode Masqué + Citizen Quiz).
+ * Desktop keeps both compact in the right masthead column so headline, chapô,
+ * and the 2D compass remain prominently above the fold (Anti-Slop Law #2).
+ * Tablet/mobile keeps a symmetric 2-column grid with matching left hairlines
+ * and top baselines down to 375px with zero horizontal overflow. */
+.heroActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 18px);
+  align-items: stretch;
+  width: clamp(424px, 34vw, 480px);
+  max-width: 100%;
+}
+
+.heroActions .heroActionCard {
+  max-width: none;
+  min-width: 0;
+  padding-left: 14px;
+}
+
+.heroActions .heroActionTrigger {
+  align-items: flex-start;
+  text-align: left;
+  max-width: 100%;
+  font-size: 1.03rem;
+  gap: 7px;
+}
+
+.heroActions .heroActionTrigger svg {
+  margin-top: 1.5px;
 }
 
 .maskWhisper {
@@ -59,7 +91,7 @@
 }
 
 .lensSep {
-  color: rgba(22, 29, 36, 0.28);
+  color: var(--rule-strong);
   user-select: none;
   font-size: 0.85rem;
 }
@@ -149,6 +181,16 @@
   user-select: none;
 }
 
+/* SVG numeric axis ticks & labels with surface-canvas halo for crisp light/dark & masked legibility */
+.axisTickText {
+  font-size: 10.5px;
+  fill: var(--chart-tick-ink);
+  stroke: var(--surface-canvas);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
 /* Neutral Axis-End Margin Labels — NO bordered buttons, NO (i) dots */
 .axisPole {
   cursor: pointer;
@@ -160,6 +202,10 @@
   font-style: italic;
   font-size: 13.5px;
   fill: var(--ink-muted);
+  stroke: var(--surface-canvas);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
   transition: fill 140ms var(--ease-ui);
 }
 
@@ -200,12 +246,12 @@
 
 .annotLeader {
   fill: none;
-  stroke: rgba(22, 29, 36, 0.34);
+  stroke: var(--rule-strong);
   stroke-width: 0.95;
 }
 
 .annotDot {
-  fill: rgba(22, 29, 36, 0.45);
+  fill: var(--chart-tick-ink);
 }
 
 .annotTitle {
@@ -214,17 +260,25 @@
   font-size: 12.5px;
   font-weight: 500;
   fill: var(--ink);
+  stroke: var(--surface-canvas);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
 }
 
 .annotSub {
   font-family: var(--font-sans);
   font-size: 10.5px;
   fill: var(--ink-faint);
+  stroke: var(--surface-canvas);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
 }
 
 /* Collision Anchor Pins & Non-Occluding Cluster Rim Cues */
 .tetherLine {
-  stroke: rgba(22, 29, 36, 0.38);
+  stroke: var(--rule-strong);
   stroke-width: 1;
   stroke-linecap: round;
   pointer-events: none;
@@ -241,7 +295,7 @@
 }
 
 .rimTetherLine {
-  stroke: rgba(22, 29, 36, 0.52);
+  stroke: var(--ink-faint);
   stroke-width: 1.1;
   stroke-linecap: round;
   pointer-events: none;
@@ -250,7 +304,7 @@
 
 .rimAnchorPin {
   fill: var(--surface-canvas);
-  stroke: rgba(22, 29, 36, 0.72);
+  stroke: var(--ink-muted);
   stroke-width: 1.3;
   pointer-events: none;
   transition: stroke 160ms var(--ease-ui), fill 160ms var(--ease-ui);
@@ -416,7 +470,7 @@
   height: 9px;
   border-radius: 50%;
   background: var(--surface-canvas);
-  border: 1.5px solid rgba(22, 29, 36, 0.34);
+  border: 1.5px solid var(--rule-strong);
   transition:
     background-color 140ms var(--ease-ui),
     border-color 140ms var(--ease-ui),
@@ -504,9 +558,9 @@
   min-width: 240px;
   max-width: min(340px, calc(100vw - 24px));
   background: var(--paper-elevated);
-  border: 1px solid rgba(22, 29, 36, 0.14);
+  border: 1px solid var(--rule);
   border-top: 2px solid var(--ochre);
-  box-shadow: 0 12px 30px rgba(22, 29, 36, 0.09);
+  box-shadow: var(--shadow-popover);
   padding: 6px 0;
   animation: popoverReveal 160ms var(--ease-ui) both;
 }
@@ -545,13 +599,13 @@
 
 .popoverOptionSelected {
   color: var(--accent);
-  background: rgba(2, 94, 138, 0.055);
+  background: var(--accent-tint);
   font-weight: 500;
 }
 
 @media (hover: hover) {
   .popoverOption:hover {
-    background: var(--paper-recessed);
+    background: var(--hover-surface);
   }
 }
 
@@ -571,9 +625,9 @@
   z-index: 85;
   width: min(335px, calc(100vw - 24px));
   background: var(--paper-elevated);
-  border: 1px solid rgba(22, 29, 36, 0.14);
+  border: 1px solid var(--rule);
   border-left: 2.5px solid var(--accent);
-  box-shadow: 0 10px 26px rgba(22, 29, 36, 0.085);
+  box-shadow: var(--shadow-popover);
   padding: 12px 15px;
   animation: popoverReveal 150ms var(--ease-ui) both;
 }
@@ -602,9 +656,9 @@
   width: 294px;
   max-width: calc(100vw - 24px);
   background: var(--paper-elevated);
-  border: 1px solid rgba(22, 29, 36, 0.14);
+  border: 1px solid var(--rule);
   border-top: 2.5px solid var(--accent);
-  box-shadow: 0 10px 28px rgba(22, 29, 36, 0.1);
+  box-shadow: var(--shadow-popover);
   padding: 13px 15px 11px;
   pointer-events: none;
   will-change: transform, opacity;
@@ -634,7 +688,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(22, 29, 36, 0.24);
+  background: var(--backdrop-scrim);
   opacity: 0;
   transition: opacity 280ms var(--ease-sheet);
 }
@@ -650,8 +704,8 @@
   bottom: 0;
   z-index: 110;
   width: min(520px, 100vw);
-  border-left: 1px solid rgba(22, 29, 36, 0.14);
-  box-shadow: -14px 0 38px rgba(22, 29, 36, 0.12);
+  border-left: 1px solid var(--rule);
+  box-shadow: var(--shadow-sheet);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -729,7 +783,7 @@
 @media (hover: hover) {
   .ytPlayBtn:hover {
     background: var(--accent);
-    color: var(--paper-elevated);
+    color: var(--paper);
   }
 }
 
@@ -737,7 +791,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--ink);
+  background: var(--paper-recessed);
   margin-top: 10px;
   border: 1px solid var(--rule);
 }
@@ -750,13 +804,21 @@
   border: 0;
 }
 
-/* Responsive Craft (Tablet & Mobile 390x844) */
-@media (max-width: 960px) {
+/* Responsive Craft (Tablet <= 1120px & Mobile 390x844 / 375x812) */
+@media (max-width: 1120px) {
   .mastheadGrid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
+  .heroActions {
+    width: 100%;
+    max-width: 580px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 960px) {
   .compassFoot {
     flex-direction: column;
     align-items: stretch;
@@ -782,6 +844,11 @@
 }
 
 @media (max-width: 640px) {
+  .heroActions {
+    max-width: none;
+    gap: 14px;
+  }
+
   .lensBar {
     flex-direction: column;
     align-items: flex-start;
@@ -815,6 +882,31 @@
 
   .timelineDate {
     font-size: 0.67rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroActions {
+    gap: 12px;
+  }
+
+  .heroActions .heroActionCard {
+    padding-left: 10px;
+  }
+
+  .heroActions .heroActionTrigger {
+    font-size: 0.99rem;
+    line-height: 1.22;
+    gap: 6px;
+  }
+
+  .heroActions .heroActionTrigger svg {
+    margin-top: 1px;
+  }
+
+  .heroActions .maskWhisper {
+    font-size: 0.74rem;
+    line-height: 1.34;
   }
 }
 

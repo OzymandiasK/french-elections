@@ -85,7 +85,7 @@ export function CrossModelReliabilityPanel({
             y={26}
             width={512}
             height={8}
-            fill="#EAECEF"
+            fill="var(--chart-rail)"
           />
           {/* Floor-to-target band [0.67, 0.80] */}
           <rect
@@ -93,7 +93,8 @@ export function CrossModelReliabilityPanel({
             y={26}
             width={xOf(0.8) - xOf(0.67)}
             height={8}
-            fill="rgba(198, 146, 20, 0.34)"
+            fill="var(--ochre)"
+            fillOpacity={0.34}
           />
           {/* Target reliable zone [0.80, 1.00] */}
           <rect
@@ -101,7 +102,8 @@ export function CrossModelReliabilityPanel({
             y={26}
             width={xOf(1) - xOf(0.8)}
             height={8}
-            fill="rgba(2, 94, 138, 0.28)"
+            fill="var(--accent)"
+            fillOpacity={0.28}
           />
 
           {/* Reference vertical ticks */}
@@ -118,10 +120,10 @@ export function CrossModelReliabilityPanel({
                   y2={42}
                   stroke={
                     isTarget
-                      ? "#025E8A"
+                      ? "var(--accent)"
                       : isFloor
-                        ? "#C69214"
-                        : "rgba(22, 29, 36, 0.28)"
+                        ? "var(--ochre)"
+                        : "var(--rule-strong)"
                   }
                   strokeWidth={isTarget || isFloor ? 1.5 : 1}
                 />
@@ -130,7 +132,7 @@ export function CrossModelReliabilityPanel({
                   y={58}
                   textAnchor="middle"
                   className="tabular font-sans text-[10.5px]"
-                  fill={isTarget ? "#025E8A" : "#57544D"}
+                  fill={isTarget ? "var(--accent)" : "var(--chart-tick-ink)"}
                   fontWeight={isTarget || isFloor ? 600 : 400}
                 >
                   {formatNumber(tick, locale, 2)}
@@ -147,14 +149,14 @@ export function CrossModelReliabilityPanel({
                 x2={xOf(observedAlpha)}
                 y1={10}
                 y2={40}
-                stroke="#161D24"
+                stroke="var(--ink)"
                 strokeWidth={2}
               />
               <circle
                 cx={xOf(observedAlpha)}
                 cy={30}
                 r={5.5}
-                fill="#025E8A"
+                fill="var(--accent)"
                 stroke="var(--surface-canvas)"
                 strokeWidth={1.5}
               />

@@ -8,6 +8,7 @@ import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import type { HybridMatchResult } from "@/lib/math";
 import { pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { getQuizCopy } from "./copy";
 import {
   buildQuantizedShareUrl,
@@ -38,6 +39,7 @@ export function ShareAndSciencePanel({
   const tConsensus = useTranslations("consensus");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
+  const { theme } = useTheme();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [downloading, setDownloading] = useState(false);
@@ -70,6 +72,7 @@ export function ShareAndSciencePanel({
         candidates,
         rankedMatches,
         masked,
+        theme,
         maskedCandidateLabel: (letter) => tMask("candidateCode", { letter }),
       });
     };
@@ -82,7 +85,7 @@ export function ShareAndSciencePanel({
     return () => {
       cancelled = true;
     };
-  }, [locale, userCoords.x, userCoords.y, candidates, rankedMatches, masked, tMask]);
+  }, [locale, userCoords.x, userCoords.y, candidates, rankedMatches, masked, theme, tMask]);
 
   function handleDownloadPng() {
     const canvas = canvasRef.current;

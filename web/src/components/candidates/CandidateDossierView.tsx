@@ -26,6 +26,7 @@ import {
 } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import {
   getCandidateCopy,
   type CandidatePollWave,
@@ -141,6 +142,7 @@ export function CandidateDossierView({
   const tConsensus = useTranslations("consensus");
   const tClaimTypes = useTranslations("claimTypes");
   const { masked, setMasked } = useModeMasque();
+  const { isDark } = useTheme();
   const copy = getCandidateCopy(locale);
 
   const displayName = masked
@@ -177,7 +179,11 @@ export function CandidateDossierView({
     0,
   );
 
-  const activeColor = masked ? "var(--masked-ring)" : candidate.ringColor;
+  const activeColor = masked
+    ? "var(--masked-ring)"
+    : isDark
+      ? candidate.ringColorDark
+      : candidate.ringColor;
   const partialCoverage = isPartialStanceCoverage(
     candidate.codedStanceCount,
     candidate.stanceItemsTotal,
@@ -240,6 +246,7 @@ export function CandidateDossierView({
             portraitPlateUrl={candidate.portraitPlateUrl}
             blindSealUrl={candidate.blindSealUrl}
             ringColor={candidate.ringColor}
+            ringColorDark={candidate.ringColorDark}
             size={92}
             dashedRing={candidate.status !== "active" || partialCoverage}
           />
@@ -507,7 +514,7 @@ export function CandidateDossierView({
                   <div className="mb-1.5 text-[0.72rem] uppercase tracking-[0.08em] text-[var(--ink-faint)]">
                     {copy.consensusBreakdownTitle}
                   </div>
-                  <div className="flex h-2 w-full overflow-hidden bg-[var(--paper-recessed)]">
+                  <div className="flex h-2 w-full overflow-hidden bg-[var(--chart-rail)]">
                     {CONSENSUS_ORDER.map((strength) => {
                       const count =
                         candidate.veracity.by_consensus_strength[strength] ?? 0;
@@ -636,6 +643,7 @@ export function CandidateDossierView({
         waves={candidatePolls}
         weightedPct={candidate.polling.weighted_pct}
         ringColor={candidate.ringColor}
+        ringColorDark={candidate.ringColorDark}
         windowMeta={pollingMeta}
         locale={locale}
       />

@@ -13,6 +13,7 @@ import {
 import { formatEditorialDate, formatNumber } from "@/lib/typography";
 import { partitionSymmetryGaps } from "@/lib/coverage";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { getMethodeCopy } from "./copy";
 import type { LightweightCandidate } from "./exporters";
 
@@ -54,6 +55,20 @@ function computeGiniSymmetryIndex(cellValues: readonly number[]): number {
   return Math.max(0, Math.min(1, 1 - gini));
 }
 
+/**
+ * Calibrated mineral-ink coverage heatmap ramps for Light (Edition I) and Dark
+ * (Édition Nuit) modes.
+ *
+ * Light empty stop matches `--chart-empty-cell` (`#ECEFF2`).
+ * Dark stops (`#1E252F` empty -> `#1B3345` -> `#225474` -> `#2A749C`) guarantee
+ * monotonically high WCAG AA/AAA text contrast (>= 4.63:1 to 11.75:1) against
+ * `--ink` (`#F1F3F5`) across every populated cell without blinding mid-tones.
+ */
+export const COVERAGE_HEATMAP_RAMPS = {
+  light: ["#ECEFF2", "#D7E6EE", "#5E93AE", "#025E8A"] as const,
+  dark: ["#1E252F", "#1B3345", "#225474", "#2A749C"] as const,
+} as const;
+
 export function CoverageSymmetryVisualizer({
   activeCandidates,
   quizItems,
@@ -64,6 +79,7 @@ export function CoverageSymmetryVisualizer({
   const tDomains = useTranslations("domains");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
+  const { isDark } = useTheme();
   const copy = getMethodeCopy(locale);
 
   const [layer, setLayer] = useState<CoverageLayerMode>("combined");
@@ -153,15 +169,19 @@ export function CoverageSymmetryVisualizer({
     };
   }, [activeCandidates, quizItems, claims, layer]);
 
-  // Calibrated L’Enquête mineral ink ramp via d3.scaleLinear (zero neon rainbow)
+  const activeRamp = isDark
+    ? COVERAGE_HEATMAP_RAMPS.dark
+    : COVERAGE_HEATMAP_RAMPS.light;
+
+  // Calibrated L’Enquête / Édition Nuit mineral ink ramp via d3.scaleLinear (zero neon rainbow)
   const colorScale = useMemo(() => {
     const maxVal = matrix.maxCell;
     return d3
       .scaleLinear<string>()
       .domain([0, 1, Math.max(2, maxVal * 0.55), Math.max(3, maxVal)])
-      .range(["#F3F4F6", "#D7E6EE", "#5E93AE", "#025E8A"])
+      .range([...activeRamp])
       .clamp(true);
-  }, [matrix.maxCell]);
+  }, [matrix.maxCell, activeRamp]);
 
   // SVG geometry
   const labelColW = 148;
@@ -262,10 +282,19 @@ export function CoverageSymmetryVisualizer({
         >
           <span>{copy.symmetryLegendLow}</span>
           <div className="flex h-2.5 w-24 overflow-hidden border border-[var(--rule)]">
-            <span className="h-full flex-1 bg-[#F3F4F6]" />
-            <span className="h-full flex-1 bg-[#D7E6EE]" />
-            <span className="h-full flex-1 bg-[#5E93AE]" />
-            <span className="h-full flex-1 bg-[#025E8A]" />
+            <span className="h-full flex-1 bg-[var(--chart-empty-cell)]" />
+            <span
+              className="h-full flex-1"
+              style={{ backgroundColor: activeRamp[1] }}
+            />
+            <span
+              className="h-full flex-1"
+              style={{ backgroundColor: activeRamp[2] }}
+            />
+            <span
+              className="h-full flex-1"
+              style={{ backgroundColor: activeRamp[3] }}
+            />
           </div>
           <span className="tabular">{matrix.maxCell}</span>
         </div>
@@ -350,11 +379,23 @@ export function CoverageSymmetryVisualizer({
                   {/* 8 domain heatmap cells */}
                   {row.cells.map((cell, colIdx) => {
                     const cx = labelColW + colIdx * cellW;
-                    const fill = cell.value === 0 ? "#F3F4F6" : colorScale(cell.value);
-                    const isDark = cell.value >= Math.max(2, matrix.maxCell * 0.65);
+                    const fill =
+                      cell.value === 0
+                        ? "var(--chart-empty-cell)"
+                        : colorScale(cell.value);
+                    const isHighDensityCell =
+                      cell.value >= Math.max(2, matrix.maxCell * 0.65);
                     const isHovered =
                       hovered?.candidateId === row.candidate.id &&
                       hovered?.domain === cell.domain;
+                    const cellTextFill =
+                      cell.value === 0
+                        ? "var(--chart-tick-ink)"
+                        : isDark
+                          ? "var(--ink)"
+                          : isHighDensityCell
+                            ? "var(--paper)"
+                            : "var(--ink)";
 
                     return (
                       <g
@@ -406,9 +447,9 @@ export function CoverageSymmetryVisualizer({
                           fill={fill}
                           stroke={
                             isHovered
-                              ? "#161D24"
+                              ? "var(--ink)"
                               : cell.value === 0
-                                ? "rgba(22, 29, 36, 0.08)"
+                                ? "var(--rule)"
                                 : "var(--surface-canvas)"
                           }
                           strokeWidth={isHovered ? 1.5 : 1}
@@ -418,13 +459,7 @@ export function CoverageSymmetryVisualizer({
                           y={y + cellH / 2 + 4}
                           textAnchor="middle"
                           className="tabular font-sans text-[11px] font-medium pointer-events-none"
-                          fill={
-                            cell.value === 0
-                              ? "#9B968D"
-                              : isDark
-                                ? "#FEFDFC"
-                                : "#161D24"
-                          }
+                          fill={cellTextFill}
                         >
                           {cell.value}
                         </text>
@@ -545,7 +580,7 @@ export function CoverageSymmetryVisualizer({
 
         {/* Published AuditReport Coverage Symmetry Ledger (live once audit_report.json lands) */}
         {publishedSymmetry && auditReport && (
-          <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/50 px-4 py-3.5">
+          <div className="mt-4 border-t border-[var(--rule)] bg-[var(--paper-recessed)] px-4 py-3.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className="editorial-kicker text-[var(--ink)]">
                 {copy.symmetryAuditStripTitle}

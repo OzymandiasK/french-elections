@@ -3,7 +3,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
 import { isPilotVeracitySample } from "@/lib/coverage";
+import { mineralSpectrum } from "@/lib/math";
 import { formatCoord, formatPercent } from "@/lib/typography";
+import { useTheme } from "@/components/layout/ThemeContext";
 import type { CompassCopy } from "./copy";
 import type { PlottedCandidateNode } from "./types";
 import styles from "./compass.module.css";
@@ -48,6 +50,7 @@ export function CompassTooltip({
   singleAxisNote,
 }: CompassTooltipProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const { theme } = useTheme();
   const [coords, setCoords] = useState<{ left: number; top: number } | null>(
     null,
   );
@@ -107,7 +110,9 @@ export function CompassTooltip({
   const statusText =
     !masked && entry.isArchived ? copy.statusBadge[entry.cand.status] : null;
 
-  const borderTopColor = masked ? "var(--masked-ring)" : entry.ringColor;
+  const borderTopColor = masked
+    ? "var(--masked-ring)"
+    : mineralSpectrum(entry.x, theme);
 
   return (
     <div

@@ -12,6 +12,7 @@ import {
 import type { PolicyDomain } from "@/lib/schemas";
 import { formatNumber, formatPercent, pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { useTheme } from "@/components/layout/ThemeContext";
 import { getQuizCopy, toLikertBucketKey } from "./copy";
 import type { LikertBucketKey, QuizStatsSnapshot } from "./types";
 
@@ -44,6 +45,7 @@ export function RespondentDistributions({
   const tDomains = useTranslations("domains");
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
+  const { isDark } = useTheme();
 
   const [domainFilter, setDomainFilter] = useState<PolicyDomain | "all">("all");
   const [showAllQuestions, setShowAllQuestions] = useState(false);
@@ -128,9 +130,18 @@ export function RespondentDistributions({
                   }}
                   className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
                 >
-                  <option value="all">{copy.histogramsFilterAll}</option>
+                  <option
+                    value="all"
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
+                    {copy.histogramsFilterAll}
+                  </option>
                   {availableDomains.map((dom) => (
-                    <option key={dom} value={dom}>
+                    <option
+                      key={dom}
+                      value={dom}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                    >
                       {tDomains(dom)}
                     </option>
                   ))}
@@ -148,7 +159,7 @@ export function RespondentDistributions({
                 )}
               </p>
               <div
-                className="mt-2.5 h-[3px] w-full max-w-[260px] bg-[var(--rule)]"
+                className="mt-2.5 h-[3px] w-full max-w-[260px] bg-[var(--chart-rail)]"
                 aria-hidden="true"
               >
                 <div
@@ -210,7 +221,7 @@ export function RespondentDistributions({
                             {isUserBucket ? ` · ${copy.histogramsYourPick}` : ""}
                           </span>
 
-                          <div className="relative h-[6px] w-full bg-[var(--rule)]">
+                          <div className="relative h-[6px] w-full bg-[var(--chart-rail)]">
                             {pct !== null ? (
                               <div
                                 className="h-full transition-[width] duration-300"
@@ -218,7 +229,7 @@ export function RespondentDistributions({
                                   width: `${Math.max(0, Math.min(100, pct))}%`,
                                   backgroundColor: isUserBucket
                                     ? "var(--accent)"
-                                    : "rgba(22, 29, 36, 0.32)",
+                                    : "var(--rule-strong)",
                                 }}
                               />
                             ) : isUserBucket ? (
@@ -293,7 +304,7 @@ export function RespondentDistributions({
                 <span>{formatPercent(progressRatio, locale, 0)}</span>
               </div>
               <div
-                className="mt-1 h-[3px] w-full bg-[var(--rule)]"
+                className="mt-1 h-[3px] w-full bg-[var(--chart-rail)]"
                 aria-hidden="true"
               >
                 <div
@@ -337,7 +348,7 @@ export function RespondentDistributions({
                       </span>
                     </div>
                     <div
-                      className="mt-1.5 h-[5px] w-full bg-[var(--rule)]"
+                      className="mt-1.5 h-[5px] w-full bg-[var(--chart-rail)]"
                       aria-hidden="true"
                     >
                       <div
@@ -348,7 +359,9 @@ export function RespondentDistributions({
                             ? "var(--accent)"
                             : masked
                               ? "var(--masked-ring)"
-                              : cand.ringColor,
+                              : isDark
+                                ? cand.ringColorDark
+                                : cand.ringColor,
                         }}
                       />
                     </div>

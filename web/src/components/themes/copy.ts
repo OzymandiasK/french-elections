@@ -2,6 +2,7 @@
 
 import { useLocale } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
+import { mineralSpectrum } from "@/lib/math";
 import type {
   ConsensusStrength,
   EvidenceTier,
@@ -572,6 +573,47 @@ export function getTierColor(tier: EvidenceTier): string {
     default:
       return "var(--ink-muted)";
   }
+}
+
+/**
+ * Resolves the calibrated Édition Nuit ring color for a brief candidate summary.
+ * Uses an explicit `ringColorDark` when provided, or projects a light-mode
+ * mineral spectrum hex onto the dark `mineralSpectrum` ramp so medallions and
+ * portraits retain crisp luminance on `#12161B` grounds.
+ */
+export function resolveDarkRingColor(
+  lightHex: string,
+  explicitDarkHex?: string,
+): string {
+  if (explicitDarkHex) return explicitDarkHex;
+  const parsed = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(
+    lightHex.trim(),
+  );
+  if (!parsed) return lightHex;
+  const r = Number.parseInt(parsed[1]!, 16);
+  const g = Number.parseInt(parsed[2]!, 16);
+  const b = Number.parseInt(parsed[3]!, 16);
+
+  let bestX = 0;
+  let bestDist = Number.POSITIVE_INFINITY;
+  for (let i = -50; i <= 50; i += 1) {
+    const x = i / 50;
+    const candidateHex = mineralSpectrum(x, "light");
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(candidateHex);
+    if (!m) continue;
+    const dr = r - Number.parseInt(m[1]!, 16);
+    const dg = g - Number.parseInt(m[2]!, 16);
+    const db = b - Number.parseInt(m[3]!, 16);
+    const dist = dr * dr + dg * dg + db * db;
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestX = x;
+    }
+  }
+  if (bestDist > 225) {
+    return "var(--masked-ring)";
+  }
+  return mineralSpectrum(bestX, "dark");
 }
 
 /**

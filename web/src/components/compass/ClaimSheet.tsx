@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { isPilotVeracitySample } from "@/lib/coverage";
 import type { HydratedClaim } from "@/lib/data";
+import { mineralSpectrum } from "@/lib/math";
 import type { PolicyDomain } from "@/lib/schemas";
 import {
   formatCoord,
@@ -432,6 +433,11 @@ export function ClaimSheet({
               portraitPlateUrl={cand.portraitPlateUrl}
               blindSealUrl={cand.blindSealUrl}
               ringColor={entry.ringColor}
+              ringColorDark={
+                cand.hasCoordinates && selectedDomain === "all"
+                  ? cand.ringColorDark
+                  : mineralSpectrum(entry.x, "dark")
+              }
               size={64}
               dashedRing={entry.isArchived || entry.isPartialCoverage}
             />

@@ -104,6 +104,7 @@ export interface HydratedCandidate {
   coordinates: CandidateCoordinates | null;
   hasCoordinates: boolean;
   ringColor: string;
+  ringColorDark: string;
   chesReference: ChesReferenceRecord | null;
   codedStanceCount: number;
   stanceItemsTotal: number;
@@ -557,6 +558,7 @@ function loadCorpusUncached(): CorpusData {
         coordinates: coords,
         hasCoordinates: coords !== null,
         ringColor: coords ? mineralSpectrum(coords.x) : "#6E6A62",
+        ringColorDark: coords ? mineralSpectrum(coords.x, "dark") : "#8A94A0",
         chesReference: ches,
         codedStanceCount,
         stanceItemsTotal,

@@ -29,7 +29,10 @@
     "languageLabel": "Changer de langue",
     "maskShort": "À l’aveugle",
     "unmaskShort": "Bas les masques",
-    "skipToContent": "Aller au contenu principal"
+    "skipToContent": "Aller au contenu principal",
+    "themeToDark": "Passer en mode sombre",
+    "themeToLight": "Passer en mode clair",
+    "themeToggleAria": "Changer le thème d’affichage"
   },
   "mask": {
     "inviteCta": "«\u202fJuger à l’aveugle\u202f»",
@@ -72,7 +75,10 @@
     "sheetNoEvaluatedClaims": "Évaluation à l’aveugle en cours\u202f: les affirmations de ce corpus sont en cours d’arbitrage contradictoire indépendant et ne sont publiées qu’après validation croisée.",
     "sheetFullDossierCta": "Consulter le dossier complet",
     "otherTrackedHeading": "Autres personnalités testées dans les sondages",
-    "otherTrackedNote": "Candidatures testées uniquement en hypothèses alternatives, retirées ou sous le seuil d’inclusion (2\u202f% sur au moins 3 vagues et 2 instituts)."
+    "otherTrackedNote": "Candidatures testées uniquement en hypothèses alternatives, retirées ou sous le seuil d’inclusion (2\u202f% sur au moins 3 vagues et 2 instituts).",
+    "quizInviteCta": "Découvrir mon candidat",
+    "quizInviteWhisper": "Situer vos convictions en 15 questions à l’aveugle.",
+    "quizInviteAriaLabel": "Quiz boussole politique"
   },
   "axes": {
     "xLeft": "Interventionnisme et redistribution",

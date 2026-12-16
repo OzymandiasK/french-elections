@@ -156,9 +156,18 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                   data-filtered={domainFilter !== "all" ? "true" : "false"}
                   className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
                 >
-                  <option value="all">{tDomains("all")}</option>
+                  <option
+                    value="all"
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
+                    {tDomains("all")}
+                  </option>
                   {presentDomains.map((dom) => (
-                    <option key={dom} value={dom}>
+                    <option
+                      key={dom}
+                      value={dom}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                    >
                       {tDomains(dom)}
                     </option>
                   ))}
@@ -179,9 +188,18 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                   data-filtered={sourceFilter !== "all" ? "true" : "false"}
                   className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
                 >
-                  <option value="all">{tSources("all")}</option>
+                  <option
+                    value="all"
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
+                    {tSources("all")}
+                  </option>
                   {presentSources.map((src) => (
-                    <option key={src} value={src}>
+                    <option
+                      key={src}
+                      value={src}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                    >
                       {tSources(src)}
                     </option>
                   ))}
@@ -202,9 +220,18 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                   data-filtered={typeFilter !== "all" ? "true" : "false"}
                   className="lens-phrase cursor-pointer appearance-none bg-transparent pr-1 outline-none"
                 >
-                  <option value="all">{tTypes("all")}</option>
+                  <option
+                    value="all"
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
+                    {tTypes("all")}
+                  </option>
                   {presentTypes.map((ct) => (
-                    <option key={ct} value={ct}>
+                    <option
+                      key={ct}
+                      value={ct}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                    >
                       {tTypes(ct)}
                     </option>
                   ))}
@@ -389,7 +416,7 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                             {copy.claimVerbatimHeading}
                           </div>
                           {masked ? (
-                            <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)]/50 px-3.5 py-2.5 text-[0.82rem] italic text-[var(--ink-muted)]">
+                            <div className="flex flex-wrap items-baseline justify-between gap-3 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-3.5 py-2.5 text-[0.82rem] italic text-[var(--ink-muted)]">
                               <span>{copy.claimVerbatimMasked}</span>
                               <button
                                 type="button"

@@ -471,6 +471,7 @@ export function ComparatorView({
                 portraitPlateUrl={cand.portraitPlateUrl}
                 blindSealUrl={cand.blindSealUrl}
                 ringColor={cand.ringColor}
+                ringColorDark={cand.ringColorDark}
                 size={58}
                 dashedRing={isPartial}
               />
@@ -506,6 +507,7 @@ export function ComparatorView({
                     <option
                       key={masked ? optionCand.maskedLetter : optionCand.id}
                       value={masked ? optionCand.maskedLetter : optionCand.id}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
                     >
                       {labelOf(optionCand)}
                     </option>
@@ -605,7 +607,7 @@ export function ComparatorView({
 
                   {/* Proportional Agreement Hairline Bar */}
                   {match.matchPct != null && (
-                    <div className="mt-2 h-1.5 w-full bg-[var(--paper-recessed)]">
+                    <div className="mt-2 h-1.5 w-full bg-[var(--chart-rail)]">
                       <div
                         className="h-full bg-[var(--accent)] transition-[width] duration-200"
                         style={{ width: `${Math.round(match.matchPct)}%` }}
@@ -729,7 +731,7 @@ export function ComparatorView({
                               )}
                               {evaluatedTotal > 0 && (
                                 <div
-                                  className="mt-1.5 flex h-[4px] w-full max-w-[132px] overflow-hidden bg-[var(--paper-recessed)]"
+                                  className="mt-1.5 flex h-[4px] w-full max-w-[132px] overflow-hidden bg-[var(--chart-rail)]"
                                   title={CONSENSUS_SEGMENTS.map(
                                     (seg) =>
                                       `${tConsensus(seg.key)}${locale === "fr" ? "\u202F: " : ": "}${bd[seg.key] ?? 0}`,
@@ -832,9 +834,18 @@ export function ComparatorView({
                   data-filtered={domainFilter !== "all" ? "true" : "false"}
                   className="lens-phrase cursor-pointer appearance-none bg-transparent pr-4 outline-none"
                 >
-                  <option value="all">{tDomains("all")}</option>
+                  <option
+                    value="all"
+                    className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                  >
+                    {tDomains("all")}
+                  </option>
                   {CORE_DOMAINS.map((dom) => (
-                    <option key={dom} value={dom}>
+                    <option
+                      key={dom}
+                      value={dom}
+                      className="bg-[var(--paper-elevated)] text-[var(--ink)]"
+                    >
                       {tDomains(dom)}
                     </option>
                   ))}
