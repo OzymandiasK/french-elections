@@ -1,0 +1,350 @@
+# =============================================================================
+# France 2027 — Bas les masques (`french-elections`)
+# Continuous Integration Workflow
+#
+# Runs three independent, parallel verification gates on every push and PR:
+#   1. `pipeline-check` — Python 3.12 + uv locked dev env, Ruff lint, pytest,
+#                         and cross-file `fe-pipeline validate-all` gate.
+#   2. `web-check`      — Node 22 + npm ci, unit tests, Next.js typegen + tsc,
+#                         ESLint, and offline standalone production build.
+#   3. `hygiene-check`  — Anti-peek blind/cache/secret tracking guard, shell
+#                         syntax + ShellCheck on `infra/*.sh`, zero
+#                         `vertexaisearch` URL guard, and credential scan.
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Least-privilege token scope: read-only checkout, zero repository write access.
+permissions:
+  contents: read
+
+# Cancel superseded runs for the same PR or branch ref to conserve CI minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Python Pipeline Quality & Cross-File Data Integrity Gate
+  # ---------------------------------------------------------------------------
+  pipeline-check:
+    name: Pipeline (Python 3.12 + uv)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      # Pin uv explicitly to the Python 3.12 interpreter installed below.
+      UV_PYTHON: "3.12"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Cache uv downloads keyed on `pipeline/uv.lock` and `pipeline/pyproject.toml`.
+      - name: Set up uv with dependency cache
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pipeline/uv.lock
+            pipeline/pyproject.toml
+
+      # `--locked` guarantees `pipeline/uv.lock` stays synchronized with `pyproject.toml`.
+      - name: Install pipeline dependencies (locked + dev group)
+        run: uv sync --locked --group dev
+
+      - name: Lint pipeline with Ruff
+        run: uv run ruff check src tests
+
+      - name: Run pipeline pytest suite
+        run: uv run pytest -q
+
+      - name: Run cross-file corpus integrity gate
+        run: uv run fe-pipeline validate-all
+
+  # ---------------------------------------------------------------------------
+  # 2. Next.js Web Application Tests, Types, Lint & Offline Production Build
+  # ---------------------------------------------------------------------------
+  web-check:
+    name: Web (Next.js + Node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      # Force in-memory quiz stats backend and disable telemetry so zero external
+      # network or Firestore calls ever occur during CI tests or SSG builds.
+      QUIZ_STATS_BACKEND: memory
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Cache npm packages keyed on the committed `web/package-lock.json`.
+      - name: Set up Node.js 22 with npm cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "web/package-lock.json"
+
+      # Matches `web/Dockerfile`: `--legacy-peer-deps` preserves deterministic
+      # `npm ci` compatibility across npm 10/11 lockfiles.
+      - name: Install web dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run web unit tests
+        run: npm test
+
+      # `web/next-env.d.ts` and `web/.next/types/` are gitignored; generate them
+      # on a fresh checkout so `tsc --noEmit` resolves CSS modules and route types.
+      - name: Generate Next.js route and module type declarations
+        run: npx next typegen
+
+      - name: Type-check with TypeScript
+        run: npx tsc --noEmit
+
+      - name: Lint with ESLint
+        run: npm run lint
+
+      # Automatically runs `prebuild` (`scripts/sync-portraits.mjs`) then `next build`.
+      - name: Build Next.js production bundle
+        run: npm run build
+
+  # ---------------------------------------------------------------------------
+  # 3. Repository Hygiene, IaC Shell Verification & Secret / Grounding Guards
+  # ---------------------------------------------------------------------------
+  hygiene-check:
+    name: Hygiene, Shell & Secret Guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Anti-peek blinding (`data/blind/`), ephemeral caches (`data/cache/`),
+      # and local operator configs (`infra/config.env`, `.env*`) must never be tracked.
+      - name: Guard against git-tracked blind, cache, or secret config files
+        run: |
+          set -euo pipefail
+          violations=()
+
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              violations+=("$path")
+            fi
+          done < <(git ls-files -- data/blind data/cache infra/config.env)
+
+          while IFS= read -r path; do
+            if [[ -n "$path" ]]; then
+              violations+=("$path")
+            fi
+          done < <(git ls-files | grep -E '(^|/)\.env(\.|$)' | grep -vE '\.(example|sample)$' || true)
+
+          if [[ "${#violations[@]}" -gt 0 ]]; then
+            echo "::error::Forbidden git-tracked files detected (must remain untracked/gitignored):"
+            printf '  - %s\n' "${violations[@]}"
+            exit 1
+          fi
+          echo "OK: zero git-tracked files under data/blind/, data/cache/, infra/config.env, or .env*."
+
+      # Verify bash syntax on every IaC script and run ShellCheck (`-S warning`)
+      # when available (pre-installed on `ubuntu-latest`).
+      - name: Validate infra/*.sh syntax and ShellCheck
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          scripts=(infra/*.sh)
+
+          if [[ "${#scripts[@]}" -eq 0 ]]; then
+            echo "::error::No shell scripts matched infra/*.sh"
+            exit 1
+          fi
+
+          bash -n "${scripts[@]}"
+          echo "OK: bash -n passed for ${#scripts[@]} script(s): ${scripts[*]}"
+
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S warning "${scripts[@]}"
+            echo "OK: shellcheck -S warning passed for ${#scripts[@]} script(s)."
+          else
+            echo "::notice::shellcheck not installed in this environment; skipped static lint."
+          fi
+
+      # Reject Google Search grounding redirect URLs (`vertexaisearch`) in
+      # committed data and web sources (pruning `data/blind/` and `data/cache/`).
+      - name: Verify zero vertexaisearch URLs across data/ and web/
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          pattern = re.compile(r"vertexaisearch", re.IGNORECASE)
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z", "--", "data", "web"]
+          ).split(b"\0")
+
+          scanned = 0
+          hits: list[tuple[str, int]] = []
+          for raw_path in tracked:
+              if not raw_path:
+                  continue
+              rel = raw_path.decode("utf-8")
+              if rel.startswith(("data/blind/", "data/cache/")):
+                  continue
+              path = Path(rel)
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              if b"\x00" in data[:8192]:
+                  continue
+              scanned += 1
+              for lineno, line in enumerate(
+                  data.decode("utf-8", errors="ignore").splitlines(), start=1
+              ):
+                  if pattern.search(line):
+                      hits.append((rel, lineno))
+
+          if hits:
+              for rel, lineno in hits:
+                  print(
+                      f"::error file={rel},line={lineno}::"
+                      "Disallowed vertexaisearch grounding URL detected."
+                  )
+              sys.exit(1)
+
+          print(f"OK: zero vertexaisearch URLs across {scanned} tracked text files in data/ and web/.")
+          PY
+
+      # Scan committed `data/` and `web/` assets for private key files, PEM
+      # blocks, GCP service-account JSON keys, or hardcoded cloud/API tokens.
+      # Never prints matched secret values to CI logs.
+      - name: Verify zero leaked credentials or private keys across data/ and web/
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          forbidden_ext = (".pem", ".key", ".p12", ".pfx", ".jks")
+          forbidden_name_re = re.compile(r"service[-_]?account.*\.json$", re.IGNORECASE)
+          secret_patterns: list[tuple[str, re.Pattern[str]]] = [
+              (
+                  "PEM private key block",
+                  re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
+              ),
+              (
+                  "GCP service-account JSON key",
+                  re.compile(r'"type"\s*:\s*"service_account"'),
+              ),
+              (
+                  "GCP service-account private_key_id",
+                  re.compile(r'"private_key_id"\s*:\s*"[0-9a-fA-F]{32,}"'),
+              ),
+              (
+                  "Google API key (AIza...)",
+                  re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
+              ),
+              (
+                  "Google OAuth client secret (GOCSPX-...)",
+                  re.compile(r"\bGOCSPX-[0-9A-Za-z_-]{20,}\b"),
+              ),
+              (
+                  "Google OAuth access token (ya29....)",
+                  re.compile(r"\bya29\.[0-9A-Za-z_-]{20,}\b"),
+              ),
+              (
+                  "GitHub token (ghp_/gho_/ghu_/ghs_/ghr_)",
+                  re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"),
+              ),
+              (
+                  "GitHub fine-grained PAT (github_pat_...)",
+                  re.compile(r"\bgithub_pat_[A-Za-z0-9_]{22,}\b"),
+              ),
+              (
+                  "AWS Access Key ID (AKIA...)",
+                  re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+              ),
+              (
+                  "Anthropic API key (sk-ant-...)",
+                  re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"),
+              ),
+              (
+                  "OpenAI API key (sk-...)",
+                  re.compile(r"\bsk-(?:proj-[A-Za-z0-9_-]{20,}|[A-Za-z0-9]{32,})\b"),
+              ),
+              (
+                  "Slack token (xox...)",
+                  re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b"),
+              ),
+              (
+                  "Hardcoded JWT token",
+                  re.compile(
+                      r"\beyJhbGciOi[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"
+                  ),
+              ),
+          ]
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z", "--", "data", "web"]
+          ).split(b"\0")
+
+          scanned = 0
+          violations: list[tuple[str, int, str]] = []
+          for raw_path in tracked:
+              if not raw_path:
+                  continue
+              rel = raw_path.decode("utf-8")
+              if rel.startswith(("data/blind/", "data/cache/")):
+                  continue
+              path = Path(rel)
+              if not path.is_file():
+                  continue
+
+              lower_name = path.name.lower()
+              if lower_name.endswith(forbidden_ext) or forbidden_name_re.search(lower_name):
+                  violations.append((rel, 1, "Forbidden key/credential filename"))
+                  continue
+
+              data = path.read_bytes()
+              if b"\x00" in data[:8192]:
+                  continue
+
+              scanned += 1
+              for lineno, line in enumerate(
+                  data.decode("utf-8", errors="ignore").splitlines(), start=1
+              ):
+                  for label, rx in secret_patterns:
+                      if rx.search(line):
+                          violations.append((rel, lineno, label))
+
+          if violations:
+              for rel, lineno, label in violations:
+                  print(
+                      f"::error file={rel},line={lineno}::"
+                      f"Potential leaked credential detected ({label})."
+                  )
+              sys.exit(1)
+
+          print(
+              f"OK: zero leaked credentials or private keys across {scanned} "
+              "tracked text files in data/ and web/."
+          )
+          PY
