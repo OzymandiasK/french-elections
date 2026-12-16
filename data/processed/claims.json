@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-16T00:57:02.713728Z",
+  "exported_at": "2026-12-16T15:46:21.119569Z",
   "filters_applied": {
     "relinked_from_vault": "relink_vault.json",
     "require_complete": true
@@ -7,7 +7,7 @@
   "record_count": 32,
   "records": [
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216130719/https://www.pcf.fr/posts/3HQUMvhJ76Oe14YtyVHzsf/au-ministere-de-l-interieur-pour-porter-la-voix-des-elus-locaux",
       "blind_id": "00218d3e-741f-49ab-886f-49f71edbe198",
       "candidate_id": "roussel",
       "citations": [
@@ -204,8 +204,23 @@
         "en": "A net recruitment of 60,000 additional officers across France's national police, gendarmerie, and customs, paired with pay increases, is fiscally sustainable and operationally feasible within existing state recruitment and training capacity over a five-year term.",
         "fr": "Le recrutement net de 60 000 fonctionnaires supplémentaires dans la police nationale, la gendarmerie et les douanes, accompagné d’une revalorisation salariale, est soutenable sur le plan budgétaire et réalisable au regard des capacités de recrutement et de formation de l’État à l’échelle d’un quinquennat."
       },
-      "revisions": [],
-      "source_type": "party_platform",
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2025-roussel-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Audit D15 et archivage D16 : reclassement de source_type (« party_platform » → « public_statement ») et ajout de l’instantané Wayback Machine vérifié HTTP 200 (aucune modification du score ni du consensus).",
+            "en": "D15 provenance audit & D16 archiving: reclassified source_type ('party_platform' -> 'public_statement') and attached live HTTP 200 verified Wayback Machine snapshot (no change to score or consensus)."
+          },
+          "previous_score": 19.0,
+          "new_score": 19.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.pcf.fr/posts/3HQUMvhJ76Oe14YtyVHzsf/au-ministere-de-l-interieur-pour-porter-la-voix-des-elus-locaux",
+          "archive_url": "https://web.archive.org/web/20261216130719/https://www.pcf.fr/posts/3HQUMvhJ76Oe14YtyVHzsf/au-ministere-de-l-interieur-pour-porter-la-voix-des-elus-locaux"
+        }
+      ],
+      "source_type": "public_statement",
       "source_url": "https://www.pcf.fr/posts/3HQUMvhJ76Oe14YtyVHzsf/au-ministere-de-l-interieur-pour-porter-la-voix-des-elus-locaux",
       "statement_date": "2025-01-21",
       "verbatim_quote_en": "Seven priority workstreams were identified and advanced by elected officials: recruiting 60,000 civil servants across the police, gendarmerie, and customs, raising salaries, repealing the judicial police reform, targeting high-level trafficking, expanding gendarmerie brigades and police stations, and protecting and clarifying the mandate of municipal police.",
@@ -214,7 +229,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261207211811/https://lcp.fr/actualites/delinquance-des-mineurs-la-proposition-de-loi-de-gabriel-attal-pour-restaurer-l-autorite",
       "blind_id": "e37e41ea-1070-4dd2-8e4e-78aec670a101",
       "candidate_id": "attal",
       "citations": [
@@ -405,8 +420,23 @@
         "en": "In France, minors are currently twice as represented as the rest of the population among suspects in assault and battery cases, and four times as represented in drug-trafficking offenses.",
         "fr": "En France, les mineurs sont aujourd’hui deux fois plus représentés que le reste de la population parmi les mis en cause pour coups et blessures volontaires, et quatre fois plus dans les affaires de trafic de stupéfiants."
       },
-      "revisions": [],
-      "source_type": "parliamentary_record",
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2025-attal-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Audit D15 et archivage D16 : reclassement de source_type (« parliamentary_record » → « public_statement ») et ajout de l’instantané Wayback Machine vérifié HTTP 200 (aucune modification du score ni du consensus).",
+            "en": "D15 provenance audit & D16 archiving: reclassified source_type ('parliamentary_record' -> 'public_statement') and attached live HTTP 200 verified Wayback Machine snapshot (no change to score or consensus)."
+          },
+          "previous_score": 39.5,
+          "new_score": 39.5,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://lcp.fr/actualites/delinquance-des-mineurs-la-proposition-de-loi-de-gabriel-attal-pour-restaurer-l-autorite",
+          "archive_url": "https://web.archive.org/web/20261207211811/https://lcp.fr/actualites/delinquance-des-mineurs-la-proposition-de-loi-de-gabriel-attal-pour-restaurer-l-autorite"
+        }
+      ],
+      "source_type": "public_statement",
       "source_url": "https://lcp.fr/actualites/delinquance-des-mineurs-la-proposition-de-loi-de-gabriel-attal-pour-restaurer-l-autorite",
       "statement_date": "2025-02-13",
       "verbatim_quote_en": "Do we really believe young people in 2025 are the same as in 1945, when minors today are twice as represented in assault and battery cases as the rest of the population, and four times as represented in drug trafficking?",
@@ -415,7 +445,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261211223928/https://www.publicsenat.fr/actualites/politique/immigration-comment-une-proposition-de-loi-des-senateurs-ps-tente-de-dejouer-les-plans-de-marine-le-pen",
       "blind_id": "9927a059-b5ab-4726-9185-fb8efd6112e0",
       "candidate_id": "lepen",
       "citations": [
@@ -647,8 +677,23 @@
         "en": "Enshrining a 'constitutional shield' on immigration via an Article 11 referendum would legally empower French judges to set aside conflicting European Union and international law without violating France's constitutional revision rules or treaty obligations.",
         "fr": "L’inscription par référendum de l’article 11 d’un « bouclier constitutionnel » en matière migratoire permettrait juridiquement aux juges français d’écarter toute règle contraire de droit de l’Union européenne ou de droit international sans violer les engagements conventionnels de la France ni la Constitution."
       },
-      "revisions": [],
-      "source_type": "parliamentary_record",
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2025-lepen-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Audit D15 et archivage D16 : reclassement de source_type (« parliamentary_record » → « public_statement ») et ajout de l’instantané Wayback Machine vérifié HTTP 200 (aucune modification du score ni du consensus).",
+            "en": "D15 provenance audit & D16 archiving: reclassified source_type ('parliamentary_record' -> 'public_statement') and attached live HTTP 200 verified Wayback Machine snapshot (no change to score or consensus)."
+          },
+          "previous_score": 14.0,
+          "new_score": 14.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/immigration-comment-une-proposition-de-loi-des-senateurs-ps-tente-de-dejouer-les-plans-de-marine-le-pen",
+          "archive_url": "https://web.archive.org/web/20261211223928/https://www.publicsenat.fr/actualites/politique/immigration-comment-une-proposition-de-loi-des-senateurs-ps-tente-de-dejouer-les-plans-de-marine-le-pen"
+        }
+      ],
+      "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/immigration-comment-une-proposition-de-loi-des-senateurs-ps-tente-de-dejouer-les-plans-de-marine-le-pen",
       "statement_date": "2025-05-16",
       "verbatim_quote_en": "these provisions will constitute a 'constitutional shield' enabling French judges to set aside any rule of international or European Union law that conflicts with it",
@@ -657,7 +702,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261031013753/https://www.publicsenat.fr/actualites/politique/deboutes-du-droit-dasile-bruno-retailleau-met-la-pression-sur-renaissance-et-horizons-dans-lapplication-du-futur-cadre-migratoire-europeen",
       "blind_id": "214369fc-1cf1-4d47-8f9b-1a2589413cd4",
       "candidate_id": "retailleau",
       "citations": [
@@ -877,7 +922,22 @@
         "en": "In France between 2024 and 2025, apprehensions of undocumented foreign nationals rose by roughly 30%, while effective enforcement of deportation orders remains the primary bottleneck.",
         "fr": "En France, entre 2024 et 2025, les interpellations d’étrangers en situation irrégulière ont progressé d’environ 30 %, tandis que le taux d’exécution effective des éloignements demeure le principal goulet d’étranglement."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-retailleau-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 66.0,
+          "new_score": 66.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/deboutes-du-droit-dasile-bruno-retailleau-met-la-pression-sur-renaissance-et-horizons-dans-lapplication-du-futur-cadre-migratoire-europeen",
+          "archive_url": "https://web.archive.org/web/20261031013753/https://www.publicsenat.fr/actualites/politique/deboutes-du-droit-dasile-bruno-retailleau-met-la-pression-sur-renaissance-et-horizons-dans-lapplication-du-futur-cadre-migratoire-europeen"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/deboutes-du-droit-dasile-bruno-retailleau-met-la-pression-sur-renaissance-et-horizons-dans-lapplication-du-futur-cadre-migratoire-europeen",
       "statement_date": "2026-06-08",
@@ -887,7 +947,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261210173728/https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
       "blind_id": "9cd13ff0-daa7-46f2-b6c5-22ce5757b1e1",
       "candidate_id": "lisnard",
       "citations": [
@@ -1041,7 +1101,22 @@
         "en": "In France, the tax and social-contribution wedge represents 47% of total labor cost for an average worker, compared with a European average of 35%.",
         "fr": "En France, le coin socio-fiscal représente 47 % du coût total du travail pour un salarié moyen, contre une moyenne européenne de 35 %."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lisnard-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 57.0,
+          "new_score": 57.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
+          "archive_url": "https://web.archive.org/web/20261210173728/https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
       "statement_date": "2026-07-03",
@@ -1051,7 +1126,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214004557/https://www.unenouvelleenergie.fr/notre-programme/securite/",
       "blind_id": "7cb476cc-9f8c-4c0d-be4d-a8121464bcc4",
       "candidate_id": "lisnard",
       "citations": [
@@ -1248,7 +1323,22 @@
         "en": "In France since 2017, recorded assault and battery offenses have risen by 51%, homicides by 16%, and attempted homicides by 90%.",
         "fr": "En France, depuis 2017, les faits enregistrés de coups et blessures volontaires ont augmenté de 51 %, les homicides de 16 % et les tentatives d’homicide de 90 %."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lisnard-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 82.5,
+          "new_score": 82.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.unenouvelleenergie.fr/notre-programme/securite/",
+          "archive_url": "https://web.archive.org/web/20261214004557/https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        }
+      ],
       "source_type": "party_platform",
       "source_url": "https://www.unenouvelleenergie.fr/notre-programme/securite/",
       "statement_date": "2026-07-22",
@@ -1258,7 +1348,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216014020/https://www.unenouvelleenergie.fr/notre-programme/sante/",
       "blind_id": "8a9d6dbd-fa98-462d-a3ac-7860c5bdf520",
       "candidate_id": "lisnard",
       "citations": [
@@ -1448,7 +1538,22 @@
         "en": "Differentiating public health-insurance reimbursement rates by local physician density while expanding direct patient access to nurses, physiotherapists, and pharmacists reduces medical deserts and relieves general practitioners without restricting doctors' freedom of location.",
         "fr": "Moduler les taux de remboursement de l’Assurance maladie selon la densité médicale territoriale et élargir l’accès direct aux infirmiers, kinésithérapeutes et pharmaciens permet de résorber les déserts médicaux et de désengorger les médecins généralistes sans contraindre leur liberté d’installation."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lisnard-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 46.0,
+          "new_score": 46.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+          "archive_url": "https://web.archive.org/web/20261216014020/https://www.unenouvelleenergie.fr/notre-programme/sante/"
+        }
+      ],
       "source_type": "party_platform",
       "source_url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
       "statement_date": "2026-07-22",
@@ -1458,7 +1563,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261213235738/https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
       "blind_id": "5e059196-6935-485f-8bd5-d5ab04f40e65",
       "candidate_id": "glucksmann",
       "citations": [
@@ -1619,7 +1724,22 @@
         "en": "Higher inheritance taxation targeting only the top 1% of largest estates in France would generate 15 billion euros in annual tax revenue to finance higher net wages.",
         "fr": "Une taxation renforcée ciblant uniquement les 1 % des plus gros héritages en France permettrait de dégager 15 milliards d’euros de recettes fiscales annuelles pour financer une hausse des salaires nets."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-glucksmann-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 39.0,
+          "new_score": 39.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+          "archive_url": "https://web.archive.org/web/20261213235738/https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
       "statement_date": "2026-08-24",
@@ -1629,7 +1749,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261213235738/https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
       "blind_id": "059a815c-3613-4067-a226-767adfef0ca8",
       "candidate_id": "glucksmann",
       "citations": [
@@ -1811,7 +1931,22 @@
         "en": "According to OECD data, France's school system is among those that reproduce socioeconomic inequality most strongly in Europe, and a primary school teacher in France earns less than a primary school teacher in Portugal or Slovenia.",
         "fr": "Selon les données de l’OCDE, le système scolaire français figure parmi ceux qui reproduisent le plus fortement les inégalités socio-économiques en Europe, et un enseignant du primaire en France gagne moins qu’un enseignant du primaire au Portugal ou en Slovénie."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-glucksmann-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 73.0,
+          "new_score": 73.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+          "archive_url": "https://web.archive.org/web/20261213235738/https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
       "statement_date": "2026-08-24",
@@ -1821,7 +1956,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261128221238/https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe",
       "blind_id": "974896ab-bb34-468e-be48-8e13ac80d1f9",
       "candidate_id": "attal",
       "citations": [
@@ -1979,7 +2114,22 @@
         "en": "School enrollment in France is declining by tens of thousands of students per year and is projected to fall by 1.7 million students over the next ten years due to demographic decline.",
         "fr": "Les effectifs scolaires en France reculent de plusieurs dizaines de milliers d’élèves par an et devraient diminuer de 1,7 million d’élèves d’ici dix ans sous l’effet de la baisse démographique."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-attal-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 91.5,
+          "new_score": 91.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe",
+          "archive_url": "https://web.archive.org/web/20261128221238/https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe",
       "statement_date": "2026-08-25",
@@ -1989,7 +2139,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216130732/https://www.pcf.fr/posts/6yYM3u5UWiybJfZiAu4NUz/universite-d-ete-2026-discours-de-fabien-roussel",
       "blind_id": "fc7542e3-c597-4df0-9d1f-764cc676ee00",
       "candidate_id": "roussel",
       "citations": [
@@ -2143,7 +2293,22 @@
         "en": "In France, cumulative five-year inflation has reached 20% while real wages have stagnated, and women's total wage income remains 22% lower than men's.",
         "fr": "En France, l’inflation cumulée sur cinq ans atteint 20 % tandis que les salaires stagnent en termes réels, et le revenu salarial des femmes demeure inférieur de 22 % à celui des hommes."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-roussel-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 60.5,
+          "new_score": 60.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.pcf.fr/posts/6yYM3u5UWiybJfZiAu4NUz/universite-d-ete-2026-discours-de-fabien-roussel",
+          "archive_url": "https://web.archive.org/web/20261216130732/https://www.pcf.fr/posts/6yYM3u5UWiybJfZiAu4NUz/universite-d-ete-2026-discours-de-fabien-roussel"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.pcf.fr/posts/6yYM3u5UWiybJfZiAu4NUz/universite-d-ete-2026-discours-de-fabien-roussel",
       "statement_date": "2026-08-26",
@@ -2153,7 +2318,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261213223556/https://attalpresident.fr/programme/mesures/quotas-migratoires-revises",
       "blind_id": "334dcf0f-2fe1-48b6-b977-352c76321044",
       "candidate_id": "attal",
       "citations": [
@@ -2403,7 +2568,22 @@
         "en": "Under French constitutional law and European Union law, the French Parliament can enact binding biennial immigration quotas differentiated by occupation, geographic region of origin, and nationality.",
         "fr": "En droit constitutionnel français et en droit de l’Union européenne, le Parlement peut voter tous les deux ans des quotas migratoires limitatifs différenciés par métier, par zone géographique d’origine et par nationalité."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-attal-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 35.0,
+          "new_score": 35.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises",
+          "archive_url": "https://web.archive.org/web/20261213223556/https://attalpresident.fr/programme/mesures/quotas-migratoires-revises"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises",
       "statement_date": "2026-09-06",
@@ -2413,7 +2593,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261213211538/https://www.avecretailleau.fr/projet/theme/electricite",
       "blind_id": "1d032cd9-1a39-4435-913a-f83ba357edba",
       "candidate_id": "retailleau",
       "citations": [
@@ -2716,7 +2896,22 @@
         "en": "Extending the operating lifetime of existing French nuclear reactors to 80 years lowers the unit cost of nuclear electricity, and new EPR2 reactors generate power at a lower full system cost than subsidized renewables once grid-integration costs of intermittency are included.",
         "fr": "Prolonger la durée de fonctionnement des réacteurs nucléaires existants jusqu’à 80 ans réduit le coût du mégawattheure nucléaire, et les nouveaux réacteurs EPR2 produisent de l’électricité à un coût complet inférieur aux énergies renouvelables subventionnées intégrant les coûts d’adaptation du réseau liés à l’intermittence."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-retailleau-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 51.5,
+          "new_score": 51.5,
+          "previous_consensus": "contested",
+          "new_consensus": "contested",
+          "source_url": "https://www.avecretailleau.fr/projet/theme/electricite",
+          "archive_url": "https://web.archive.org/web/20261213211538/https://www.avecretailleau.fr/projet/theme/electricite"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.avecretailleau.fr/projet/theme/electricite",
       "statement_date": "2026-09-22",
@@ -2726,7 +2921,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20260924035120/https://www.publicsenat.fr/actualites/politique/jean-luc-melenchon-denonce-un-gouvernement-depasse-face-a-la-flambee-des-prix-des-carburants",
       "blind_id": "47cef634-0e9f-460a-ac8f-d9295ec6eb70",
       "candidate_id": "melenchon",
       "citations": [
@@ -2908,7 +3103,22 @@
         "en": "In France, a VAT reduction on motor fuels is ineffective at lowering retail pump prices because tax cuts are not guaranteed to pass through fully to consumers, as illustrated by the French restaurant VAT cut allegedly having zero effect on consumer prices.",
         "fr": "En France, une baisse de la TVA sur les carburants est inefficace pour faire baisser durablement les prix à la pompe car la réduction fiscale n’est pas garantie d’être intégralement répercutée au consommateur, à l’instar de la baisse de TVA dans la restauration dont l’effet sur les prix aurait été nul."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-melenchon-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 27.0,
+          "new_score": 27.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/jean-luc-melenchon-denonce-un-gouvernement-depasse-face-a-la-flambee-des-prix-des-carburants",
+          "archive_url": "https://web.archive.org/web/20260924035120/https://www.publicsenat.fr/actualites/politique/jean-luc-melenchon-denonce-un-gouvernement-depasse-face-a-la-flambee-des-prix-des-carburants"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/jean-luc-melenchon-denonce-un-gouvernement-depasse-face-a-la-flambee-des-prix-des-carburants",
       "statement_date": "2026-09-23",
@@ -2918,7 +3128,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261202210305/https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution",
       "blind_id": "d023f0df-01d5-4211-b378-0757e95dec22",
       "candidate_id": "retailleau",
       "citations": [
@@ -3114,7 +3324,22 @@
         "en": "Under current French constitutional jurisprudence, enacting mandatory minimum sentences, reforming the juvenile sentencing discount, and expanding detention for foreign nationals deemed dangerous are legally impossible without first amending the Constitution.",
         "fr": "En l’état de la jurisprudence constitutionnelle française, l’instauration de peines planchers, la réforme de l’excuse de minorité et le renforcement de la rétention des étrangers jugés dangereux sont juridiquement impossibles sans révision préalable de la Constitution."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-retailleau-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 16.5,
+          "new_score": 16.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution",
+          "archive_url": "https://web.archive.org/web/20261202210305/https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution",
       "statement_date": "2026-09-24",
@@ -3124,7 +3349,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214215209/https://www.avecretailleau.fr/projet/theme/education",
       "blind_id": "31a3632a-0f24-4f91-9986-b2b6c8b786d0",
       "candidate_id": "retailleau",
       "citations": [
@@ -3343,7 +3568,22 @@
         "en": "Over ten years, French students' average scores in the OECD PISA survey declined by 44 points in reading and 38 points in mathematics, equivalent to roughly two years of schooling based on a benchmark of 20 points per school year.",
         "fr": "En dix ans, le score moyen des élèves français dans l’enquête PISA de l’OCDE a baissé de 44 points en compréhension de l’écrit et de 38 points en mathématiques, ce qui équivaut à environ deux années de scolarité sur la base d’une correspondance d’environ 20 points par année."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-retailleau-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 81.0,
+          "new_score": 81.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.avecretailleau.fr/projet/theme/education",
+          "archive_url": "https://web.archive.org/web/20261214215209/https://www.avecretailleau.fr/projet/theme/education"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.avecretailleau.fr/projet/theme/education",
       "statement_date": "2026-09-24",
@@ -3353,7 +3593,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261125162421/https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
       "blind_id": "cb715d42-9ec5-4f5c-bc8c-a8ae5011515d",
       "candidate_id": "lepen",
       "citations": [
@@ -3591,7 +3831,22 @@
         "en": "Abolishing nearly all French state agencies and public operators would generate 3.4 billion euros in budgetary savings in the single year 2027.",
         "fr": "La suppression de la quasi-totalité des agences et opérateurs de l’État français permettrait de générer 3,4 milliards d’euros d’économies budgétaires dès l’année 2027."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lepen-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 20.5,
+          "new_score": 20.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
+          "archive_url": "https://web.archive.org/web/20261125162421/https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f",
       "statement_date": "2026-10-06",
@@ -3601,7 +3856,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261208004712/https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
       "blind_id": "50865637-3428-43c5-a5d3-1aea1844f4bd",
       "candidate_id": "glucksmann",
       "citations": [
@@ -3904,7 +4159,22 @@
         "en": "Permanent confiscation by the European Union of frozen Russian sovereign asset principal to finance military and economic support for Ukraine is legally feasible under international law without major risk to eurozone financial stability.",
         "fr": "La saisie définitive par l’Union européenne du capital des avoirs souverains russes gelés afin de financer le soutien militaire et économique à l’Ukraine est juridiquement réalisable en droit international et sans risque majeur pour la stabilité financière de la zone euro."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-glucksmann-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 28.0,
+          "new_score": 28.0,
+          "previous_consensus": "contested",
+          "new_consensus": "contested",
+          "source_url": "https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
+          "archive_url": "https://web.archive.org/web/20261208004712/https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
       "statement_date": "2026-10-09",
@@ -3914,7 +4184,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214002454/https://marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
       "blind_id": "6e0356bd-0b27-4577-a5e2-e58f0431f784",
       "candidate_id": "lepen",
       "citations": [
@@ -4128,8 +4398,23 @@
         "en": "Renegotiating European electricity pricing rules so France sets its domestic tariff autonomously based on its nuclear and hydroelectric fleet while negotiating exports would durably restore French energy competitiveness.",
         "fr": "Renégocier les règles européennes de tarification de l’électricité afin que la France fixe de manière autonome son prix intérieur sur la base de son parc nucléaire et hydraulique tout en négociant ses exportations restaurerait durablement la compétitivité énergétique française."
       },
-      "revisions": [],
-      "source_type": "official_program",
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lepen-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Audit D15 et archivage D16 : reclassement de source_type (« official_program » → « public_statement ») et ajout de l’instantané Wayback Machine vérifié HTTP 200 (aucune modification du score ni du consensus).",
+            "en": "D15 provenance audit & D16 archiving: reclassified source_type ('official_program' -> 'public_statement') and attached live HTTP 200 verified Wayback Machine snapshot (no change to score or consensus)."
+          },
+          "previous_score": 35.0,
+          "new_score": 35.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+          "archive_url": "https://web.archive.org/web/20261214002454/https://marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+        }
+      ],
+      "source_type": "public_statement",
       "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
       "statement_date": "2026-10-14",
       "verbatim_quote_en": "Marine Le Pen will renegotiate electricity pricing with our partners. France will set its own domestic price and negotiate its exports. In doing so, it will recover the competitiveness afforded by its investments in nuclear and hydroelectric power.",
@@ -4138,7 +4423,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214002454/https://marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
       "blind_id": "1af234d4-00c4-493c-9f02-2671858a8aa8",
       "candidate_id": "lepen",
       "citations": [
@@ -4364,8 +4649,23 @@
         "en": "Since 2017, France's gross financial contribution to the European Union budget has increased by 40% and its net contribution has nearly doubled to nearly 10 billion euros per year.",
         "fr": "Depuis 2017, la contribution financière brute de la France au budget de l’Union européenne a augmenté de 40 % et sa contribution nette a presque doublé pour atteindre près de 10 milliards d’euros par an."
       },
-      "revisions": [],
-      "source_type": "official_program",
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lepen-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Audit D15 et archivage D16 : reclassement de source_type (« official_program » → « public_statement ») et ajout de l’instantané Wayback Machine vérifié HTTP 200 (aucune modification du score ni du consensus).",
+            "en": "D15 provenance audit & D16 archiving: reclassified source_type ('official_program' -> 'public_statement') and attached live HTTP 200 verified Wayback Machine snapshot (no change to score or consensus)."
+          },
+          "previous_score": 79.0,
+          "new_score": 79.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+          "archive_url": "https://web.archive.org/web/20261214002454/https://marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+        }
+      ],
+      "source_type": "public_statement",
       "source_url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
       "statement_date": "2026-10-14",
       "verbatim_quote_en": "Since 2017, France's gross contribution has increased by 40% and its net contribution has nearly doubled. Today it reaches almost 10 billion euros, despite our country's poor budgetary situation.",
@@ -4374,7 +4674,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216015024/https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4",
       "blind_id": "2df763ee-b3b8-4683-9ea7-d7058124ce32",
       "candidate_id": "melenchon",
       "citations": [
@@ -4641,7 +4941,22 @@
         "en": "Over the past twenty-five years, French public hospitals have lost 80,000 beds as well as hundreds of maternity wards and emergency departments, while 6 million residents lack a primary care physician and more than one-third of the population lives in a medical desert.",
         "fr": "En vingt-cinq ans, l’hôpital public français a perdu 80 000 lits ainsi que des centaines de maternités et de services d’urgence, tandis que 6 millions de personnes n’ont pas de médecin traitant et que plus d’un tiers de la population vit dans un désert médical."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-melenchon-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 63.0,
+          "new_score": 63.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/",
+          "archive_url": "https://web.archive.org/web/20261216015024/https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/",
       "statement_date": "2026-11-07",
@@ -4651,7 +4966,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214011120/https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1",
       "blind_id": "a71c22f4-578f-44a1-8ae1-d6e6d0b69e2f",
       "candidate_id": "melenchon",
       "citations": [
@@ -4877,7 +5192,22 @@
         "en": "France can remain a member of the European Union and the eurozone while unilaterally refusing to apply EU treaty rules that conflict with national economic or social policies.",
         "fr": "La France peut rester membre de l’Union européenne et de la zone euro tout en écartant de manière unilatérale l’application de dispositions des traités européens contraires à une politique économique ou sociale nationale."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-melenchon-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 19.0,
+          "new_score": 19.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/",
+          "archive_url": "https://web.archive.org/web/20261214011120/https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/",
       "statement_date": "2026-11-07",
@@ -4887,7 +5217,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261211061443/https://glucks2027.fr/revolution-ecologique/200-milliards/",
       "blind_id": "c8a3989f-9162-4596-a762-534188f2b8f4",
       "candidate_id": "glucksmann",
       "citations": [
@@ -5153,7 +5483,22 @@
         "en": "Investing 200 billion euros in public funds over five years in France aligns with benchmark estimates of public decarbonization investment needs and creates a crowding-in effect on private investment by businesses and households.",
         "fr": "Investir 200 milliards d’euros d’argent public sur cinq ans en France correspond aux estimations de référence des besoins d’investissement public pour la décarbonation et génère un effet d’entraînement sur l’investissement privé des entreprises et des ménages."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-glucksmann-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 61.5,
+          "new_score": 61.5,
+          "previous_consensus": "contested",
+          "new_consensus": "contested",
+          "source_url": "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+          "archive_url": "https://web.archive.org/web/20261211061443/https://glucks2027.fr/revolution-ecologique/200-milliards/"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://glucks2027.fr/revolution-ecologique/200-milliards/",
       "statement_date": "2026-11-09",
@@ -5163,7 +5508,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214101943/https://www.edouardphilippe.fr/programme/entreprises",
       "blind_id": "24d35104-d9da-46cb-b9a5-ef2e35d009b2",
       "candidate_id": "philippe",
       "citations": [
@@ -5342,7 +5687,22 @@
         "en": "Cutting French production taxes by 50 billion euros while eliminating an equal amount of public business subsidies deemed unproductive would deliver a major competitiveness boost without increasing the public deficit.",
         "fr": "Réduire de 50 milliards d’euros les impôts de production en France tout en supprimant un montant équivalent d’aides publiques aux entreprises jugées improductives produirait un choc majeur de compétitivité sans creuser le déficit public."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-philippe-01",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 37.5,
+          "new_score": 37.5,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://www.edouardphilippe.fr/programme/entreprises",
+          "archive_url": "https://web.archive.org/web/20261214101943/https://www.edouardphilippe.fr/programme/entreprises"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.edouardphilippe.fr/programme/entreprises",
       "statement_date": "2026-11-18",
@@ -5352,7 +5712,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261215040408/https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa",
       "blind_id": "2f1c6e56-1d9c-4086-9bd2-33f9d36bb538",
       "candidate_id": "philippe",
       "citations": [
@@ -5609,7 +5969,22 @@
         "en": "It is fiscally and macroeconomically feasible to bring France's public deficit below 2.5% of GDP by 2032 without creating any new taxes, through roughly 150 billion euros in combined public spending reductions and growth-driven revenues.",
         "fr": "Il est budgétairement et macroéconomiquement réalisable de ramener le déficit public français sous 2,5 % du PIB d’ici 2032 sans créer de nouvel impôt, en combinant environ 150 milliards d’euros d’économies sur la dépense publique et les recettes de croissance."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-philippe-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 50.0,
+          "new_score": 50.0,
+          "previous_consensus": "contested",
+          "new_consensus": "contested",
+          "source_url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa",
+          "archive_url": "https://web.archive.org/web/20261215040408/https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa",
       "statement_date": "2026-11-18",
@@ -5619,7 +5994,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216032035/https://www.edouardphilippe.fr/programme/defense",
       "blind_id": "e53bb6b8-cc77-4082-90c0-f2f999512204",
       "candidate_id": "philippe",
       "citations": [
@@ -5814,7 +6189,22 @@
         "en": "France currently targets an annual production capacity of roughly 100,000 artillery shells per year, whereas Germany's defense industry reaches an output scale of approximately 700,000 shells per year.",
         "fr": "La France vise actuellement une capacité de production annuelle d’environ 100 000 obus d’artillerie, tandis que l’industrie de défense allemande atteint une capacité de l’ordre de 700 000 obus par an."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-philippe-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": null,
+          "new_score": null,
+          "previous_consensus": "insufficient_data",
+          "new_consensus": "insufficient_data",
+          "source_url": "https://www.edouardphilippe.fr/programme/defense",
+          "archive_url": "https://web.archive.org/web/20261216032035/https://www.edouardphilippe.fr/programme/defense"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.edouardphilippe.fr/programme/defense",
       "statement_date": "2026-11-18",
@@ -5824,7 +6214,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261203211616/https://www.fabienroussel2027.fr/pages/1zNkJbvz1Oj3QOxqkUzTkJ/recrutement-de-90-000-enseignantes-et-enseignants",
       "blind_id": "c9c4dbe3-e886-4420-9a87-a0e95f30bf22",
       "candidate_id": "roussel",
       "citations": [
@@ -6071,7 +6461,22 @@
         "en": "Recruiting 90,000 additional teachers in France's public school system would substantially reduce class sizes, guarantee coverage of teacher absences, and improve outcomes for struggling students despite current teacher-exam recruitment shortfalls.",
         "fr": "Recruter 90 000 enseignants supplémentaires dans l’Éducation nationale en France permettrait de réduire sensiblement les effectifs par classe, de garantir le remplacement des enseignants absents et d’améliorer la réussite des élèves en difficulté malgré la crise actuelle d’attractivité des concours."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-roussel-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 40.0,
+          "new_score": 40.0,
+          "previous_consensus": "contested",
+          "new_consensus": "contested",
+          "source_url": "https://www.fabienroussel2027.fr/pages/1zNkJbvz1Oj3QOxqkUzTkJ/recrutement-de-90-000-enseignantes-et-enseignants",
+          "archive_url": "https://web.archive.org/web/20261203211616/https://www.fabienroussel2027.fr/pages/1zNkJbvz1Oj3QOxqkUzTkJ/recrutement-de-90-000-enseignantes-et-enseignants"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.fabienroussel2027.fr/pages/1zNkJbvz1Oj3QOxqkUzTkJ/recrutement-de-90-000-enseignantes-et-enseignants",
       "statement_date": "2026-11-20",
@@ -6081,7 +6486,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261211161342/https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures",
       "blind_id": "b3c91ca9-32d1-46b5-b112-215701a1096a",
       "candidate_id": "attal",
       "citations": [
@@ -6333,7 +6738,22 @@
         "en": "Deploying over 20,000 medical assistants, an AI symptom-triage assistant, and 3,000 junior doctors in underserved areas would free up 15 to 20 million additional medical consultations per year in France.",
         "fr": "Déployer plus de 20 000 assistants médicaux, un outil numérique d’orientation des patients par intelligence artificielle et 3 000 docteurs juniors en zones sous-dotées permettrait de dégager 15 à 20 millions de consultations médicales supplémentaires par an en France."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-attal-04",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 40.0,
+          "new_score": 40.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures",
+          "archive_url": "https://web.archive.org/web/20261211161342/https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://attalpresident.fr/programme/mesures/reponse-medicale-48-heures",
       "statement_date": "2026-11-24",
@@ -6343,7 +6763,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214011240/https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
       "blind_id": "83920a64-1c33-423b-a0e1-dbdfb3c8db07",
       "candidate_id": "melenchon",
       "citations": [
@@ -6539,7 +6959,22 @@
         "en": "In migration policy, replacing administrative detention centers (CRA) with open-housing arrangements paired with legal case-management support is a more operationally effective alternative for managing immigration procedures.",
         "fr": "En matière migratoire, remplacer les centres de rétention administrative (CRA) par des dispositifs d’hébergement ouvert assortis d’un accompagnement juridique constitue une alternative plus efficace sur le plan opérationnel pour le suivi des procédures."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-melenchon-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 36.0,
+          "new_score": 36.0,
+          "previous_consensus": "moderate",
+          "new_consensus": "moderate",
+          "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
+          "archive_url": "https://web.archive.org/web/20261214011240/https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
       "statement_date": "2026-11-26",
@@ -6549,7 +6984,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261214014613/https://www.edouardphilippe.fr/programme/sante",
       "blind_id": "3e8ef323-f5c5-4b7b-86e5-4a21d9866c03",
       "candidate_id": "philippe",
       "citations": [
@@ -6757,7 +7192,22 @@
         "en": "In France, households pay 9.3% of total current healthcare expenditure directly out of pocket, compared with an average of 15.5% in the European Union.",
         "fr": "En France, les ménages supportent directement un reste à charge de 9,3 % de la dépense courante de santé, contre 15,5 % en moyenne dans l’Union européenne."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-philippe-03",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 77.5,
+          "new_score": 77.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.edouardphilippe.fr/programme/sante",
+          "archive_url": "https://web.archive.org/web/20261214014613/https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.edouardphilippe.fr/programme/sante",
       "statement_date": "2026-11-30",
@@ -6767,7 +7217,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261206163741/https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",
       "blind_id": "b076021c-97cd-44af-8aeb-b5dbdd46e56a",
       "candidate_id": "roussel",
       "citations": [
@@ -7029,7 +7479,22 @@
         "en": "Exiting the European electricity market to set French tariffs according to domestic nuclear and hydroelectric production costs, combined with cutting VAT on energy, would lower electricity and gas bills by 30%.",
         "fr": "Sortir la France du marché européen de l’électricité afin de fixer les tarifs sur les coûts de production nationaux du parc nucléaire et hydraulique, tout en abaissant la TVA sur l’énergie, permettrait de réduire de 30 % les factures d’électricité et de gaz."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-roussel-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 21.0,
+          "new_score": 21.0,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",
+          "archive_url": "https://web.archive.org/web/20261206163741/https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
+        }
+      ],
       "source_type": "official_program",
       "source_url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",
       "statement_date": "2026-11-30",
@@ -7039,7 +7504,7 @@
       "youtube_video_id": null
     },
     {
-      "archive_url": null,
+      "archive_url": "https://web.archive.org/web/20261216051413/https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
       "blind_id": "72f57945-5759-4c35-b377-4b18987ab3cc",
       "candidate_id": "lisnard",
       "citations": [
@@ -7238,7 +7703,22 @@
         "en": "Cutting French public spending by 80 billion euros in a single fiscal year (2028) is fiscally and legally feasible without triggering a severe recessionary contraction in economic output.",
         "fr": "Réduire les dépenses publiques françaises de 80 milliards d’euros dès l’exercice budgétaire 2028 est faisable sur le plan budgétaire et juridique sans provoquer de contraction récessive majeure de l’activité économique."
       },
-      "revisions": [],
+      "revisions": [
+        {
+          "revision_id": "rev-v0.2.0-clm-2026-lisnard-02",
+          "revised_at": "2026-12-16T15:46:21.119569Z",
+          "reason": {
+            "fr": "Archivage Wayback Machine (D16) : ajout de l’instantané vérifié HTTP 200 de la source primaire (aucune modification du score ni du consensus).",
+            "en": "Wayback Machine archiving (D16): attached live HTTP 200 verified snapshot of the primary source (no change to score or consensus)."
+          },
+          "previous_score": 18.5,
+          "new_score": 18.5,
+          "previous_consensus": "high",
+          "new_consensus": "high",
+          "source_url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+          "archive_url": "https://web.archive.org/web/20261216051413/https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793"
+        }
+      ],
       "source_type": "public_statement",
       "source_url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
       "statement_date": "2026-12-14",
