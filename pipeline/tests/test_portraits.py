@@ -86,10 +86,13 @@ class TestStylePresets:
     def test_builtin_presets_match_phase0_v2_palettes(self) -> None:
         assert set(STYLE_PRESETS) == {"enquete", "revue", "instrument"}
 
+        # L'Enquête uses unified cool archival mist (#F8F9FA) for both normal
+        # portrait plates and Mode Masqué seals (zero background tint shift).
         enquete = STYLE_PRESETS["enquete"]
-        assert enquete.paper_hex == "#FEFDFC"
+        assert enquete.paper_hex == "#F8F9FA"
         assert enquete.vellum_hex == "#F8F9FA"
         assert enquete.masked_paper_hex == "#F8F9FA"
+        assert enquete.paper_hex == enquete.masked_paper_hex
         assert enquete.ink_hex == "#161D24"
         assert enquete.accent_hex == "#025E8A"
 
@@ -388,6 +391,14 @@ class TestGuillocheSealSvg:
             render_guilloche_seal_svg("   ", "#F7F3EA", "#1A1815", "#9B2226")
 
     def test_preset_seal_vellum_switch_and_data_uri(self) -> None:
+        # L'Enquête unifies normal and Mode Masqué grounds on cool mist #F8F9FA.
+        enquete = STYLE_PRESETS["enquete"]
+        enquete_masked = render_guilloche_seal_for_preset("A", enquete, masked=True)
+        enquete_fallback = render_guilloche_seal_for_preset("A", enquete, masked=False)
+        assert "#F8F9FA" in enquete_masked
+        assert "#F8F9FA" in enquete_fallback
+        assert enquete_masked == enquete_fallback
+
         revue = STYLE_PRESETS["revue"]
         masked_svg = render_guilloche_seal_for_preset("C", revue, masked=True)
         fallback_svg = render_guilloche_seal_for_preset("C", revue, masked=False)

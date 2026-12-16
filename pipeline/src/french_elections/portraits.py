@@ -367,9 +367,11 @@ class PortraitCreditEntry:
 
 
 STYLE_PRESETS: dict[str, PortraitStylePreset] = {
+    # L'Enquête (v0.2.2): unified cool archival mist ground (#F8F9FA) across
+    # both normal and Mode Masqué views for zero background tint shift.
     "enquete": PortraitStylePreset(
         name="enquete",
-        paper_hex="#FEFDFC",
+        paper_hex="#F8F9FA",
         vellum_hex="#F8F9FA",
         ink_hex="#161D24",
         accent_hex="#025E8A",
