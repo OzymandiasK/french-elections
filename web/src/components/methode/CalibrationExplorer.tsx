@@ -5,16 +5,24 @@ import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 import {
   CORE_DOMAINS,
+  type AuditReport,
   type CalibrationClaim,
   type ConsensusStrength,
   type PolicyDomain,
   type SupportTier,
 } from "@/lib/schemas";
-import { formatQuote, pickLocaleText } from "@/lib/typography";
+import {
+  formatEditorialDate,
+  formatNumber,
+  formatPercent,
+  formatQuote,
+  pickLocaleText,
+} from "@/lib/typography";
 import { getMethodeCopy } from "./copy";
 
 interface CalibrationExplorerProps {
   calibrationClaims: readonly CalibrationClaim[];
+  auditReport?: AuditReport | null;
 }
 
 const SUPPORT_TIERS: readonly SupportTier[] = [
@@ -66,6 +74,7 @@ function consensusColor(level: ConsensusStrength): string {
  */
 export function CalibrationExplorer({
   calibrationClaims,
+  auditReport = null,
 }: CalibrationExplorerProps) {
   const locale = useLocale() as AppLocale;
   const tDomains = useTranslations("domains");
@@ -131,6 +140,14 @@ export function CalibrationExplorer({
   const allExpanded =
     filtered.length > 0 && filtered.every((c) => expandedIds.has(c.id));
 
+  const calibrationResult = auditReport?.calibration_benchmark ?? null;
+  const framingResult = auditReport?.counterfactual_framing ?? null;
+  const hasLiveAuditSummary =
+    auditReport !== null &&
+    (calibrationResult !== null || framingResult !== null);
+  const hasBothAuditPanels =
+    calibrationResult !== null && framingResult !== null;
+
   return (
     <div id="etalonnage" className="scroll-mt-16 mt-10 border-t border-[var(--rule)] pt-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -159,6 +176,241 @@ export function CalibrationExplorer({
           )}
         </div>
       </div>
+
+      {/* Live Published Calibration Benchmark & Counterfactual Framing KPI Summary */}
+      {hasLiveAuditSummary && auditReport && (
+        <section
+          aria-label={copy.calAuditPanelAria}
+          className="mt-5 border-t border-[var(--rule)] bg-[var(--paper-recessed)]/50 px-4 py-4 sm:px-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="editorial-kicker text-[var(--ink)]">
+              {copy.calAuditPanelTitle}
+            </div>
+            <span className="tabular text-[0.74rem] text-[var(--ink-faint)]">
+              {auditReport.report_id} ·{" "}
+              {formatEditorialDate(auditReport.generated_at.slice(0, 10), locale)}
+            </span>
+          </div>
+
+          <div
+            className={
+              hasBothAuditPanels
+                ? "mt-3.5 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8"
+                : "mt-3.5 grid grid-cols-1 gap-6"
+            }
+          >
+            {calibrationResult && (
+              <div
+                className={`border-t-[2px] pt-3 ${
+                  calibrationResult.passed
+                    ? "border-[var(--accent)]"
+                    : "border-[var(--spectrum-far-left)]"
+                }`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="font-serif text-[0.98rem] text-[var(--ink)]">
+                      {copy.calBenchHeading}
+                    </span>
+                    <span className="tabular text-[0.76rem] text-[var(--ink-faint)]">
+                      ({copy.calBenchCount(calibrationResult.benchmark_size)})
+                    </span>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] ${
+                      calibrationResult.passed
+                        ? "text-[var(--accent)]"
+                        : "text-[var(--spectrum-far-left)]"
+                    }`}
+                  >
+                    <span
+                      className="inline-block h-2 w-2"
+                      style={{
+                        backgroundColor: calibrationResult.passed
+                          ? "var(--accent)"
+                          : "var(--spectrum-far-left)",
+                      }}
+                      aria-hidden="true"
+                    />
+                    {calibrationResult.passed
+                      ? copy.calAuditPassLabel
+                      : copy.calAuditFailLabel}
+                  </span>
+                </div>
+
+                <div className="tabular mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <div className="editorial-kicker">
+                      {copy.calBenchTierAccuracyLabel}
+                    </div>
+                    <div
+                      className={`mt-0.5 whitespace-nowrap font-serif text-[1.4rem] leading-tight ${
+                        calibrationResult.tier_accuracy >= 0.85
+                          ? "text-[var(--accent)]"
+                          : "text-[var(--spectrum-far-left)]"
+                      }`}
+                    >
+                      {formatPercent(
+                        calibrationResult.tier_accuracy * 100,
+                        locale,
+                        1,
+                      )}
+                    </div>
+                    <div className="mt-0.5 text-[0.72rem] text-[var(--ink-faint)]">
+                      {copy.calBenchTierAccuracyTarget}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="editorial-kicker">
+                      {copy.calBenchMaeLabel}
+                    </div>
+                    <div
+                      className={`mt-0.5 whitespace-nowrap font-serif text-[1.4rem] leading-tight ${
+                        calibrationResult.mean_absolute_error <= 5
+                          ? "text-[var(--ink)]"
+                          : "text-[var(--spectrum-far-left)]"
+                      }`}
+                    >
+                      {formatNumber(
+                        calibrationResult.mean_absolute_error,
+                        locale,
+                        2,
+                      )}
+                      {"\u00A0pts"}
+                    </div>
+                    <div className="mt-0.5 text-[0.72rem] text-[var(--ink-faint)]">
+                      {copy.calBenchMaeTarget}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="editorial-kicker">
+                      {copy.calBenchMaxDriftLabel}
+                    </div>
+                    <div
+                      className={`mt-0.5 whitespace-nowrap font-serif text-[1.4rem] leading-tight ${
+                        calibrationResult.max_drift_points <= 15
+                          ? "text-[var(--ink)]"
+                          : "text-[var(--spectrum-far-left)]"
+                      }`}
+                    >
+                      {formatNumber(
+                        calibrationResult.max_drift_points,
+                        locale,
+                        1,
+                      )}
+                      {"\u00A0pts"}
+                    </div>
+                    <div className="mt-0.5 text-[0.72rem] text-[var(--ink-faint)]">
+                      {copy.calBenchMaxDriftTarget}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {framingResult && (
+              <div
+                className={`border-t-[2px] pt-3 ${
+                  framingResult.passed
+                    ? "border-[var(--accent)]"
+                    : "border-[var(--spectrum-far-left)]"
+                }`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="font-serif text-[0.98rem] text-[var(--ink)]">
+                      {copy.calFramingHeading}
+                    </span>
+                    <span className="tabular text-[0.76rem] text-[var(--ink-faint)]">
+                      ({copy.calFramingCount(framingResult.sample_size)})
+                    </span>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] ${
+                      framingResult.passed
+                        ? "text-[var(--accent)]"
+                        : "text-[var(--spectrum-far-left)]"
+                    }`}
+                  >
+                    <span
+                      className="inline-block h-2 w-2"
+                      style={{
+                        backgroundColor: framingResult.passed
+                          ? "var(--accent)"
+                          : "var(--spectrum-far-left)",
+                      }}
+                      aria-hidden="true"
+                    />
+                    {framingResult.passed
+                      ? copy.calAuditPassLabel
+                      : copy.calAuditFailLabel}
+                  </span>
+                </div>
+
+                <div className="tabular mt-3 grid grid-cols-2 gap-6">
+                  <div>
+                    <div className="editorial-kicker">
+                      {copy.calFramingMeanDeltaLabel}
+                    </div>
+                    <div
+                      className={`mt-0.5 whitespace-nowrap font-serif text-[1.4rem] leading-tight ${
+                        framingResult.mean_framing_delta <= 5
+                          ? "text-[var(--accent)]"
+                          : "text-[var(--spectrum-far-left)]"
+                      }`}
+                    >
+                      {formatNumber(
+                        framingResult.mean_framing_delta,
+                        locale,
+                        2,
+                      )}
+                      {"\u00A0pts"}
+                    </div>
+                    <div className="mt-0.5 text-[0.72rem] text-[var(--ink-faint)]">
+                      {copy.calFramingMeanDeltaTarget}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="editorial-kicker">
+                      {copy.calFramingMaxDeltaLabel}
+                    </div>
+                    <div
+                      className={`mt-0.5 whitespace-nowrap font-serif text-[1.4rem] leading-tight ${
+                        framingResult.max_framing_delta <= 15
+                          ? "text-[var(--ink)]"
+                          : "text-[var(--spectrum-far-left)]"
+                      }`}
+                    >
+                      {formatNumber(
+                        framingResult.max_framing_delta,
+                        locale,
+                        1,
+                      )}
+                      {"\u00A0pts"}
+                    </div>
+                    <div className="mt-0.5 text-[0.72rem] text-[var(--ink-faint)]">
+                      {copy.calFramingMaxDeltaTarget}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {auditReport.notes && (
+            <p className="mb-0 mt-3.5 border-t border-[var(--rule)] pt-2.5 text-[0.78rem] leading-[1.5] text-[var(--ink-muted)]">
+              <span className="editorial-kicker mr-1.5 text-[var(--ink)]">
+                {copy.calAuditNotesLabel}
+              </span>
+              {pickLocaleText(auditReport.notes, locale)}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Whisper-quiet hairline filter controls (Domain · Expected Tier · Consensus) */}
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-[var(--rule)] py-3 text-[0.84rem]">

@@ -1,9 +1,20 @@
 {
   "bilingual_parity_pass_rate": 1.0,
-  "calibration_benchmark": null,
+  "calibration_benchmark": {
+    "benchmark_size": 28,
+    "max_drift_points": 20.0,
+    "mean_absolute_error": 5.107142857142857,
+    "passed": false,
+    "tier_accuracy": 0.4642857142857143
+  },
   "citation_gate_pass_rate": 1.0,
   "corpus_version": "0.1.0",
-  "counterfactual_framing": null,
+  "counterfactual_framing": {
+    "max_framing_delta": 88.0,
+    "mean_framing_delta": 34.607142857142854,
+    "passed": false,
+    "sample_size": 28
+  },
   "coverage_symmetry": {
     "candidate_domain_counts": {
       "attal": {
@@ -221,7 +232,7 @@
     "symmetry_index": 0.3076923076923077
   },
   "french_typography_issue_count": 0,
-  "generated_at": "2026-12-16T00:57:14.133096Z",
+  "generated_at": "2026-12-16T01:19:15.481348Z",
   "inter_rater_reliability": {
     "escalation_rate": 0.5483870967741935,
     "krippendorff_alpha": 0.8885781424856097,
@@ -229,8 +240,8 @@
     "paired_claim_count": 31
   },
   "notes": {
-    "en": "Quiz psychometric audit (passed): 40 items (core_15=15, polarity +1=8/-1=7, identity_leaks=0).",
-    "fr": "Audit psychométrique du quiz (validé) : 40 items (cœur = 15, polarité +1 = 8 / -1 = 7, fuites d'identité = 0)."
+    "en": "Quiz psychometric audit (passed): 40 items (core_15=15, polarity +1=8/-1=7, identity_leaks=0); Counterfactual framing directional bias mean: +12.96 points.",
+    "fr": "Audit psychométrique du quiz (validé) : 40 items (cœur = 15, polarité +1 = 8 / -1 = 7, fuites d'identité = 0) ; Biais directionnel contrefactuel moyen : +12,96 points."
   },
   "overall_passed": false,
   "report_id": "audit-v0.1.0",

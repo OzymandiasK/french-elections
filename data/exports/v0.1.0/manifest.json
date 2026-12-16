@@ -1,12 +1,12 @@
 {
-  "exported_at": "2026-12-16T00:57:29.226630Z",
+  "exported_at": "2026-12-16T01:19:29.777006Z",
   "files": [
     {
       "filename": "audit_report.json",
       "format": "json",
       "record_count": 1,
-      "sha256": "d8e3f2a158b066c2c6a885d3a43f40e1a1f130664cc139f289d4642b3769a2e2",
-      "size_bytes": 7117
+      "sha256": "e9dd21cbc82445a209410e523192ee21ff8b65daee9d71e5baf5f7f8324cd58e",
+      "size_bytes": 7524
     },
     {
       "filename": "candidates.csv",
@@ -19,7 +19,7 @@
       "filename": "candidates.json",
       "format": "json",
       "record_count": 0,
-      "sha256": "55dbf2048b360c1bb0629ccf4110da651fd5be3cf29e5f031c5c649acbfac7e3",
+      "sha256": "c1f2bc7d4e1a6e9ccad31cabd9a5221fdf722318d77c89ae1450c5d2b58761bf",
       "size_bytes": 143
     },
     {
@@ -54,7 +54,7 @@
       "filename": "claims.json",
       "format": "json",
       "record_count": 32,
-      "sha256": "5d122aa14490609d8ad4ddb9dc8bc333850107050ad185a2236c2dace3738a6e",
+      "sha256": "70c12d542a149d71874c1eb157a297e6c13d0bac03f2d40a80726cb816a187a5",
       "size_bytes": 544029
     },
     {
@@ -75,7 +75,7 @@
       "filename": "polls.json",
       "format": "json",
       "record_count": 74,
-      "sha256": "81822778f9705e371d11dd83035d64c2b439183d35e571d312ad8b560bd8cfd4",
+      "sha256": "942a6e550679ff948618c0415d087c05d834e45558424e9a51768abcb3edac9c",
       "size_bytes": 257403
     },
     {
@@ -89,14 +89,14 @@
       "filename": "quiz_items.json",
       "format": "json",
       "record_count": 40,
-      "sha256": "ddc654e6ab12b5f5729841b2663b7b24c42cb6c87d9558e531ff4c00f8b048db",
+      "sha256": "39afd7ed76190fe13ae129aaff6da3da5b72a80c05c326606c3e1587e0b129e2",
       "size_bytes": 57568
     },
     {
       "filename": "topic_briefs.json",
       "format": "json",
       "record_count": 12,
-      "sha256": "f86179386878b3362ac497546a90878fa265fbd0b50f67288bf16efb6d4d513e",
+      "sha256": "7ad9c1f418aac73cef3660a887e73f55ca59ce8809fd9f750e3d26fae727f3fe",
       "size_bytes": 88468
     }
   ],

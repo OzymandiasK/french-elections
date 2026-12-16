@@ -33,9 +33,9 @@ data/
 │   ├── candidates_polling.json      # As-of recency-weighted polling & D05 eligibility snapshots
 │   └── claims.json                  # 32/32 Gemini × Claude blind-reconciled Claim records (`schemas.Claim`)
 ├── exports/                         # Versioned open-data bundles (`fe-pipeline export bundle`)
-│   ├── v0.1.0/                      # Published v0.1.0 bundle (15 files, 2,119,409 bytes, SHA-256 manifest)
+│   ├── v0.1.0/                      # Published v0.1.0 bundle (15 files, 2,119,816 bytes, SHA-256 manifest)
 │   └── latest/
-│       └── audit_report.json        # Verbatim mirror of `v0.1.0/audit_report.json` (`audit-v0.1.0`)
+│       └── audit_report.json        # Verbatim mirror of `v0.1.0/audit_report.json` (`audit-v0.1.0`, all 4 pillars)
 ├── portraits/                       # Baked L’Enquête editorial assets (committed; D19, D39)
 │   ├── manifest.json                # Deterministic SHA-256 & Wikimedia attribution manifest (27 credits)
 │   ├── plates/                      # 27 monochrome copperplate-lithograph WebP plates (220×220)
@@ -85,14 +85,19 @@ All canonical Python Pydantic v2 schemas live in [`pipeline/src/french_elections
   - `candidates_polling.json` — Snapshot keyed by `as_of_date`, `window_days` (`90`), `half_life_days` (`21.0`), and sorted `candidates[]` with `candidate_id`, `status` (`active`, `below_threshold`, `withdrawn`, `non_qualified`), and full `CandidatePolling` bounds & wave history.
   - `claims.json` — Stage-5 relinked `32/32` evaluated `schemas.Claim` records (`0` normative claims scored, `0` FR typography issues, `0` identity leaks) reconciled strictly blind across independent `gemini-4-neon-xhigh` × `claude-opus-5-5` passes (pre-reconciliation Krippendorff’s $\alpha = 0.8886$ interval / $0.8917$ ordinal over `n=31` numeric pairs, mean $|\Delta S| = 9.29$ pts, `18/32` escalated blind adjudications; post-reconciliation agreement $\alpha = 0.9687$ Gemini / $0.9719$ Claude) backed by `276` live-verified deduplicated citations (`T1=9, T2=198, T3=30, T4=39`). Hydrates live consensus-weighted Veracity % in `web/` across all 8 audited contenders (`philippe` `60.81%`, `attal` `57.21%`, `glucksmann` `52.69%`, `retailleau` `52.62%`, `lisnard` `51.56%`, `roussel` `34.00%`, `melenchon` `32.94%`, `lepen` `32.16%`).
 - **`data/exports/v0.1.0/` & `data/exports/latest/`** (produced by `fe-pipeline audit run` and `fe-pipeline export bundle`):
-  - `data/exports/v0.1.0/` — Published `15`-file open-data bundle (`2,119,409` bytes total; `verify_bundle_manifest()` returned `0` mismatches):
+  - `data/exports/v0.1.0/` — Published `15`-file open-data bundle (`2,119,816` bytes total; `verify_bundle_manifest()` returned `0` mismatches):
     - `candidates.{json,csv,parquet}`, `polls.{json,csv,parquet}`, `claims.{json,csv,parquet}` (flat strongly-typed Polars schemas; Snappy-compressed Parquet with `project_slug` & `schema_version` Arrow metadata).
     - `topic_briefs.json` (`12` briefs), `quiz_items.json` (`40` items) — deterministic sorted JSON envelopes.
     - `citations.bib` (`321` deduped citations; pure-ASCII BibTeX with French diacritic & scientific symbol escaping, collision-free keys, and Tier 4 orientation notes).
     - `citations_apa.txt` (`321` deduplicated APA 7th edition references).
-    - `audit_report.json` (`audit-v0.1.0` `AuditReport`: Krippendorff’s $\alpha = 0.8886$ PASS, Quiz Psychometrics `40` items / `0` leaks PASS, FR Typography `0` issues PASS, Coverage Symmetry `0.3077` across `13` candidates / `32` claims / `77` expected v0.1.0 gaps).
+    - `audit_report.json` (`audit-v0.1.0` full 4-pillar `AuditReport`, SHA-256 `e9dd21cbc82445a209410e523192ee21ff8b65daee9d71e5baf5f7f8324cd58e`, `overall_passed=false`):
+      1. **Krippendorff’s $\alpha$ — PASS:** `0.8886` (`31` paired claims, `mean |ΔS| = 9.29`, escalation `54.8%`).
+      2. **Coverage Symmetry — FAIL:** `0.3077` (`13` candidates, `32` claims, `77` expected `v0.1.0` pilot gaps).
+      3. **Calibration Benchmark — FAIL:** `n=28` single-pass blind (`pass_rate = 46.4%` [`13/28`], `MAE = 5.11` pts, `max_drift = 20.00` pts; diagnoses single-pass bimodal polarization on middle-band hedged items, validating full Steelman/Critique + Gemini × Claude reconciliation for production claims).
+      4. **Counterfactual Framing — FAIL:** `n=28` paired blind (raw `mean |Δ| = 34.61` pts, `max |Δ| = 88.00` pts, `directional_bias = +12.96` pts; `14/15` flagged items in `benchmark_claims.json` carry polarity-inverted `P` vs `¬P` frames, whereas the `14` same-polarity pairs average `mean |Δ| = 4.57` pts with `12/14` within `|Δ| ≤ 4.0` pts and only `1` outlier `cal-04` — targeted for `v0.2.0` benchmark revision).
+      - Additional gates: Quiz Psychometrics (`40` items, `0` leaks, PASS), FR Typography (`0` issues, PASS), `bilingual_parity_pass_rate = 1.0`, `citation_gate_pass_rate = 1.0` (`276` citations).
     - `manifest.json` (`ExportManifest` recording exact byte sizes, record counts, and 64-char SHA-256 checksums for all `14` tracked artifacts).
-  - `data/exports/latest/audit_report.json` — Verbatim mirror of `data/exports/v0.1.0/audit_report.json` consumed directly by `web/` (`/fr/methode` & `/en/methode`).
+  - `data/exports/latest/audit_report.json` — Verbatim mirror of `data/exports/v0.1.0/audit_report.json` (identical SHA-256 `e9dd21cbc82445a209410e523192ee21ff8b65daee9d71e5baf5f7f8324cd58e`) consumed directly by `web/` (`/fr/methode` & `/en/methode` across all 4 live audit pillars).
 
 ### 2.5 `data/portraits/` — Baked *L’Enquête* Editorial Portraits & Guilloché Blind Seals
 

@@ -245,7 +245,10 @@ export function MethodologyView({
         />
 
         {/* 2C. 28-Fact Calibration Benchmark Explorer & Counterfactual Framing Viewer */}
-        <CalibrationExplorer calibrationClaims={calibrationClaims} />
+        <CalibrationExplorer
+          calibrationClaims={calibrationClaims}
+          auditReport={auditReport}
+        />
       </section>
 
       {/* 3. Centralized User-Friendly Filtered Open-Data & Citation Exporter Hub */}

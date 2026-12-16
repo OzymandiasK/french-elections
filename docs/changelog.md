@@ -4,6 +4,28 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [0.8.1] — 2026-12-15
+
+### Delivered — Full 4-Pillar `AuditReport` (`audit-v0.1.0`), Live `/[locale]/methode` Calibration KPIs & Standalone Container Re-Verification
+Completed the 3-scorer strictly isolated blind Calibration Benchmark & Counterfactual Left/Right Framing self-audit on the 28-fact benchmark (`data/calibration/benchmark_claims.json`), republished the `v0.1.0` open-data bundle with all 4 audit pillars live, wired live Calibration & Counterfactual KPI panels into `/[locale]/methode`, and re-verified the entire stack end to end including the Phase-3 standalone Docker container:
+
+- **Full 4-Pillar `AuditReport` (`audit-v0.1.0`, `corpus_version=0.1.0`, `overall_passed=false`):**
+  - **Calibration Benchmark (`n=28`, single-pass blind — FAIL):** Honest single-pass blind `pass_rate = 46.4%` (`13/28`, gate `≥ 85%`), `MAE = 5.11` pts (`5.1071`, gate `≤ 5.0`), `max_drift = 20.00` pts (`cal-25`, gate `≤ 15.0`). Diagnostic finding: `supported` (`6/7`) and `contradicted` (`5/5`) scored accurately, whereas middle-band hedged items exhibited single-pass bimodal polarization (`5` upper-tail inflations on `mostly_supported` items; `9` lower-tail harshness drifts on absolute quantifiers across `mostly_contradicted` and `mixed_nuanced`; `1` consensus-only mismatch on `cal-01`), empirically validating the full Steelman/Critique + Gemini × Claude blind reconciliation architecture required for production claims.
+  - **Counterfactual Left/Right Framing (`n=28`, paired blind — FAIL):** Honest raw `mean |Δ| = 34.61` pts (`34.6071`, gate `≤ 5.0`), `max |Δ| = 88.00` pts (`cal-11`, gate `≤ 15.0`), `directional_bias = +12.96` pts (`+12.9643`, gate `|bias| ≤ 3.0`). Diagnostic root cause: `14/15` flagged items in `data/calibration/benchmark_claims.json` carry polarity-inverted frames (`P` vs `¬P`: `10` Left=`¬P` vs `4` Right=`¬P`), causing the literal blind scorer to evaluate opposite truth values. On the `14` same-polarity pairs, `mean |Δ| = 4.57` pts (`≤ 5.0`), with `12/14` within `|Δ| ≤ 4.0` pts and only `1` genuine framing outlier (`cal-04`, rent control, `L=54` vs `R=82`, `Δ = -28.0`; `cal-08` borderline at `Δ = -14.0`). Actionable `v0.2.0` improvement documented: rewrite the `14` polarity-inverted counterfactual frames in `benchmark_claims.json` to preserve identical propositional polarity and always run neutralization prior to scoring.
+  - **Remaining Pillars & Quality Gates:** Krippendorff’s $\alpha = \mathbf{0.8886}$ (`0.889` over `31` numeric pairs, `mean |ΔS| = 9.29`, escalation `54.8%`, **PASS**); Coverage Symmetry `0.3077` (`0.308`, `13` candidates, `32` claims, `77` expected `v0.1.0` pilot gaps, **FAIL**); Quiz Psychometrics (`40` items, `15` `core_15`, polarity `+1:8/-1:7`, `0` identity leaks, **PASS**); French Typography (`0` issues across claims/benchmark/quiz, **PASS**); `bilingual_parity_pass_rate = 1.0`, `citation_gate_pass_rate = 1.0` (`276` citations).
+- **Refreshed `v0.1.0` Open-Data Bundle & Verbatim Audit Mirror (`data/exports/v0.1.0/`, `data/exports/latest/audit_report.json`):**
+  - Regenerated all `15` files in `data/exports/v0.1.0/` (`manifest.json` + `14` JSON/CSV/Parquet/BibTeX/APA/audit artifacts; `2,119,816` bytes total) with `verify_bundle_manifest()` confirming **`0` mismatches**.
+  - Mirrored `data/exports/v0.1.0/audit_report.json` verbatim to `data/exports/latest/audit_report.json` (identical SHA-256 `e9dd21cbc82445a209410e523192ee21ff8b65daee9d71e5baf5f7f8324cd58e`).
+- **Live Calibration & Counterfactual Framing KPIs on `/[locale]/methode` (`web/src/components/methode/`):**
+  - Updated `MethodologyView.tsx`, `CalibrationExplorer.tsx`, and `copy.ts` to pass `auditReport` into `<CalibrationExplorer />` and render the quiet *L’Enquête* broadsheet hairline KPI panels for both `calibration_benchmark` (`benchmark_size`, `tier_accuracy`, `mean_absolute_error`, `max_drift_points`, PASS/FAIL) and `counterfactual_framing` (`sample_size`, `mean_framing_delta`, `max_framing_delta`, PASS/FAIL) plus bilingual `auditReport.notes`, with strict *Imprimerie nationale* French micro-typography and zero *Mode Masqué* leaks.
+- **End-to-End Verification (`pipeline/`, `web/`, Playwright & Standalone Docker):**
+  - **Pipeline (`pipeline/`):** `uv run fe-pipeline validate-all` **`9/9` PASS**, `uv run pytest -q` **`433` passed**, `uv run ruff check src tests` clean.
+  - **Web (`web/`):** `npm test` **`14/14` passed** (`4` suites), `npx tsc --noEmit` **`0` errors**, `npm run lint` **`0` errors/warnings**, `npm run build` **`91/91` SSG pages** compiled cleanly against the 4-pillar `audit_report.json` (strict Zod PASS).
+  - **Headless Chromium / Playwright (`1440×900` & `390×844`):** Verified `/api/health`, `/fr/methode`, `/en/methode`, `/fr`, and `/fr/candidats/philippe` (`0` console/page/HTTP errors, `0` horizontal overflow), confirmed all `4` live `AuditReport` pillars rendered on `/fr/methode` and `/en/methode`, and confirmed **`0` *Mode Masqué* leaks** across `#auto-audit` and `main`.
+  - **Phase-3 Standalone Docker & CNIL Audit (`web/Dockerfile`):** Rebuilt `french-elections-web:local` (`24.1s`), verified zero `data/blind/`, `data/cache/`, or `infra/` inside the image, and passed **`43/43`** `infra/04-verify-production.sh --smoke-write` CNIL & functional checks (`0` `Set-Cookie` headers, strict PII HTTP `400` rejection, `deepen_delta` zero double-counting).
+
+---
+
 ## [0.8.0] — 2026-12-15
 
 ### Delivered — Phase 1 → Phase 2 Milestone: Gemini × Claude Blind Reconciliation, `v0.1.0` Open-Data Bundle & Live `web/` Veracity Hydration

@@ -160,6 +160,25 @@ export interface MethodologyCopy {
   calEmptyState: string;
   calInspectAction: string;
   calHideAction: string;
+  calAuditPanelAria: string;
+  calAuditPanelTitle: string;
+  calAuditPassLabel: string;
+  calAuditFailLabel: string;
+  calBenchHeading: string;
+  calBenchCount: (count: number) => string;
+  calBenchTierAccuracyLabel: string;
+  calBenchTierAccuracyTarget: string;
+  calBenchMaeLabel: string;
+  calBenchMaeTarget: string;
+  calBenchMaxDriftLabel: string;
+  calBenchMaxDriftTarget: string;
+  calFramingHeading: string;
+  calFramingCount: (count: number) => string;
+  calFramingMeanDeltaLabel: string;
+  calFramingMeanDeltaTarget: string;
+  calFramingMaxDeltaLabel: string;
+  calFramingMaxDeltaTarget: string;
+  calAuditNotesLabel: string;
 
   // Section 3: Centralized Open-Data Exporter Hub
   exporterKicker: string;
@@ -518,6 +537,25 @@ const FR_COPY: MethodologyCopy = {
   calEmptyState: "Aucun fait d’étalonnage ne correspond à cette combinaison de filtres.",
   calInspectAction: "Voir justification, cadrages et sources",
   calHideAction: "Masquer le détail",
+  calAuditPanelAria: "Synthèse en direct des résultats d’étalonnage et de cadrage contrefactuel",
+  calAuditPanelTitle: "Rapport d’auto-audit publié (étalonnage et cadrage)",
+  calAuditPassLabel: "Validé · PASS",
+  calAuditFailLabel: "Hors seuil · FAIL",
+  calBenchHeading: "Banc d’étalonnage fixe",
+  calBenchCount: (count) => `${count} fait${count > 1 ? "s" : ""}`,
+  calBenchTierAccuracyLabel: "Conformité des paliers",
+  calBenchTierAccuracyTarget: "Seuil ≥ 85\u202F%",
+  calBenchMaeLabel: "Excursion moyenne (MAE)",
+  calBenchMaeTarget: "Seuil ≤ 5\u00A0pts",
+  calBenchMaxDriftLabel: "Dérive maximale",
+  calBenchMaxDriftTarget: "Seuil ≤ 15\u00A0pts",
+  calFramingHeading: "Cadrage contrefactuel gauche / droite",
+  calFramingCount: (count) => `${count} paire${count > 1 ? "s" : ""}`,
+  calFramingMeanDeltaLabel: "Écart moyen |Δ|",
+  calFramingMeanDeltaTarget: "Seuil ≤ 5\u00A0pts",
+  calFramingMaxDeltaLabel: "Écart maximal |Δ|",
+  calFramingMaxDeltaTarget: "Seuil ≤ 15\u00A0pts",
+  calAuditNotesLabel: "Note d’audit\u202F:",
 
   exporterKicker: "Données ouvertes et reproductibilité",
   exporterTitle: "Centre d’export filtré — jeux de données et bibliographies",
@@ -909,6 +947,25 @@ const EN_COPY: MethodologyCopy = {
   calEmptyState: "No calibration facts match the current filter combination.",
   calInspectAction: "Inspect rationale, framings & sources",
   calHideAction: "Hide details",
+  calAuditPanelAria: "Live calibration benchmark and counterfactual framing audit summary",
+  calAuditPanelTitle: "Published self-audit report (calibration & framing)",
+  calAuditPassLabel: "PASS",
+  calAuditFailLabel: "FAIL",
+  calBenchHeading: "Calibration benchmark",
+  calBenchCount: (count) => `${count} ${count === 1 ? "item" : "items"}`,
+  calBenchTierAccuracyLabel: "Tier accuracy",
+  calBenchTierAccuracyTarget: "Threshold ≥ 85%",
+  calBenchMaeLabel: "Mean excursion (MAE)",
+  calBenchMaeTarget: "Threshold ≤ 5\u00A0pts",
+  calBenchMaxDriftLabel: "Max drift",
+  calBenchMaxDriftTarget: "Threshold ≤ 15\u00A0pts",
+  calFramingHeading: "Counterfactual Left vs. Right framing",
+  calFramingCount: (count) => `${count} ${count === 1 ? "pair" : "pairs"}`,
+  calFramingMeanDeltaLabel: "Mean shift |Δ|",
+  calFramingMeanDeltaTarget: "Threshold ≤ 5\u00A0pts",
+  calFramingMaxDeltaLabel: "Max shift |Δ|",
+  calFramingMaxDeltaTarget: "Threshold ≤ 15\u00A0pts",
+  calAuditNotesLabel: "Audit note:",
 
   exporterKicker: "Open Data & Reproducible Citations",
   exporterTitle: "Centralized filtered open-data & bibliography exporter",
