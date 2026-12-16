@@ -38,7 +38,7 @@ const CONSENSUS_SEGMENTS: ReadonlyArray<{
 
 function alignmentColor(alignment: ItemAlignment): string {
   if (alignment === "agree") return "text-[var(--accent)]";
-  if (alignment === "disagree") return "text-[#9A3434]";
+  if (alignment === "disagree") return "text-[var(--spectrum-far-left)]";
   return "text-[var(--ink-muted)]";
 }
 
@@ -214,7 +214,7 @@ export function CandidateMatchList({
                   >
                     {matchPct !== null
                       ? formatPercent(matchPct, locale, 0)
-                      : "—"}
+                      : "–"}
                   </div>
                   <div
                     className="mt-1.5 h-[3px] w-full overflow-hidden bg-[var(--rule)]"

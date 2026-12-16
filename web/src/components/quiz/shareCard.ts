@@ -109,7 +109,7 @@ function resolveFontStack(varName: string, fallback: string): string {
 }
 
 /**
- * Draws a crisp Edition I — L’Enquête 1200×630 PNG Share Card onto `canvas`.
+ * Draws a crisp Edition I · L’Enquête 1200×630 PNG Share Card onto `canvas`.
  */
 export function renderShareCardCanvas(opts: RenderShareCardOptions): void {
   const {
@@ -139,8 +139,8 @@ export function renderShareCardCanvas(opts: RenderShareCardOptions): void {
   const fontSans = resolveFontStack("--font-sans", '-apple-system, BlinkMacSystemFont, sans-serif');
   const fontKicker = resolveFontStack("--font-kicker", '"Arial Narrow", sans-serif');
 
-  // 1. Warm broadsheet paper ground
-  ctx.fillStyle = masked ? "#F5F1E8" : "#FBF9F5";
+  // 1. Crisp archival paper ground (Contract P: #FEFDFC / cool #F8F9FA in Mode Masqué)
+  ctx.fillStyle = masked ? "#F8F9FA" : "#FEFDFC";
   ctx.fillRect(0, 0, W, H);
 
   // Subtle archival outer framing hairline
@@ -283,7 +283,7 @@ export function renderShareCardCanvas(opts: RenderShareCardOptions): void {
   ctx.fillStyle = "#025E8A";
   ctx.fill();
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "#FBF9F5";
+  ctx.strokeStyle = masked ? "#F8F9FA" : "#FEFDFC";
   ctx.stroke();
 
   // Direct editorial "Vous / You" callout label

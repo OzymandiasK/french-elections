@@ -5,10 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import {
-  binCoordinatesToGrid,
   computeCoordinates,
   rankCandidateMatches,
-  selectNextDeepenItem,
   VALID_LIKERT_VALUES,
   type LikertResponseMap,
   type PriorityWeightMap,
@@ -18,8 +16,20 @@ import { getRecaptchaEnterpriseToken } from "@/lib/recaptcha-client";
 import { formatCoord, formatPercent, pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { CandidateMatchList } from "./CandidateMatchList";
-import { formatLikertLabel, getQuizCopy, toLikertBucketKey } from "./copy";
-import { DeepenPrecisionPanel } from "./DeepenPrecisionPanel";
+import { formatLikertLabel, getQuizCopy } from "./copy";
+import {
+  buildCoreCompletionPayload,
+  buildDeepenDeltaPayload,
+  canReenterDeepen,
+  createCryptoSeed,
+  createSeededRng,
+  isActiveQuestionPhase,
+  selectNextDeepenItemDomainAware,
+  shuffleCoreItemsInterleaved,
+  transitionQuizPhase,
+  type QuizPhase,
+  type StatsSyncSnapshot,
+} from "./ordering";
 import { QuizResultsCompass } from "./QuizResultsCompass";
 import { RespondentDistributions } from "./RespondentDistributions";
 import { ShareAndSciencePanel } from "./ShareAndSciencePanel";
@@ -40,9 +50,20 @@ type SyncStatus = "idle" | "saving" | "recorded" | "refined" | "offline";
 
 interface EphemeralSyncState {
   submittedCore: boolean;
-  lastBinX: number;
-  lastBinY: number;
-  lastTopMatch: string | null;
+  lastSnapshot: StatsSyncSnapshot;
+  submittedItemIds: Set<string>;
+}
+
+function createInitialSyncState(): EphemeralSyncState {
+  return {
+    submittedCore: false,
+    lastSnapshot: {
+      binX: 10,
+      binY: 10,
+      topMatchCandidateId: null,
+    },
+    submittedItemIds: new Set<string>(),
+  };
 }
 
 export function QuizWorkspace({
@@ -57,7 +78,7 @@ export function QuizWorkspace({
   const tMask = useTranslations("mask");
   const { masked } = useModeMasque();
 
-  const coreItems = useMemo(
+  const baseCoreItems = useMemo(
     () => quizItems.filter((item) => item.tier === "core_15"),
     [quizItems],
   );
@@ -72,14 +93,21 @@ export function QuizWorkspace({
     [candidates],
   );
 
-  // Core quiz state (strictly ephemeral in-memory — zero cookies, zero localStorage)
-  const [phase, setPhase] = useState<"intro" | "active" | "results">("intro");
-  const [currentIdx, setCurrentIdx] = useState(0);
+  // Unified ephemeral quiz state (strictly in-memory — zero cookies, zero localStorage)
+  // Core-15 initializes deterministically for SSR and is randomized client-side on Start / Reset.
+  const [phase, setPhase] = useState<QuizPhase>("intro");
+  const [coreOrder, setCoreOrder] = useState<HydratedQuizItem[]>(() =>
+    quizItems.filter((item) => item.tier === "core_15"),
+  );
+  const [currentCoreIdx, setCurrentCoreIdx] = useState(0);
+  const [deepenOrder, setDeepenOrder] = useState<HydratedQuizItem[]>([]);
+  const [currentDeepenIdx, setCurrentDeepenIdx] = useState(0);
+  const [deepenSessionStartIdx, setDeepenSessionStartIdx] = useState(0);
+  const [hasRevealedResults, setHasRevealedResults] = useState(false);
+
   const [responses, setResponses] = useState<LikertResponseMap>({});
   const [priorities, setPriorities] = useState<PriorityWeightMap>({});
   const [visitedIds, setVisitedIds] = useState<Set<string>>(() => new Set());
-  const [deepenOrder, setDeepenOrder] = useState<HydratedQuizItem[]>([]);
-  const [deepenOpen, setDeepenOpen] = useState(false);
   const [coreCoords, setCoreCoords] = useState<{ x: number; y: number } | null>(
     null,
   );
@@ -95,12 +123,7 @@ export function QuizWorkspace({
   // Live CNIL anonymous stats snapshot from `/api/quiz/stats`
   const [stats, setStats] = useState<QuizStatsSnapshot | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
-  const syncRef = useRef<EphemeralSyncState>({
-    submittedCore: false,
-    lastBinX: 10,
-    lastBinY: 10,
-    lastTopMatch: null,
-  });
+  const syncRef = useRef<EphemeralSyncState>(createInitialSyncState());
   const syncQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   // Parse stateless quantized share URL client-side on mount (keeps page statically renderable)
@@ -116,7 +139,15 @@ export function QuizWorkspace({
     }
   }, [validCandidateIdSet]);
 
-  const currentCoreItem = coreItems[currentIdx] ?? null;
+  const visitedDeepenItems = useMemo(
+    () => deepenOrder.filter((item) => visitedIds.has(item.id)),
+    [deepenOrder, visitedIds],
+  );
+
+  const answeredItems = useMemo(
+    () => [...coreOrder, ...visitedDeepenItems],
+    [coreOrder, visitedDeepenItems],
+  );
 
   const userCoords = useMemo(
     () => computeCoordinates(responses, quizItems, priorities),
@@ -126,16 +157,6 @@ export function QuizWorkspace({
   const rankedMatches = useMemo(
     () => rankCandidateMatches(responses, activeIds, quizItems, priorities),
     [responses, activeIds, quizItems, priorities],
-  );
-
-  const nextDeepenItem = useMemo(
-    () => selectNextDeepenItem(visitedIds, quizItems, activeIds),
-    [visitedIds, quizItems, activeIds],
-  );
-
-  const answeredItems = useMemo(
-    () => [...coreItems, ...deepenOrder],
-    [coreItems, deepenOrder],
   );
 
   const opinionStats = useMemo(() => {
@@ -150,7 +171,19 @@ export function QuizWorkspace({
     return { answered, skipped };
   }, [answeredItems, visitedIds, responses]);
 
-  const remainingDeepenCount = Math.max(0, totalDeepenPool - deepenOrder.length);
+  const remainingDeepenCount = Math.max(
+    0,
+    totalDeepenPool - visitedDeepenItems.length,
+  );
+
+  // Active question for the unified full-focus question UI (`active_core` OR `active_deepen`)
+  const isDeepenPhase = phase === "active_deepen";
+  const activeItem: HydratedQuizItem | null =
+    phase === "active_core"
+      ? (coreOrder[currentCoreIdx] ?? null)
+      : phase === "active_deepen"
+        ? (deepenOrder[currentDeepenIdx] ?? null)
+        : null;
 
   // Fetch initial anonymous aggregate stats cleanly when entering results if not yet synced
   useEffect(() => {
@@ -171,38 +204,33 @@ export function QuizWorkspace({
     };
   }, [phase, stats]);
 
+  // Atomic `core_completion` submission covering all 15..40 pre-results answered items
   const submitCoreCompletion = useCallback(
     async (
+      itemsToSubmit: readonly HydratedQuizItem[],
       finalResponses: LikertResponseMap,
       finalPriorities: PriorityWeightMap,
     ) => {
       if (syncRef.current.submittedCore) return;
+
+      const payload = buildCoreCompletionPayload({
+        answeredItems: itemsToSubmit,
+        allQuizItems: quizItems,
+        activeCandidateIds: activeIds,
+        responses: finalResponses,
+        priorities: finalPriorities,
+      });
+      if (!payload) return;
+
       syncRef.current.submittedCore = true;
-
-      const coords = computeCoordinates(
-        finalResponses,
-        quizItems,
-        finalPriorities,
-      );
-      const matches = rankCandidateMatches(
-        finalResponses,
-        activeIds,
-        quizItems,
-        finalPriorities,
-      );
-      const { binX, binY } = binCoordinatesToGrid(coords.x, coords.y);
-      const topMatch =
-        matches[0]?.matchPct != null ? matches[0].candidateId : null;
-
-      syncRef.current.lastBinX = binX;
-      syncRef.current.lastBinY = binY;
-      syncRef.current.lastTopMatch = topMatch;
-
-      const questionDeltas = coreItems.map((item) => ({
-        itemId: item.id,
-        bucket: toLikertBucketKey(finalResponses[item.id]),
-        priority2x: finalPriorities[item.id] === 2,
-      }));
+      syncRef.current.lastSnapshot = {
+        binX: payload.binX,
+        binY: payload.binY,
+        topMatchCandidateId: payload.topMatchCandidateId,
+      };
+      for (const delta of payload.questionDeltas) {
+        syncRef.current.submittedItemIds.add(delta.itemId);
+      }
 
       setSyncStatus("saving");
       const task = async () => {
@@ -212,11 +240,7 @@ export function QuizWorkspace({
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              kind: "core_completion",
-              binX,
-              binY,
-              topMatchCandidateId: topMatch,
-              questionDeltas,
+              ...payload,
               ...(recaptchaToken ? { recaptchaToken } : {}),
             }),
           });
@@ -234,43 +258,37 @@ export function QuizWorkspace({
       syncQueueRef.current = syncQueueRef.current.then(task);
       await syncQueueRef.current;
     },
-    [activeIds, coreItems, quizItems],
+    [activeIds, quizItems],
   );
 
-  const submitDeepenDelta = useCallback(
+  // Incremental zero-double-count `deepen_delta` submission for post-results deepening
+  const submitDeepenDeltaBatch = useCallback(
     async (
-      item: HydratedQuizItem,
-      value: LikertValue | null,
-      nextResponses: LikertResponseMap,
-      nextPriorities: PriorityWeightMap,
+      candidateNewItems: readonly HydratedQuizItem[],
+      finalResponses: LikertResponseMap,
+      finalPriorities: PriorityWeightMap,
     ) => {
       if (!syncRef.current.submittedCore) return;
 
-      const coords = computeCoordinates(
-        nextResponses,
-        quizItems,
-        nextPriorities,
-      );
-      const matches = rankCandidateMatches(
-        nextResponses,
-        activeIds,
-        quizItems,
-        nextPriorities,
-      );
-      const { binX: newBinX, binY: newBinY } = binCoordinatesToGrid(
-        coords.x,
-        coords.y,
-      );
-      const newTopMatch =
-        matches[0]?.matchPct != null ? matches[0].candidateId : null;
+      const payload = buildDeepenDeltaPayload({
+        previousSnapshot: syncRef.current.lastSnapshot,
+        alreadySubmittedItemIds: syncRef.current.submittedItemIds,
+        newItems: candidateNewItems,
+        allQuizItems: quizItems,
+        activeCandidateIds: activeIds,
+        responses: finalResponses,
+        priorities: finalPriorities,
+      });
+      if (!payload) return;
 
-      const oldBinX = syncRef.current.lastBinX;
-      const oldBinY = syncRef.current.lastBinY;
-      const oldTopMatch = syncRef.current.lastTopMatch;
-
-      syncRef.current.lastBinX = newBinX;
-      syncRef.current.lastBinY = newBinY;
-      syncRef.current.lastTopMatch = newTopMatch;
+      syncRef.current.lastSnapshot = {
+        binX: payload.newBinX,
+        binY: payload.newBinY,
+        topMatchCandidateId: payload.newTopMatchCandidateId,
+      };
+      for (const delta of payload.questionDeltas) {
+        syncRef.current.submittedItemIds.add(delta.itemId);
+      }
 
       setSyncStatus("saving");
       const task = async () => {
@@ -280,20 +298,7 @@ export function QuizWorkspace({
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              kind: "deepen_delta",
-              oldBinX,
-              oldBinY,
-              newBinX,
-              newBinY,
-              oldTopMatchCandidateId: oldTopMatch,
-              newTopMatchCandidateId: newTopMatch,
-              questionDeltas: [
-                {
-                  itemId: item.id,
-                  bucket: toLikertBucketKey(value),
-                  priority2x: nextPriorities[item.id] === 2,
-                },
-              ],
+              ...payload,
               ...(recaptchaToken ? { recaptchaToken } : {}),
             }),
           });
@@ -314,7 +319,51 @@ export function QuizWorkspace({
     [activeIds, quizItems],
   );
 
-  const finishCoreQuiz = useCallback(
+  // Client-side randomized start (never invoked during SSR render)
+  const handleStart = useCallback(() => {
+    const shuffled = shuffleCoreItemsInterleaved(
+      baseCoreItems,
+      createSeededRng(createCryptoSeed()),
+    );
+    setCoreOrder(shuffled);
+    setCurrentCoreIdx(0);
+    setDeepenOrder([]);
+    setCurrentDeepenIdx(0);
+    setDeepenSessionStartIdx(0);
+    setHasRevealedResults(false);
+    setResponses({});
+    setPriorities({});
+    setVisitedIds(new Set());
+    setCoreCoords(null);
+    setExpandedCandidateId(null);
+    setSyncStatus("idle");
+    syncRef.current = createInitialSyncState();
+    setPhase((prev) => transitionQuizPhase(prev, "start"));
+  }, [baseCoreItems]);
+
+  const handleReset = useCallback(() => {
+    const shuffled = shuffleCoreItemsInterleaved(
+      baseCoreItems,
+      createSeededRng(createCryptoSeed()),
+    );
+    setCoreOrder(shuffled);
+    setCurrentCoreIdx(0);
+    setDeepenOrder([]);
+    setCurrentDeepenIdx(0);
+    setDeepenSessionStartIdx(0);
+    setHasRevealedResults(false);
+    setResponses({});
+    setPriorities({});
+    setVisitedIds(new Set());
+    setCoreCoords(null);
+    setExpandedCandidateId(null);
+    setSyncStatus("idle");
+    syncRef.current = createInitialSyncState();
+    setPhase((prev) => transitionQuizPhase(prev, "reset"));
+  }, [baseCoreItems]);
+
+  // Complete Core-15 -> enter candidate-blind Checkpoint (BEFORE showing any results)
+  const completeCoreToCheckpoint = useCallback(
     (
       finalResponses: LikertResponseMap,
       finalPriorities: PriorityWeightMap,
@@ -325,30 +374,81 @@ export function QuizWorkspace({
         finalPriorities,
       );
       setCoreCoords(baseline);
-      setPhase("results");
-      void submitCoreCompletion(finalResponses, finalPriorities);
+      setPhase((prev) => transitionQuizPhase(prev, "complete_core"));
     },
-    [quizItems, submitCoreCompletion],
+    [quizItems],
   );
 
-  const recordCoreAnswer = useCallback(
-    (itemId: string, value: LikertValue | null) => {
-      const nextResponses: LikertResponseMap = { ...responses, [itemId]: value };
-      setResponses(nextResponses);
-      setVisitedIds((prev) => {
-        const next = new Set(prev);
-        next.add(itemId);
-        return next;
-      });
+  // Reveal or return to Results, submitting ONE atomic `core_completion` on first reveal
+  // or ONE deduplicated `deepen_delta` on post-results return.
+  const finalizeToResults = useCallback(
+    (
+      finalResponses: LikertResponseMap,
+      finalPriorities: PriorityWeightMap,
+      finalVisitedIds: ReadonlySet<string>,
+      currentDeepenList: readonly HydratedQuizItem[],
+    ) => {
+      const answeredDeepen = currentDeepenList.filter((item) =>
+        finalVisitedIds.has(item.id),
+      );
+      setDeepenOrder(answeredDeepen);
+      setHasRevealedResults(true);
 
-      if (currentIdx + 1 < coreItems.length) {
-        setCurrentIdx(currentIdx + 1);
+      if (!syncRef.current.submittedCore) {
+        const allItemsToSubmit = [...coreOrder, ...answeredDeepen];
+        setPhase((prev) => transitionQuizPhase(prev, "reveal_results"));
+        void submitCoreCompletion(
+          allItemsToSubmit,
+          finalResponses,
+          finalPriorities,
+        );
       } else {
-        finishCoreQuiz(nextResponses, priorities);
+        setPhase((prev) => transitionQuizPhase(prev, "finish_deepen"));
+        void submitDeepenDeltaBatch(
+          answeredDeepen,
+          finalResponses,
+          finalPriorities,
+        );
       }
     },
-    [coreItems.length, currentIdx, finishCoreQuiz, priorities, responses],
+    [coreOrder, submitCoreCompletion, submitDeepenDeltaBatch],
   );
+
+  // Enter unified `active_deepen` flow from Checkpoint (pre-results) OR Results (post-results)
+  const enterDeepenFlow = useCallback(() => {
+    const answeredDeepen = deepenOrder.filter((item) =>
+      visitedIds.has(item.id),
+    );
+    const recentDomains = [...coreOrder, ...answeredDeepen].map(
+      (item) => item.domain,
+    );
+    const nextItem = selectNextDeepenItemDomainAware(
+      visitedIds,
+      quizItems,
+      activeIds,
+      recentDomains,
+    );
+
+    if (!nextItem) {
+      finalizeToResults(responses, priorities, visitedIds, answeredDeepen);
+      return;
+    }
+
+    const nextList = [...answeredDeepen, nextItem];
+    setDeepenOrder(nextList);
+    setDeepenSessionStartIdx(answeredDeepen.length);
+    setCurrentDeepenIdx(answeredDeepen.length);
+    setPhase((prev) => transitionQuizPhase(prev, "start_deepen"));
+  }, [
+    activeIds,
+    coreOrder,
+    deepenOrder,
+    finalizeToResults,
+    priorities,
+    quizItems,
+    responses,
+    visitedIds,
+  ]);
 
   const togglePriority = useCallback((itemId: string) => {
     setPriorities((prev) => ({
@@ -357,41 +457,159 @@ export function QuizWorkspace({
     }));
   }, []);
 
-  const handleDeepenAnswer = useCallback(
+  // Unified answer handler for BOTH Core-15 (`active_core`) and Deepen (`active_deepen`)
+  const recordActiveAnswer = useCallback(
     (item: HydratedQuizItem, value: LikertValue | null) => {
-      const nextResponses: LikertResponseMap = { ...responses, [item.id]: value };
+      const nextResponses: LikertResponseMap = {
+        ...responses,
+        [item.id]: value,
+      };
+      const nextVisited = new Set(visitedIds);
+      nextVisited.add(item.id);
+
       setResponses(nextResponses);
-      setVisitedIds((prev) => {
-        const next = new Set(prev);
-        next.add(item.id);
-        return next;
-      });
-      setDeepenOrder((prev) =>
-        prev.some((existing) => existing.id === item.id) ? prev : [...prev, item],
-      );
-      void submitDeepenDelta(item, value, nextResponses, priorities);
+      setVisitedIds(nextVisited);
+
+      if (phase === "active_core") {
+        if (currentCoreIdx + 1 < coreOrder.length) {
+          setCurrentCoreIdx(currentCoreIdx + 1);
+        } else {
+          completeCoreToCheckpoint(nextResponses, priorities);
+        }
+        return;
+      }
+
+      if (phase === "active_deepen") {
+        // If user stepped back with `<-`, move forward through already-loaded deepen items first
+        if (currentDeepenIdx + 1 < deepenOrder.length) {
+          setCurrentDeepenIdx(currentDeepenIdx + 1);
+          return;
+        }
+
+        const recentDomains = [...coreOrder, ...deepenOrder].map(
+          (entry) => entry.domain,
+        );
+        const nextDeepen = selectNextDeepenItemDomainAware(
+          nextVisited,
+          quizItems,
+          activeIds,
+          recentDomains,
+        );
+
+        if (nextDeepen) {
+          setDeepenOrder((prev) => [...prev, nextDeepen]);
+          setCurrentDeepenIdx(deepenOrder.length);
+        } else {
+          // Completed all 40 propositions — automatically reveal/return to results
+          finalizeToResults(nextResponses, priorities, nextVisited, deepenOrder);
+        }
+      }
     },
-    [priorities, responses, submitDeepenDelta],
+    [
+      activeIds,
+      completeCoreToCheckpoint,
+      coreOrder,
+      currentCoreIdx,
+      currentDeepenIdx,
+      deepenOrder,
+      finalizeToResults,
+      phase,
+      priorities,
+      quizItems,
+      responses,
+      visitedIds,
+    ],
   );
 
-  const handleReset = useCallback(() => {
-    setCurrentIdx(0);
-    setResponses({});
-    setPriorities({});
-    setVisitedIds(new Set());
-    setDeepenOrder([]);
-    setDeepenOpen(false);
-    setCoreCoords(null);
-    setExpandedCandidateId(null);
-    setSyncStatus("idle");
-    syncRef.current = {
-      submittedCore: false,
-      lastBinX: 10,
-      lastBinY: 10,
-      lastTopMatch: null,
-    };
-    setPhase("intro");
-  }, []);
+  // Unified Previous (`<-`) navigation across Core-15 and current Deepen session
+  const canStepBack =
+    phase === "active_core"
+      ? currentCoreIdx > 0
+      : phase === "active_deepen"
+        ? currentDeepenIdx > deepenSessionStartIdx ||
+          (!hasRevealedResults && currentDeepenIdx === 0)
+        : false;
+
+  const handleStepBack = useCallback(() => {
+    if (phase === "active_core") {
+      if (currentCoreIdx > 0) {
+        setCurrentCoreIdx((idx) => Math.max(0, idx - 1));
+      }
+      return;
+    }
+
+    if (phase === "active_deepen") {
+      if (currentDeepenIdx > deepenSessionStartIdx) {
+        setCurrentDeepenIdx((idx) => Math.max(deepenSessionStartIdx, idx - 1));
+        return;
+      }
+      if (!hasRevealedResults && currentDeepenIdx === 0) {
+        setDeepenOrder((prev) => prev.filter((item) => visitedIds.has(item.id)));
+        setPhase("checkpoint");
+      }
+    }
+  }, [
+    currentCoreIdx,
+    currentDeepenIdx,
+    deepenSessionStartIdx,
+    hasRevealedResults,
+    phase,
+    visitedIds,
+  ]);
+
+  // Unified Forward (`->`) navigation when current item was already answered
+  const handleStepForward = useCallback(() => {
+    if (!activeItem || !visitedIds.has(activeItem.id)) return;
+
+    if (phase === "active_core") {
+      if (currentCoreIdx + 1 < coreOrder.length) {
+        setCurrentCoreIdx((idx) => idx + 1);
+      } else {
+        completeCoreToCheckpoint(responses, priorities);
+      }
+      return;
+    }
+
+    if (phase === "active_deepen") {
+      if (currentDeepenIdx + 1 < deepenOrder.length) {
+        setCurrentDeepenIdx((idx) => idx + 1);
+      } else {
+        const recentDomains = [...coreOrder, ...deepenOrder].map(
+          (entry) => entry.domain,
+        );
+        const nextDeepen = selectNextDeepenItemDomainAware(
+          visitedIds,
+          quizItems,
+          activeIds,
+          recentDomains,
+        );
+        if (nextDeepen) {
+          setDeepenOrder((prev) => [...prev, nextDeepen]);
+          setCurrentDeepenIdx(deepenOrder.length);
+        } else {
+          finalizeToResults(responses, priorities, visitedIds, deepenOrder);
+        }
+      }
+    }
+  }, [
+    activeIds,
+    activeItem,
+    completeCoreToCheckpoint,
+    coreOrder,
+    currentCoreIdx,
+    currentDeepenIdx,
+    deepenOrder,
+    finalizeToResults,
+    phase,
+    priorities,
+    quizItems,
+    responses,
+    visitedIds,
+  ]);
+
+  const handleStopDeepen = useCallback(() => {
+    finalizeToResults(responses, priorities, visitedIds, deepenOrder);
+  }, [deepenOrder, finalizeToResults, priorities, responses, visitedIds]);
 
   const handleSelectCandidateFromCompass = useCallback(
     (candidateId: string) => {
@@ -410,9 +628,9 @@ export function QuizWorkspace({
     [candidateById],
   );
 
-  // Keyboard shortcuts during strictly blind Core-15 flow (1-5, S, P, ArrowLeft, ArrowRight)
+  // Unified keyboard shortcuts across Core-15 AND Deepen Precision (1-5, S, P, <-/->, Escape)
   useEffect(() => {
-    if (phase !== "active" || !currentCoreItem) return;
+    if (!isActiveQuestionPhase(phase) || !activeItem) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
@@ -427,48 +645,50 @@ export function QuizWorkspace({
       }
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
+      if (event.key === "Escape" && phase === "active_deepen") {
+        event.preventDefault();
+        handleStopDeepen();
+        return;
+      }
+
       if (event.key >= "1" && event.key <= "5") {
         const idx = Number.parseInt(event.key, 10) - 1;
         const val = VALID_LIKERT_VALUES[idx];
-        if (val !== undefined && currentCoreItem) {
+        if (val !== undefined && activeItem) {
           event.preventDefault();
-          recordCoreAnswer(currentCoreItem.id, val);
+          recordActiveAnswer(activeItem, val);
         }
         return;
       }
 
       if (event.key === "s" || event.key === "S") {
-        if (currentCoreItem) {
+        if (activeItem) {
           event.preventDefault();
-          recordCoreAnswer(currentCoreItem.id, null);
+          recordActiveAnswer(activeItem, null);
         }
         return;
       }
 
       if (event.key === "p" || event.key === "P") {
-        if (currentCoreItem) {
+        if (activeItem) {
           event.preventDefault();
-          togglePriority(currentCoreItem.id);
+          togglePriority(activeItem.id);
         }
         return;
       }
 
       if (event.key === "ArrowLeft") {
-        if (currentIdx > 0) {
+        if (canStepBack) {
           event.preventDefault();
-          setCurrentIdx((idx) => Math.max(0, idx - 1));
+          handleStepBack();
         }
         return;
       }
 
       if (event.key === "ArrowRight") {
-        if (currentCoreItem && visitedIds.has(currentCoreItem.id)) {
+        if (activeItem && visitedIds.has(activeItem.id)) {
           event.preventDefault();
-          if (currentIdx + 1 < coreItems.length) {
-            setCurrentIdx((idx) => idx + 1);
-          } else {
-            finishCoreQuiz(responses, priorities);
-          }
+          handleStepForward();
         }
       }
     }
@@ -476,20 +696,29 @@ export function QuizWorkspace({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
-    coreItems.length,
-    currentCoreItem,
-    currentIdx,
-    finishCoreQuiz,
+    activeItem,
+    canStepBack,
+    handleStepBack,
+    handleStepForward,
+    handleStopDeepen,
     phase,
-    priorities,
-    recordCoreAnswer,
-    responses,
+    recordActiveAnswer,
     togglePriority,
     visitedIds,
   ]);
 
-  const coreProgressPct =
-    coreItems.length > 0 ? ((currentIdx + 1) / coreItems.length) * 100 : 0;
+  // Unified progress metrics for Core-15 (1..15) and Deepen Precision (16..40)
+  const totalCombinedCount = coreOrder.length + totalDeepenPool;
+  const displayQuestionNum = isDeepenPhase
+    ? coreOrder.length + currentDeepenIdx + 1
+    : currentCoreIdx + 1;
+  const displayQuestionTotal = isDeepenPhase
+    ? totalCombinedCount
+    : coreOrder.length;
+  const activeProgressPct =
+    displayQuestionTotal > 0
+      ? Math.min(100, (displayQuestionNum / displayQuestionTotal) * 100)
+      : 0;
 
   const syncStatusText =
     syncStatus === "saving"
@@ -512,7 +741,7 @@ export function QuizWorkspace({
             <span className="rubrique-text">{t("rubrique")}</span>
           </div>
           <span className="tabular hidden text-[0.8rem] text-[var(--ink-faint)] sm:inline">
-            {t("coreCountLabel", { core: coreItems.length })} ·{" "}
+            {t("coreCountLabel", { core: baseCoreItems.length })} ·{" "}
             {t("deepenCountLabel", { deepen: totalDeepenPool })}
           </span>
         </div>
@@ -605,7 +834,7 @@ export function QuizWorkspace({
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <button
                   type="button"
-                  onClick={() => setPhase("active")}
+                  onClick={handleStart}
                   className="border-b-2 border-[var(--ochre)] pb-1 font-serif text-[1.28rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)] active:scale-[0.98]"
                 >
                   {sharedPlacement ? copy.sharedBannerCta : t("startCta")} →
@@ -651,63 +880,105 @@ export function QuizWorkspace({
       )}
 
       {/* ====================================================================
-       * PHASE 2: STRICTLY CANDIDATE-BLIND CORE-15 QUESTIONNAIRE
+       * PHASE 2 & 4: UNIFIED FULL-FOCUS QUESTION INTERFACE (CORE-15 & DEEPEN)
        * ==================================================================== */}
-      {phase === "active" && currentCoreItem && (
+      {isActiveQuestionPhase(phase) && activeItem && (
         <section
-          aria-label={t("progressLabel", {
-            current: currentIdx + 1,
-            total: coreItems.length,
-          })}
+          aria-label={
+            isDeepenPhase
+              ? copy.deepenQuestionProgress(
+                  displayQuestionNum,
+                  displayQuestionTotal,
+                )
+              : t("progressLabel", {
+                  current: displayQuestionNum,
+                  total: displayQuestionTotal,
+                })
+          }
           className="mx-auto max-w-[780px] py-8 sm:py-10"
         >
-          {/* Top Kicker + Hairline Progress Rule */}
+          {/* Top Kicker + Hairline Progress Counter */}
           <div className="flex flex-wrap items-baseline justify-between gap-3 pb-2.5">
             <span className="editorial-kicker text-[var(--ink-muted)]">
-              {tDomains(currentCoreItem.domain)} · {copy.coreTierTag}
+              {tDomains(activeItem.domain)} ·{" "}
+              {isDeepenPhase ? copy.deepenTierTag : copy.coreTierTag}
             </span>
-            <span className="tabular text-[0.84rem] font-medium text-[var(--ink)]">
-              {t("progressLabel", {
-                current: currentIdx + 1,
-                total: coreItems.length,
-              })}
-            </span>
+            <div className="flex flex-wrap items-baseline gap-3">
+              {isDeepenPhase && (
+                <span className="hidden text-[0.76rem] italic text-[var(--ink-faint)] sm:inline">
+                  {copy.deepenOptionalBadge}
+                </span>
+              )}
+              <span className="tabular text-[0.84rem] font-medium text-[var(--ink)]">
+                {isDeepenPhase
+                  ? copy.deepenQuestionProgress(
+                      displayQuestionNum,
+                      displayQuestionTotal,
+                    )
+                  : t("progressLabel", {
+                      current: displayQuestionNum,
+                      total: displayQuestionTotal,
+                    })}
+              </span>
+            </div>
           </div>
 
+          {/* Hairline Progress Indicator */}
           <div
             className="h-[2px] w-full bg-[var(--rule)]"
             role="progressbar"
-            aria-valuenow={currentIdx + 1}
+            aria-valuenow={displayQuestionNum}
             aria-valuemin={1}
-            aria-valuemax={coreItems.length}
+            aria-valuemax={displayQuestionTotal}
           >
             <div
               className="h-full bg-[var(--accent)] transition-[width] duration-250"
-              style={{ width: `${coreProgressPct}%` }}
+              style={{ width: `${activeProgressPct}%` }}
             />
           </div>
 
-          {/* Blindness Assurance Line */}
-          <p className="mb-0 mt-3 font-serif text-[0.86rem] italic text-[var(--ink-faint)]">
-            {copy.blindReminderLine}
-          </p>
+          {/* Persistent Unmistakable Stop-Anytime Bar on EVERY Deepen Question */}
+          {isDeepenPhase ? (
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule)] pb-3">
+              <p className="m-0 font-serif text-[0.85rem] italic text-[var(--ink-faint)]">
+                {hasRevealedResults
+                  ? copy.deepenPostResultsNotice
+                  : copy.blindReminderLine}
+              </p>
+              <button
+                type="button"
+                onClick={handleStopDeepen}
+                className="shrink-0 border-b-2 border-[var(--ochre)] pb-0.5 font-serif text-[0.96rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)] active:scale-[0.99]"
+              >
+                {hasRevealedResults
+                  ? copy.deepenReturnToResultsCta
+                  : copy.deepenStopAndViewResultsCta}{" "}
+                <span className="font-sans text-[0.73rem] font-normal text-[var(--ink-faint)]">
+                  ({copy.deepenStopShortcutHint})
+                </span>
+              </button>
+            </div>
+          ) : (
+            <p className="mb-0 mt-3 font-serif text-[0.86rem] italic text-[var(--ink-faint)]">
+              {copy.blindReminderLine}
+            </p>
+          )}
 
           {/* Proposition Headline */}
           <h2 className="mb-0 mt-5 font-serif text-[clamp(1.42rem,2.4vw,2rem)] font-normal leading-[1.28] text-[var(--ink)]">
-            {pickLocaleText(currentCoreItem.statement, locale)}
+            {pickLocaleText(activeItem.statement, locale)}
           </h2>
 
-          {/* Clean 5-Point Likert Scale */}
+          {/* Clean 5-Point Likert Scale (Identical for Core-15 and Deepen) */}
           <div className="mt-7 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
             {VALID_LIKERT_VALUES.map((val, idx) => {
               const selected =
-                visitedIds.has(currentCoreItem.id) &&
-                responses[currentCoreItem.id] === val;
+                visitedIds.has(activeItem.id) && responses[activeItem.id] === val;
               return (
                 <button
                   key={val}
                   type="button"
-                  onClick={() => recordCoreAnswer(currentCoreItem.id, val)}
+                  onClick={() => recordActiveAnswer(activeItem, val)}
                   aria-pressed={selected}
                   className={`group flex w-full items-center justify-between gap-4 border-l-2 py-3.5 pl-3.5 pr-2 text-left text-[0.97rem] transition-colors duration-150 active:scale-[0.99] ${
                     selected
@@ -737,16 +1008,16 @@ export function QuizWorkspace({
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
               <button
                 type="button"
-                onClick={() => togglePriority(currentCoreItem.id)}
-                aria-pressed={priorities[currentCoreItem.id] === 2}
+                onClick={() => togglePriority(activeItem.id)}
+                aria-pressed={priorities[activeItem.id] === 2}
                 title={copy.priorityShortHint}
                 className={`border-b pb-0.5 transition-colors duration-150 ${
-                  priorities[currentCoreItem.id] === 2
+                  priorities[activeItem.id] === 2
                     ? "border-[var(--accent)] font-medium text-[var(--accent)]"
                     : "border-dotted border-[var(--rule-strong)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
-                {priorities[currentCoreItem.id] === 2
+                {priorities[activeItem.id] === 2
                   ? `★ ${copy.priorityActiveLabel}`
                   : `☆ ${copy.priorityIdleLabel}`}{" "}
                 <span className="text-[0.74rem] text-[var(--ink-faint)]">
@@ -756,10 +1027,10 @@ export function QuizWorkspace({
 
               <button
                 type="button"
-                onClick={() => recordCoreAnswer(currentCoreItem.id, null)}
+                onClick={() => recordActiveAnswer(activeItem, null)}
                 className={`underline-offset-2 transition-colors duration-150 hover:text-[var(--ink)] hover:underline ${
-                  visitedIds.has(currentCoreItem.id) &&
-                  responses[currentCoreItem.id] === null
+                  visitedIds.has(activeItem.id) &&
+                  responses[activeItem.id] === null
                     ? "font-medium text-[var(--accent)]"
                     : "text-[var(--ink-faint)]"
                 }`}
@@ -770,66 +1041,139 @@ export function QuizWorkspace({
             </div>
 
             <div className="flex items-center gap-5">
-              {currentIdx > 0 && (
+              {canStepBack && (
                 <button
                   type="button"
-                  onClick={() => setCurrentIdx((idx) => Math.max(0, idx - 1))}
+                  onClick={handleStepBack}
                   className="text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--ink)]"
                 >
                   ← {t("prevAction")}
                 </button>
               )}
 
-              {visitedIds.has(currentCoreItem.id) &&
-                currentIdx + 1 < coreItems.length && (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentIdx((idx) => idx + 1)}
-                    className="editorial-link font-medium"
-                  >
-                    {copy.nextShortcutHint} →
-                  </button>
-                )}
-
-              {visitedIds.has(currentCoreItem.id) &&
-                currentIdx + 1 === coreItems.length && (
-                  <button
-                    type="button"
-                    onClick={() => finishCoreQuiz(responses, priorities)}
-                    className="editorial-link font-medium"
-                  >
-                    {t("finishAction")} →
-                  </button>
-                )}
+              {visitedIds.has(activeItem.id) && (
+                <button
+                  type="button"
+                  onClick={handleStepForward}
+                  className="editorial-link font-medium"
+                >
+                  {phase === "active_core" &&
+                  currentCoreIdx + 1 === coreOrder.length
+                    ? `${t("finishAction")} →`
+                    : `${copy.nextShortcutHint} →`}
+                </button>
+              )}
             </div>
           </div>
 
           {/* Quiet Keyboard Shortcut Footer Hint */}
           <div className="mt-8 hidden border-t border-[var(--rule)] pt-3 text-[0.75rem] text-[var(--ink-faint)] sm:flex sm:items-center sm:justify-between">
-            <span>{copy.keyboardBarHint}</span>
+            <span>
+              {isDeepenPhase ? copy.deepenKeyboardBarHint : copy.keyboardBarHint}
+            </span>
             <span>{copy.priorityShortHint}</span>
           </div>
         </section>
       )}
 
       {/* ====================================================================
-       * PHASE 3: FULL 5-WIDGET POST-QUIZ RESULTS DASHBOARD + LIVE DEEPEN
+       * PHASE 3: PRE-RESULTS ANTI-BIAS CHECKPOINT (100% CANDIDATE-BLIND)
+       * ==================================================================== */}
+      {phase === "checkpoint" && (
+        <section
+          aria-label={copy.checkpointKicker}
+          className="mx-auto max-w-[740px] py-10 sm:py-12"
+        >
+          {/* Completed Core-15 Hairline Bar */}
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-2.5">
+            <span className="editorial-kicker text-[var(--accent)]">
+              {copy.checkpointKicker}
+            </span>
+            <span className="tabular text-[0.84rem] font-medium text-[var(--ink)]">
+              {t("progressLabel", {
+                current: coreOrder.length,
+                total: coreOrder.length,
+              })}
+            </span>
+          </div>
+          <div
+            className="h-[2px] w-full bg-[var(--rule)]"
+            role="progressbar"
+            aria-valuenow={coreOrder.length}
+            aria-valuemin={1}
+            aria-valuemax={coreOrder.length}
+          >
+            <div className="h-full w-full bg-[var(--accent)]" />
+          </div>
+
+          <h2 className="mb-0 mt-7 font-serif text-[clamp(1.5rem,2.5vw,2.05rem)] font-normal leading-[1.25] text-[var(--ink)]">
+            {copy.checkpointHeading}
+          </h2>
+
+          <p className="mb-0 mt-3.5 max-w-[62ch] font-serif text-[1.06rem] leading-[1.58] text-[var(--ink-muted)]">
+            {copy.checkpointBody}
+          </p>
+
+          <div className="mt-6 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-5 py-4 text-[0.86rem] leading-[1.55] text-[var(--ink)]">
+            <p className="m-0">{copy.checkpointAntiBiasNote}</p>
+            <p className="tabular mb-0 mt-2 text-[0.8rem] text-[var(--ink-faint)]">
+              {copy.answeredCount(opinionStats.answered, opinionStats.skipped)}
+            </p>
+          </div>
+
+          {/* Primary & Secondary CTAs (zero candidate or coordinate leakage) */}
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {remainingDeepenCount > 0 && (
+              <button
+                type="button"
+                onClick={enterDeepenFlow}
+                className="border-b-2 border-[var(--ochre)] pb-1 font-serif text-[1.22rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)] active:scale-[0.98]"
+              >
+                {copy.checkpointContinueCta(remainingDeepenCount)} →
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() =>
+                finalizeToResults(responses, priorities, visitedIds, deepenOrder)
+              }
+              className="border border-[var(--rule-strong)] px-4 py-2 text-[0.9rem] font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.99]"
+            >
+              {copy.checkpointResultsCta}
+            </button>
+          </div>
+
+          <div className="mt-8 border-t border-[var(--rule)] pt-4">
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentCoreIdx(Math.max(0, coreOrder.length - 1));
+                setPhase("active_core");
+              }}
+              className="text-[0.83rem] text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--ink)]"
+            >
+              ← {copy.checkpointBackToCoreCta}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* ====================================================================
+       * PHASE 5: FULL 5-WIDGET POST-QUIZ RESULTS DASHBOARD
        * ==================================================================== */}
       {phase === "results" && (
         <div className="space-y-10 py-6">
-          {/* Quiet Top Editorial Action Bar (Deepen Precision Trigger + Status + Reset) */}
+          {/* Quiet Top Editorial Action Bar (Re-enter Unified Deepen + Status + Reset) */}
           <div className="lens-line flex-wrap">
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5">
-              {remainingDeepenCount > 0 ? (
+              {canReenterDeepen(phase, remainingDeepenCount) ? (
                 <button
                   type="button"
-                  onClick={() => setDeepenOpen((open) => !open)}
-                  aria-expanded={deepenOpen}
+                  onClick={enterDeepenFlow}
                   className="border-b-2 border-[var(--ochre)] pb-0.5 font-serif text-[1.02rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)]"
                 >
-                  {deepenOpen
-                    ? copy.deepenStopCta
-                    : copy.deepenOpenCta(remainingDeepenCount)}
+                  {copy.deepenResultsActionCta(remainingDeepenCount)} →
                 </button>
               ) : (
                 <span className="font-serif text-[0.94rem] italic text-[var(--ink-muted)]">
@@ -839,8 +1183,8 @@ export function QuizWorkspace({
 
               <span className="tabular text-[0.8rem] text-[var(--ink-muted)]">
                 {copy.answeredCount(opinionStats.answered, opinionStats.skipped)}
-                {deepenOrder.length > 0
-                  ? ` · ${copy.deepenProgress(deepenOrder.length, totalDeepenPool)}`
+                {visitedDeepenItems.length > 0
+                  ? ` · ${copy.deepenProgress(visitedDeepenItems.length, totalDeepenPool)}`
                   : ""}
               </span>
             </div>
@@ -859,22 +1203,7 @@ export function QuizWorkspace({
             </div>
           </div>
 
-          {/* Anytime-Stoppable Inline Deepen Precision Stream (Live Compass Refinement) */}
-          {deepenOpen && (
-            <DeepenPrecisionPanel
-              nextItem={nextDeepenItem}
-              deepenAddedCount={deepenOrder.length}
-              totalDeepenPool={totalDeepenPool}
-              isPriority={
-                nextDeepenItem ? priorities[nextDeepenItem.id] === 2 : false
-              }
-              onTogglePriority={togglePriority}
-              onAnswer={handleDeepenAnswer}
-              onStop={() => setDeepenOpen(false)}
-            />
-          )}
-
-          {/* Edge Case Notice if Respondent Skipped All Core-15 Items */}
+          {/* Edge Case Notice if Respondent Skipped All Answered Items */}
           {opinionStats.answered === 0 && (
             <div className="border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-5 py-4">
               <h2 className="m-0 font-serif text-[1.12rem] font-normal text-[var(--ink)]">
@@ -895,7 +1224,7 @@ export function QuizWorkspace({
               rankedMatches={rankedMatches}
               stats={stats}
               sharedPlacement={sharedPlacement}
-              deepenAddedCount={deepenOrder.length}
+              deepenAddedCount={visitedDeepenItems.length}
               selectedCandidateId={expandedCandidateId}
               onSelectCandidate={handleSelectCandidateFromCompass}
             />

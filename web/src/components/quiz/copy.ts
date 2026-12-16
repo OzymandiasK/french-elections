@@ -71,6 +71,21 @@ export interface QuizCopy {
   deepenCompleteNote: string;
   deepenVarianceHint: string;
   deepenLiveWatchHint: string;
+  checkpointKicker: string;
+  checkpointHeading: string;
+  checkpointBody: string;
+  checkpointAntiBiasNote: string;
+  checkpointContinueCta: (remaining: number) => string;
+  checkpointResultsCta: string;
+  checkpointBackToCoreCta: string;
+  deepenStopAndViewResultsCta: string;
+  deepenReturnToResultsCta: string;
+  deepenStopShortcutHint: string;
+  deepenKeyboardBarHint: string;
+  deepenQuestionProgress: (current: number, total: number) => string;
+  deepenOptionalBadge: string;
+  deepenResultsActionCta: (remaining: number) => string;
+  deepenPostResultsNotice: string;
   matchesHeading: string;
   matchesSubhead: (codedCount: number) => string;
   matchesColCandidate: string;
@@ -138,27 +153,27 @@ export interface QuizCopy {
 
 const FR_COPY: QuizCopy = {
   introLead:
-    `Répondez à quinze propositions équilibrées sans aucun nom de candidat ni étiquette partisane. À l’issue du socle, votre position bidimensionnelle et votre proximité pondérée avec chaque candidature s’affichent immédiatement — avec jusqu’à vingt-cinq questions complémentaires pour affiner la précision.`,
+    `Répondez à quinze propositions équilibrées sans aucun nom de candidat ni étiquette partisane. À l’issue du socle, votre position bidimensionnelle et votre proximité pondérée avec chaque candidature s’affichent immédiatement, avec jusqu’à vingt-cinq questions complémentaires pour affiner la précision.`,
   introMethodology:
     `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Le classement repose sur la distance L1 pondérée par question, évitant que des désaccords opposés ne s’annulent.`,
   introBlindPledge:
     `Protocole strictement anonyme${NNBSP}: zéro compte, zéro cookie, zéro adresse IP stockée. Vos réponses individuelles ne quittent jamais votre navigateur.`,
   introStep1Title: "1. Quinze propositions à l’aveugle",
   introStep1Body:
-    "Échelle en cinq points, option «\u202FSans opinion\u202F» séparée et pondération prioritaire (2×) sur les thèmes qui comptent le plus pour vous.",
-  introStep2Title: "2. Carte live et rapprochement vérifié",
+    "Ordre tiré aléatoirement, échelle en cinq points, option «\u202FSans opinion\u202F» séparée et pondération prioritaire (2×) sur les thèmes qui comptent le plus pour vous.",
+  introStep2Title: "2. Affinage sans biais avant les résultats",
   introStep2Body:
-    "Visualisez votre point exact face aux candidats, leur score de véracité empirique et le détail question par question de vos convergences et divergences.",
-  introStep3Title: "3. Affinage continu (+1 à 25 questions)",
+    "À l’issue du socle, choisissez de découvrir vos résultats immédiatement ou de poursuivre jusqu’à vingt-cinq questions complémentaires, avant qu’aucun candidat ne s’affiche.",
+  introStep3Title: "3. Boussole, véracité et détail vérifié",
   introStep3Body:
-    "Poursuivez question après question sur les sujets les plus discriminants, regardez votre position s’ajuster en direct et arrêtez à tout moment.",
+    "Visualisez votre point exact face aux candidatures, leur score de véracité empirique et le détail question par question de vos convergences et divergences.",
   keyboardLegendTitle: "Raccourcis clavier",
   keyboardLegendBody:
     `Touches 1 à 5 pour répondre · S pour passer · P pour doubler le poids (2×) · ← / → pour naviguer.`,
   sharedBannerKicker: "POSITION PARTAGÉE · LIEN ANONYME",
   sharedBannerHeading: "Une position de boussole a été partagée avec vous",
   sharedBannerSub:
-    `Ce lien sans état contient uniquement des coordonnées arrondies et un trio de rapprochements — aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
+    `Ce lien sans état contient uniquement des coordonnées arrondies et un trio de rapprochements, sans aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
   sharedBannerCta: "Faire le questionnaire à mon tour",
   sharedBannerDismiss: "Masquer cet aperçu",
   sharedCoordsLabel: "Coordonnées partagées",
@@ -218,6 +233,28 @@ const FR_COPY: QuizCopy = {
     "Vous avez répondu à l’ensemble des quarante propositions de l’instrument.",
   deepenVarianceHint: "Ordre adaptatif par variance des positions",
   deepenLiveWatchHint: "Arrêt libre à tout moment · mise à jour en direct",
+  checkpointKicker: "ÉTAPE INTERMÉDIAIRE · AFFINAGE SANS BIAIS",
+  checkpointHeading: "Vous avez répondu aux 15 questions socles.",
+  checkpointBody:
+    "Vous pouvez découvrir vos résultats immédiatement, ou poursuivre l’affinage sans biais (+1 à 25 questions à fort pouvoir discriminant, arrêt possible à tout moment).",
+  checkpointAntiBiasNote:
+    `Aucun candidat ni coordonnée n’est révélé tant que vous affinez${NNBSP}: vos réponses complémentaires restent protégées contre tout biais d’ancrage ou de confirmation.`,
+  checkpointContinueCta: (remaining) =>
+    `Poursuivre l’affinage (+1 à ${remaining} questions)`,
+  checkpointResultsCta: "Voir mes résultats maintenant",
+  checkpointBackToCoreCta: "Revoir mes réponses du socle",
+  deepenStopAndViewResultsCta: "Arrêter l’affinage et voir mes résultats",
+  deepenReturnToResultsCta: "Arrêter l’affinage et revenir aux résultats",
+  deepenStopShortcutHint: "Échap",
+  deepenKeyboardBarHint:
+    "1–5 répondre · S passer · P prioritaire · ←/→ naviguer · Échap résultats",
+  deepenQuestionProgress: (current, total) =>
+    `Question ${current} sur ${total}`,
+  deepenOptionalBadge: "Facultatif · arrêt libre à tout moment",
+  deepenResultsActionCta: (remaining) =>
+    `Affiner davantage (+1 à ${remaining} questions)`,
+  deepenPostResultsNotice:
+    "Affinage complémentaire depuis vos résultats\u202F: chaque nouvelle réponse ajuste votre position sans double compte.",
   matchesHeading: "Proximité par candidat, véracité et sondages",
   matchesSubhead: (codedCount) =>
     `Classement par accord L1 pondéré sur ${codedCount} propositions documentées (les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus).`,
@@ -268,7 +305,7 @@ const FR_COPY: QuizCopy = {
   shareSectionKicker: "PARTAGE SANS TRACEUR & CONTEXTE SCIENTIFIQUE",
   shareSectionTitle: "Exporter votre carte anonyme",
   sharePrivacyPledge:
-    "Zéro donnée personnelle\u202F: l’image PNG (1\u202F200 × 630) et le lien contiennent exclusivement vos coordonnées quantifiées (X, Y) et vos trois principaux pourcentages de proximité — jamais vos réponses individuelles.",
+    "Zéro donnée personnelle\u202F: l’image PNG (1\u202F200 × 630) et le lien contiennent exclusivement vos coordonnées quantifiées (X, Y) et vos trois principaux pourcentages de proximité, jamais vos réponses individuelles.",
   shareMaskedNote:
     "Le Mode Masqué est actif\u202F: la carte exportée voile également les noms de candidats par leurs codes anonymes.",
   shareDownloadPng: "Télécharger la carte PNG",
@@ -313,27 +350,27 @@ const FR_COPY: QuizCopy = {
 
 const EN_COPY: QuizCopy = {
   introLead:
-    "Answer fifteen balanced propositions presented completely blind — zero candidate names, zero party cues. Your 2D compass placement and weighted agreement with every contender unlock immediately, with up to twenty-five optional precision questions.",
+    "Answer fifteen balanced propositions presented completely blind, with zero candidate names and zero party cues. Your 2D compass placement and weighted agreement with every contender unlock immediately, with up to twenty-five optional precision questions.",
   introMethodology:
     "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Candidate rankings use weighted multi-dimensional L1 agreement so opposing views never cancel each other out.",
   introBlindPledge:
     "Strictly anonymous protocol: zero accounts, zero cookies, zero IP logging. Your individual answers never leave your browser.",
   introStep1Title: "1. Fifteen candidate-blind items",
   introStep1Body:
-    "Clean 5-point scale, separate “No opinion / Skip” option, and optional double weight (2×) on issues that matter most to you.",
-  introStep2Title: "2. Live compass & evidence audit",
+    "Randomized order, clean 5-point scale, separate “No opinion / Skip” option, and optional double weight (2×) on issues that matter most to you.",
+  introStep2Title: "2. Unbiased precision before results",
   introStep2Body:
-    "See your exact coordinates beside active contenders, their empirical veracity score, and an item-by-item breakdown of where you agree or diverge.",
-  introStep3Title: "3. Anytime-stoppable precision (+1 to 25)",
+    "Once the core is complete, choose to view your results right away or answer up to twenty-five high-discrimination items, before any candidate name is shown.",
+  introStep3Title: "3. Live compass, veracity & item audit",
   introStep3Body:
-    "Continue one high-discrimination item at a time, watch your compass marker refine live, and stop at any moment.",
+    "See your exact coordinates beside active contenders, their empirical veracity score, and an item-by-item breakdown of where you agree or diverge.",
   keyboardLegendTitle: "Keyboard shortcuts",
   keyboardLegendBody:
     "Keys 1–5 to answer · S to skip · P to toggle priority (2×) · ← / → to navigate.",
   sharedBannerKicker: "SHARED PLACEMENT · STATELESS LINK",
   sharedBannerHeading: "A compass placement was shared with you",
   sharedBannerSub:
-    "This stateless URL carries only quantized coordinates and top-three match percentages — zero individual answers. Take the blind questionnaire to locate your own views.",
+    "This stateless URL carries only quantized coordinates and top-three match percentages, with zero individual answers. Take the blind questionnaire to locate your own views.",
   sharedBannerCta: "Take the questionnaire myself",
   sharedBannerDismiss: "Dismiss preview",
   sharedCoordsLabel: "Shared coordinates",
@@ -392,6 +429,28 @@ const EN_COPY: QuizCopy = {
     "You have completed all forty propositions in the instrument.",
   deepenVarianceHint: "Adaptive order by stance variance",
   deepenLiveWatchHint: "Stop at any time · live coordinate refinement",
+  checkpointKicker: "CHECKPOINT · UNBIASED PRECISION",
+  checkpointHeading: "You have completed the 15 core propositions.",
+  checkpointBody:
+    "You can view your results right away, or continue deepening without bias (+1 to 25 high-discrimination questions; stop at any moment).",
+  checkpointAntiBiasNote:
+    "No candidate names or coordinates are shown while you refine, protecting your additional answers from anchoring and confirmation bias.",
+  checkpointContinueCta: (remaining) =>
+    `Continue deepening (+1 to ${remaining} questions)`,
+  checkpointResultsCta: "View my results now",
+  checkpointBackToCoreCta: "Review my core answers",
+  deepenStopAndViewResultsCta: "Stop deepening and view my results",
+  deepenReturnToResultsCta: "Stop deepening and return to results",
+  deepenStopShortcutHint: "Esc",
+  deepenKeyboardBarHint:
+    "1–5 answer · S skip · P priority · ←/→ navigate · Esc results",
+  deepenQuestionProgress: (current, total) =>
+    `Question ${current} of ${total}`,
+  deepenOptionalBadge: "Optional · stop at any time",
+  deepenResultsActionCta: (remaining) =>
+    `Deepen further (+1 to ${remaining} questions)`,
+  deepenPostResultsNotice:
+    "Continuing from your results: each new answer refines your placement without double-counting.",
   matchesHeading: "Candidate alignment, veracity & polling",
   matchesSubhead: (codedCount) =>
     `Ranked by weighted L1 agreement across ${codedCount} documented propositions (2× priorities double-weighted, skipped items excluded).`,
@@ -441,7 +500,7 @@ const EN_COPY: QuizCopy = {
   shareSectionKicker: "PRIVACY-SAFE SHARE & SCIENTIFIC CONTEXT",
   shareSectionTitle: "Export your anonymous card",
   sharePrivacyPledge:
-    "Zero personal data: the PNG card (1,200 × 630) and URL contain exclusively your quantized (X, Y) coordinates and top-three match percentages — never your individual answers.",
+    "Zero personal data: the PNG card (1,200 × 630) and URL contain exclusively your quantized (X, Y) coordinates and top-three match percentages, never your individual answers.",
   shareMaskedNote:
     "Masked Mode is active: the exported card also veils candidate names behind anonymous blind codes.",
   shareDownloadPng: "Download PNG card",

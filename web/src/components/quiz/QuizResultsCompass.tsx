@@ -399,8 +399,8 @@ export function QuizResultsCompass({
                 y2={y}
                 stroke={
                   tick === 0
-                    ? "rgba(22, 29, 36, 0.22)"
-                    : "rgba(22, 29, 36, 0.085)"
+                    ? "var(--rule-axis)"
+                    : "var(--rule-grid)"
                 }
                 strokeWidth={1}
                 shapeRendering="crispEdges"
@@ -414,7 +414,7 @@ export function QuizResultsCompass({
             x2={centerX}
             y1={PLOT.top}
             y2={PLOT.bottom}
-            stroke="rgba(22, 29, 36, 0.22)"
+            stroke="var(--rule-axis)"
             strokeWidth={1}
             shapeRendering="crispEdges"
           />
@@ -427,7 +427,7 @@ export function QuizResultsCompass({
                 x2={mapX(tick)}
                 y1={centerY - 3}
                 y2={centerY + 3}
-                stroke="rgba(22, 29, 36, 0.2)"
+                stroke="var(--rule-axis)"
                 strokeWidth={1}
               />
               <text
@@ -603,7 +603,7 @@ export function QuizResultsCompass({
             const matchText =
               match?.matchPct != null
                 ? formatPercent(match.matchPct, locale, 0)
-                : "—";
+                : "–";
 
             return (
               <g
@@ -616,7 +616,7 @@ export function QuizResultsCompass({
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${ariaName} — ${matchText}${isPartial ? `, ${copy.partialCoverageCaveat(cand.codedStanceCount, cand.stanceItemsTotal)}` : ""}`}
+                aria-label={`${ariaName} · ${matchText}${isPartial ? `, ${copy.partialCoverageCaveat(cand.codedStanceCount, cand.stanceItemsTotal)}` : ""}`}
                 onMouseEnter={() => setHoveredId(cand.id)}
                 onMouseLeave={() => setHoveredId((prev) => (prev === cand.id ? null : prev))}
                 onFocus={() => setHoveredId(cand.id)}
@@ -647,7 +647,7 @@ export function QuizResultsCompass({
                     cx={0}
                     cy={0}
                     r={r + (isSelected ? 3 : 0)}
-                    fill="var(--paper)"
+                    fill="var(--surface-canvas)"
                     stroke={
                       isSelected
                         ? "var(--accent)"
@@ -682,7 +682,7 @@ export function QuizResultsCompass({
               <polygon
                 points="0,-9 9,0 0,9 -9,0"
                 fill="rgba(198, 146, 20, 0.22)"
-                stroke="#C69214"
+                stroke="var(--ochre)"
                 strokeWidth={1.6}
               />
             </g>
@@ -696,7 +696,7 @@ export function QuizResultsCompass({
                 y1={corePxY}
                 x2={userPxX}
                 y2={userPxY}
-                stroke="#C69214"
+                stroke="var(--ochre)"
                 strokeWidth={1.5}
                 strokeDasharray="3 3"
               />
@@ -704,8 +704,8 @@ export function QuizResultsCompass({
                 cx={corePxX}
                 cy={corePxY}
                 r={4.5}
-                fill="var(--paper)"
-                stroke="#C69214"
+                fill="var(--surface-canvas)"
+                stroke="var(--ochre)"
                 strokeWidth={1.6}
               />
             </g>
@@ -745,15 +745,15 @@ export function QuizResultsCompass({
               cy={0}
               r={16}
               fill="rgba(198, 146, 20, 0.16)"
-              stroke="#C69214"
+              stroke="var(--ochre)"
               strokeWidth={1.5}
             />
             <circle
               cx={0}
               cy={0}
               r={8.5}
-              fill="#025E8A"
-              stroke="var(--paper)"
+              fill="var(--accent)"
+              stroke="var(--surface-canvas)"
               strokeWidth={2.5}
             />
             <text
@@ -761,7 +761,7 @@ export function QuizResultsCompass({
               y={userLabelPlacement.dy}
               textAnchor={userLabelPlacement.textAnchor}
               paintOrder="stroke"
-              stroke={masked ? "#F5F1E8" : "#FBF9F5"}
+              stroke="var(--surface-canvas)"
               strokeWidth={4}
               strokeLinejoin="round"
               style={{ paintOrder: "stroke" }}
@@ -804,7 +804,7 @@ export function QuizResultsCompass({
                         locale,
                         0,
                       )
-                    : "—"}
+                    : "–"}
                 </span>
                 <span className="text-[var(--ink-muted)]">
                   {copy.matchesColPolling}
@@ -870,7 +870,7 @@ export function QuizResultsCompass({
               <span className="font-serif font-medium text-[var(--ink)]">
                 {axisDefinitions[activeAxisKey].title}
               </span>
-              <span className="mx-2 text-[var(--ink-faint)]">—</span>
+              <span className="mx-2 text-[var(--ink-faint)]">·</span>
               <span className="text-[var(--ink-muted)]">
                 {axisDefinitions[activeAxisKey].body}
               </span>

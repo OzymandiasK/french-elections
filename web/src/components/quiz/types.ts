@@ -1,5 +1,7 @@
 import type { BilingualText, ConsensusStrength, PolicyDomain } from "@/lib/schemas";
 
+export type { QuizPhase } from "./ordering";
+
 export type LikertBucketKey = "-1" | "-0.5" | "0" | "0.5" | "1" | "skip";
 
 export interface QuestionHistogramBucket {

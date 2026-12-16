@@ -240,7 +240,7 @@ export function RespondentDistributions({
                               ? formatPercent(pct, locale, 0)
                               : isUserBucket
                                 ? copy.histogramsYourPick
-                                : "—"}
+                                : "–"}
                           </span>
                         </div>
                       );
