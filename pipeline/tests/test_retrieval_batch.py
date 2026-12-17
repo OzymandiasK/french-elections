@@ -29,7 +29,7 @@ def test_requests_are_sorted_and_stable(tmp_path: Path) -> None:
     params = rows[0]["params"]
     assert params["system"] == "Lis et marque.\n"
     assert params["messages"][0]["content"] == "=== a.txt ===\npremier\n=== b.txt ===\ndeuxième\n"
-    assert params["output_config"] == {"effort": "high"}
+    assert params["output_config"] == {"effort": "medium"}
 
 
 def test_unknown_model_is_refused(tmp_path: Path) -> None:

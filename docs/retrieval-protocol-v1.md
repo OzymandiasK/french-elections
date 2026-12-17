@@ -330,7 +330,7 @@ The site can then say: "We searched N documents with this procedure, and found n
 
 ### 6.6 Two coders, agreement and adjudication
 
-1. Coder A is a Claude model. Coder B is a Gemini model. They get the same packets in two different seeded orders.
+1. Coder A is a Claude model. Coder B is a Gemini model. They get the same packets in two different seeded orders. The Claude steps that need only their input (reading, recall reading, speaker check, screening, second screening, coder A, adjudication) run through the Anthropic Message Batches API at effort `medium` (owner decision, 2026-12-17). The run file records the exact model id, the effort and the hash of each instruction.
 2. Lock both files with a hash before a person or an agent compares them.
 3. Compute these numbers on the 480 cells, before the adjudication:
    - **kappa:** Cohen's kappa with two categories, "value" and "`null`". Cells with an empty packet do not count, because no coder sees them. The project has no function for it, so P0b adds one.

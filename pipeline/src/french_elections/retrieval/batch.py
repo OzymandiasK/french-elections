@@ -27,9 +27,10 @@ BATCH_PRICES: Final[dict[str, tuple[float, float]]] = {
     "claude-opus-5-5": (2.0, 10.0),
 }
 SETTINGS: Final[dict[str, dict[str, Any]]] = {
-    # The plan gives "high" effort to every Claude step. Thinking is adaptive (default).
-    "claude-sonnet-5-5": {"effort": "high", "max_tokens": 32000},
-    "claude-opus-5-5": {"effort": "high", "max_tokens": 32000},
+    # Owner decision of 2026-12-17: effort "medium" for every model step on API credits.
+    # Thinking is adaptive (the default).
+    "claude-sonnet-5-5": {"effort": "medium", "max_tokens": 32000},
+    "claude-opus-5-5": {"effort": "medium", "max_tokens": 32000},
 }
 
 
