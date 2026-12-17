@@ -33,7 +33,30 @@ One line for each document that a script saw, also a rejected one.
 
 `doc_id`, `candidate_id`, `stream` (`O`, `V`, `P`, `W`, `L`), `group` (O: the host; V: the channel group of the frame; P: `an`, `senat` or `pe`; W: the press group; L: `L1`, `L2` or `L3`), `outlet`, `url`, `title`, `date` (`YYYY-MM-DD` or `null`), `date_basis` (`published`, `upload`, `sitting`, `wayback`, `t0`, `window_start`), `date_estimated` (bool), `type` (`page`, `pdf`, `video`, `speech`), `rank` (the order number in its stream and group, or `null`), `taken` (bool), `code` (`OK` or a code of section 7), `text_sha256` (or `null`), `words` (int), and for a video `video_id`, `duration`, `caption_lang`.
 
+Rows of stream O have four more fields:
+
+- `host_role`: `campaign` or `party`, from `host_roles` in the frame.
+- `programme`: `current` or `old` if the URL or the PDF title is named like a programme, else `null`. A programme of 2022 or earlier is `old`. It gets the code `D_out_of_window` and a script does not take it.
+- `file_sha256`: the SHA-256 of the raw file, or `null`. A script keeps each taken PDF in `files/<doc_id>.pdf`. An owner file is in `files/<doc_id>.pdf` or `files/<doc_id>.html`.
+- `owner_assisted`: `true` for a file that the owner saved by hand (see `import-owner-files`), else `false`.
+
+A row with `owner_assisted` true has also `date_seen` (`YYYY-MM-DD`, from `sources.json`). It is for the record. It never sets `date`. If a script and the owner give the same URL, the taken row of the script stays. Else the taken row of the owner stays.
+
+A script follows links of a stream O page to a programme file. It takes a PDF on the same official host. It takes a page on the same official host whose path has a segment that starts with `programme`. It takes a PDF on another host (for example a CDN) only if its path has such a segment. The row has the official host that linked the file as `group` and `outlet`. A PDF with a priority word in its path comes first in its host. The file counts in the page cap. If a host gives no page (no sitemap and no link), the home page is its only row, so a wall shows as `A_wall`. A bot check on `robots.txt` also gives `A_wall`.
+
 The text of a taken document is in `text/<doc_id>.txt`. For a video, `text/<doc_id>.json` holds the caption segments `[[start_s, end_s, text], …]`, and the `.txt` file holds the joined segments with one space.
+
+### `programmes.json`
+
+`finish-documents` writes it with `documents.jsonl`. The key `candidates` is a list with one object for each candidate of the frame, sorted by `candidate_id`:
+
+- `candidate_id`
+- `found_2027`: `yes` if a programme with `programme` = `current` is taken, `only_old` if only a programme with `programme` = `old` exists, else `no`.
+- `files`: sorted by `url`. Each file has `url`, `host`, `type`, `programme`, `code`, `taken`, `date`, `date_basis`, `file_sha256`, `text_sha256` and `owner_assisted`. A programme that a wall stopped has its code (for example `A_wall`) here.
+
+### `import-owner-files` (input folder of the owner)
+
+The command `import-owner-files --folder DIR --candidate ID` reads `DIR/sources.json`: a list of `{"file", "url", "date_seen"}`. `file` is an HTML or PDF file in `DIR`. `url` is on an official host of the candidate. The command writes `parts/O-owner-<id>.json`. Run it before `finish-documents`. A new call replaces the earlier owner rows of this candidate.
 
 ### `queries.jsonl`
 

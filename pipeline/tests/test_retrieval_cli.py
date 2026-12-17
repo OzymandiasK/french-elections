@@ -10,7 +10,8 @@ import pytest
 from typer.testing import CliRunner
 
 from french_elections.cli import app
-from french_elections.retrieval import batch, core, run
+from french_elections.retrieval import batch, core, freeze, run
+from french_elections.retrieval import cli as retrieval_cli
 
 SMOKE = Path(__file__).parent / "fixtures" / "retrieval" / "smoke"
 LOCK = datetime.fromisoformat("2026-12-17T20:50:00+01:00")
@@ -23,6 +24,7 @@ COMMANDS = [
     "guest-captions",
     "take-videos",
     "freeze-speeches",
+    "import-owner-files",
     "finish-documents",
     "find-patterns",
     "read-batches",
@@ -176,3 +178,47 @@ def test_an_environment_key_stops_the_batch_without_a_traceback(
     out = runner.invoke(app, ["retrieval", "batch-count", "--requests", str(req)])
     assert out.exit_code == 1 and "ANTHROPIC_API_KEY" in out.output
     assert "secret-value-for-test" not in out.output
+
+
+def test_import_owner_files_then_finish_documents_writes_programmes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run_dir, folder = tmp_path / "run", tmp_path / "owner"
+    run_dir.mkdir()
+    folder.mkdir()
+    core.write_json(
+        run_dir / "run.json",
+        {"run_id": "t", "seed": "fe-retrieval-v1-2026-12-19", "t0": "2026-12-19T00:00:00+01:00"},
+    )
+    core.lock(run_dir, "run.json")
+    fixture = Path(__file__).parent / "fixtures" / "retrieval" / "freeze" / "programme.pdf"
+    (folder / "programme.pdf").write_bytes(fixture.read_bytes())
+    core.write_json(
+        folder / "sources.json",
+        [
+            {
+                "file": "programme.pdf",
+                "url": "https://marielenoir.fr/programme.pdf",
+                "date_seen": "2026-12-18",
+            }
+        ],
+    )
+    monkeypatch.setattr(
+        retrieval_cli,
+        "_fetch",
+        lambda: lambda url, byte_range=None: freeze.Fetched(url, 404, b"", "A_gone"),
+    )
+    base = ["retrieval", "--run-dir", str(run_dir), "--frame", str(SMOKE / "frame.json")]
+    out = runner.invoke(
+        app, [*base, "import-owner-files", "--folder", str(folder), "--candidate", "beta"]
+    )
+    assert out.exit_code == 0 and "beta: 1 rows, 1 taken" in out.output
+    out = runner.invoke(app, [*base, "finish-documents"])
+    assert out.exit_code == 0 and "programme beta: yes" in out.output
+    assert "programme alpha: no" in out.output
+    assert (run_dir / "programmes.json").exists()
+    core.check_lock(run_dir, "programmes.json")
+    bad = runner.invoke(
+        app, [*base, "import-owner-files", "--folder", str(tmp_path), "--candidate", "beta"]
+    )
+    assert bad.exit_code == 1 and "FAILED" in bad.output

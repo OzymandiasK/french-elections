@@ -5,7 +5,8 @@ texts in a run folder. Each stream has one entry point for each candidate:
 
 - ``freeze_official`` (stream O), ``freeze_press`` (stream W), ``freeze_speeches`` (stream P)
 - ``list_videos``, ``fetch_guest_captions`` and ``take_videos`` (stream V)
-- ``finish_documents`` (clean the texts and write the two files)
+- ``import_owner_files`` (files that the owner saved by hand, as rows of stream O)
+- ``finish_documents`` (clean the texts and write the files and ``programmes.json``)
 
 Each function reads the network only through an injected ``fetch`` function or a
 ``runner`` function. A test gives it fixture bytes. ``PoliteFetcher`` is the real
@@ -18,6 +19,7 @@ skips the finished parts. The raw cache makes an unfinished part cheap to repeat
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -197,6 +199,7 @@ class PoliteFetcher:
         self.cache_dir = cache_dir
         self.throttle = throttle or Throttle()
         self._robots: dict[str, RobotFileParser] = {}
+        self._walled: set[str] = set()
 
     def __call__(self, url: str, byte_range: str | None = None) -> Fetched:
         return self._get(url, byte_range, check_robots=True)
@@ -209,7 +212,8 @@ class PoliteFetcher:
             return Fetched(meta["url"], meta["status"], body_path.read_bytes(), "OK")
         for _ in range(MAX_REDIRECTS + 1):
             if check_robots and not self._allowed(url):
-                return Fetched(url, 0, b"", "A_robots")
+                root = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+                return Fetched(url, 0, b"", "A_wall" if root in self._walled else "A_robots")
             status, headers, body = self._request(url, byte_range)
             location = headers.get("location")
             if status in REDIRECT_STATUSES and location:
@@ -248,6 +252,8 @@ class PoliteFetcher:
                 parser.allow_all = True
             else:
                 parser.disallow_all = True
+                if got.code == "A_wall" and CHALLENGE.search(got.body[:20000]):
+                    self._walled.add(root)  # a bot check, not a robots.txt rule
             self._robots[root] = parser
         return self._robots[root].can_fetch(USER_AGENT, url)
 
@@ -387,6 +393,27 @@ def _is_pdf(url: str) -> bool:
     return urlsplit(url).path.lower().endswith(".pdf")
 
 
+_PROGRAMME_PATH = re.compile(r"(?:^|/)programme(?=$|[/?#._-])")
+
+
+def _named_programme(url: str, title: str = "") -> bool:
+    """Tell if a path has a segment that starts with ``programme``. A PDF title can say it too."""
+    path = core.normalise(urlsplit(url).path)
+    return bool(_PROGRAMME_PATH.search(path)) or (
+        _is_pdf(url) and "programme" in core.normalise(title)
+    )
+
+
+def programme_kind(url: str, title: str = "") -> str | None:
+    """Return ``current`` or ``old`` for a document that is named like a programme, else ``None``.
+
+    The 2022 rule decides ``old`` (see ``old_programme``).
+    """
+    if not _named_programme(url, title):
+        return None
+    return "old" if old_programme(urlsplit(url).path, title) else "current"
+
+
 def keep_official_url(url: str, host: str) -> bool:
     """Tell if a URL of an official host can be a page of stream O."""
     path = urlsplit(url).path.lower()
@@ -462,13 +489,19 @@ def split_cap(cap: int, supplies: Sequence[int]) -> list[int]:
 
 
 def rank_pages(pool: Mapping[str, str | None], seed: str) -> list[str]:
-    """Order the pages of one host: priority paths first, then the newest, then the seeded order."""
+    """Order the pages of one host.
 
-    def key(url: str) -> tuple[bool, bool, int, str]:
+    A PDF with a priority word in its path comes first. Then come the other priority paths,
+    then the newest pages, then the seeded order.
+    """
+
+    def key(url: str) -> tuple[bool, bool, bool, int, str]:
         path = core.normalise(urlsplit(url).path)
         day = clean.to_date(pool[url])
+        priority = any(word in path for word in PRIORITY_WORDS)
         return (
-            not any(word in path for word in PRIORITY_WORDS),
+            not (priority and _is_pdf(url)),
+            not priority,
             day is None,
             -day.toordinal() if day else 0,
             core.order_key(seed, url),
@@ -512,6 +545,8 @@ def _discover(ctx: _Ctx, host: str) -> dict[str, str | None]:
         urls, status = _home_links(ctx.fetch, host)
         tool, starts = "home_links", [root]
     ctx.query(host, tool, starts[0], len(urls), status)
+    if not urls:
+        urls = {root: None}  # the home page gives the access code (for example A_wall)
     return {url: mod for url, mod in urls.items() if keep_official_url(url, host)}
 
 
@@ -586,20 +621,17 @@ class _Read:
     text: str = ""
     day: date | None = None
     links: tuple[str, ...] = ()
+    raw: bytes = b""
 
 
-def _read(fetch: Fetch, url: str) -> _Read:
-    """Fetch one URL and read its title, text, publication date and links."""
-    got = fetch(url)
-    kind = "pdf" if _is_pdf(url) else "page"
-    if got.code != "OK":
-        return _Read(got.code, kind=kind)
+def _parse(url: str, body: bytes, kind: str) -> _Read:
+    """Read the title, text, publication date and links of a page or a PDF that we have."""
     closed, day, links = False, None, ()
-    if kind == "pdf" or got.body[:5] == b"%PDF-":
+    if kind == "pdf" or body[:5] == b"%PDF-":
         kind = "pdf"
-        title, text = clean.read_pdf(got.body)
+        title, text = clean.read_pdf(body)
     else:
-        page = clean.read_html(got.body.decode("utf-8", "replace"), got.url)
+        page = clean.read_html(body.decode("utf-8", "replace"), url)
         title, text, day, links, closed = (
             page.title,
             page.text,
@@ -611,7 +643,16 @@ def _read(fetch: Fetch, url: str) -> _Read:
         return _Read("A_paywall", title, kind)
     if not text.strip():
         return _Read("D_type", title, kind)
-    return _Read("OK", title, kind, text, day, links)
+    return _Read("OK", title, kind, text, day, links, body if kind == "pdf" else b"")
+
+
+def _read(fetch: Fetch, url: str) -> _Read:
+    """Fetch one URL and read its title, text, publication date and links."""
+    got = fetch(url)
+    kind = "pdf" if _is_pdf(url) else "page"
+    if got.code != "OK":
+        return _Read(got.code, kind=kind)
+    return _parse(got.url, got.body, kind)
 
 
 # ---------------------------------------------------------------------------------------
@@ -624,12 +665,11 @@ class _Got:
     fields: dict[str, Any]
     text: str
     links: tuple[str, ...]
+    raw: bytes = b""
 
 
-def _official_got(ctx: _Ctx, url: str) -> _Got:
-    if old_programme(urlsplit(url).path):
-        return _Got({"code": "D_out_of_window", "type": "pdf" if _is_pdf(url) else "page"}, "", ())
-    read = _read(ctx.fetch, url)
+def _official_fields(ctx: _Ctx, url: str, read: _Read) -> _Got:
+    """Apply the rules of stream O (old programme, dates, window) to a page that we read."""
     fields: dict[str, Any] = {"code": read.code, "title": read.title, "type": read.kind}
     if read.code != "OK":
         return _Got(fields, "", ())
@@ -639,7 +679,35 @@ def _official_got(ctx: _Ctx, url: str) -> _Got:
     if day > ctx.t0_day:
         fields["code"] = "D_out_of_window"
     fields.update(date=day.isoformat(), date_basis=basis, date_estimated=estimated)
-    return _Got(fields, read.text, read.links)
+    return _Got(fields, read.text, read.links, read.raw)
+
+
+def _official_got(ctx: _Ctx, url: str) -> _Got:
+    if old_programme(urlsplit(url).path):
+        return _Got({"code": "D_out_of_window", "type": "pdf" if _is_pdf(url) else "page"}, "", ())
+    return _official_fields(ctx, url, _read(ctx.fetch, url))
+
+
+def _store_file(run_dir: Path, doc_id: str, raw: bytes, suffix: str) -> str:
+    """Keep a raw file in ``files/`` and return its SHA-256."""
+    path = run_dir / "files" / f"{doc_id}{suffix}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _programme_pool_host(link: str, hosts: Sequence[str], from_host: str) -> str | None:
+    """Return the host whose pool gets a link of a page, or ``None``.
+
+    A PDF or a page named like a programme on an official host goes to the pool of that host.
+    A PDF named like a programme on another host (a file host) goes to the pool of the
+    official host whose page links it.
+    """
+    for host in hosts:
+        if on_host(link, host):
+            keep = keep_official_url(link, host) and (_is_pdf(link) or _named_programme(link))
+            return host if keep else None
+    return from_host if _is_pdf(link) and _named_programme(link) else None
 
 
 def freeze_official(
@@ -675,9 +743,9 @@ def freeze_official(
                     got[url] = got.get(url) or _official_got(ctx, url)
                     done += got[url].fields["code"] == "OK"
                     for link in got[url].links:
-                        for other in hosts:
-                            if _is_pdf(link) and on_host(link, other) and link not in pool[other]:
-                                pool[other][link], added = None, True
+                        target = _programme_pool_host(link, hosts, host)
+                        if target and link not in pool[target]:
+                            pool[target][link], added = None, True
             if not added:
                 break
         ranked, share = plan(pool)
@@ -693,21 +761,31 @@ def freeze_official(
                         done += 1
                         fields["taken"] = True
                         _store(run_dir, doc_id_for(url), got[url].text, raw=True)
+                        if got[url].raw:
+                            fields["file_sha256"] = _store_file(
+                                run_dir, doc_id_for(url), got[url].raw, ".pdf"
+                            )
                 elif rank <= share[host] + OVER_LIMIT_ROWS:
                     fields = {"code": "D_over_limit", "type": "pdf" if _is_pdf(url) else "page"}
                 else:
                     continue
                 role = candidate.get("host_roles", {}).get(host)
+                kind = fields.pop("type")
                 rows.append(
                     _doc(
                         ctx,
                         host,
                         host,
                         url,
-                        fields.pop("type"),
+                        kind,
                         rank=rank,
                         host_role=role,
-                        **fields,
+                        **{
+                            "programme": programme_kind(url, fields.get("title", "")),
+                            "file_sha256": None,
+                            "owner_assisted": False,
+                            **fields,
+                        },
                     )
                 )
         return rows
@@ -1360,12 +1438,82 @@ def _sorted_queries(queries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     )
 
 
-def finish_documents(run_dir: Path) -> str:
-    """Clean the page texts and write ``documents.jsonl`` and ``queries.jsonl``.
+def _merge_owner_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop the second row of a URL that both a script and the owner gave.
+
+    A taken row of a script wins. An owner row that is taken wins over a script row that is not.
+    """
+
+    def key(row: Mapping[str, Any]) -> tuple[str, str, str]:
+        return row["candidate_id"], row["stream"], row["doc_id"]
+
+    auto = {key(r): r["taken"] for r in rows if not r.get("owner_assisted")}
+    owner_taken = {key(r) for r in rows if r.get("owner_assisted") and r["taken"]}
+    kept = []
+    for row in rows:
+        if row.get("owner_assisted"):
+            if key(row) in auto and (auto[key(row)] or key(row) not in owner_taken):
+                continue
+        elif not row["taken"] and key(row) in owner_taken:
+            continue
+        kept.append(row)
+    return kept
+
+
+def programme_report(
+    rows: Iterable[Mapping[str, Any]], candidate_ids: Iterable[str]
+) -> dict[str, Any]:
+    """Return the content of ``programmes.json`` (the programme files of each candidate).
+
+    ``found_2027`` is ``yes`` if a programme of the current election is taken, ``only_old`` if
+    only a programme of 2022 or earlier exists, else ``no``. The files list holds each
+    document that is named like a programme, with its code, dates and hashes.
+    """
+    mine = [r for r in rows if r["stream"] == "O" and r.get("programme")]
+    people = sorted({*candidate_ids, *(r["candidate_id"] for r in mine)})
+    report = []
+    for person in people:
+        files = sorted(
+            (r for r in mine if r["candidate_id"] == person), key=lambda r: (r["url"], r["doc_id"])
+        )
+        if any(r["programme"] == "current" and r["taken"] for r in files):
+            found = "yes"
+        elif any(r["programme"] == "old" for r in files):
+            found = "only_old"
+        else:
+            found = "no"
+        report.append(
+            {
+                "candidate_id": person,
+                "found_2027": found,
+                "files": [
+                    {
+                        "url": r["url"],
+                        "host": r["group"],
+                        "type": r["type"],
+                        "programme": r["programme"],
+                        "code": r["code"],
+                        "taken": r["taken"],
+                        "date": r["date"],
+                        "date_basis": r["date_basis"],
+                        "file_sha256": r.get("file_sha256"),
+                        "text_sha256": r["text_sha256"],
+                        "owner_assisted": bool(r.get("owner_assisted")),
+                    }
+                    for r in files
+                ],
+            }
+        )
+    return {"candidates": report}
+
+
+def finish_documents(run_dir: Path, candidate_ids: Iterable[str] = ()) -> str:
+    """Clean the page texts. Write ``documents.jsonl``, ``queries.jsonl``, ``programmes.json``.
 
     Remove each block that occurs on 3 or more pages of one outlet, over the whole run.
     Store the cleaned text, its SHA-256 and its word count in each taken row. Sort all rows.
-    Return the SHA-256 of ``documents.jsonl``.
+    ``candidate_ids`` names the candidates of ``programmes.json``; each candidate that has a
+    row is in the file too. Return the SHA-256 of ``documents.jsonl``.
     """
     rows: list[dict[str, Any]] = []
     queries: list[dict[str, Any]] = []
@@ -1373,9 +1521,77 @@ def finish_documents(run_dir: Path) -> str:
         part = core.load_json(path)
         rows += part["documents"]
         queries += part["queries"]
+    rows = _merge_owner_rows(rows)
     _clean_and_seal(run_dir, rows)
     core.write_jsonl(run_dir / "queries.jsonl", _sorted_queries(queries))
+    core.write_json(run_dir / "programmes.json", programme_report(rows, candidate_ids))
     return core.write_jsonl(run_dir / "documents.jsonl", _sorted_rows(rows))
+
+
+# ---------------------------------------------------------------------------------------
+# Files that the owner saved by hand
+# ---------------------------------------------------------------------------------------
+
+
+def import_owner_files(
+    candidate: dict[str, Any], seed: str, run_dir: Path, fetch: Fetch, folder: Path
+) -> list[dict[str, Any]]:
+    """Import the files that the owner saved by hand and return their document rows.
+
+    ``folder/sources.json`` is a list of ``{"file", "url", "date_seen"}``. ``file`` is an HTML
+    or PDF file in the folder. The URL must be on an official host of the candidate.
+    Each row is a row of stream O with ``owner_assisted`` true. It follows the same rules as
+    stream O: the 2022 rule, the dates, the window, the hash and the text cleaning.
+    ``date_seen`` is for the record only. It never sets the date of a document.
+    A URL that a script already took is skipped. A new call replaces the earlier owner rows
+    of this candidate. Run this step before ``finish_documents``.
+    """
+    ctx = _ctx(run_dir, seed, fetch, candidate, "O")
+    entries = core.load_json(folder / "sources.json")
+    auto_path = run_dir / "parts" / f"O-{candidate['id']}.json"
+    auto = core.load_json(auto_path)["documents"] if auto_path.exists() else []
+    skip = {r["url"] for r in auto if r["taken"]}
+    rows: list[dict[str, Any]] = []
+    for entry in sorted(entries, key=lambda e: e["url"]):
+        url, seen = entry["url"], clean.to_date(entry["date_seen"])
+        host = next((h for h in candidate["official_hosts"] if on_host(url, h)), None)
+        if host is None or seen is None:
+            raise ValueError(
+                f"{entry['file']}: the URL is not on an official host, or no date_seen"
+            )
+        if url in skip:
+            continue
+        body = (folder / entry["file"]).read_bytes()
+        kind = "pdf" if body[:5] == b"%PDF-" or _is_pdf(entry["file"]) else "page"
+        if old_programme(urlsplit(url).path):
+            got = _Got({"code": "D_out_of_window", "type": kind}, "", ())
+        else:
+            got = _official_fields(ctx, url, _parse(url, body, kind))
+        fields = dict(got.fields)
+        suffix = ".pdf" if kind == "pdf" else ".html"
+        fields["file_sha256"] = _store_file(run_dir, doc_id_for(url), body, suffix)
+        if fields["code"] == "OK":
+            fields["taken"] = True
+            _store(run_dir, doc_id_for(url), got.text, raw=True)
+        rows.append(
+            _doc(
+                ctx,
+                host,
+                host,
+                url,
+                fields.pop("type"),
+                host_role=candidate.get("host_roles", {}).get(host),
+                programme=programme_kind(url, fields.get("title", "")),
+                owner_assisted=True,
+                date_seen=seen.isoformat(),
+                **fields,
+            )
+        )
+    _write_atomic(
+        run_dir / "parts" / f"O-owner-{candidate['id']}.json",
+        {"documents": rows, "queries": ctx.queries},
+    )
+    return rows
 
 
 # ---------------------------------------------------------------------------------------
