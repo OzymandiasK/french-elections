@@ -89,10 +89,10 @@ All tests wrote only to the run folder. They are test samples and not results.
 | P0c | Fact tables: law in force for each item, party leaders with dates, identity words for the mask | 1 | 2 | Opus, high | Subagent | Codebook, web | Seed values | 3 tables with sources | P0d | 0.1% |
 | P0d | Checker of P0c and reviewer of the scripts | 2 | 2 | Opus, high (scripts); Sonnet, high (tables) | Subagent | P0a, P0b, P0c | Seed values | Findings | Tested | 0.1% |
 | P1 | Freeze | 0 | – | Scripts | – | Frame | – | `documents.jsonl` | Hash, counts | 0 |
-| P2 | Guest checker | 2 | 2 | Sonnet, high | Subagent | Titles, first captions, banners | Seeds, quiz items | Guest list | 5% repeated | 0.1% |
+| P2 | Guest checker | 2 | 2 | Sonnet, high | Subagent | Titles, first captions, banners | Seeds, quiz items | Guest list | 10% repeated | 0.1% |
 | P3 | Complete reader | 62 | 6 | Sonnet, high | Subagent | 60,000 words of masked documents, 40 statements | Names, patterns, seeds | Extracts | Exact copy by script | 0.9% |
 | P3t | Recall reader | 2 | 2 | Opus, high | Subagent | 30 masked documents | Results of P3, patterns | Extracts | Recall ≥ 0.90 | 0.1% |
-| P4s | Speaker checker | 8 (+1 second checker) | 4 | Sonnet, high | Subagent | 400 passages of V and W with names | Quiz items, seeds | `speakers.jsonl` | 5% repeated | 0.1% |
+| P4s | Speaker checker | 8 (+1 second checker) | 4 | Sonnet, high | Subagent | 400 passages of V and W with names | Quiz items, seeds | `speakers.jsonl` | 10% of rejections repeated (protocol 4.4) | 0.1% |
 | P4a | Screener | 50 | 6 | Sonnet, high | Subagent | 160 masked passages of one domain | Names, seeds, other batches | `screening.jsonl` | Exact copy by script | 0.8% |
 | P4b | Second screener | 15 | 6 | Sonnet, high | Subagent | 10% of both results, all rejects of the empty cells | Names, first result | Second result | Difference ≤ 5% | 0.2% |
 | P5 | Live searcher (retriever) | 8 | 4 | Sonnet, high | Subagent | Weak cells of one domain, fixed queries | Seeds, old values | `queries.jsonl`, pages | Query text equal by script | 0.5% |
