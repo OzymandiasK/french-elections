@@ -24,5 +24,20 @@
         "parti-du-nord.fr"
       ]
     }
-  ]
+  ],
+  "live_query_hosts": {
+    "L2": [
+      "lcp.fr",
+      "publicsenat.fr"
+    ]
+  },
+  "streams": {
+    "V": {
+      "by_seeded_hash": 4,
+      "cap_per_candidate_and_group": 8,
+      "min_seconds": 600,
+      "newest": 4,
+      "playlist_end": 120
+    }
+  }
 }

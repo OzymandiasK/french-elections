@@ -43,6 +43,14 @@ The text of a taken document is in `text/<doc_id>.txt`. For a video, `text/<doc_
 
 `passage_id`, `doc_id`, `candidate_id`, `start_word`, `end_word`, `text_sha256`, `channels` (list: `pattern`, `reading`), `items` (item ids of the find step), `duplicate_of` (`passage_id` or `null`), `other_urls` (list).
 
+### `extracts_recall.jsonl`, `recall_rejected.jsonl`, `recall.json` (recall test)
+
+`extracts_recall.jsonl` has the fields of `extracts.jsonl` for the documents of the recall reader. `recall_rejected.jsonl` has the rejected lines. `recall.json` has `total`, `by_candidate` and `pass`. A second test uses other file names.
+
+### `live_queries.json`, `queries_search.jsonl` (section 3.3)
+
+`live_queries.json` (locked) has one object for each exact query of a weak cell: `candidate_id`, `item_id`, `nr` (`L1`, `L2`, `L3`), `tool`, `hosts` (list or `null`), `query`. `queries_search.jsonl` (locked) has the lines of the live searcher that match these queries, with the fields of `queries.jsonl`.
+
 ### `reading/<batch>.jsonl` (model output of channel 2)
 
 The reader writes `mask_key` (of the document), `item_id`, `extract`. The script `find.check_reading` keeps an extract only if it is an exact copy after `core.normalise`, and logs the others in `reading_rejected.jsonl`.
@@ -55,9 +63,17 @@ The reader writes `mask_key` (of the document), `item_id`, `extract`. The script
 
 `passage_id`, `level` (`S1`, `S2`, `S3`, `none`), `code` (`OK`, `R1_not_candidate` or `R4_speaker_unclear`), `proof`, `checker`. A script writes the lines of streams O and P (`checker` = `script`).
 
-### `screening.jsonl` (P4a), `screening_2.jsonl` (P4b)
+### `screening_w1.jsonl`, `screening_w2.jsonl`, `screening_w3.jsonl` (P4a, one file for each wave)
+
+Each wave writes its own file with the fields of `screening.jsonl`. Each file is locked when it is written. A wave after the first reads the wave files before it. The step `merge-screening` joins the wave files into `screening.jsonl`, sorted by `mask_key` and `item_id`. It runs once, after the last wave. A pair (passage, item) is in one wave only.
+
+### `screening.jsonl` (P4a, the merge of the waves), `screening_2.jsonl` (P4b)
 
 One line for each passage and item. `mask_key` (of the passage), `item_id`, `clauses` (clause ids), `flags` (list), `extract` (exact copy), `code` (`OK` or `R1` to `R9`), `claim` (always `null` in part A), `screener`.
+
+### `screening_disagreement.json` (P4b)
+
+`groups` (for each of `total`, `domain:<id>` and `candidate:<id>`: `cases`, `differences`, `rate`) and `flagged` (the groups above 5% with 5 cases or more).
 
 ### `selection.jsonl`
 
@@ -86,3 +102,7 @@ One object with `run_id`, `seed`, `t0`, `inputs` (the hash of each locked input)
 ### `agreement.json`
 
 `kappa`, `alpha`, `opposite_signs`, `n_cells`, `by_domain`, `by_candidate` (with `mean_diff_a_minus_b`).
+
+### `comparison.jsonl`, `owner_list.json`, `bias.json` (reports)
+
+The step `reports` writes them after the lock of `evidence.json`. They are not inputs of the replay.

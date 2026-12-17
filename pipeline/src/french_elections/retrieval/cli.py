@@ -13,7 +13,7 @@ No command prints a credential.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -22,6 +22,7 @@ from typing import Annotated, Any
 
 import typer
 
+from french_elections.ingestion.youtube import TranscriptSegment
 from french_elections.retrieval import (
     batch,
     batches,
@@ -129,6 +130,11 @@ def _fetch() -> freeze.Fetch:
     return freeze.PoliteFetcher()
 
 
+def _captions() -> Callable[[str], list[TranscriptSegment]]:
+    """Return the real caption download function (with pacing). A test replaces this function."""
+    return freeze.fetch_polite_captions
+
+
 def _lines(answers: Path) -> list[Any]:
     """Return the JSON lines of all succeeded answers, in the order of ``custom_id``."""
     rows = sorted(core.read_jsonl(answers), key=lambda a: a["custom_id"])
@@ -207,13 +213,25 @@ def guest_candidates(ctx: typer.Context) -> None:
     typer.echo(freeze.write_guest_candidates(_setup(ctx).run_dir)[:12])
 
 
+@app.command("guest-captions")
+def guest_captions(ctx: typer.Context, candidate: Candidates = None) -> None:
+    """Download the captions of the guest candidates (before guest-batches)."""
+    s = _setup(ctx)
+    counts = freeze.fetch_guest_captions(
+        s.run_dir, [c["id"] for c in s.people(candidate)] if candidate else [], _captions()
+    )
+    typer.echo(core.canonical_json(counts))
+    if counts["walled"]:
+        raise typer.Exit(1)  # a wall stopped the download: run the command again later
+
+
 @app.command("take-videos")
 def take_videos(ctx: typer.Context, candidate: Candidates = None) -> None:
-    """Take the guest videos and download their captions."""
+    """Take the guest videos. The stored captions are used; missing ones are downloaded."""
     s = _setup(ctx)
     frame = core.load_json(s.frame)
     for c in s.people(candidate):
-        rows = freeze.take_videos(frame, c, s.seed, s.run_dir)
+        rows = freeze.take_videos(frame, c, s.seed, s.run_dir, _captions())
         typer.echo(f"{c['id']}: {sum(bool(r['taken']) for r in rows)} taken")
 
 
@@ -270,19 +288,32 @@ def find_patterns(ctx: typer.Context) -> None:
 
 @app.command("read-batches")
 def read_batches(
-    ctx: typer.Context, out_dir: OutDir, prefix: str = "read", domain: Domains = None
+    ctx: typer.Context,
+    out_dir: OutDir,
+    prefix: str = "read",
+    domain: Domains = None,
+    only: Annotated[Path | None, typer.Option(help="JSON list of doc ids (recall test).")] = None,
 ) -> None:
     """Mask the documents and write the folders of channel 2 (or of the recall test)."""
     s = _setup(ctx)
     identity = core.load_json(s.identity)
+    keep = set(core.load_json(only)) if only else None
+    docs = [d for d in s.docs() if keep is None or d["doc_id"] in keep]
     manifest = batches.build_reading_batches(
-        out_dir, s.docs(), s.text_of, identity, s.items, s.seed, prefix, domains=domain
+        out_dir, docs, s.text_of, identity, s.items, s.seed, prefix, domains=domain
     )
     typer.echo(f"{len(manifest)} batches, {sum(m['docs'] for m in manifest)} documents")
 
 
 @app.command("check-reading")
-def check_reading(ctx: typer.Context, answers: Answers) -> None:
+def check_reading(
+    ctx: typer.Context,
+    answers: Answers,
+    out: Annotated[str, typer.Option(help="Extracts file; the recall test uses another.")] = (
+        "extracts.jsonl"
+    ),
+    rejected: Annotated[str, typer.Option(help="Rejected lines file.")] = "reading_rejected.jsonl",
+) -> None:
     """Check the extracts of the readers and write extracts.jsonl."""
     s = _setup(ctx)
     rows = find.check_reading(
@@ -292,10 +323,10 @@ def check_reading(ctx: typer.Context, answers: Answers) -> None:
         core.load_json(s.identity),
         s.seed,
         [i["id"] for i in s.items],
-        s.run_dir / "reading_rejected.jsonl",
+        s.run_dir / rejected,
     )
-    core.write_jsonl(s.run_dir / "extracts.jsonl", rows)
-    typer.echo(f"extracts.jsonl: {len(rows)} extracts")
+    core.write_jsonl(s.run_dir / out, rows)
+    typer.echo(f"{out}: {len(rows)} extracts")
 
 
 @app.command("union")
@@ -311,9 +342,40 @@ def union(ctx: typer.Context) -> None:
     typer.echo(f"passages_union.jsonl: {len(merged)} passages")
 
 
+@app.command("recall-documents")
+def recall_documents(
+    ctx: typer.Context,
+    out: Annotated[Path, typer.Option(help="Output file: JSON list of doc ids.")],
+    exclude: Annotated[list[Path] | None, typer.Option(help="List of an earlier test.")] = None,
+) -> None:
+    """Choose the documents of the recall test (section 3.4). Then use read-batches --only."""
+    s = _setup(ctx)
+    skip = [d for path in exclude or [] for d in core.load_json(path)]
+    chosen = batches.recall_documents(s.docs(), s.seed, skip)
+    core.write_json(out, chosen)
+    typer.echo(f"{len(chosen)} documents")
+
+
+@app.command("recall")
+def run_recall(
+    ctx: typer.Context,
+    extracts: Annotated[str, typer.Option(help="Extracts of the recall reader.")] = (
+        "extracts_recall.jsonl"
+    ),
+    out: Annotated[str, typer.Option(help="Output file in the run folder.")] = "recall.json",
+) -> None:
+    """Compute the recall of the union on the extracts of the recall reader."""
+    s = _setup(ctx)
+    report = find.recall(
+        core.read_jsonl(s.run_dir / extracts), core.read_jsonl(s.run_dir / "passages_union.jsonl")
+    )
+    core.write_json(s.run_dir / out, report)
+    typer.echo(core.canonical_json({"total": report["total"], "pass": report["pass"]}))
+
+
 @app.command("guest-batches")
 def guest_batches(ctx: typer.Context, out_dir: OutDir) -> None:
-    """Write the folders of the guest check (the captions come with the later download)."""
+    """Write the folders of the guest check. Run guest-captions first."""
     s = _setup(ctx)
     tasks = _guest_tasks(s)
     typer.echo(f"{len(batches.build_guest_batches(out_dir, tasks))} batches, {len(tasks)} videos")
@@ -395,7 +457,11 @@ def screen_pairs(
     wave: int = 1,
     second: Annotated[bool, typer.Option(help="Pairs of the second screening.")] = False,
 ) -> None:
-    """Choose the pairs (passage, item) to screen in a wave, or for the second screening."""
+    """Choose the pairs (passage, item) to screen in a wave, or for the second screening.
+
+    A wave after the first reads the locked wave files before it. The second screening reads
+    ``screening.jsonl``, so run merge-screening first.
+    """
     s = _setup(ctx)
     passages = list(core.read_jsonl(s.run_dir / "passages.jsonl"))
     if second:
@@ -412,13 +478,17 @@ def screen_pairs(
         done = []
         by_cell: dict[str, list[dict[str, Any]]] = {}
         if wave > 1:
+            earlier = batches.wave_files(s.run_dir, wave - 1)
+            for name in earlier:
+                core.check_lock(s.run_dir, name)
             starts = selection.candidacy_starts(core.load_json(s.leaders))
-            for st in selection.load_statements(s.run_dir, s.seed, starts, s.codebook):
+            for st in selection.load_statements(s.run_dir, s.seed, starts, s.codebook, earlier):
                 by_cell.setdefault(st["cell"], []).append(st)
             by_mask = {mask.mask_key(s.seed, p["passage_id"]): p["passage_id"] for p in passages}
             done = [
                 (by_mask[r["mask_key"]], r["item_id"])
-                for r in core.read_jsonl(s.run_dir / "screening.jsonl")
+                for name in earlier
+                for r in core.read_jsonl(s.run_dir / name)
             ]
         chosen = find.wave_pairs(
             wave, orders, s.items, by_cell, s.t0.astimezone(core.PARIS).date(), done
@@ -461,16 +531,83 @@ def check_screening(
     ctx: typer.Context,
     answers: Answers,
     tasks: Tasks,
-    name: str = "screening.jsonl",
+    wave: int = 1,
+    second: Annotated[bool, typer.Option(help="Write screening_2.jsonl.")] = False,
     screener: str = "claude-sonnet-5-5",
 ) -> None:
-    """Check the screening lines, write screening.jsonl (or screening_2.jsonl) and lock it."""
+    """Check the screening lines, write the file of the wave (or screening_2.jsonl), lock it."""
     s = _setup(ctx)
+    name = "screening_2.jsonl" if second else batches.wave_file(wave)
     rejects = batches.check_screening(
         _lines(answers), core.load_json(tasks), s.items, screener, s.run_dir / name
     )
     core.lock(s.run_dir, name)
     _rejects(s, name, rejects)
+
+
+@app.command("merge-screening")
+def merge_screening(ctx: typer.Context) -> None:
+    """Join the locked wave files into screening.jsonl and lock it."""
+    s = _setup(ctx)
+    rows = batches.merge_screening(s.run_dir)
+    typer.echo(
+        f"screening.jsonl: {len(rows)} lines, lock {core.lock(s.run_dir, 'screening.jsonl')[:12]}"
+    )
+
+
+@app.command("screening-disagreement")
+def screening_disagreement(ctx: typer.Context) -> None:
+    """Compare screening.jsonl with screening_2.jsonl and write screening_disagreement.json."""
+    s = _setup(ctx)
+    for name in ("screening.jsonl", "screening_2.jsonl"):
+        core.check_lock(s.run_dir, name)
+    report = batches.disagreement(
+        core.read_jsonl(s.run_dir / "screening.jsonl"),
+        core.read_jsonl(s.run_dir / "screening_2.jsonl"),
+        core.read_jsonl(s.run_dir / "passages.jsonl"),
+        s.items,
+        s.seed,
+    )
+    core.write_json(s.run_dir / "screening_disagreement.json", report)
+    typer.echo(
+        core.canonical_json({"total": report["groups"].get("total"), "flagged": report["flagged"]})
+    )
+
+
+# --- live queries (section 3.3) --------------------------------------------------------------
+
+
+@app.command("live-queries")
+def live_queries(ctx: typer.Context) -> None:
+    """Find the weak cells and write live_queries.json (the exact queries), locked."""
+    s = _setup(ctx)
+    core.check_lock(s.run_dir, "screening.jsonl")
+    by_cell: dict[str, list[dict[str, Any]]] = {}
+    for st in _statements(s):
+        by_cell.setdefault(st["cell"], []).append(st)
+    ids = [c["id"] for c in s.people(None)]
+    weak = find.weak_cells(s.items, ids, by_cell, s.t0.astimezone(core.PARIS).date())
+    rows = batches.live_queries(weak, core.load_json(s.frame), s.items)
+    core.write_json(s.run_dir / "live_queries.json", rows)
+    core.lock(s.run_dir, "live_queries.json")
+    typer.echo(f"{len(weak)} weak cells, {len(rows)} queries")
+
+
+@app.command("check-live-queries")
+def check_live_queries(
+    ctx: typer.Context,
+    lines: Annotated[Path, typer.Option(help="The queries lines of the live searcher.")],
+) -> None:
+    """Check the queries of the live searcher and write queries_search.jsonl (locked)."""
+    s = _setup(ctx)
+    core.check_lock(s.run_dir, "live_queries.json")
+    rejects = batches.check_live_queries(
+        list(core.read_jsonl(lines)),
+        core.load_json(s.run_dir / "live_queries.json"),
+        s.run_dir / "queries_search.jsonl",
+    )
+    core.lock(s.run_dir, "queries_search.jsonl")
+    _rejects(s, "queries_search", rejects)
 
 
 # --- selection, gates and packets ------------------------------------------------------------
@@ -653,6 +790,19 @@ def run_evidence(ctx: typer.Context, domain: Domains = None) -> None:
     """Write evidence.json and lock it, or check it against the lock."""
     s = _setup(ctx)
     typer.echo(f"evidence.json: sha256 {evidence.write_evidence(s.run_dir, domain, **s.paths)}")
+
+
+@app.command("reports")
+def reports(
+    ctx: typer.Context,
+    old: Annotated[Path, typer.Option(help="JSON: cell -> old value or null.")],
+    domain: Domains = None,
+) -> None:
+    """Write comparison.jsonl, owner_list.json and bias.json after the lock of evidence.json."""
+    s = _setup(ctx)
+    hashes = evidence.write_reports(s.run_dir, core.load_json(old), domain, **s.paths)
+    for name, digest in sorted(hashes.items()):
+        typer.echo(f"{name}: sha256 {digest[:12]}")
 
 
 @app.command()

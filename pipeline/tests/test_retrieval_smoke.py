@@ -1,9 +1,10 @@
 """Offline smoke test of the whole chain of the retrieval protocol v1.
 
 A tiny fake run (2 candidates, 2 items, 4 documents) goes through each step with the
-command line: init, finish-documents, find, mask, screening, selection, gates, coding A and B,
-adjudication, agreement, evidence and replay. Fake agents read only their input folder and
-write answers in the format of the real agents. No network and no model.
+command line: init, the video stream (guest captions, guest check, take-videos),
+finish-documents, find, mask, speaker check, screening, selection, gates (G2 and G3 for a video),
+coding A and B, adjudication, agreement, evidence and replay. Fake agents read only their
+input folder and write answers in the format of the real agents. No network and no model.
 """
 
 from __future__ import annotations
@@ -20,8 +21,9 @@ import pytest
 from typer.testing import CliRunner
 
 from french_elections.cli import app
+from french_elections.ingestion.youtube import CaptionNotFoundError, TranscriptSegment
+from french_elections.retrieval import batches, core, find, freeze, gates
 from french_elections.retrieval import cli as retrieval_cli
-from french_elections.retrieval import core, freeze
 
 SMOKE = Path(__file__).parent / "fixtures" / "retrieval" / "smoke"
 LOCK_TIME = "2026-12-17T20:50:00+01:00"
@@ -69,6 +71,38 @@ DOCS = [
 ]
 
 
+# The video stream. Each video has fake caption segments (start, end, text).
+GUEST_URL = "https://www.youtube.com/watch?v=guestvid001"
+HOST_URL = "https://www.youtube.com/watch?v=hostvid0001"
+QUOTE = "Je ne vois aucune raison de renoncer à rétablir un impôt sur la fortune."
+SEGMENTS = {
+    GUEST_URL: [
+        (0.0, 5.0, "Bonjour et bienvenue dans cette matinale, nous recevons Jean Dupuis."),
+        (5.0, 10.0, "Merci de m'accueillir, je suis heureux d'être ici ce matin."),
+        (10.0, 16.0, QUOTE),
+        (16.0, 22.0, "Il faut le dire clairement, car la justice fiscale ne peut plus attendre."),
+    ],
+    HOST_URL: [
+        (0.0, 6.0, "Voici le portrait d'un maire de Lormont, devenu candidat."),
+        (6.0, 12.0, "Il parle d'un impôt sur la fortune dans un extrait de son dernier discours."),
+    ],
+}
+# (url, title, description) of the two videos of the candidate alpha.
+VIDEOS = [
+    (GUEST_URL, "Matinale du 5 novembre", "Jean Dupuis est l'invité de la matinale."),
+    (HOST_URL, "Portrait de Jean Dupuis", "Portrait de Jean Dupuis par notre rédaction."),
+]
+CAPTION_CALLS: list[str] = []
+
+
+def _fake_captions(url: str) -> list[TranscriptSegment]:
+    """Return the fake segments of a video and note the call. No network."""
+    CAPTION_CALLS.append(url)
+    if url not in SEGMENTS:
+        raise CaptionNotFoundError(url)
+    return [TranscriptSegment(a, b, text) for a, b, text in SEGMENTS[url]]
+
+
 def _fake_fetch() -> Any:
     """Answer each URL with HTTP 200 and a Wayback record. No network."""
 
@@ -90,6 +124,8 @@ def _fake_fetch() -> Any:
 @pytest.fixture(autouse=True)
 def offline(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(retrieval_cli, "_fetch", _fake_fetch)
+    monkeypatch.setattr(retrieval_cli, "_captions", lambda: _fake_captions)
+    CAPTION_CALLS.clear()
 
 
 def options(run_dir: Path) -> list[str]:
@@ -171,6 +207,23 @@ def speaker(folder: Path) -> list[dict[str, Any]]:
     return out
 
 
+def guest(folder: Path) -> list[dict[str, Any]]:
+    """Write ``guest`` if the description names the person as the guest, else ``not_guest``."""
+    out = []
+    for line in (folder / "tasks.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        is_guest = "invité" in row["description"]
+        out.append(
+            {
+                "doc_id": row["doc_id"],
+                "decision": "guest" if is_guest else "not_guest",
+                "proof": row["description"],
+                "banner_used": False,
+            }
+        )
+    return out
+
+
 def coder(second: bool) -> Any:
     """Return a fake coder. The second coder is milder on one packet."""
 
@@ -247,10 +300,71 @@ def make_documents(run_dir: Path) -> None:
         core.write_json(run_dir / "parts" / f"{name}.json", {"documents": rows, "queries": []})
 
 
-def build_run(run_dir: Path, work: Path) -> None:
-    """Run every step up to the locked coding files and the adjudication."""
+def make_video_list(run_dir: Path) -> None:
+    """Write the state of ``list-videos`` for the candidate alpha, as the listing does."""
+    rows, guest_input = [], []
+    for number, (url, title, description) in enumerate(VIDEOS):
+        row = {
+            "doc_id": freeze.doc_id_for(url),
+            "candidate_id": "alpha",
+            "stream": "V",
+            "group": "interview",
+            "outlet": "chaine-a",
+            "url": url,
+            "title": title,
+            "date": f"2026-11-0{number + 5}",
+            "date_basis": "upload",
+            "date_estimated": False,
+            "type": "video",
+            "rank": None,
+            "taken": False,
+            "code": "OK",
+            "text_sha256": None,
+            "words": 0,
+            "video_id": url.split("=")[1],
+            "duration": 900,
+            "caption_lang": "fr",
+        }
+        rows.append(row)
+        guest_input.append(
+            {
+                "doc_id": row["doc_id"],
+                "candidate_id": "alpha",
+                "group": "interview",
+                "outlet": "chaine-a",
+                "video_id": row["video_id"],
+                "url": url,
+                "title": title,
+                "description": description,
+                "date": row["date"],
+                "duration": 900,
+                "caption_lang": "fr",
+            }
+        )
+    state = {"complete": True, "documents": rows, "queries": [], "guest_input": guest_input}
+    core.write_json(run_dir / "state" / "V-list-alpha.json", state)
+
+
+def take_video_stream(run_dir: Path, work: Path) -> None:
+    """The steps of stream V between the listing and finish-documents."""
+    step(run_dir, "guest-candidates")
+    assert '"downloaded":2' in step(run_dir, "guest-captions")
+    step(run_dir, "guest-batches", "--out-dir", str(work / "guest"))
+    step(
+        run_dir,
+        "check-guests",
+        "--answers",
+        str(answers(work / "guest.jsonl", work / "guest", guest)),
+    )
+    step(run_dir, "take-videos", "--candidate", "alpha")
+
+
+def prepare_run(run_dir: Path, work: Path) -> None:
+    """Run every step up to the locked passages (the list of passages after the dedupe)."""
     step(run_dir, "init", "--lock-time", LOCK_TIME)
     make_documents(run_dir)
+    make_video_list(run_dir)
+    take_video_stream(run_dir, work)
     core.write_json(work / "urls.json", {})
     step(run_dir, "finish-documents")
     step(run_dir, "freeze-live", "--urls", str(work / "urls.json"))
@@ -267,19 +381,50 @@ def build_run(run_dir: Path, work: Path) -> None:
     spk = answers(work / "speaker.jsonl", work / "speaker", speaker)
     step(run_dir, "check-speakers", "--answers", str(spk))
     step(run_dir, "dedupe")
-    step(run_dir, "screen-pairs", "--pairs", str(work / "pairs.json"))
-    step(
+
+
+def rejecter(folder: Path) -> list[dict[str, Any]]:
+    """A fake screener that rejects each pair. It leaves a gap in each cell."""
+    return [
+        {**row, "code": "R2_off_clause", "clauses": [], "extract": None} for row in screener(folder)
+    ]
+
+
+def screen_wave(run_dir: Path, work: Path, wave: int, agent: Any = screener) -> str:
+    """Choose the pairs of a wave, screen them with a fake screener and lock the wave file."""
+    name = f"w{wave}"
+    step(run_dir, "screen-pairs", "--wave", str(wave), "--pairs", str(work / f"pairs-{name}.json"))
+    out = step(
         run_dir,
         "screen-batches",
         "--out-dir",
-        str(work / "screen"),
+        str(work / f"screen-{name}"),
         "--pairs",
-        str(work / "pairs.json"),
+        str(work / f"pairs-{name}.json"),
         "--tasks",
-        str(work / "tasks.json"),
+        str(work / f"tasks-{name}.json"),
+        "--prefix",
+        f"screen{wave}",
     )
-    scr = answers(work / "screen.jsonl", work / "screen", screener)
-    step(run_dir, "check-screening", "--answers", str(scr), "--tasks", str(work / "tasks.json"))
+    scr = answers(work / f"screen-{name}.jsonl", work / f"screen-{name}", agent)
+    step(
+        run_dir,
+        "check-screening",
+        "--answers",
+        str(scr),
+        "--tasks",
+        str(work / f"tasks-{name}.json"),
+        "--wave",
+        str(wave),
+    )
+    return out
+
+
+def build_run(run_dir: Path, work: Path) -> None:
+    """Run every step up to the locked coding files and the adjudication."""
+    prepare_run(run_dir, work)
+    screen_wave(run_dir, work, 1)
+    step(run_dir, "merge-screening")
     assert "selected" in step(run_dir, "select")
     step(run_dir, "gates", "--today", TODAY)
     step(run_dir, "packets")
@@ -355,3 +500,229 @@ def test_a_changed_evidence_file_fails_the_replay(run_dir: Path) -> None:
     path = run_dir / "evidence.json"
     path.write_bytes(path.read_bytes() + b" ")
     assert "FAILED" in step(run_dir, "replay", code=1)
+
+
+# --- the video stream -------------------------------------------------------------------------
+
+
+def stored_segments(run_dir: Path, url: str) -> list[TranscriptSegment]:
+    raw = json.loads((run_dir / "text" / f"{freeze.doc_id_for(url)}.json").read_text("utf-8"))
+    return [TranscriptSegment(a, b, text) for a, b, text in raw]
+
+
+def test_the_guest_check_and_the_captions_decide_which_video_is_taken(run_dir: Path) -> None:
+    guest_id, host_id = (freeze.doc_id_for(u) for u in (GUEST_URL, HOST_URL))
+    decisions = {r["doc_id"]: r["decision"] for r in core.read_jsonl(run_dir / "guests.jsonl")}
+    assert decisions == {guest_id: "guest", host_id: "not_guest"}
+    docs = {d["doc_id"]: d for d in core.read_jsonl(run_dir / "documents.jsonl")}
+    assert (docs[guest_id]["taken"], docs[guest_id]["code"]) == (True, "OK")
+    assert (docs[host_id]["taken"], docs[host_id]["code"]) == (False, "V_not_guest")
+    # Each video was downloaded once. take-videos used the stored captions.
+    assert CAPTION_CALLS == [GUEST_URL, HOST_URL]
+    # The guest check saw the captions. The host video cannot give a passage.
+    passages = list(core.read_jsonl(run_dir / "passages.jsonl"))
+    assert {p["doc_id"] for p in passages if p["doc_id"] in (guest_id, host_id)} == {guest_id}
+
+
+def test_gates_g2_and_g3_pass_for_the_video_quote_and_reject_a_changed_negation(
+    run_dir: Path,
+) -> None:
+    guest_id = freeze.doc_id_for(GUEST_URL)
+    passage_ids = {
+        p["passage_id"]
+        for p in core.read_jsonl(run_dir / "passages.jsonl")
+        if p["doc_id"] == guest_id
+    }
+    rows = [
+        g
+        for g in core.read_jsonl(run_dir / "gates.jsonl")
+        if g["statement_id"].split("|")[0] in passage_ids
+    ]
+    by_gate = {g["gate"]: g for g in rows}
+    assert by_gate, "the video quote was not checked by the gates"
+    assert by_gate["G2"]["pass"] and by_gate["G3"]["pass"]
+    assert "t=" in by_gate["G2"]["detail"]  # the URL has the time parameter
+    segments = stored_segments(run_dir, GUEST_URL)
+    video_id = GUEST_URL.split("=")[1]
+    # A removed negation keeps the similarity high, so G2 accepts it. G3 must reject it.
+    changed = QUOTE.replace("Je ne vois aucune", "Je vois une")
+    assert gates.g2_captions(changed, QUOTE, segments, video_id)[0]
+    ok, detail = gates.g3_terms(changed, QUOTE, segments)
+    assert not ok and "negation" in detail
+    assert gates.g3_terms(QUOTE, QUOTE, segments)[0]
+
+
+# --- the screening waves ----------------------------------------------------------------------
+
+
+def pairs_of(path: Path) -> set[tuple[str, str]]:
+    return {(a, b) for a, b in core.load_json(path)}
+
+
+def test_a_later_wave_has_its_own_file_and_the_merge_joins_the_waves(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(find, "SCREEN_STEP", 1)  # a wave screens one passage in each cell
+    run, work = tmp_path / "run", tmp_path / "work"
+    work.mkdir()
+    prepare_run(run, work)
+    # The first two waves reject each pair: each cell keeps a gap, so the next wave goes on.
+    screen_wave(run, work, 1, rejecter)
+    assert not (run / "screening.jsonl").exists()  # wave 2 reads the locked wave file
+    screen_wave(run, work, 2, rejecter)
+    screen_wave(run, work, 3)
+    pairs = [pairs_of(work / f"pairs-w{n}.json") for n in (1, 2, 3)]
+    assert all(pairs) and not (pairs[0] & pairs[1] or pairs[1] & pairs[2] or pairs[0] & pairs[2])
+    waves = [list(core.read_jsonl(run / f"screening_w{n}.jsonl")) for n in (1, 2, 3)]
+    assert [len(w) for w in waves] == [len(p) for p in pairs]
+    # A wave did not overwrite an earlier wave, and each file is locked.
+    for n in (1, 2, 3):
+        core.check_lock(run, f"screening_w{n}.jsonl")
+    out = step(run, "merge-screening")
+    assert f"{sum(len(w) for w in waves)} lines" in out
+    merged = list(core.read_jsonl(run / "screening.jsonl"))
+    assert merged == sorted(
+        (r for w in waves for r in w), key=lambda r: (r["mask_key"], r["item_id"])
+    )
+    core.check_lock(run, "screening.jsonl")
+    # The merge is done once.
+    assert "FileExistsError" in repr(
+        runner.invoke(app, [*options(run), "merge-screening"]).exception
+    )
+
+
+def test_the_merge_refuses_a_pair_in_two_waves(run_dir: Path) -> None:
+    (run_dir / "screening.jsonl").unlink()
+    rows = list(core.read_jsonl(run_dir / "screening_w1.jsonl"))
+    core.write_jsonl(run_dir / "screening_w2.jsonl", rows[:1])
+    core.lock(run_dir, "screening_w2.jsonl")
+    with pytest.raises(ValueError, match="more than one wave"):
+        batches.merge_screening(run_dir)
+
+
+def test_the_merge_refuses_a_gap_and_an_unlocked_file(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="gap or none"):
+        batches.merge_screening(tmp_path)
+    core.write_jsonl(tmp_path / "screening_w2.jsonl", [])
+    with pytest.raises(ValueError, match="gap or none"):
+        batches.merge_screening(tmp_path)
+    core.write_jsonl(tmp_path / "screening_w1.jsonl", [])
+    with pytest.raises(ValueError, match="not locked"):
+        batches.merge_screening(tmp_path)
+
+
+# --- commands for the checks after the screening ----------------------------------------------
+
+
+def test_the_recall_test_has_a_command_for_each_step(run_dir: Path, tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    chosen = work / "recall_docs.json"
+    step(run_dir, "recall-documents", "--out", str(chosen))
+    docs = core.load_json(chosen)
+    # alpha: one page of O, one video of V, one page of W. beta: one page of O, one of W.
+    assert docs == sorted(docs) and len(docs) == 5
+    assert freeze.doc_id_for(HOST_URL) not in docs  # a video that is not taken
+    # A second test does not take the same documents again.
+    again = work / "recall_docs_2.json"
+    step(run_dir, "recall-documents", "--out", str(again), "--exclude", str(chosen))
+    assert core.load_json(again) == []
+    out = step(
+        run_dir,
+        "read-batches",
+        "--out-dir",
+        str(work / "recall"),
+        "--prefix",
+        "recall",
+        "--only",
+        str(chosen),
+    )
+    assert "5 documents" in out
+    ans = answers(work / "recall.jsonl", work / "recall", reader)
+    step(
+        run_dir,
+        "check-reading",
+        "--answers",
+        str(ans),
+        "--out",
+        "extracts_recall.jsonl",
+        "--rejected",
+        "recall_rejected.jsonl",
+    )
+    # The extracts of the run are not changed.
+    assert (run_dir / "extracts.jsonl").exists()
+    out = step(run_dir, "recall")
+    report = core.load_json(run_dir / "recall.json")
+    assert report["pass"] is True and report["total"]["recall"] == 1.0
+    assert '"pass":true' in out
+
+
+def test_the_second_screening_has_commands_and_a_disagreement_report(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    work = tmp_path / "work"
+    step(run_dir, "screen-pairs", "--second", "--pairs", str(work / "p2.json"))
+    step(
+        run_dir,
+        "screen-batches",
+        "--out-dir",
+        str(work / "s2"),
+        "--pairs",
+        str(work / "p2.json"),
+        "--tasks",
+        str(work / "t2.json"),
+        "--prefix",
+        "screen2",
+    )
+    ans = answers(work / "s2.jsonl", work / "s2", screener)
+    step(run_dir, "check-screening", "--answers", str(ans), "--tasks", str(work / "t2.json"),
+         "--second")  # fmt: skip
+    first = list(core.read_jsonl(run_dir / "screening.jsonl"))
+    second = list(core.read_jsonl(run_dir / "screening_2.jsonl"))
+    assert 0 < len(second) <= len(first)
+    out = step(run_dir, "screening-disagreement")
+    report = core.load_json(run_dir / "screening_disagreement.json")
+    assert report["groups"]["total"]["cases"] == len(second)
+    assert report["groups"]["total"]["differences"] == 0  # the same fake screener
+    assert report["flagged"] == [] and '"flagged":[]' in out
+
+
+def test_the_live_queries_have_a_builder_and_a_check(run_dir: Path, tmp_path: Path) -> None:
+    out = step(run_dir, "live-queries")
+    expected = core.load_json(run_dir / "live_queries.json")
+    core.check_lock(run_dir, "live_queries.json")
+    # The cell beta|t-02 has no statement. It gets the three queries L1, L2 and L3.
+    assert "1 weak cells, 3 queries" in out
+    assert [(q["candidate_id"], q["item_id"], q["nr"]) for q in expected] == [
+        ("beta", "t-02", "L1"),
+        ("beta", "t-02", "L2"),
+        ("beta", "t-02", "L3"),
+    ]
+    assert expected[1]["query"] == '"Marie Lenoir" cotisations patronales'
+    assert expected[1]["hosts"] == ["lcp.fr", "publicsenat.fr"]
+    lines = [
+        {
+            "candidate_id": q["candidate_id"],
+            "tool": q["tool"],
+            "query": q["query"],
+            "stream": "L",
+            "outlet": "web",
+            "n_results": 5,
+            "http_code": 200,
+        }
+        for q in expected[:2]
+    ]
+    path = tmp_path / "lines.jsonl"
+    core.write_jsonl(path, lines)
+    out = step(run_dir, "check-live-queries", "--lines", str(path))
+    assert "1 rejected lines" in out  # the query L3 is missing
+    assert len(list(core.read_jsonl(run_dir / "queries_search.jsonl"))) == 2
+    core.check_lock(run_dir, "queries_search.jsonl")
+
+
+def test_the_reports_command_writes_the_three_report_files(run_dir: Path, tmp_path: Path) -> None:
+    step(run_dir, "evidence")
+    old = tmp_path / "old.json"
+    core.write_json(old, {"alpha|t-01": 0.5, "beta|t-01": -1.0})
+    out = step(run_dir, "reports", "--old", str(old))
+    for name in ("comparison.jsonl", "owner_list.json", "bias.json"):
+        assert (run_dir / name).exists() and name in out
