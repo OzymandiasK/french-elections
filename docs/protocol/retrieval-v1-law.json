@@ -114,10 +114,26 @@
     },
     {
       "item_id": "q-core-06",
-      "law_fr": "Pas de règle spécifique donnant aux chefs d'établissement une large autonomie de recrutement, ni de libre choix général des familles entre écoles publiques et privées sous contrat.",
+      "law_fr": "Le chef d'établissement recrute seulement des assistants d'éducation, des AESH (accord du DASEN) et des volontaires du service civique, pas les enseignants. L'élève relève du collège public de son secteur ; le privé sous contrat n'y est pas soumis.",
       "in_force_since": null,
-      "sources": null,
-      "note": "Not confirmed. I opened no source for this item. education.gouv.fr refused the request (Cloudflare 403). The owner must check this line."
+      "sources": [
+        {
+          "url": "https://www.senat.fr/rap/l22-500/l22-500_mono.html",
+          "title": "Rapport n° 500 (2022-2023) : autonomie de recrutement des établissements",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/r11-617/r11-617_mono.html",
+          "title": "Rapport d'information n° 617 (2011-2012) : sectorisation",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l23-677/l23-677_mono.html",
+          "title": "Rapport n° 677 (2023-2024) : sectorisation et collectivités",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Checked on opened pages on 2026-12-17. Quotes: 'une autonomie qui se limite aux assistants d'éducation (article L. 916-1 ...), aux accompagnants ... (article L. 917-1 ...) et aux volontaires du service civique'; 'le chef d'établissement ne les recrute pas, à l'exception toutefois de quelques postes' (an opinion on some specific posts, not a direct recruitment); 'le principe d'affectation des élèves en fonction de leur lieu de résidence ... la sectorisation'; 'les établissements privés ... ne sont pas soumis à la sectorisation'. No source found: a legal text on the free choice of families between public and private schools under contract (clause B); Legifrance refused (403). The sectorisation source dates from 2012."
     },
     {
       "item_id": "q-core-07",
@@ -139,10 +155,31 @@
     },
     {
       "item_id": "q-core-08",
-      "law_fr": "Pas de règle nationale : la politique commerciale et le tarif douanier relèvent de la compétence exclusive de l'Union européenne ; les aides d'État sont encadrées par le droit européen.",
+      "law_fr": "La politique commerciale commune, dont les accords tarifaires, relève de la compétence exclusive de l'Union (TFUE, articles 3 et 207). L'article 107 TFUE interdit en principe les aides d'État. L'Agence des participations de l'État gère les participations publiques.",
       "in_force_since": null,
-      "sources": null,
-      "note": "Not confirmed on an opened page. EUR-Lex and the EP fact sheets refused the requests (202 empty, 403). The owner must check this line against TFEU articles 3 and 207."
+      "sources": [
+        {
+          "url": "https://www.senat.fr/rap/l17-301/l17-3011.html",
+          "title": "Rapport n° 301 (2017-2018) : politique commerciale commune",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.assemblee-nationale.fr/dyn/docs/RINFANR5L16B1806.raw",
+          "title": "Rapport d'information n° 1806 (2023)",
+          "publisher": "Assemblée nationale"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l19-552/l19-5524.html",
+          "title": "Rapport n° 552 (2019-2020) : aides d'État, article 107 TFUE",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l25-139-321/l25-139-321_mono.html",
+          "title": "Rapport n° 139 (2025-2026) : Agence des participations de l'État",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Checked on opened pages on 2026-12-17. Quotes: 'L'Union européenne dispose d'une compétence exclusive en matière commerciale (article 3 TFUE)'; 'la conclusion d'accords tarifaires et commerciaux' (article 207); 'L'article 107 ... interdit les aides accordées par les États membres ... de nature à fausser la concurrence', with exceptions ('en principe'); 'L'Agence des participations de l'État assure la fonction d'actionnaire public'. No source found: direct State steering of industrial sectors (clause B) and departures from single-market rules (clause X). EUR-Lex refused (bot check), so the treaty text was read only through these reports."
     },
     {
       "item_id": "q-core-09",
@@ -164,10 +201,21 @@
     },
     {
       "item_id": "q-core-10",
-      "law_fr": "Pas de règle nationale spécifique : le cadre est le traité de Lisbonne (pouvoirs du Parlement européen, marché unique, politique de sécurité et de défense commune).",
-      "in_force_since": null,
-      "sources": null,
-      "note": "Not confirmed on an opened page. EUR-Lex and the EP fact sheets refused the requests. The owner must check this line."
+      "law_fr": "Cadre : traité de Lisbonne, en vigueur depuis le 1er décembre 2009. Le Parlement européen codécide avec le Conseil dans de nombreux domaines. La politique de sécurité et de défense commune se décide à l'unanimité, sauf cas spécifiques.",
+      "in_force_since": "2009-12-01",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/rap/r18-626/r18-6264.html",
+          "title": "Rapport d'information n° 626 (2018-2019)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/r07-188/r07-1883.html",
+          "title": "Rapport d'information n° 188 (2007-2008) : traité de Lisbonne",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Checked on opened pages on 2026-12-17. Quotes: 'Le traité de Lisbonne, entré en vigueur le 1er décembre 2009'; 'Le Traité de Lisbonne étend le pouvoir de codécision à une quarantaine de domaines'; 'Les décisions en matière de PESC/PSDC sont adoptées par le Conseil à l'unanimité sauf dans certains cas spécifiques (article 31 du TUE)'. No source found: a treaty change after 2009. EUR-Lex and europarl refused."
     },
     {
       "item_id": "q-core-11",
@@ -367,10 +415,31 @@
     },
     {
       "item_id": "q-deep-08",
-      "law_fr": "Pas de règle nationale spécifique : les aides de la PAC 2023-2027 sont liées à une conditionnalité environnementale de base fixée par le droit européen.",
+      "law_fr": "Les paiements directs de la PAC dépendent de la conditionnalité (ERMG, BCAE) ; une infraction réduit l'aide. Le projet de règlement européen SUR sur les pesticides a été retiré en 2024. Le plan français Ecophyto vise à réduire les pesticides.",
       "in_force_since": null,
-      "sources": null,
-      "note": "Not confirmed on an opened page. The Commission and EP pages refused the requests (429, 403). The owner must check this line against Regulation (EU) 2021/2115."
+      "sources": [
+        {
+          "url": "https://agriculture.ec.europa.eu/common-agricultural-policy/income-support/conditionality_fr",
+          "title": "Conditionnalité",
+          "publisher": "Commission européenne"
+        },
+        {
+          "url": "https://www.senat.fr/questions/base/2023/qSEQ230707898.html",
+          "title": "Question écrite n° 07898, réponse du 25 avril 2024 : retrait du règlement SUR",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l24-185/l24-1852.html",
+          "title": "Rapport n° 185 (2024-2025) : plans Ecophyto",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/ue/pac/EUR000011066.html",
+          "title": "Proposition COM(2025) 236 de simplification de la PAC",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Checked on opened pages on 2026-12-17. Quotes: ERMG and BCAE 'ne s'appliquent qu'aux agriculteurs bénéficiant d'une aide au titre de la PAC'; offenders 'verront leur soutien de l'UE réduit'; 'la Commission européenne a annoncé, le 6 février 2024, le retrait de la proposition de règlement'; the Ecophyto plans 'ont établi l'objectif de division par deux de l'usage des produits phytopharmaceutiques'. The 2025 simplification is known only as the proposal COM(2025) 236 ('un allègement significatif des règles de conditionnalité'); the final text was not read (EUR-Lex refused). No source found: a statement that no binding reduction target is linked to the aid, and any target on nitrogen fertiliser or greenhouse gases."
     },
     {
       "item_id": "q-deep-09",
@@ -536,10 +605,21 @@
     },
     {
       "item_id": "q-deep-18",
-      "law_fr": "Pas de quotas légaux contraignants de mixité sociale dans l'affectation aux collèges publics et privés sous contrat.",
+      "law_fr": "Le partage d'un secteur de recrutement entre collèges proches reste une possibilité. Un protocole sur les mixités lie l'État et l'enseignement catholique depuis mai 2023. Le Sénat a rejeté une proposition de loi sur la mixité le 10 octobre 2024.",
       "in_force_since": null,
-      "sources": null,
-      "note": "Not confirmed on an opened page. A search showed a 2023 voluntary protocol and a bill rejected by the Senate on 2024-10-10."
+      "sources": [
+        {
+          "url": "https://www.senat.fr/rap/l23-677/l23-677_mono.html",
+          "title": "Rapport n° 677 (2023-2024) : mixité sociale",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/seances/s202410/s20241010/s20241010.pdf",
+          "title": "Compte rendu intégral de la séance du 10 octobre 2024",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Checked on opened pages on 2026-12-17. Quotes: 'Alors qu'il s'agit à l'heure actuelle d'une simple possibilité, le texte rend obligatoire le partage d'un secteur de recrutement'; 'le ministère a signé, il y a un an, un protocole sur les mixités avec l'enseignement privé catholique' (preamble dated May 2023); 'la proposition de loi n'est pas adoptée' (vote on article 2: 109 for, 218 against). No source found: a legal text that states the absence of a national quota (the word 'quota' is not on the pages). The protocol itself was not read."
     },
     {
       "item_id": "q-deep-19",
