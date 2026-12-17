@@ -542,7 +542,7 @@
           "reason": "No answer."
         }
       ],
-      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site. The owner must decide if 'founder' counts as 'leads' for S3 before 2026-11-20."
+      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site. Owner decision 2026-12-17: 'founder' counts as 'leads' for S3 before 2026-11-20. A null start means the whole window."
     },
     {
       "candidate_id": "zemmour",
@@ -587,7 +587,7 @@
           "reason": "Not found."
         }
       ],
-      "note": "He is président de Reconquête. The start date (party founding in 2021) is not on an opened page. Sources disagree on the candidacy date. He said 'je serai candidat' on BFMTV on 2026-09-17 (LCP, Public Sénat). He made a formal declaration on TF1 on 2026-11-10 (Euronews). Texts of Sarah Knafo are not S1."
+      "note": "He is président de Reconquête. The start date (party founding in 2021) is not on an opened page. Sources disagree on the candidacy date. He said 'je serai candidat' on BFMTV on 2026-09-17 (LCP, Public Sénat). He made a formal declaration on TF1 on 2026-11-10 (Euronews). Texts of Sarah Knafo are not S1. Owner decision 2026-12-17: the candidacy date is 2026-09-17."
     }
   ]
 }
