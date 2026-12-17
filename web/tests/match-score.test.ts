@@ -107,6 +107,41 @@ describe("match percentage and drawer counts", () => {
     }
   });
 
+  it("counts 2× priorities twice, as the drawer text says", () => {
+    let checked = 0;
+    for (const c of fixture.cases) {
+      for (const id of activeIds) {
+        const m = computeHybridMatch(
+          c.responses,
+          id,
+          corpus.quizItems,
+          c.priorities,
+        );
+        let points = 0;
+        let weight = 0;
+        for (const item of corpus.quizItems) {
+          const u = c.responses[item.id];
+          const s = item.candidate_positions.find(
+            (p) => p.candidate_id === id,
+          )?.stance;
+          if (typeof u !== "number" || typeof s !== "number") continue;
+          const p = c.priorities[item.id] ?? 1;
+          weight += p;
+          points +=
+            p * (u === s ? 100 : u * s > 0 ? 75 : u * s < 0 ? 0 : 25);
+        }
+        if (weight === 0) {
+          assert.equal(m.matchPct, null);
+          continue;
+        }
+        assert.ok(m.matchPct !== null);
+        assert.ok(Math.abs(points / weight - m.matchPct) < 1e-9);
+        checked += 1;
+      }
+    }
+    assert.ok(checked > 500);
+  });
+
   it("is symmetric for candidate pairs in the comparator", () => {
     const stancesOf = (id: string) =>
       Object.fromEntries(
@@ -192,6 +227,35 @@ describe("low-coverage candidates", () => {
     assert.equal(topOf(fill(15, 0)), null);
     assert.equal(topOf(fill(7, 1)), null);
     assert.notEqual(topOf(fill(8, 1)), null);
+  });
+
+  it("records no first place when two candidates share the first percentage", () => {
+    let tied = 0;
+    let recorded = 0;
+    for (const c of fixture.cases) {
+      const answers = Object.fromEntries(
+        core.map((i) => [i.id, c.responses[i.id] ?? 1]),
+      ) as LikertResponseMap;
+      const payload = buildCoreCompletionPayload({
+        answeredItems: core,
+        allQuizItems: corpus.quizItems,
+        activeCandidateIds: activeIds,
+        responses: answers,
+        priorities: {},
+      });
+      const [first, second] = onlyRankedMatches(
+        rankCandidateMatches(answers, activeIds, corpus.quizItems),
+      );
+      assert.ok(payload && first && second);
+      if (first.matchPct === second.matchPct) {
+        tied += 1;
+        assert.equal(payload.topMatchCandidateId, null);
+      } else if (payload.topMatchCandidateId !== null) {
+        recorded += 1;
+        assert.equal(payload.topMatchCandidateId, first.candidateId);
+      }
+    }
+    assert.ok(tied > 0 && recorded > 0, `tied=${tied} recorded=${recorded}`);
   });
 
   it("returns no first candidate when nobody has a rank", () => {

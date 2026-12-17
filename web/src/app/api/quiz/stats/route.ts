@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { PARTIAL_COVERAGE_THRESHOLD } from "@/lib/coverage";
 import { getCorpusData } from "@/lib/data";
 import { DENSITY_GRID_BINS, MIN_ANON_RESPONDENTS } from "@/lib/math";
 import {
@@ -175,6 +176,29 @@ const PRIVACY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "X-Privacy-Policy": "CNIL-Art9-Zero-PII",
 };
+
+let cachedUnrankableIds: ReadonlySet<string> | null = null;
+
+/**
+ * Candidates below the item-bank coverage threshold never have a rank (D48). Count no first
+ * place for them, for example from a page that was open before the v0.3 release. The rest of
+ * the payload stays valid, so the request is not rejected.
+ */
+function rankableCandidateOrNull(candidateId: string | null): string | null {
+  if (!cachedUnrankableIds) {
+    cachedUnrankableIds = new Set(
+      getCorpusData()
+        .candidates.filter(
+          (c) =>
+            c.codedStanceCount < PARTIAL_COVERAGE_THRESHOLD * c.stanceItemsTotal,
+        )
+        .map((c) => c.id),
+    );
+  }
+  return candidateId !== null && cachedUnrankableIds.has(candidateId)
+    ? null
+    : candidateId;
+}
 
 let cachedCorpusAllowlist: QuizStatsCorpusAllowlist | null = null;
 
@@ -427,7 +451,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           kind: "core_completion",
           binX: parsed.data.binX,
           binY: parsed.data.binY,
-          topMatchCandidateId: parsed.data.topMatchCandidateId,
+          topMatchCandidateId: rankableCandidateOrNull(
+            parsed.data.topMatchCandidateId,
+          ),
           questionDeltas: parsed.data.questionDeltas,
         };
         await store.recordCoreCompletion(cleanPayload);
@@ -439,7 +465,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           newBinX: parsed.data.newBinX,
           newBinY: parsed.data.newBinY,
           oldTopMatchCandidateId: parsed.data.oldTopMatchCandidateId,
-          newTopMatchCandidateId: parsed.data.newTopMatchCandidateId,
+          newTopMatchCandidateId: rankableCandidateOrNull(
+            parsed.data.newTopMatchCandidateId,
+          ),
           questionDeltas: parsed.data.questionDeltas,
         };
         const result = await store.recordDeepenDelta(cleanPayload);

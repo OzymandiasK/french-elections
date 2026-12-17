@@ -255,6 +255,10 @@ def main() -> None:
     print("\n### Archetypes: top three, Glucksmann, Le Pen\n")
     rows = []
     if args.bank == "core":
+        # Soft voters: the side of one candidate on each item, always with intensity 0.5.
+        for voter in ("melenchon", "glucksmann", "philippe", "retailleau", "lepen"):
+            stances = np.nan_to_num(matrix[cands.index(voter)])
+            arch[f"Soft {voter} voter"] = 0.5 * np.sign(stances)
         arch |= {name: np.array(v, dtype=float) for name, v in TESTER_FITS.items()}
     for name, answers in arch.items():
         row = [name]

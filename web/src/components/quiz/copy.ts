@@ -287,7 +287,7 @@ const FR_COPY: QuizCopy = {
     "Affinage complémentaire depuis vos résultats\u202F: chaque nouvelle réponse ajuste votre position sans double compte.",
   matchesHeading: "Proximité par candidat, véracité et sondages",
   matchesSubhead: (codedCount) =>
-    `Moyenne pondérée sur ${codedCount} propositions documentées au plus\u202F: réponse identique 100\u202F%, même sens 75\u202F%, un seul avis neutre 25\u202F%, sens opposé 0\u202F%. Les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus.`,
+    `Moyenne pondérée sur au plus ${codedCount} propositions documentées\u202F: réponse identique 100\u202F%, même sens 75\u202F%, un seul avis neutre 25\u202F%, sens opposé 0\u202F%. Les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus.`,
   matchesUnrankedHeading: "Hors classement\u202F: positions trop peu documentées",
   matchesUnrankedBody:
     "Une candidature entre au classement si ses positions sont documentées sur au moins la moitié de vos réponses et la moitié du questionnaire. En dessous, le pourcentage reste indicatif.",
@@ -310,7 +310,7 @@ const FR_COPY: QuizCopy = {
   drawerSummary: (identical, sameSide, partial, disagree) =>
     `${identical + sameSide} convergence${identical + sameSide > 1 ? "s" : ""} (${identical} identique${identical > 1 ? "s" : ""}, ${sameSide} de même sens) · ${partial} nuance${partial > 1 ? "s" : ""} · ${disagree} divergence${disagree > 1 ? "s" : ""}`,
   drawerScale:
-    "Barème\u202F: identique 100\u202F%, même sens 75\u202F%, nuance (un seul avis neutre) 25\u202F%, divergence 0\u202F%. Le score est la moyenne de ces valeurs.",
+    "Barème\u202F: identique 100\u202F%, même sens 75\u202F%, nuance (un seul avis neutre) 25\u202F%, divergence 0\u202F%. Le score est la moyenne de ces valeurs, les priorités 2× comptant double.",
   drawerFilterAll: "Toutes",
   drawerFilterAgree: "Convergences",
   drawerFilterDisagree: "Divergences",
@@ -526,7 +526,7 @@ const EN_COPY: QuizCopy = {
   drawerSummary: (identical, sameSide, partial, disagree) =>
     `${identical + sameSide} agree (${identical} identical, ${sameSide} same side) · ${partial} partial · ${disagree} diverge`,
   drawerScale:
-    "Scale: identical 100%, same side 75%, partial (only one side neutral) 25%, diverge 0%. The score is the average of these values.",
+    "Scale: identical 100%, same side 75%, partial (only one side neutral) 25%, diverge 0%. The score is the average of these values, with 2× priorities counted twice.",
   drawerFilterAll: "All",
   drawerFilterAgree: "Agreements",
   drawerFilterDisagree: "Divergences",

@@ -1400,6 +1400,39 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     assertZeroSetCookieAndPrivacyHeaders(piiRes);
   });
 
+  it("counts no first place for a candidate below half of the item bank (D48)", async () => {
+    const store = new InMemoryShardedQuizStatsStore();
+    setQuizStatsStoreForTests(store);
+    const corpus = getCorpusData();
+    const core = corpus.quizItems.find((q) => q.tier === "core_15")?.id;
+    const deepen = corpus.quizItems.find((q) => q.tier === "deepen_pool")?.id;
+    assert.ok(core && deepen);
+
+    const payloads = [
+      makeCorePayload({
+        topMatchCandidateId: "riner",
+        questionDeltas: [{ itemId: core, bucket: "1", priority2x: false }],
+      }),
+      makeCorePayload({
+        topMatchCandidateId: "philippe",
+        questionDeltas: [{ itemId: core, bucket: "1", priority2x: false }],
+      }),
+      makeDeepenPayload({
+        oldTopMatchCandidateId: null,
+        newTopMatchCandidateId: "riner",
+        questionDeltas: [{ itemId: deepen, bucket: "1", priority2x: false }],
+      }),
+    ];
+    for (const payload of payloads) {
+      const res = await POST(makeJsonPostRequest(payload));
+      // The other fields are valid, so the request is accepted.
+      assert.equal(res.status, 200);
+      assertZeroSetCookieAndPrivacyHeaders(res);
+    }
+    const totals = await store.readAggregates();
+    assert.deepEqual(totals.topMatchCounts, { philippe: 1 });
+  });
+
   it("enforces strict published-corpus allowlists for candidate slugs and quiz item IDs", async () => {
     const store = new InMemoryShardedQuizStatsStore();
     setQuizStatsStoreForTests(store);

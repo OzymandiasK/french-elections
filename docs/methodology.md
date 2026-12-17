@@ -124,9 +124,9 @@ $p_j$ is the priority weight (`1` or `2`). The points $s$ depend on the directio
 | **+0.5** | 0 | 0 | 0.25 | 1 | 0.75 |
 | **+1** | 0 | 0 | 0.25 | 0.75 | 1 |
 
-- **Same classes as the item breakdown:** `agree` = 1 or 0.75, `partial` = 0.25, `disagree` = 0. The user can compute the percentage again from the counts.
+- **Same classes as the item breakdown:** `agree` = 1 or 0.75, `partial` = 0.25, `disagree` = 0. The user can compute the percentage again from the counts. A `2×` item counts twice.
 - **No left/right bias:** $s(u, c) = s(-u, -c)$. Also $s(u, c) = s(c, u)$, so the same score is valid for candidate pairs in the comparator.
-- **No moderation bonus:** a uniform random answer gets 0.4 points on average for each possible stance (0, ±0.5, ±1).
+- **No fixed head start:** a random answer from the five choices gets 0.4 points on average for each possible stance (0, ±0.5, ±1). This is exact only for uniform random answers. Users who give mostly neutral or soft answers still score higher with softly coded candidates: a random answer from {-0.5, 0, +0.5} gets 0.5 points for stance 0, 0.42 for ±0.5 and 0.33 for ±1. The L1 formula gave 0.83, 0.75 and 0.5.
 - **Monotone:** a move toward the stance of the candidate never lowers the score.
 - **Opposing views never cancel out:** the points are added per item.
 
@@ -138,7 +138,7 @@ Other candidates stay visible in a separate section, with their percentage and t
 
 **Equal percentages** are separated by the lower mean distance $\sum p_j |u_j - c_{k,j}| / \sum p_j$, then by the number of compared items, then by the candidate id.
 
-**Statistics.** A first place enters the anonymous statistics only if the user gave at least 8 answers and at least one of them is not neutral.
+**Statistics.** A first place enters the anonymous statistics only if the user gave at least 8 answers, at least one of them is not neutral, and no other ranked candidate has the same percentage. The server also drops first places of candidates below 50% of the item bank.
 
 The 2D coordinates of §5.2 do not use this score. Users see their live $(X, Y)$ placement next to the ranked list and an item-by-item breakdown. Full comparison: [`v0.3.0-match-score.md`](v0.3.0-match-score.md).
 

@@ -128,7 +128,7 @@
 
 **Formula.** `Match(u, k) = 100 * sum(p_j * s(u_j, c_kj)) / sum(p_j)`, with the points `s` above.
 
-**Why these points.** Four conditions fix the table: identical answers give 1, opposite sides give 0, the table is symmetric (left and right, user and candidate), and a random answer earns the same for each stance. Then only one number is free. The value 0.25 keeps the 0.75 of the old formula for the same-side step.
+**Why these points.** Four conditions fix the table: identical answers give 1, opposite sides give 0, the table is symmetric (left and right, user and candidate), and a uniform random answer earns the same for each stance. Then only one number is free. The value 0.25 keeps the 0.75 of the old formula for the same-side step.
 
 **Before and after** (Core-15, real stance matrix, seed 20261217, `pipeline/scripts/simulate_match_kernels.py`; ranked candidates only, except the last line):
 
@@ -144,7 +144,7 @@
 | Glucksmann / Le Pen pair in the comparator | 34% | 9% |
 | Riner in first place, 1,000 moderate users | 48.1% (no coverage rule) | 0% (not ranked) |
 
-**Cost.** A neutral answer does not separate a ±0.5 candidate from a ±1 candidate. Equal first places rise from 1.3% to 5.0% of moderate users on Core-15 (2.0% on 40 items). The distance tie-break separates them by intensity.
+**Cost.** A neutral answer does not separate a ±0.5 candidate from a ±1 candidate. Equal first places rise from 1.3% to 5.0% of moderate users on Core-15 (2.0% on 40 items). On screen, the lower distance comes first. This helps softly coded candidates, so equal first places do not enter the statistics.
 
 **Rejected.**
 - *Graded points 1 / 0.75 / 0.5 / 0.25 / 0:* better for neutral answers, but the candidate means for random users still differ by 5.9 points.

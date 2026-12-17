@@ -3,6 +3,7 @@ import {
   binCoordinatesToGrid,
   computeCoordinates,
   computeItemStanceVariance,
+  onlyRankedMatches,
   rankCandidateMatches,
   topRankedCandidateId,
   type LikertResponseMap,
@@ -455,8 +456,7 @@ function toBucketKey(value: LikertValue | null | undefined): LikertBucketKey {
 
 /**
  * Return `true` if the answers can support a first place in the site statistics (D48).
- * Very short or fully neutral answer sets give ties and near-ties. The tie-break would then
- * add the same candidate to the statistics each time.
+ * Very short or fully neutral answer sets do not carry enough information.
  */
 export function canRecordTopMatch(
   itemIds: readonly string[],
@@ -490,12 +490,18 @@ function computeStatsSnapshot(
     priorities,
   );
   const { binX, binY } = binCoordinatesToGrid(coords.x, coords.y);
-  const topMatchCandidateId = canRecordTopMatch(
-    allQuizItems.map((item) => item.id),
-    responses,
-  )
-    ? topRankedCandidateId(matches)
-    : null;
+  // An equal first percentage is not a first place in the statistics. The distance
+  // tie-break is for the display order, and it helps softly coded candidates.
+  const [first, second] = onlyRankedMatches(matches);
+  const tiedForFirst =
+    first !== undefined && first.matchPct === second?.matchPct;
+  const canRecord =
+    !tiedForFirst &&
+    canRecordTopMatch(
+      allQuizItems.map((item) => item.id),
+      responses,
+    );
+  const topMatchCandidateId = canRecord ? topRankedCandidateId(matches) : null;
   return { binX, binY, topMatchCandidateId };
 }
 
