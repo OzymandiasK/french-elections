@@ -4,6 +4,13 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.2.5] — 2026-12-17
+
+### Updated — Editorial & LCEN Legal Contact Email
+- Updated `DEFAULT_CONTACT_EMAIL` in `web/src/lib/seo.ts`, `README.md`, local `infra/config.env`, and GitHub Actions repository variable `NEXT_PUBLIC_CONTACT_EMAIL` to `picot.artwork-6n@icloud.com` so `/fr/mentions-legales` and `/en/mentions-legales` publish a live reachable editorial contact address.
+
+---
+
 ## [v0.2.4] — 2026-12-17
 
 ### Delivered — Single-Header Candidate Directory, Quiz Aggregate Results Viewer & Explicit Topic Claims

@@ -6,7 +6,7 @@ An open-methodology, bilingual (FR/EN) scientific fact-checking platform and pol
 - **Internal Slug:** `french-elections` (repository, Python/Node packages, CLI commands, and GCP resource naming)
 - **Live Production App (`europe-west9` Paris):** [`https://french-elections-web-oep7eouxla-od.a.run.app`](https://french-elections-web-oep7eouxla-od.a.run.app)
 - **Public Open-Data Archive (GCS):** [`https://storage.googleapis.com/french-elections-2027-exports/v0.2.0/manifest.json`](https://storage.googleapis.com/french-elections-2027-exports/v0.2.0/manifest.json) ([`latest/manifest.json`](https://storage.googleapis.com/french-elections-2027-exports/latest/manifest.json))
-- **Public Repository & Editorial Contact:** [`https://github.com/OzymandiasK/french-elections`](https://github.com/OzymandiasK/french-elections) · `contact@france2027-baslesmasques.fr`
+- **Public Repository & Editorial Contact:** [`https://github.com/OzymandiasK/french-elections`](https://github.com/OzymandiasK/french-elections) · `picot.artwork-6n@icloud.com`
 
 **Mission:** Evaluate the empirical validity of presidential candidates' official programs, parliamentary records, and public/TV/YouTube debate claims against peer-reviewed scientific literature and independent public statistical/audit institutions—minimizing ideological framing and partisan bias through candidate-masked (blinded) adversarial verification.
 

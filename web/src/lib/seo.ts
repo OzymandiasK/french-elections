@@ -12,7 +12,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 
 export const DEFAULT_SITE_URL = "https://france2027-baslesmasques.fr";
 export const DEFAULT_SITE_NAME = "France 2027 · Bas les masques";
-export const DEFAULT_CONTACT_EMAIL = "contact@france2027-baslesmasques.fr";
+export const DEFAULT_CONTACT_EMAIL = "picot.artwork-6n@icloud.com";
 
 /**
  * Resolve the canonical public site origin without a trailing slash.
