@@ -23,6 +23,9 @@ All notable project milestones, methodology revisions, and architectural updates
 | Tester A (fit): Glucksmann / Le Pen | 61 / 63% | 36 / 53% |
 | Riner in first place, moderate users | 48.1% | 0% |
 
+### Version plan
+- `v0.3.0` is now the match score. The batch API (`D34`, Phase 4) moves from `v0.3.0` to `v0.4.0`. The benchmark revision that `docs/v0.2.0-epistemology-audit.md` plans for `v0.3.0` moves to `v0.4.0` too. That audit report keeps its original text.
+
 ### Added
 - `pipeline/scripts/simulate_match_kernels.py` (8 formulas, fixed seed) and the report [`docs/v0.3.0-match-score.md`](v0.3.0-match-score.md).
 - `pipeline/tests/fixtures/match_parity.json`: 120 shared cases with exact Python and TypeScript equality.
@@ -169,7 +172,7 @@ Completed Phase 7B cross-model blind verification, reconciliation, relink, self-
 
 ## [0.8.3] — 2026-12-16
 
-### Planned / Documented — Hybrid Anthropic Message Batches API Extension (`D34`, Phase 4 / `v0.3.0`)
+### Planned / Documented — Hybrid Anthropic Message Batches API Extension (`D34`, Phase 4 / `v0.4.0`)
 Updated [`docs/decisions.md`](./decisions.md) (`D34`) and [`docs/architecture.md`](./architecture.md) (§2.1 & §4) to incorporate an optional, non-disruptive **Anthropic Message Batches API** execution path (`50%` batch discount + prompt caching, funded via local Claude Console API credits) for future campaign batches (`batch_003` parliamentary claims, official 2027 manifestos, debate waves, and recurring `D17` 3×28 calibration audits):
 - **Target Scope:** Pure-reasoning stateless stages (Stage-1 framing neutralization, isolated Stage-2 Steelman/Critique over grounded citation packets, Stage-3 Opus 2D judging, Stage-4 escalation adjudication, and QA gates), keeping deterministic Python APIs + interactive sessions for live Stage-1 web/DOI citation retrieval.
 - **Drop-In Contract (`pipeline/src/french_elections/anthropic_batch.py`):** Planned `fe-pipeline blind claude-batch {build,submit,collect}` CLI reading local-only `ANTHROPIC_API_KEY` (with `--dry-run`, `--max-estimated-usd`, and mandatory pre-submit `find_identity_leaks() == []`), emitting the exact same `claude_*_scores.json` format consumed by existing `CitationGate`, Stage-4 reconciliation, and Stage-5 relink pipelines.
