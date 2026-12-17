@@ -1,6 +1,6 @@
 # Plan: retrieval protocol v1 (staffing and packages)
 
-**Status:** stage 1 is complete and waits for the owner. Stage 2 has not started.
+**Status:** stage 1 is complete. The owner approved stage 2, part A on 2026-12-17.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol` (local, from `main` at `3188c49`).
 **Run folder:** `~/.cache/tandem/french-elections-2026-12-17-1609`
 **Protocol:** [`docs/retrieval-protocol-v1.md`](../retrieval-protocol-v1.md)
@@ -8,6 +8,18 @@
 ## 1. Goal
 
 Find and select evidence for the 40 quiz positions of all 12 active candidates, with one procedure. Stage 1 makes the protocol. Stage 2 runs it, only after a yes of the owner.
+
+### 1.1 Decisions of the owner (2026-12-17)
+
+| Point | Decision |
+|---|---|
+| Start | Part A starts now, in a new session. Orchestrator: Opus, high. |
+| Second orchestrator | `gemini-4-neon-high` replaces Carbon, also in P10. Coder B stays `gemini-4-hydrogen-high`. |
+| Cells | All 480. The method must be deterministic (protocol, section 0.3). |
+| The 8 items with the first cut | Accepted |
+| `D37`, `D49` | **Open.** The owner asked for an explanation first. No lock of the codebook before a yes. |
+| Versions | Free choice: `v0.3.1` for positions, `v0.3.2` for claims |
+| Positions without a quote | Show the label "evidence under review" |
 
 ## 2. What the tests on 2026-12-17 showed
 
@@ -75,8 +87,8 @@ All tests wrote only to the run folder. They are test samples and not results.
 | P7B | Coder B | 8 | 2 | `gemini-4-hydrogen-high` | Antigravity single | The same packets, other order | The same as P7A, coder A | `coding_b` | Schema, hash | 0.3% of Gemini |
 | P8 | Adjudicator | 1 | 1 | Opus, high | Subagent | Packets with a difference, both reasons | Names, names of the coders | `adjudication` | Schema | <0.1% |
 | P9 | Integrator | 1 | 1 | Sonnet, high | Subagent | Locked values, seeds, tests | May not change a value | Seed, evidence file, comparison | All project checks | 0.1% |
-| P10 | Final reviewers | 2 | 2 | Opus, high; Carbon, high | Subagent; `carbon.sh` | Diff, logs | Opinion of the orchestrator | Findings | Tested | 0.1% |
-| – | Orchestrator | 1 | 1 | Fable or Opus, high | Main session | All except vaults | Vaults before the lock | Plan, log, report | Owner | Not measured |
+| P10 | Final reviewers | 2 | 2 | Opus, high; Neon, high | Subagent; `carbon.sh` with `TANDEM_CARBON_MODEL` | Diff, logs | Opinion of the orchestrator | Findings | Tested | 0.1% |
+| – | Orchestrator | 1 | 1 | Opus, high | Main session | All except vaults | Vaults before the lock | Plan, log, report | Owner | Not measured |
 
 **Total:** about 174 short agent runs, 2 to 6 at a time. No swarm.
 
@@ -188,6 +200,6 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 
 | Package | Status |
 |---|---|
-| Stage 1 | Complete, waits for the owner |
+| Stage 1 | Complete, approved |
 | P0 to P10 | Not started |
 | Q1 to Q6 | Not started |

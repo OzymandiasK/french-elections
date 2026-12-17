@@ -1,6 +1,6 @@
 # Retrieval protocol v1: how the project finds and selects candidate material
 
-**Status:** draft for owner review. Nothing in the corpus has changed.
+**Status:** stage 2, part A approved by the owner on 2026-12-17. `D37` and `D49` wait for the owner (section 13). Nothing in the corpus has changed.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol`.
 **Plan and staffing:** [`docs/plans/retrieval-protocol-v1-plan.md`](./plans/retrieval-protocol-v1-plan.md).
 
@@ -50,6 +50,16 @@ The test used one quote of about 18 words for each cell, so it does not prove th
 8. **Verify, compare and publish.** Scripts check each quote and URL. Then the new values are compared with the old values.
 
 No agent decides where to search. No agent that searches also codes. No agent that knows a name gives a value.
+
+### 0.3 What is deterministic
+
+The owner asked for a deterministic method. A script gives the same result each time. A model does not, also with the same input. So the rules are:
+
+1. Every choice is a script with a fixed seed: documents, order, passages, selection, clause code, value, public quote.
+2. A model only reads, marks and codes. It never chooses a source, a statement or a value.
+3. Each model output is locked with a hash before the next step reads it.
+4. **Replay test:** one command computes all values and `evidence.json` again from the locked files. Two runs must give the same bytes. This is a gate before publication.
+5. The protocol measures the part that is not deterministic: the recall test, the second screening and the second coder.
 
 ## 1. Source frame
 
