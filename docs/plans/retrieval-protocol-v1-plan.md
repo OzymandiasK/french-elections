@@ -39,6 +39,8 @@ Find and select evidence for the 40 quiz positions of all 12 active candidates, 
 
 **Result of 2026-12-17: too few references.** 54 passages by seed `fe-caption-test-2026-12-17`, 12 candidates, 5 groups. 17 have a reference (11 human subtitle tracks, 1 shortened track, 5 Sénat or Assemblée reports, 0 press quotes), from 3 groups. For information: meaning kept 16/17, wrong speakers 2/17, word error rate 0.105. G3 faults: no name check (0/11 planted name changes caught), 11/21 false rejections of reference texts. The owner decides. D37 does not change. Report: `~/.cache/tandem/french-elections-2026-12-17-2050/CAP/report.md`.
 
+**G3 fixed on 2026-12-17 (`a366451`).** New rules: a name check (identity words in both directions, and capitalised words of the display text), direction pairs with prefixes (investir/désinvestir and others), and number normalisation ("3 000" = "3000", number words to digits). Negation words are unchanged. Planted-error test on the same 21 passages, caption as input (the real use): 62/62 caught (negation 21, number 18, unit 7, direction 5, name 11), 0/21 false rejections. Reference as input: 14/21 rejections of unchanged texts, mostly dropped "ne" or "plus" in speech and name spellings. This does not decide D37.
+
 ## 2. What the tests on 2026-12-17 showed
 
 All tests wrote only to the run folder. They are test samples and not results.
