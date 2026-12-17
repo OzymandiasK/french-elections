@@ -1,0 +1,666 @@
+{
+  "checked_on": "2026-12-17",
+  "note": "in_force_since is the date of the present state of the rule (JO publication date when known). null means not confirmed on an opened page.",
+  "items": [
+    {
+      "item_id": "q-core-01",
+      "law_fr": "Pas d'impôt sur la fortune financière. L'IFI taxe le patrimoine immobilier supérieur à 1 300 000 € (jusqu'à 1,5 %). La CDHR impose au moins 20 % aux très hauts revenus. La loi de finances 2026 taxe les holdings patrimoniales.",
+      "in_force_since": "2026-02-20",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F138",
+          "title": "Calcul de l'impôt sur la fortune immobilière (IFI)",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18878",
+          "title": "La contribution différentielle sur les hauts revenus est maintenue",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2026.html",
+          "title": "Budget 2026 - Dossier législatif (loi n° 2026-103 du 19 février 2026)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The date is the publication of the 2026 finance law in the JO. That law keeps the CDHR and creates the holdings tax. I did not confirm the rate and base of the holdings tax. The IFI start date (2018) is not on an opened page."
+    },
+    {
+      "item_id": "q-core-02",
+      "law_fr": "La CVAE reste due en 2026 (taux de 0 % à 0,28 %). Depuis le 1er janvier 2026, une réduction dégressive unique des cotisations patronales s'applique jusqu'à 3 Smic. Le Smic est revalorisé chaque 1er janvier par formule légale.",
+      "in_force_since": "2026-01-01",
+      "sources": [
+        {
+          "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23546",
+          "title": "Cotisation sur la valeur ajoutée des entreprises (CVAE)",
+          "publisher": "Entreprendre Service Public (DILA)"
+        },
+        {
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A18448",
+          "title": "Réduction générale des cotisations patronales : quels changements au 1er janvier 2026 ?",
+          "publisher": "Entreprendre Service Public (DILA)"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+          "title": "Smic (salaire minimum interprofessionnel de croissance)",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "The 2026 finance law removed the planned CVAE cut. The government can add a discretionary Smic increase above the legal formula (F2300)."
+    },
+    {
+      "item_id": "q-core-03",
+      "law_fr": "Pas de règle spécifique sur le choix entre baisse des dépenses et hausse des impôts. La loi de finances 2026 vise un déficit public de 5 % du PIB. Le budget 2027 n'est pas définitivement adopté.",
+      "in_force_since": "2026-02-20",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2026.html",
+          "title": "Budget 2026 - Dossier législatif (loi n° 2026-103 du 19 février 2026)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html",
+          "title": "Budget 2027 - Dossier législatif",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "On 2026-12-16 the AN adopted the 2027 budget in new reading under article 49.3. The Senate rejected it the same day. The final reading in the AN is pending. Until promulgation, the 2026 law sets the frame."
+    },
+    {
+      "item_id": "q-core-04",
+      "law_fr": "L'âge légal est de 64 ans pour les assurés nés à partir de 1969. La LFSS 2026 suspend la hausse : depuis septembre 2026, il va de 62 ans 9 mois à 63 ans 9 mois (générations 1964 à 1968).",
+      "in_force_since": "2026-09-01",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18825",
+          "title": "Suspension de la réforme des retraites : qui est concerné ?",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "Source law: loi n° 2025-1403 du 30 décembre 2025 (LFSS 2026). The 2023 reform law (loi n° 2023-270) is not on an opened page."
+    },
+    {
+      "item_id": "q-core-05",
+      "law_fr": "L'installation des médecins libéraux reste libre. La proposition de loi Garot de régulation, adoptée par l'Assemblée le 7 mai 2025, n'est pas définitivement adoptée. La LFSS 2026 fixe l'Ondam 2026 à 274,4 milliards d'euros.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.lcp.fr/actualites/deserts-medicaux-l-assemblee-adopte-la-proposition-de-loi-qui-prevoit-de-reguler-l",
+          "title": "Déserts médicaux : l'Assemblée adopte la proposition de loi qui prévoit de réguler l'installation des médecins",
+          "publisher": "LCP - Assemblée nationale"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l26-144-2/l26-144-2_mono.html",
+          "title": "Projet de loi de financement de la sécurité sociale pour 2027 : Examen des articles",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "No single start date applies. I did not confirm the present stage of the Garot bill in the Senate on an opened page. The Senate report expects a 2026 Ondam of 273.3 billion euros in execution."
+    },
+    {
+      "item_id": "q-core-06",
+      "law_fr": "Pas de règle spécifique donnant aux chefs d'établissement une large autonomie de recrutement, ni de libre choix général des familles entre écoles publiques et privées sous contrat.",
+      "in_force_since": null,
+      "sources": null,
+      "note": "Not confirmed. I opened no source for this item. education.gouv.fr refused the request (Cloudflare 403). The owner must check this line."
+    },
+    {
+      "item_id": "q-core-07",
+      "law_fr": "Pas d'allègement général des normes. La loi Duplomb de 2025 assouplit des règles agricoles (élevages, stockage d'eau, conseil phytosanitaire) ; la réintroduction de l'acétamipride a été censurée. Le droit européen fixe -90 % d'émissions nettes en 2040.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/loi-duplomb-apres-la-censure-que-contient-le-texte",
+          "title": "Loi Duplomb : après la censure, que contient le texte ?",
+          "publisher": "Public Sénat"
+        },
+        {
+          "url": "https://climate.ec.europa.eu/areas-action/climate-strategies-targets/2040-climate-target_en",
+          "title": "2040 climate target",
+          "publisher": "European Commission"
+        }
+      ],
+      "note": "The exact date of the Duplomb law is not on an opened page. The freeze of the carbon component since 2018 is not on an opened page (ecologie.gouv.fr gave 503). Reports of a second Duplomb law in 2026 are not confirmed."
+    },
+    {
+      "item_id": "q-core-08",
+      "law_fr": "Pas de règle nationale : la politique commerciale et le tarif douanier relèvent de la compétence exclusive de l'Union européenne ; les aides d'État sont encadrées par le droit européen.",
+      "in_force_since": null,
+      "sources": null,
+      "note": "Not confirmed on an opened page. EUR-Lex and the EP fact sheets refused the requests (202 empty, 403). The owner must check this line against TFEU articles 3 and 207."
+    },
+    {
+      "item_id": "q-core-09",
+      "law_fr": "La troisième programmation pluriannuelle de l'énergie (2026-2035), adoptée par décret le 13 février 2026, fixe des objectifs de solaire, d'éolien et de nouveaux réacteurs EPR2. Le droit européen fixe -90 % d'émissions nettes en 2040.",
+      "in_force_since": "2026-02-13",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/questions/base/2026/qSEQ260207566.html",
+          "title": "Publication de la troisième programmation pluriannuelle de l'énergie (question écrite et réponse)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://climate.ec.europa.eu/areas-action/climate-strategies-targets/2040-climate-target_en",
+          "title": "2040 climate target",
+          "publisher": "European Commission"
+        }
+      ],
+      "note": "The fossil-exit roadmap page of the ministry gave 503. No new binding consumption limit was found."
+    },
+    {
+      "item_id": "q-core-10",
+      "law_fr": "Pas de règle nationale spécifique : le cadre est le traité de Lisbonne (pouvoirs du Parlement européen, marché unique, politique de sécurité et de défense commune).",
+      "in_force_since": null,
+      "sources": null,
+      "note": "Not confirmed on an opened page. EUR-Lex and the EP fact sheets refused the requests. The owner must check this line."
+    },
+    {
+      "item_id": "q-core-11",
+      "law_fr": "Le Pacte européen sur la migration et l'asile s'applique depuis juin 2026 ; le projet de loi d'adaptation n'est pas adopté. Le regroupement familial exige 18 mois de séjour régulier et des ressources stables et suffisantes.",
+      "in_force_since": "2026-06-12",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-526.html",
+          "title": "Mise en oeuvre du Pacte sur la migration et l'asile - Dossier législatif",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11166",
+          "title": "Regroupement familial",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The date 2026-06-12 is from searches, not from an opened EU page. The adaptation bill passed the Senate on 2026-05-20. The AN committee rejected it on 2026-07-22. The law n° 2024-42 is not on an opened page."
+    },
+    {
+      "item_id": "q-core-12",
+      "law_fr": "L'admission exceptionnelle au séjour pour les métiers en tension est possible jusqu'au 31 décembre 2026. L'AME reste ouverte aux étrangers en situation irrégulière résidant en France depuis plus de 3 mois, sous plafond de ressources.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16053",
+          "title": "Qu'est-ce que la régularisation d'un étranger par le travail ?",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F3079",
+          "title": "Qu'est-ce que l'aide médicale de l'État (AME) ?",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The start date of the métiers en tension rule (law n° 2024-42) is not on an opened page. No extension after 2026-12-31 was found. Two decrees of 2026-02-06 on AME proof of identity come from searches only."
+    },
+    {
+      "item_id": "q-core-13",
+      "law_fr": "Pas de peines planchers automatiques. La loi n° 2026-651 du 23 juillet 2026 réforme la justice criminelle sans les rétablir. Le plan de 15 000 places de prison est en retard. L'aménagement des peines reste possible.",
+      "in_force_since": "2026-07-24",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-456.html",
+          "title": "Justice criminelle et respect des victimes - Dossier législatif (loi n° 2026-651)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/a26-162-6/a26-162-6_mono.html",
+          "title": "Projet de loi de finances pour 2027 : Administration pénitentiaire",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The date is the JO publication of law n° 2026-651. The 2014 abolition of peines planchers is not on an opened page. I found no adopted law that ends mandatory aménagement of short sentences."
+    },
+    {
+      "item_id": "q-core-14",
+      "law_fr": "Les contrôles d'identité restent possibles dans les cas prévus par la loi. La loi n° 2026-798 du 18 août 2026 prolonge et étend l'expérimentation de la vidéoprotection algorithmique. Pas d'autorité indépendante nouvelle de contrôle des forces de l'ordre.",
+      "in_force_since": "2026-08-18",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1036",
+          "title": "Contrôle d'identité",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-visant-a-offrir-des-reponses-immediates-aux-phenomenes-troublant-lordre-public-la-securite-et-la-tranquillite-de-nos-concitoyens.html",
+          "title": "La loi en clair - loi n° 2026-798 du 18 août 2026",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The end date of the VSA experiment is not on the opened Senate page. Public Sénat gave 2030 for the Senate version; LCP gave 2027 for the Olympics law. I found no new independent police oversight body."
+    },
+    {
+      "item_id": "q-core-15",
+      "law_fr": "Pas d'uniforme obligatoire : une expérimentation de tenue commune existe dans des établissements volontaires. L'exclusion définitive relève du conseil de discipline. Pas de règle spécifique sur l'enseignement du récit national.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/education/uniforme-a-lecole-comment-va-se-derouler-lexperimentation",
+          "title": "Uniforme à l'école : comment va se dérouler l'expérimentation ?",
+          "publisher": "Public Sénat"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1396",
+          "title": "Discipline au collège ou au lycée",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The opened uniform article dates from 2023-09-05. The present state of the experiment (evaluation in 2026) is not confirmed. education.gouv.fr refused the request."
+    },
+    {
+      "item_id": "q-deep-01",
+      "law_fr": "L'encadrement des loyers reste une expérimentation, prolongée jusqu'au 24 novembre 2028 à périmètre constant par la loi n° 2026-1072 du 21 novembre 2026. La loi SRU impose 20 % à 25 % de logements sociaux dans certaines communes.",
+      "in_force_since": "2026-11-22",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19157",
+          "title": "Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.senat.fr/questions/base/2025/qSEQ250404011.html",
+          "title": "Pénalités financières prévues par la loi SRU (question écrite et réponse)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "Communes can now ask to leave the rent-control scheme early."
+    },
+    {
+      "item_id": "q-deep-02",
+      "law_fr": "L'encadrement des loyers est prolongé jusqu'en 2028. La loi de finances pour 2026 crée un statut fiscal du bailleur privé. Le projet de loi de relance et décentralisation du logement n'est pas définitivement adopté.",
+      "in_force_since": "2026-11-22",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19157",
+          "title": "Encadrement du niveau des loyers : le dispositif est prolongé pour 2 ans",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "The housing bill stage (AN vote on 2026-11-24, back to the Senate) comes from a search only. The rules of the private landlord status are not confirmed."
+    },
+    {
+      "item_id": "q-deep-03",
+      "law_fr": "Le prélèvement forfaitaire unique s'applique par défaut aux revenus du capital. Son taux est de 31,4 % depuis le 1er janvier 2026 (12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux).",
+      "in_force_since": "2026-01-01",
+      "sources": [
+        {
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A18796",
+          "title": "Évolution du taux du Prélèvement Forfaitaire Unique (PFU)",
+          "publisher": "Entreprendre Service Public (DILA)"
+        }
+      ],
+      "note": "The 2026 rise comes from a 1.4 point rise of the CSG on capital income."
+    },
+    {
+      "item_id": "q-deep-04",
+      "law_fr": "Pas de capitalisation obligatoire dans les régimes de base. Le plan d'épargne retraite (PER) est un produit d'épargne facultatif ; une entreprise peut instituer un PER obligatoire pour ses salariés.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34982",
+          "title": "Plan d'épargne retraite (PER)",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The PER start (loi PACTE, 2019) is not on an opened page."
+    },
+    {
+      "item_id": "q-deep-05",
+      "law_fr": "Pas de règle d'or budgétaire dans la Constitution. Les propositions de loi constitutionnelle déposées ne sont pas adoptées. Les règles budgétaires européennes s'appliquent.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/economie/ecartee-par-sebastien-lecornu-la-regle-dor-budgetaire-est-elle-une-solution-realiste-pour-limiter-le-deficit-public",
+          "title": "Écartée par Sébastien Lecornu, la « règle d'or budgétaire » est-elle une solution réaliste pour limiter le déficit public ?",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "The EU fiscal rules of 2024 are not on an opened page. A Senate proposal (ppl25-542) was filed and withdrawn in April 2026, per a search."
+    },
+    {
+      "item_id": "q-deep-06",
+      "law_fr": "Pas de règle spécifique sur un plan d'investissement public financé par l'emprunt. La loi de finances pour 2026 vise un déficit public de 5 % du PIB.",
+      "in_force_since": "2026-02-20",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2026.html",
+          "title": "Budget 2026 - Dossier législatif (loi n° 2026-103 du 19 février 2026)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "No specific rule found."
+    },
+    {
+      "item_id": "q-deep-07",
+      "law_fr": "La troisième programmation pluriannuelle de l'énergie, adoptée par décret le 13 février 2026, prévoit six réacteurs EPR2 et une option pour huit autres, avec des objectifs de solaire et d'éolien.",
+      "in_force_since": "2026-02-13",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/questions/base/2026/qSEQ260207566.html",
+          "title": "Publication de la troisième programmation pluriannuelle de l'énergie (question écrite et réponse)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The 2023 law that speeds up nuclear projects is not on an opened page."
+    },
+    {
+      "item_id": "q-deep-08",
+      "law_fr": "Pas de règle nationale spécifique : les aides de la PAC 2023-2027 sont liées à une conditionnalité environnementale de base fixée par le droit européen.",
+      "in_force_since": null,
+      "sources": null,
+      "note": "Not confirmed on an opened page. The Commission and EP pages refused the requests (429, 403). The owner must check this line against Regulation (EU) 2021/2115."
+    },
+    {
+      "item_id": "q-deep-09",
+      "law_fr": "Le règlement (UE) 2023/851 fixe -100 % de CO2 pour les voitures neuves dès 2035 ; une révision à -90 % est proposée. Les ZFE restent en vigueur : leur suppression a été censurée le 21 mai 2026.",
+      "in_force_since": "2026-05-21",
+      "sources": [
+        {
+          "url": "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/road-transport/cars-and-vans_en",
+          "title": "Cars and vans",
+          "publisher": "European Commission"
+        },
+        {
+          "url": "https://lcp.fr/actualites/zfe-le-conseil-constitutionnel-censure-la-suppression-des-zones-a-faibles-emissions",
+          "title": "ZFE : le Conseil constitutionnel censure la suppression des zones à faibles émissions",
+          "publisher": "LCP - Assemblée nationale"
+        }
+      ],
+      "note": "The Commission proposal of December 2025 is not adopted on an opened page. An RN bill to abolish ZFE was rejected in AN committee on 2026-09-30; the floor result is not confirmed."
+    },
+    {
+      "item_id": "q-deep-10",
+      "law_fr": "Pas de préférence nationale générale. Le 11 avril 2024, le Conseil constitutionnel a jugé disproportionnée une condition de cinq ans de résidence pour les prestations sociales. Le RSA exige cinq ans de titre autorisant à travailler.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://lcp.fr/actualites/immigration-le-conseil-constitutionnel-rejette-la-demande-de-referendum-d-initiative",
+          "title": "Immigration : le Conseil constitutionnel rejette la demande de référendum d'initiative partagée des Républicains",
+          "publisher": "LCP - Assemblée nationale"
+        }
+      ],
+      "note": "The RSA five-year rule is not on an opened page. The PLFSS 2027 article on family benefits for non-EU nationals has unknown status."
+    },
+    {
+      "item_id": "q-deep-11",
+      "law_fr": "Le droit du sol s'applique avec conditions de résidence (code civil). À Mayotte, la loi n° 2025-412 du 12 mai 2025 exige la résidence régulière des deux parents depuis au moins un an à la naissance.",
+      "in_force_since": "2025-05-13",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F295",
+          "title": "Nationalité française d'un enfant né en France de parents étrangers",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/ppl24-315.html",
+          "title": "Renforcer les conditions d'accès à la nationalité française à Mayotte - Dossier législatif (loi n° 2025-412)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-visant-a-renforcer-les-conditions-dacces-a-la-nationalite-francaise-a-mayotte.html",
+          "title": "La loi en clair - nationalité française à Mayotte",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/droit-du-sol-a-mayotte-que-contient-la-nouvelle-proposition-de-loi",
+          "title": "Droit du sol à Mayotte : que contient la nouvelle proposition de loi ?",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "Sources disagree. The Senate loi-en-clair page says three years in one place and one year (CMP text) in another. Public Sénat reports three years for the AN version. I use one year from the CMP text."
+    },
+    {
+      "item_id": "q-deep-12",
+      "law_fr": "Pas de règle spécifique d'ouverture nouvelle. La régularisation métiers en tension est possible jusqu'au 31 décembre 2026. Le Pacte européen sur la migration et l'asile s'applique depuis juin 2026.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16053",
+          "title": "Qu'est-ce que la régularisation d'un étranger par le travail ?",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-526.html",
+          "title": "Mise en oeuvre du Pacte sur la migration et l'asile - Dossier législatif",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "No specific rule found on diversity recognition."
+    },
+    {
+      "item_id": "q-deep-13",
+      "law_fr": "La majorité pénale reste à 18 ans. Le mineur bénéficie de l'excuse de minorité : sa peine de prison ne dépasse pas la moitié de celle d'un majeur. La loi n° 2025-568 du 23 juin 2025 maintient ce principe.",
+      "in_force_since": "2025-06-24",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1837",
+          "title": "Justice pénale des mineurs : mesures et peines encourues",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-visant-a-restaurer-lautorite-de-la-justice-a-legard-des-mineurs-delinquants-et-de-leurs-parents.html",
+          "title": "La loi en clair - loi n° 2025-568 du 23 juin 2025 (justice des mineurs)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The date is the day after law n° 2025-568; the JO date is not on an opened page. The Constitutional Council censure of the excuse-of-minority change comes from searches."
+    },
+    {
+      "item_id": "q-deep-14",
+      "law_fr": "L'usage de cannabis est interdit : délit puni d'un an d'emprisonnement et de 3 750 € d'amende. Pas de légalisation.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33341",
+          "title": "Que risque-t-on pour usage de drogues ?",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The 200 euro fixed fine amount was not found on the opened page."
+    },
+    {
+      "item_id": "q-deep-15",
+      "law_fr": "Pas de règle spécifique donnant la priorité aux peines alternatives ou à la police de proximité. La loi n° 2026-651 du 23 juillet 2026 réforme la justice criminelle.",
+      "in_force_since": "2026-07-24",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-456.html",
+          "title": "Justice criminelle et respect des victimes - Dossier législatif (loi n° 2026-651)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/rap/a26-162-6/a26-162-6_mono.html",
+          "title": "Projet de loi de finances pour 2027 : Administration pénitentiaire",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "No specific rule found."
+    },
+    {
+      "item_id": "q-deep-16",
+      "law_fr": "La loi de finances pour 2026 supprime environ 4 000 postes d'enseignants à la rentrée 2026. Les classes dédoublées en éducation prioritaire existent déjà.",
+      "in_force_since": "2026-02-20",
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/impots-depenses-economies-tout-savoir-sur-le-budget-2026-en-passe-detre-definitivement-adopte",
+          "title": "Impôts, dépenses, économies : tout savoir sur le budget 2026 définitivement adopté",
+          "publisher": "Public Sénat"
+        }
+      ],
+      "note": "The dédoublement rule is not on an opened page (eduscol gave 403). The 2023 pay rise is not on an opened page."
+    },
+    {
+      "item_id": "q-deep-17",
+      "law_fr": "Les groupes de besoins en français et mathématiques au collège sont prévus par décret du 4 avril 2025, validé par le Conseil d'État le 27 février 2026. Les étudiants non européens paient des droits différenciés.",
+      "in_force_since": "2025-04-04",
+      "sources": [
+        {
+          "url": "https://conseil-etat.fr/actualites/le-conseil-d-etat-rejette-des-recours-contre-les-groupes-de-besoins-mis-en-place-au-college",
+          "title": "Le Conseil d'État rejette des recours contre les « groupes de besoins » mis en place au collège",
+          "publisher": "Conseil d'État"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18927",
+          "title": "Université : certains étudiants étrangers non-européens vont payer plus cher à partir de la rentrée 2026",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17384",
+          "title": "La classe prépa-seconde pérennisée à partir de la rentrée 2026",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "Non-EU fees 2026-27: 2 902 euros licence, 3 950 euros master; others pay 178 and 255 euros. The prépa-seconde class is voluntary since decree n° 2026-625."
+    },
+    {
+      "item_id": "q-deep-18",
+      "law_fr": "Pas de quotas légaux contraignants de mixité sociale dans l'affectation aux collèges publics et privés sous contrat.",
+      "in_force_since": null,
+      "sources": null,
+      "note": "Not confirmed on an opened page. A search showed a 2023 voluntary protocol and a bill rejected by the Senate on 2024-10-10."
+    },
+    {
+      "item_id": "q-deep-19",
+      "law_fr": "Pas de grande Sécurité sociale : l'assurance maladie obligatoire coexiste avec les complémentaires santé. Un ticket modérateur, des forfaits et des franchises restent à la charge des patients.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          "title": "Ticket modérateur, forfait et franchises (Sécurité sociale)",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "No specific rule found for a merger."
+    },
+    {
+      "item_id": "q-deep-20",
+      "law_fr": "L'installation des médecins libéraux reste libre. Depuis le 1er octobre 2026, le plafond annuel cumulé des franchises médicales et participations forfaitaires atteint 140 € (décret n° 2026-858 du 11 septembre 2026).",
+      "in_force_since": "2026-10-01",
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17166",
+          "title": "Les plafonds annuels des franchises médicales et participations forfaitaires augmentent dès le 1er octobre 2026",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          "title": "Ticket modérateur, forfait et franchises (Sécurité sociale)",
+          "publisher": "Service Public (DILA)"
+        },
+        {
+          "url": "https://www.lcp.fr/actualites/deserts-medicaux-l-assemblee-adopte-la-proposition-de-loi-qui-prevoit-de-reguler-l",
+          "title": "Déserts médicaux : l'Assemblée adopte la proposition de loi qui prévoit de réguler l'installation des médecins",
+          "publisher": "LCP - Assemblée nationale"
+        }
+      ],
+      "note": "No new rule on private hospitals found."
+    },
+    {
+      "item_id": "q-deep-21",
+      "law_fr": "La loi n° 2026-794 du 18 août 2026 crée un droit à l'aide à mourir pour les personnes majeures sous conditions médicales strictes. Le Conseil constitutionnel l'a jugée conforme le 14 août 2026.",
+      "in_force_since": "2026-08-19",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/ppl24-661.html",
+          "title": "Droit à l'aide à mourir - Dossier législatif (loi n° 2026-794)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The date is the JO publication (n° 192 of 2026-08-19). The state of the application decrees is not confirmed."
+    },
+    {
+      "item_id": "q-deep-22",
+      "law_fr": "L'aide à mourir est légale depuis la loi n° 2026-794. La loi n° 2026-404 du 26 mai 2026 renforce l'accès aux soins palliatifs. La GPA reste interdite (article 16-7 du code civil).",
+      "in_force_since": "2026-08-19",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/ppl24-662.html",
+          "title": "Égal accès de tous à l'accompagnement et aux soins palliatifs - Dossier législatif (loi n° 2026-404)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/sante/le-parlement-adopte-definitivement-la-loi-renforcant-lacces-aux-soins-palliatifs",
+          "title": "Le Parlement adopte définitivement la loi renforçant l'accès aux soins palliatifs",
+          "publisher": "Public Sénat"
+        },
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/ppl24-661.html",
+          "title": "Droit à l'aide à mourir - Dossier législatif (loi n° 2026-794)",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18994",
+          "title": "GPA : du nouveau pour la reconnaissance de la filiation d'enfants nés à l'étranger",
+          "publisher": "Service Public (DILA)"
+        }
+      ],
+      "note": "The opposable right to palliative care was removed during the debate, per Public Sénat. A 2026 Cour de cassation ruling changes the recognition of foreign GPA filiation."
+    },
+    {
+      "item_id": "q-deep-23",
+      "law_fr": "L'accord commercial intérimaire UE-Mercosur s'applique à titre provisoire depuis mai 2026. Le marché unique des services et des capitaux relève du droit européen.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://policy.trade.ec.europa.eu/news/eu-mercosur-interim-trade-agreement-starts-provisionally-apply-2026-04-30_en",
+          "title": "EU-Mercosur interim trade agreement starts to provisionally apply",
+          "publisher": "European Commission (DG Trade)"
+        }
+      ],
+      "note": "The exact start date (1 May 2026) is from searches; the opened page did not show the date in its text. The EP referral to the CJEU is not on an opened page."
+    },
+    {
+      "item_id": "q-deep-24",
+      "law_fr": "Le droit européen s'applique en France selon la Constitution. La contribution au budget de l'UE est évaluée à 28,44 milliards d'euros pour 2026. Des contrôles aux frontières intérieures sont rétablis par prolongations successives.",
+      "in_force_since": null,
+      "sources": [
+        {
+          "url": "https://www.senat.fr/rap/l26-156-22/l26-156-220.html",
+          "title": "Projet de loi de finances pour 2027 : Affaires européennes",
+          "publisher": "Sénat"
+        },
+        {
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE17214",
+          "title": "Question n° 17214 : Levée des contrôles aux frontières intérieures de l'espace Schengen",
+          "publisher": "Assemblée nationale"
+        }
+      ],
+      "note": "Constitution article 88-1 is not on an opened page. The present renewal date after 2026-10-31 is not confirmed. The Commission gave an opinion on proportionality on 2026-06-02."
+    },
+    {
+      "item_id": "q-deep-25",
+      "law_fr": "La loi n° 2026-791 du 16 août 2026 actualise la programmation militaire 2024-2030 et augmente les crédits des armées. La dissuasion nucléaire reste sous décision du Président de la République.",
+      "in_force_since": "2026-08-18",
+      "sources": [
+        {
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-635.html",
+          "title": "Programmation militaire pour les années 2024 à 2030 - Dossier législatif (loi n° 2026-791)",
+          "publisher": "Sénat"
+        }
+      ],
+      "note": "The +36 billion euro figure comes from LCP searches. The dissuasion rule is not on an opened page."
+    }
+  ]
+}
