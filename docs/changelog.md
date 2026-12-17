@@ -4,6 +4,30 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.3.0] — 2026-12-17
+
+### Changed — Quiz Match Score & Coverage Rule (`D48`)
+- **New formula (`compass_math.py`, `web/src/lib/math.ts`):** `Match(u, k) = 100 * sum(p_j * s_j) / sum(p_j)`, with `s = 1` (identical), `0.75` (same side), `0.25` (only one side neutral), `0` (opposite sides). It replaces the L1 formula. The 2D coordinates do not change.
+- **Coverage rule:** a candidate gets a rank only with documented stances on at least 50% of the user's answers and 50% of the item bank. Teddy Riner (`4/15`, `7/40`) now appears in a separate section without a rank.
+- **Consumers:** the first place, the share card, the share link and `/api/quiz/stats` use ranked candidates only. The statistics need 8 answers and one answer that is not neutral.
+- **Equal percentages:** the closer intensity comes first. The id order is now the same in Python and in each browser locale.
+- **Transparency:** the item breakdown shows the points of each item, the number of identical and same-side answers, and the scale. The comparator marks pairs with less than half of the items as indicative.
+- **Share links:** new links carry `s=3`. Older links keep the coordinates but show no percentages.
+
+| Core-15, real stance matrix | `v0.2` | `v0.3` |
+|---|---:|---:|
+| All-neutral user, lowest to highest candidate | 52 to 77% | 25 to 37% |
+| Spread for moderate users, without fixed head start | 14.4 pts | 26.8 pts |
+| Moderate users with 55% or more for both Glucksmann and Le Pen | 90% | 0% |
+| Tester A (fit): Glucksmann / Le Pen | 61 / 63% | 36 / 53% |
+| Riner in first place, moderate users | 48.1% | 0% |
+
+### Added
+- `pipeline/scripts/simulate_match_kernels.py` (8 formulas, fixed seed) and the report [`docs/v0.3.0-match-score.md`](v0.3.0-match-score.md).
+- `pipeline/tests/fixtures/match_parity.json`: 120 shared cases with exact Python and TypeScript equality.
+
+---
+
 ## [v0.2.5] — 2026-12-17
 
 ### Updated — Editorial & LCEN Legal Contact Email

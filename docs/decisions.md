@@ -66,7 +66,7 @@
 |---|---|---|
 | D27 | **Quiz Structure** | **15 core balanced reverse-coded questions** (~2 min) to unlock full results immediately, followed by an optional **"Deepen Precision"** stream (`1` to `N` extra high-information questions) that the user can **stop at any time** while watching coordinates & matches refine live. 5-point Likert + separate `No Opinion / Skip` + optional `2× Important` toggle. |
 | D28 | **Quiz × Science Integration** | Strictly candidate-blind, un-nudged quiz while answering. On the Results page: show each candidate's **Veracity %** alongside **Alignment %**, plus an opt-in **"See what scientific literature says about the empirical topics in your quiz"** accordion. |
-| D29 | **Candidate Matching Math** | **Hybrid transparent matching**: rank candidates by weighted multi-dimensional L1 issue agreement (respecting `2×` stars, excluding skipped items, preventing opposing views from cancelling out), while plotting the user on the 2D compass with an expandable "Where you agree / disagree" item breakdown. |
+| D29 | **Candidate Matching Math** | **Hybrid transparent matching**: rank candidates by weighted multi-dimensional L1 issue agreement (respecting `2×` stars, excluding skipped items, preventing opposing views from cancelling out), while plotting the user on the 2D compass with an expandable "Where you agree / disagree" item breakdown. *(The L1 formula is replaced by `D48`. The other parts stay valid.)* |
 | D30 | **Privacy & Bot Protection** | Zero logins, zero cookies, zero IP storage, zero PII (strict CNIL / GDPR Art. 9 compliance). Strictly anonymized quiz aggregates (binned X/Y density cells, per-question Likert counts, top-match counts) with atomic update if the user uses Deepen Precision (preventing double-counting). Use native GCP protections (Cloud Run rate limiting / optional invisible reCAPTCHA Enterprise) rather than heavy third-party bot tooling. Clearly label respondent stats as an opt-in web sample. *(Implemented: 10-shard Firestore Native / memory adapter with dot-safe Likert keys, `45s` single-flight cache, `N >= 25` gating, `localeCookie: false` / `0` `Set-Cookie` headers, `16 KiB` cap + unkeyed `600/min` burst limiter, deny-all client `infra/firestore.rules`, and opt-in reCAPTCHA Enterprise disabled by default via `RECAPTCHA_ENTERPRISE_ENABLED=false` to preserve pure zero-cookie posture.)* |
 | D31 | **Post-Quiz Results Dashboard** | Full 5-widget results experience: (1) Live "You on the Compass" dot + anonymous Respondent Density Heatmap/Contours, (2) Ranked Candidate Alignment + Veracity + Polling list, (3) Per-Question Respondent Histograms, (4) Top-Match Distribution chart, (5) Privacy-safe downloadable PNG Share Card / stateless quantized share URL. |
 
@@ -113,3 +113,43 @@
 | D45 | **Unified Cool `#F8F9FA` Light Ground & Zero-Tint-Shift *Mode Masqué*** | Adopt the neutral-cool archival mist `#F8F9FA` (`--paper`, `--paper-recessed: #F1F3F5`) site-wide in Light Mode and lock `--paper-masked: var(--paper)` and `--masthead-bg-masked: var(--masthead-bg)` in both Light (`#F8F9FA`) and Dark (`#12161B`) modes so toggling *À l’aveugle* / *Bas les masques* produces zero background color jump (signaling blind mode solely via Guilloché seals, the ochre masthead hairline, and `.masked-ribbon`). Update `STYLE_PRESETS["enquete"]` (`paper_hex="#F8F9FA"`, `vellum_hex="#F8F9FA"`), `web/src/app/icon.svg`, and `shareCard.ts`, and re-bake all `27` WebP candidate plates to match the `26` `#F8F9FA` Guilloché seals. *(Report: [`docs/v0.2.2-dark-mode-and-hero-cta.md`](./v0.2.2-dark-mode-and-hero-cta.md).)* |
 | D46 | **Zero-Cookie OS-Aware Editorial Dark Mode (*Édition Nuit*, `#12161B`)** | Implement a calibrated prestige-press slate-obsidian dark edition (`--paper: #12161B`, `--paper-recessed: #181D24`, `--paper-elevated: #1C222B`, `--ink: #F1F3F5`, `--accent: #4DA6D4`, `--ochre: #DDA932`, dark-calibrated mineral spectrum rings, charts, drawers, and `shareCard.ts` PNG export) driven simultaneously by `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` (zero-FOUC initial SSR paint with no inline script) and explicit `:root[data-theme="dark"]` / `:root[data-theme="light"]` overrides via `ThemeContext.tsx` and a compact Sun/Moon toggle in `MastheadNav.tsx`. Preserve strict CNIL Art. 9 parity: **zero cookies, zero `localStorage`, and zero `sessionStorage`**. Never invert human portraits (`.portrait-plate` uses subtle luminance restraint); style Guilloché blind seals as silver-on-obsidian (`.portrait-seal`). *(Report: [`docs/v0.2.2-dark-mode-and-hero-cta.md`](./v0.2.2-dark-mode-and-hero-cta.md).)* |
 | D47 | **Paired Editorial Hero Quiz CTA (`Découvrir mon candidat` / `Find my candidate`)** | Pair a serif editorial Quiz link (`Découvrir mon candidat` / `Find my candidate` + concise blind-quiz whisper caption, institutional underline rule, no filled SaaS pill button) side-by-side with `« Juger à l’aveugle »` inside `.heroActions` in `CompassStage.tsx` + `compass.module.css`. Render as a symmetric 2-column grid on mobile (`<= 900px`, down to `375px`) and a compact balanced pair on desktop (`1440×900`) so the 2D Political Compass stays prominently visible above the fold (Anti-Slop Law #2). *(Report: [`docs/v0.2.2-dark-mode-and-hero-cta.md`](./v0.2.2-dark-mode-and-hero-cta.md).)* |
+
+---
+
+## Area 10: `v0.3.0` Match Score Calibration (D48)
+
+| # | Decision Topic | Agreed Decision |
+|---|---|---|
+| D48 | **Directional Match Score & Coverage Rule** | Replace the L1 match of `D29` with the weighted average of agreement points per item: **identical 1, same side 0.75, only one side neutral 0.25, opposite sides 0**. Rank a candidate only with documented stances on **at least 50% of the user's answers and at least 50% of the item bank**. Show the other candidates in a separate section without a rank. Keep them out of the first place, the share card, the share link and the top-match statistics. The 2D coordinates do not change. *(Report: [`docs/v0.3.0-match-score.md`](./v0.3.0-match-score.md). Formula: [`docs/methodology.md`](./methodology.md) §5.3.)* |
+
+### D48 in detail
+
+**Context.** Testers saw about 60 to 65% with candidates of opposite sides. Teddy Riner was first with 4 compared items of 15.
+
+**Formula.** `Match(u, k) = 100 * sum(p_j * s(u_j, c_kj)) / sum(p_j)`, with the points `s` above.
+
+**Why these points.** Five conditions fix the table: identical answers give 1, opposite sides give 0, left and right are symmetric, a move toward the candidate never lowers the points, and a random answer earns the same for each stance. Then only one number is free. The value 0.25 keeps the 0.75 of the old formula for the same-side step.
+
+**Before and after** (Core-15, real stance matrix, seed 20261217, `pipeline/scripts/simulate_match_kernels.py`; ranked candidates only, except the last line):
+
+| Measure | L1 (`v0.2`) | Directional (`v0.3`) |
+|---|---:|---:|
+| All-neutral user: lowest and highest candidate | 52 to 77% | 25 to 37% |
+| 1,000 uniform users: lowest and highest candidate mean | 51.3 to 64.8% | 39.0 to 40.6% |
+| 1,000 moderate users: mean lowest and highest candidate | 48.2 / 75.2% | 24.1 / 52.2% |
+| 1,000 moderate users: mean spread | 27.0 pts | 28.1 pts |
+| The same spread without the fixed head start of each candidate | 14.4 pts | 26.8 pts |
+| 1,000 moderate users: mean gap Glucksmann / Le Pen | 9.1 pts | 14.0 pts |
+| 1,000 moderate users: 55% or more with both | 90% | 0% |
+| Glucksmann / Le Pen pair in the comparator | 34% | 9% |
+| Riner in first place, 1,000 moderate users | 48.1% (no coverage rule) | 0% (not ranked) |
+
+**Cost.** A neutral answer does not separate a ±0.5 candidate from a ±1 candidate. Equal first places rise from 1.3% to 5.0% of moderate users on Core-15 (2.0% on 40 items). The distance tie-break separates them by intensity.
+
+**Rejected.**
+- *Graded points 1 / 0.75 / 0.5 / 0.25 / 0:* better for neutral answers, but the candidate means for random users still differ by 5.9 points.
+- *Three regimes with 0.5 for two neutral positions:* a user with exactly the answers of Villepin gets 92%, and 100% with Mélenchon's answers. This penalizes moderate candidates.
+- *Cosine:* undefined for an all-neutral user, not monotone, and not a sum of items.
+- *Coverage shrinkage (empirical Bayes):* the percentage no longer agrees with the item counts.
+
+**Consequences.** Percentages from `v0.2` and `v0.3` are not comparable. Share links now carry `s=3`. Links without it keep the coordinates but show no percentages. The stored `topMatch` counters contain `v0.2` first places until the owner resets them.

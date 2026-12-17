@@ -25,6 +25,14 @@ MIN_COVERAGE = 0.5
 SEED = 20261217
 N_RANDOM = 1000
 
+# Core-15 answers that fit the percentages of two real testers (v0.2 formula, error of
+# 1 point or less on each reported candidate). The fit is not unique: other answers can
+# give the same percentages. The testers did not send their answers.
+TESTER_FITS = {
+    "Tester A (fit)": [0, 0.5, 1, -0.5, 0.5, -0.5, 0.5, -1, -0.5, 1, 1, 0.5, 0, -0.5, 0.5],
+    "Tester B (fit)": [0, -0.5, -0.5, -0.5, 0, -0.5, 0.5, 1, -0.5, 0, -0.5, 0, 1, 1, 0.5],
+}
+
 
 def _table(fn) -> np.ndarray:
     return np.array([[fn(u, c) for c in LEVELS] for u in LEVELS])
@@ -43,6 +51,14 @@ def _tiered(same_side: float, one_neutral_half: float, one_neutral_full: float):
     return kernel
 
 
+def _three_regime(u: float, c: float) -> float:
+    """Second-model proposal: three linear regimes by the sign of `u * c`. `s(0, 0) = 0.5`."""
+    d = abs(u - c)
+    if u * c > 0:
+        return 1 - 0.3 * d
+    return 0.5 - 0.25 * d if u * c == 0 else 0.3 - 0.15 * d
+
+
 # Each kernel is a 5x5 table: rows = respondent answer, columns = candidate stance.
 KERNELS: dict[str, np.ndarray] = {
     "L1 (v0.2)": _table(lambda u, c: 1 - abs(u - c) / 2),
@@ -51,6 +67,7 @@ KERNELS: dict[str, np.ndarray] = {
     "Truncated L1 max(0,1-d)": _table(lambda u, c: max(0.0, 1 - abs(u - c))),
     "L1 + scalar product": _table(lambda u, c: 0.5 * (1 - abs(u - c) / 2) + 0.25 * (1 + u * c)),
     "Graded 1/.75/.5/.25/0": _table(_tiered(0.75, 0.5, 0.25)),
+    "Three-regime, s(0,0)=.5": _table(_three_regime),
     "Directional 1/.75/.25/0": _table(_tiered(0.75, 0.25, 0.25)),
 }
 
@@ -130,15 +147,27 @@ def main() -> None:
     neutral = np.zeros((1, n_items))
     arch = archetypes(ax, ay)
 
-    # Noisy supporters: a candidate's stances, and 30 % of the answers move by one step.
-    supporters, truth = [], []
-    for k in np.flatnonzero(ranked):
+    # Simulated supporters start from the stances of one candidate.
+    # Noisy: 30 % of the answers move by one step, in any direction.
+    # Hedging: 60 % move one step toward 0, then 15 % become random.
+    groups: dict[str, list[np.ndarray]] = {"noisy": [], "hedging": []}
+    truth = np.repeat(np.flatnonzero(ranked), 200)
+    for k in truth:
         base = np.nan_to_num(matrix[k])
-        for _ in range(200):
-            step = rng.choice([-0.5, 0.5], size=n_items) * (rng.random(n_items) < 0.3)
-            supporters.append(np.clip(base + step, -1, 1))
-            truth.append(k)
-    supporters, truth = np.array(supporters), np.array(truth)
+        step = rng.choice([-0.5, 0.5], size=n_items) * (rng.random(n_items) < 0.3)
+        groups["noisy"].append(np.clip(base + step, -1, 1))
+        softer = np.sign(base) * np.maximum(np.abs(base) - 0.5, 0)
+        hedged = np.where(rng.random(n_items) < 0.6, softer, base)
+        lost = rng.random(n_items) < 0.15
+        groups["hedging"].append(np.where(lost, rng.choice(LEVELS, size=n_items), hedged))
+
+    def found(kernel: np.ndarray, users: np.ndarray) -> str:
+        """Share of supporters whose own candidate is first. A tie counts as 1 / size."""
+        s = score(kernel, users, matrix)
+        s[:, ~ranked] = -1
+        first = s >= s.max(axis=1, keepdims=True) - 1e-9
+        own = first[np.arange(len(truth)), truth] / first.sum(axis=1)
+        return f"{own.mean() * 100:.1f}%"
 
     print(f"Bank: {args.bank} ({n_items} items), {len(cands)} candidates, seed {SEED}\n")
     counts = (f"{c} {n}/{n_items}" for c, n in zip(cands, coverage, strict=True))
@@ -147,13 +176,10 @@ def main() -> None:
     rows = []
     for name, kernel in KERNELS.items():
         s_neu, s_mod, s_uni = (score(kernel, u, matrix) for u in (neutral, moderate, uniform))
-        s_sup = score(kernel, supporters, matrix)
-        s_sup[:, ~ranked] = -1
-        top_sup = s_sup.max(axis=1)
-        alone = (s_sup >= top_sup[:, None] - 1e-9).sum(axis=1) == 1
-        hit = (s_sup.argmax(axis=1) == truth) & alone
         mod_ranked = s_mod[:, ranked]
         ties = (mod_ranked >= mod_ranked.max(axis=1, keepdims=True) - 1e-9).sum(axis=1) > 1
+        # The part of the spread that comes from the answers, not from a fixed head start.
+        net = mod_ranked - mod_ranked.mean(axis=0)
         rand_mean = s_uni.mean(axis=0)[ranked]
         rows.append(
             [
@@ -161,10 +187,12 @@ def main() -> None:
                 f"{s_neu[0, ranked].min():.0f}-{s_neu[0, ranked].max():.0f}",
                 f"{mod_ranked.min(axis=1).mean():.1f} / {mod_ranked.max(axis=1).mean():.1f}",
                 f"{(mod_ranked.max(axis=1) - mod_ranked.min(axis=1)).mean():.1f}",
+                f"{(net.max(axis=1) - net.min(axis=1)).mean():.1f}",
                 f"{rand_mean.min():.1f}-{rand_mean.max():.1f}",
                 f"{np.abs(s_mod[:, gl] - s_mod[:, lp]).mean():.1f}",
                 f"{(np.minimum(s_mod[:, gl], s_mod[:, lp]) >= 55).mean() * 100:.0f}%",
-                f"{hit.mean() * 100:.1f}%",
+                found(kernel, np.array(groups["noisy"])),
+                found(kernel, np.array(groups["hedging"])),
                 f"{ties.mean() * 100:.1f}%",
             ]
         )
@@ -176,10 +204,12 @@ def main() -> None:
                 "Neutral respondent, min-max",
                 "Moderate: mean lowest / highest",
                 "Moderate: spread",
+                "Moderate: spread without head start",
                 "Uniform: candidate means, min-max",
                 "Moderate: mean gap Glucksmann / Le Pen",
                 "Moderate: both >= 55 %",
                 "Noisy supporter finds own candidate",
+                "Hedging supporter finds own candidate",
                 "Moderate: tie for first",
             ],
             rows,
@@ -224,6 +254,8 @@ def main() -> None:
 
     print("\n### Archetypes: top three, Glucksmann, Le Pen\n")
     rows = []
+    if args.bank == "core":
+        arch |= {name: np.array(v, dtype=float) for name, v in TESTER_FITS.items()}
     for name, answers in arch.items():
         row = [name]
         for kernel in (old, new):

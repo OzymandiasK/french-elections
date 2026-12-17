@@ -178,6 +178,22 @@ describe("low-coverage candidates", () => {
     assert.equal(parsed?.topMatches.length, 3);
   });
 
+  it("records no first place for fully neutral or very short answer sets", () => {
+    const topOf = (answers: LikertResponseMap) =>
+      buildCoreCompletionPayload({
+        answeredItems: core,
+        allQuizItems: corpus.quizItems,
+        activeCandidateIds: activeIds,
+        responses: answers,
+        priorities: {},
+      })?.topMatchCandidateId;
+    const fill = (n: number, v: 0 | 1) =>
+      Object.fromEntries(core.slice(0, n).map((i) => [i.id, v])) as LikertResponseMap;
+    assert.equal(topOf(fill(15, 0)), null);
+    assert.equal(topOf(fill(7, 1)), null);
+    assert.notEqual(topOf(fill(8, 1)), null);
+  });
+
   it("returns no first candidate when nobody has a rank", () => {
     assert.equal(
       topRankedCandidateId(rankCandidateMatches({}, activeIds, corpus.quizItems)),

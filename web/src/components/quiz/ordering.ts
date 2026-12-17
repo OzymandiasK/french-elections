@@ -72,6 +72,8 @@ export interface BuildDeepenDeltaPayloadParams {
 }
 
 export const DEFAULT_DEEPEN_TIE_THRESHOLD = 0.03;
+/** Minimum answers before a first place enters the anonymous statistics (half of Core-15). */
+export const MIN_TOP_MATCH_ANSWERS = 8;
 export const MAX_CORE_COMPLETION_DELTAS = 40;
 export const MAX_DEEPEN_DELTA_ITEMS = 25;
 
@@ -451,6 +453,26 @@ function toBucketKey(value: LikertValue | null | undefined): LikertBucketKey {
   return "skip";
 }
 
+/**
+ * Return `true` if the answers can support a first place in the site statistics (D48).
+ * Very short or fully neutral answer sets give ties and near-ties. The tie-break would then
+ * add the same candidate to the statistics each time.
+ */
+export function canRecordTopMatch(
+  itemIds: readonly string[],
+  responses: LikertResponseMap,
+): boolean {
+  let answered = 0;
+  let directional = false;
+  for (const id of itemIds) {
+    const value = responses[id];
+    if (value === null || value === undefined) continue;
+    answered += 1;
+    if (value !== 0) directional = true;
+  }
+  return directional && answered >= MIN_TOP_MATCH_ANSWERS;
+}
+
 function computeStatsSnapshot(
   allQuizItems: readonly Pick<
     HydratedQuizItem,
@@ -468,7 +490,13 @@ function computeStatsSnapshot(
     priorities,
   );
   const { binX, binY } = binCoordinatesToGrid(coords.x, coords.y);
-  return { binX, binY, topMatchCandidateId: topRankedCandidateId(matches) };
+  const topMatchCandidateId = canRecordTopMatch(
+    allQuizItems.map((item) => item.id),
+    responses,
+  )
+    ? topRankedCandidateId(matches)
+    : null;
+  return { binX, binY, topMatchCandidateId };
 }
 
 /**

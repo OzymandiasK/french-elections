@@ -109,12 +109,38 @@ Given user responses $u_j \in \{-1, -0.5, 0, +0.5, +1\}$ (excluding skipped item
 
 $$X = \frac{\sum_{j} p_j \cdot a_{j,X} \cdot u_j}{\sum_{j} p_j \cdot |a_{j,X}|}, \qquad Y = \frac{\sum_{j} p_j \cdot a_{j,Y} \cdot u_j}{\sum_{j} p_j \cdot |a_{j,Y}|}$$
 
-### 5.3 Hybrid Candidate Alignment Score
-To avoid opposing stances cancelling out along a 1D axis average, ranked candidate alignment uses **weighted multi-dimensional L1 agreement** over all items $J_k$ answered by both the user and candidate $k$:
+### 5.3 Directional Candidate Match Score (`D48`, replaces the `v0.2` L1 formula)
+The match score is the weighted average of agreement points over all items $J_k$ that the user answered and for which candidate $k$ has a documented stance:
 
-$$\text{Match}(u, k) = 100 \times \left(1 - \frac{\sum_{j \in J_k} p_j \cdot |u_j - c_{k,j}|}{2 \sum_{j \in J_k} p_j}\right)$$
+$$\text{Match}(u, k) = 100 \times \frac{\sum_{j \in J_k} p_j \cdot s(u_j, c_{k,j})}{\sum_{j \in J_k} p_j}$$
 
-Users see their live $(X, Y)$ placement on the 2D compass alongside their ranked $\text{Match}(u, k)$ list and an item-by-item agreement breakdown.
+$p_j$ is the priority weight (`1` or `2`). The points $s$ depend on the direction and the intensity of the two positions:
+
+| Answer \ stance | -1 | -0.5 | 0 | +0.5 | +1 |
+|---|---:|---:|---:|---:|---:|
+| **-1** | 1 | 0.75 | 0.25 | 0 | 0 |
+| **-0.5** | 0.75 | 1 | 0.25 | 0 | 0 |
+| **0** | 0.25 | 0.25 | 1 | 0.25 | 0.25 |
+| **+0.5** | 0 | 0 | 0.25 | 1 | 0.75 |
+| **+1** | 0 | 0 | 0.25 | 0.75 | 1 |
+
+- **Same classes as the item breakdown:** `agree` = 1 or 0.75, `partial` = 0.25, `disagree` = 0. The user can compute the percentage again from the counts.
+- **No left/right bias:** $s(u, c) = s(-u, -c)$. Also $s(u, c) = s(c, u)$, so the same score is valid for candidate pairs in the comparator.
+- **No moderation bonus:** a uniform random answer gets 0.4 points on average for each possible stance (0, ±0.5, ±1).
+- **Monotone:** a move toward the stance of the candidate never lowers the score.
+- **Opposing views never cancel out:** the points are added per item.
+
+**Ranking rule.** A candidate gets a rank only if both conditions are true:
+1. The candidate has a documented stance on at least 50% of the items that the user answered.
+2. The candidate has a documented stance on at least 50% of the item bank.
+
+Other candidates stay visible in a separate section, with their percentage and their number of compared items. They never appear as first match, on the share card, in the share link or in the top-match statistics.
+
+**Equal percentages** are separated by the lower mean distance $\sum p_j |u_j - c_{k,j}| / \sum p_j$, then by the number of compared items, then by the candidate id.
+
+**Statistics.** A first place enters the anonymous statistics only if the user gave at least 8 answers and at least one of them is not neutral.
+
+The 2D coordinates of §5.2 do not use this score. Users see their live $(X, Y)$ placement next to the ranked list and an item-by-item breakdown. Full comparison: [`v0.3.0-match-score.md`](v0.3.0-match-score.md).
 
 ### 5.4 Privacy-Preserving Anonymous Quiz Analytics (`D30`, CNIL / GDPR Art. 9)
 Because political opinions constitute sensitive personal data under **GDPR Art. 9 / CNIL**, anonymous respondent statistics are engineered for strict privacy by design (`web/src/lib/quiz-stats-store.ts`, `web/src/lib/quiz-protection.ts`, `/api/quiz/stats`):

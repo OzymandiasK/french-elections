@@ -33,7 +33,7 @@ An open-methodology, bilingual (FR/EN) scientific fact-checking platform and pol
 
 4. **Adaptive Political Inclination Quiz & Anonymous Stats**
    - **Unified Anti-Bias Flow (`15 + 25`):** Client-side domain-interleaved randomized **15 Core Questions** (reverse-coded, candidate-blind, 5-point Likert + No Opinion + `2×` priority toggle) leading to a strictly candidate-blind **Pre-Results Checkpoint**, followed by an optional stop-anytime **"Deepen Precision"** stream (`16..40`) in the exact same full-focus question UI with a single atomic `/api/quiz/stats` submission (zero double-counting).
-   - **Hybrid Transparent Matching:** Multi-dimensional weighted L1 issue agreement paired with live 2D compass placement, anonymous respondent density contours, per-question respondent histograms, opt-in post-quiz scientific context, and a privacy-safe downloadable Share Card.
+   - **Hybrid Transparent Matching:** Directional issue agreement with a coverage rule (`D48`) paired with live 2D compass placement, anonymous respondent density contours, per-question respondent histograms, opt-in post-quiz scientific context, and a privacy-safe downloadable Share Card.
    - **Strict CNIL/GDPR Privacy:** Zero logins, zero cookies, zero IP storage, zero PII.
 
 5. **Methodology & Open Data Hub**
