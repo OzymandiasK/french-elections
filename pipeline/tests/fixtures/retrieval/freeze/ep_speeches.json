@@ -1,0 +1,106 @@
+{
+ "data": [
+  {
+   "id": "eli/dl/event/MTG-PL-2024-12-17-OTH-2017008754489",
+   "type": "Activity",
+   "activity_date": "2024-12-17",
+   "activity_end_date": "2024-12-17T10:29:10+01:00",
+   "activity_id": "MTG-PL-2024-12-17-OTH-2017008754489",
+   "activity_label": {
+    "fr": "La chute du régime syrien, ses conséquences géopolitiques et la situation humanitaire dans la région (débat)"
+   },
+   "activity_start_date": "2024-12-17T10:27:15+01:00",
+   "had_activity_type": "def/ep-activities/PLENARY_DEBATE_SPEECH",
+   "had_participation": {
+    "id": "eli/dl/participation/MTG-PL-2024-12-17-OTH-2017008754489_197694",
+    "type": "Participation",
+    "had_participant_person": [
+     "person/197694"
+    ],
+    "participation_role": "def/ep-roles/SPEAKER"
+   },
+   "recorded_in_a_realization_of": [
+    {
+     "id": "eli/dl/doc/CRE-10-2024-12-17-OTH-2017008754489",
+     "type": "WorkSubdivision",
+     "is_part_of": "eli/dl/doc/CRE-10-2024-12-17-ITM-002",
+     "number": "2-0058-0000",
+     "type_subdivision": "http://publications.europa.eu/resource/authority/subdivision/OTH",
+     "identifier": "CRE-10-2024-12-17-OTH-2017008754489",
+     "notation_speechId": "2017008754489",
+     "numbering": 55,
+     "originalLanguage": [
+      "http://publications.europa.eu/resource/authority/language/FRA"
+     ],
+     "api:xmlFragment": {
+      "fr": "<oralStatements><speech endTime=\"2024-12-17T10:29:10\" startTime=\"2024-12-17T10:27:15\"><from xml:lang=\"fr\" xml:space=\"preserve\"><person refersTo=\"epdata:person/197694\">Raphaël Glucksmann</person> (<organization refersTo=\"epdata:org/7038\">S&amp;D</organization>).</from><blockContainer><p xml:space=\"preserve\">Monsieur le Président, Madame la Haute Représentante, chers collègues, à Alep, Hama, Homs ou Damas, les Syriens célèbrent la fin d’une longue nuit de sang et de larmes, une nuit de cendres et de mort. Alors oui, l’avenir est incertain, et je partage certaines des inquiétudes qui se sont exprimées ici. Mais soyons honnêtes, chers collègues, qui écoutait les Syriens lorsqu’ils crevaient sous les bombes de Poutine ou dans les geôles d’Assad? Nous étions à peine quelques centaines, voire quelques dizaines, même, dans des manifestations de plus en plus clairsemées, à essayer de les soutenir.</p><p xml:space=\"preserve\">Dans nos chancelleries, les tenants de la normalisation avec le régime gagnaient du terrain. Dans notre débat public, l’extrême droite niait méthodiquement la parole des victimes et se prenait en selfie avec leurs bourreaux. Elle était rejointe dans l’abjection par une certaine gauche, relayant servilement la propagande du tyran par antiaméricanisme forcené. Tout fut fait pour invisibiliser les révolutionnaires syriens.</p><p xml:space=\"preserve\">Alors moi, j’aimerais ici faire entendre leur voix à travers les mots que vous adresse Firas Kontar, inlassable militant de la révolution syrienne: «Depuis 2011, devant l’immensité des crimes commis par Assad, Poutine et les milices iraniennes, nous avons été abandonnés. Les démocraties, malgré leurs discours, n’ont offert qu’un soutien symbolique face à une barbarie sans limite. Aujourd’hui, après la chute du régime, ne nous laissez pas seuls. Le pays est dévasté. Nos orphelins se comptent par centaines de milliers, et nous ne cessons de découvrir des fosses communes. Nous allons passer nos prochaines années à exhumer les corps des 100 000 Syriens disparus dans les geôles d’Assad. Vous ne pouvez pas, une fois de plus, nous abandonner face aux défis qui nous attendent. Les Syriens ont besoin d’un soutien massif pour reconstruire leur pays et panser les plaies immenses laissées parmi nous. Soyez là cette fois!»</p></blockContainer></speech></oralStatements>"
+     }
+    }
+   ],
+   "inverse_consists_of": [
+    "eli/dl/event/MTG-PL-2024-12-17-PVCRE-ITM-2"
+   ]
+  },
+  {
+   "id": "eli/dl/event/MTG-PL-2025-12-17-OTH-2017052281824",
+   "type": "Activity",
+   "activity_date": "2025-12-17",
+   "activity_end_date": "2025-12-17T11:05:31.599+01:00",
+   "activity_id": "MTG-PL-2025-12-17-OTH-2017052281824",
+   "activity_label": {
+    "fr": "Préparation de la réunion du Conseil européen des 18 et 19 décembre 2025, en particulier sur la nécessité de soutenir l'Ukraine, les relations transatlantiques et l'autonomie stratégique de l'Union (débat)"
+   },
+   "activity_start_date": "2025-12-17T11:04:24.979+01:00",
+   "had_activity_type": "def/ep-activities/PLENARY_DEBATE_SPEECH",
+   "had_participation": {
+    "id": "eli/dl/participation/MTG-PL-2025-12-17-OTH-2017052281824_197694",
+    "type": "Participation",
+    "had_participant_person": [
+     "person/197694"
+    ],
+    "participation_role": "def/ep-roles/SPEAKER"
+   },
+   "recorded_in_a_realization_of": [
+    {
+     "id": "eli/dl/doc/CRE-10-2025-12-17-OTH-2017052281824",
+     "type": "WorkSubdivision",
+     "is_part_of": "eli/dl/doc/CRE-10-2025-12-17-ITM-003",
+     "number": "3-0084-0000",
+     "type_subdivision": "http://publications.europa.eu/resource/authority/subdivision/OTH",
+     "identifier": "CRE-10-2025-12-17-OTH-2017052281824",
+     "notation_speechId": "2017052281824",
+     "numbering": 80,
+     "originalLanguage": [
+      "http://publications.europa.eu/resource/authority/language/FRA"
+     ],
+     "api:xmlFragment": {
+      "fr": "<oralStatements><speech endTime=\"2025-12-17T11:05:31.599\" startTime=\"2025-12-17T11:04:24.979\" xml:lang=\"fr\"><from xml:lang=\"fr\" xml:space=\"preserve\"><person refersTo=\"epdata:person/197694\">Raphaël Glucksmann</person> (<organization refersTo=\"epdata:org/7038\">S&amp;D</organization>).</from><blockContainer><p xml:space=\"preserve\">Monsieur le Président, chers collègues, il est minuit moins une pour l’Europe.</p><p xml:space=\"preserve\">Face à la guerre russe, face à la trahison américaine, face à l’offensive chinoise contre nos productions, le moment est venu d’affirmer la souveraineté européenne; le moment est venu de bâtir notre souveraineté militaire, notre souveraineté énergétique, notre souveraineté industrielle; le moment est venu d’imposer la préférence européenne dans toutes nos politiques publiques et d’assumer une véritable déclaration d’indépendance européenne!</p><p xml:space=\"preserve\">Dans ce moment de bascule, nous devons confronter les voix de la capitulation qui résonnent au cœur de cette enceinte. Oui, vous, à l’extrême droite, vous êtes des patriotes de pacotille, qui, depuis le début de ce débat, prônez la soumission à Trump et à Poutine. Vous êtes les marionnettes de puissances étrangères, mais vous ne passerez pas, et nous allons construire ensemble cette Europe que vos maîtres détestent tant!</p></blockContainer></speech></oralStatements>"
+     }
+    }
+   ],
+   "inverse_consists_of": [
+    "eli/dl/event/MTG-PL-2025-12-17-PVCRE-ITM-3"
+   ]
+  }
+ ],
+ "@context": [
+  {
+   "data": "@graph",
+   "@base": "https://data.europarl.europa.eu/"
+  },
+  "https://data.europarl.europa.eu/api/v2/context.jsonld"
+ ],
+ "searchResults": {
+  "hits": [
+   {
+    "id": "eli/dl/event/MTG-PL-2025-12-17-OTH-2017052281824"
+   },
+   {
+    "id": "eli/dl/event/MTG-PL-2026-10-07-OTH-2017098136362"
+   }
+  ]
+ },
+ "meta": {
+  "total": 2
+ }
+}

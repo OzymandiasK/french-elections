@@ -18,6 +18,8 @@ dependencies = [
     "yt-dlp>=2025.1",
     "typer>=0.15",
     "rich>=13.9",
+    "trafilatura>=2.4.0",
+    "pypdf>=7.4.1",
 ]
 
 [project.scripts]
