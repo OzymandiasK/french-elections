@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "alpha",
+      "party_hosts": [
+        "mouvement-horizon.fr"
+      ],
+      "roles": [
+        {
+          "end": "2025-12-31",
+          "role": "party_president",
+          "source": "fixture",
+          "start": "2024-01-01"
+        },
+        {
+          "end": null,
+          "role": "none",
+          "source": "fixture",
+          "start": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "candidate_id": "beta",
+      "party_hosts": [
+        "parti-du-nord.fr"
+      ],
+      "roles": [
+        {
+          "end": null,
+          "role": "official_2027_candidate",
+          "source": "fixture",
+          "start": "2025-03-01"
+        }
+      ]
+    },
+    {
+      "candidate_id": "gamma",
+      "party_hosts": [],
+      "roles": []
+    }
+  ],
+  "checked_on": "2026-12-17"
+}

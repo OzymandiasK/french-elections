@@ -1,0 +1,74 @@
+{
+  "candidates": {
+    "alpha": {
+      "allies": [
+        "Claire Martel"
+      ],
+      "books": [
+        "Le Temps des choix"
+      ],
+      "candidate": [
+        "Jean Dupuis",
+        "Dupuis",
+        "JD"
+      ],
+      "cities": [
+        "Lormont"
+      ],
+      "offices": [
+        "maire de Lormont"
+      ],
+      "party": [
+        "Mouvement Horizon",
+        "Horizon civique"
+      ],
+      "slogans": [
+        "Ensemble pour demain"
+      ]
+    },
+    "beta": {
+      "allies": [
+        "Paul Verdier"
+      ],
+      "books": [
+        "La Voie claire"
+      ],
+      "candidate": [
+        "Marie Lenoir",
+        "Lenoir",
+        "Élodie Marchand"
+      ],
+      "cities": [
+        "Valmont"
+      ],
+      "offices": [
+        "présidente de la région Nord-Ouest"
+      ],
+      "party": [
+        "Parti du Nord",
+        "PDN"
+      ],
+      "slogans": [
+        "Un pays qui avance"
+      ]
+    },
+    "gamma": {
+      "allies": [],
+      "books": [],
+      "candidate": [
+        "Louis Bastide",
+        "Bastide"
+      ],
+      "cities": [
+        "Port-Saint-Remy"
+      ],
+      "offices": [],
+      "party": [
+        "Union des Rives"
+      ],
+      "slogans": [
+        "La France des rives"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "checked_on": "2026-12-17",
+  "items": [
+    {
+      "in_force_since": "2018-01-01",
+      "item_id": "t-01",
+      "law_fr": "Il n'existe pas d'impôt annuel sur la fortune financière. L'IFI frappe le patrimoine immobilier.",
+      "note": "fixture",
+      "sources": []
+    },
+    {
+      "in_force_since": "2019-01-01",
+      "item_id": "t-02",
+      "law_fr": "Des allègements de cotisations existent jusqu'à 1,6 SMIC.",
+      "note": "fixture",
+      "sources": []
+    },
+    {
+      "in_force_since": "1996-01-01",
+      "item_id": "t-03",
+      "law_fr": "L'ONDAM fixe chaque année le budget de la santé.",
+      "note": "fixture",
+      "sources": []
+    }
+  ]
+}
