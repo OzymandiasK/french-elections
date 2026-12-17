@@ -1,0 +1,357 @@
+{
+ "protocol": "retrieval-v1",
+ "status": "draft for owner review",
+ "checked_on": "2026-12-17",
+ "note": "The editorial line of an outlet is a label of this project. The owner can change it before the freeze.",
+ "window": {
+  "from": "2024-07-08",
+  "to": "T0 = date and hour of the freeze"
+ },
+ "seed": "fe-retrieval-v1 + T0 as YYYY-MM-DD",
+ "candidates": [
+  {
+   "id": "attal",
+   "name": "Gabriel Attal",
+   "title_key": "attal",
+   "slug_key": "attal",
+   "official_hosts": [
+    "attalpresident.fr",
+    "parti-renaissance.fr"
+   ]
+  },
+  {
+   "id": "dupont-aignan",
+   "name": "Nicolas Dupont-Aignan",
+   "title_key": "dupont-aignan",
+   "slug_key": "dupont-aignan",
+   "official_hosts": [
+    "debout-la-france.fr",
+    "dupontaignan.fr"
+   ]
+  },
+  {
+   "id": "glucksmann",
+   "name": "Raphaël Glucksmann",
+   "title_key": "glucksmann",
+   "slug_key": "glucksmann",
+   "official_hosts": [
+    "glucks2027.fr",
+    "place-publique.eu"
+   ]
+  },
+  {
+   "id": "lepen",
+   "name": "Marine Le Pen",
+   "title_key": "le pen",
+   "slug_key": "le-pen",
+   "official_hosts": [
+    "marinelepen.com",
+    "mlafrance.fr"
+   ]
+  },
+  {
+   "id": "lisnard",
+   "name": "David Lisnard",
+   "title_key": "lisnard",
+   "slug_key": "lisnard",
+   "official_hosts": [
+    "unenouvelleenergie.fr"
+   ]
+  },
+  {
+   "id": "melenchon",
+   "name": "Jean-Luc Mélenchon",
+   "title_key": "melenchon",
+   "slug_key": "melenchon",
+   "official_hosts": [
+    "melenchon2027.fr"
+   ]
+  },
+  {
+   "id": "philippe",
+   "name": "Édouard Philippe",
+   "title_key": "edouard philippe",
+   "slug_key": "edouard-philippe",
+   "official_hosts": [
+    "edouardphilippe.fr",
+    "horizonsleparti.fr"
+   ]
+  },
+  {
+   "id": "retailleau",
+   "name": "Bruno Retailleau",
+   "title_key": "retailleau",
+   "slug_key": "retailleau",
+   "official_hosts": [
+    "avecretailleau.fr",
+    "republicains.fr"
+   ]
+  },
+  {
+   "id": "riner",
+   "name": "Teddy Riner",
+   "title_key": "riner",
+   "slug_key": "riner",
+   "official_hosts": [
+    "riner2027.fr"
+   ]
+  },
+  {
+   "id": "roussel",
+   "name": "Fabien Roussel",
+   "title_key": "roussel",
+   "slug_key": "roussel",
+   "official_hosts": [
+    "fabienroussel2027.fr",
+    "pcf.fr"
+   ]
+  },
+  {
+   "id": "villepin",
+   "name": "Dominique de Villepin",
+   "title_key": "villepin",
+   "slug_key": "villepin",
+   "official_hosts": [
+    "lafrancehumaniste.fr"
+   ]
+  },
+  {
+   "id": "zemmour",
+   "name": "Éric Zemmour",
+   "title_key": "zemmour",
+   "slug_key": "zemmour",
+   "official_hosts": [
+    "ericzemmour.fr",
+    "parti-reconquete.fr"
+   ]
+  }
+ ],
+ "streams": {
+  "O": {
+   "name": "official sites",
+   "page_cap_per_candidate": 300,
+   "cap_rule": "Equal part for each official host. Free places go to the other host of the same candidate."
+  },
+  "V": {
+   "name": "video interviews",
+   "min_seconds": 600,
+   "cap_per_candidate_and_group": 8,
+   "newest": 4,
+   "by_seeded_hash": 4,
+   "playlist_end": 120,
+   "groups": [
+    {
+     "group": "public",
+     "channels": [
+      {
+       "handle": "franceinfo",
+       "reason": "News channel of the public broadcasters. Long political interviews."
+      },
+      {
+       "handle": "publicsenat",
+       "reason": "Parliamentary channel. Equal access for all groups."
+      },
+      {
+       "handle": "lcpassembleenationale",
+       "reason": "Parliamentary channel. Equal access for all groups."
+      },
+      {
+       "handle": "TV5MONDEInfo",
+       "reason": "Public international channel. Interviews for a general audience."
+      }
+     ]
+    },
+    {
+     "group": "private_general",
+     "channels": [
+      {
+       "handle": "BFMTV",
+       "reason": "Large private news channel. Daily political interviews."
+      },
+      {
+       "handle": "LCI",
+       "reason": "Private news channel. Long interviews and debates."
+      },
+      {
+       "handle": "TF1INFO",
+       "reason": "News brand of the largest private channel."
+      },
+      {
+       "handle": "RMC",
+       "reason": "Private radio with a daily political interview."
+      },
+      {
+       "handle": "leparisien",
+       "reason": "Popular daily. Readers question the candidates."
+      }
+     ]
+    },
+    {
+     "group": "left_line",
+     "channels": [
+      {
+       "handle": "mediapart",
+       "reason": "Investigative newspaper, left editorial line."
+      },
+      {
+       "handle": "blastinfo",
+       "reason": "Web channel, left editorial line."
+      },
+      {
+       "handle": "backseat_fr",
+       "reason": "Political talk show for young adults, mostly left audience."
+      },
+      {
+       "handle": "liberation",
+       "reason": "Daily, left editorial line. Its web pages refuse our tools."
+      }
+     ]
+    },
+    {
+     "group": "right_line",
+     "channels": [
+      {
+       "handle": "LeFigaro",
+       "reason": "Daily, right editorial line. Its web pages refuse our tools."
+      },
+      {
+       "handle": "Europe1",
+       "reason": "Radio, right editorial line."
+      },
+      {
+       "handle": "CNEWSofficiel",
+       "reason": "News channel, right editorial line."
+      },
+      {
+       "handle": "SudRadioOfficiel",
+       "reason": "Radio with a right and sovereignist audience."
+      }
+     ]
+    },
+    {
+     "group": "other",
+     "channels": [
+      {
+       "handle": "hugodecryptegrandsformats",
+       "reason": "Very large young audience. Long interviews with most candidates."
+      },
+      {
+       "handle": "thinkerview",
+       "reason": "Long interviews without editing."
+      },
+      {
+       "handle": "lemondefr",
+       "reason": "Reference daily. Its web pages refuse our tools."
+      },
+      {
+       "handle": "LaCroix",
+       "reason": "Catholic daily, centre."
+      }
+     ]
+    }
+   ]
+  },
+  "P": {
+   "name": "parliamentary record",
+   "sources": [
+    "assemblee-nationale.fr",
+    "senat.fr",
+    "europarl.europa.eu"
+   ],
+   "document_cap_per_candidate": 40
+  },
+  "W": {
+   "name": "open press pages",
+   "cap_per_candidate_and_group": 10,
+   "newest": 5,
+   "by_seeded_hash": 5,
+   "hosts": [
+    {
+     "host": "publicsenat.fr",
+     "group": "public",
+     "sitemap": "https://www.publicsenat.fr/sitemap_index.xml",
+     "reason": "Parliamentary news. Reports of all candidates."
+    },
+    {
+     "host": "bfmtv.com",
+     "group": "private_general",
+     "sitemap": "https://www.bfmtv.com/sitemap_index_arbo_contenu.xml",
+     "reason": "Largest supply of candidate pages."
+    },
+    {
+     "host": "rmc.bfmtv.com",
+     "group": "private_general",
+     "sitemap": "https://rmc.bfmtv.com/sitemap_index_arbo_contenu.xml",
+     "reason": "Reports of the daily radio interview."
+    },
+    {
+     "host": "huffingtonpost.fr",
+     "group": "left_line",
+     "sitemap": "https://www.huffingtonpost.fr/sitemaps/index.xml",
+     "reason": "General news site, centre-left line. Open pages."
+    },
+    {
+     "host": "mediapart.fr",
+     "group": "left_line",
+     "sitemap": "https://www.mediapart.fr/sitemap_index.xml",
+     "reason": "Left line. Only the open part of a page is used."
+    },
+    {
+     "host": "valeursactuelles.com",
+     "group": "right_line",
+     "sitemap": "https://www.valeursactuelles.com/sitemap_index.xml",
+     "reason": "Right line. Only the open part of a page is used."
+    }
+   ]
+  }
+ },
+ "live_query_hosts": {
+  "L2": [
+   "publicsenat.fr",
+   "lcp.fr"
+  ],
+  "reason": "Parliamentary channels without an editorial side. The search tool accepts both, and their pages open."
+ },
+ "excluded_outlets": [
+  {
+   "outlets": "lemonde.fr, franceinfo.fr, lefigaro.fr, humanite.fr, lesechos.fr, lexpress.fr, lopinion.fr, tf1info.fr, 20minutes.fr, ouest-france.fr",
+   "channel": "web pages",
+   "measured_reason": "robots.txt refuses our agent"
+  },
+  {
+   "outlets": "liberation.fr, lejdd.fr, europe1.fr, leparisien.fr, la-croix.com, cnews.fr, marianne.net, nouvelobs.com",
+   "channel": "web pages",
+   "measured_reason": "the site answers 402, 403 or 405 (bot wall)"
+  },
+  {
+   "outlets": "rtl.fr, radiofrance.fr, basta.media",
+   "channel": "web pages",
+   "measured_reason": "the sitemap gives no date or almost no candidate page"
+  },
+  {
+   "outlets": "lcp.fr",
+   "channel": "web pages",
+   "measured_reason": "not in stream W: no sitemap, and robots.txt refuses /search/. Single pages are open, so live query L2 uses them. The YouTube channel is in the frame."
+  },
+  {
+   "outlets": "@RTL, @lejdd, @ouestfrance, @radiofrance, @francetv",
+   "channel": "YouTube",
+   "measured_reason": "the channel search returns no interview of 600 s or more for all 12 candidates"
+  },
+  {
+   "outlets": "@FranceInter",
+   "channel": "YouTube",
+   "measured_reason": "the videos have no captions"
+  },
+  {
+   "outlets": "@RTLFrance, @SudRadio, @lemediatv, @ValeursActuelles, @20Minutes",
+   "channel": "YouTube",
+   "measured_reason": "the channel address does not exist"
+  },
+  {
+   "outlets": "Google News, GDELT",
+   "channel": "search",
+   "measured_reason": "robots.txt refuses the search, or the service answers 429"
+  }
+ ]
+}

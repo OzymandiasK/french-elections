@@ -1,0 +1,193 @@
+# Plan: retrieval protocol v1 (staffing and packages)
+
+**Status:** stage 1 is complete and waits for the owner. Stage 2 has not started.
+**Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol` (local, from `main` at `3188c49`).
+**Run folder:** `~/.cache/tandem/french-elections-2026-12-17-1609`
+**Protocol:** [`docs/retrieval-protocol-v1.md`](../retrieval-protocol-v1.md)
+
+## 1. Goal
+
+Find and select evidence for the 40 quiz positions of all 12 active candidates, with one procedure. Stage 1 makes the protocol. Stage 2 runs it, only after a yes of the owner.
+
+## 2. What the tests on 2026-12-17 showed
+
+All tests wrote only to the run folder. They are test samples and not results.
+
+| Question | Result | Effect on the plan |
+|---|---|---|
+| Can workers open sources? | Claude workers: web search with an exact domain filter, but no raw page. Antigravity workers: search summaries only, no page, no video. All have `curl` and `yt-dlp`. | Scripts retrieve. No retriever swarm. |
+| Can we search the press? | 18 large press sites refuse our tools. The search tool accepts more sites of the right than of the left. | Stream W uses public sitemaps of 6 open hosts |
+| How many videos exist? | From 70 (Riner) to 466 (Le Pen) videos of 600 s or more, on 21 channels, any date | 8 videos for each group and candidate |
+| How many passages? | 59, 266 and 1,555 for 3 candidates on a part of the sources. With the limit of 24 for each cell: 59, 264 and 653. | About 8,000 passages to screen |
+| Do fixed patterns find enough? | No. First version: 61% of 194 stored quotes. After one repair: 67% of the extracts of a complete reading of 33 documents. | A second channel reads all documents |
+| How much is useful? | 3 of 52 screened passages qualify | Better cleaning, and a second screening of the empty cells |
+| Do two coders agree? | See section 5 | Two families, clause codes, a script for the value |
+
+## 3. Comparison of the splits
+
+| Split | Bias | Duplicates | Context of one worker | Cost | Decision |
+|---|---|---|---|---|---|
+| By candidate (12 workers) | High. One worker knows one person, sees 40 answers in a row and builds a picture of a family. Strict and generous workers look like differences between candidates. | Low | About 670 passages, 280,000 tokens | 1.0 | Rejected |
+| By political family (4 workers, used in `v0.2.0`) | Highest. 53 of the 62 missing quotes in `deepen_pool` came from one of the 4 workers. | Low | 700,000 tokens, not possible in one context | 1.0 | Rejected |
+| By type of source (4 workers) | Medium. One worker sees only party texts, and another only interviews. | High. The same sentence is in a video and in a press page. | Very unequal | 1.2 | Rejected for agents. Used for the scripts, where it has no cost. |
+| **By policy domain, in mixed batches** | Low. One worker uses one measure for all 12 candidates. A strict worker is strict for all. | Low after the script | 160 passages, about 70,000 tokens | 1.0 | **Chosen** for screening and live queries. The complete reading uses mixed batches of documents. |
+| By item (40 workers) | Lowest | High. One passage is often relevant for 2 or 3 items. | Small | 1.3 | Rejected: more cost, and no better test result |
+
+**Why 0 retriever agents.** Carbon first proposed 8 live retrievers. A third person cannot repeat the choices of an agent, and the tools give unequal access. A script gives the same result each time. Agents search only in the weak cells, with 3 fixed queries. Agents read the frozen documents, and they do not choose them.
+
+## 4. Staffing
+
+**Limits.** At most 6 Claude subagents and 2 Antigravity runs at the same time. The routing says "prefer CLAUDE". So Claude does all the work that does not need a second model family.
+
+**PM.** There is one orchestrator, and no PM layer below. The batches are equal and independent, and scripts check them. A PM between them costs tokens, adds a summary that can change a result, and sees the names. An Antigravity lead has the same problem: it can change the codes of its workers. So the Gemini coders run as single agents without a lead.
+
+### 4.1 Stage 1 (done)
+
+| Package | Role | Agents | Model, effort | Type | Sees | Must not see | Output | Check |
+|---|---|---:|---|---|---|---|---|---|
+| S1-A | Orchestrator | 1 | Fable 5.2, high | Main session | All docs, seeds, code | Vault files | Protocol, codebook, plan | Review |
+| S1-B | Second planner | 1 | Gemini 4 Carbon, high | `carbon.sh` | Tracked copy without contact data | Ignored files | Answers of the rounds | Facts checked in the code |
+| S1-C | Document reader | 1 | Sonnet, high | Claude subagent | Docs | Vault files | Summary | Spot check |
+| S1-D | Tool testers | 3 | Sonnet 5.5 medium, Hydrogen high, Neon medium | Antigravity single | Tool test | Corpus | Reports | Compared with `curl` |
+| S1-E | Test screener and test reader | 2 | Sonnet, high | Claude subagent | 52 passages; 33 documents | Old values, patterns | `screen_out.jsonl`, `FOUND.jsonl` | Extracts are exact |
+| S1-H | Blind cutter of the items | 1 | Opus, high | Claude subagent | The 40 statements | All other files | `CUT.json` | Compared with the first cut |
+| S1-F | Test coders | 4 | Opus, Sonnet (Claude); Neon xhigh, Hydrogen high (Gemini) | 2 subagents, 2 singles | 30 masked quotes | Key, old values | `RESULT.json` | Agreement script |
+| S1-G | Reviewer | 1 | Opus, high | Claude subagent | Task, protocol, plan | Opinion of the orchestrator | List of loopholes | Each one tested |
+
+### 4.2 Stage 2, part A: positions (after the first yes)
+
+| Package | Role | Agent runs | Parallel | Model, effort | Type | Sees | Must not see | Output | Check | Claude quota |
+|---|---|---:|---:|---|---|---|---|---|---|---:|
+| P0a | Tool builder: freeze and cleaning | 1 | 2 | Sonnet, high | Subagent | Protocol, frame, `ingestion/` | Claims, vaults | Scripts, tests | `pytest`, `ruff` | 0.1% |
+| P0b | Tool builder: find, select, mask, gates, log, value | 1 | 2 | Sonnet, high | Subagent | Protocol, codebook, schemas | Claims, vaults | Scripts, tests | `pytest`, `ruff` | 0.1% |
+| P0c | Fact tables: law in force for each item, party leaders with dates, identity words for the mask | 1 | 2 | Opus, high | Subagent | Codebook, web | Seed values | 3 tables with sources | P0d | 0.1% |
+| P0d | Checker of P0c and reviewer of the scripts | 2 | 2 | Opus, high (scripts); Sonnet, high (tables) | Subagent | P0a, P0b, P0c | Seed values | Findings | Tested | 0.1% |
+| P1 | Freeze | 0 | – | Scripts | – | Frame | – | `documents.jsonl` | Hash, counts | 0 |
+| P2 | Guest checker | 2 | 2 | Sonnet, high | Subagent | Titles, first captions, banners | Seeds, quiz items | Guest list | 5% repeated | 0.1% |
+| P3 | Complete reader | 62 | 6 | Sonnet, high | Subagent | 60,000 words of masked documents, 40 statements | Names, patterns, seeds | Extracts | Exact copy by script | 0.9% |
+| P3t | Recall reader | 2 | 2 | Opus, high | Subagent | 30 masked documents | Results of P3, patterns | Extracts | Recall ≥ 0.90 | 0.1% |
+| P4s | Speaker checker | 8 (+1 second checker) | 4 | Sonnet, high | Subagent | 400 passages of V and W with names | Quiz items, seeds | `speakers.jsonl` | 5% repeated | 0.1% |
+| P4a | Screener | 50 | 6 | Sonnet, high | Subagent | 160 masked passages of one domain | Names, seeds, other batches | `screening.jsonl` | Exact copy by script | 0.8% |
+| P4b | Second screener | 15 | 6 | Sonnet, high | Subagent | 10% of both results, all rejects of the empty cells | Names, first result | Second result | Difference ≤ 5% | 0.2% |
+| P5 | Live searcher (retriever) | 8 | 4 | Sonnet, high | Subagent | Weak cells of one domain, fixed queries | Seeds, old values | `queries.jsonl`, pages | Query text equal by script | 0.5% |
+| P6 | Quote verifier | 2 | 2 | Sonnet, high | Subagent | Selected statements, captions | Codes | Gate result | Gates G1 to G10 | 0.1% |
+| P7A | Coder A | 8 | 4 | Sonnet, high | Subagent | Masked packets, codebook | Names, seeds, docs, coder B | `coding_a` | Schema, hash | 0.1% |
+| P7B | Coder B | 8 | 2 | `gemini-4-hydrogen-high` | Antigravity single | The same packets, other order | The same as P7A, coder A | `coding_b` | Schema, hash | 0.3% of Gemini |
+| P8 | Adjudicator | 1 | 1 | Opus, high | Subagent | Packets with a difference, both reasons | Names, names of the coders | `adjudication` | Schema | <0.1% |
+| P9 | Integrator | 1 | 1 | Sonnet, high | Subagent | Locked values, seeds, tests | May not change a value | Seed, evidence file, comparison | All project checks | 0.1% |
+| P10 | Final reviewers | 2 | 2 | Opus, high; Carbon, high | Subagent; `carbon.sh` | Diff, logs | Opinion of the orchestrator | Findings | Tested | 0.1% |
+| – | Orchestrator | 1 | 1 | Fable or Opus, high | Main session | All except vaults | Vaults before the lock | Plan, log, report | Owner | Not measured |
+
+**Total:** about 174 short agent runs, 2 to 6 at a time. No swarm.
+
+**Why these numbers**
+- 62 readers: 12 candidates × about 350,000 words, divided into batches of 60,000 to 70,000 words. The test reader needed 4 minutes for 43,400 words, and all its extracts were exact.
+- 50 screeners: 8,000 passages divided by 160. The test screener read 52 passages in 156 seconds. A larger batch fills the context and makes the last decisions weaker.
+- 15 second screeners: 10% of both results and all rejects of the cells without a statement, about 30% of the passages.
+- 8 live searchers: 1 for each domain, about 24 to 36 cells and 70 to 110 queries each.
+- 8 runs for each coder: about 1,000 statements divided by 125. Each run has all domains and all candidates in a seeded order.
+- 1 adjudicator: about 15% of the cells. One agent gives one measure.
+
+**Why these models**
+- Sonnet does the many similar runs. In the coding test it was equal to Opus.
+- Gemini Hydrogen is coder B, because two coders of one family can share one error. It was equal to the larger Neon model, and it needed 102 seconds against 8 minutes.
+- Opus decides the differences, because it is neither coder A nor coder B. It also does the recall test, because a reader must not test itself.
+
+### 4.3 Stage 2, part B: new claims (after a second yes)
+
+| Package | Role | Agent runs | Parallel | Model, effort | Type | Sees | Must not see | Output | Check |
+|---|---|---:|---:|---|---|---|---|---|---|
+| Q1 | Neutral rewriter | 1 | 1 | Sonnet, high | Subagent | Selected extracts | Scores | Propositions | Q2 |
+| Q2 | Meaning checker | 1 | 1 | Opus, high | Subagent | Extracts, propositions | Scores | Corrections | – |
+| Q3 | Blind scorer 1 | 4 | 2 | `gemini-4-neon-xhigh` | Antigravity single | Envelope, citation packet | Names, seeds, vault, `claims.json`, runs | Gemini scores | `CitationGate` |
+| Q4 | Blind scorer 2 | 4 | 4 | Opus, high | Subagent | The same envelope and packet | The same, and the Gemini scores | Claude scores | `CitationGate` |
+| Q5 | Stage 4 adjudicator | 2 | 2 | Opus, high | Subagent | Claims with a large difference | Names, vault | Final scores | Schema |
+| Q6 | Reviewer | 1 | 1 | Opus, high | Subagent | Diff | Opinion of the orchestrator | Findings | Tested |
+
+The number of scorers comes from at most 108 claims (12 waiting, up to 96 new) divided by 27. Score the first 12 claims as a test of the cost. We have no measured cost for the old batches, so part B has no estimate yet.
+
+## 5. Test of the coder models
+
+30 masked quotes, the same instruction, four coders. No coder saw a name or an old value. The test used the first cut of the clauses.
+
+| Pair | Same on value or `null` | Kappa | Both gave a value | Same value | Opposite sign | Alpha |
+|---|---:|---:|---:|---:|---:|---:|
+| Opus and Neon xhigh | 29 of 30 | 0.92 | 21 | 19 | 0 | 0.97 |
+| Opus and Sonnet | 29 of 30 | 0.92 | 21 | 19 | 0 | 0.97 |
+| Opus and Hydrogen high | 28 of 30 | 0.84 | 20 | 18 | 0 | 0.97 |
+| **Sonnet and Hydrogen high (chosen)** | 29 of 30 | 0.92 | 20 | 16 | 0 | 0.94 |
+| Old value and each coder | 20 to 22 of 30 | – | 20 to 22 | 11 to 13 | 2 | 0.81 to 0.86 |
+
+The last line shows the difference between the stored value and the stored quote. The test is small, and each unit had only one short quote. So it shows that the method can work. It does not prove the agreement of stage 2. The gates of the protocol decide.
+
+## 6. Cost and duration of part A
+
+| Item | Estimate | Basis |
+|---|---|---|
+| Claude plan | About 3.5% of one week, without the orchestrator. Plan up to 10%. | Token model in `pilot/cost.py`: 1% is about 21.7 million weighted tokens. The factor of 3 covers repairs and errors of the model. |
+| Gemini plan | 0.3% to 1% | 1% is about 9.3 million weighted tokens |
+| Antigravity `3p` | 0 | Not needed |
+| Paid API | 0 | – |
+| Freeze | 2 to 3 hours | 300 pages × 2 s for each site, about 1,000 videos × 3 s, tested speeds |
+| Complete reading | About 1.5 hours | 62 runs, 6 at a time, 6 to 8 minutes each |
+| Speaker check and screening | About 2 hours | 73 runs, 4 to 6 at a time, 8 to 10 minutes each |
+| Coding | Less than 1 hour | 8 runs for each coder. Hydrogen needed 102 seconds for 30 units. |
+| Complete part A | 1 to 2 working days with the owner's checks | Sum, plus tools, live queries and review |
+
+On 2026-12-17 the Claude week was 43% used, and the Fable limit 71%. Both reset on 2026-12-20 at 12:00 UTC. Other sessions use the same plan. So start part A after the reset, or use Opus as the orchestrator.
+
+## 7. Order and stops
+
+1. P0a, P0b and P0c run together. P0d checks them.
+2. Lock the codebook, the frame and the tables. Write T0.
+3. P1, P2, then P3 and P3t. **Stop** if recall fails two times.
+4. P4s, P4a, P4b, P5, P6. Publish the table of effort for each candidate to the owner.
+5. P7A and P7B together. Lock. Compute the agreement. **Stop** if alpha or kappa is below 0.67.
+6. P8, then the masked owner list.
+7. P9 and P10. **Stop** before push, tag or deployment. These need a yes.
+
+## 8. Carbon and Claude
+
+Three rounds. Carbon worked first without my draft. The answers are in the run folder (`round1-answer.md` to `round3-answer.md`).
+
+| Point | Carbon | Claude | Choice and reason |
+|---|---|---|---|
+| Retrieval | 8 live retrievers, 8 queries for each cell | Scripts on a frozen corpus | Scripts. The access test decided: the search tools refuse most press sites. Carbon agreed in round 2. |
+| Find | Patterns need a recall test on the 194 stored quotes | Patterns only | Carbon was right: 61%. Added the complete reading. |
+| Statements for the coders | One canonical statement | All good statements to a limit | A packet. Carbon agreed in round 2. |
+| Window | From 2025, with a fallback to 2022 | From 2024-07-08 | One window. The fallback brings back positions that a candidate left. |
+| Words before a candidacy | Leave out | Count with a flag | Flag. The rule is equal for all 12. |
+| New claims | By type and interest | Seeded order | Seeded order, with Carbon's yes or no question. Carbon agreed. |
+| Coders | Sonnet and Hydrogen, Opus decides | Opus and Neon | Carbon's choice. The test gave the same agreement for less quota. |
+| Version | `v0.5.0` | `v0.3.1` | `v0.3.1`. Carbon thought that `v0.3.0` was not live. It is live. |
+| Last round: dates of undated pages, a deadlock in the stopping rule, owner check not masked, party leaders, speaker rejects | 5 faults | – | All 5 repaired. They were not sent back for a fourth round. |
+
+## 9. Review findings
+
+A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed and 2 plausible. The repairs are in the protocol.
+
+| Nr | Finding | Repair |
+|---|---|---|
+| 1 | Clauses that are not core could change the sign (+0.5 for a person who opposes the main demand) | Only core clauses set the side. 15 test cases pass. |
+| 2 | The author of the clauses knew old values | Blind cut by a new agent, used for 32 items. 8 exceptions with reasons for the owner. |
+| 3 | The screener saw names and nobody checked its accepted passages | Masked screening. Separate speaker check. Second screening of both results. |
+| 4 | One weak statement stopped the search | The search continues until each core clause has a statement, or to the limit |
+| 5 | Patterns missed words and matched others | Patterns repaired, generic words removed, complete reading added |
+| 6 | A page without a date was always the newest | Date from the sitemap or the first archive copy |
+| 7 | The rule for several statements was not clear | New section 6.3 |
+| 8 | The gate for the agreement was not defined | New section 6.6 |
+| 9, 10 | The packet limit and the public quote could not work | New section 5 |
+| 11, 12, 13 | Excluded host in a query, missing inputs, live results after the lock | Frame file, fact tables, second locked list |
+| 14 | The operator could choose T0 | T0 is the day after the lock |
+| 15 | The owner checked only changes from the old values | Random 5% added. The owner cannot write a value. |
+| 16 | Means and concessions lower only support | Reason written. 6 items with polarity +1 and 5 with −1. |
+| 17, 18 | Gates for videos and two normalisations | One function, one archive rule |
+| 19, 20 | Two false sentences, missing conflicts with `D15`, `D20` and `architecture.md` | Corrected |
+
+## 10. Status
+
+| Package | Status |
+|---|---|
+| Stage 1 | Complete, waits for the owner |
+| P0 to P10 | Not started |
+| Q1 to Q6 | Not started |
