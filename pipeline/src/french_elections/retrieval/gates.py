@@ -15,6 +15,7 @@ import re
 from bisect import bisect_right
 from collections.abc import Callable, Mapping
 from datetime import datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -22,7 +23,7 @@ from urllib.parse import quote
 from pydantic import ValidationError
 
 from french_elections.ingestion.youtube import TranscriptSegment, verify_quote_against_transcript
-from french_elections.retrieval import core
+from french_elections.retrieval import core, mask
 from french_elections.retrieval.selection import OVERRIDE
 from french_elections.schemas import CandidateStance
 from french_elections.typography import check_french_typography, format_french_typography
@@ -64,12 +65,32 @@ DIRECTION_STEMS = tuple(
             "augment baiss abaiss hauss rehauss relev diminu redui reduis reduct supprim suppress "
             "aboli abrog retabl renforc affaibl allong raccourc recul ferm ouvr interdi autoris "
             "legalis penalis depenalis limit plafonn gel bloqu creer creation privatis nationalis "
-            "maint conserv garder sortir quitt rejoindr"
+            "maint conserv garder sortir quitt rejoindr investi desinvesti embauch licenci accroi "
+            "accru taxe detaxe regul deregul centralis decentralis denationalis "
+            "renationalis relocalis delocalis industrialis desindustrialis reindustrialis arm "
+            "desarm mobilis demobilis"
         ),
         key=lambda s: (-len(s), s),
     )
 )
 _TOKEN = re.compile(r"[a-z0-9]+|[%€$]")
+_TOKEN_PLAIN = re.compile(r"[a-z0-9]+")
+# Number rules. A number word is a digit string. Larger words (mille, million) stay words.
+_DIGITS = {
+    "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9,
+    "dix": 10, "onze": 11, "douze": 12, "treize": 13, "quatorze": 14, "quinze": 15, "seize": 16,
+    "vingt": 20, "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60, "cent": 100,
+}  # fmt: skip
+_TENS = ("vingt", "trente", "quarante", "cinquante", "soixante")
+_ONES = "|".join(w for w, n in _DIGITS.items() if n < 10) + "|un|une"
+_COMPOUND = re.compile(rf"\b({'|'.join(_TENS)})(?:-| et |-et-)({_ONES})\b")
+_EIGHTY = re.compile(r"\bquatre-vingts?\b")
+_SEVENTY = re.compile(r"\bsoixante-dix\b")
+_GROUPS = re.compile(r"\b(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)\b")
+_PERCENT = re.compile(r"\bpour ?cent\b")
+_ONE = re.compile(r"\b(un|une)\b(?= (?:" + "|".join(sorted(UNIT_WORDS - {"%", "€", "$"})) + r"|"
+                  + "|".join(sorted(NUMBER_WORDS)) + r")\b)")  # fmt: skip
+_CURRENCY = {"€": "euros", "$": "dollars", "euro": "euros", "dollar": "dollars"}
 
 
 def public_text(text: str) -> str:
@@ -140,9 +161,29 @@ def g2_captions(
     return True, str(result.timestamped_url)
 
 
+def normalise_numbers(text: str) -> str:
+    """Write the numbers of a normalised text in one form, so two spellings compare equal.
+
+    Rules, in this order:
+    - ``pour cent`` and ``pourcent`` become ``%``.
+    - Digit groups split by a space join: ``3 000`` becomes ``3000``.
+    - A tens word with a ones word becomes one number: ``vingt-deux`` becomes ``22``.
+    - ``quatre-vingt(s)`` and ``soixante-dix`` become ``80`` and ``70``.
+    - ``un`` and ``une`` become ``1`` only before a unit or a number word.
+    - A single number word up to ``cent`` becomes digits.
+    """
+    text = _PERCENT.sub("%", text)
+    text = _GROUPS.sub(lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), text)
+    ones = {**_DIGITS, "un": 1, "une": 1}
+    text = _COMPOUND.sub(lambda m: str(_DIGITS[m.group(1)] + ones[m.group(2)]), text)
+    text = _EIGHTY.sub("80", _SEVENTY.sub("70", text))
+    text = _ONE.sub("1", text)
+    return re.sub(r"\b(" + "|".join(_DIGITS) + r")\b", lambda m: str(_DIGITS[m.group(1)]), text)
+
+
 def key_terms(text: str) -> dict[str, list[str]]:
     """Return the negation words, the numbers with units and the direction verbs of a text."""
-    tokens = _TOKEN.findall(core.normalise(text))
+    tokens = [_CURRENCY.get(t, t) for t in _TOKEN.findall(normalise_numbers(core.normalise(text)))]
     stems = [next((s for s in DIRECTION_STEMS if t.startswith(s)), "") for t in tokens]
     return {
         "negation": sorted(t for t in tokens if t in NEGATION_WORDS),
@@ -151,13 +192,57 @@ def key_terms(text: str) -> dict[str, list[str]]:
     }
 
 
+@cache
+def _identity_names() -> tuple[str, ...]:
+    """Return the words of the identity table as normalised token strings, sorted."""
+    words = mask.identity_words(mask.load_identity())
+    names = {" ".join(_TOKEN_PLAIN.findall(core.normalise(w))) for w in words}
+    return tuple(sorted(names - {""}))
+
+
+def _padded(text: str) -> str:
+    return " " + " ".join(_TOKEN_PLAIN.findall(core.normalise(text))) + " "
+
+
+def capital_names(text: str) -> list[str]:
+    """Return the capitalised words of a text that do not start a sentence, normalised.
+
+    A word after an elision (``l'Allemagne``) counts, also at the start of a sentence.
+    A word after ``.``, ``!``, ``?``, ``:``, a quote or a dash does not count.
+    """
+    names = []
+    for m in re.finditer(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", text):
+        pieces = re.split(r"['’]", m.group())
+        word = pieces[-1]
+        before = text[: m.start()].rstrip()
+        starts = not before or before[-1] in '.!?…:«"“—–-'
+        if word[0].isupper() and (len(pieces) > 1 or not starts):
+            names.append(" ".join(_TOKEN_PLAIN.findall(core.normalise(word))))
+    return sorted(set(names))
+
+
+def names_differ(display: str, window: str) -> bool:
+    """Compare the names of the display text with the caption window (a normalised text).
+
+    A name of the identity table fails if only one text has it. A capitalised word of the
+    display text fails if the window does not have it. The window has no capitals.
+    """
+    shown, found = _padded(display), _padded(window)
+    for phrase in _identity_names():
+        if (f" {phrase} " in shown) != (f" {phrase} " in found):
+            return True
+    return any(f" {n} " not in found for n in capital_names(display) if n)
+
+
 def g3_terms(display: str, extract: str, segments: list[TranscriptSegment]) -> tuple[bool, str]:
-    """G3: the display text and the caption window have the same key terms."""
+    """G3: the display text and the caption window have the same key terms and names."""
     window = caption_window(extract, segments)
     if window is None:
         return False, "extract is not in the captions"
     a, b = key_terms(display), key_terms(window[1])
     differ = [k for k in a if a[k] != b[k]]
+    if names_differ(display, window[1]):
+        differ.append("name")
     return not differ, "" if not differ else "different " + ", ".join(differ)
 
 
