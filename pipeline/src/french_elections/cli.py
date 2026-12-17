@@ -112,6 +112,7 @@ from french_elections.portraits import (
     render_guilloche_seal_for_preset,
     render_portrait_file,
 )
+from french_elections.retrieval import cli as retrieval_cli
 from french_elections.schemas import (
     VALID_STANCES_SEED_TIERS,
     AuditReport,
@@ -193,6 +194,7 @@ app.add_typer(youtube_app, name="youtube")
 app.add_typer(audit_app, name="audit")
 app.add_typer(export_app, name="export")
 app.add_typer(portraits_app, name="portraits")
+app.add_typer(retrieval_cli.app, name="retrieval")
 
 
 def _console() -> Console:
