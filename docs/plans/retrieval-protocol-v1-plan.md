@@ -37,6 +37,8 @@ Find and select evidence for the 40 quiz positions of all 12 active candidates, 
 5. **Pass.** At least 95% of the passages keep their meaning, at most 5% wrong speakers, and G3 catches all planted errors.
 6. **Too few references.** Fewer than 30 passages with a reference, or fewer than 3 groups: stop and ask the owner.
 
+**Result of 2026-12-17: too few references.** 54 passages by seed `fe-caption-test-2026-12-17`, 12 candidates, 5 groups. 17 have a reference (11 human subtitle tracks, 1 shortened track, 5 Sénat or Assemblée reports, 0 press quotes), from 3 groups. For information: meaning kept 16/17, wrong speakers 2/17, word error rate 0.105. G3 faults: no name check (0/11 planted name changes caught), 11/21 false rejections of reference texts. The owner decides. D37 does not change. Report: `~/.cache/tandem/french-elections-2026-12-17-2050/CAP/report.md`.
+
 ## 2. What the tests on 2026-12-17 showed
 
 All tests wrote only to the run folder. They are test samples and not results.
