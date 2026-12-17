@@ -12,6 +12,7 @@ from french_elections.retrieval import core
 from french_elections.retrieval.gates import (
     CDX_API,
     WAYBACK_API,
+    capital_names,
     caption_window,
     check_statement,
     g1_exact,
@@ -25,6 +26,9 @@ from french_elections.retrieval.gates import (
     g8_typography,
     g9_identity,
     g10_schema,
+    key_terms,
+    names_differ,
+    normalise_numbers,
 )
 
 T0 = datetime(2026, 12, 20, tzinfo=core.PARIS)
@@ -93,6 +97,128 @@ def test_g3_passes_on_the_same_terms():
     assert g3_terms(
         "Je ne veux pas augmenter les impots de 150 milliards d’euros", EXTRACT, SEGMENTS
     )[0]
+
+
+def _g3(display, caption):
+    segments = [TranscriptSegment(0.0, 5.0, caption)]
+    return g3_terms(display, caption, segments)
+
+
+@pytest.mark.parametrize(
+    ("display", "caption"),
+    [
+        ("Il faut aider l'Ukraine à se défendre.", "Il faut aider l'Ukraine à se défendre."),
+        ("Je parle de Paris et de Marseille.", "Je parle de Paris et de Marseille."),
+    ],
+)
+def test_g3_names_pass_on_the_same_names(display, caption):
+    assert _g3(display, caption)[0]
+
+
+@pytest.mark.parametrize(
+    ("display", "caption"),
+    [
+        ("Il faut aider l'Russie à se défendre.", "Il faut aider l'Ukraine à se défendre."),
+        ("On parle du Conseil d'État aujourd'hui.", "On parle du Sénat aujourd'hui."),
+        ("C'est la faute de LFI et du socle.", "C'est la faute de RN et du socle."),
+        ("Je veux dire à Jean-Luc Le Pen que non.", "Je veux dire à Jean-Luc Mélenchon que non."),
+        # a name of the identity table that only the caption has
+        ("Il faut le dire au maire du Havre.", "Il faut le dire au maire de Cannes."),
+        ("Il en parle avec Marine hier.", "Il en parle avec hier."),
+    ],
+)
+def test_g3_names_fail_on_a_changed_name(display, caption):
+    ok, detail = _g3(display, caption)
+    assert not ok and "name" in detail
+
+
+def test_capital_names_skip_the_sentence_start():
+    assert capital_names("Je vais à Paris. Il dit : Bonjour. Puis Jean-Luc Le Pen.") == [
+        "jean luc",
+        "le",
+        "paris",
+        "pen",
+    ]
+    assert capital_names("Voici l'Allemagne.") == ["allemagne"]
+    assert capital_names("L'Allemagne gagne.") == ["allemagne"]
+    assert capital_names("Allemagne gagne.") == []
+
+
+def test_names_differ_uses_the_identity_table_in_both_directions():
+    assert names_differ("Je parle", "je parle de marine")
+    assert names_differ("Je parle de Marine", "je parle")
+    assert not names_differ("Je parle de Marine", "je parle de marine")
+
+
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("investir", "désinvestir"),
+        ("on va embaucher", "on va licencier"),
+        ("on va accroître", "on va accru"),
+        ("taxer les riches", "détaxer les riches"),
+        ("nationaliser", "dénationaliser"),
+        ("réguler", "dérégulation"),
+        ("centraliser", "décentraliser"),
+        ("armer", "désarmer"),
+    ],
+)
+def test_direction_stems_count_a_prefix_change(one, other):
+    assert key_terms(one)["direction"] != key_terms(other)["direction"]
+    assert not _g3(f"Je veux {other} ici", f"Je veux {one} ici")[0]
+
+
+def test_direction_stems_name_the_stem():
+    assert key_terms("désinvestir")["direction"] == ["desinvesti"]
+    assert key_terms("investissement")["direction"] == ["investi"]
+    assert key_terms("les taxes")["direction"] == ["taxe"]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("3 000 euros", "3000 euros"),
+        ("3\u202f000 euros", "3000 euros"),
+        ("2 300 000", "2300000"),
+        ("en 2025 300 personnes", "en 2025 300 personnes"),
+        ("un million", "1 million"),
+        ("une fois par an, un an", "une fois par an, 1 an"),
+        ("un, prendre des mesures", "un, prendre des mesures"),
+        ("un homme", "un homme"),
+        ("trois cent", "3 100"),
+        ("vingt-deux ans", "22 ans"),
+        ("trente et un euros", "31 euros"),
+        ("quatre-vingts euros", "80 euros"),
+        ("soixante-dix euros", "70 euros"),
+        ("deux pour cent", "2 %"),
+        ("2 pourcent", "2 %"),
+    ],
+)
+def test_normalise_numbers(text, expected):
+    assert normalise_numbers(text) == expected
+
+
+def test_numbers_in_two_spellings_pass_g3():
+    assert (
+        _g3(
+            "Il y a 3 000 euros et un million de gens.",
+            "il y a trois mille euros et 1 million de gens",
+        )[0]
+        is False
+    )
+    assert _g3(
+        "Il y a 3 000 euros et un million de gens.", "il y a 3000 euros et 1 million de gens"
+    )[0]
+    assert _g3("Il faut 5 % de plus.", "il faut cinq pour cent de plus")[0]
+    assert _g3("Il faut 5 €.", "il faut 5 euros")[0]
+    assert not _g3("Il faut 4 %.", "il faut cinq pour cent")[0]
+
+
+def test_negation_stays_strict():
+    # A dropped "ne" or "plus" fails: run B must see a removed negation.
+    assert not _g3("Il y a pas de limite.", "il n'y a pas de limite")[0]
+    assert not _g3("Je suis plus précis.", "je suis précis")[0]
+    assert not _g3("Je veux le faire.", "je ne veux pas le faire")[0]
 
 
 def test_g4_speaker():
