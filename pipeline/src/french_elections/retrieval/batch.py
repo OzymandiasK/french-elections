@@ -12,6 +12,7 @@ logs or copies the key.
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -20,7 +21,8 @@ from typing import Any, Final
 from french_elections.config import PIPELINE_DIR
 from french_elections.retrieval import core
 
-ENV_PATH: Final[Path] = PIPELINE_DIR / ".env"
+# A worktree can name the key file of the main checkout with FE_ENV_FILE.
+ENV_PATH: Final[Path] = Path(os.environ.get("FE_ENV_FILE", PIPELINE_DIR / ".env"))
 
 # Batch prices in USD per million tokens, read on 2026-12-17 from
 # https://platform.claude.com/docs/en/about-claude/pricing (section "Batch processing").
