@@ -1,0 +1,387 @@
+{
+  "checked_on": "2026-12-17",
+  "note": "These words add to DEFAULT_IDENTITY_TOKENS in pipeline/src/french_elections/blinding.py. Full names, surnames and main party names are already there, so they are not repeated, except where a phrase needs them. Not from an opened page: Hénin-Beaumont (Le Pen), Louis Aliot, Edwige Diaz, Gérard Larcher as ally, Génération Z, MJCF, Jeunes communistes, Debout la République, La France n'a pas dit son dernier mot. The owner must check them.",
+  "candidates": {
+    "attal": {
+      "candidate": [
+        "Gabriel",
+        "attalpresident"
+      ],
+      "party": [
+        "groupe EPR",
+        "EPR"
+      ],
+      "allies": [],
+      "offices": [
+        "secrétaire général de Renaissance",
+        "président du groupe EPR",
+        "ancien Premier ministre",
+        "plus jeune Premier ministre",
+        "ancien ministre de l'Éducation nationale"
+      ],
+      "cities": [],
+      "books": [],
+      "slogans": [
+        "Prenons un temps d'avance"
+      ]
+    },
+    "dupont-aignan": {
+      "candidate": [
+        "NDA",
+        "Nicolas Dupont"
+      ],
+      "party": [
+        "Debout la République"
+      ],
+      "allies": [
+        "Philippe Murer"
+      ],
+      "offices": [
+        "maire d'Yerres",
+        "président de Debout la France"
+      ],
+      "cities": [
+        "Yerres"
+      ],
+      "books": [
+        "2027 La liberté ou la mort"
+      ],
+      "slogans": [
+        "Libérons la France",
+        "sursaut gaulliste"
+      ]
+    },
+    "glucksmann": {
+      "candidate": [
+        "Raphaël",
+        "Glucks",
+        "glucks2027"
+      ],
+      "party": [
+        "place-publique"
+      ],
+      "allies": [
+        "Aurore Lalucq",
+        "Yaniss Lassal",
+        "Sarah Pigeaud",
+        "Aurélien Rousseau",
+        "Jérôme Auslender"
+      ],
+      "offices": [
+        "co-président de Place publique",
+        "eurodéputé",
+        "député européen"
+      ],
+      "cities": [],
+      "books": [],
+      "slogans": [
+        "révolution écologique"
+      ]
+    },
+    "lepen": {
+      "candidate": [
+        "MLP",
+        "Marine"
+      ],
+      "party": [
+        "FN"
+      ],
+      "allies": [
+        "Sébastien Chenu",
+        "Louis Aliot",
+        "Edwige Diaz"
+      ],
+      "offices": [
+        "présidente du groupe RN",
+        "députée du Pas-de-Calais",
+        "ancienne présidente du Rassemblement national"
+      ],
+      "cities": [
+        "Hénin-Beaumont"
+      ],
+      "books": [],
+      "slogans": [
+        "Pour la France, la renaissance",
+        "marinelepen"
+      ]
+    },
+    "lisnard": {
+      "candidate": [
+        "lisnard2027"
+      ],
+      "party": [
+        "Nouvelle Énergie",
+        "Une nouvelle énergie",
+        "unenouvelleenergie"
+      ],
+      "allies": [
+        "Alexandra Martin",
+        "Viviane Chaine-Ribeiro",
+        "Nicolas Gorjux",
+        "Béatrice de Montille",
+        "Yves d'Amécourt",
+        "Anne Sattonnet",
+        "Geoffroy Boulard",
+        "Sophie Mouysset",
+        "Michel Cavargini"
+      ],
+      "offices": [
+        "maire de Cannes",
+        "président de l'AMF",
+        "président de l'Association des maires de France",
+        "Association des maires de France"
+      ],
+      "cities": [
+        "Cannes",
+        "cannois"
+      ],
+      "books": [
+        "Refaire communauté",
+        "La culture nous sauvera",
+        "Les leçons de Pompidou",
+        "Ainsi va la France",
+        "Les robots, le Pape, l'IA et nous"
+      ],
+      "slogans": [
+        "Quelque chose se passe"
+      ]
+    },
+    "melenchon": {
+      "candidate": [
+        "JLM",
+        "Jean-Luc"
+      ],
+      "party": [
+        "insoumis",
+        "insoumise",
+        "insoumises",
+        "LFI-NFP",
+        "Institut La Boétie"
+      ],
+      "allies": [
+        "Clémence Guetté"
+      ],
+      "offices": [
+        "fondateur de La France insoumise",
+        "fondateur de LFI",
+        "leader des insoumis"
+      ],
+      "cities": [],
+      "books": [
+        "Le choix de l'insoumission",
+        "De la vertu",
+        "L'ère du peuple",
+        "Et ainsi de suite",
+        "L'engrenage",
+        "Députés du peuple humain",
+        "Faites mieux",
+        "Vers la Révolution citoyenne"
+      ],
+      "slogans": [
+        "Révolution citoyenne",
+        "Nouvelle France",
+        "melenchon2027"
+      ]
+    },
+    "philippe": {
+      "candidate": [
+        "Édouard",
+        "Avec Édouard",
+        "edouardphilippe"
+      ],
+      "party": [
+        "horizonsleparti"
+      ],
+      "allies": [
+        "Christophe Béchu",
+        "Gilles Boyer",
+        "Arnaud Péricard",
+        "Christian Estrosi",
+        "Arnaud Robinet",
+        "Christelle Morançais",
+        "Bérangère Abba",
+        "Nathalie Loiseau",
+        "François Goulard"
+      ],
+      "offices": [
+        "maire du Havre",
+        "président d'Horizons",
+        "président de Le Havre Seine Métropole",
+        "Le Havre Seine Métropole"
+      ],
+      "cities": [
+        "Le Havre",
+        "havrais",
+        "havraise"
+      ],
+      "books": [],
+      "slogans": []
+    },
+    "retailleau": {
+      "candidate": [
+        "avecretailleau",
+        "Avec Retailleau"
+      ],
+      "party": [
+        "républicains"
+      ],
+      "allies": [
+        "Gérard Larcher"
+      ],
+      "offices": [
+        "président des Républicains",
+        "président de LR",
+        "ancien ministre de l'Intérieur",
+        "sénateur de la Vendée",
+        "place Beauvau"
+      ],
+      "cities": [
+        "Vendée",
+        "vendéen"
+      ],
+      "books": [],
+      "slogans": []
+    },
+    "riner": {
+      "candidate": [
+        "Teddy",
+        "riner2027"
+      ],
+      "party": [],
+      "allies": [],
+      "offices": [
+        "judoka",
+        "champion olympique de judo",
+        "champion du monde de judo"
+      ],
+      "cities": [],
+      "books": [],
+      "slogans": [
+        "La France qu'on veut",
+        "La France Qu'on Veut"
+      ]
+    },
+    "roussel": {
+      "candidate": [
+        "Fabien"
+      ],
+      "party": [
+        "communiste",
+        "communistes",
+        "MJCF",
+        "Jeunes communistes"
+      ],
+      "allies": [],
+      "offices": [
+        "secrétaire national du PCF",
+        "secrétaire national du Parti communiste",
+        "maire de Saint-Amand-les-Eaux"
+      ],
+      "cities": [
+        "Saint-Amand-les-Eaux"
+      ],
+      "books": [],
+      "slogans": [
+        "fabienroussel2027"
+      ]
+    },
+    "villepin": {
+      "candidate": [
+        "DDV",
+        "Dominique"
+      ],
+      "party": [
+        "France humaniste",
+        "lafrancehumaniste"
+      ],
+      "allies": [],
+      "offices": [
+        "fondateur de La France humaniste",
+        "ancien Premier ministre",
+        "ancien ministre des Affaires étrangères"
+      ],
+      "cities": [],
+      "books": [],
+      "slogans": [
+        "Croire en la France",
+        "nouvelle abolition des privilèges"
+      ]
+    },
+    "zemmour": {
+      "candidate": [
+        "Éric"
+      ],
+      "party": [
+        "Génération Z",
+        "Génération Zemmour",
+        "parti-reconquete"
+      ],
+      "allies": [],
+      "offices": [
+        "président de Reconquête"
+      ],
+      "cities": [],
+      "books": [
+        "La France n'a pas dit son dernier mot"
+      ],
+      "slogans": [
+        "notre avenir sera français",
+        "France française",
+        "ericzemmour"
+      ]
+    }
+  },
+  "sources": {
+    "attal": [
+      "https://attalpresident.fr/",
+      "https://parti-renaissance.fr/le-parti",
+      "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+    ],
+    "dupont-aignan": [
+      "https://www.debout-la-france.fr/",
+      "https://info.fr/yerres-dupont-aignan-candidature-presidentielle-2027-sursaut-gaulliste/"
+    ],
+    "glucksmann": [
+      "https://www.place-publique.eu/trombinoscope",
+      "https://glucks2027.fr/revolution-ecologique/"
+    ],
+    "lepen": [
+      "https://marinelepen.com/",
+      "https://lcp.fr/actualites/qui-est-sebastien-chenu-qui-va-succeder-a-marine-le-pen-a-la-presidence-du-groupe-rn-a-l"
+    ],
+    "lisnard": [
+      "https://unenouvelleenergie.fr/david-lisnard/",
+      "https://unenouvelleenergie.fr/decouvrir-notre-parti/lequipe/"
+    ],
+    "melenchon": [
+      "https://melenchon.fr/mes-livres/",
+      "https://melenchon.fr/biographie/",
+      "https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851"
+    ],
+    "philippe": [
+      "https://horizonsleparti.fr/organisation/",
+      "https://www.edouardphilippe.fr/"
+    ],
+    "retailleau": [
+      "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+      "https://www.publicsenat.fr/actualites/politique/presidence-de-lr-bruno-retailleau-elu-avec-7431-des-voix"
+    ],
+    "riner": [
+      "https://riner2027.fr/",
+      "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920"
+    ],
+    "roussel": [
+      "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat",
+      "https://fr.euronews.com/my-europe/2026/07/05/fabien-roussel-en-route-vers-une-nouvelle-candidature-a-la-presidentielle"
+    ],
+    "villepin": [
+      "https://villepin.fr/",
+      "https://lafrancehumaniste.fr/",
+      "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"
+    ],
+    "zemmour": [
+      "https://www.ericzemmour.fr/",
+      "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle"
+    ]
+  }
+}
