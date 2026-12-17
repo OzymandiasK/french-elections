@@ -8,6 +8,8 @@ import type { AppLocale } from "@/i18n/routing";
 import type { HydratedQuizItem } from "@/lib/data";
 import type { CandidateStance, LikertValue, TopicBriefSeed } from "@/lib/schemas";
 import { formatLocalizedUnit, formatPercent, pickLocaleText } from "@/lib/typography";
+import { isEvidenceUnderReview } from "@/lib/evidence";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
@@ -858,6 +860,11 @@ export function EmpiricalConsensusPlot({
                     <div className="text-[0.82rem] font-medium text-[var(--accent)]">
                       {copy.stanceFullLabels[stanceToKey(inspectedNode.stance)]}
                     </div>
+                    {isEvidenceUnderReview(inspectedNode.position) && (
+                      <div className="mt-1">
+                        <EvidenceUnderReviewLabel />
+                      </div>
+                    )}
                   </div>
                 </div>
 

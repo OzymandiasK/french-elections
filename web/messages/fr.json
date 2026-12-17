@@ -280,6 +280,10 @@
     "creditsNote": "Planches monochromes gravées d’après des portraits sous licences ouvertes Wikimedia Commons et Parlement européen, au titre du droit à l’information.",
     "showAllCredits": "Voir les {count} crédits complets dans Méthode"
   },
+  "evidence": {
+    "underReview": "Preuve en cours de vérification",
+    "underReviewNote": "Aucune citation publiée ne soutient encore cette position. Elle est en cours de réexamen."
+  },
   "legal": {
     "rubrique": "CADRE LÉGAL · LCEN, CNIL & DROIT DE RÉPONSE",
     "updatedLabel": "Édition au {date}",

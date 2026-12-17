@@ -280,6 +280,10 @@
     "creditsNote": "Monochrome copperplate-lithograph plates adapted from open-license Wikimedia Commons and European Parliament portraits under editorial right to inform.",
     "showAllCredits": "Inspect all {count} portrait credits in Methodology"
   },
+  "evidence": {
+    "underReview": "Evidence under review",
+    "underReviewNote": "No published quote supports this position yet. It is being reviewed again."
+  },
   "legal": {
     "rubrique": "LEGAL FRAMEWORK · LCEN, CNIL & RIGHT OF REPLY",
     "updatedLabel": "Edition as of {date}",

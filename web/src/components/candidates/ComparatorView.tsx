@@ -25,6 +25,8 @@ import {
   formatPercent,
   pickLocaleText,
 } from "@/lib/typography";
+import { isEvidenceUnderReview } from "@/lib/evidence";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import {
@@ -1045,6 +1047,12 @@ export function ComparatorView({
                             >
                               {stanceShortLabel(stance, locale)}
                             </div>
+
+                            {isEvidenceUnderReview(pos) && (
+                              <div className="mt-1">
+                                <EvidenceUnderReviewLabel />
+                              </div>
+                            )}
 
                             {/* Primary Source Citations (clickable, hidden in Mode Masqué) */}
                             {!masked && pos && pos.source_urls.length > 0 && (

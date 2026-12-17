@@ -15,8 +15,10 @@ import {
   type RankedMatchResult,
 } from "@/lib/math";
 import type { ConsensusStrength } from "@/lib/schemas";
+import { isEvidenceUnderReview } from "@/lib/evidence";
 import { formatPercent, pickLocaleText } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
 import { formatLikertLabel, getQuizCopy } from "./copy";
@@ -445,6 +447,12 @@ export function CandidateMatchList({
                           </span>
                         </div>
                       </div>
+
+                      {isEvidenceUnderReview(stanceObj) && (
+                        <p className="mb-0 mt-1.5">
+                          <EvidenceUnderReviewLabel />
+                        </p>
+                      )}
 
                       {masked ? (
                         <p className="mb-0 mt-1.5 text-[0.75rem] italic text-[var(--ink-faint)]">

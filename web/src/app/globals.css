@@ -380,6 +380,17 @@ select:focus-visible,
   color: var(--ink-faint);
 }
 
+/* Temporary label for a position with no published quote (text, never colour only). */
+.evidence-review {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  border-bottom: 1px dotted var(--ochre);
+  cursor: help;
+}
+
 .editorial-link {
   color: var(--accent);
   text-decoration: underline;
