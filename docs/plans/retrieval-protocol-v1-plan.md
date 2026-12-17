@@ -188,6 +188,25 @@ Three rounds. Carbon worked first without my draft. The answers are in the run f
 | Version | `v0.5.0` | `v0.3.1` | `v0.3.1`. Carbon thought that `v0.3.0` was not live. It is live. |
 | Last round: dates of undated pages, a deadlock in the stopping rule, owner check not masked, party leaders, speaker rejects | 5 faults | – | All 5 repaired. They were not sent back for a fourth round. |
 
+### 8.1 Part A, Neon round 1 (2026-12-17)
+
+Neon High read the protocol, the file formats and the 5 builder briefs. Answer: `~/.cache/tandem/french-elections-2026-12-17-2050/neon1-answer.md`. Each point was checked in the files before use.
+
+| Point of Neon | Decision | Reason |
+|---|---|---|
+| G8 would reject almost all raw quotes (no narrow no-break space) | G8 checks the display text after `format_french_typography`. G10 moves to the seed file. | G8 and G10 test publication, not evidence |
+| The mask hides fewer words than G9 checks | One lexicon: `DEFAULT_IDENTITY_TOKENS` plus all identity words of all 12 | Else G9 rejects every text that names Macron or a party |
+| S2/S3 cannot come from a flat host list | Host roles in the frame; S3 only inside the dates of the leader table | Protocol 4.1 needs the date |
+| Duplicates chosen before the speaker check | Cross-document duplicates are removed after the speaker check, with real levels | A provisional level can drop an S1 quote |
+| No link from statement number to statement | Locked `packet_index.jsonl`, checked by the replay | The replay could join a code to the wrong statement |
+| Wayback date needs the extract | Freeze stores the first capture of the URL. Gate G7 checks the extract; if absent, the date becomes T0. | Keeps protocol 2.7 without a circle |
+| 5 patterns match inside longer words | Word boundaries added (`4ddfb2d`). No branch removed. | Measured: `normes?` matched `enorme` 41 times in 347 test documents |
+| Channel 2 batches of 60,000 words lose recall | 25,000 words | A limit may change before the freeze (protocol 15). Same cost per token with the Batches API. |
+| Kappa can fail by prevalence | Gate unchanged. Report raw agreement and Gwet's AC1 next to kappa. A failure stops and goes to the owner. | Gates do not change during the run |
+| Drop stream P, Wayback and the banners to stay small | Kept | The owner approved the protocol. The first slice measures if they change a value. |
+| Replay passes while upstream model steps are not repeatable | Replay checks all hashes of `run.json`, the model ids and the prompt hashes. Reports say that reading and coding are not deterministic. | Owner's demand |
+| Plan said 5% repeat for P2 and P4s; protocol says 10% | Protocol wins: 10% | Protocol is binding |
+
 ## 9. Review findings
 
 A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed and 2 plausible. The repairs are in the protocol.
