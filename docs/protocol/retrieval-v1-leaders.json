@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-17",
-  "status_note": "status is the HTTP code of the first answer on 2026-12-17 (0 = no answer). A 301, 307 or 308 code led to a 200 page, except where a note says otherwise.",
+  "status_note": "status is the HTTP code of the first answer on 2026-12-17 (0 = no answer). A 301, 307 or 308 code led to a 200 page, except where a note says otherwise. The role 'official_2027_candidate' starts at the first clear public statement of the candidacy, for all 12. 'party_nomination' is a separate date and gives no S3. Roles in batches.PARTY_ROLES give S3; other roles are information only. A null start means the role covers the whole window. Unconfirmed role starts found by a model check (Dupont-Aignan 2008-11-23, Glucksmann 2018-11, Lisnard 2021-06-09, Philippe 2021-10-09, Roussel 2018-11-25, Zemmour 2021-12-05) are all before the window and stay null.",
   "candidates": [
     {
       "candidate_id": "attal",
@@ -80,9 +80,9 @@
         },
         {
           "role": "official_2027_candidate",
-          "start": "2026-01-14",
+          "start": "2025-03-08",
           "end": null,
-          "source": "https://www.debout-la-france.fr/actualite/voeux-a-la-presse-de-nicolas-dupont-aignan-%C2%B7-mercredi-14-janvier-2026/"
+          "source": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/"
         }
       ],
       "mandates": [],
@@ -101,7 +101,7 @@
         }
       ],
       "rejected_hosts": [],
-      "note": "The DLF site presents him as party head. The exact title and start date are not confirmed. Sources disagree on the candidacy date. A DLF page cites a Boulevard Voltaire interview of 2025-03-08. The DLF press wishes of 2026-01-14 name his presidential candidacy. A secondary site reports an X post of 2026-04-23. The seed file gives 2026-09-19. I use 2026-01-14 because it is on the party site. His AN mandate ended in 2024, before the window. Both hosts answer 301 and then 200."
+      "note": "The DLF site presents him as party head. The exact title and start date are not confirmed. Sources disagree on the candidacy date. A DLF page cites a Boulevard Voltaire interview of 2025-03-08. The DLF press wishes of 2026-01-14 name his presidential candidacy. A secondary site reports an X post of 2026-04-23. The seed file gives 2026-09-19. I use 2026-01-14 because it is on the party site. His AN mandate ended in 2024, before the window. Both hosts answer 301 and then 200. Candidacy date changed on 2026-12-17 to the first clear public statement: 'a officiellement annoncé, ce samedi 8 mars, sa candidature' (speech header 'Yerres, le 8 mars 2025'; page dated 2025-09-25)."
     },
     {
       "candidate_id": "glucksmann",
@@ -119,6 +119,12 @@
         },
         {
           "role": "official_2027_candidate",
+          "start": "2026-08-23",
+          "end": null,
+          "source": "https://www.lagazettefrance.fr/article/presidentielle-fin-du-suspens-pour-raphael-glucksmann"
+        },
+        {
+          "role": "party_nomination",
           "start": "2026-10-11",
           "end": null,
           "source": "https://lcp.fr/actualites/primaire-socialiste-vainqueur-des-le-1er-tour-raphael-glucksmann-sera-le-candidat-de-la"
@@ -163,7 +169,7 @@
           "reason": "Parody site, not by the candidate."
         }
       ],
-      "note": "He is co-président of Place publique with Aurore Lalucq. The start date is not on the opened page. He won the PS primary on 2026-10-11 with 66.17 %. He is the candidate of the PS and Place publique. PS texts are not S3 (protocol 4.1). Do not add parti-socialiste.fr."
+      "note": "He is co-président of Place publique with Aurore Lalucq. The start date is not on the opened page. He won the PS primary on 2026-10-11 with 66.17 %. He is the candidate of the PS and Place publique. PS texts are not S3 (protocol 4.1). Do not add parti-socialiste.fr. Candidacy date changed on 2026-12-17 to the first clear public statement: '\"Oui je suis candidat\", a annoncé le leader de Place publique' on TF1, page dated 2026-08-23 (a Sunday, 'dimanche'). The primary win of 2026-10-11 is the party nomination."
     },
     {
       "candidate_id": "lepen",
@@ -263,7 +269,7 @@
       "party_hosts": [],
       "roles": [
         {
-          "role": "founder",
+          "role": "founder_without_title",
           "start": null,
           "end": null,
           "source": "https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851"
@@ -297,7 +303,7 @@
         }
       ],
       "rejected_hosts": [],
-      "note": "He has no formal party title. LCP calls him the founder of LFI. The LFI founding date is not on an opened page. LFI elected officials designated him; he announced on TF1 on 2026-05-03. Under protocol 4.1 LFI texts are S3 only from 2026-05-03. melenchon.fr is his personal blog: it is S1 or S2, not a party host. He presides the Institut La Boétie with Clémence Guetté. No mandate in the window."
+      "note": "He has no formal party title. LCP calls him the founder of LFI. The LFI founding date is not on an opened page. LFI elected officials designated him; he announced on TF1 on 2026-05-03. Under protocol 4.1 LFI texts are S3 only from 2026-05-03. melenchon.fr is his personal blog: it is S1 or S2, not a party host. He presides the Institut La Boétie with Clémence Guetté. No mandate in the window. Role renamed on 2026-12-17 to 'founder_without_title'. It is information only and does not give S3. Protocol 4.1 counts LFI texts as S3 only from the candidacy date."
     },
     {
       "candidate_id": "philippe",
@@ -354,6 +360,12 @@
         },
         {
           "role": "official_2027_candidate",
+          "start": "2026-02-12",
+          "end": null,
+          "source": "https://www.publicsenat.fr/actualites/politique/https-www-publicsenat-fr-actualites-politique-je-serai-le-president-de-lordre-de-la-justice-et-de-la-fierte-francaise-bruno-retailleau-se-declare-candidat-a-la-presidentielle-de-2027"
+        },
+        {
+          "role": "party_nomination",
           "start": "2026-04-19",
           "end": null,
           "source": "https://lcp.fr/actualites/presidentielle-bruno-retailleau-choisi-comme-candidat-officiel-des-republicains-435440"
@@ -406,7 +418,7 @@
           "reason": "No answer."
         }
       ],
-      "note": "LR members elected him president on 2025-05-18 with 74.31 %. LR members designated him candidate on 2026-04-19 with 73.8 %. Senate page: re-elected 2020-09-27 (election date), left on 2024-10-21 for the government, back on 2025-11-13, re-elected 2026-09-27. He was named Minister of the Interior on 2024-09-21. He stayed in the Bayrou and Lecornu I governments. The Lecornu II government of 2025-10-12 has no post for him (source gov6: https://www.elysee.fr/emmanuel-macron/2025/10/12/nomination-du-gouvernement-6). A right-centre primary is proposed but not agreed."
+      "note": "LR members elected him president on 2025-05-18 with 74.31 %. LR members designated him candidate on 2026-04-19 with 73.8 %. Senate page: re-elected 2020-09-27 (election date), left on 2024-10-21 for the government, back on 2025-11-13, re-elected 2026-09-27. He was named Minister of the Interior on 2024-09-21. He stayed in the Bayrou and Lecornu I governments. The Lecornu II government of 2025-10-12 has no post for him (source gov6: https://www.elysee.fr/emmanuel-macron/2025/10/12/nomination-du-gouvernement-6). A right-centre primary is proposed but not agreed. Candidacy date changed on 2026-12-17 to the first clear public statement: 'J'ai pris la décision d'être candidat', announced 'ce jeudi' (page dated 2026-02-12). The vote of the LR members on 2026-04-19 is the party nomination."
     },
     {
       "candidate_id": "riner",
@@ -504,9 +516,9 @@
       "roles": [
         {
           "role": "founder",
-          "start": null,
+          "start": "2025-06-17",
           "end": null,
-          "source": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
+          "source": "https://lafrancehumaniste.fr/"
         },
         {
           "role": "official_2027_candidate",
@@ -542,7 +554,7 @@
           "reason": "No answer."
         }
       ],
-      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site. Owner decision 2026-12-17: 'founder' counts as 'leads' for S3 before 2026-11-20. A null start means the whole window."
+      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site. Owner decision 2026-12-17: 'founder' counts as 'leads' for S3 before 2026-11-20. A null start means the whole window. 2026-12-17: the site says 'Fondée le 17 juin 2025 par Dominique de Villepin'. Its legal notice names 'Benoît Jimenez, président de l'association'. The owner decision above is OPEN again: the same case as Mélenchon must get the same rule."
     },
     {
       "candidate_id": "zemmour",
