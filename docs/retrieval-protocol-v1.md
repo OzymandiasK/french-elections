@@ -210,7 +210,7 @@ Open the first 5 results of each query that are not in the list of documents. Wr
 | S3 | A text of the complete party, while the candidate leads this party or is its official candidate for 2027 at the date of the text | Accept only if S1 and S2 are empty for the clause. Set the flag `party_only`. |
 | none | Spokesperson, ally, coalition, local federation, former party, journalist, adviser | Reject with `R1_not_candidate` |
 
-For Glucksmann, a text of the Parti socialiste is not S3. For Zemmour, a text of Sarah Knafo is not S1. The table of party leaders from section 3 decides this. Marine Le Pen and Jean-Luc Mélenchon have no formal title of party president, so the second half of the rule applies to them. The start of a candidacy is the first clear public statement of the candidate, for all 12. A party nomination is a separate date and does not start S3. The owner checks the 12 lines of the table before the lock.
+For Glucksmann, a text of the Parti socialiste is not S3. For Zemmour, a text of Sarah Knafo is not S1. The table of party leaders from section 3 decides this. Marine Le Pen, Jean-Luc Mélenchon and Dominique de Villepin have no formal title of party president, so the second half of the rule applies to them. The start of a candidacy is the first clear public statement of the candidate, for all 12. A party nomination is a separate date and does not start S3. The owner checks the 12 lines of the table before the lock.
 
 ### 4.2 Guest check for videos
 

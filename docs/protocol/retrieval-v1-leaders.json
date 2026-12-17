@@ -515,7 +515,7 @@
       ],
       "roles": [
         {
-          "role": "founder",
+          "role": "founder_without_title",
           "start": "2025-06-17",
           "end": null,
           "source": "https://lafrancehumaniste.fr/"
@@ -554,7 +554,7 @@
           "reason": "No answer."
         }
       ],
-      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site. Owner decision 2026-12-17: 'founder' counts as 'leads' for S3 before 2026-11-20. A null start means the whole window. 2026-12-17: the site says 'Fondée le 17 juin 2025 par Dominique de Villepin'. Its legal notice names 'Benoît Jimenez, président de l'association'. The owner decision above is OPEN again: the same case as Mélenchon must get the same rule."
+      "note": "LCP calls him the founder of La France humaniste. The site says 'Le mouvement de Dominique de Villepin'. His formal title is not confirmed; the seed says président d'honneur. He became candidate on 2026-11-20 at the Maison de l'Amérique latine. villepin.fr is missing from the frame: it is his campaign site.  2026-12-17: the site says 'Fondée le 17 juin 2025 par Dominique de Villepin'. Its legal notice names 'Benoît Jimenez, président de l'association'. Owner decision 2026-12-17 (final): the Mélenchon rule applies. The role 'founder_without_title' is information only. La France humaniste texts are S3 only from the candidacy date, 2026-11-20."
     },
     {
       "candidate_id": "zemmour",
