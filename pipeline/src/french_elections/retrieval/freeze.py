@@ -4,7 +4,7 @@ The functions of this module make ``documents.jsonl``, ``queries.jsonl`` and the
 texts in a run folder. Each stream has one entry point for each candidate:
 
 - ``freeze_official`` (stream O), ``freeze_press`` (stream W), ``freeze_speeches`` (stream P)
-- ``list_videos`` then ``take_videos`` (stream V)
+- ``list_videos``, ``fetch_guest_captions`` and ``take_videos`` (stream V)
 - ``finish_documents`` (clean the texts and write the two files)
 
 Each function reads the network only through an injected ``fetch`` function or a
@@ -27,7 +27,7 @@ import time
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -1001,7 +1001,7 @@ def write_guest_candidates(run_dir: Path) -> str:
     return core.write_jsonl(run_dir / "guest_candidates.jsonl", rows)
 
 
-def _polite_captions(url: str) -> list[TranscriptSegment]:
+def fetch_polite_captions(url: str) -> list[TranscriptSegment]:
     YOUTUBE_THROTTLE.wait(YOUTUBE_HOST)
     try:
         return fetch_ytdlp_captions(url, "fr")
@@ -1012,7 +1012,7 @@ def _polite_captions(url: str) -> list[TranscriptSegment]:
 def fetch_captions(
     row: Mapping[str, Any],
     run_dir: Path,
-    captions: Callable[[str], list[TranscriptSegment]] = _polite_captions,
+    captions: Callable[[str], list[TranscriptSegment]] = fetch_polite_captions,
 ) -> list[list[Any]]:
     """Return the caption segments ``[[start, end, text], ...]`` of a video and store them.
 
@@ -1029,12 +1029,49 @@ def fetch_captions(
     return segments
 
 
+def fetch_guest_captions(
+    run_dir: Path,
+    candidate_ids: Collection[str] = (),
+    captions: Callable[[str], list[TranscriptSegment]] = fetch_polite_captions,
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict[str, int]:
+    """Download the captions of the guest candidates before the guest check (P2).
+
+    The guest check needs the first 300 words of the captions. This function reads
+    ``guest_candidates.jsonl`` and stores the captions of each video with ``fetch_captions``.
+    It uses the same pacing as ``take_videos``. A stored file is not downloaded again,
+    so ``take_videos`` reuses it. ``candidate_ids`` limits the work to some candidates.
+    A video without captions stays without files: the guest check gets an empty text.
+    On an HTTP 429 or a bot check the function waits and stops. Then ``walled`` is 1.
+    Return the counts ``downloaded``, ``stored``, ``failed`` and ``walled``.
+    """
+    counts = {"downloaded": 0, "stored": 0, "failed": 0, "walled": 0}
+    for row in core.read_jsonl(run_dir / "guest_candidates.jsonl"):
+        if candidate_ids and row["candidate_id"] not in candidate_ids:
+            continue
+        if (run_dir / "text" / f"{row['doc_id']}.json").exists():
+            counts["stored"] += 1
+            continue
+        try:
+            fetch_captions(row, run_dir, captions)
+            counts["downloaded"] += 1
+        except CaptionNotFoundError:
+            counts["failed"] += 1
+        except Exception as error:  # noqa: BLE001 - yt-dlp and httpx raise many types
+            if WALL_TEXT.search(str(error)):
+                counts["walled"] = 1
+                sleep(BACKOFF_SECONDS)
+                break
+            counts["failed"] += 1
+    return counts
+
+
 def take_videos(
     frame: Mapping[str, Any],
     candidate: dict[str, Any],
     seed: str,
     run_dir: Path,
-    captions: Callable[[str], list[TranscriptSegment]] = _polite_captions,
+    captions: Callable[[str], list[TranscriptSegment]] = fetch_polite_captions,
     sleep: Callable[[float], None] = time.sleep,
 ) -> list[dict[str, Any]]:
     """Take the videos of one candidate after the guest check and download their captions.
@@ -1399,7 +1436,7 @@ def fetch_live_documents(
     fetch: Fetch,
     runner: Runner = run_ytdlp,
     cache_dir: Path = CACHE_DIR,
-    captions: Callable[[str], list[TranscriptSegment]] = _polite_captions,
+    captions: Callable[[str], list[TranscriptSegment]] = fetch_polite_captions,
     sleep: Callable[[float], None] = time.sleep,
 ) -> list[dict[str, Any]]:
     """Freeze the live results and write ``documents_live.jsonl`` (stream ``L``).

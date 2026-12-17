@@ -731,6 +731,62 @@ def test_take_videos_needs_the_lock(run_dir: Path, tmp_path: Path) -> None:
         freeze.take_videos(FRAME, ATTAL, SEED, run_dir, fake_captions, SLEEPS.append)
 
 
+def test_guest_captions_come_before_the_guest_check_and_take_videos_reuses_them(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    runner = video_world()
+    rows = freeze.list_videos(FRAME, ATTAL, SEED, run_dir, runner, tmp_path / "c", SLEEPS.append)
+    freeze.write_guest_candidates(run_dir)
+    ok = [r for r in rows if r["code"] == "OK"]
+    calls: list[str] = []
+
+    def captions(url: str) -> list[TranscriptSegment]:
+        calls.append(url)
+        if url.endswith(vid(14)):
+            raise CaptionNotFoundError("none")
+        return fake_captions(url)
+
+    # No guests.jsonl yet: the download needs no guest decision.
+    counts = freeze.fetch_guest_captions(run_dir, captions=captions, sleep=SLEEPS.append)
+    assert counts == {"downloaded": len(ok) - 1, "stored": 0, "failed": 1, "walled": 0}
+    assert len(calls) == len(ok)
+    assert len(list((run_dir / "text").glob("*.json"))) == len(ok) - 1
+    # A second call downloads only the video that failed.
+    calls.clear()
+    counts = freeze.fetch_guest_captions(run_dir, captions=captions, sleep=SLEEPS.append)
+    assert counts["stored"] == len(ok) - 1 and len(calls) == 1
+    # take-videos does not download a stored caption again.
+    guests_file(run_dir, rows, {})
+    calls.clear()
+    freeze.take_videos(FRAME, ATTAL, SEED, run_dir, captions, SLEEPS.append)
+    assert all(u.endswith(vid(14)) for u in calls)  # only the video without stored captions
+
+
+def test_guest_captions_stop_on_a_wall_and_keep_the_stored_files(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    runner = video_world()
+    freeze.list_videos(FRAME, ATTAL, SEED, run_dir, runner, tmp_path / "c", SLEEPS.append)
+    freeze.write_guest_candidates(run_dir)
+    state = {"n": 0}
+
+    def captions(url: str) -> list[TranscriptSegment]:
+        state["n"] += 1
+        if state["n"] == 3:
+            raise RuntimeError("HTTP Error 429: Too Many Requests")
+        return fake_captions(url)
+
+    sleeps: list[float] = []
+    counts = freeze.fetch_guest_captions(run_dir, captions=captions, sleep=sleeps.append)
+    assert counts == {"downloaded": 2, "stored": 0, "failed": 0, "walled": 1}
+    assert sleeps == [freeze.BACKOFF_SECONDS]
+    assert len(list((run_dir / "text").glob("*.json"))) == 2
+    # A candidate that is not in the list gets no download.
+    state["n"] = 0
+    assert freeze.fetch_guest_captions(run_dir, ["nobody"], captions, sleeps.append)["stored"] == 0
+    assert state["n"] == 0
+
+
 # ---------------------------------------------------------------------------------------
 # Stream P
 # ---------------------------------------------------------------------------------------

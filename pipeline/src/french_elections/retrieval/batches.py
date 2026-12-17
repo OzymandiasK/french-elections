@@ -629,7 +629,7 @@ def check_screening(
     screener: str,
     out_path: Path,
 ) -> list[dict[str, Any]]:
-    """Check the lines of a screener and write ``screening.jsonl`` or ``screening_2.jsonl``.
+    """Check the lines of a screener and write a wave file or ``screening_2.jsonl``.
 
     A line must be for a passage and an item of the tasks, once. The code and the flags
     must be valid, each clause must exist in the item, and ``claim`` must be ``null``.
@@ -680,6 +680,44 @@ def check_screening(
         rejects.append({"reason": "missing", "line": {"mask_key": mask, "item_id": item_id}})
     _write_run_file(out_path, kept.values(), lambda r: (r["mask_key"], r["item_id"]))
     return rejects
+
+
+def wave_file(wave: int) -> str:
+    """Return the file name of one screening wave: ``screening_w1.jsonl`` to ``_w3.jsonl``."""
+    if wave not in (1, 2, 3):
+        raise ValueError("a wave is 1, 2 or 3")
+    return f"screening_w{wave}.jsonl"
+
+
+def wave_files(run_dir: Path, up_to: int = 3) -> list[str]:
+    """Return the names of the wave files up to a wave. The waves must have no gap."""
+    names = [wave_file(w) for w in range(1, up_to + 1)]
+    found = [n for n in names if (run_dir / n).exists()]
+    if not found or found != names[: len(found)]:
+        raise ValueError(f"the wave files have a gap or none exists: {found}")
+    return found
+
+
+def merge_screening(run_dir: Path) -> list[dict[str, Any]]:
+    """Join the locked wave files into ``screening.jsonl`` (not locked yet) and return its rows.
+
+    Each wave file must be locked. A pair (passage, item) must be in one wave only.
+    The rows are sorted by ``mask_key`` and ``item_id``. The function refuses to write over
+    an existing ``screening.jsonl``: the merge is done once, after the last wave.
+    """
+    if (run_dir / "screening.jsonl").exists():
+        raise FileExistsError("screening.jsonl exists: the merge is done once")
+    merged: dict[tuple[str, str], dict[str, Any]] = {}
+    for name in wave_files(run_dir):
+        core.check_lock(run_dir, name)
+        for row in core.read_jsonl(run_dir / name):
+            key = (row["mask_key"], row["item_id"])
+            if key in merged:
+                raise ValueError(f"{key} is in more than one wave")
+            merged[key] = row
+    rows = [merged[k] for k in sorted(merged)]
+    core.write_jsonl(run_dir / "screening.jsonl", rows)
+    return rows
 
 
 def _ceil_share(count: int) -> int:
