@@ -16,6 +16,14 @@ export interface QuizCopy {
   introLead: string;
   introMethodology: string;
   introBlindPledge: string;
+  introViewResultsCta: string;
+  introHideResultsCta: string;
+  browseResultsBannerSub: string;
+  browseResultsLoading: string;
+  browseHistogramsSub: string;
+  browseHistogramsGatedNote: (current: string, threshold: string) => string;
+  browseResultsCountBadge: (count: string) => string;
+  browseStartQuizCta: string;
   introStep1Title: string;
   introStep1Body: string;
   introStep2Title: string;
@@ -158,6 +166,17 @@ const FR_COPY: QuizCopy = {
     `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Le classement repose sur la distance L1 pondérée par question, évitant que des désaccords opposés ne s’annulent.`,
   introBlindPledge:
     `Protocole strictement anonyme${NNBSP}: zéro compte, zéro cookie, zéro adresse IP stockée. Vos réponses individuelles ne quittent jamais votre navigateur.`,
+  introViewResultsCta: "Voir les résultats des répondants",
+  introHideResultsCta: "Masquer les résultats des répondants",
+  browseResultsBannerSub:
+    `Résultats agrégés et anonymes de l’ensemble des répondants du site (aucune réponse individuelle n’est consultable ni stockée).`,
+  browseResultsLoading: "Chargement des agrégats anonymes…",
+  browseHistogramsSub:
+    "Répartition agrégée et anonyme des réponses sur les propositions du questionnaire (échantillon web volontaire).",
+  browseHistogramsGatedNote: (current, threshold) =>
+    `Les distributions agrégées du site s’affichent automatiquement dès ${threshold} participations complètes afin de respecter le seuil de confidentialité CNIL (${current} / ${threshold} enregistrées).`,
+  browseResultsCountBadge: (count) => `${count} participations anonymes enregistrées`,
+  browseStartQuizCta: "Répondre au questionnaire",
   introStep1Title: "1. Quinze propositions à l’aveugle",
   introStep1Body:
     "Ordre tiré aléatoirement, échelle en cinq points, option «\u202FSans opinion\u202F» séparée et pondération prioritaire (2×) sur les thèmes qui comptent le plus pour vous.",
@@ -355,6 +374,17 @@ const EN_COPY: QuizCopy = {
     "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Candidate rankings use weighted multi-dimensional L1 agreement so opposing views never cancel each other out.",
   introBlindPledge:
     "Strictly anonymous protocol: zero accounts, zero cookies, zero IP logging. Your individual answers never leave your browser.",
+  introViewResultsCta: "View respondent results",
+  introHideResultsCta: "Hide respondent results",
+  browseResultsBannerSub:
+    "Anonymous site-wide aggregates across all opt-in respondents (individual answers are never stored or viewable).",
+  browseResultsLoading: "Loading anonymous aggregates…",
+  browseHistogramsSub:
+    "Anonymous aggregate response distribution across the questionnaire’s propositions (opt-in web sample).",
+  browseHistogramsGatedNote: (current, threshold) =>
+    `Site-wide aggregate histograms unlock automatically once ${threshold} full completions are recorded to satisfy the CNIL privacy threshold (${current} / ${threshold} recorded).`,
+  browseResultsCountBadge: (count) => `${count} anonymous completions recorded`,
+  browseStartQuizCta: "Take the questionnaire",
   introStep1Title: "1. Fifteen candidate-blind items",
   introStep1Body:
     "Randomized order, clean 5-point scale, separate “No opinion / Skip” option, and optional double weight (2×) on issues that matter most to you.",

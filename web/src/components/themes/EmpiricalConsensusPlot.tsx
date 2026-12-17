@@ -42,6 +42,7 @@ const PLOT_R = SVG_W - 72;
 const EMPIRICAL_AXIS_Y = 128;
 const EMPIRICAL_BAND_TOP = 88;
 const EMPIRICAL_BAND_H = EMPIRICAL_AXIS_Y - EMPIRICAL_BAND_TOP;
+const EMPIRICAL_SVG_H = EMPIRICAL_AXIS_Y + 34;
 
 const LIKERT_STOPS: readonly LikertValue[] = [-1, -0.5, 0, 0.5, 1];
 const PORTRAIT_R = 18;
@@ -164,7 +165,7 @@ export function EmpiricalConsensusPlot({
     };
   }, [range.low, range.high, range.central_estimate]);
 
-  // Lower D3 linear scale & collision-free stacked candidate medallions
+  // Lower D3 linear scale & collision-free stacked candidate medallions (own SVG beneath explicit claim)
   const candidateLayout = useMemo(() => {
     if (!activeQuizItem) {
       return {
@@ -172,9 +173,8 @@ export function EmpiricalConsensusPlot({
         nodes: [] as PlottedCandidateNode[],
         unstated: [] as BriefCandidateSummary[],
         scale: scaleLinear().domain([-1, 1]).range([PLOT_L + 56, PLOT_R - 56]),
-        trackY: EMPIRICAL_AXIS_Y + 46,
-        svgHeight: EMPIRICAL_AXIS_Y + 56,
-        dividerY: EMPIRICAL_AXIS_Y + 40,
+        trackY: 64,
+        svgHeight: 110,
       };
     }
 
@@ -218,11 +218,10 @@ export function EmpiricalConsensusPlot({
       if (rows > maxRows) maxRows = rows;
     }
 
-    const dividerY = EMPIRICAL_AXIS_Y + 48;
-    const registerTopY = dividerY + 40;
-    const stackHeight = maxRows * ROW_STEP + 24;
-    const trackY = registerTopY + stackHeight;
-    const svgHeight = trackY + 50;
+    const topPadding = 16;
+    const stackHeight = maxRows * ROW_STEP + 20;
+    const trackY = topPadding + stackHeight;
+    const svgHeight = trackY + 42;
 
     const nodes: PlottedCandidateNode[] = [];
     for (const stop of LIKERT_STOPS) {
@@ -277,7 +276,6 @@ export function EmpiricalConsensusPlot({
       scale: stanceScale,
       trackY,
       svgHeight,
-      dividerY,
     };
   }, [activeQuizItem, candidatesById, masked]);
 
@@ -331,37 +329,6 @@ export function EmpiricalConsensusPlot({
         </button>
       </div>
 
-      {/* Multi-proposition Bret Victor underlined switcher when a brief links 2 core items */}
-      {coreItemsWithStances.length > 1 && (
-        <div className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-[var(--rule)] py-2 text-[0.84rem]">
-          <span className="font-serif italic text-[var(--ink-faint)]">
-            {copy.propositionSwitchPrefix}
-          </span>
-          {coreItemsWithStances.map((item, idx) => {
-            const isActive = idx === safeItemIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveItemIdx(idx);
-                  setLockedCandidateId(null);
-                  setHoveredCandidateId(null);
-                }}
-                aria-pressed={isActive}
-                className={`pb-[1px] transition-colors duration-150 ${
-                  isActive
-                    ? "border-b-[1.5px] border-[var(--ochre)] font-medium text-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {copy.propositionLabel(idx + 1)}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       {/* Metric Caption Bar (direct, open paper) */}
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-[0.82rem]">
         <span className="font-serif text-[0.94rem] text-[var(--ink)]">
@@ -372,28 +339,14 @@ export function EmpiricalConsensusPlot({
         </span>
       </div>
 
-      {/* Main D3 / SVG Dual-Register Plate (0px outer frame, 0 vertical gridlines) */}
+      {/* Register 1: D3 / SVG Empirical Consensus Range (0px outer frame, 0 vertical gridlines) */}
       <div className="w-full overflow-x-clip">
         <svg
-          viewBox={`0 0 ${SVG_W} ${candidateLayout.svgHeight}`}
+          viewBox={`0 0 ${SVG_W} ${EMPIRICAL_SVG_H}`}
           className="block h-auto w-full select-none overflow-visible"
           role="img"
           aria-label={copy.spectrumAriaLabel(pickLocaleText(brief.title, locale))}
         >
-          <defs>
-            {candidateLayout.nodes.map(({ candidate, cx, cy }) => {
-              // Strictly veil clipPath IDs when Mode Masqué is active so 0 candidate slugs appear in DOM
-              const clipId = masked
-                ? `clip-spectrum-masked-${candidate.maskedLetter}`
-                : `clip-spectrum-${candidate.id}`;
-              return (
-                <clipPath key={clipId} id={clipId}>
-                  <circle cx={cx} cy={cy} r={PORTRAIT_R - 1} />
-                </clipPath>
-              );
-            })}
-          </defs>
-
           {/* ================= REGISTER 1: EMPIRICAL CONSENSUS RANGE ================= */}
           <g>
             {/* Shaded plausibility band */}
@@ -592,32 +545,84 @@ export function EmpiricalConsensusPlot({
               {centralFormatted} {unitText}
             </text>
           </g>
+        </svg>
+      </div>
 
-          {/* ================= REGISTER 2: LINKED CANDIDATE POSITIONS ================= */}
-          {candidateLayout.hasCandidates && activeQuizItem && (
-            <g>
-              {/* Hairline register separator */}
-              <line
-                x1={PLOT_L}
-                x2={PLOT_R}
-                y1={candidateLayout.dividerY}
-                y2={candidateLayout.dividerY}
-                stroke="var(--rule)"
-                strokeWidth={1}
-              />
+      {/* ================= REGISTER 2: EXPLICIT BENCHMARK CLAIM + CANDIDATE POSITIONS ================= */}
+      {candidateLayout.hasCandidates && activeQuizItem && (
+        <div className="mt-6 border-t border-[var(--rule)] pt-5">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+            <span className="editorial-kicker text-[var(--ink-muted)]">
+              {copy.candidatesClaimKicker}
+            </span>
 
-              {/* Direct register caption on left */}
-              <text
-                x={PLOT_L}
-                y={candidateLayout.dividerY + 21}
-                fill="var(--ink-muted)"
-                fontSize={11}
-                fontFamily="var(--font-kicker)"
-                fontWeight={600}
-                letterSpacing="0.13em"
-              >
-                {copy.candidatesRegisterHeading.toUpperCase()}
-              </text>
+            {coreItemsWithStances.length > 1 && (
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.84rem]">
+                <span className="font-serif italic text-[var(--ink-faint)]">
+                  {copy.propositionSwitchPrefix}
+                </span>
+                {coreItemsWithStances.map((item, idx) => {
+                  const isActive = idx === safeItemIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveItemIdx(idx);
+                        setLockedCandidateId(null);
+                        setHoveredCandidateId(null);
+                      }}
+                      aria-pressed={isActive}
+                      className={`pb-[1px] transition-colors duration-150 ${
+                        isActive
+                          ? "border-b-[1.5px] border-[var(--ochre)] font-medium text-[var(--ink)]"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {copy.propositionLabel(idx + 1)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Prominent explicit claim directly above the candidate stance scale */}
+          <blockquote className="m-0 border-l-2 border-[var(--ochre)] pl-4">
+            <p className="m-0 max-w-[74ch] font-serif text-[1.12rem] leading-[1.44] text-[var(--ink)] sm:text-[1.18rem]">
+              {locale === "fr"
+                ? `«\u202F${pickLocaleText(activeQuizItem.statement, locale)}\u202F»`
+                : `“${pickLocaleText(activeQuizItem.statement, locale)}”`}
+            </p>
+            <p className="mb-0 mt-1.5 max-w-[74ch] text-[0.82rem] leading-[1.45] text-[var(--ink-muted)]">
+              {copy.candidatesClaimScaleHint}
+            </p>
+          </blockquote>
+
+          <div className="mt-4 w-full overflow-x-clip">
+            <svg
+              viewBox={`0 0 ${SVG_W} ${candidateLayout.svgHeight}`}
+              className="block h-auto w-full select-none overflow-visible"
+              role="img"
+              aria-label={copy.candidatesAriaLabel(
+                pickLocaleText(activeQuizItem.statement, locale),
+              )}
+            >
+              <defs>
+                {candidateLayout.nodes.map(({ candidate, cx, cy }) => {
+                  // Strictly veil clipPath IDs when Mode Masqué is active so 0 candidate slugs appear in DOM
+                  const clipId = masked
+                    ? `clip-spectrum-masked-${candidate.maskedLetter}`
+                    : `clip-spectrum-${candidate.id}`;
+                  return (
+                    <clipPath key={clipId} id={clipId}>
+                      <circle cx={cx} cy={cy} r={PORTRAIT_R - 1} />
+                    </clipPath>
+                  );
+                })}
+              </defs>
+
+              <g>
 
               {/* Likert baseline track */}
               <line
@@ -798,19 +803,15 @@ export function EmpiricalConsensusPlot({
                   </g>
                 );
               })}
-            </g>
-          )}
-        </svg>
-      </div>
+              </g>
+            </svg>
+          </div>
+        </div>
+      )}
 
-      {/* Benchmark Proposition Statement + Interactive Specimen Reading Strip */}
+      {/* Interactive Specimen Reading Strip (rationale & primary sources for hovered/selected portrait) */}
       {activeQuizItem ? (
         <div className="mt-3 border-t border-[var(--rule)] pt-4">
-          <p className="mb-3 mt-0 max-w-[78ch] font-serif text-[0.98rem] italic leading-[1.48] text-[var(--ink-muted)]">
-            {locale === "fr"
-              ? `«\u202F${pickLocaleText(activeQuizItem.statement, locale)}\u202F»`
-              : `“${pickLocaleText(activeQuizItem.statement, locale)}”`}
-          </p>
 
           {/* Unoccluded open-paper Specimen Reading Strip */}
           {inspectedNode ? (

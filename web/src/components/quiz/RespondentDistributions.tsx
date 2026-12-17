@@ -22,6 +22,12 @@ interface RespondentDistributionsProps {
   candidates: readonly HydratedCandidate[];
   rankedMatches: readonly HybridMatchResult[];
   stats: QuizStatsSnapshot | null;
+  /** When true, displays site-wide aggregates without requiring user answers. */
+  browseOnly?: boolean;
+  /** True while `/api/quiz/stats` is actively loading in browse-only mode. */
+  loading?: boolean;
+  /** Optional callback to start the quiz directly from the browse-only panel. */
+  onStartQuiz?: () => void;
 }
 
 const BUCKET_ORDER: readonly LikertBucketKey[] = [
@@ -39,6 +45,9 @@ export function RespondentDistributions({
   candidates,
   rankedMatches,
   stats,
+  browseOnly = false,
+  loading = false,
+  onStartQuiz,
 }: RespondentDistributionsProps) {
   const locale = useLocale() as AppLocale;
   const copy = getQuizCopy(locale);
@@ -71,9 +80,10 @@ export function RespondentDistributions({
     ? filteredItems
     : filteredItems.slice(0, 5);
 
-  const userTopMatchId = rankedMatches[0]?.matchPct != null
-    ? rankedMatches[0].candidateId
-    : null;
+  const userTopMatchId =
+    !browseOnly && rankedMatches[0]?.matchPct != null
+      ? rankedMatches[0].candidateId
+      : null;
 
   // Prepare Top-Match distribution entries (sorted descending by aggregate count)
   const topMatchRows = useMemo(() => {
@@ -100,12 +110,43 @@ export function RespondentDistributions({
         <div>
           <div className="editorial-kicker">{copy.distributionsSectionKicker}</div>
           <h2 className="enquete-h2 mt-1">{copy.distributionsSectionTitle}</h2>
+          {browseOnly && (
+            <p className="mb-0 mt-1.5 max-w-[66ch] text-[0.84rem] leading-[1.48] text-[var(--ink-muted)]">
+              {copy.browseResultsBannerSub}
+              {!loading && stats && (
+                <>
+                  {" "}
+                  <span className="tabular font-medium text-[var(--ink)]">
+                    {copy.browseResultsCountBadge(
+                      formatNumber(totalCompletions, locale, 0),
+                    )}
+                  </span>
+                </>
+              )}
+            </p>
+          )}
         </div>
-        <span className="text-[0.76rem] italic text-[var(--ink-faint)]">
-          {copy.optInDisclaimerBadge}
-        </span>
+        <div className="flex flex-wrap items-baseline gap-4">
+          {browseOnly && onStartQuiz && (
+            <button
+              type="button"
+              onClick={onStartQuiz}
+              className="border-b-[1.5px] border-[var(--ochre)] pb-0.5 font-serif text-[0.95rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)]"
+            >
+              {copy.browseStartQuizCta} →
+            </button>
+          )}
+          <span className="text-[0.76rem] italic text-[var(--ink-faint)]">
+            {copy.optInDisclaimerBadge}
+          </span>
+        </div>
       </div>
 
+      {browseOnly && loading && stats === null ? (
+        <p className="m-0 py-4 font-serif text-[0.95rem] italic text-[var(--ink-muted)]">
+          {copy.browseResultsLoading}
+        </p>
+      ) : (
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-12">
         {/* Widget (3): Per-Question Respondent Histograms */}
         <div>
@@ -115,7 +156,7 @@ export function RespondentDistributions({
                 {copy.histogramsHeading}
               </h3>
               <p className="mb-0 mt-1 text-[0.8rem] text-[var(--ink-faint)]">
-                {copy.histogramsSub}
+                {browseOnly ? copy.browseHistogramsSub : copy.histogramsSub}
               </p>
             </div>
 
@@ -153,7 +194,9 @@ export function RespondentDistributions({
           {!thresholdMet && (
             <div className="mt-4 border-l-2 border-[var(--ochre)] bg-[var(--paper-recessed)] px-4 py-3 text-[0.81rem] leading-[1.48] text-[var(--ink-muted)]">
               <p className="m-0">
-                {copy.histogramsGatedNote(
+                {(browseOnly
+                  ? copy.browseHistogramsGatedNote
+                  : copy.histogramsGatedNote)(
                   formatNumber(totalCompletions, locale, 0),
                   formatNumber(threshold, locale, 0),
                 )}
@@ -200,7 +243,7 @@ export function RespondentDistributions({
                   {/* 6-Bucket Hairline Histogram Bars */}
                   <div className="space-y-1.5">
                     {BUCKET_ORDER.map((bucket) => {
-                      const isUserBucket = userBucket === bucket;
+                      const isUserBucket = !browseOnly && userBucket === bucket;
                       const count = agg ? agg[bucket] : 0;
                       const pct =
                         agg && aggTotal > 0 ? (count / aggTotal) * 100 : null;
@@ -378,6 +421,7 @@ export function RespondentDistributions({
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

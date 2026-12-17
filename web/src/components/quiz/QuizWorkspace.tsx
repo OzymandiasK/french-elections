@@ -122,6 +122,8 @@ export function QuizWorkspace({
 
   // Live CNIL anonymous stats snapshot from `/api/quiz/stats`
   const [stats, setStats] = useState<QuizStatsSnapshot | null>(null);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [showCommunityResults, setShowCommunityResults] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
   const syncRef = useRef<EphemeralSyncState>(createInitialSyncState());
   const syncQueueRef = useRef<Promise<void>>(Promise.resolve());
@@ -185,10 +187,12 @@ export function QuizWorkspace({
         ? (deepenOrder[currentDeepenIdx] ?? null)
         : null;
 
-  // Fetch initial anonymous aggregate stats cleanly when entering results if not yet synced
+  // Fetch anonymous aggregate stats when viewing results OR browsing site-wide results from intro
   useEffect(() => {
-    if (phase !== "results" || stats !== null) return;
+    const needsStats = phase === "results" || showCommunityResults;
+    if (!needsStats || stats !== null) return;
     let cancelled = false;
+    setStatsLoading(true);
     void fetch("/api/quiz/stats", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: QuizStatsSnapshot | null) => {
@@ -198,11 +202,14 @@ export function QuizWorkspace({
       })
       .catch(() => {
         // Keep graceful offline fallback
+      })
+      .finally(() => {
+        if (!cancelled) setStatsLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [phase, stats]);
+  }, [phase, showCommunityResults, stats]);
 
   // Atomic `core_completion` submission covering all 15..40 pre-results answered items
   const submitCoreCompletion = useCallback(
@@ -336,6 +343,7 @@ export function QuizWorkspace({
     setVisitedIds(new Set());
     setCoreCoords(null);
     setExpandedCandidateId(null);
+    setShowCommunityResults(false);
     setSyncStatus("idle");
     syncRef.current = createInitialSyncState();
     setPhase((prev) => transitionQuizPhase(prev, "start"));
@@ -831,13 +839,37 @@ export function QuizWorkspace({
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-4">
                 <button
                   type="button"
                   onClick={handleStart}
                   className="border-b-2 border-[var(--ochre)] pb-1 font-serif text-[1.28rem] font-medium text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent-hover)] active:scale-[0.98]"
                 >
                   {sharedPlacement ? copy.sharedBannerCta : t("startCta")} →
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowCommunityResults((prev) => {
+                      const next = !prev;
+                      if (next && typeof document !== "undefined") {
+                        requestAnimationFrame(() => {
+                          document
+                            .getElementById("quiz-community-results")
+                            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
+                      }
+                      return next;
+                    });
+                  }}
+                  aria-expanded={showCommunityResults}
+                  aria-controls="quiz-community-results"
+                  className="border-b border-[var(--rule-strong)] pb-1 font-serif text-[1.04rem] font-normal text-[var(--ink-muted)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--ink)] active:scale-[0.98]"
+                >
+                  {showCommunityResults
+                    ? copy.introHideResultsCta
+                    : copy.introViewResultsCta}
                 </button>
               </div>
             </div>
@@ -876,6 +908,21 @@ export function QuizWorkspace({
               </div>
             </aside>
           </div>
+
+          {showCommunityResults && (
+            <div id="quiz-community-results" className="mt-10 scroll-mt-20">
+              <RespondentDistributions
+                answeredItems={baseCoreItems}
+                responses={{}}
+                candidates={candidates}
+                rankedMatches={[]}
+                stats={stats}
+                browseOnly
+                loading={statsLoading}
+                onStartQuiz={handleStart}
+              />
+            </div>
+          )}
         </section>
       )}
 

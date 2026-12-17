@@ -59,6 +59,9 @@ export interface ThemesCopy {
 
   // Candidate stance overlay on the empirical plot
   candidatesRegisterHeading: string;
+  candidatesClaimKicker: string;
+  candidatesClaimScaleHint: string;
+  candidatesAriaLabel: (statement: string) => string;
   propositionSwitchPrefix: string;
   propositionLabel: (index: number) => string;
   stanceAxisLeft: string;
@@ -179,6 +182,11 @@ const FR_COPY: ThemesCopy = {
   plausibilityBandCaption: "Zone de plausibilité empirique",
 
   candidatesRegisterHeading: "Positions documentées des candidats sur ce débat",
+  candidatesClaimKicker: "PROPOSITION TESTÉE · POSITION DES CANDIDATS",
+  candidatesClaimScaleHint:
+    "De gauche (opposé à cette proposition) à droite (favorable à cette proposition). Cliquez sur un portrait pour lire la justification sourcée.",
+  candidatesAriaLabel: (statement) =>
+    `Positions documentées des candidats sur la proposition${NNBSP}: ${statement}`,
   propositionSwitchPrefix: `Proposition de référence${NNBSP}:`,
   propositionLabel: (index) => `Proposition ${index}`,
   stanceAxisLeft: "Tout à fait opposé",
@@ -339,6 +347,11 @@ const EN_COPY: ThemesCopy = {
   plausibilityBandCaption: "Empirical plausibility band",
 
   candidatesRegisterHeading: "Documented contender positions on this debate",
+  candidatesClaimKicker: "BENCHMARK CLAIM · CANDIDATE POSITIONS",
+  candidatesClaimScaleHint:
+    "From left (opposed to this claim) to right (in favor of this claim). Click any portrait to read the sourced rationale.",
+  candidatesAriaLabel: (statement) =>
+    `Documented candidate positions on the claim: ${statement}`,
   propositionSwitchPrefix: "Benchmark proposition:",
   propositionLabel: (index) => `Proposition ${index}`,
   stanceAxisLeft: "Strongly opposed",

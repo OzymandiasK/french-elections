@@ -4,6 +4,19 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.2.4] — 2026-12-17
+
+### Delivered — Single-Header Candidate Directory, Quiz Aggregate Results Viewer & Explicit Topic Claims
+- **Home Hero Chapô & Single-Header Candidate Directory (`web/messages/{fr,en}.json`, `web/src/components/compass/CompassStage.tsx`):**
+  - Tightened the home hero chapô to the single action sentence (`Survolez un visage pour consulter ses positions et vérifications, ou masquez les identités pour juger sans étiquette.` / `Hover any figure to examine positions and empirical checks, or veil identities to judge without party cues.`).
+  - Converted the home candidate directory into a clean single-header tabular grid (`Candidat` | `Intentions de vote` | `Véracité pondérée`) so column labels appear once at the top rather than repeating on every row.
+- **Quiz Site-Wide Respondent Results Without Answering (`web/src/components/quiz/QuizWorkspace.tsx`, `RespondentDistributions.tsx`, `copy.ts`):**
+  - Added a `Voir les résultats des répondants` / `View respondent results` button directly on the `/quiz` intro view, fetching `/api/quiz/stats` on demand to display the live anonymous respondent count, CNIL 25-completion privacy threshold progress, and (once unlocked) full per-question histograms and top-match distribution without requiring visitors to answer the quiz first.
+- **Explicit Benchmark Claim Above Topic Candidate Positions (`web/src/components/themes/EmpiricalConsensusPlot.tsx`, `copy.ts`):**
+  - Separated the empirical consensus range register from the candidate stance register and placed a prominent quoted benchmark claim (`PROPOSITION TESTÉE · POSITION DES CANDIDATS` / `BENCHMARK CLAIM · CANDIDATE POSITIONS`) with clear left-to-right axis guidance directly above the candidate medallions so readers immediately see which exact proposition candidates oppose or support.
+
+---
+
 ## [v0.2.3] — 2026-12-17
 
 ### Delivered — Tighter Home Hero Copy & Candidate Directory Veracity Column

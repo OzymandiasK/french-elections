@@ -1932,77 +1932,100 @@ export function CompassStage({
           </Link>
         </div>
 
-        <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-          {directoryNodes.map((node) => {
-            const {
-              cand,
-              ringColor,
-              ringColorDark,
-              isArchived,
-              isPartialCoverage,
-              snapshotPolling,
-              untestedInWindow,
-              filteredClaims,
-              veracity,
-            } = node;
-            const portraitRingDark =
-              cand.hasCoordinates && selectedDomain === "all"
-                ? cand.ringColorDark
-                : ringColorDark;
-            const isPilotVeracity =
-              veracity.weighted_score != null &&
-              isPilotVeracitySample(veracity.scored_claim_count);
-            return (
-              <div
-                key={cand.id}
-                className="flex flex-wrap items-center justify-between gap-4 py-3"
-              >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <CandidatePortrait
-                    candidateName={cand.name}
-                    maskedLetter={cand.maskedLetter}
-                    portraitPlateUrl={cand.portraitPlateUrl}
-                    blindSealUrl={cand.blindSealUrl}
-                    ringColor={ringColor}
-                    ringColorDark={portraitRingDark}
-                    size={44}
-                    dashedRing={isArchived || isPartialCoverage}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2 font-serif text-[1.08rem] font-medium text-[var(--ink)]">
-                      <span>
-                        {masked
-                          ? tMask("candidateCode", {
-                              letter: cand.maskedLetter,
-                            })
-                          : cand.name}
-                      </span>
-                      {!masked && isArchived && (
-                        <span className="font-serif text-[0.78rem] font-normal italic text-[var(--ink-faint)]">
-                          {copy.statusBadge[cand.status]}
+        <div className="border-y border-[var(--rule)]">
+          {/* Single column header row (never repeated per candidate) */}
+          <div className="grid grid-cols-[minmax(0,1fr)_76px_84px] items-end gap-x-3 border-b border-[var(--rule)] py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.07em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1fr)_130px_148px_126px] sm:gap-x-5">
+            <div>{locale === "fr" ? "Candidat" : "Candidate"}</div>
+            <div className="text-right leading-tight">{t("pollingLabel")}</div>
+            <div className="text-right leading-tight">{t("veracityLabel")}</div>
+            <div className="hidden text-right sm:block" aria-hidden="true" />
+          </div>
+
+          <div className="divide-y divide-[var(--rule)]">
+            {directoryNodes.map((node) => {
+              const {
+                cand,
+                ringColor,
+                ringColorDark,
+                isArchived,
+                isPartialCoverage,
+                snapshotPolling,
+                untestedInWindow,
+                filteredClaims,
+                veracity,
+              } = node;
+              const portraitRingDark =
+                cand.hasCoordinates && selectedDomain === "all"
+                  ? cand.ringColorDark
+                  : ringColorDark;
+              const isPilotVeracity =
+                veracity.weighted_score != null &&
+                isPilotVeracitySample(veracity.scored_claim_count);
+              const dossierAction = masked ? (
+                <button
+                  type="button"
+                  onClick={() => handleOpenSheet(cand.id, null)}
+                  className="editorial-link text-[0.82rem]"
+                >
+                  {t("openDossier")}
+                </button>
+              ) : (
+                <Link
+                  href={`/candidats/${cand.id}`}
+                  className="editorial-link text-[0.82rem]"
+                >
+                  {t("openDossier")}
+                </Link>
+              );
+
+              return (
+                <div
+                  key={cand.id}
+                  className="grid grid-cols-[minmax(0,1fr)_76px_84px] items-center gap-x-3 py-3 sm:grid-cols-[minmax(0,1fr)_130px_148px_126px] sm:gap-x-5"
+                >
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                    <CandidatePortrait
+                      candidateName={cand.name}
+                      maskedLetter={cand.maskedLetter}
+                      portraitPlateUrl={cand.portraitPlateUrl}
+                      blindSealUrl={cand.blindSealUrl}
+                      ringColor={ringColor}
+                      ringColorDark={portraitRingDark}
+                      size={44}
+                      dashedRing={isArchived || isPartialCoverage}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-2 font-serif text-[1.04rem] font-medium text-[var(--ink)] sm:text-[1.08rem]">
+                        <span className="truncate">
+                          {masked
+                            ? tMask("candidateCode", {
+                                letter: cand.maskedLetter,
+                              })
+                            : cand.name}
                         </span>
-                      )}
-                    </div>
-                    <div className="text-[0.8rem] text-[var(--ink-muted)]">
-                      {masked ? tMask("partyMasked") : cand.party}
-                    </div>
-                    {isPartialCoverage && (
-                      <div className="font-serif text-[0.72rem] italic text-[var(--ink-faint)]">
-                        {copy.directory.partialCoverageShort(
-                          cand.codedStanceCount,
-                          cand.stanceItemsTotal,
+                        {!masked && isArchived && (
+                          <span className="font-serif text-[0.78rem] font-normal italic text-[var(--ink-faint)]">
+                            {copy.statusBadge[cand.status]}
+                          </span>
                         )}
                       </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-6 text-[0.84rem]">
-                  <div className="tabular text-right">
-                    <div className="text-[0.68rem] uppercase tracking-[0.05em] text-[var(--ink-faint)]">
-                      {t("pollingLabel")}
+                      <div className="truncate text-[0.8rem] text-[var(--ink-muted)]">
+                        {masked ? tMask("partyMasked") : cand.party}
+                      </div>
+                      {isPartialCoverage && (
+                        <div className="font-serif text-[0.72rem] italic text-[var(--ink-faint)]">
+                          {copy.directory.partialCoverageShort(
+                            cand.codedStanceCount,
+                            cand.stanceItemsTotal,
+                          )}
+                        </div>
+                      )}
+                      <div className="mt-1 sm:hidden">{dossierAction}</div>
                     </div>
-                    <div className="font-serif text-[1.05rem] text-[var(--ink)]">
+                  </div>
+
+                  <div className="tabular text-right">
+                    <div className="font-serif text-[1.02rem] text-[var(--ink)] sm:text-[1.05rem]">
                       {untestedInWindow
                         ? "–"
                         : formatPercent(snapshotPolling.weightedPct, locale)}
@@ -2010,14 +2033,11 @@ export function CompassStage({
                   </div>
 
                   <div className="tabular text-right">
-                    <div className="text-[0.68rem] uppercase tracking-[0.05em] text-[var(--ink-faint)]">
-                      {t("veracityLabel")}
-                    </div>
                     <div
                       className={
                         veracity.weighted_score != null
-                          ? "font-serif text-[1.05rem] text-[var(--ink)]"
-                          : "text-[0.84rem] text-[var(--ink-muted)]"
+                          ? "font-serif text-[1.02rem] text-[var(--ink)] sm:text-[1.05rem]"
+                          : "text-[0.82rem] text-[var(--ink-muted)]"
                       }
                     >
                       {veracity.weighted_score != null
@@ -2033,26 +2053,13 @@ export function CompassStage({
                     )}
                   </div>
 
-                  {masked ? (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSheet(cand.id, null)}
-                      className="editorial-link text-[0.82rem]"
-                    >
-                      {t("openDossier")}
-                    </button>
-                  ) : (
-                    <Link
-                      href={`/candidats/${cand.id}`}
-                      className="editorial-link text-[0.82rem]"
-                    >
-                      {t("openDossier")}
-                    </Link>
-                  )}
+                  <div className="hidden text-right sm:block">
+                    {dossierAction}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Remaining tracked figures (strictly hidden in Mode Masqué) */}
