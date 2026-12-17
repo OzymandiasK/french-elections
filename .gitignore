@@ -34,3 +34,6 @@ web/out/
 web/tsconfig.tsbuildinfo
 web/next-env.d.ts
 web/public/portraits/
+
+# Retrieval protocol v1: page texts and captions stay local (copyright)
+data/runs/retrieval-v1/text/
