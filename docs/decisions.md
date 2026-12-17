@@ -128,7 +128,7 @@
 
 **Formula.** `Match(u, k) = 100 * sum(p_j * s(u_j, c_kj)) / sum(p_j)`, with the points `s` above.
 
-**Why these points.** Five conditions fix the table: identical answers give 1, opposite sides give 0, left and right are symmetric, a move toward the candidate never lowers the points, and a random answer earns the same for each stance. Then only one number is free. The value 0.25 keeps the 0.75 of the old formula for the same-side step.
+**Why these points.** Four conditions fix the table: identical answers give 1, opposite sides give 0, the table is symmetric (left and right, user and candidate), and a random answer earns the same for each stance. Then only one number is free. The value 0.25 keeps the 0.75 of the old formula for the same-side step.
 
 **Before and after** (Core-15, real stance matrix, seed 20261217, `pipeline/scripts/simulate_match_kernels.py`; ranked candidates only, except the last line):
 
