@@ -219,26 +219,22 @@ export function EditorialMethodologySections() {
               role="math"
               aria-label={
                 locale === "fr"
-                  ? "Proximité pondérée L1 entre répondant u et candidat k égale cent multiplié par un moins la somme des priorités multipliées par la valeur absolue de l’écart entre u et c, divisée par deux fois la somme des priorités"
-                  : "Weighted L1 match between user u and candidate k equals 100 times 1 minus sum of priority weights times absolute stance difference divided by 2 times sum of priority weights"
+                  ? "Proximité entre répondant u et candidat k égale cent multiplié par la somme des priorités multipliées par les points d’accord s de u et c, divisée par la somme des priorités"
+                  : "Match between user u and candidate k equals 100 times the sum of priority weights times agreement points s of u and c, divided by the sum of priority weights"
               }
             >
               <span className="italic">
                 {locale === "fr" ? "Proximité" : "Match"}(u, k) = 100 ×
               </span>
-              <span className="inline-flex items-center gap-1">
-                <span>(1 −</span>
-                <span className="inline-flex flex-col items-center leading-tight text-[0.92rem]">
-                  <span className="border-b border-[var(--ink)] px-1.5 pb-0.5">
-                    ∑ p<sub className="text-[0.68em]">j</sub> · |u
-                    <sub className="text-[0.68em]">j</sub> − c
-                    <sub className="text-[0.68em]">k,j</sub>|
-                  </span>
-                  <span className="px-1.5 pt-0.5">
-                    2 ∑ p<sub className="text-[0.68em]">j</sub>
-                  </span>
+              <span className="inline-flex flex-col items-center leading-tight text-[0.92rem]">
+                <span className="border-b border-[var(--ink)] px-1.5 pb-0.5">
+                  ∑ p<sub className="text-[0.68em]">j</sub> · s(u
+                  <sub className="text-[0.68em]">j</sub>, c
+                  <sub className="text-[0.68em]">k,j</sub>)
                 </span>
-                <span>)</span>
+                <span className="px-1.5 pt-0.5">
+                  ∑ p<sub className="text-[0.68em]">j</sub>
+                </span>
               </span>
             </div>
             <p className="mb-0 mt-3 max-w-[58ch] text-[0.83rem] leading-[1.52] text-[var(--ink-muted)]">

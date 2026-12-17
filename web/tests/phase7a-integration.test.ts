@@ -180,7 +180,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
   });
 
-  it("dynamically updates BOTH user (X, Y) coordinates and candidate L1 alignment % / rankings during Deepen Precision", () => {
+  it("dynamically updates BOTH user (X, Y) coordinates and candidate match % / rankings during Deepen Precision", () => {
     const corpus = getCorpusData();
     const activeIds = corpus.compassCandidates.map((c) => c.id);
     const coreItems = corpus.quizItems.filter((q) => q.tier === "core_15");
@@ -244,7 +244,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
       `Expected comparedItemCount > 15 after Deepen Precision, got ${refinedComparedMax}`,
     );
 
-    // Candidate L1 alignment percentages dynamically updated across contenders
+    // Candidate match percentages dynamically updated across contenders
     let changedMatchPctCount = 0;
     for (const match of refinedMatches) {
       const before = corePctById.get(match.candidateId);
@@ -258,7 +258,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
     assert.ok(
       changedMatchPctCount >= 10,
-      `Expected at least 10 active contenders to update L1 match %, got ${changedMatchPctCount}`,
+      `Expected at least 10 active contenders to update match %, got ${changedMatchPctCount}`,
     );
 
     // Ranking order itself reflects the deepen-item shift
@@ -267,7 +267,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     assert.notEqual(
       refinedOrder,
       coreOrder,
-      "Expected candidate L1 ranking order to shift after answering 6 high-variance deepen items",
+      "Expected candidate ranking order to shift after answering 6 high-variance deepen items",
     );
   });
 });

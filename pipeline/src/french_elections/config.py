@@ -99,6 +99,13 @@ VALID_PRIORITY_WEIGHTS: Final[tuple[int, ...]] = (1, 2)
 AXIS_MIN: Final[float] = -1.0
 AXIS_MAX: Final[float] = 1.0
 
+# Quiz candidate match score (D48, Methodology §5.3). Keep equal to `web/src/lib/math.ts`.
+MATCH_POINTS_IDENTICAL: Final[float] = 1.0
+MATCH_POINTS_SAME_SIDE: Final[float] = 0.75
+MATCH_POINTS_ONE_NEUTRAL: Final[float] = 0.25
+MATCH_POINTS_OPPOSED: Final[float] = 0.0
+MIN_MATCH_COVERAGE: Final[float] = 0.5
+
 # Curated balanced YouTube broadcast/interview channel roster (D37)
 YOUTUBE_CURATED_CHANNELS: Final[tuple[str, ...]] = (
     "France 2",
@@ -132,8 +139,13 @@ __all__ = [
     "DENSITY_GRID_BINS",
     "DISAGREEMENT_THRESHOLD",
     "DOCS_DIR",
+    "MATCH_POINTS_IDENTICAL",
+    "MATCH_POINTS_ONE_NEUTRAL",
+    "MATCH_POINTS_OPPOSED",
+    "MATCH_POINTS_SAME_SIDE",
     "MIN_ANON_RESPONDENTS",
     "MIN_DEEPEN_STANCE_VARIANCE",
+    "MIN_MATCH_COVERAGE",
     "PIPELINE_DIR",
     "POLL_HALF_LIFE_DAYS",
     "POLL_MIN_INSTITUTES",

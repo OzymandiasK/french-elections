@@ -6,7 +6,8 @@ import type { AppLocale } from "@/i18n/routing";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
 import {
   MIN_ANON_RESPONDENTS,
-  type HybridMatchResult,
+  topRankedCandidateId,
+  type RankedMatchResult,
   type LikertResponseMap,
 } from "@/lib/math";
 import type { PolicyDomain } from "@/lib/schemas";
@@ -20,7 +21,7 @@ interface RespondentDistributionsProps {
   answeredItems: readonly HydratedQuizItem[];
   responses: LikertResponseMap;
   candidates: readonly HydratedCandidate[];
-  rankedMatches: readonly HybridMatchResult[];
+  rankedMatches: readonly RankedMatchResult[];
   stats: QuizStatsSnapshot | null;
   /** When true, displays site-wide aggregates without requiring user answers. */
   browseOnly?: boolean;
@@ -80,10 +81,9 @@ export function RespondentDistributions({
     ? filteredItems
     : filteredItems.slice(0, 5);
 
-  const userTopMatchId =
-    !browseOnly && rankedMatches[0]?.matchPct != null
-      ? rankedMatches[0].candidateId
-      : null;
+  const userTopMatchId = browseOnly
+    ? null
+    : topRankedCandidateId(rankedMatches);
 
   // Prepare Top-Match distribution entries (sorted descending by aggregate count)
   const topMatchRows = useMemo(() => {

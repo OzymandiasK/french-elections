@@ -3,7 +3,7 @@
 Implements the psychometric and spatial equations specified in:
 - `docs/methodology.md` (§5 Political Compass Coordinate & Quiz Mathematics)
 - `docs/architecture.md` (§2.3 Privacy-by-Design Anonymous Quiz Analytics, §3.5 QuizItem)
-- `docs/decisions.md` (D20, D27, D29, D30)
+- `docs/decisions.md` (D20, D27, D29, D30, D48)
 
 All functions are pure, deterministic, and validate inputs strictly against the frozen
 pipeline constants in `french_elections.config` and Pydantic models in
@@ -22,7 +22,12 @@ from french_elections.config import (
     AXIS_MAX,
     AXIS_MIN,
     DENSITY_GRID_BINS,
+    MATCH_POINTS_IDENTICAL,
+    MATCH_POINTS_ONE_NEUTRAL,
+    MATCH_POINTS_OPPOSED,
+    MATCH_POINTS_SAME_SIDE,
     MIN_ANON_RESPONDENTS,
+    MIN_MATCH_COVERAGE,
     VALID_LIKERT_VALUES,
     VALID_PRIORITY_WEIGHTS,
 )
@@ -375,8 +380,30 @@ def compute_candidate_coordinates(
 
 
 # ---------------------------------------------------------------------------
-# Hybrid weighted multi-dimensional L1 matching (Methodology §5.3, D29)
+# Directional candidate matching (Methodology §5.3, D29, D48)
 # ---------------------------------------------------------------------------
+
+
+def compute_item_agreement(user_stance: float, candidate_stance: float) -> float:
+    """Return the agreement points of one item, in `[0.0, 1.0]`.
+
+    - Identical answers: `1.0`.
+    - Same side, different intensity (`+0.5` and `+1.0`): `0.75`.
+    - Exactly one side is neutral (`0.0`): `0.25`.
+    - Opposite sides: `0.0`.
+
+    The table is symmetric between the two poles and between the two arguments. A uniform
+    random answer gets the same expected points (`0.4`) for each possible candidate stance.
+    Thus moderate coding and sharp coding give no head start (D48).
+    """
+    if user_stance == candidate_stance:
+        return MATCH_POINTS_IDENTICAL
+    product = user_stance * candidate_stance
+    if product > 0.0:
+        return MATCH_POINTS_SAME_SIDE
+    if product < 0.0:
+        return MATCH_POINTS_OPPOSED
+    return MATCH_POINTS_ONE_NEUTRAL
 
 
 def _classify_item_alignment(user_stance: float, candidate_stance: float) -> str:
@@ -394,15 +421,17 @@ def compute_hybrid_match(
     quiz_items: Sequence[QuizItem],
     priorities: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
-    """Compute weighted multi-dimensional L1 agreement between a user and candidate.
+    """Compute the directional agreement between a user and a candidate.
 
     Implements the exact formula from `docs/methodology.md` §5.3 over all items `J_k`
     answered by both the user and `candidate_id`:
 
-        Match(u, k) = 100 * (1 - sum(p_j * |u_j - c_{k,j}|) / (2 * sum(p_j)))
+        Match(u, k) = 100 * sum(p_j * s(u_j, c_{k,j})) / sum(p_j)
 
-    Because distances are summed per item before averaging, opposite stances on separate
-    issues never cancel out (`u = [+1, -1]` vs `c = [-1, +1]` yields `0.0%`, not `100%`).
+    `s` is the points table of `compute_item_agreement`. The points are added per item, so
+    opposite stances on separate issues never cancel out (`u = [+1, -1]` vs `c = [-1, +1]`
+    yields `0.0%`, not `100%`). All points are multiples of `0.25`, so the sums are exact
+    in binary floating point and Python and TypeScript give identical percentages.
 
     Args:
         user_responses: Mapping of `quiz_item.id` to user Likert value or `None`.
@@ -413,11 +442,14 @@ def compute_hybrid_match(
     Returns:
         Dictionary with:
         - `candidate_id`: Target candidate ID.
-        - `match_pct`: Weighted L1 agreement percentage in `[0.0, 100.0]`, or `None` if
-          there are zero mutually answered items.
+        - `match_pct`: Agreement percentage in `[0.0, 100.0]`, or `None` if there are zero
+          mutually answered items.
         - `compared_item_count`: Number of mutually answered items `|J_k|`.
         - `total_weight`: Sum of priority weights `sum(p_j)` over `J_k`.
+        - `weighted_points`: Sum of weighted item points `sum(p_j * s_j)`.
         - `weighted_l1_distance`: Sum of weighted item distances `sum(p_j * |u_j - c_{k,j}|)`.
+          Only the ranking uses it, to separate candidates with equal percentages.
+        - `identical_count`: Count of `"agree"` items with identical answers.
         - `agree_count`: Count of mutually answered items classified as `"agree"`.
         - `partial_count`: Count of mutually answered items classified as `"partial"`.
         - `disagree_count`: Count of mutually answered items classified as `"disagree"`.
@@ -432,8 +464,10 @@ def compute_hybrid_match(
     validated_responses = _validate_responses(user_responses)
     validated_priorities = _validate_priorities(priorities)
 
+    weighted_points = 0.0
     weighted_l1 = 0.0
     total_weight = 0
+    identical_count = 0
     agree_count = 0
     partial_count = 0
     disagree_count = 0
@@ -448,13 +482,17 @@ def compute_hybrid_match(
             continue
 
         p = validated_priorities.get(item.id, 1)
+        points = compute_item_agreement(u, c)
         dist = abs(u - c)
+        weighted_points += p * points
         weighted_l1 += p * dist
         total_weight += p
 
         alignment = _classify_item_alignment(u, c)
         if alignment == "agree":
             agree_count += 1
+            if u == c:
+                identical_count += 1
         elif alignment == "partial":
             partial_count += 1
         else:
@@ -468,28 +506,45 @@ def compute_hybrid_match(
                 "candidate_stance": c,
                 "priority": p,
                 "distance": dist,
-                "item_agreement_pct": 100.0 * (1.0 - dist / 2.0),
+                "item_agreement_pct": 100.0 * points,
                 "alignment": alignment,
             }
         )
 
-    if total_weight == 0:
-        match_pct: float | None = None
-    else:
-        raw_match = 100.0 * (1.0 - weighted_l1 / (2.0 * total_weight))
-        match_pct = max(0.0, min(100.0, raw_match))
+    match_pct = None if total_weight == 0 else 100.0 * weighted_points / total_weight
 
     return {
         "candidate_id": candidate_id,
         "match_pct": match_pct,
         "compared_item_count": len(breakdown),
         "total_weight": total_weight,
+        "weighted_points": weighted_points,
         "weighted_l1_distance": weighted_l1,
+        "identical_count": identical_count,
         "agree_count": agree_count,
         "partial_count": partial_count,
         "disagree_count": disagree_count,
         "breakdown": breakdown,
     }
+
+
+def has_rankable_coverage(
+    compared_item_count: int,
+    answered_item_count: int,
+    coded_item_count: int,
+    bank_item_count: int,
+) -> bool:
+    """Return True if a candidate has enough documented stances to get a rank (D48).
+
+    Two conditions apply, each with the threshold `MIN_MATCH_COVERAGE` (one half):
+    1. The candidate has a stance on at least half of the items that the user answered.
+    2. The candidate has a stance on at least half of the item bank.
+    """
+    return (
+        compared_item_count > 0
+        and compared_item_count >= MIN_MATCH_COVERAGE * answered_item_count
+        and coded_item_count >= MIN_MATCH_COVERAGE * bank_item_count
+    )
 
 
 def rank_candidate_matches(
@@ -498,45 +553,64 @@ def rank_candidate_matches(
     quiz_items: Sequence[QuizItem],
     priorities: Mapping[str, int] | None = None,
 ) -> list[dict[str, Any]]:
-    """Rank candidates by descending weighted multi-dimensional L1 agreement.
+    """Rank candidates by descending agreement. Keep low-coverage candidates out of the ranking.
 
-    Ties in `match_pct` are broken deterministically by higher `compared_item_count`
-    (more shared items) and then lexicographically by `candidate_id`. Candidates with
-    zero mutually answered items (`match_pct is None`) are placed last.
+    Items without any candidate position do not count as answered items or bank items.
+
+    Ranked candidates come first. Equal percentages are separated by, in order:
+    1. Lower mean distance `weighted_l1_distance / total_weight` (closer intensity).
+    2. Higher `compared_item_count` (more shared items).
+    3. `candidate_id` in code point order.
+
+    Candidates that fail `has_rankable_coverage` come last with `rank = None`. Their order
+    is by `compared_item_count` and then `candidate_id`, never by percentage.
 
     Args:
         user_responses: Mapping of `quiz_item.id` to user Likert value or `None`.
         candidate_ids: Sequence of candidate IDs to score and rank (deduplicated).
-        quiz_items: Sequence of standardized `QuizItem` objects.
+        quiz_items: Full quiz item bank. The coverage rule uses all of its items.
         priorities: Optional mapping of `quiz_item.id` to priority weight in `{1, 2}`.
 
     Returns:
-        List of `compute_hybrid_match` dictionaries sorted best-match first, each
-        augmented with a 1-indexed `"rank"` integer.
+        List of `compute_hybrid_match` dictionaries, each augmented with
+        `answered_item_count` and a 1-indexed `rank` (`None` = not ranked).
     """
-    unique_candidates = list(dict.fromkeys(candidate_ids))
-    results = [
-        compute_hybrid_match(
+    bank = [item for item in quiz_items if item.candidate_positions]
+    answered_count = sum(1 for item in bank if user_responses.get(item.id) is not None)
+
+    ranked: list[dict[str, Any]] = []
+    unranked: list[dict[str, Any]] = []
+    for candidate_id in dict.fromkeys(candidate_ids):
+        entry = compute_hybrid_match(
             user_responses,
             candidate_id,
             quiz_items,
             priorities=priorities,
         )
-        for candidate_id in unique_candidates
-    ]
+        entry["answered_item_count"] = answered_count
+        coded_count = sum(
+            1 for item in bank if _candidate_stance_for_item(item, candidate_id) is not None
+        )
+        rankable = has_rankable_coverage(
+            entry["compared_item_count"], answered_count, coded_count, len(bank)
+        )
+        (ranked if rankable else unranked).append(entry)
 
-    results.sort(
+    ranked.sort(
         key=lambda r: (
-            r["match_pct"] is None,
-            -(r["match_pct"] if r["match_pct"] is not None else -1.0),
+            -r["match_pct"],
+            r["weighted_l1_distance"] / r["total_weight"],
             -r["compared_item_count"],
             r["candidate_id"],
         )
     )
+    unranked.sort(key=lambda r: (-r["compared_item_count"], r["candidate_id"]))
 
-    for rank_idx, entry in enumerate(results, start=1):
+    for rank_idx, entry in enumerate(ranked, start=1):
         entry["rank"] = rank_idx
-    return results
+    for entry in unranked:
+        entry["rank"] = None
+    return ranked + unranked
 
 
 # ---------------------------------------------------------------------------

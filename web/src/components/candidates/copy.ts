@@ -459,8 +459,9 @@ export const CANDIDATE_COPY = {
       "Raccourcis nominatifs masqués pendant l’examen à l’aveugle.",
     compAgreementHeading: "Convergence pondérée et distance sur la boussole",
     compAgreementSub:
-      "Indice L1 pondéré calculé sur les propositions communes aux deux candidats (0\u202F% = opposition systématique, 100\u202F% = alignement identique).",
+      "Moyenne sur les propositions documentées chez les deux candidats, avec le même barème que le questionnaire\u202F: position identique 100\u202F%, même sens 75\u202F%, une seule position neutre 25\u202F%, sens opposé 0\u202F%.",
     compSharedItems: "{count} propositions communes",
+    compIndicativeTag: "indicatif, moins de la moitié des propositions",
     compAgreeSplit: "{agree} accords · {partial} nuances · {disagree} oppositions",
     compDistance2D: "Distance 2D",
     compMiniCompassTitle: "Positionnement relatif sur la boussole 2027",
@@ -470,7 +471,7 @@ export const CANDIDATE_COPY = {
       "Anneau externe pointillé\u202F: couverture partielle (< 50\u202F% des positions documentées).",
     compPartialCoveragePrefix: "Couverture partielle\u202F:",
     compPartialCoverageDetail:
-      "l’accord pondéré L1 et la distance 2D ne portent que sur les propositions documentées en commun.",
+      "l’accord et la distance 2D ne portent que sur les propositions documentées en commun.",
     compMiniCompassAria:
       "Mini-boussole bidimensionnelle comparant les candidats sélectionnés",
     compTableParliament: "Mandats parlementaires",
@@ -684,8 +685,9 @@ export const CANDIDATE_COPY = {
     compMaskedPresetsNote: "Named presets are hidden while Masked Mode is active.",
     compAgreementHeading: "Weighted policy agreement & compass distance",
     compAgreementSub:
-      "Weighted multi-dimensional L1 agreement across shared benchmark propositions (0% = complete opposition, 100% = identical coding).",
+      "Average across the propositions documented for both contenders, on the same scale as the quiz: identical stance 100%, same side 75%, only one side neutral 25%, opposite side 0%.",
     compSharedItems: "{count} shared items",
+    compIndicativeTag: "indicative, under half of the propositions",
     compAgreeSplit: "{agree} agree · {partial} mixed · {disagree} oppose",
     compDistance2D: "2D distance",
     compMiniCompassTitle: "Relative placement on the 2027 compass",
@@ -695,7 +697,7 @@ export const CANDIDATE_COPY = {
       "Dashed outer ring: partial coverage (< 50% of documented positions).",
     compPartialCoveragePrefix: "Partial coverage:",
     compPartialCoverageDetail:
-      "weighted L1 agreement and 2D compass distance reflect only propositions documented in common.",
+      "agreement and 2D compass distance reflect only propositions documented in common.",
     compMiniCompassAria:
       "Miniature two-dimensional political compass comparing selected contenders",
     compTableParliament: "Parliamentary record",

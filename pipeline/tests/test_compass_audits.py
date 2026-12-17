@@ -25,9 +25,11 @@ from french_elections.compass_math import (
     compute_coordinates,
     compute_deepen_delta,
     compute_hybrid_match,
+    compute_item_agreement,
     compute_item_stance_variance,
     compute_reference_deltas,
     gate_anonymous_aggregate,
+    has_rankable_coverage,
     is_anonymous_aggregate_visible,
     rank_candidate_matches,
     select_next_deepen_item,
@@ -38,6 +40,7 @@ from french_elections.config import (
     DENSITY_GRID_BINS,
     MIN_ANON_RESPONDENTS,
     MIN_DEEPEN_STANCE_VARIANCE,
+    VALID_LIKERT_VALUES,
 )
 from french_elections.schemas import (
     AuditReport,
@@ -57,6 +60,9 @@ from french_elections.schemas import (
     QuizTier,
 )
 from french_elections.typography import NNBSP, is_valid_french_typography
+from tests.match_parity_fixture import FIXTURE as PARITY_FIXTURE
+from tests.match_parity_fixture import build as build_parity_fixture
+from tests.match_parity_fixture import load_hydrated_bank
 
 # ---------------------------------------------------------------------------
 # Shared test builders
@@ -367,7 +373,7 @@ class TestCoordinateMath:
 
 
 # ---------------------------------------------------------------------------
-# 2. Hybrid multi-dimensional L1 candidate matching & ranking
+# 2. Directional candidate matching, coverage rule & ranking (D48)
 # ---------------------------------------------------------------------------
 
 
@@ -379,7 +385,7 @@ class TestHybridMatching:
         ]
         user_responses = {"q1": 1.0, "q2": -1.0}
 
-        # Both user and candidate average to 0.0 along X, yet L1 match MUST be 0%!
+        # Both user and candidate average to 0.0 along X, yet the match MUST be 0%!
         assert compute_coordinates(user_responses, items) == (0.0, 0.0)
         cand_coords = compute_candidate_coordinates("cand-a", items)
         assert (cand_coords.x, cand_coords.y) == (0.0, 0.0)
@@ -392,7 +398,7 @@ class TestHybridMatching:
         assert match["agree_count"] == 0
         assert all(row["alignment"] == "disagree" for row in match["breakdown"])
 
-    def test_weighted_l1_skips_and_alignment_breakdown(self) -> None:
+    def test_weighted_points_skips_and_alignment_breakdown(self) -> None:
         items = [
             _make_quiz_item("q1", x=1.0, y=0.0, positions={"cand-a": 1.0}),
             _make_quiz_item("q2", x=0.0, y=1.0, positions={"cand-a": 0.5}),
@@ -401,19 +407,21 @@ class TestHybridMatching:
             _make_quiz_item("q5", x=1.0, y=0.0, positions={"cand-a": -1.0}),
         ]
         user = {
-            "q1": 1.0,   # exact agree (dist=0.0), weight=2
-            "q2": 0.0,   # partial (dist=0.5), weight=1
-            "q3": 0.5,   # disagree opposite sign (dist=1.0), weight=2
+            "q1": 1.0,   # identical (1.00 point), weight=2
+            "q2": 0.0,   # only one side neutral (0.25 point), weight=1
+            "q3": 0.5,   # opposite sides (0 points), weight=2
             "q4": 1.0,   # candidate unstated -> excluded
             "q5": None,  # user skipped -> excluded
         }
         priorities = {"q1": 2, "q2": 1, "q3": 2}
 
         # Total weight = 2 + 1 + 2 = 5
-        # Weighted L1 = 2*0.0 + 1*0.5 + 2*1.0 = 2.5
-        # Match = 100 * (1 - 2.5 / (2 * 5)) = 100 * (1 - 0.25) = 75.0%
+        # Weighted points = 2*1.0 + 1*0.25 + 2*0.0 = 2.25
+        # Match = 100 * 2.25 / 5 = 45.0%
         result = compute_hybrid_match(user, "cand-a", items, priorities=priorities)
-        assert result["match_pct"] == pytest.approx(75.0, abs=1e-12)
+        assert result["match_pct"] == 45.0
+        assert result["weighted_points"] == 2.25
+        assert result["identical_count"] == 1
         assert result["compared_item_count"] == 3
         assert result["total_weight"] == 5
         assert result["weighted_l1_distance"] == pytest.approx(2.5)
@@ -469,11 +477,64 @@ class TestHybridMatching:
         assert [entry["candidate_id"] for entry in ranked] == [
             "cand-top",        # 100%, 2 items
             "cand-tie-more",   # 75%, 2 items (beats 1-item tie)
-            "cand-tie-fewer",  # 75%, 1 item
+            "cand-tie-fewer",  # 75%, 1 of 2 items (exactly half: still ranked)
             "cand-low",        # 0%, 2 items
-            "cand-unstated",   # None, placed last
+            "cand-unstated",   # no shared item: not ranked
         ]
-        assert [entry["rank"] for entry in ranked] == [1, 2, 3, 4, 5]
+        assert [entry["rank"] for entry in ranked] == [1, 2, 3, 4, None]
+
+    def test_points_table_is_neutral_symmetric_and_monotone(self) -> None:
+        levels = VALID_LIKERT_VALUES
+        for c in levels:
+            assert compute_item_agreement(c, c) == 1.0
+            for u in levels:
+                points = compute_item_agreement(u, c)
+                assert points == compute_item_agreement(-u, -c)  # no left / right bias
+                assert points == compute_item_agreement(c, u)  # valid for candidate pairs
+            # A move toward the candidate never lowers the points.
+            up = [compute_item_agreement(u, c) for u in levels if u <= c]
+            down = [compute_item_agreement(u, c) for u in levels if u >= c]
+            assert up == sorted(up)
+            assert down == sorted(down, reverse=True)
+            # A uniform random answer earns the same for each stance: no moderation bonus.
+            assert sum(compute_item_agreement(u, c) for u in levels) / len(levels) == 0.4
+
+    def test_each_documented_candidate_is_first_on_own_answers(self) -> None:
+        ids, items = load_hydrated_bank()
+        core = {item.id for item in items if item.tier == QuizTier.CORE_15}
+        for candidate_id in ids:
+            own = {
+                item.id: pos.stance
+                for item in items
+                for pos in item.candidate_positions
+                if item.id in core and pos.candidate_id == candidate_id
+            }
+            ranked = rank_candidate_matches(own, ids, items)
+            by_id = {row["candidate_id"]: row for row in ranked}
+            assert by_id[candidate_id]["match_pct"] == 100.0
+            if candidate_id == "riner":
+                assert by_id["riner"]["rank"] is None
+                assert ranked[0]["candidate_id"] != "riner"
+            else:
+                assert ranked[0]["candidate_id"] == candidate_id
+
+    def test_low_coverage_rule_uses_answers_and_bank(self) -> None:
+        assert has_rankable_coverage(8, 15, 20, 40)
+        assert not has_rankable_coverage(7, 15, 40, 40)  # under half of the answers
+        assert not has_rankable_coverage(4, 4, 7, 40)  # under half of the bank
+        assert not has_rankable_coverage(0, 0, 40, 40)
+
+    def test_tie_prefers_closer_intensity_before_id(self) -> None:
+        items = [
+            _make_quiz_item("q1", x=1.0, y=0.0, positions={"a-far": 1.0, "b-near": 0.5}),
+        ]
+        ranked = rank_candidate_matches({"q1": 0.0}, ["a-far", "b-near"], items)
+        assert [row["match_pct"] for row in ranked] == [25.0, 25.0]
+        assert [row["candidate_id"] for row in ranked] == ["b-near", "a-far"]
+
+    def test_shared_parity_fixture_is_current(self) -> None:
+        stored = json.loads(PARITY_FIXTURE.read_text(encoding="utf-8"))
+        assert stored == json.loads(json.dumps(build_parity_fixture()))
 
 
 # ---------------------------------------------------------------------------
@@ -647,7 +708,7 @@ class TestDeepenPrecisionSelector:
         assert selected_order[0] in {"q-deep-10", "q-deep-11"}
         assert selected_vars == sorted(selected_vars, reverse=True)
 
-        # 3. Answering Deepen Precision items dynamically updates BOTH (X, Y) AND L1 rankings.
+        # 3. Answering Deepen Precision items dynamically updates BOTH (X, Y) AND match rankings.
         # Start with neutral Core-15 responses (0.0 on all 15 core items).
         user_responses: dict[str, float | None] = {q.id: 0.0 for q in core_items}
         xy_before = compute_coordinates(user_responses, hydrated_items)

@@ -264,12 +264,14 @@ describe("shareCard.ts Unified #F8F9FA Light & #12161B Édition Nuit palettes & 
       rank: idx + 1,
       matchPct: 82 - idx * 8,
       comparedItemCount: 15,
+      answeredItemCount: 15,
       totalWeight: 15,
+      weightedPoints: 12 - idx,
+      identicalCount: 5,
       weightedL1Distance: 0.18 + idx * 0.08,
       agreeCount: 10 - idx,
       partialCount: 3,
       disagreeCount: 2 + idx,
-      euclidean2d: 0.25 + idx * 0.15,
       breakdown: [],
     }));
 

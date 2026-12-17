@@ -1,6 +1,10 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { HydratedCandidate } from "@/lib/data";
-import { mineralSpectrum, type HybridMatchResult } from "@/lib/math";
+import {
+  mineralSpectrum,
+  onlyRankedMatches,
+  type RankedMatchResult,
+} from "@/lib/math";
 import { formatCoord, formatPercent } from "@/lib/typography";
 import { getQuizCopy } from "./copy";
 import type { SharedQuizPlacement } from "./types";
@@ -12,11 +16,17 @@ import type { SharedQuizPlacement } from "./types";
  * Strictly zero PII & zero individual quiz answers:
  * - Coordinates are quantized to 0.05 increments (matching the 20×20 anonymous grid).
  * - Only top-3 candidate match percentages are encoded (masked to blind codes when
- *   Mode Masqué is active).
+ *   Mode Masqué is active). Candidates without a rank are never encoded (D48).
  */
 
 export const SHARE_CARD_WIDTH = 1200;
 export const SHARE_CARD_HEIGHT = 630;
+
+/**
+ * Version of the match percentage in share links. Links without this value come from the
+ * v0.2 formula. Their percentages are not comparable, so the parser ignores them.
+ */
+export const MATCH_SCALE_VERSION = "3";
 
 export function quantizeCoord(value: number): number {
   const clamped = Math.max(-1, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -29,7 +39,7 @@ export function buildQuantizedShareUrl(params: {
   locale: AppLocale;
   x: number;
   y: number;
-  rankedMatches: readonly HybridMatchResult[];
+  rankedMatches: readonly RankedMatchResult[];
   masked: boolean;
 }): string {
   const qx = quantizeCoord(params.x).toFixed(2);
@@ -40,12 +50,12 @@ export function buildQuantizedShareUrl(params: {
 
   // Never leak candidate IDs into a URL while Mode Masqué is enabled
   if (!params.masked) {
-    const top3 = params.rankedMatches
-      .filter((m) => m.matchPct !== null)
+    const top3 = onlyRankedMatches(params.rankedMatches)
       .slice(0, 3)
       .map((m) => `${m.candidateId}:${Math.round(m.matchPct ?? 0)}`);
     if (top3.length > 0) {
       search.set("m", top3.join(","));
+      search.set("s", MATCH_SCALE_VERSION);
     }
   }
 
@@ -67,7 +77,8 @@ export function parseQuantizedShareUrl(
     return null;
   }
 
-  const rawM = params.get("m") ?? "";
+  const rawM =
+    params.get("s") === MATCH_SCALE_VERSION ? (params.get("m") ?? "") : "";
   const topMatches: Array<{ candidateId: string; pct: number }> = [];
   if (rawM.trim().length > 0) {
     for (const part of rawM.split(",").slice(0, 3)) {
@@ -188,7 +199,7 @@ export interface RenderShareCardOptions {
   x: number;
   y: number;
   candidates: readonly HydratedCandidate[];
-  rankedMatches: readonly HybridMatchResult[];
+  rankedMatches: readonly RankedMatchResult[];
   masked: boolean;
   /** Editorial surface theme (`"light"` default, `"dark"` for Édition Nuit). */
   theme?: ShareCardTheme;
@@ -454,7 +465,7 @@ export function renderShareCardCanvas(opts: RenderShareCardOptions): void {
   ctx.fillText(copy.shareCanvasTop3Heading, rx, 304);
 
   const candById = new Map(candidates.map((c) => [c.id, c]));
-  const top3 = rankedMatches.filter((m) => m.matchPct !== null).slice(0, 3);
+  const top3 = onlyRankedMatches(rankedMatches).slice(0, 3);
 
   let rowY = 336;
   top3.forEach((match, idx) => {

@@ -221,7 +221,7 @@
     "deepenPrompt": "Deepen precision (+1 high-discrimination item)",
     "resetQuiz": "Start over",
     "resultsHeading": "Your placement on the 2027 compass",
-    "matchesHeading": "Candidate agreement (weighted L1 distance)",
+    "matchesHeading": "Candidate agreement (weighted average)",
     "likert": {
       "-1": "Strongly disagree",
       "-0.5": "Somewhat disagree",

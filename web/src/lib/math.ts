@@ -11,6 +11,7 @@ import type {
   QuizItem,
   SupportTier,
 } from "./schemas";
+import { PARTIAL_COVERAGE_THRESHOLD } from "./coverage";
 import { CORE_DOMAINS } from "./schemas";
 
 /**
@@ -251,7 +252,7 @@ export function summarizeCandidateVeracity(
 }
 
 // ---------------------------------------------------------------------------
-// 2D Political Compass Coordinates & Hybrid L1 Matching (compass_math.py)
+// 2D Political Compass Coordinates & Directional Matching (compass_math.py)
 // ---------------------------------------------------------------------------
 
 export type LikertResponseMap = Record<string, LikertValue | null | undefined>;
@@ -414,12 +415,45 @@ export interface HybridMatchResult {
   matchPct: number | null;
   comparedItemCount: number;
   totalWeight: number;
+  weightedPoints: number;
+  /** Only the ranking uses it, to separate candidates with equal percentages. */
   weightedL1Distance: number;
+  /** `agree` items with identical answers. The other `agree` items differ in intensity. */
+  identicalCount: number;
   agreeCount: number;
   partialCount: number;
   disagreeCount: number;
   breakdown: MatchBreakdownItem[];
-  rank?: number;
+}
+
+export interface RankedMatchResult extends HybridMatchResult {
+  /** Items that the respondent answered and that have candidate positions. */
+  answeredItemCount: number;
+  /** 1-indexed rank, or `null` when coverage is too low for a rank (D48). */
+  rank: number | null;
+}
+
+/**
+ * Agreement points for one item (D48). Keep equal to `pipeline/src/french_elections/config.py`.
+ * A uniform random answer gets the same expected points (0.4) for each candidate stance.
+ * Thus moderate coding and sharp coding give no head start.
+ */
+export const MATCH_POINTS = {
+  identical: 1,
+  sameSide: 0.75,
+  oneNeutral: 0.25,
+  opposed: 0,
+} as const;
+
+export function computeItemAgreement(
+  userStance: number,
+  candidateStance: number,
+): number {
+  if (userStance === candidateStance) return MATCH_POINTS.identical;
+  const product = userStance * candidateStance;
+  if (product > 0) return MATCH_POINTS.sameSide;
+  if (product < 0) return MATCH_POINTS.opposed;
+  return MATCH_POINTS.oneNeutral;
 }
 
 function classifyItemAlignment(
@@ -436,8 +470,10 @@ function classifyItemAlignment(
 }
 
 /**
- * Compute weighted multi-dimensional L1 agreement between a respondent and candidate:
- *   Match(u, k) = 100 * (1 - sum(p_j * |u_j - c_{k,j}|) / (2 * sum(p_j)))
+ * Compute the directional agreement between a respondent and a candidate:
+ *   Match(u, k) = 100 * sum(p_j * s(u_j, c_{k,j})) / sum(p_j)
+ * `s` is the points table of `computeItemAgreement`. All points are multiples of 0.25,
+ * so the sums are exact and the result is identical to `compass_math.py`.
  */
 export function computeHybridMatch(
   userResponses: LikertResponseMap,
@@ -445,8 +481,10 @@ export function computeHybridMatch(
   quizItems: readonly Pick<QuizItem, "id" | "domain" | "candidate_positions">[],
   priorities: PriorityWeightMap = {},
 ): HybridMatchResult {
+  let weightedPoints = 0;
   let weightedL1 = 0;
   let totalWeight = 0;
+  let identicalCount = 0;
   let agreeCount = 0;
   let partialCount = 0;
   let disagreeCount = 0;
@@ -459,13 +497,17 @@ export function computeHybridMatch(
     if (c === null) continue;
 
     const p = priorities[item.id] ?? 1;
+    const points = computeItemAgreement(u, c);
     const dist = Math.abs(u - c);
+    weightedPoints += p * points;
     weightedL1 += p * dist;
     totalWeight += p;
 
     const alignment = classifyItemAlignment(u, c);
-    if (alignment === "agree") agreeCount += 1;
-    else if (alignment === "partial") partialCount += 1;
+    if (alignment === "agree") {
+      agreeCount += 1;
+      if (u === c) identicalCount += 1;
+    } else if (alignment === "partial") partialCount += 1;
     else disagreeCount += 1;
 
     breakdown.push({
@@ -475,22 +517,22 @@ export function computeHybridMatch(
       candidateStance: c,
       priority: p,
       distance: dist,
-      itemAgreementPct: 100 * (1 - dist / 2),
+      itemAgreementPct: 100 * points,
       alignment,
     });
   }
 
   const matchPct =
-    totalWeight === 0
-      ? null
-      : clamp(100 * (1 - weightedL1 / (2 * totalWeight)), 0, 100);
+    totalWeight === 0 ? null : (100 * weightedPoints) / totalWeight;
 
   return {
     candidateId,
     matchPct,
     comparedItemCount: breakdown.length,
     totalWeight,
+    weightedPoints,
     weightedL1Distance: weightedL1,
+    identicalCount,
     agreeCount,
     partialCount,
     disagreeCount,
@@ -499,36 +541,103 @@ export function computeHybridMatch(
 }
 
 /**
- * Rank candidates by descending weighted multi-dimensional L1 agreement,
- * matching exact deterministic tie-breaking in `compass_math.py`.
+ * Return `true` if a candidate has enough documented stances to get a rank (D48):
+ * a stance on at least half of the items that the respondent answered, and a stance on
+ * at least half of the item bank.
+ */
+export function hasRankableCoverage(
+  comparedItemCount: number,
+  answeredItemCount: number,
+  codedItemCount: number,
+  bankItemCount: number,
+): boolean {
+  return (
+    comparedItemCount > 0 &&
+    comparedItemCount >= PARTIAL_COVERAGE_THRESHOLD * answeredItemCount &&
+    codedItemCount >= PARTIAL_COVERAGE_THRESHOLD * bankItemCount
+  );
+}
+
+// Code-unit order, as in Python. `localeCompare` can change with the visitor's locale.
+function compareIds(a: string, b: string): number {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+/**
+ * Rank candidates by descending agreement, as in `compass_math.py`.
+ *
+ * Equal percentages are separated by lower mean distance (closer intensity), then by more
+ * compared items, then by id. Candidates that fail `hasRankableCoverage` come last with
+ * `rank: null`. Their order never depends on their percentage.
+ *
+ * Pass the full item bank: the coverage rule uses all of its items.
  */
 export function rankCandidateMatches(
   userResponses: LikertResponseMap,
   candidateIds: readonly string[],
   quizItems: readonly Pick<QuizItem, "id" | "domain" | "candidate_positions">[],
   priorities: PriorityWeightMap = {},
-): HybridMatchResult[] {
-  const uniqueIds = Array.from(new Set(candidateIds));
-  const results = uniqueIds.map((candidateId) =>
-    computeHybridMatch(userResponses, candidateId, quizItems, priorities),
+): RankedMatchResult[] {
+  const bank = quizItems.filter((item) => item.candidate_positions.length > 0);
+  const answeredItemCount = bank.filter((item) => {
+    const u = userResponses[item.id];
+    return u !== null && u !== undefined;
+  }).length;
+
+  const ranked: HybridMatchResult[] = [];
+  const unranked: HybridMatchResult[] = [];
+  for (const candidateId of new Set(candidateIds)) {
+    const match = computeHybridMatch(
+      userResponses,
+      candidateId,
+      quizItems,
+      priorities,
+    );
+    const codedItemCount = bank.filter(
+      (item) => getCandidateStance(item, candidateId) !== null,
+    ).length;
+    const rankable = hasRankableCoverage(
+      match.comparedItemCount,
+      answeredItemCount,
+      codedItemCount,
+      bank.length,
+    );
+    (rankable ? ranked : unranked).push(match);
+  }
+
+  ranked.sort(
+    (a, b) =>
+      (b.matchPct ?? 0) - (a.matchPct ?? 0) ||
+      a.weightedL1Distance / a.totalWeight -
+        b.weightedL1Distance / b.totalWeight ||
+      b.comparedItemCount - a.comparedItemCount ||
+      compareIds(a.candidateId, b.candidateId),
+  );
+  unranked.sort(
+    (a, b) =>
+      b.comparedItemCount - a.comparedItemCount ||
+      compareIds(a.candidateId, b.candidateId),
   );
 
-  results.sort((a, b) => {
-    const aNull = a.matchPct === null ? 1 : 0;
-    const bNull = b.matchPct === null ? 1 : 0;
-    if (aNull !== bNull) return aNull - bNull;
+  return [
+    ...ranked.map((m, idx) => ({ ...m, answeredItemCount, rank: idx + 1 })),
+    ...unranked.map((m) => ({ ...m, answeredItemCount, rank: null })),
+  ];
+}
 
-    const aPct = a.matchPct ?? -1;
-    const bPct = b.matchPct ?? -1;
-    if (bPct !== aPct) return bPct - aPct;
+/** Keep only the candidates that have a rank, best match first. */
+export function onlyRankedMatches(
+  matches: readonly RankedMatchResult[],
+): RankedMatchResult[] {
+  return matches.filter((m) => m.rank !== null);
+}
 
-    if (b.comparedItemCount !== a.comparedItemCount) {
-      return b.comparedItemCount - a.comparedItemCount;
-    }
-    return a.candidateId.localeCompare(b.candidateId);
-  });
-
-  return results.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
+/** Return the id of the first-ranked candidate, or `null` if no candidate has a rank. */
+export function topRankedCandidateId(
+  matches: readonly RankedMatchResult[],
+): string | null {
+  return matches.find((m) => m.rank === 1)?.candidateId ?? null;
 }
 
 /**

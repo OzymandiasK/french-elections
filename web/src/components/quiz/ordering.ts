@@ -4,6 +4,7 @@ import {
   computeCoordinates,
   computeItemStanceVariance,
   rankCandidateMatches,
+  topRankedCandidateId,
   type LikertResponseMap,
   type PriorityWeightMap,
 } from "@/lib/math";
@@ -467,9 +468,7 @@ function computeStatsSnapshot(
     priorities,
   );
   const { binX, binY } = binCoordinatesToGrid(coords.x, coords.y);
-  const topMatchCandidateId =
-    matches[0]?.matchPct != null ? matches[0].candidateId : null;
-  return { binX, binY, topMatchCandidateId };
+  return { binX, binY, topMatchCandidateId: topRankedCandidateId(matches) };
 }
 
 /**

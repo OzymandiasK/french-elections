@@ -15,7 +15,7 @@ import {
   mineralSpectrum,
   MIN_ANON_RESPONDENTS,
   resolveCollisions,
-  type HybridMatchResult,
+  type RankedMatchResult,
 } from "@/lib/math";
 import { formatCoord, formatNumber, formatPercent } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
@@ -27,7 +27,7 @@ interface QuizResultsCompassProps {
   candidates: readonly HydratedCandidate[];
   userCoords: { x: number; y: number };
   coreCoords: { x: number; y: number } | null;
-  rankedMatches: readonly HybridMatchResult[];
+  rankedMatches: readonly RankedMatchResult[];
   stats: QuizStatsSnapshot | null;
   sharedPlacement: SharedQuizPlacement | null;
   deepenAddedCount: number;
@@ -310,6 +310,9 @@ export function QuizResultsCompass({
     () => plotted.find((p) => p.cand.id === hoveredId) ?? null,
     [plotted, hoveredId],
   );
+  const hoveredMatch = hoveredEntry
+    ? matchByCandidateId.get(hoveredEntry.cand.id)
+    : undefined;
 
   const centerX = mapX(0);
   const centerY = mapY(0);
@@ -620,7 +623,7 @@ export function QuizResultsCompass({
             const match = matchByCandidateId.get(cand.id);
             const matchText =
               match?.matchPct != null
-                ? formatPercent(match.matchPct, locale, 0)
+                ? `${formatPercent(match.matchPct, locale, 0)}${match.rank === null ? ` (${copy.matchesUnrankedTag})` : ""}`
                 : "–";
 
             return (
@@ -830,13 +833,12 @@ export function QuizResultsCompass({
                 <span className="font-medium text-[var(--accent)]">
                   {copy.matchesColAgreement}
                   {locale === "fr" ? "\u202F: " : ": "}
-                  {matchByCandidateId.get(hoveredEntry.cand.id)?.matchPct != null
-                    ? formatPercent(
-                        matchByCandidateId.get(hoveredEntry.cand.id)?.matchPct ?? 0,
-                        locale,
-                        0,
-                      )
+                  {hoveredMatch?.matchPct != null
+                    ? formatPercent(hoveredMatch.matchPct, locale, 0)
                     : "–"}
+                  {hoveredMatch?.matchPct != null &&
+                    hoveredMatch.rank === null &&
+                    ` (${copy.matchesUnrankedTag})`}
                 </span>
                 <span className="text-[var(--ink-muted)]">
                   {copy.matchesColPolling}

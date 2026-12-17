@@ -379,9 +379,9 @@ const FR_COPY: MethodologyCopy = {
   formulaHeading: "Équation publique de véracité agrégée",
   formulaCaption:
     "Pour chaque candidat k et chaque filtre actif F (domaine, source, type d’affirmation), seules les affirmations vérifiables dotées d’un poids w > 0 entrent dans la moyenne pondérée, toujours affichée avec l’effectif N et la ventilation par niveau de consensus.",
-  compassMathHeading: "Projection 2D commune et proximité pondérée L1",
+  compassMathHeading: "Projection 2D commune et score de proximité",
   compassMathBody:
-    "Candidats et citoyens partagent le même espace normalisé (X, Y) ∈ [−1, +1]², calculé sur des propositions équilibrées en polarité (±1) et calibrées face aux référentiels académiques CHES et MARPOR. Le classement d’affinité repose sur la distance L1 pondérée multi-items afin d’éviter que deux désaccords opposés ne se compensent artificiellement sur un axe.",
+    "Candidats et citoyens partagent le même espace normalisé (X, Y) ∈ [−1, +1]², calculé sur des propositions équilibrées en polarité (±1) et calibrées face aux référentiels académiques CHES et MARPOR. Le score de proximité, distinct de cette projection, fait la moyenne des points s de chaque proposition\u202F: 1 si les réponses sont identiques, 0,75 si elles vont dans le même sens, 0,25 si une seule est neutre, 0 si elles s’opposent. Deux désaccords opposés ne se compensent donc jamais, et une réponse au hasard obtient en moyenne 40\u202F% face à toute position, modérée ou tranchée, de gauche ou de droite. À pourcentage égal, la candidature dont l’intensité est la plus proche passe devant. Une candidature documentée sur moins de la moitié de vos réponses, ou sur moins de la moitié du questionnaire, reste affichée hors classement.",
 
   pyramidKicker: "3 · Hiérarchie des preuves et contrôle des sources",
   pyramidTitle: "Pyramide de preuves à quatre niveaux et validation déterministe",
@@ -858,9 +858,9 @@ const EN_COPY: MethodologyCopy = {
   formulaHeading: "Public consensus-weighted veracity formula",
   formulaCaption:
     "For every candidate k and active filter slice F (domain, source type, claim type), only verifiable claims with weight w > 0 enter the weighted mean, always paired with claim count N and consensus breakdown.",
-  compassMathHeading: "Shared 2D projection & weighted L1 alignment",
+  compassMathHeading: "Shared 2D projection & match score",
   compassMathBody:
-    "Candidates and citizens are projected into the exact same normalized space (X, Y) ∈ [−1, +1]² via polarity-balanced propositions (±1) cross-checked against CHES and MARPOR academic benchmarks. Candidate alignment uses multi-item weighted L1 distance so opposing disagreements never cancel out along a single axis.",
+    "Candidates and citizens are projected into the exact same normalized space (X, Y) ∈ [−1, +1]² via polarity-balanced propositions (±1) cross-checked against CHES and MARPOR academic benchmarks. The match score is separate from this projection. It averages the points s of each proposition: 1 for identical answers, 0.75 for the same side, 0.25 when only one side is neutral, 0 for opposite sides. Opposing disagreements therefore never cancel out, and a random answer earns 40% on average against any stance, moderate or sharp, left or right. At equal percentages, the contender with the closest intensity comes first. A contender documented on less than half of your answers, or less than half of the questionnaire, is shown but not ranked.",
 
   pyramidKicker: "3 · Four-Tier Evidence Pyramid & Citation Gate",
   pyramidTitle: "Deterministic citation verification across four evidentiary tiers",

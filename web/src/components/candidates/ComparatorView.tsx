@@ -289,7 +289,7 @@ export function ComparatorView({
   const shortLabelOf = (c: HydratedCandidate) =>
     masked ? tMask("candidateCode", { letter: c.maskedLetter }) : c.shortName;
 
-  // Live pairwise Weighted Multi-Dimensional L1 Agreement & 2D Euclidean distance
+  // Live pairwise agreement (same symmetric scale as the quiz) & 2D Euclidean distance
   const pairwiseSummaries = useMemo(() => {
     const pairs: Array<{
       key: string;
@@ -539,10 +539,10 @@ export function ComparatorView({
         })}
       </section>
 
-      {/* Pairwise L1 Agreement + Metrics Table + Mini 2D Compass Plot */}
+      {/* Pairwise Agreement + Metrics Table + Mini 2D Compass Plot */}
       {selectedCandidates.length >= 2 && (
         <section className="grid grid-cols-1 gap-8 border-b border-[var(--rule)] py-7 lg:grid-cols-[minmax(0,1.25fr)_400px] lg:items-start">
-          {/* Left Column: L1 Pairwise Agreement + Overview Table */}
+          {/* Left Column: Pairwise Agreement + Overview Table */}
           <div>
             <div className="mb-1 editorial-kicker">
               {copy.compAgreementHeading}
@@ -568,7 +568,7 @@ export function ComparatorView({
               </p>
             )}
 
-            {/* Pairwise Weighted Multi-Dimensional L1 Agreement Strip */}
+            {/* Pairwise Agreement Strip */}
             <div
               className={`grid grid-cols-1 gap-5 border-y border-[var(--rule)] py-4 ${
                 pairwiseSummaries.length === 3 ? "sm:grid-cols-3" : ""
@@ -625,6 +625,15 @@ export function ComparatorView({
                       .replace("{agree}", String(match.agreeCount))
                       .replace("{partial}", String(match.partialCount))
                       .replace("{disagree}", String(match.disagreeCount))}
+                    {match.matchPct != null &&
+                      isPartialStanceCoverage(
+                        match.comparedItemCount,
+                        coreItems.length,
+                      ) && (
+                        <span className="block font-serif italic text-[var(--ink-muted)]">
+                          {copy.compIndicativeTag}
+                        </span>
+                      )}
                   </div>
                 </div>
               ))}

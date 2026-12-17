@@ -96,6 +96,11 @@ export interface QuizCopy {
   deepenPostResultsNotice: string;
   matchesHeading: string;
   matchesSubhead: (codedCount: number) => string;
+  matchesUnrankedHeading: string;
+  matchesUnrankedBody: string;
+  matchesUnrankedRow: (compared: number, answered: number) => string;
+  matchesUnrankedTag: string;
+  matchesNoRanked: string;
   matchesColCandidate: string;
   matchesColAgreement: string;
   matchesColVeracity: string;
@@ -105,7 +110,13 @@ export interface QuizCopy {
   partialCoverageCaveat: (coded: number, total: number) => string;
   drawerToggleOpen: string;
   drawerToggleClose: string;
-  drawerSummary: (agree: number, partial: number, disagree: number) => string;
+  drawerSummary: (
+    identical: number,
+    sameSide: number,
+    partial: number,
+    disagree: number,
+  ) => string;
+  drawerScale: string;
   drawerFilterAll: string;
   drawerFilterAgree: string;
   drawerFilterDisagree: string;
@@ -163,7 +174,7 @@ const FR_COPY: QuizCopy = {
   introLead:
     `Répondez à quinze propositions équilibrées sans aucun nom de candidat ni étiquette partisane. À l’issue du socle, votre position bidimensionnelle et votre proximité pondérée avec chaque candidature s’affichent immédiatement, avec jusqu’à vingt-cinq questions complémentaires pour affiner la précision.`,
   introMethodology:
-    `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Le classement repose sur la distance L1 pondérée par question, évitant que des désaccords opposés ne s’annulent.`,
+    `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Chaque question rapporte des points selon le sens et l’intensité des deux réponses, puis le classement en fait la moyenne pondérée\u202F: deux désaccords opposés ne s’annulent jamais.`,
   introBlindPledge:
     `Protocole strictement anonyme${NNBSP}: zéro compte, zéro cookie, zéro adresse IP stockée. Vos réponses individuelles ne quittent jamais votre navigateur.`,
   introViewResultsCta: "Voir les résultats des répondants",
@@ -276,7 +287,15 @@ const FR_COPY: QuizCopy = {
     "Affinage complémentaire depuis vos résultats\u202F: chaque nouvelle réponse ajuste votre position sans double compte.",
   matchesHeading: "Proximité par candidat, véracité et sondages",
   matchesSubhead: (codedCount) =>
-    `Classement par accord L1 pondéré sur ${codedCount} propositions documentées (les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus).`,
+    `Moyenne pondérée sur ${codedCount} propositions documentées au plus\u202F: réponse identique 100\u202F%, même sens 75\u202F%, un seul avis neutre 25\u202F%, sens opposé 0\u202F%. Les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus.`,
+  matchesUnrankedHeading: "Hors classement\u202F: positions trop peu documentées",
+  matchesUnrankedBody:
+    "Une candidature entre au classement si ses positions sont documentées sur au moins la moitié de vos réponses et la moitié du questionnaire. En dessous, le pourcentage reste indicatif.",
+  matchesUnrankedRow: (compared, answered) =>
+    `${compared} proposition${compared > 1 ? "s" : ""} comparée${compared > 1 ? "s" : ""} sur ${answered} réponse${answered > 1 ? "s" : ""}`,
+  matchesUnrankedTag: "hors classement",
+  matchesNoRanked:
+    "Aucune candidature n’est assez documentée sur vos réponses pour entrer au classement.",
   matchesColCandidate: "Candidat",
   matchesColAgreement: "Accord",
   matchesColVeracity: "Véracité",
@@ -288,8 +307,10 @@ const FR_COPY: QuizCopy = {
     `Couverture partielle (${coded}/${total} propositions documentées)`,
   drawerToggleOpen: "Où vous convergez / divergez",
   drawerToggleClose: "Refermer le détail",
-  drawerSummary: (agree, partial, disagree) =>
-    `${agree} convergence${agree > 1 ? "s" : ""} · ${partial} nuance${partial > 1 ? "s" : ""} · ${disagree} divergence${disagree > 1 ? "s" : ""}`,
+  drawerSummary: (identical, sameSide, partial, disagree) =>
+    `${identical + sameSide} convergence${identical + sameSide > 1 ? "s" : ""} (${identical} identique${identical > 1 ? "s" : ""}, ${sameSide} de même sens) · ${partial} nuance${partial > 1 ? "s" : ""} · ${disagree} divergence${disagree > 1 ? "s" : ""}`,
+  drawerScale:
+    "Barème\u202F: identique 100\u202F%, même sens 75\u202F%, nuance (un seul avis neutre) 25\u202F%, divergence 0\u202F%. Le score est la moyenne de ces valeurs.",
   drawerFilterAll: "Toutes",
   drawerFilterAgree: "Convergences",
   drawerFilterDisagree: "Divergences",
@@ -316,7 +337,7 @@ const FR_COPY: QuizCopy = {
     `Distributions agrégées masquées sous le seuil CNIL de ${threshold} participations (${current} / ${threshold} enregistrées). Votre propre réponse reste affichée à titre de repère.`,
   topMatchHeading: "Répartition du 1er rapprochement",
   topMatchSub:
-    "Part de chaque candidature arrivant en tête des proximités L1 au sein de l’échantillon web volontaire.",
+    "Part de chaque candidature arrivant en tête des proximités au sein de l’échantillon web volontaire.",
   topMatchGatedNote: (current, threshold) =>
     `Ce graphique s’active automatiquement dès ${threshold} participations complètes (${current} / ${threshold} enregistrées). Il s’agit d’un échantillon web volontaire, distinct des sondages représentatifs.`,
   topMatchYourLeader: "Votre 1re proximité",
@@ -334,7 +355,7 @@ const FR_COPY: QuizCopy = {
   shareCanvasTitle: "Ma position sur la boussole 2027",
   shareCanvasSubtitle:
     "Questionnaire anonyme à l’aveugle · coordonnées quantifiées",
-  shareCanvasTop3Heading: "TROIS PRINCIPALES PROXIMITÉS (L1)",
+  shareCanvasTop3Heading: "TROIS PRINCIPALES PROXIMITÉS",
   shareCanvasFooter:
     "Carte générée localement · aucune réponse individuelle ni donnée personnelle transmise",
   shareCanvasMaskedTag: "Mode Masqué actif",
@@ -371,7 +392,7 @@ const EN_COPY: QuizCopy = {
   introLead:
     "Answer fifteen balanced propositions presented completely blind, with zero candidate names and zero party cues. Your 2D compass placement and weighted agreement with every contender unlock immediately, with up to twenty-five optional precision questions.",
   introMethodology:
-    "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Candidate rankings use weighted multi-dimensional L1 agreement so opposing views never cancel each other out.",
+    "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Each question earns points for the direction and intensity of both answers, and the ranking is their weighted average, so opposing views never cancel each other out.",
   introBlindPledge:
     "Strictly anonymous protocol: zero accounts, zero cookies, zero IP logging. Your individual answers never leave your browser.",
   introViewResultsCta: "View respondent results",
@@ -483,7 +504,15 @@ const EN_COPY: QuizCopy = {
     "Continuing from your results: each new answer refines your placement without double-counting.",
   matchesHeading: "Candidate alignment, veracity & polling",
   matchesSubhead: (codedCount) =>
-    `Ranked by weighted L1 agreement across ${codedCount} documented propositions (2× priorities double-weighted, skipped items excluded).`,
+    `Weighted average across up to ${codedCount} documented propositions: identical answer 100%, same side 75%, only one side neutral 25%, opposite side 0%. 2× priorities count double and skipped items are excluded.`,
+  matchesUnrankedHeading: "Not ranked: too few documented positions",
+  matchesUnrankedBody:
+    "A contender is ranked when documented positions cover at least half of your answers and half of the questionnaire. Below that, the percentage is indicative only.",
+  matchesUnrankedRow: (compared, answered) =>
+    `${compared} proposition${compared === 1 ? "" : "s"} compared out of ${answered} answer${answered === 1 ? "" : "s"}`,
+  matchesUnrankedTag: "not ranked",
+  matchesNoRanked:
+    "No contender has enough documented positions on your answers to be ranked.",
   matchesColCandidate: "Candidate",
   matchesColAgreement: "Match",
   matchesColVeracity: "Veracity",
@@ -494,8 +523,10 @@ const EN_COPY: QuizCopy = {
     `Partial coverage (${coded}/${total} documented positions)`,
   drawerToggleOpen: "Where you agree / disagree",
   drawerToggleClose: "Hide item breakdown",
-  drawerSummary: (agree, partial, disagree) =>
-    `${agree} agree · ${partial} partial · ${disagree} diverge`,
+  drawerSummary: (identical, sameSide, partial, disagree) =>
+    `${identical + sameSide} agree (${identical} identical, ${sameSide} same side) · ${partial} partial · ${disagree} diverge`,
+  drawerScale:
+    "Scale: identical 100%, same side 75%, partial (only one side neutral) 25%, diverge 0%. The score is the average of these values.",
   drawerFilterAll: "All",
   drawerFilterAgree: "Agreements",
   drawerFilterDisagree: "Divergences",
@@ -522,7 +553,7 @@ const EN_COPY: QuizCopy = {
     `Aggregate histograms remain hidden below the CNIL threshold of ${threshold} completions (${current} / ${threshold} recorded). Your own answer is shown for reference.`,
   topMatchHeading: "Top-match distribution",
   topMatchSub:
-    "Share of opt-in web respondents for whom each contender ranked first in weighted L1 agreement.",
+    "Share of opt-in web respondents for whom each contender ranked first in weighted agreement.",
   topMatchGatedNote: (current, threshold) =>
     `This chart activates automatically once ${threshold} full completions are reached (${current} / ${threshold} recorded). Reflects an opt-in web sample, not a representative poll.`,
   topMatchYourLeader: "Your #1 match",
@@ -539,7 +570,7 @@ const EN_COPY: QuizCopy = {
   shareCopiedUrl: "Anonymous link copied",
   shareCanvasTitle: "My placement on the 2027 compass",
   shareCanvasSubtitle: "Anonymous blind questionnaire · quantized coordinates",
-  shareCanvasTop3Heading: "TOP THREE CANDIDATE MATCHES (L1)",
+  shareCanvasTop3Heading: "TOP THREE CANDIDATE MATCHES",
   shareCanvasFooter:
     "Generated locally in-browser · zero individual answers or personal data transmitted",
   shareCanvasMaskedTag: "Masked Mode active",

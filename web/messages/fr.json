@@ -221,7 +221,7 @@
     "deepenPrompt": "Affiner ma précision (+1 question à fort pouvoir discriminant)",
     "resetQuiz": "Recommencer",
     "resultsHeading": "Votre position sur la boussole 2027",
-    "matchesHeading": "Proximité par candidat (distance L1 pondérée)",
+    "matchesHeading": "Proximité par candidat (accord pondéré)",
     "likert": {
       "-1": "Pas du tout d’accord",
       "-0.5": "Plutôt pas d’accord",

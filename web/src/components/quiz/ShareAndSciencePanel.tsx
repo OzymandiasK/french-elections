@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { HydratedCandidate, HydratedQuizItem } from "@/lib/data";
-import type { HybridMatchResult } from "@/lib/math";
+import type { RankedMatchResult } from "@/lib/math";
 import { pickLocaleText } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
@@ -21,7 +21,7 @@ import type { QuizTopicBriefLink } from "./types";
 interface ShareAndSciencePanelProps {
   userCoords: { x: number; y: number };
   candidates: readonly HydratedCandidate[];
-  rankedMatches: readonly HybridMatchResult[];
+  rankedMatches: readonly RankedMatchResult[];
   answeredItems: readonly HydratedQuizItem[];
   topicBriefs: readonly QuizTopicBriefLink[];
 }
