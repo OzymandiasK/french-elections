@@ -1,6 +1,6 @@
 # Retrieval protocol v1: how the project finds and selects candidate material
 
-**Status:** stage 2, part A approved by the owner on 2026-12-17. `D37` and `D49` wait for the owner (section 13). Nothing in the corpus has changed.
+**Status:** stage 2, part A approved by the owner on 2026-12-17. `D49` accepted on 2026-12-17. `D37` changes only if the caption test of the plan (section 1.2) passes. Nothing in the corpus has changed.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol`.
 **Plan and staffing:** [`docs/plans/retrieval-protocol-v1-plan.md`](./plans/retrieval-protocol-v1-plan.md).
 

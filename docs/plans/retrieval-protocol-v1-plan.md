@@ -1,6 +1,7 @@
 # Plan: retrieval protocol v1 (staffing and packages)
 
-**Status:** stage 1 is complete. The owner approved stage 2, part A on 2026-12-17.
+**Status:** stage 2, part A runs since 2026-12-17 (orchestrator Opus, high; second orchestrator `gemini-4-neon-high`). P0 is in progress.
+**Part A branch:** `claude/retrieval-part-a-be9d48`. **Part A run folder:** `~/.cache/tandem/french-elections-2026-12-17-2050`.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol` (local, from `main` at `3188c49`).
 **Run folder:** `~/.cache/tandem/french-elections-2026-12-17-1609`
 **Protocol:** [`docs/retrieval-protocol-v1.md`](../retrieval-protocol-v1.md)
@@ -17,9 +18,22 @@ Find and select evidence for the 40 quiz positions of all 12 active candidates, 
 | Second orchestrator | `gemini-4-neon-high` replaces Carbon, also in P10. Coder B stays `gemini-4-hydrogen-high`. |
 | Cells | All 480. The method must be deterministic (protocol, section 0.3). |
 | The 8 items with the first cut | Accepted |
-| `D37`, `D49` | **Open.** The owner asked for an explanation first. No lock of the codebook before a yes. |
+| `D49` | **Accepted** (2026-12-17). Write it in `decisions.md` with notes at `D15` and `D20`. Update `methodology.md` and the method page (FR, EN). This text goes live only together with the new positions. |
+| `D37` | **Conditional** (2026-12-17). Test the captions before the lock (section 1.2). Pass: write the change of `D37` and go on. Fail, or too few references: stop and ask the owner with the numbers. |
+| Anthropic Message Batches API | **Approved for part A** (2026-12-17). Use it for the Claude steps that need only their input: P3, P3t, P4s, P4a, P4b, P7A, P8. Subagents stay for steps with web, files or images. Gemini stays coder B. One small script. Lock each request and answer file. Count tokens and estimate first, run one small batch, compare. Stop and ask if part A would cost more than $100 (limit of the parent session). Key only in `pipeline/.env`, never printed, logged, committed or given to an agent. Only public texts. |
+| The 8 items with the first cut | Accepted (repeated) |
+| Table of party leaders | The owner checks the 12 lines before the lock |
 | Versions | Free choice: `v0.3.1` for positions, `v0.3.2` for claims |
-| Positions without a quote | Show the label "evidence under review" |
+| Positions without a quote | Show the label "evidence under review" (built: commit `4d78779`) |
+
+### 1.2 Caption test for `D37` (rule written before any result)
+
+1. **Sample.** About 60 passages with policy content from stream V, by seed: all 12 candidates where supply permits, all 5 channel groups.
+2. **Reference.** A text that does not come from the automatic captions: human subtitles, the official report of the Assemblée or the Sénat for a filmed speech, or a published exact quote of the same interview. Report the candidates and groups without a reference.
+3. **Measure.** Errors that change the meaning (negation, number, unit, direction verb, name), word errors, and wrong speaker decisions.
+4. **Planted errors.** Put known errors of each type into copies of reference passages. Gate G3 must catch all of them.
+5. **Pass.** At least 95% of the passages keep their meaning, at most 5% wrong speakers, and G3 catches all planted errors.
+6. **Too few references.** Fewer than 30 passages with a reference, or fewer than 3 groups: stop and ask the owner.
 
 ## 2. What the tests on 2026-12-17 showed
 
@@ -201,5 +215,7 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | Package | Status |
 |---|---|
 | Stage 1 | Complete, approved |
-| P0 to P10 | Not started |
+| P0 | In progress: core and file formats committed (`8094306`); builders P0a, P0b1, P0b2, P0c run |
+| Label "evidence under review" | Done on the branch (`4d78779`). Checked in light, dark, mobile and masked mode. Not deployed. |
+| P1 to P10 | Not started |
 | Q1 to Q6 | Not started |
