@@ -155,7 +155,7 @@
      "text_fr": "ralentir le calendrier national de réduction des émissions"
     }
    ],
-   "find_regex": "normes? (?:environnementales?|ecologiques?|agricoles?|vertes?|europeennes?)|surtranspos\\w+|taxes? carbone|ecologie punitive|green deal|pacte vert|loi duplomb|simplifi\\w+\\W+(?:\\w+\\W+){0,6}(?:agricul\\w+|industri\\w+)|moratoire\\W+(?:\\w+\\W+){0,4}normes|principe de precaution|normes? (?:environnementales?|ecologiques?|agricoles?)|taxe carbone|\\bzan\\b|surtransposition|ecologie punitive|trop de normes|normes?",
+   "find_regex": "\\bnormes? (?:environnementales?|ecologiques?|agricoles?|vertes?|europeennes?)|surtranspos\\w+|taxes? carbone|ecologie punitive|green deal|pacte vert|loi duplomb|simplifi\\w+\\W+(?:\\w+\\W+){0,6}(?:agricul\\w+|industri\\w+)|moratoire\\W+(?:\\w+\\W+){0,4}normes|principe de precaution|\\bnormes? (?:environnementales?|ecologiques?|agricoles?)|taxe carbone|\\bzan\\b|surtransposition|ecologie punitive|trop de normes|\\bnormes?\\b",
    "live_query_fr": "normes environnementales agriculteurs taxe carbone",
    "cut": "blind cut"
   },
@@ -619,7 +619,7 @@
      "core_reason": "A different subject: culture, not the legal ways of entry."
     }
    ],
-   "find_regex": "immigration (?:de travail|economique|choisie)|voies? legales?|refugies?|droit d'asile|demandeurs? d'asile|diversite (?:culturelle)?|creolisation|multicultural\\w+|assimilation|accueil\\w*\\W+(?:\\w+\\W+){0,4}(?:migrants|etrangers|exiles)|titres? de sejour|immigration legale|regularis\\w+|personnes migrantes|accueil (?:digne|des (?:refugies|migrants))|droit d'asile|creolisation|arreter l'immigration|quotas? (?:d'immigration|migratoires?)",
+   "find_regex": "immigration (?:de travail|economique|choisie)|voies? legales?|refugies?|droit d'asile|demandeurs? d'asile|\\bdiversite(?: culturelle)?\\b|creolisation|multicultural\\w+|assimilation|accueil\\w*\\W+(?:\\w+\\W+){0,4}(?:migrants|etrangers|exiles)|titres? de sejour|immigration legale|regularis\\w+|personnes migrantes|accueil (?:digne|des (?:refugies|migrants))|droit d'asile|creolisation|arreter l'immigration|quotas? (?:d'immigration|migratoires?)",
    "live_query_fr": "immigration de travail réfugiés droit d’asile diversité",
    "cut": "first cut kept: Work and asylum are two objects, and a person can accept one and refuse the other."
   },
@@ -764,7 +764,7 @@
      "text_fr": "imposer des quotas contraignants de mixité sociale dans l’affectation aux collèges publics et privés sous contrat financés par l’État"
     }
    ],
-   "find_regex": "mixite (?:sociale|scolaire)|segregation (?:sociale|scolaire)|carte scolaire|prive sous contrat|(?:ecoles?|etablissements?|colleges?) prives?\\w*|enseignement (?:prive|catholique)|ghettois\\w+|indice de position sociale|\\bips\\b|mixite (?:sociale|scolaire)|carte scolaire|prive sous contrat|segregation scolaire|80[-/ ]20|(?:financement|subventionn\\w+)\\W+(?:\\w+\\W+){0,6}prive",
+   "find_regex": "mixite (?:sociale|scolaire)|segregation (?:sociale|scolaire)|carte scolaire|prive sous contrat|(?:ecoles?|etablissements?|colleges?) prives?\\w*|enseignement (?:prive|catholique)|ghettois\\w+|indice de position sociale|\\bips\\b|mixite (?:sociale|scolaire)|carte scolaire|prive sous contrat|segregation scolaire|\\b80[-/ ]20\\b|(?:financement|subventionn\\w+)\\W+(?:\\w+\\W+){0,6}prive",
    "live_query_fr": "mixité sociale collège privé sous contrat quotas",
    "cut": "blind cut"
   },
@@ -780,7 +780,7 @@
      "text_fr": "fusionner les complémentaires santé dans une grande Sécurité sociale publique assurant un remboursement intégral des soins prescrits"
     }
    ],
-   "find_regex": "grande secu\\w*|mutuelles?|complementaires? sante|100 ?% secu\\w*|rembours\\w+\\W+(?:\\w+\\W+){0,4}(?:a )?(?:100|cent|integral\\w*)|reste a charge|100 ?% (?:secu|des soins)|complementaires? sante|complementaire|mutuelles? (?:sante)?|grande secu\\w*|reste a charge|soins prescrits|panier de soins",
+   "find_regex": "grande secu\\w*|\\bmutuelles?\\b|complementaires? sante|100 ?% secu\\w*|rembours\\w+\\W+(?:\\w+\\W+){0,4}(?:a )?(?:100|cent|integral\\w*)|reste a charge|100 ?% (?:secu|des soins)|complementaires? sante|complementaires?\\b|\\bmutuelles?\\b (?:sante)?|grande secu\\w*|reste a charge|soins prescrits|panier de soins",
    "live_query_fr": "grande Sécurité sociale mutuelles complémentaires santé",
    "cut": "blind cut"
   },
@@ -932,7 +932,7 @@
      "core_reason": "(2) Nearly every side supports the nuclear deterrent, so this clause alone does not separate the two sides."
     }
    ],
-   "find_regex": "budget (?:militaire|de la defense|des armees)|depenses? (?:militaires?|de defense)|loi de programmation militaire|\\blpm\\b|dissuasion|arme nucleaire|rearm\\w+|autonomie strategique|independance strategique|effort de defense|\\botan\\b|service militaire|(?:budget|depenses?|effort|credits?)\\W+(?:\\w+\\W+){0,4}(?:defense|militaires?|armees?)|(?:investir|consacrer)\\W+(?:\\w+\\W+){0,12}defense|[23](?:[,.]\\d)? ?% (?:du pib|de la richesse)|dissuasion|autonomie strategique|rearmement|\\botan\\b|porte-avions",
+   "find_regex": "budget (?:militaire|de la defense|des armees)|depenses? (?:militaires?|de defense)|loi de programmation militaire|\\blpm\\b|dissuasion|arme nucleaire|rearm\\w+|autonomie strategique|independance strategique|effort de defense|\\botan\\b|service militaire|(?:budget|depenses?|effort|credits?)\\W+(?:\\w+\\W+){0,4}(?:defense|militaires?|armees?)|(?:investir|consacrer)\\W+(?:\\w+\\W+){0,12}defense|\\b[23](?:[,.]\\d)? ?% (?:du pib|de la richesse)|dissuasion|autonomie strategique|rearmement|\\botan\\b|porte-avions",
    "live_query_fr": "budget militaire dissuasion autonomie stratégique",
    "cut": "blind cut"
   }
