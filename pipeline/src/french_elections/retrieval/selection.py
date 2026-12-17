@@ -14,16 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from french_elections.retrieval import core
+from french_elections.retrieval.mask import mask_key
 
 LEVEL_RANK = {"S1": 0, "S2": 0, "S3": 1}
 # G6 never removes a statement: section 10 stores null and the reason.
 NOT_REJECTING_GATES = ("G6",)
 OVERRIDE = "date_override="
-
-
-def mask_key(seed: str, key: str) -> str:
-    """Return the mask key of a document, a passage or a cell."""
-    return "m-" + core.order_key(seed, key)[:12]
 
 
 def year_before(day: str) -> str:
