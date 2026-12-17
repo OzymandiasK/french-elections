@@ -17,7 +17,11 @@
    "official_hosts": [
     "attalpresident.fr",
     "parti-renaissance.fr"
-   ]
+   ],
+   "host_roles": {
+    "attalpresident.fr": "campaign",
+    "parti-renaissance.fr": "party"
+   }
   },
   {
    "id": "dupont-aignan",
@@ -25,9 +29,13 @@
    "title_key": "dupont-aignan",
    "slug_key": "dupont-aignan",
    "official_hosts": [
-    "debout-la-france.fr",
-    "dupontaignan.fr"
-   ]
+    "dupontaignan.fr",
+    "debout-la-france.fr"
+   ],
+   "host_roles": {
+    "debout-la-france.fr": "party",
+    "dupontaignan.fr": "campaign"
+   }
   },
   {
    "id": "glucksmann",
@@ -37,7 +45,11 @@
    "official_hosts": [
     "glucks2027.fr",
     "place-publique.eu"
-   ]
+   ],
+   "host_roles": {
+    "glucks2027.fr": "campaign",
+    "place-publique.eu": "party"
+   }
   },
   {
    "id": "lepen",
@@ -46,8 +58,12 @@
    "slug_key": "le-pen",
    "official_hosts": [
     "marinelepen.com",
-    "mlafrance.fr"
-   ]
+    "rassemblementnational.fr"
+   ],
+   "host_roles": {
+    "marinelepen.com": "campaign",
+    "rassemblementnational.fr": "party"
+   }
   },
   {
    "id": "lisnard",
@@ -55,8 +71,13 @@
    "title_key": "lisnard",
    "slug_key": "lisnard",
    "official_hosts": [
+    "lisnard2027.fr",
     "unenouvelleenergie.fr"
-   ]
+   ],
+   "host_roles": {
+    "lisnard2027.fr": "campaign",
+    "unenouvelleenergie.fr": "party"
+   }
   },
   {
    "id": "melenchon",
@@ -64,8 +85,15 @@
    "title_key": "melenchon",
    "slug_key": "melenchon",
    "official_hosts": [
-    "melenchon2027.fr"
-   ]
+    "melenchon2027.fr",
+    "melenchon.fr",
+    "lafranceinsoumise.fr"
+   ],
+   "host_roles": {
+    "lafranceinsoumise.fr": "party",
+    "melenchon.fr": "campaign",
+    "melenchon2027.fr": "campaign"
+   }
   },
   {
    "id": "philippe",
@@ -75,7 +103,11 @@
    "official_hosts": [
     "edouardphilippe.fr",
     "horizonsleparti.fr"
-   ]
+   ],
+   "host_roles": {
+    "edouardphilippe.fr": "campaign",
+    "horizonsleparti.fr": "party"
+   }
   },
   {
    "id": "retailleau",
@@ -85,7 +117,11 @@
    "official_hosts": [
     "avecretailleau.fr",
     "republicains.fr"
-   ]
+   ],
+   "host_roles": {
+    "avecretailleau.fr": "campaign",
+    "republicains.fr": "party"
+   }
   },
   {
    "id": "riner",
@@ -94,7 +130,10 @@
    "slug_key": "riner",
    "official_hosts": [
     "riner2027.fr"
-   ]
+   ],
+   "host_roles": {
+    "riner2027.fr": "campaign"
+   }
   },
   {
    "id": "roussel",
@@ -104,7 +143,11 @@
    "official_hosts": [
     "fabienroussel2027.fr",
     "pcf.fr"
-   ]
+   ],
+   "host_roles": {
+    "fabienroussel2027.fr": "campaign",
+    "pcf.fr": "party"
+   }
   },
   {
    "id": "villepin",
@@ -112,8 +155,13 @@
    "title_key": "villepin",
    "slug_key": "villepin",
    "official_hosts": [
+    "villepin.fr",
     "lafrancehumaniste.fr"
-   ]
+   ],
+   "host_roles": {
+    "lafrancehumaniste.fr": "party",
+    "villepin.fr": "campaign"
+   }
   },
   {
    "id": "zemmour",
@@ -123,7 +171,11 @@
    "official_hosts": [
     "ericzemmour.fr",
     "parti-reconquete.fr"
-   ]
+   ],
+   "host_roles": {
+    "ericzemmour.fr": "campaign",
+    "parti-reconquete.fr": "party"
+   }
   }
  ],
  "streams": {

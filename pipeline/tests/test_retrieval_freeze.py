@@ -6,6 +6,7 @@ No network. A fake web gives fixture bytes. Fake runners replace ``yt-dlp``.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import zipfile
@@ -1049,6 +1050,213 @@ def test_ids_and_fields(run_dir: Path) -> None:
     expected = {
         "doc_id", "candidate_id", "stream", "group", "outlet", "url", "title", "date", "date_basis",
         "date_estimated", "type", "rank", "taken", "code", "text_sha256", "words", "host_role",
+        "programme", "file_sha256", "owner_assisted",
     }  # fmt: skip
     assert all(set(r) == expected for r in rows)
     assert [r for r in rows if r["taken"] and r["date"] is None] == []
+
+
+# ---------------------------------------------------------------------------------------
+# Programmes, walls and files of the owner
+# ---------------------------------------------------------------------------------------
+
+PDF = (FIX / "programme.pdf").read_bytes()
+BIG = {**FRAME, "streams": {**FRAME["streams"], "O": {"page_cap_per_candidate": 5}}}
+MELENCHON = {
+    "id": "melenchon",
+    "name": "Jean-Luc Mélenchon",
+    "title_key": "melenchon",
+    "slug_key": "melenchon",
+    "official_hosts": ["m.example"],
+    "host_roles": {"m.example": "campaign"},
+}
+
+
+def programme_world() -> Web:
+    """c.example links a programme PDF on a CDN and an old 2022 programme."""
+    web = Web()
+    web.pages["https://c.example/sitemap.xml"] = urlset(
+        [("https://c.example/actualite/1", "2026-12-01"), ("https://c.example/", None)]
+    )
+    web.pages["https://c.example/actualite/1"] = page(
+        "Actualite un",
+        links=(
+            "https://cdn.example/files/programme-2027.pdf",
+            "https://cdn.example/files/rapport.pdf",
+            "https://c.example/documents/programme-2022.pdf",
+            "https://c.example/dons/programme.pdf",
+            "/programme",
+        ),
+        published="2026-12-01",
+    )
+    web.pages["https://c.example/"] = page("Accueil", published="2026-12-01")
+    web.pages["https://c.example/programme"] = page("Notre programme", published="2026-11-01")
+    web.pages["https://cdn.example/files/programme-2027.pdf"] = PDF
+    web.pages["https://cdn.example/files/rapport.pdf"] = PDF
+    web.pages["https://c.example/documents/programme-2022.pdf"] = PDF
+    return web
+
+
+def test_programme_file_on_a_file_host_is_taken_with_its_hash(run_dir: Path) -> None:
+    web = programme_world()
+    rows = freeze.freeze_official(BIG, LEPEN, SEED, run_dir, web)
+    by_url = {r["url"]: r for r in rows}
+    cdn = by_url["https://cdn.example/files/programme-2027.pdf"]
+    assert cdn["taken"] and cdn["type"] == "pdf" and cdn["group"] == "c.example"
+    assert cdn["programme"] == "current" and cdn["owner_assisted"] is False
+    assert cdn["file_sha256"] == hashlib.sha256(PDF).hexdigest()
+    assert (run_dir / "files" / f"{cdn['doc_id']}.pdf").read_bytes() == PDF
+    assert "https://cdn.example/files/rapport.pdf" not in by_url  # other host, no programme name
+    assert "https://c.example/dons/programme.pdf" not in by_url  # skip words still apply
+    assert by_url["https://c.example/programme"]["programme"] == "current"
+    assert by_url["https://c.example/programme"]["file_sha256"] is None
+    first = [r["url"] for r in rows][:2]
+    assert "https://cdn.example/files/programme-2027.pdf" in first  # top priority
+
+
+def test_old_programme_is_marked_and_not_taken(run_dir: Path) -> None:
+    web = programme_world()
+    rows = freeze.freeze_official(BIG, LEPEN, SEED, run_dir, web)
+    old = next(r for r in rows if r["url"].endswith("programme-2022.pdf"))
+    assert old["code"] == "D_out_of_window" and not old["taken"] and old["programme"] == "old"
+    assert "https://c.example/documents/programme-2022.pdf" not in web.calls
+
+
+def test_programme_pdf_takes_a_place_of_the_cap(run_dir: Path) -> None:
+    web = programme_world()
+    frame = {**FRAME, "streams": {**FRAME["streams"], "O": {"page_cap_per_candidate": 1}}}
+    rows = freeze.freeze_official(frame, LEPEN, SEED, run_dir, web)
+    taken = [r["url"] for r in rows if r["taken"]]
+    assert taken == ["https://cdn.example/files/programme-2027.pdf"]
+
+
+def test_programmes_json(run_dir: Path) -> None:
+    web = programme_world()
+    web.pages["https://m.example/sitemap.xml"] = urlset(
+        [("https://m.example/programme-2022", None)]
+    )
+    web.pages["https://m.example/programme-2022"] = page("Programme 2022")
+    freeze.freeze_official(BIG, LEPEN, SEED, run_dir, web)
+    freeze.freeze_official(BIG, MELENCHON, SEED, run_dir, web)
+    freeze.finish_documents(run_dir, ["attal", "lepen", "melenchon"])
+    report = core.load_json(run_dir / "programmes.json")["candidates"]
+    assert [c["candidate_id"] for c in report] == ["attal", "lepen", "melenchon"]
+    found = {c["candidate_id"]: c["found_2027"] for c in report}
+    assert found == {"attal": "no", "lepen": "yes", "melenchon": "only_old"}
+    lepen = report[1]["files"]
+    urls = [f["url"] for f in lepen]
+    assert urls == sorted(urls) and "https://cdn.example/files/programme-2027.pdf" in urls
+    cdn = next(f for f in lepen if f["url"].endswith("programme-2027.pdf"))
+    assert cdn["file_sha256"] and cdn["text_sha256"] and cdn["date"] and cdn["taken"]
+    assert report[0]["files"] == []
+
+
+def test_walled_host_is_recorded_as_a_wall(run_dir: Path) -> None:
+    class Walled(Web):
+        def __call__(self, url: str, byte_range: str | None = None) -> freeze.Fetched:
+            self.calls.append(url)
+            if url.startswith("https://m.example/"):
+                return freeze.Fetched(url, 403, b"Just a moment...", "A_wall")
+            return super().__call__(url, byte_range)
+
+    web = Walled()
+    rows = freeze.freeze_official(BIG, MELENCHON, SEED, run_dir, web)
+    assert [(r["url"], r["code"], r["taken"]) for r in rows] == [
+        ("https://m.example/", "A_wall", False)
+    ]
+    freeze.finish_documents(run_dir, ["melenchon"])
+    entry = core.load_json(run_dir / "programmes.json")["candidates"][0]
+    assert entry["found_2027"] == "no"
+
+
+def test_bot_check_on_robots_gives_a_wall_and_no_retry(tmp_path: Path) -> None:
+    challenge = (403, {}, b"<title>Just a moment...</title>")
+    transport = FakeTransport({"https://w.example/robots.txt": challenge})
+    fetcher = freeze.PoliteFetcher(transport, tmp_path / "cache", freeze.Throttle(0))
+    assert fetcher("https://w.example/").code == "A_wall"
+    assert fetcher("https://w.example/programme").code == "A_wall"
+    assert [url for url, _ in transport.calls] == ["https://w.example/robots.txt"]
+
+
+def owner_folder(tmp_path: Path, entries: list[dict[str, str]]) -> Path:
+    folder = tmp_path / "owner"
+    folder.mkdir()
+    (folder / "programme.pdf").write_bytes(PDF)
+    (folder / "page.html").write_bytes(page("Notre projet", published="2026-10-10"))
+    (folder / "old.html").write_bytes(page("Programme 2022"))
+    (folder / "future.html").write_bytes(page("Futur", published="2027-01-01"))
+    core.write_json(folder / "sources.json", entries)
+    return folder
+
+
+def test_owner_files_follow_the_rules_of_stream_o(run_dir: Path, tmp_path: Path) -> None:
+    entries = [
+        {
+            "file": "programme.pdf",
+            "url": "https://m.example/media/programme.pdf",
+            "date_seen": "2026-12-18",
+        },
+        {"file": "page.html", "url": "https://m.example/projet", "date_seen": "2026-12-18"},
+        {"file": "old.html", "url": "https://m.example/vieux", "date_seen": "2026-12-18"},
+        {"file": "future.html", "url": "https://m.example/futur", "date_seen": "2026-12-18"},
+    ]
+    folder = owner_folder(tmp_path, entries)
+    web = Web()
+    rows = freeze.import_owner_files(MELENCHON, SEED, run_dir, web, folder)
+    by_url = {r["url"]: r for r in rows}
+    pdf = by_url["https://m.example/media/programme.pdf"]
+    assert pdf["owner_assisted"] and pdf["taken"] and pdf["stream"] == "O" and pdf["type"] == "pdf"
+    assert pdf["programme"] == "current" and pdf["date_seen"] == "2026-12-18"
+    assert pdf["date_basis"] == "t0" and pdf["host_role"] == "campaign"  # no capture: T0
+    page_row = by_url["https://m.example/projet"]
+    assert page_row["date"] == "2026-10-10" and page_row["date_basis"] == "published"
+    assert by_url["https://m.example/vieux"]["code"] == "D_out_of_window"  # title: 2022 programme
+    assert by_url["https://m.example/futur"]["code"] == "D_out_of_window"  # after T0
+    digest = freeze.finish_documents(run_dir, ["melenchon"])
+    assert digest == core.sha256_file(run_dir / "documents.jsonl")
+    final = {r["url"]: r for r in core.read_jsonl(run_dir / "documents.jsonl")}
+    text = (run_dir / "text" / f"{pdf['doc_id']}.txt").read_text()
+    assert final[pdf["url"]]["text_sha256"] == core.sha256_text(text)
+    assert final[pdf["url"]]["file_sha256"] and len(text.split()) == final[pdf["url"]]["words"]
+    entry = core.load_json(run_dir / "programmes.json")["candidates"][0]
+    assert entry["found_2027"] == "yes"
+    assert any(f["owner_assisted"] for f in entry["files"])
+
+
+def test_owner_file_wins_over_a_walled_row_and_loses_to_a_taken_row(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    url = "https://m.example/media/programme.pdf"
+    folder = owner_folder(
+        tmp_path, [{"file": "programme.pdf", "url": url, "date_seen": "2026-12-18"}]
+    )
+    walled = {"documents": [], "queries": []}
+    walled["documents"] = [
+        {
+            **freeze._doc(
+                freeze._ctx(run_dir, SEED, Web(), MELENCHON, "O"),
+                "m.example",
+                "m.example",
+                url,
+                "pdf",
+            ),
+            "code": "A_wall",
+        }
+    ]
+    (run_dir / "parts").mkdir()
+    core.write_json(run_dir / "parts" / "O-melenchon.json", walled)
+    freeze.import_owner_files(MELENCHON, SEED, run_dir, Web(), folder)
+    freeze.finish_documents(run_dir)
+    rows = list(core.read_jsonl(run_dir / "documents.jsonl"))
+    assert len(rows) == 1 and rows[0]["owner_assisted"] and rows[0]["taken"]
+    # A taken row of a script is skipped by a new import.
+    walled["documents"][0].update(code="OK", taken=True)
+    core.write_json(run_dir / "parts" / "O-melenchon.json", walled)
+    assert freeze.import_owner_files(MELENCHON, SEED, run_dir, Web(), folder) == []
+
+
+def test_owner_file_off_host_is_refused(run_dir: Path, tmp_path: Path) -> None:
+    entry = {"file": "page.html", "url": "https://elsewhere.example/x", "date_seen": "2026-12-18"}
+    folder = owner_folder(tmp_path, [entry])
+    with pytest.raises(ValueError, match="official host"):
+        freeze.import_owner_files(MELENCHON, SEED, run_dir, Web(), folder)

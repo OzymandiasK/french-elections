@@ -265,13 +265,33 @@ def freeze_live(
     typer.echo(f"live: {len(rows)} rows, lock {digest}")
 
 
+@app.command("import-owner-files")
+def import_owner_files(
+    ctx: typer.Context,
+    folder: Annotated[Path, typer.Option(help="Folder with the saved files and sources.json.")],
+    candidate: Annotated[str, typer.Option(help="Candidate id.")],
+) -> None:
+    """Import HTML or PDF files that the owner saved by hand. Run it before finish-documents."""
+    s = _setup(ctx)
+    (person,) = s.people([candidate])
+    try:
+        rows = freeze.import_owner_files(person, s.seed, s.run_dir, _fetch(), folder)
+    except (ValueError, OSError, KeyError) as error:
+        typer.echo(f"FAILED: {error}")
+        raise typer.Exit(1) from error
+    typer.echo(f"{candidate}: {len(rows)} rows, {sum(r['taken'] for r in rows)} taken")
+
+
 @app.command("finish-documents")
 def finish_documents(ctx: typer.Context) -> None:
-    """Clean the texts, write documents.jsonl and queries.jsonl, and lock them."""
+    """Clean the texts, write documents.jsonl, queries.jsonl and programmes.json, and lock them."""
     s = _setup(ctx)
-    freeze.finish_documents(s.run_dir)
-    for name in ("documents.jsonl", "queries.jsonl"):
+    ids = [c["id"] for c in s.people(None)]
+    freeze.finish_documents(s.run_dir, ids)
+    for name in ("documents.jsonl", "queries.jsonl", "programmes.json"):
         typer.echo(f"{name}: lock {core.lock(s.run_dir, name)[:12]}")
+    for entry in core.load_json(s.run_dir / "programmes.json")["candidates"]:
+        typer.echo(f"programme {entry['candidate_id']}: {entry['found_2027']}")
 
 
 # --- find and mask ---------------------------------------------------------------------------
