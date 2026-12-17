@@ -37,13 +37,10 @@ def test_unknown_model_is_refused(tmp_path: Path) -> None:
         batch.folder_request(_folder(tmp_path, "x"), "claude-unknown")
 
 
-def test_key_is_read_from_env_file(tmp_path: Path) -> None:
-    env = tmp_path / ".env"
-    env.write_text("OTHER=1\nexport ANTHROPIC_API_KEY='abc'\n", encoding="utf-8")
-    assert batch._api_key(env) == "abc"
-    env.write_text("OTHER=1\n", encoding="utf-8")
+def test_client_refuses_an_environment_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     with pytest.raises(RuntimeError):
-        batch._api_key(env)
+        batch._client()
 
 
 def test_estimate_uses_batch_prices() -> None:

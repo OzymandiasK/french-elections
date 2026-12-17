@@ -5,8 +5,8 @@ The owner approved the Batches API for the Claude steps that need only their inp
 gives one request. The script writes the requests and the answers as locked JSON lines,
 so the replay test can read them without the network.
 
-The API key comes only from ``pipeline/.env`` (Git ignores it). The script never prints,
-logs or copies the key.
+Access uses the owner's sign-in of the ``ant`` CLI (profile ``default``). The script reads
+no key file, and it never prints, logs or copies a credential.
 """
 
 from __future__ import annotations
@@ -18,11 +18,7 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any, Final
 
-from french_elections.config import PIPELINE_DIR
 from french_elections.retrieval import core
-
-# A worktree can name the key file of the main checkout with FE_ENV_FILE.
-ENV_PATH: Final[Path] = Path(os.environ.get("FE_ENV_FILE", PIPELINE_DIR / ".env"))
 
 # Batch prices in USD per million tokens, read on 2026-12-17 from
 # https://platform.claude.com/docs/en/about-claude/pricing (section "Batch processing").
@@ -37,21 +33,19 @@ SETTINGS: Final[dict[str, dict[str, Any]]] = {
 }
 
 
-def _api_key(env_path: Path = ENV_PATH) -> str:
-    """Read ``ANTHROPIC_API_KEY`` from the ``.env`` file. Never print the result."""
-    if not env_path.exists():
-        raise RuntimeError(f"No key file: {env_path}")
-    for line in env_path.read_text(encoding="utf-8").splitlines():
-        name, _, value = line.strip().partition("=")
-        if name.strip().removeprefix("export ").strip() == "ANTHROPIC_API_KEY":
-            return value.strip().strip("'\"")
-    raise RuntimeError("The key file has no ANTHROPIC_API_KEY line")
-
-
 def _client() -> Any:
+    """Return a client that uses the owner's `ant` sign-in (profile in ``~/.config/anthropic``).
+
+    ``ANTHROPIC_API_KEY`` and ``ANTHROPIC_AUTH_TOKEN`` win over the profile, also when they
+    are empty, so the script refuses to run while one of them is set. Sign in again with
+    ``ant auth login`` if the profile expired.
+    """
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+        if name in os.environ:
+            raise RuntimeError(f"Unset {name}: the batches use the ant profile")
     import anthropic
 
-    return anthropic.Anthropic(api_key=_api_key(), max_retries=4)
+    return anthropic.Anthropic(max_retries=4)
 
 
 def folder_request(folder: Path, model: str) -> dict[str, Any]:
