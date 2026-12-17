@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "host_roles": {
+        "jeandupuis2027.fr": "campaign",
+        "mouvement-horizon.fr": "party"
+      },
+      "id": "alpha",
+      "name": "Jean Dupuis",
+      "official_hosts": [
+        "jeandupuis2027.fr",
+        "mouvement-horizon.fr"
+      ]
+    },
+    {
+      "host_roles": {
+        "marielenoir.fr": "campaign",
+        "parti-du-nord.fr": "party"
+      },
+      "id": "beta",
+      "name": "Marie Lenoir",
+      "official_hosts": [
+        "marielenoir.fr",
+        "parti-du-nord.fr"
+      ]
+    }
+  ]
+}
