@@ -221,6 +221,9 @@ def main() -> None:
     cols = []
     for kernel in (old, new):
         s_mod, s_uni = score(kernel, moderate, matrix), score(kernel, uniform, matrix)
+        if kernel is new:
+            # Candidates without a rank do not take a place from the others.
+            s_mod[:, ~ranked] = s_uni[:, ~ranked] = -1
         cols.append((score(kernel, neutral, matrix)[0], mean_ranks(s_mod), mean_ranks(s_uni)))
     print(
         md(
@@ -243,9 +246,9 @@ def main() -> None:
                     f"{cols[0][0][k]:.1f}",
                     f"{cols[1][0][k]:.1f}" + ("" if ranked[k] else " (not ranked)"),
                     f"{cols[0][1][k]:.1f}",
-                    f"{cols[1][1][k]:.1f}",
+                    f"{cols[1][1][k]:.1f}" if ranked[k] else "none",
                     f"{cols[0][2][k]:.1f}",
-                    f"{cols[1][2][k]:.1f}",
+                    f"{cols[1][2][k]:.1f}" if ranked[k] else "none",
                 ]
                 for k, c in enumerate(cands)
             ],
@@ -264,12 +267,12 @@ def main() -> None:
         row = [name]
         for kernel in (old, new):
             s = score(kernel, answers[None, :], matrix)[0]
-            pool = range(len(cands)) if kernel is old else np.flatnonzero(ranked)
+            pool = np.arange(len(cands)) if kernel is old else np.flatnonzero(ranked)
             best = sorted(pool, key=lambda k: -s[k])[:3]
             row += [
                 ", ".join(f"{cands[k]} {s[k]:.0f}" for k in best),
                 f"{s[gl]:.0f} / {s[lp]:.0f}",
-                f"{s[ranked].max() - s[ranked].min():.0f}",
+                f"{s[pool].max() - s[pool].min():.0f}",
             ]
         rows.append(row)
     print(

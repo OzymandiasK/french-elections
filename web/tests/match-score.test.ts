@@ -258,6 +258,19 @@ describe("low-coverage candidates", () => {
     assert.ok(tied > 0 && recorded > 0, `tied=${tied} recorded=${recorded}`);
   });
 
+  it("counts answered items without any documented stance as answered", () => {
+    const items = core.map((item, idx) => ({
+      id: item.id,
+      domain: item.domain,
+      candidate_positions: idx === 0 ? item.candidate_positions : [],
+    }));
+    const answers = Object.fromEntries(
+      items.map((i) => [i.id, 1]),
+    ) as LikertResponseMap;
+    const result = rankCandidateMatches(answers, activeIds, items);
+    assert.ok(result.every((m) => m.rank === null && m.answeredItemCount === 15));
+  });
+
   it("returns no first candidate when nobody has a rank", () => {
     assert.equal(
       topRankedCandidateId(rankCandidateMatches({}, activeIds, corpus.quizItems)),

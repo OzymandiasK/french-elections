@@ -579,8 +579,7 @@ export function rankCandidateMatches(
   quizItems: readonly Pick<QuizItem, "id" | "domain" | "candidate_positions">[],
   priorities: PriorityWeightMap = {},
 ): RankedMatchResult[] {
-  const bank = quizItems.filter((item) => item.candidate_positions.length > 0);
-  const answeredItemCount = bank.filter((item) => {
+  const answeredItemCount = quizItems.filter((item) => {
     const u = userResponses[item.id];
     return u !== null && u !== undefined;
   }).length;
@@ -594,14 +593,14 @@ export function rankCandidateMatches(
       quizItems,
       priorities,
     );
-    const codedItemCount = bank.filter(
+    const codedItemCount = quizItems.filter(
       (item) => getCandidateStance(item, candidateId) !== null,
     ).length;
     const rankable = hasRankableCoverage(
       match.comparedItemCount,
       answeredItemCount,
       codedItemCount,
-      bank.length,
+      quizItems.length,
     );
     (rankable ? ranked : unranked).push(match);
   }

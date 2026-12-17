@@ -229,7 +229,14 @@ function buildPublicSnapshot(
     gridBins: DENSITY_GRID_BINS,
     densityGrid: thresholdMet ? totals.densityGrid : null,
     questionHistograms: thresholdMet ? totals.questionHistograms : null,
-    topMatchCounts: thresholdMet ? totals.topMatchCounts : null,
+    // Counts from the v0.2 formula can contain candidates that have no rank now (D48).
+    topMatchCounts: thresholdMet
+      ? Object.fromEntries(
+          Object.entries(totals.topMatchCounts).filter(
+            ([id]) => rankableCandidateOrNull(id) !== null,
+          ),
+        )
+      : null,
     disclaimer: SAMPLE_DISCLAIMER,
     privacyNote: PRIVACY_NOTE,
     storageBackend: backendId,

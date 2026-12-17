@@ -203,7 +203,7 @@ const FR_COPY: QuizCopy = {
   sharedBannerKicker: "POSITION PARTAGÉE · LIEN ANONYME",
   sharedBannerHeading: "Une position de boussole a été partagée avec vous",
   sharedBannerSub:
-    `Ce lien sans état contient uniquement des coordonnées arrondies et un trio de rapprochements, sans aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
+    `Ce lien sans état contient uniquement des coordonnées arrondies et au plus trois pourcentages de proximité, sans aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
   sharedBannerCta: "Faire le questionnaire à mon tour",
   sharedBannerDismiss: "Masquer cet aperçu",
   sharedCoordsLabel: "Coordonnées partagées",
@@ -421,7 +421,7 @@ const EN_COPY: QuizCopy = {
   sharedBannerKicker: "SHARED PLACEMENT · STATELESS LINK",
   sharedBannerHeading: "A compass placement was shared with you",
   sharedBannerSub:
-    "This stateless URL carries only quantized coordinates and top-three match percentages, with zero individual answers. Take the blind questionnaire to locate your own views.",
+    "This stateless URL carries only quantized coordinates and at most three match percentages, with zero individual answers. Take the blind questionnaire to locate your own views.",
   sharedBannerCta: "Take the questionnaire myself",
   sharedBannerDismiss: "Dismiss preview",
   sharedCoordsLabel: "Shared coordinates",

@@ -84,6 +84,8 @@ export function CandidateMatchList({
 
   const ranked = onlyRankedMatches(rankedMatches);
   const unranked = rankedMatches.filter((m) => m.rank === null);
+  // With no answers, nobody has a rank. That is not a documentation problem.
+  const hasAnswers = rankedMatches.some((m) => m.answeredItemCount > 0);
 
   const renderRow = (match: RankedMatchResult) => {
     const cand = candidateById.get(match.candidateId);
@@ -181,7 +183,7 @@ export function CandidateMatchList({
                     : copy.drawerToggleOpen}
                 </button>
               </div>
-              {match.rank === null && (
+              {match.rank === null && hasAnswers && (
                 <div className="tabular mt-0.5 text-[0.73rem] text-[var(--ink-muted)]">
                   {copy.matchesUnrankedRow(
                     match.comparedItemCount,
@@ -494,7 +496,7 @@ export function CandidateMatchList({
       <div className="border-b border-[var(--rule)] pb-3">
         <h2 className="enquete-h2">{copy.matchesHeading}</h2>
         <p className="mb-0 mt-1 text-[0.82rem] leading-[1.45] text-[var(--ink-faint)]">
-          {copy.matchesSubhead(maxCodedCount)}
+          {hasAnswers && copy.matchesSubhead(maxCodedCount)}
         </p>
       </div>
 
@@ -512,7 +514,9 @@ export function CandidateMatchList({
 
       {/* Ranked Candidate Rows + Expandable Item Breakdown Drawers */}
       <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
-        {ranked.length > 0 ? (
+        {!hasAnswers ? (
+          unranked.map(renderRow)
+        ) : ranked.length > 0 ? (
           ranked.map(renderRow)
         ) : (
           <p className="my-3 text-[0.84rem] italic text-[var(--ink-muted)]">
@@ -522,7 +526,7 @@ export function CandidateMatchList({
       </div>
 
       {/* Low-coverage candidates: same detail, no rank, never first (D48) */}
-      {unranked.length > 0 && (
+      {hasAnswers && unranked.length > 0 && (
         <section className="mt-7" aria-labelledby="quiz-unranked-heading">
           <h3
             id="quiz-unranked-heading"

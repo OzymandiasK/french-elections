@@ -124,7 +124,7 @@ $p_j$ is the priority weight (`1` or `2`). The points $s$ depend on the directio
 | **+0.5** | 0 | 0 | 0.25 | 1 | 0.75 |
 | **+1** | 0 | 0 | 0.25 | 0.75 | 1 |
 
-- **Same classes as the item breakdown:** `agree` = 1 or 0.75, `partial` = 0.25, `disagree` = 0. The user can compute the percentage again from the counts. A `2×` item counts twice.
+- **Same classes as the item breakdown:** `agree` = 1 or 0.75, `partial` = 0.25, `disagree` = 0. The drawer shows the number of identical answers separately. With these four counts, the user can compute the percentage again. With `2×` priorities, each `2×` item counts twice.
 - **No left/right bias:** $s(u, c) = s(-u, -c)$. Also $s(u, c) = s(c, u)$, so the same score is valid for candidate pairs in the comparator.
 - **No fixed head start:** a random answer from the five choices gets 0.4 points on average for each possible stance (0, ±0.5, ±1). This is exact only for uniform random answers. Users who give mostly neutral or soft answers still score higher with softly coded candidates: a random answer from {-0.5, 0, +0.5} gets 0.5 points for stance 0, 0.42 for ±0.5 and 0.33 for ±1. The L1 formula gave 0.83, 0.75 and 0.5.
 - **Monotone:** a move toward the stance of the candidate never lowers the score.

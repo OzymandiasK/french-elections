@@ -9,7 +9,8 @@ All notable project milestones, methodology revisions, and architectural updates
 ### Changed — Quiz Match Score & Coverage Rule (`D48`)
 - **New formula (`compass_math.py`, `web/src/lib/math.ts`):** `Match(u, k) = 100 * sum(p_j * s_j) / sum(p_j)`, with `s = 1` (identical), `0.75` (same side), `0.25` (only one side neutral), `0` (opposite sides). It replaces the L1 formula. The 2D coordinates do not change.
 - **Coverage rule:** a candidate gets a rank only with documented stances on at least 50% of the user's answers and 50% of the item bank. Teddy Riner (`4/15`, `7/40`) now appears in a separate section without a rank.
-- **Consumers:** the first place, the share card, the share link and `/api/quiz/stats` use ranked candidates only. The statistics need 8 answers, one answer that is not neutral, and no equal first percentage. The server also drops first places of candidates below 50% of the item bank.
+- **Consumers:** the first place, the share card, the share link and `/api/quiz/stats` use ranked candidates only. The statistics need 8 answers, one answer that is not neutral, and no equal first percentage. The server also drops first places of candidates below 50% of the item bank, and does not publish the ones that `v0.2` stored.
+- **No answers:** if the user skips all questions, the list shows no rank and does not call the candidates badly documented.
 - **Equal percentages:** the closer intensity comes first. The id order is now the same in Python and in each browser locale.
 - **Transparency:** the item breakdown shows the points of each item, the number of identical and same-side answers, and the scale. The comparator marks pairs with less than half of the items as indicative.
 - **Share links:** new links carry `s=3`. Older links keep the coordinates but show no percentages.

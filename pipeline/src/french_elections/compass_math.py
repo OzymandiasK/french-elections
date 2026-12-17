@@ -575,8 +575,7 @@ def rank_candidate_matches(
         List of `compute_hybrid_match` dictionaries, each augmented with
         `answered_item_count` and a 1-indexed `rank` (`None` = not ranked).
     """
-    bank = [item for item in quiz_items if item.candidate_positions]
-    answered_count = sum(1 for item in bank if user_responses.get(item.id) is not None)
+    answered_count = sum(1 for item in quiz_items if user_responses.get(item.id) is not None)
 
     ranked: list[dict[str, Any]] = []
     unranked: list[dict[str, Any]] = []
@@ -589,10 +588,10 @@ def rank_candidate_matches(
         )
         entry["answered_item_count"] = answered_count
         coded_count = sum(
-            1 for item in bank if _candidate_stance_for_item(item, candidate_id) is not None
+            1 for item in quiz_items if _candidate_stance_for_item(item, candidate_id) is not None
         )
         rankable = has_rankable_coverage(
-            entry["compared_item_count"], answered_count, coded_count, len(bank)
+            entry["compared_item_count"], answered_count, coded_count, len(quiz_items)
         )
         (ranked if rankable else unranked).append(entry)
 

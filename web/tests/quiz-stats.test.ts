@@ -1431,6 +1431,17 @@ describe("/api/quiz/stats route (CNIL Art. 9 + N>=25 gate + Firestore adapter)",
     }
     const totals = await store.readAggregates();
     assert.deepEqual(totals.topMatchCounts, { philippe: 1 });
+
+    // A count stored by the v0.2 formula is not published either.
+    for (let i = 0; i < 25; i += 1) {
+      await store.recordCoreCompletion(
+        makeCorePayload({ topMatchCandidateId: "riner" }),
+      );
+    }
+    const body = (await (
+      await GET()
+    ).json()) as { topMatchCounts: Record<string, number> | null };
+    assert.deepEqual(body.topMatchCounts, { philippe: 1 });
   });
 
   it("enforces strict published-corpus allowlists for candidate slugs and quiz item IDs", async () => {

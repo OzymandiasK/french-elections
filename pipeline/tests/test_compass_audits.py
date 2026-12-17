@@ -524,6 +524,13 @@ class TestHybridMatching:
         assert not has_rankable_coverage(4, 4, 7, 40)  # under half of the bank
         assert not has_rankable_coverage(0, 0, 40, 40)
 
+        # Answered items without any documented stance stay in both denominators.
+        items = [_make_quiz_item("q1", x=1.0, y=0.0, positions={"cand-a": 1.0})]
+        items += [_make_quiz_item(f"q{i}", x=1.0, y=0.0) for i in range(2, 16)]
+        ranked = rank_candidate_matches({i.id: 1.0 for i in items}, ["cand-a"], items)
+        assert ranked[0]["rank"] is None
+        assert ranked[0]["answered_item_count"] == 15
+
     def test_tie_prefers_closer_intensity_before_id(self) -> None:
         items = [
             _make_quiz_item("q1", x=1.0, y=0.0, positions={"a-far": 1.0, "b-near": 0.5}),
