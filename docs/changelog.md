@@ -4,6 +4,17 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.2.3] — 2026-12-17
+
+### Delivered — Tighter Home Hero Copy & Candidate Directory Veracity Column
+- **Tighter Bilingual Home Titraille (`web/messages/fr.json`, `web/messages/en.json`):**
+  - Shortened the home `h1` headline to `Où se situent vraiment les candidats de 2027 ?` (`Where France’s 2027 contenders really stand` in EN), removing the trailing clause.
+  - Condensed the hero chapô into a single crisp descriptive sentence in both FR and EN (zero em dashes, Imprimerie nationale micro-typography preserved).
+- **Candidate Directory Veracity `%` Column (`web/src/components/compass/CompassStage.tsx`):**
+  - Replaced the `Position 2D` column in the home candidate directory with the weighted veracity `%` column (`Véracité pondérée` / `Weighted veracity`) visible across all breakpoints alongside `Intentions de vote`, moving any partial-coverage note neatly beneath the candidate's party line.
+
+---
+
 ## [v0.2.2] — 2026-12-16
 
 ### Delivered — Editorial Dark Mode (*Édition Nuit*), Unified `#F8F9FA` Light Ground, Hero Quiz CTA & Roussel Annotation Fix

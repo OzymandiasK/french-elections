@@ -1936,12 +1936,9 @@ export function CompassStage({
           {directoryNodes.map((node) => {
             const {
               cand,
-              x,
-              y,
               ringColor,
               ringColorDark,
               isArchived,
-              isIndicativeCoord,
               isPartialCoverage,
               snapshotPolling,
               untestedInWindow,
@@ -1989,6 +1986,14 @@ export function CompassStage({
                     <div className="text-[0.8rem] text-[var(--ink-muted)]">
                       {masked ? tMask("partyMasked") : cand.party}
                     </div>
+                    {isPartialCoverage && (
+                      <div className="font-serif text-[0.72rem] italic text-[var(--ink-faint)]">
+                        {copy.directory.partialCoverageShort(
+                          cand.codedStanceCount,
+                          cand.stanceItemsTotal,
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -2004,11 +2009,17 @@ export function CompassStage({
                     </div>
                   </div>
 
-                  <div className="tabular hidden text-right md:block">
+                  <div className="tabular text-right">
                     <div className="text-[0.68rem] uppercase tracking-[0.05em] text-[var(--ink-faint)]">
                       {t("veracityLabel")}
                     </div>
-                    <div className="text-[0.84rem] text-[var(--ink-muted)]">
+                    <div
+                      className={
+                        veracity.weighted_score != null
+                          ? "font-serif text-[1.05rem] text-[var(--ink)]"
+                          : "text-[0.84rem] text-[var(--ink-muted)]"
+                      }
+                    >
                       {veracity.weighted_score != null
                         ? formatPercent(veracity.weighted_score, locale, 0)
                         : copy.directory.claimsMeta(filteredClaims.length)}
@@ -2017,26 +2028,6 @@ export function CompassStage({
                       <div className="text-[0.68rem] italic text-[var(--ink-faint)]">
                         {copy.tooltip.pilotVeracitySample(
                           veracity.scored_claim_count,
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="tabular hidden text-right sm:block">
-                    <div className="text-[0.68rem] uppercase tracking-[0.05em] text-[var(--ink-faint)]">
-                      {t("coordsLabel")}
-                    </div>
-                    <div className="text-[0.84rem] text-[var(--ink-muted)]">
-                      X {formatCoord(x, locale)} · Y {formatCoord(y, locale)}
-                      {!masked && isIndicativeCoord
-                        ? ` (${copy.directory.indicativeCoordTag})`
-                        : ""}
-                    </div>
-                    {isPartialCoverage && (
-                      <div className="font-serif text-[0.72rem] italic text-[var(--ink-faint)]">
-                        {copy.directory.partialCoverageShort(
-                          cand.codedStanceCount,
-                          cand.stanceItemsTotal,
                         )}
                       </div>
                     )}

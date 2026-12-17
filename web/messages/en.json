@@ -47,8 +47,8 @@
   "home": {
     "rubrique": "FRANCE 2027 · COMPASS & EVIDENCE",
     "editionLabel": "Data as of {date}",
-    "headline": "Where France’s 2027 contenders really stand, and how their promises hold up to science",
-    "chapo": "Plotted on two neutral axes, each portrait scales with recency-weighted certified polls while its ring traces economic orientation. Hover any figure to examine positions and empirical checks, or veil identities to judge without party cues.",
+    "headline": "Where France’s 2027 contenders really stand",
+    "chapo": "Plotted on two neutral axes, each portrait scales with recency-weighted certified polls and opens sourced policy positions alongside empirical claim checks.",
     "lensPrefix": "Show:",
     "allDomains": "All domains",
     "allSources": "All sources",
