@@ -240,7 +240,10 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | Package | Status |
 |---|---|
 | Stage 1 | Complete, approved |
-| P0 | In progress: core and file formats committed (`8094306`); builders P0a, P0b1, P0b2, P0c run |
+| P0 | Done. Scripts P0a, P0b1, P0b2, P0e, P0f, G3, PRG and VID merged. 825 tests pass. |
 | Label "evidence under review" | Done on the branch (`4d78779`). Checked in light, dark, mobile and masked mode. Not deployed. |
-| P1 to P10 | Not started |
-| Q1 to Q6 | Not started |
+| `D37` (owner rule for video quotes) | Decided 2026-12-18: captions find the passages; gate G11 (Gemini 3.8 Flash on Vertex AI watches each published clip) checks words and speaker. No face or voice recognition: the name must come from a banner or words, or the turn must be the single interviewee of a guest video. Live test: 3 clips, 0.11 USD. |
+| Lock | `run.json` written 2026-12-18 01:11 UTC. Seed `fe-retrieval-v1-2026-12-19`, T0 2026-12-19 00:00 Paris, first domain `health` (chosen by the seed). |
+| P1 (freeze) | Running since 2026-12-18 01:15 UTC (Sonnet operator). |
+| P2 to P10 | Not started |
+| Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools not built yet. |
