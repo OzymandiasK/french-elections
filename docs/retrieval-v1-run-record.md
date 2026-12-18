@@ -180,10 +180,38 @@ Before each lock, a dry run of the check (`dry_screen.py`, scratch output only) 
 | `R4_speaker_unclear` | the speaker is unclear | 32 |
 | `R7_past_only` | a past action without a present position (kept as history) | 31 |
 
-### P4a — screening, wave 2 (running)
+### P4a — screening, waves 2 and 3 (round 1)
 
-- **Code fix before the wave:** `a03d769` (deviation 8). `run.json` 9th file, lock time 2026-12-18 13:51:16 UTC.
-- **Wave 2:** 378 pairs, 368 tasks, 7 requests (`screen2`), requests hash `22b5a7b0b656472f`, 631,209 input tokens.
+- **Code fix before wave 2:** `a03d769` (deviation 8). `run.json` 9th file, lock time 2026-12-18 13:51:16 UTC.
+
+| Wave | Batch ids | Pairs | Input / output tokens | Cost | Valid lines | OK |
+|---|---|---|---|---|---|---|
+| 2 (`screen2`) | `msgbatch_012hL56ffhrqV7m5FEDb8vHe` | 378 | 631,209 / 28,519 | 0.7738 USD | 378 | 61 |
+| 3 (`screen3`, repeat `screen3r`) | `msgbatch_011DbXeQc1wmeqBLRr4HqEzQ`, `msgbatch_01RHP4FbpwK4FPb812u9dKsH` | 90 | 146,562 / 7,266 | 0.1829 USD | 90 | 18 |
+| 4 | — | 0 | — | — | — | — |
+
+`merge-screening`: `screening.jsonl`, 6,115 lines, hash `b3fd48991c97820c`.
+
+### P4b — second screening (round 1): gate failed
+
+- **Gate (protocol 4.4, point 6):** two lines disagree if one is `OK` and the other is not. If the disagreement is above 5 % with at least 5 cases, in total, in a domain or for a candidate, screen this domain again for all 12 candidates with a corrected instruction.
+- **Pairs (4.4, point 5):** a seeded 10 % of the accepted and of the rejected lines, and all rejected lines of the cells without a statement: 1,406 pairs (124 first `OK`, 1,282 first rejected).
+- **Model:** Sonnet 5.5, medium effort (plan, staffing row P4b). It does not see the first result.
+- **Batches:** `msgbatch_01VERg7zQAqHXi6zZ62CCHNA` (11 requests, 2,260,820 / 168,901 tokens, 3.1053 USD; 1 request stopped at `max_tokens`) and the repeat `msgbatch_01Y2ZYogYgphsV8vAwQb1UWc` (18 pairs, 0.0601 USD). `screening_2.jsonl`: 1,406 lines, hash `e48898a2097bcc57`.
+- **Result:** 99 of 1,406 cases disagree: **7.04 %, fail**. Flagged: total; 6 domains (budget_debt, education, energy_climate, europe_foreign, immigration, security_justice); 9 candidates (attal, dupont-aignan, glucksmann, lepen, lisnard, melenchon, retailleau, roussel, zemmour). Highest: melenchon 12.1 %.
+
+**Diagnosis.**
+
+| Stream | Disagreements / cases | Rate |
+|---|---|---|
+| O (official pages of the candidate) | 91 / 1,154 | 7.9 % |
+| P (floor speeches) | 3 / 76 | 3.9 % |
+| V (videos) | 2 / 54 | 3.7 % |
+| W (press) | 3 / 122 | 2.5 % |
+
+Most changes of code: `R3_context`→`OK` 28, `R2_off_clause`→`OK` 30, `OK`→`R2_off_clause` 18, `R5_paraphrase`→`OK` 10, `OK`→`R3_context` 8. In a seeded sample of 14 disagreements, the typical case is a short programme line with a clear direction ("Baisse de la majorité pénale à 16 ans", "la primauté du droit Français sur le droit européen", "Un plan de 150 Mds€ d'économies"). The instruction defined `OK` by quoted words, so a screener could not decide if a programme line is the candidate's own words. The second type is a proposal that conflicts with the clause ("réautoriserons les importations de gaz russe" for a clause to leave fossil fuels), coded `R2_off_clause` by one screener.
+
+**Action (deviation 10).** Corrected instruction `ebe4dc9`: 5 rules for the difficult cases (own texts without quotation marks, short lines with a direction, `R3`, positions against a clause, `R5`). The two examples in the rules come from the disagreement sample. `run.json` 10th file, lock time 2026-12-18 14:08:50 UTC (only the hash of `batches.py` and of the screener instruction changed). The round-1 files and their hashes are kept in `data/runs/retrieval-v1/round1/` (`round1/locks.json`). Round 2 screens all 8 domains again, with waves 1 to 3 and a new second screening (driver `$R/P4a/round2.sh`, log `$R/P4r2/round2.log`).
 
 ## 3. Cost so far
 
@@ -195,7 +223,8 @@ Before each lock, a dry run of the check (`dry_screen.py`, scratch output only) 
 
 ## 4. Change log of this file
 
-- 2026-12-18 11:10 UTC: first version (P1 to P4s, partial).
-- 2026-12-18 13:45 UTC: read 3, its incident, the union after read 3, recall after read 3 (gate passed), speaker batch 2.
-- 2026-12-18 14:10 UTC: speaker check after read 3, dedupe, screening wave 1 sent.
-- 2026-12-18 14:25 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
+- 2026-12-18 10:56 UTC: first version (P1 to P4s, partial).
+- 2026-12-18 13:31 UTC: read 3, its incident, the union after read 3, recall after read 3 (gate passed), speaker batch 2.
+- 2026-12-18 13:38 UTC: speaker check after read 3, dedupe, screening wave 1 sent.
+- 2026-12-18 13:52 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
+- 2026-12-18 14:20 UTC: waves 2 and 3, second screening (gate failed), diagnosis, corrected instruction, round 2 started.
