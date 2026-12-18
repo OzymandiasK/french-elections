@@ -240,10 +240,11 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | Package | Status |
 |---|---|
 | Stage 1 | Complete, approved |
-| P0 | Done. Scripts P0a, P0b1, P0b2, P0e, P0f, G3, PRG and VID merged. 825 tests pass. |
+| P0 | Done. Scripts P0a, P0b1, P0b2, P0e, P0f, G3, PRG and VID merged. |
 | Label "evidence under review" | Done on the branch (`4d78779`). Checked in light, dark, mobile and masked mode. Not deployed. |
 | `D37` (owner rule for video quotes) | Decided 2026-12-18: captions find the passages; gate G11 (Gemini 3.8 Flash on Vertex AI watches each published clip) checks words and speaker. No face or voice recognition: the name must come from a banner or words, or the turn must be the single interviewee of a guest video. Live test: 3 clips, 0.11 USD. |
-| Lock | `run.json` written 2026-12-18 01:11 UTC. Seed `fe-retrieval-v1-2026-12-19`, T0 2026-12-19 00:00 Paris, first domain `health` (chosen by the seed). |
-| P1 (freeze) | Running since 2026-12-18 01:15 UTC (Sonnet operator). |
+| Lock | `run.json` written 2026-12-18 01:11 UTC, again at 01:55 UTC and at 03:40 UTC (deviations 3 and 4 in `docs/retrieval-v1-deviations.md`). Seed `fe-retrieval-v1-2026-12-19`, T0 2026-12-19 00:00 Paris and first domain `health` (chosen by the seed) did not change. Only script hashes changed. |
+| Fixes during P1 | FIX1 (Sonnet): a `<meta>` tag without a name, a short Sénat ZIP answer, owner text files. Orchestrator fix `27a8515`: HTTP/2 for polite fetches (the AN open data host is very slow over HTTP/1.1); a `null` yt-dlp answer is not cached and is checked for a wall. 854 tests pass. |
+| P1 (freeze) | Running since 2026-12-18 01:15 UTC. Streams O and P done (O: 2,333 taken pages, with 4 owner-assisted RN files; P: 4 candidates with a mandate, 40 speeches each for attal, glucksmann, lepen, retailleau). Stream W (press) running: 3 of 12 candidates done. Stream V: video list retried for 10 candidates (737 failed metadata calls); captions wait for YouTube rate limits. |
 | P2 to P10 | Not started |
-| Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools not built yet. |
+| Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools built by the Antigravity swarm (Neon High coordinator, Hydrogen High workers) and merged (`97a056b`). Not run yet: part B needs the part A values. |
