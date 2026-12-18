@@ -279,7 +279,7 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - `merge-screening`: `live/screening.jsonl`, 2,097 lines, locked `614d6eb3c361`.
 - **Second screening** (protocol 4.4, point 5: 10 % of accepted and 10 % of rejected lines, and all rejected lines of cells without an accepted line): 876 pairs, 8 folders, 706 tasks (`$R/PL/scr/s2`). Swarm, Neon Medium lead and Hydrogen Medium workers, brief `$R/PL/scr/BRIEF_s2.md`. About 20:19 to 20:23 UTC (first written as "started 20:21"), conversation `bd64f056-6083-487f-b191-cddd46ccb736`, 216 s, 72,619 lead tokens. 876 of 876 lines valid; `live/screening_2.jsonl` locked. The first and the second screener are the same model, as in the frozen corpus (two independent Sonnet runs there).
 - **Gate** (`screening-disagreement`): total 18 of 876 (2.05 %); flagged: domain europe_foreign 9.21 % (7 of 76), zemmour 7.48 % (8 of 107), lisnard 5.66 % (3 of 53). Gate failed: deviation 17.
-- **Full second screening** (deviation 17): 1,221 pairs, 9 folders, 939 tasks (`$R/PL/scr/full`), same swarm set-up, brief `$R/PL/scr/BRIEF_full.md`. Started about 20:26 UTC.
+- **Full second screening** (deviation 17): 1,221 pairs, 9 folders, 939 tasks (`$R/PL/scr/full`), same swarm set-up, brief `$R/PL/scr/BRIEF_full.md`. Started 20:23 UTC.
 - **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
@@ -306,4 +306,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 19:58 UTC: live read, union, speaker rule for stream L, live speaker check started (first written as 20:15 by mistake; corrected).
 - 2026-12-18 20:06 UTC: live speaker check, dedupe, wave 1 started.
 - 2026-12-18 20:22 UTC: live waves 1 and 2, merge, second screening started.
-- 2026-12-18 20:27 UTC: live second screening, gate failed, deviation 17, full second screening started.
+- 2026-12-18 20:24 UTC: live second screening, gate failed, deviation 17, full second screening started.
