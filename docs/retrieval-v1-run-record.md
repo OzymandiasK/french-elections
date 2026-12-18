@@ -262,7 +262,14 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Live searcher** (deviation 11, owner choice): 578 requests (L1 and L2), `$R/P5/live.req.jsonl`, hash `3861f8165d095193`. Sonnet 5.5, medium effort, tool `web_search_20250305`, `max_uses` 1, `allowed_domains` = the hosts of the query. Batch `msgbatch_011zQg68NEjuy8cHcBikvhxx`, sent 15:03 UTC, ended about 17:00 UTC.
 - **Result:** 578 of 578 requests succeeded; 0 problems; 0 queries changed by the model. 8,185,416 input and 45,552 output tokens, 578 searches, 14.1932 USD. Results per query: 10 URLs for 537 queries, 5 to 9 URLs for the 41 others. 5,634 URLs in total for the 289 cells (`$R/P5/out/live_urls.json`).
 - **Check** (`check-live-queries`): 578 lines kept, `queries_search.jsonl` locked (sha256 `61dbd60befe9bc3f`). 289 lines rejected as `missing`: these are the L3 queries (YouTube), not run because stream V is closed (deviation 6).
-- **Fetch** (`freeze-live`): started at about 17:05 UTC. It opens the first 5 results of each query that are not in the list of documents (protocol 3.3). Running.
+- **Fetch** (`freeze-live`): 17:05 to about 18:40 UTC. It opens the first 5 results of each query that are not in the list of documents (protocol 3.3). 1,852 pages opened; 711 taken (`OK`). Dropped: 825 out of the date window (`D_out_of_window`), 103 fetch errors (`A_error`), 73 without a date (`D_no_date`), 68 gone (`A_gone`), 66 refused by robots.txt (`A_robots`), 4 wrong type (`D_type`), 2 walls (`A_wall`). `documents_live.jsonl` locked (`76e13bc0e3ed`). Taken by candidate: attal 47, dupont-aignan 111, glucksmann 57, lepen 58, lisnard 88, melenchon 29, philippe 67, retailleau 30, riner 43, roussel 63, villepin 47, zemmour 71. The 711 rows hold 627 different pages: 84 pages came from two queries (the frozen corpus has the same case: 2,954 taken rows, 2,917 pages).
+
+### Live branch (deviation 13)
+
+- `live-branch`: `live/` with a copy of `run.json`, `live/documents.jsonl` (711 rows, locked `840179ec27cd`) and the texts.
+- `find-patterns`: 1,176 pattern passages (1,064 different passage ids; the doubles come from the 84 repeated pages, as in the frozen corpus).
+- `read-batches`: stopped by the clean check (a link with a space after `https://`). Fix and new `run.json`: deviation 15. Then 36 folders, 627 documents (`$R/PL/ws`).
+- **Read** with `gemini-4-hydrogen-high` (D50, the complete reader), one agent for each folder, 2 at a time (`$R/agy_folders.sh`). Started 18:58 UTC. Running.
 - **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
@@ -285,3 +292,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 14:54 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
 - 2026-12-18 15:03 UTC: tie-break, resolution, live queries, live search sent.
 - 2026-12-18 17:12 UTC: live search result and check, fetch started, cost table brought up to date (it stopped at P4s).
+- 2026-12-18 18:58 UTC: fetch result, live branch, mask fix, live read started.
