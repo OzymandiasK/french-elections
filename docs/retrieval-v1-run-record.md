@@ -308,6 +308,19 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Coder B** (`gemini-helium-high`, one Antigravity agent for each folder, 2 at a time, `$R/agy_folders.sh` with a new kind `code` that writes `codes.jsonl`): 22:09:15 to 22:17:46 UTC, 7 of 7 folders in the first pass, each with the expected number of lines; 831,962 Gemini tokens (sum of the 7 reports); the workspace shows no other changed file. The same format script filled 0 lines. `coding_b.jsonl` locked `9200c352d405`, name `coder-b:gemini-helium-high`. No pre-test of Helium (owner, 2026-12-18).
 - **Agreement gate** (`agreement`; stop if alpha or kappa is below 0.67): alpha 0.9726, kappa 0.8268, AC1 0.9864, raw agreement 0.9874 on 318 cells; 304 cells with a value from both coders; 0 cells with opposite signs; mean difference A − B −0.0197. Gate: go.
 
+### P8 — adjudication, values, evidence, replay and reports
+
+- `adjudication-batch`: 94 cases (clauses where the two coders differ, and contradictions). Adjudicator `gemini-4-neon-medium` (deviation 14), one Antigravity agent, workspace `$R/P8/ws` (git). 22:18:47 to 22:24:35 UTC, 345 s, 165,885 Gemini tokens; 94 of 94 lines; the workspace shows no other changed file. `check-adjudication --adjudicator gemini-4-neon-medium`: `adjudication.jsonl` locked `f6629c8d34d4`.
+- `values` (480 cells): 306 with a value; 174 `null`: `null_access` 102, `null_searched` 67, `null_off_clause` 5. Protocol table 6.5: `null_searched` = the full procedure ran and no statement qualified; `null_access` = more than half of the candidate's documents in one stream failed for technical reasons; `null_off_clause` = statements exist but none speaks about a core clause.
+- `null_access` comes only from stream V (video). The video stream was closed early (deviation 6) and the captions not fetched have the code `A_wall`. More than half of the videos have `A_wall` for 7 candidates: glucksmann 151 of 219, lepen 246 of 444, lisnard 219 of 274, melenchon 191 of 329, philippe 128 of 239, retailleau 208 of 336, riner 64 of 70. The label `null_access` changes no value; it says why a cell is empty.
+- Values by candidate (value / null): attal 26/14, dupont-aignan 30/10, glucksmann 25/15, lepen 23/17, lisnard 34/6, melenchon 40/0, philippe 19/21, retailleau 31/9, riner 6/34, roussel 24/16, villepin 24/16, zemmour 24/16.
+- `evidence`: `evidence.json` locked `b80926602347` (480 cells). `replay` (computes `evidence.json` twice from the locked files; exit 1 if the bytes differ): exit 0, same SHA-256.
+- `reports --old $R/P7/old_values.json`: `comparison.jsonl` (sha256 `8a3a100f7d8a`), `owner_list.json` (58 masked cells, `05c2e8e4a2c2`), `bias.json` (`15eab07b367d`).
+- **Old/new comparison** (480 cells, protocol 6.7): same 211; half point 111; sign change 40; value to `null` 115 (`null_access` 65, `null_searched` 46, `null_off_clause` 4); `null` to value 3. Sign changes by candidate: villepin 11, attal 5, retailleau 5, lisnard 4, philippe 4, dupont-aignan 3, zemmour 3, glucksmann 2, roussel 2, lepen 1, melenchon 0, riner 0.
+- **Effort by candidate** (documents / passages / screened pairs / statements): attal 435/1,103/750/156; dupont-aignan 431/1,774/1,125/391; glucksmann 284/669/355/96; lepen 186/981/567/133; lisnard 428/1,595/962/143; melenchon 335/2,155/1,075/404; philippe 344/673/551/49; retailleau 412/1,044/713/218; riner 92/149/123/8; roussel 400/820/597/134; villepin 195/944/721/153; zemmour 123/746/516/124.
+- Statements from campaign sites only (S2, no S1): 144 of 306 valued cells (47.1 %).
+- **Agreement by group** (protocol 6.6, point 6; plan risk row "Kappa can fail by prevalence": the gate does not change, a failure stops and goes to the owner). Below 0.67: domain budget_debt (kappa 0.656, alpha 0.941, AC1 0.975, raw 0.977, 43 cells) and domain energy_climate (kappa −0.027, alpha 0.974, AC1 0.945, raw 0.947, 38 cells); candidates attal (kappa 0.649), lisnard (0.000) and retailleau (−0.032), each with alpha above 0.97 and raw agreement above 0.93. Warning band (0.67 to 0.80): domain health (kappa 0.780). In each case almost all cells have a value from both coders, so 1 or 2 "value against `null`" cells move kappa a lot. **P9 waits for the owner.**
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -335,3 +348,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 20:35 UTC: live full second screening, tie-break and resolution.
 - 2026-12-18 22:08 UTC: P6 (gates, video check G11, packets).
 - 2026-12-18 22:19 UTC: P7 (both coders, format repair, agreement gate passed).
+- 2026-12-18 22:26 UTC: P8, values, evidence, replay, reports; agreement by group below 0.67 for 2 domains (stop for the owner).
