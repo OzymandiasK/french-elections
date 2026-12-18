@@ -552,7 +552,9 @@ def screen_pairs(
             for name in earlier:
                 core.check_lock(s.run_dir, name)
             starts = selection.candidacy_starts(core.load_json(s.leaders))
-            for st in selection.load_statements(s.run_dir, s.seed, starts, s.codebook, earlier):
+            for st in selection.load_statements(
+                s.run_dir, s.seed, starts, s.codebook, earlier, before_live=True
+            ):
                 by_cell.setdefault(st["cell"], []).append(st)
             by_mask = {mask.mask_key(s.seed, p["passage_id"]): p["passage_id"] for p in passages}
             done = [
@@ -653,7 +655,7 @@ def live_queries(ctx: typer.Context) -> None:
     s = _setup(ctx)
     core.check_lock(s.run_dir, "screening.jsonl")
     by_cell: dict[str, list[dict[str, Any]]] = {}
-    for st in _statements(s):
+    for st in _statements(s, before_live=True):
         by_cell.setdefault(st["cell"], []).append(st)
     ids = [c["id"] for c in s.people(None)]
     weak = find.weak_cells(s.items, ids, by_cell, s.t0.astimezone(core.PARIS).date())
@@ -683,9 +685,9 @@ def check_live_queries(
 # --- selection, gates and packets ------------------------------------------------------------
 
 
-def _statements(s: Setup) -> list[dict[str, Any]]:
+def _statements(s: Setup, before_live: bool = False) -> list[dict[str, Any]]:
     starts = selection.candidacy_starts(core.load_json(s.leaders))
-    return selection.load_statements(s.run_dir, s.seed, starts, s.codebook)
+    return selection.load_statements(s.run_dir, s.seed, starts, s.codebook, before_live=before_live)
 
 
 @app.command("select")

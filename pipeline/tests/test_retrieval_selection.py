@@ -242,6 +242,11 @@ def test_loader_joins_the_files_by_the_mask_key(tmp_path):
         core.write_jsonl(tmp_path / f"{name}.jsonl", rows)
     statements = load_statements(tmp_path, SEED, {"attal": "2026-09-15"})
     assert [s["statement_id"] for s in statements] == ["p1|q-core-01", "p2|q-core-01"]
+    (tmp_path / "documents_live.jsonl").unlink()  # a wave or the live queries: no live file yet
+    with pytest.raises(FileNotFoundError):
+        load_statements(tmp_path, SEED, {"attal": "2026-09-15"})
+    early = load_statements(tmp_path, SEED, {"attal": "2026-09-15"}, before_live=True)
+    assert early == statements
     first, second = statements
     assert first["level"] == "S2" and first["proof"] == "official host"
     assert first["flags"] == ["conditional", "date_estimated"]

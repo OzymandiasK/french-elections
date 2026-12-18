@@ -67,18 +67,20 @@ def load_statements(
     candidacy_start: Mapping[str, str | None],
     codebook_path: Path = core.CODEBOOK_PATH,
     screening_files: Iterable[str] = ("screening.jsonl",),
+    before_live: bool = False,
 ) -> list[dict[str, Any]]:
     """Join screening, passages, documents and speakers into statements.
 
     ``screening_files`` names the screening files to read. A later wave of the screening
-    reads the wave files before ``screening.jsonl`` exists.
+    reads the wave files before ``screening.jsonl`` exists. With ``before_live`` (the
+    waves and the live queries), ``documents_live.jsonl`` is optional.
 
     Only screening lines with the code ``OK`` give a statement. A statement before
     2024-07-08 gets the flag ``before_window``. It is history only. A statement before the
     start of the candidacy, or of a candidate without a start, gets ``before_candidacy``.
     """
     domain = {i["id"]: i["domain"] for i in core.load_json(codebook_path)["items"]}
-    docs = {d["doc_id"]: d for d in load_documents(run_dir)}
+    docs = {d["doc_id"]: d for d in load_documents(run_dir, before_live)}
     passages = {p["passage_id"]: p for p in core.read_jsonl(run_dir / "passages.jsonl")}
     by_mask = {mask_key(seed, pid): pid for pid in passages}
     speakers = {s["passage_id"]: s for s in core.read_jsonl(run_dir / "speakers.jsonl")}
