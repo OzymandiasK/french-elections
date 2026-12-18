@@ -132,16 +132,37 @@ def caption_window(extract: str, segments: list[TranscriptSegment]) -> tuple[flo
     Return the start time of the segment where the extract starts, and the caption text of
     each part of the extract. Return ``None`` if a part is not in the captions.
     """
+    starts, found = _align(extract, segments)
+    if not found:
+        return None
+    start = segments[bisect_right(starts, found[0].start()) - 1].start_sec
+    return start, " ".join(m.group(0) for m in found)
+
+
+def _align(
+    extract: str, segments: list[TranscriptSegment]
+) -> tuple[list[int], list[re.Match[str]]]:
+    """Return the start offset of each segment in the joined captions, and the parts found."""
     texts = [core.normalise(s.text) for s in segments]
     starts, offset = [], 0
     for t in texts:
         starts.append(offset)
         offset += len(t) + 1
-    found = find_parts(extract, " ".join(texts))
+    return starts, find_parts(extract, " ".join(texts))
+
+
+def caption_times(extract: str, segments: list[TranscriptSegment]) -> tuple[float, float] | None:
+    """Return the start of the first segment and the end of the last segment of the match.
+
+    The alignment is the alignment of :func:`caption_window`. Return ``None`` if a part of
+    the extract is not in the captions.
+    """
+    starts, found = _align(extract, segments)
     if not found:
         return None
-    start = segments[bisect_right(starts, found[0].start()) - 1].start_sec
-    return start, " ".join(m.group(0) for m in found)
+    first = segments[bisect_right(starts, found[0].start()) - 1]
+    last = segments[bisect_right(starts, found[-1].end() - 1) - 1]
+    return first.start_sec, last.end_sec
 
 
 def g2_captions(

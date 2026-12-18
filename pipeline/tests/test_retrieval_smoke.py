@@ -3,8 +3,9 @@
 A tiny fake run (2 candidates, 2 items, 4 documents) goes through each step with the
 command line: init, the video stream (guest captions, guest check, take-videos),
 finish-documents, find, mask, speaker check, screening, selection, gates (G2 and G3 for a video),
-coding A and B, adjudication, agreement, evidence and replay. Fake agents read only their
-input folder and write answers in the format of the real agents. No network and no model.
+the video check (a fake Vertex AI answer), coding A and B, adjudication, agreement, evidence
+and replay. Fake agents read only their input folder and write answers in the format of the
+real agents. No network and no model.
 """
 
 from __future__ import annotations
@@ -121,10 +122,28 @@ def _fake_fetch() -> Any:
     return fetch
 
 
+def _fake_vertex_post(url: str, body: bytes, headers: dict[str, str]) -> tuple[int, bytes]:
+    """Answer a clip of the guest video as Gemini does: the words and the speakers. No network."""
+    texts = [t for _, _, t in SEGMENTS[GUEST_URL]]
+    segments = [
+        {"speaker": "journaliste", "how_known": "voix", "start_sec": 0, "text": texts[0]},
+        {"speaker": "Jean Dupuis", "how_known": "bandeau", "start_sec": 5,
+         "text": " ".join(texts[1:])},
+    ]  # fmt: skip
+    text = json.dumps({"segments": segments, "banners": ["Jean Dupuis, candidat"]})
+    answer = {
+        "candidates": [{"content": {"parts": [{"text": text}]}}],
+        "usageMetadata": {"promptTokenCount": 8000, "candidatesTokenCount": 300},
+    }
+    return 200, json.dumps(answer).encode()
+
+
 @pytest.fixture(autouse=True)
 def offline(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(retrieval_cli, "_fetch", _fake_fetch)
     monkeypatch.setattr(retrieval_cli, "_captions", lambda: _fake_captions)
+    vertex = {"post": _fake_vertex_post, "token": lambda: "test-token", "sleep": lambda s: None}
+    monkeypatch.setattr(retrieval_cli, "_vertex", lambda: vertex)
     CAPTION_CALLS.clear()
 
 
@@ -420,13 +439,16 @@ def screen_wave(run_dir: Path, work: Path, wave: int, agent: Any = screener) -> 
     return out
 
 
-def build_run(run_dir: Path, work: Path) -> None:
+def build_run(run_dir: Path, work: Path, video_result: str = '{"ok":1}') -> None:
     """Run every step up to the locked coding files and the adjudication."""
     prepare_run(run_dir, work)
     screen_wave(run_dir, work, 1)
     step(run_dir, "merge-screening")
     assert "selected" in step(run_dir, "select")
     step(run_dir, "gates", "--today", TODAY)
+    assert "1 tasks" in step(run_dir, "video-tasks")
+    step(run_dir, "video-ask", "--limit-usd", "1", "--yes")
+    assert video_result in step(run_dir, "video-check")
     step(run_dir, "packets")
     for label in ("A", "B"):
         step(run_dir, "coder-batches", "--out-dir", str(work / f"coder-{label}"), "--coder", label)
@@ -488,7 +510,9 @@ def test_replay_gives_the_same_hash_for_two_hash_seeds(run_dir: Path) -> None:
     assert len(hashes) == 1
 
 
-@pytest.mark.parametrize("name", ["screening.jsonl", "coding_b.jsonl", "gates.jsonl"])
+@pytest.mark.parametrize(
+    "name", ["screening.jsonl", "coding_b.jsonl", "gates.jsonl", "video_checks.jsonl"]
+)
 def test_a_changed_locked_file_fails_the_replay(run_dir: Path, name: str) -> None:
     path = run_dir / name
     path.write_bytes(path.read_bytes() + b"\n")
@@ -550,6 +574,34 @@ def test_gates_g2_and_g3_pass_for_the_video_quote_and_reject_a_changed_negation(
     ok, detail = gates.g3_terms(changed, QUOTE, segments)
     assert not ok and "negation" in detail
     assert gates.g3_terms(QUOTE, QUOTE, segments)[0]
+
+
+def test_a_video_quote_with_another_speaker_is_not_verified_and_leaves_the_packets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def other_speaker(url: str, body: bytes, headers: dict[str, str]) -> tuple[int, bytes]:
+        status, data = _fake_vertex_post(url, body, headers)
+        return status, data.replace(b"Jean Dupuis", b"Paul Verdier")
+
+    vertex = {"post": other_speaker, "token": lambda: "test-token", "sleep": lambda s: None}
+    monkeypatch.setattr(retrieval_cli, "_vertex", lambda: vertex)
+    run, work = tmp_path / "run", tmp_path / "work"
+    work.mkdir()
+    build_run(run, work, '{"speaker":1}')
+    (check,) = core.read_jsonl(run / "video_checks.jsonl")
+    assert check["verdict"] == "not_verified" and "Paul Verdier" in check["gemini_speaker"]
+    # The statement stays selected, but no packet holds it and it sets no value.
+    selected = {
+        r["statement_id"] for r in core.read_jsonl(run / "selection.jsonl") if r["selected"]
+    }
+    assert check["statement_id"] in selected
+    index = {r["statement_id"] for r in core.read_jsonl(run / "packet_index.jsonl")}
+    assert check["statement_id"] not in index
+    step(run, "evidence")
+    cell = cells_of(run)["alpha|t-01"]
+    assert cell["not_verified"] == [check["statement_id"]]
+    assert "youtube" not in json.dumps(cell["quote"])
+    assert "evidence.json" in step(run, "replay")
 
 
 # --- the screening waves ----------------------------------------------------------------------

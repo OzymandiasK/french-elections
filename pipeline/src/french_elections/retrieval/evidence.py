@@ -36,6 +36,7 @@ from french_elections.retrieval.selection import (
     select,
 )
 from french_elections.retrieval.value import first_core_value, mean_value, stance_value
+from french_elections.retrieval.video import not_verified, verified_only
 
 LEADERS_PATH = core.PROTOCOL_DIR / "retrieval-v1-leaders.json"
 CODING_INPUTS = (
@@ -47,6 +48,7 @@ CODING_INPUTS = (
     "screening.jsonl",
     "selection.jsonl",
     "gates.jsonl",
+    "video_checks.jsonl",
     "packet_index.jsonl",
     "coding_a.jsonl",
     "coding_b.jsonl",
@@ -123,7 +125,8 @@ def load_run(
     missing = sorted({r["statement_id"] for r in selection if r["selected"]} - checked)
     if missing:
         raise ValueError(f"selected statements without gates: {missing[:5]}")
-    packets = packet_statements(statements, selection, seed)
+    video_checks = list(core.read_jsonl(run_dir / "video_checks.jsonl"))
+    packets = packet_statements(verified_only(statements, video_checks), selection, seed)
     if packet_index(packets, seed) != list(core.read_jsonl(run_dir / "packet_index.jsonl")):
         raise ValueError("packet_index.jsonl differs from the packets of the locked files")
 
@@ -144,6 +147,7 @@ def load_run(
         "selection": selection,
         "packets": packets,
         "gates": gates,
+        "video_checks": video_checks,
         "coding_a": rows("coding_a.jsonl"),
         "coding_b": rows("coding_b.jsonl"),
         "adjudication": rows("adjudication.jsonl"),
@@ -336,6 +340,7 @@ def evidence_cells(run: Mapping[str, Any]) -> list[Row]:
     gates = {(g["statement_id"], g["gate"]): g for g in run["gates"]}
     access = access_failures(run["documents"])
     selected = {r["statement_id"] for r in run["selection"] if r["selected"]}
+    unverified = not_verified(run["statements"], run["selection"], run.get("video_checks", []))
     counts = _counts(run)
     docs = {d["doc_id"]: d for d in run["documents"]}
     by_mask = {mask_key(run["seed"], p["passage_id"]): p for p in run["passages"]}
@@ -405,6 +410,9 @@ def evidence_cells(run: Mapping[str, Any]) -> list[Row]:
                     "quote": _quote(quote, gates) if quote else None,
                     "quotes_other_side": [_quote(s, gates) for s in others],
                     "history": history,
+                    "not_verified": sorted(
+                        s["statement_id"] for s in mine if s["statement_id"] in unverified
+                    ),
                     "n": {
                         "documents": counts["documents"][cand],
                         "passages": counts["passages"][cell],

@@ -200,6 +200,8 @@ def make_run(run_dir: Path) -> None:
     core.write_jsonl(run_dir / "gates.jsonl", gates)
     core.lock(run_dir, "selection.jsonl")
     core.lock(run_dir, "gates.jsonl")
+    core.write_jsonl(run_dir / "video_checks.jsonl", [])  # no statement of stream V
+    core.lock(run_dir, "video_checks.jsonl")
     cells = packet_statements(statements, selection, SEED)
     write_packet_index(run_dir, cells, SEED)
     items = {i["id"]: i for i in core.load_json(core.CODEBOOK_PATH)["items"]}
