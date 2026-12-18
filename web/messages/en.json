@@ -264,7 +264,9 @@
     "exportsHeading": "Open data & reproducible citations",
     "exportsNote": "Structured JSON, CSV, BibTeX, and APA citation exports live centrally on this page for journalistic and academic reuse.",
     "pollingLawHeading": "Polling compliance (French Law of 19 July 1977)",
-    "pollingLawBody": "Only Commission des sondages–certified pollsters are aggregated using a 21-day exponential half-life across a rolling 90-day window. Default inclusion requires at least 2% across at least 3 waves from at least 2 distinct institutes."
+    "pollingLawBody": "Only Commission des sondages–certified pollsters are aggregated using a 21-day exponential half-life across a rolling 90-day window. Default inclusion requires at least 2% across at least 3 waves from at least 2 distinct institutes.",
+    "positionsHeading": "Quiz positions: one fixed method",
+    "positionsBody": "Each quiz position follows one fixed method. Two coders read frozen sources from 8 July 2024 on, and they do not see the names. A script computes the value, and nobody corrects it by hand. A video quote counts only if Gemini confirms the words and the speaker, without face or voice recognition. A position without a checked quote shows the label \u201cevidence under review\u201d. The scripts and the frozen files give the same values again, but model reading can vary, and the report publishes the measured difference."
   },
   "colophon": {
     "title": "Editorial notes, methodology & credits",

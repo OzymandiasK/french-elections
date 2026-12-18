@@ -212,6 +212,19 @@ export function MethodologyView({
         </div>
       </section>
 
+      {/* Quiz positions: one fixed retrieval method */}
+      <section
+        aria-labelledby="quiz-positions-heading"
+        className="border-b border-[var(--rule)] py-7"
+      >
+        <h2 id="quiz-positions-heading" className="enquete-h2">
+          {t("positionsHeading")}
+        </h2>
+        <p className="mb-0 mt-2.5 max-w-[68ch] font-serif text-[0.98rem] leading-[1.55] text-[var(--ink-muted)]">
+          {t("positionsBody")}
+        </p>
+      </section>
+
       {/* 1. Readable Editorial Methodology Sections */}
       <EditorialMethodologySections />
 

@@ -163,3 +163,52 @@ Because political opinions constitute sensitive personal data under **GDPR Art. 
 - **Versioned Offline Release Bundles (`pipeline/src/french_elections/exports.py`):** `fe-pipeline export bundle` produces deterministic, sorted open-data releases containing UTF-8 JSON, RFC-4180 CSV, Snappy-compressed Apache Parquet (with Arrow metadata), pure-ASCII BibTeX (with explicit Tier 4 orientation disclosures), bilingual APA 7th bibliographies, optional `AuditReport` JSON, and a SHA-256 `manifest.json` self-checked via `verify_bundle_manifest()`.
 - **Centralized Interactive Web Exports (`/[locale]/methode`):** All visitor-facing filtered downloads (**JSON**, RFC-4180 **CSV** with UTF-8 BOM, **BibTeX**, and **APA 7th**) live exclusively on the Methodology & Open Data hub (`D25`).
 - **Strict Anti-Peek Blinding Boundary (`D03`, `D12`):** The entire `data/blind/` workspace (blind envelopes, handoff prompts, `0600` `relink_vault.json`, and raw single-model score files) along with `data/cache/` and `infra/config.env` are excluded from version control via `.gitignore` and stripped from container builds via `.dockerignore`.
+
+---
+
+## 7. Quiz positions: retrieval protocol v1 (D49)
+
+The positions of the 12 candidates on the quiz items come from one fixed method. The full rules are in [`retrieval-protocol-v1.md`](./retrieval-protocol-v1.md). The list of changes to the plan is in [`retrieval-v1-deviations.md`](./retrieval-v1-deviations.md).
+
+### 7.1 Rules of `D49`
+
+- **Frozen sources.** The sources are stored before the coding starts. The coders read only the stored files.
+- **Fixed patterns plus a complete reading.** Fixed search patterns find passages. A reader also reads each document completely and lists passages. The method uses the union of the two lists, because a pattern alone gives false empty cells.
+- **Masked double coding by clause.** Two coders code each clause of an item. They do not see the candidate names.
+- **A script computes the value.** The coders give codes. A script turns the codes into the value.
+- **No evidence, no value.** A cell without evidence is `null`.
+- **No hand correction.** A person does not change a value. A change needs new evidence and a new run of the cell for all 12 candidates.
+- **Votes set no position.** Votes stay in the parliamentary check (`D20`, the coordinate construction).
+- **No social media.** Social media posts are outside the source frame.
+- **Window.** The coding window starts on 2024-07-08. Older texts are history only (`D15`, the candidate source scope).
+
+### 7.2 The five streams
+
+| Stream | Content |
+|---|---|
+| O | Official sites of the candidate and of the party that the candidate leads |
+| V | Long videos (600 s or more, with captions) of named channels |
+| P | Floor speeches in the Assemblée nationale, the Sénat and the European Parliament |
+| W | Open press pages from named hosts |
+| L | Live search, for the weak cells only (3 queries for each cell, run after the first search) |
+
+Each stream has the same limit for each candidate and for each outlet group. A free place in one group stays free.
+
+### 7.3 Verification gates
+
+- **G3 (the quote keeps the same negations, numbers, units, direction words and names as the source).** The gate rejects a quote that removes a negation, swaps "augmenter" and "baisser", or changes 150 to 100.
+- **G11 (the video check, from `D37`, the video ingestion decision).**
+  1. The captions find the passage.
+  2. Gemini 3.8 Flash on Vertex AI watches the clip from 15 s before the quote to 15 s after it.
+  3. Gemini writes the words and names the speaker.
+  4. The quote counts only if the words and the speaker both agree with the quote.
+  5. The method uses no face recognition and no voice recognition. The speaker name comes from a banner or from words in the clip. Or the turn belongs to the single interviewee of a guest video.
+  6. Otherwise the quote is "not verified". A quote that is not verified sets no position.
+
+### 7.4 Label "evidence under review"
+
+A position without a checked quote shows the label "evidence under review". The site does not hide the position. The label tells the reader that no published quote supports it yet.
+
+### 7.5 Replay
+
+The scripts and the frozen files give the same values again. The stored requests and answers of the video check make the replay possible. Model reading is not fully deterministic. The report publishes the measured difference between runs.
