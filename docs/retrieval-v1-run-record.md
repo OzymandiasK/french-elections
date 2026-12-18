@@ -272,7 +272,9 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Read** with `gemini-4-hydrogen-high` (D50, the complete reader), one agent for each folder, 2 at a time (`$R/agy_folders.sh`), about 18:45 to 19:55 UTC. 36 of 36 folders in the first pass; 7,157,595 Gemini tokens (sum of the 36 reports). Two runs (read-002, read-009) report a blocked `rg` command; their output is complete and no other file changed (`git status` of the workspace).
 - `check-reading`: 4,712 extracts kept (`live/extracts.jsonl`), 0 rejected.
 - `union`: 1,113 passages; pattern and reading 667, pattern only 412, reading only 34; 4,492 (passage, item) pairs.
-- **Speaker check:** the first `check-speakers` gave 0 lines, because the code had no rule for stream L (deviation 16). After the fix: 376 tasks from L2 pages in 4 folders (`$R/PL/spk`), `gemini-4-hydrogen-medium`, one agent for each folder. Running. As in the frozen corpus, no second checker repeats the rejections (protocol 4.4, point 1); this gap is the same for both.
+- **Speaker check:** the first `check-speakers` gave 0 lines, because the code had no rule for stream L (deviation 16). After the fix: 376 tasks from L2 pages in 4 folders (`$R/PL/spk`), `gemini-4-hydrogen-medium`, one agent for each folder, 19:56 to 20:04 UTC, 829,466 Gemini tokens. 376 of 376 lines, 0 rejected. `live/speakers.jsonl` (locked): 1,028 lines, one for each passage id. Script (L1): S3 317, S2 266, none 69 (64 `R1_not_candidate`, 5 `R4_speaker_unclear`). Hydrogen Medium (L2): S1 102, none 274 (`R1_not_candidate`). As in the frozen corpus, no second checker repeats the rejections (protocol 4.4, point 1); this gap is the same for both.
+- `dedupe`: `live/passages.jsonl`, 1,113 rows (1,028 passage ids; the frozen corpus has the same kind of repeated rows: 2,557 rows, 2,385 ids), locked `ee7ce663300e`.
+- **Screening wave 1:** `screen-pairs --cells live_queries.json` keeps 2,068 (passage, item) pairs of the 289 weak cells; `screen-batches`: 14 folders, 1,455 tasks (`$R/PL/scr/w1`). Swarm with a `gemini-4-neon-medium` lead and `gemini-4-hydrogen-medium` workers (model rule of deviation 12), brief `$R/PL/scr/BRIEF_w1.md` (the brief of the full second screening, with the folder list changed). Started 20:05 UTC.
 - **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
@@ -296,4 +298,5 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 15:03 UTC: tie-break, resolution, live queries, live search sent.
 - 2026-12-18 17:12 UTC: live search result and check, fetch started, cost table brought up to date (it stopped at P4s).
 - 2026-12-18 18:58 UTC: fetch result, live branch, mask fix, live read started.
-- 2026-12-18 20:15 UTC: live read, union, speaker rule for stream L, live speaker check started.
+- 2026-12-18 19:58 UTC: live read, union, speaker rule for stream L, live speaker check started (first written as 20:15 by mistake; corrected).
+- 2026-12-18 20:06 UTC: live speaker check, dedupe, wave 1 started.
