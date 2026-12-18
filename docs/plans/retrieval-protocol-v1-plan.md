@@ -255,6 +255,8 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | P6 (gates, video check, packets) | Done. 920 statements selected; 320 of 337 cells keep a statement. G11 (Gemini 3.8 Flash on Vertex AI checks each clip): 13 of 22 verified, 0.40 USD. 318 packets. |
 | P7 (coding) | Done. Coder A `claude-opus-5-5` medium (Batch API), coder B `gemini-helium-high` (Antigravity). Agreement on the total: alpha 0.973, kappa 0.827 (go). |
 | P8 (adjudication, values) | Done. Neon Medium, 94 cases. 306 values, 174 `null`. `evidence.json` locked; replay gives the same bytes. Comparison with v0.3.0: 211 same, 111 half point, 40 sign, 115 to `null`, 3 new values. |
-| Owner decisions before P9 | (1) Agreement by domain below 0.67 for budget_debt and energy_climate (kappa, prevalence effect; alpha and AC1 above 0.94). Protocol 6.6 point 6 asks a better codebook and two new coders for these domains. (2) The owner list of 58 masked cells (protocol 6.7): accept or code again. |
-| P9 and P10 | Wait for the owner decisions. |
-| Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools merged (`97a056b`). Started 2026-12-18 22:45 UTC with the claim marks; staffing in deviation 18. First goal: score 12 claims as the cost test. |
+| Owner decisions before P9 | Taken 2026-12-18: accept the domain agreement and publish AC1 (deviation 19); owner list skipped for now, cells marked open (deviation 20). |
+| P9 (integration v0.3.1) | Seeds written (`e5c7131`) by `fe-pipeline stance-release write`. Checks: 3 deepen items below the variance rule, Philippe below the ranking rule. Owner: ship, and run a supplement search (deviation 22). |
+| Supplement search | 105 `null` cells (at most 10 for each candidate), `gemini-helium-high`, period from 2022-01-01. Then script check, speaker check, coders A and B, adjudication, as in P4 to P8. |
+| P10 | After the supplement. |
+| Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools merged (`97a056b`). Started 2026-12-18 22:27 UTC with the claim marks (first written as 22:45 by mistake); staffing in deviations 18 and 21. The marks gate failed (18.4 %, deviation 23): part B waits for the owner. |
