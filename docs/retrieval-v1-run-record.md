@@ -238,6 +238,22 @@ Codes of round 2: `OK` 1,608 (27.0 %, round 1: 20.2 %), `R2_off_clause` 3,010, `
 
 The correction removed most `R3_context` disagreements (`R3`→`OK` 28 → 11). The rest is now symmetric `R2_off_clause` against `OK` (26 and 26): whether a text of a candidate's own page takes a position on a clause. The direction of the change is also balanced (46 cases the second screener accepts, 35 the first). So the remaining disagreement is noise of the relevance judgment on official pages, not a one-sided bias. The protocol has no rule for a second failure: the run stops here for an owner decision (2026-12-18 14:40 UTC).
 
+### P4b — full second screening of stream O and tie-break (deviation 12)
+
+- **Code:** `b302626` (`full-second-pairs`, `tiebreak-pairs`, `resolve-screening`, `check-screening --name`). `run.json` 11th file, lock time 2026-12-18 14:40:58 UTC.
+- **Full second screening:** every stream-O pair of `screening.jsonl` without a second line: 4,057 pairs, 2,698 tasks, 20 folders (`$R/P4g/ws`). Antigravity swarm, lead `gemini-4-neon-medium`, 20 workers `gemini-4-hydrogen-medium` (one for each folder), a verifier for completeness only. Conversation `509bd8fc-4dc7-4a72-b6f5-ee9da672cd05`, 517 s, 92,022 tokens counted for the lead (the worker tokens are not in the event log). No input file changed (`git status` of the workspace). 35 extracts were not exact; one Hydrogen Medium agent screened these 35 pairs again (4 folders, 173 s, 197,172 tokens).
+- **Output:** `screening_2_full.jsonl`, 4,057 lines, hash `c56a863885f832a7` (locked). 35 lines rejected (`extract_not_exact`, first try).
+
+| Second line | Stream | Disagree / cases (`OK` against not) | Rate |
+|---|---|---|---|
+| `screening_2.jsonl` (Sonnet, sample) | O | 78 / 932 | 8.4 % |
+| `screening_2.jsonl` | P, V, W | 3 / 222 | 1.4 % |
+| `screening_2_full.jsonl` (Hydrogen Medium) | O | 671 / 4,057 | 16.5 % |
+
+Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `OK`→`R2_off_clause` 232, `R2_off_clause`→`OK` 207, `OK`→`R1_not_candidate` 102, `R3_context`→`OK` 91, `OK`→`R5_paraphrase` 66. Two different models disagree twice as often as two runs of Sonnet.
+
+- **Tie-break:** 752 pairs (all pairs with two lines that disagree), 620 tasks, 8 folders (`$R/P4g/tie`). Swarm, lead and workers `gemini-4-neon-medium` (a Hydrogen worker would judge its own disagreement). Running.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -254,3 +270,4 @@ The correction removed most `R3_context` disagreements (`R3`→`OK` 28 → 11). 
 - 2026-12-18 13:52 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
 - 2026-12-18 14:20 UTC: waves 2 and 3, second screening (gate failed), diagnosis, corrected instruction, round 2 started.
 - 2026-12-18 14:40 UTC: screening round 2 (gate failed again, 7.02 %); stop for an owner decision.
+- 2026-12-18 15:00 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
