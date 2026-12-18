@@ -321,6 +321,33 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Statements from campaign sites only (S2, no S1): 144 of 306 valued cells (47.1 %).
 - **Agreement by group** (protocol 6.6, point 6; plan risk row "Kappa can fail by prevalence": the gate does not change, a failure stops and goes to the owner). Below 0.67: domain budget_debt (kappa 0.656, alpha 0.941, AC1 0.975, raw 0.977, 43 cells) and domain energy_climate (kappa −0.027, alpha 0.974, AC1 0.945, raw 0.947, 38 cells); candidates attal (kappa 0.649), lisnard (0.000) and retailleau (−0.032), each with alpha above 0.97 and raw agreement above 0.93. Warning band (0.67 to 0.80): domain health (kappa 0.780). In each case almost all cells have a value from both coders, so 1 or 2 "value against `null`" cells move kappa a lot. **P9 waits for the owner.**
 
+### Owner decisions after P8 (2026-12-18, about 22:25 UTC)
+
+- Agreement by domain: accept the codes; publish kappa, alpha, AC1 and raw agreement (deviation 19).
+- Owner list (58 cells): "skip them for now"; the cells stay open and are marked in `stance_evidence.json` (deviation 20).
+- Part B Q4, Q5, Q6 run as Opus Claude Code subagents (deviation 21).
+
+### P9 — integration as v0.3.1
+
+- New command `fe-pipeline stance-release write` (`pipeline/src/french_elections/stance_release.py`, commit `b49996e`, 17 tests). It reads the locked `evidence.json`, writes `data/seeds/candidate_stances_seed.json` and `data/seeds/stance_evidence.json`, and changes no value. Rationales are fixed texts from the value reason and the date and level of the quote. Quotes get French micro-typography (spaces only). The module is outside `retrieval/`, so the replay hashes stay the same (`replay` exit 0 after the change).
+- Check of the method: on the old seed, the module gives back the v0.3.0 coordinate preview, the CHES summary and the item variances exactly (test).
+- Result (commit `e5c7131`): 306 values, 174 `null`, 170 different source URLs, 58 cells marked "owner review open". The seed layout is the same as before (indent 2, UTF-8).
+- Compass: for the 9 candidates with a CHES benchmark, the mean distance to CHES falls from 0.3225 to 0.1989; Pearson r economic 0.943 (was 0.965), GAL-TAN 0.982 (was 0.962).
+- Spread of the values: ±1 falls from 252 to 105 cells and ±0.5 rises from 142 to 188 cells; `null` rises from 62 to 174.
+- Method texts: branch `tandem/retrieval-a-P9T` merged (`b1d255c`).
+- Checks: Python 881 passed, 5 failed: `test_repo_and_data_paths` (worktree folder name, known); `test_validate_all_real_data_tree_passes` and `test_real_40_40_seed_deepen_variance_ordering_and_live_l1_updates` (3 deepen items below the variance rule 0.15: q-deep-14 0.000, q-deep-16 0.035, q-deep-23 0.102); `test_each_documented_candidate_is_first_on_own_answers` and the web test of the same rule (Philippe has 19 of 40 values, below the ranking rule of half the items, so he is not ranked); `test_shared_parity_fixture_is_current` (the fixture follows the seed). Ruff clean. Web: typecheck and lint pass, build passes (`web/node_modules` is a link to the main checkout, same lock file).
+- Owner decision on the failed checks: ship, and run the supplement search (deviation 22).
+
+### Supplement search (deviation 22)
+
+- Sample: 105 cells (at most 10 `null` cells for each candidate; melenchon has none; lisnard 6, retailleau 9). It reaches q-deep-14 for 10 candidates, q-deep-23 for 3 and q-core-15 for 2. Tools: `pipeline/src/french_elections/stance_supplement.py` (commit `841a23f`, 6 tests); runner `$R/SUP/steps.py`.
+- Search: `gemini-helium-high`, one Antigravity agent for each candidate folder, 2 at a time, web allowed; started 22:41:18 UTC.
+
+### Part B — claim marks
+
+- `mark-batches`: 15 folders, 866 masked S1 and S2 extracts. Marker `gemini-4-hydrogen-medium` (deviation 18), one agent for each folder, 22:27:23 to 22:35:09 UTC, 685,155 Gemini tokens. `claim_marks.jsonl`: 866 lines, 0 rejected; fact and testable 139, fact only 96, neither 631.
+- Second marks (10 %): 87 extracts, 2 folders, same model; 0 rejected. `marks-disagreement`: 16 of 87 differ (18.4 %), above 5 %: gate failed (deviation 23). Part B waits for the owner.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -349,3 +376,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 22:08 UTC: P6 (gates, video check G11, packets).
 - 2026-12-18 22:19 UTC: P7 (both coders, format repair, agreement gate passed).
 - 2026-12-18 22:26 UTC: P8, values, evidence, replay, reports; agreement by group below 0.67 for 2 domains (stop for the owner).
+- 2026-12-18 22:42 UTC: owner decisions after P8, P9 integration and checks, supplement search started, part B marks (gate failed).
