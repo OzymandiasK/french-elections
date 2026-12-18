@@ -264,7 +264,9 @@
     "exportsHeading": "Données ouvertes et citations reproductibles",
     "exportsNote": "Les jeux de données structurés (JSON, CSV, BibTeX, APA) et le registre complet des sources primaires sont centralisés ici pour toute réutilisation journalistique ou académique.",
     "pollingLawHeading": "Conformité sondagière (loi du 19 juillet 1977)",
-    "pollingLawBody": "Seuls les instituts agréés par la Commission des sondages sont agrégés, avec une demi-vie exponentielle de 21 jours sur une fenêtre glissante de 90 jours. L’inclusion par défaut requiert au moins 2\u202f% dans au moins 3 vagues issues d’au moins 2 instituts distincts."
+    "pollingLawBody": "Seuls les instituts agréés par la Commission des sondages sont agrégés, avec une demi-vie exponentielle de 21 jours sur une fenêtre glissante de 90 jours. L’inclusion par défaut requiert au moins 2\u202f% dans au moins 3 vagues issues d’au moins 2 instituts distincts.",
+    "positionsHeading": "Positions du quiz\u202f: une méthode unique et fixe",
+    "positionsBody": "Chaque position du quiz suit une méthode unique et fixe. Deux codeurs lisent des sources figées, publiées depuis le 8 juillet 2024, sans voir les noms des candidats. Un script calcule la valeur, et personne ne la corrige à la main. Une citation vidéo ne compte que si Gemini confirme les mots et la personne qui parle, sans reconnaissance du visage ni de la voix. Une position sans citation vérifiée porte la mention «\u202fpreuve en cours de vérification\u202f». Les scripts et les fichiers figés redonnent les mêmes valeurs\u202f; la lecture par un modèle peut toutefois varier, et le rapport publie l’écart mesuré."
   },
   "colophon": {
     "title": "Notes d’édition, méthode et crédits",
