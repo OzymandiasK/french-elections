@@ -38,3 +38,4 @@ web/public/portraits/
 # Retrieval protocol v1: page texts and captions stay local (copyright)
 data/runs/retrieval-v1/text/
 data/runs/retrieval-v1/parts/
+data/runs/retrieval-v1/files/
