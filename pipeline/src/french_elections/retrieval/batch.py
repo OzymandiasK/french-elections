@@ -34,6 +34,17 @@ SETTINGS: Final[dict[str, dict[str, Any]]] = {
 }
 
 
+# A batch request has no tools. Without this note the model writes fake tool calls
+# to make the file that the instruction asks for (seen 2026-12-18 in the guest check).
+BATCH_NOTE: Final = """\
+You run as one batch request without tools. You cannot run commands, read files or write files.
+The input files are in the user message, each after a line `=== <name> ===`.
+When the instruction below says to write the file `output.jsonl`, give its content as your answer:
+only its lines, one JSON object on each line. Write no other text, no code fence and no tool call.
+
+"""
+
+
 def _client() -> Any:
     """Return a client that uses the owner's `ant` sign-in (profile in ``~/.config/anthropic``).
 
@@ -52,11 +63,13 @@ def _client() -> Any:
 def folder_request(folder: Path, model: str) -> dict[str, Any]:
     """Make one request from an agent folder: the instruction is the system prompt.
 
+    ``BATCH_NOTE`` comes before the instruction: the answer text is ``output.jsonl``.
+
     The other files follow in sorted order, each after a line ``=== <name> ===``.
     """
     if model not in SETTINGS:
         raise ValueError(f"No settings for {model}")
-    system = (folder / "INSTRUCTION.md").read_text(encoding="utf-8")
+    system = BATCH_NOTE + (folder / "INSTRUCTION.md").read_text(encoding="utf-8")
     parts = []
     for path in sorted(p for p in folder.rglob("*") if p.is_file()):
         if path.name == "INSTRUCTION.md":

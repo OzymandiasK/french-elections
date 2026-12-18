@@ -27,7 +27,8 @@ def test_requests_are_sorted_and_stable(tmp_path: Path) -> None:
     rows = list(core.read_jsonl(tmp_path / "r1.jsonl"))
     assert [r["custom_id"] for r in rows] == ["a1", "z2"]
     params = rows[0]["params"]
-    assert params["system"] == "Lis et marque.\n"
+    assert params["system"] == batch.BATCH_NOTE + "Lis et marque.\n"
+    assert "no tool call" in batch.BATCH_NOTE
     assert params["messages"][0]["content"] == "=== a.txt ===\npremier\n=== b.txt ===\ndeuxième\n"
     assert params["output_config"] == {"effort": "medium"}
 
