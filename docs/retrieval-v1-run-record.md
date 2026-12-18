@@ -309,4 +309,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 20:06 UTC: live speaker check, dedupe, wave 1 started.
 - 2026-12-18 20:22 UTC: live waves 1 and 2, merge, second screening started.
 - 2026-12-18 20:24 UTC: live second screening, gate failed, deviation 17, full second screening started.
-- 2026-12-18 20:37 UTC: live full second screening, tie-break and resolution.
+- 2026-12-18 20:35 UTC: live full second screening, tie-break and resolution.
