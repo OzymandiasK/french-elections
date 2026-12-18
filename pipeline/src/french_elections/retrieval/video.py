@@ -46,13 +46,20 @@ PROMPT = """Watch this video clip. Use the video itself, picture and sound. Do n
 
 Answer these points:
 1. Write word for word, in French, what is said in the clip. Start a new line each time the speaker changes, and begin the line with the speaker.
-2. Name each speaker. Say how you know: a name banner on screen, another person's words, or another sign. Write "unknown" if you cannot tell.
-3. Write the exact text of any name banner shown on screen.
-4. Give the time in the video where each speaker starts.
+2. Name each speaker. Say how you know: "banner" (a name banner on screen), "other_person" (another person says the name), "self" (the speaker says the name), or "unknown". Do not recognise a person by the face or the voice. If no banner and no words give the name, write "unknown".
+3. Give the role of each speaker in the talk: "interviewer" (asks the questions), "interviewee" (the person who answers), "second_interviewee" (a second person who also answers), "other", or "unknown".
+4. Write the exact text of any name banner shown on screen.
+5. Give the time in the video where each speaker starts.
 
 Do not correct or shorten the speech. Write "not audible" where you cannot hear.
-Give the answer as JSON: "segments" (one for each speaker turn: "speaker", "how_known", "start_sec", "text") and "banners" (the banner texts)."""  # noqa: E501
+Give the answer as JSON: "segments" (one for each speaker turn: "speaker", "how_known", "role", "start_sec", "text") and "banners" (the banner texts)."""  # noqa: E501
 _STRING = {"type": "STRING"}
+# No face or voice recognition (limit of the owner): a speaker counts only if a banner or words
+# on the clip give the name.
+KNOWN_FROM = ("banner", "other_person", "self")
+# The guest check found that the candidate is the guest of the video. So the single person who
+# answers the questions in the clip is the candidate, unless a banner or words name another one.
+ROLES = ("interviewer", "interviewee", "second_interviewee", "other", "unknown")
 SCHEMA = {
     "type": "OBJECT",
     "properties": {
@@ -62,11 +69,15 @@ SCHEMA = {
                 "type": "OBJECT",
                 "properties": {
                     "speaker": _STRING,
-                    "how_known": _STRING,
+                    "how_known": {
+                        "type": "STRING",
+                        "enum": [*KNOWN_FROM, "unknown"],
+                    },
+                    "role": {"type": "STRING", "enum": list(ROLES)},
                     "start_sec": {"type": "NUMBER"},
                     "text": _STRING,
                 },
-                "required": ["speaker", "how_known", "start_sec", "text"],
+                "required": ["speaker", "how_known", "role", "start_sec", "text"],
             },
         },
         "banners": {"type": "ARRAY", "items": _STRING},
@@ -343,6 +354,21 @@ def names_candidate(speaker: str, names: Mapping[str, list[str]]) -> bool:
     return any(p in padded for p in names["part"]) or padded in names["whole"]
 
 
+def speaker_agrees(segments: list[Row], turn: int, names: Mapping[str, Any]) -> bool:
+    """Return ``True`` if the speaker of one turn is the candidate, without face or voice.
+
+    Way 1: a banner or words of the clip give the name of the candidate.
+    Way 2: the turn is of the single interviewee of the clip (no second interviewee), and no
+    banner or words give another name. The guest check of the video found the candidate.
+    """
+    seg = segments[turn]
+    named = seg.get("how_known") in KNOWN_FROM
+    if named:
+        return names_candidate(str(seg.get("speaker", "")), names)
+    single = all(s.get("role") != "second_interviewee" for s in segments)
+    return seg.get("role") == "interviewee" and single
+
+
 def judge(task: Mapping[str, Any], segments: list[Row] | None, names: Mapping[str, Any]) -> Row:
     """Judge one task. Return the verdict, the reason, the matched text and the speakers."""
     result: Row = {"verdict": "not_verified", "reason": "no_answer", "gemini_text": "",
@@ -365,7 +391,7 @@ def judge(task: Mapping[str, Any], segments: list[Row] | None, names: Mapping[st
     a, b = gates.key_terms(task["display"]), gates.key_terms(result["gemini_text"])
     if a != b or gates.names_differ(task["display"], result["gemini_text"]):
         return {**result, "reason": "misquote"}
-    if not all(names_candidate(str(segments[t].get("speaker", "")), names) for t in turns):
+    if not all(speaker_agrees(segments, t, names) for t in turns):
         return {**result, "reason": "speaker"}
     return {**result, "verdict": "verified", "reason": "ok"}
 

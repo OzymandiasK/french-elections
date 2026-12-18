@@ -126,8 +126,8 @@ def _fake_vertex_post(url: str, body: bytes, headers: dict[str, str]) -> tuple[i
     """Answer a clip of the guest video as Gemini does: the words and the speakers. No network."""
     texts = [t for _, _, t in SEGMENTS[GUEST_URL]]
     segments = [
-        {"speaker": "journaliste", "how_known": "voix", "start_sec": 0, "text": texts[0]},
-        {"speaker": "Jean Dupuis", "how_known": "bandeau", "start_sec": 5,
+        {"speaker": "journaliste", "how_known": "unknown", "start_sec": 0, "text": texts[0]},
+        {"speaker": "Jean Dupuis", "how_known": "banner", "start_sec": 5,
          "text": " ".join(texts[1:])},
     ]  # fmt: skip
     text = json.dumps({"segments": segments, "banners": ["Jean Dupuis, candidat"]})

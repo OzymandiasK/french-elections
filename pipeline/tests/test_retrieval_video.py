@@ -22,11 +22,19 @@ TASKS = {
 }
 
 
-def answer(text: str, speaker: str = "Jean Dupuis") -> dict[str, Any]:
+def answer(
+    text: str, speaker: str = "Jean Dupuis", known: str = "banner", role: str = "other"
+) -> dict[str, Any]:
     """Return a Vertex AI answer in JSON form: a journalist, then the speaker."""
     segments = [
-        {"speaker": "journaliste", "how_known": "voix", "start_sec": 0, "text": INTRO},
-        {"speaker": speaker, "how_known": "bandeau", "start_sec": 5, "text": text},
+        {
+            "speaker": "unknown",
+            "how_known": "unknown",
+            "role": "interviewer",
+            "start_sec": 0,
+            "text": INTRO,
+        },
+        {"speaker": speaker, "how_known": known, "role": role, "start_sec": 5, "text": text},
     ]
     body = json.dumps({"segments": segments, "banners": []}, ensure_ascii=False)
     return {
@@ -173,3 +181,34 @@ def test_the_command_needs_yes_and_a_limit_of_20_usd_or_less(tmp_path: Path) -> 
     assert result.exit_code != 0 and "--yes" in result.output
     result = CliRunner().invoke(app, [*base, "--limit-usd", "25", "--yes"])
     assert result.exit_code != 0 and "20 or less" in result.output
+
+
+def test_a_speaker_named_without_a_banner_or_words_does_not_agree(tmp_path: Path) -> None:
+    """No face or voice recognition: the name must come from a banner or from words."""
+    make_tasks(tmp_path)
+    answers = {**ANSWERS, "agrees": answer(QUOTE, known="face")}
+    ask(tmp_path, answers, [])
+    rows = video.check_videos(tmp_path, SMOKE / "frame.json", SMOKE / "identity.json")
+    agrees = next(r for r in rows if r["statement_id"].startswith("agrees"))
+    assert (agrees["verdict"], agrees["reason"]) == ("not_verified", "speaker")
+    assert "Do not recognise a person by the face or the voice" in video.PROMPT
+
+
+def test_the_single_interviewee_agrees_without_a_name(tmp_path: Path) -> None:
+    """Way 2: the only person who answers is the guest that the guest check found."""
+    make_tasks(tmp_path)
+    answers = {
+        **ANSWERS,
+        "agrees": answer(QUOTE, speaker="unknown", known="unknown", role="interviewee"),
+        "speaker": answer(QUOTE, speaker="unknown", known="unknown", role="interviewer"),
+    }
+    ask(tmp_path, answers, [])
+    rows = video.check_videos(tmp_path, SMOKE / "frame.json", SMOKE / "identity.json")
+    got = {r["statement_id"].split("|")[0]: r["reason"] for r in rows}
+    assert got["agrees"] == "ok" and got["speaker"] == "speaker"
+    # A second interviewee in the clip: the role alone is not enough.
+    one = {"speaker": "unknown", "how_known": "unknown", "role": "interviewee", "text": "Oui."}
+    two = {**one, "role": "second_interviewee"}
+    names = {"part": [], "whole": []}
+    assert video.speaker_agrees([one], 0, names)
+    assert not video.speaker_agrees([one, two], 0, names)
