@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from french_elections.retrieval import core
+from french_elections.retrieval import batches, core
 from french_elections.retrieval.batches import (
     CONTEXT_WORDS,
     READING_WORDS,
@@ -646,3 +646,54 @@ def test_speaker_repeat_uses_its_own_folder_names(tmp_path: Path) -> None:
     names = build_speaker_batches(tmp_path, tasks, prefix="speaker-r1")
     assert names == ["speaker-r1-001"]
     assert (tmp_path / "speaker-r1-001" / "INSTRUCTION.md").is_file()
+
+
+def _row(key: str, item: str, code: str, screener: str = "a") -> dict:
+    return {"mask_key": key, "item_id": item, "code": code, "screener": screener}
+
+
+def test_full_second_pairs_take_only_the_stream_and_skip_done_pairs() -> None:
+    passages = [
+        {"passage_id": "p1", "doc_id": "d1"},
+        {"passage_id": "p2", "doc_id": "d2"},
+    ]
+    k1, k2 = mask_key("s", "p1"), mask_key("s", "p2")
+    first = [_row(k1, "q1", "OK"), _row(k1, "q2", "R2_off_clause"), _row(k2, "q1", "OK")]
+    second = [_row(k1, "q1", "OK")]
+    pairs = batches.full_second_pairs(first, second, passages, {"d1": "O", "d2": "W"}, ["O"], "s")
+    assert pairs == [("p1", "q2")]
+
+
+def test_tiebreak_and_majority_of_three() -> None:
+    passages = [{"passage_id": "p1", "doc_id": "d1"}]
+    k = mask_key("s", "p1")
+    first = [_row(k, "q1", "OK"), _row(k, "q2", "R2_off_clause"), _row(k, "q3", "OK")]
+    second = [
+        _row(k, "q1", "R2_off_clause", "b"),  # disagree: the third says OK, first stays
+        _row(k, "q2", "OK", "b"),  # disagree: the third says OK, second is kept
+        _row(k, "q3", "OK", "b"),  # agree
+    ]
+    assert batches.tiebreak_pairs(first, second, passages, "s") == [("p1", "q1"), ("p1", "q2")]
+    third = [_row(k, "q1", "OK", "c"), _row(k, "q2", "OK", "c")]
+    rows, report = batches.resolve_screening(first, second, third)
+    assert [(r["item_id"], r["code"], r["screener"]) for r in rows] == [
+        ("q1", "OK", "a"),
+        ("q2", "OK", "b"),
+        ("q3", "OK", "a"),
+    ]
+    assert report == {
+        "pairs": 3,
+        "with_second": 3,
+        "disagree": 2,
+        "second_kept": 1,
+        "no_third": 0,
+        "rate": 0.6667,
+    }
+    rows, report = batches.resolve_screening(first, second, [])
+    assert report["no_third"] == 2 and rows[1]["code"] == "R2_off_clause"  # first line stays
+
+
+def test_final_screening_prefers_the_resolved_file(tmp_path) -> None:
+    assert core.final_screening(tmp_path) == "screening.jsonl"
+    (tmp_path / "screening_resolved.jsonl").write_text("", encoding="utf-8")
+    assert core.final_screening(tmp_path) == "screening_resolved.jsonl"

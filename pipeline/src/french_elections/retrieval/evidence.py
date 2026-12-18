@@ -97,7 +97,8 @@ def load_run(
     selection and the packet index are computed again and must equal the locked files.
     ``domains`` keeps only the items of these policy domains.
     """
-    names = sorted(names)
+    final = core.final_screening(run_dir)
+    names = sorted(final if n == core.SCREENING_MERGED else n for n in names)
     for name in names:
         core.check_lock(run_dir, name)
     run = core.load_json(run_dir / "run.json")
@@ -142,7 +143,7 @@ def load_run(
         "candidates": sorted(c["id"] for c in core.load_json(frame_path)["candidates"]),
         "documents": load_documents(run_dir),
         "passages": rows("passages.jsonl"),
-        "screening": rows("screening.jsonl"),
+        "screening": rows(final),
         "statements": statements,
         "selection": selection,
         "packets": packets,

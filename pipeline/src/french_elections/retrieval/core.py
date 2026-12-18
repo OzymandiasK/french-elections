@@ -112,6 +112,19 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+SCREENING_MERGED: Final = "screening.jsonl"
+SCREENING_RESOLVED: Final = "screening_resolved.jsonl"
+
+
+def final_screening(run_dir: Path) -> str:
+    """Return the name of the screening file that the later steps read.
+
+    ``screening_resolved.jsonl`` exists when a third screener decided the pairs where the
+    two screeners disagreed (deviation 12). Without it, the merged waves are final.
+    """
+    return SCREENING_RESOLVED if (run_dir / SCREENING_RESOLVED).exists() else SCREENING_MERGED
+
+
 def lock(run_dir: Path, name: str) -> str:
     """Record the SHA-256 of a finished file in ``locks.json`` and return it.
 

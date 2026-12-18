@@ -606,10 +606,11 @@ def check_screening(
     wave: int = 1,
     second: Annotated[bool, typer.Option(help="Write screening_2.jsonl.")] = False,
     screener: str = "claude-sonnet-5-5",
+    name: Annotated[str, typer.Option(help="Other output file (deviation 12).")] = "",
 ) -> None:
     """Check the screening lines, write the file of the wave (or screening_2.jsonl), lock it."""
     s = _setup(ctx)
-    name = "screening_2.jsonl" if second else batches.wave_file(wave)
+    name = name or ("screening_2.jsonl" if second else batches.wave_file(wave))
     rejects = batches.check_screening(
         _lines(answers), core.load_json(tasks), s.items, screener, s.run_dir / name
     )
@@ -646,6 +647,75 @@ def screening_disagreement(ctx: typer.Context) -> None:
     )
 
 
+# --- full second screening and tie-break (deviation 12) ------------------------------------
+
+
+@app.command("full-second-pairs")
+def full_second_pairs(
+    ctx: typer.Context,
+    pairs: Annotated[Path, typer.Option(help="Output file of the pairs.")],
+    stream: Annotated[list[str], typer.Option(help="Stream to screen a second time.")],
+) -> None:
+    """Choose the pairs of these streams that have no second line yet."""
+    s = _setup(ctx)
+    for name in ("screening.jsonl", "screening_2.jsonl"):
+        core.check_lock(s.run_dir, name)
+    stream_of = {d["doc_id"]: d["stream"] for d in selection.load_documents(s.run_dir, True)}
+    chosen = batches.full_second_pairs(
+        core.read_jsonl(s.run_dir / "screening.jsonl"),
+        core.read_jsonl(s.run_dir / "screening_2.jsonl"),
+        list(core.read_jsonl(s.run_dir / "passages.jsonl")),
+        stream_of,
+        stream,
+        s.seed,
+    )
+    core.write_json(pairs, [list(p) for p in chosen])
+    typer.echo(f"{len(chosen)} pairs")
+
+
+def _second_rows(s: Setup) -> list[dict[str, Any]]:
+    """Return the lines of the second screening and of the full second screening."""
+    names = ["screening_2.jsonl", "screening_2_full.jsonl"]
+    for name in names:
+        core.check_lock(s.run_dir, name)
+    return [r for name in names for r in core.read_jsonl(s.run_dir / name)]
+
+
+@app.command("tiebreak-pairs")
+def tiebreak_pairs(
+    ctx: typer.Context,
+    pairs: Annotated[Path, typer.Option(help="Output file of the pairs.")],
+) -> None:
+    """Choose the pairs where the first and the second screener disagree."""
+    s = _setup(ctx)
+    core.check_lock(s.run_dir, "screening.jsonl")
+    chosen = batches.tiebreak_pairs(
+        core.read_jsonl(s.run_dir / "screening.jsonl"),
+        _second_rows(s),
+        list(core.read_jsonl(s.run_dir / "passages.jsonl")),
+        s.seed,
+    )
+    core.write_json(pairs, [list(p) for p in chosen])
+    typer.echo(f"{len(chosen)} pairs")
+
+
+@app.command("resolve-screening")
+def resolve_screening(ctx: typer.Context) -> None:
+    """Write screening_resolved.jsonl (locked): the majority of three screeners decides."""
+    s = _setup(ctx)
+    for name in ("screening.jsonl", "screening_3.jsonl"):
+        core.check_lock(s.run_dir, name)
+    rows, report = batches.resolve_screening(
+        core.read_jsonl(s.run_dir / "screening.jsonl"),
+        _second_rows(s),
+        core.read_jsonl(s.run_dir / "screening_3.jsonl"),
+    )
+    core.write_jsonl(s.run_dir / core.SCREENING_RESOLVED, rows)
+    core.write_json(s.run_dir / "screening_resolution.json", report)
+    digest = core.lock(s.run_dir, core.SCREENING_RESOLVED)[:12]
+    typer.echo(f"{core.SCREENING_RESOLVED}: lock {digest} {core.canonical_json(report)}")
+
+
 # --- live queries (section 3.3) --------------------------------------------------------------
 
 
@@ -653,7 +723,7 @@ def screening_disagreement(ctx: typer.Context) -> None:
 def live_queries(ctx: typer.Context) -> None:
     """Find the weak cells and write live_queries.json (the exact queries), locked."""
     s = _setup(ctx)
-    core.check_lock(s.run_dir, "screening.jsonl")
+    core.check_lock(s.run_dir, core.final_screening(s.run_dir))
     by_cell: dict[str, list[dict[str, Any]]] = {}
     for st in _statements(s, before_live=True):
         by_cell.setdefault(st["cell"], []).append(st)

@@ -66,13 +66,14 @@ def load_statements(
     seed: str,
     candidacy_start: Mapping[str, str | None],
     codebook_path: Path = core.CODEBOOK_PATH,
-    screening_files: Iterable[str] = ("screening.jsonl",),
+    screening_files: Iterable[str] | None = None,
     before_live: bool = False,
 ) -> list[dict[str, Any]]:
     """Join screening, passages, documents and speakers into statements.
 
     ``screening_files`` names the screening files to read. A later wave of the screening
-    reads the wave files before ``screening.jsonl`` exists. With ``before_live`` (the
+    reads the wave files before ``screening.jsonl`` exists. ``None`` reads the final file
+    (:func:`core.final_screening`). With ``before_live`` (the
     waves and the live queries), ``documents_live.jsonl`` is optional.
 
     Only screening lines with the code ``OK`` give a statement. A statement before
@@ -85,6 +86,8 @@ def load_statements(
     by_mask = {mask_key(seed, pid): pid for pid in passages}
     speakers = {s["passage_id"]: s for s in core.read_jsonl(run_dir / "speakers.jsonl")}
     statements = []
+    if screening_files is None:
+        screening_files = (core.final_screening(run_dir),)
     for row in (r for name in screening_files for r in core.read_jsonl(run_dir / name)):
         if row["code"] != "OK":
             continue

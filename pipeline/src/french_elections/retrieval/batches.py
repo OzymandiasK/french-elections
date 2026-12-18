@@ -744,6 +744,84 @@ def merge_screening(run_dir: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def full_second_pairs(
+    first_rows: Iterable[Mapping[str, Any]],
+    second_rows: Iterable[Mapping[str, Any]],
+    passages: Iterable[Mapping[str, Any]],
+    stream_of: Mapping[str, str],
+    streams: Iterable[str],
+    seed: str,
+) -> list[tuple[str, str]]:
+    """Return the pairs of the merged screening in ``streams`` that have no second line yet.
+
+    Deviation 12: after two failed second screenings, every pair of the failing stream gets
+    a second line. ``stream_of`` maps a doc id to its stream. The pairs are sorted.
+    """
+    keep = set(streams)
+    pid_of = {mask_key(seed, p["passage_id"]): p for p in passages}
+    done = {(r["mask_key"], r["item_id"]) for r in second_rows}
+    return sorted(
+        (pid_of[r["mask_key"]]["passage_id"], r["item_id"])
+        for r in first_rows
+        if (r["mask_key"], r["item_id"]) not in done
+        and stream_of[pid_of[r["mask_key"]]["doc_id"]] in keep
+    )
+
+
+def tiebreak_pairs(
+    first_rows: Iterable[Mapping[str, Any]],
+    second_rows: Iterable[Mapping[str, Any]],
+    passages: Iterable[Mapping[str, Any]],
+    seed: str,
+) -> list[tuple[str, str]]:
+    """Return the pairs where the first and the second line disagree (``OK`` against not)."""
+    pid_of = {mask_key(seed, p["passage_id"]): p["passage_id"] for p in passages}
+    first = {(r["mask_key"], r["item_id"]): r["code"] == "OK" for r in first_rows}
+    return sorted(
+        (pid_of[r["mask_key"]], r["item_id"])
+        for r in second_rows
+        if (r["mask_key"], r["item_id"]) in first
+        and first[(r["mask_key"], r["item_id"])] != (r["code"] == "OK")
+    )
+
+
+def resolve_screening(
+    first_rows: Iterable[Mapping[str, Any]],
+    second_rows: Iterable[Mapping[str, Any]],
+    third_rows: Iterable[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Decide each pair by the majority of three screeners (deviation 12).
+
+    A pair without a second line, or where the first and second line agree on ``OK``
+    against not, keeps the first line. Where they disagree, the third line decides: the
+    line (first or second) that agrees with the third is kept. Without a third line the
+    first line stays, and the report counts the pair. Return the rows, sorted, and a report.
+    """
+    second = {(r["mask_key"], r["item_id"]): dict(r) for r in second_rows}
+    third = {(r["mask_key"], r["item_id"]): r for r in third_rows}
+    rows: list[dict[str, Any]] = []
+    report = {"pairs": 0, "with_second": 0, "disagree": 0, "second_kept": 0, "no_third": 0}
+    for r in first_rows:
+        key = (r["mask_key"], r["item_id"])
+        row = dict(r)
+        report["pairs"] += 1
+        other = second.get(key)
+        if other is not None:
+            report["with_second"] += 1
+            if (r["code"] == "OK") != (other["code"] == "OK"):
+                report["disagree"] += 1
+                if key not in third:
+                    report["no_third"] += 1
+                elif (third[key]["code"] == "OK") == (other["code"] == "OK"):
+                    row = other
+                    report["second_kept"] += 1
+        rows.append(row)
+    rows.sort(key=lambda x: (x["mask_key"], x["item_id"]))
+    n = report["with_second"]
+    report["rate"] = round(report["disagree"] / n, 4) if n else None
+    return rows, report
+
+
 def _ceil_share(count: int) -> int:
     return -(-count * SAMPLE_SHARE // 100)
 
