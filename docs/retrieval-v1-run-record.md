@@ -78,9 +78,23 @@ Taken documents for each candidate:
 |---|---|---|---|---|---|---|
 | Read 1 | Sonnet 5.5, medium | `msgbatch_016qaMi6VEtruxFTiTAQCjHS`, requests `fc3e7874109b1b07` | 71 | 5,371,232 / 109,003 | 5.9162 USD | 1,370 |
 | Read 2 | Sonnet 5.5, medium | `msgbatch_01R5Rf35ZMcoKSHWKnM5RDyj`, requests `75ce43ac2669a38c` | 71 | 5,371,232 / 96,042 | 5.8514 USD | 1,910 with read 1 |
-| Read 3 | `gemini-4-hydrogen-high` (D50) | Antigravity, `$R/P3/hfull/` | 71 | running | 0 USD | running |
+| Read 3 | `gemini-4-hydrogen-high` (D50) | Antigravity, `$R/P3/hfull/`, 2 runs at a time, 10:3x to 13:29 UTC | 71 | 13,924,715 Gemini tokens (last run of each folder) | 0 USD | 8,767 with reads 1 and 2 |
 
-The union of both channels after reads 1 and 2: 2,562 passages (`passages_union.jsonl`, hash `c85950912f434dbf`).
+**Incident in read 3.** From 11:09 to 11:21 UTC, Antigravity refused the model name (`model gemini-4-hydrogen-high is not recognized`). 27 runs (folders 009 to 035) stopped with no output; folder 034 also gave an empty answer once. A retry driver (`$R/P3/hfull/retry.sh`) ran the 27 folders again from 12:29 UTC. Pass 2 found no missing folder. The answers of the stopped runs were empty, so no partial answer entered the data.
+
+**Check of the reading lines** (`check-reading`, all three reads together, `$R/P3/all3.ans.jsonl`): 8,767 extracts kept (`extracts.jsonl`, hash `312119123189b3ae`). 75 lines rejected (`reading_rejected.jsonl`): 53 `too_short` (fewer than 6 words), 20 `not_exact_copy` (the words are not in the masked text), 2 `unknown_mask_key`.
+
+**Union of the two channels.**
+
+| | Before read 3 | After read 3 |
+|---|---|---|
+| Passages | 2,562 | 2,557 |
+| Pattern only / pattern and reading / reading only | 1,658 / 854 / 50 | 1,125 / 1,311 / 121 |
+| (passage, item) pairs | 7,289 | 8,249 |
+| Median length / total words | 275 / 1,091,642 | 287 / 1,138,778 |
+| Hash | `c85950912f434dbf` | `2c4ce041df478815` |
+
+The number of passages falls because new extracts join near passages into one window. Copies before read 3: `$R/P3/union.before-hydrogen.jsonl`, `$R/P3/extracts.before-hydrogen.jsonl`.
 
 ### P3t — recall test (gate)
 
@@ -92,6 +106,10 @@ The union of both channels after reads 1 and 2: 2,562 passages (`passages_union.
 | Test 1 | 40 (`$R/P3/recall-docs.json`) | `msgbatch_01YPYKnBuVoHNqd9nV7oWXTE` | 0.7488 USD | 140 | 113 | 0.807 | fail |
 | Test 1 after read 2 | same | — | — | 140 | 114 | 0.814 | fail |
 | Test 2 | 38 others (`$R/P3/recall2-docs.json`) | `msgbatch_01XF4Sm5TBUHKrxsEn7XoiyC` | 0.2763 USD | 71 | 59 | 0.831 | fail |
+| **Test 2 after read 3 (decides the gate)** | same 38 | — | — | 71 | 69 | **0.972** | **pass** (`recall2_hydrogen.json`, hash `1d4b4e83b9c1b230`) |
+| Test 1 after read 3 (published, does not decide) | same 40 | — | — | 140 | 131 | 0.936 | fail: lepen 4 / 6 = 0.67 (`recall1_hydrogen.json`, hash `efd0744544e6fba0`) |
+
+Test 2 after read 3, for each candidate: all 1.00, except villepin 2 / 3 and zemmour 0 / 1 (both below 5 extracts, so the candidate rule does not apply). Test 1 after read 3: attal 0.79, dupont-aignan 0.88, lepen 0.67, villepin 0.83, the others 0.98 to 1.00. The full read 3 finds fewer test-1 extracts (131) than the 5 Hydrogen test runs (137): the reader does not give the same answer twice.
 
 Weak candidates in test 1: lepen 0.33 (6 extracts), villepin 0.50, dupont-aignan 0.65, attal 0.71.
 
@@ -124,7 +142,7 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 - **Question:** is the candidate the speaker of the passage (streams V and W)?
 - **Batch 1:** Sonnet 5.5, `msgbatch_01Vf1jkULGDdcyrtew5f1b7v`, 318 tasks, 0.4856 USD. 78 tasks missing in the answers, 5 bad proofs, 2 unknown passages.
 - **Repeat:** `speaker-batches --only` (`fb9b7df`), `msgbatch_011bG8av2j6Wah1GNsoYtCSt`, 78 tasks, 0.1265 USD.
-- **Status:** waits for the union with read 3. The check runs again on the new passages only.
+- **After read 3:** 525 passages of streams V and W have no duplicate; 422 have an answer from batch 1 or the repeat. The 103 others (new windows) go to batch `speaker2` (2 requests, 158,940 input tokens, requests hash `516922ca03a91610`).
 
 ## 3. Cost so far
 
@@ -137,3 +155,4 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 ## 4. Change log of this file
 
 - 2026-12-18 11:10 UTC: first version (P1 to P4s, partial).
+- 2026-12-18 13:45 UTC: read 3, its incident, the union after read 3, recall after read 3 (gate passed), speaker batch 2.
