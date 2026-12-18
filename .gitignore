@@ -39,3 +39,8 @@ web/public/portraits/
 data/runs/retrieval-v1/text/
 data/runs/retrieval-v1/parts/
 data/runs/retrieval-v1/files/
+data/runs/retrieval-v1/live/text/
+data/runs/retrieval-v1/live/parts/
+data/runs/retrieval-v1/live/files/
+data/runs/retrieval-v1/packets/
+data/runs/retrieval-v1/owner_review.md
