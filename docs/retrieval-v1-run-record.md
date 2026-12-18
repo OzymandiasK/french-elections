@@ -296,11 +296,23 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Video check G11** (D37: `gemini-3.8-flash` on Vertex AI, project `french-elections-video`, global endpoint, checks each published clip from t0−15 s to t1+15 s for words and speaker). `video-tasks`: 22 clips (`video_tasks.jsonl`, locked `8053e7a630b6`). `video-ask --limit-usd 20 --yes`: 22:01:52 to 22:07:48 UTC, 22 of 22 answers (HTTP 200), cost count 0.3997 USD. `video-check`: `video_checks.jsonl` (locked `ee8426700d9e`): 13 verified; 9 not verified (8 speaker: the clip shows another speaker, for example Édouard Philippe for a Retailleau quote; 1 misquote). The 9 statements are dropped from the packets. 6 verified clips have the speaker "unknown" (no name on screen); the judge accepts them on the words.
 - `packets`: 318 masked packets in `packets/`, 762 statements in `packet_index.jsonl` (locked `22fe40b966f0`).
 
+### P7 — coding (deviation 14 staffing)
+
+- `coder-batches --coder A` and `--coder B`: 7 folders each, 318 packets, 1,957 lines expected (one line for each statement and clause). Old values for the comparison: `$R/P7/old_values.json` (480 cells from `data/seeds/candidate_stances_seed.json` at `e5fb8e9`; 418 values, 62 null; sha256 `f3d0049c056f3b7f`).
+- **Coder A** (`claude-opus-5-5`, effort medium, Message Batches API):
+  - Batch `msgbatch_0175D9muPFu9eQCYWbZ7KqDi`, 22:08:47 to 22:11:55 UTC: 7 of 7 succeeded, 157,793 input and 136,421 output tokens, 1.6798 USD. 18 lines were missing (folder 002: 6, folder 003: 12).
+  - Re-run of folders 002 and 003, batch `msgbatch_01CcCVMdFeqaQc2MZz3e3oX8` (ends 22:16:49 UTC): 53,087 input and 40,604 output tokens, 0.5122 USD. Folder 002 is complete (314 of 314) and replaces the first answer. Folder 003 is again incomplete (259 of 315). On the 256 lines that both runs of folder 003 share, the code is the same in 240 (93.8 %).
+  - Folder 003 keeps the first run (303 of 315). 3 missing lines come from the re-run. The 2 packets with the last 9 missing lines went alone in batch `msgbatch_01PjSRomUH9q1vCBEaZNsWmr` (1,320 input, 1,072 output tokens, 0.0134 USD): 9 of 9 lines.
+  - Format repair (`$R/P7/fill_null_reason.py`): the instruction asks a reason only for a code that is not `null`. Coder A left out the reason, or wrote `null`, on 1,107 `null` lines. The script sets `"reason": ""` on those lines only. No code changes.
+  - `coding_a.jsonl` locked `39b9b581a9a4`, name `coder-a:claude-opus-5-5:medium`.
+- **Coder B** (`gemini-helium-high`, one Antigravity agent for each folder, 2 at a time, `$R/agy_folders.sh` with a new kind `code` that writes `codes.jsonl`): 22:09:15 to 22:17:46 UTC, 7 of 7 folders in the first pass, each with the expected number of lines; 831,962 Gemini tokens (sum of the 7 reports); the workspace shows no other changed file. The same format script filled 0 lines. `coding_b.jsonl` locked `9200c352d405`, name `coder-b:gemini-helium-high`. No pre-test of Helium (owner, 2026-12-18).
+- **Agreement gate** (`agreement`; stop if alpha or kappa is below 0.67): alpha 0.9726, kappa 0.8268, AC1 0.9864, raw agreement 0.9874 on 318 cells; 304 cells with a value from both coders; 0 cells with opposite signs; mean difference A − B −0.0197. Gate: go.
+
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
-| Anthropic API (batches) | 55.23 USD (P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932) |
+| Anthropic API (batches) | 57.44 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932) |
 | Vertex AI (gate G11) | about 0.51 USD (test 3 clips about 0.11; P6 22 clips 0.3997) |
 | Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178 |
 
@@ -322,3 +334,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 20:24 UTC: live second screening, gate failed, deviation 17, full second screening started.
 - 2026-12-18 20:35 UTC: live full second screening, tie-break and resolution.
 - 2026-12-18 22:08 UTC: P6 (gates, video check G11, packets).
+- 2026-12-18 22:19 UTC: P7 (both coders, format repair, agreement gate passed).
