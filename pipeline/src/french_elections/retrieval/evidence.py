@@ -292,7 +292,8 @@ def _counts(run: Mapping[str, Any]) -> dict[str, Counter[str]]:
 
 
 def _campaign(s: Mapping[str, Any]) -> bool:
-    return s["stream"] == "O" and s["level"] == "S2"
+    own = s["stream"] == "O" or (s["stream"] == "L" and s.get("group") == "L1")
+    return own and s["level"] == "S2"
 
 
 def _history(

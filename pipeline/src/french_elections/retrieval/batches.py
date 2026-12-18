@@ -14,6 +14,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Final
+from urllib.parse import urlsplit
 
 from french_elections.retrieval import core
 from french_elections.retrieval.find import TextOf
@@ -369,7 +370,7 @@ def speaker_tasks(
     items: Sequence[Mapping[str, Any]],
     domains: list[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Return one task for each passage of stream V or W, in seeded order.
+    """Return one task for each passage of stream V or W or a live L2 page, in seeded order.
 
     The task has the names and the title. It has no item. A passage of stream V also has
     100 words before and 100 words after. ``domains`` keeps the passages that have an item
@@ -379,7 +380,7 @@ def speaker_tasks(
     chosen = {
         p["passage_id"]: p
         for p in passages
-        if docs_by_id[p["doc_id"]]["stream"] in ("V", "W") and keep & set(p["items"])
+        if needs_speaker_check(docs_by_id[p["doc_id"]]) and keep & set(p["items"])
     }
     tasks = []
     for pid in core.seeded_order(seed, chosen):
@@ -419,13 +420,33 @@ def build_speaker_batches(
     return names
 
 
+def official_host(doc: Mapping[str, Any]) -> str:
+    """Return the official host of a document of stream O or of a live L1 page, else "".
+
+    A live L1 page comes from a search limited to the official hosts of the candidate, so
+    it gets the rule of stream O (deviation 16). Its host is the host of its URL without
+    ``www.``.
+    """
+    if doc["stream"] == "O":
+        return str(doc["group"])
+    if doc["stream"] == "L" and doc.get("group") == "L1":
+        host = urlsplit(str(doc["url"])).hostname or ""
+        return host.removeprefix("www.")
+    return ""
+
+
+def needs_speaker_check(doc: Mapping[str, Any]) -> bool:
+    """Say if a role checks the speaker: streams V and W, and the live L2 pages (deviation 16)."""
+    return doc["stream"] in ("V", "W") or (doc["stream"] == "L" and doc.get("group") == "L2")
+
+
 def script_speaker_rows(
     passages: Iterable[Mapping[str, Any]],
     docs_by_id: Mapping[str, Mapping[str, Any]],
     frame: Mapping[str, Any],
     leaders: Mapping[str, Any],
 ) -> list[dict[str, Any]]:
-    """Return the speaker lines of streams P and O, written by a script (section 4.4.1).
+    """Return the speaker lines of streams P and O and of live L1 pages, by a script (4.4.1).
 
     A floor speech (stream P) is S1. For stream O the group of the document is its host.
     ``frame["candidates"][i]["host_roles"]`` gives ``campaign`` or ``party`` for each host.
@@ -447,8 +468,8 @@ def script_speaker_rows(
         level, code, proof = "", "OK", ""
         if doc["stream"] == "P":
             level, proof = "S1", "stream P: floor speech"
-        elif doc["stream"] == "O":
-            host, day = doc["group"], doc.get("date") or ""
+        elif official_host(doc):
+            host, day = official_host(doc), doc.get("date") or ""
             role = roles_of[p["candidate_id"]].get(host)
             if role == "campaign":
                 level, proof = "S2", f"campaign host {host}"

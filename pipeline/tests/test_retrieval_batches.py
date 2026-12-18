@@ -25,6 +25,8 @@ from french_elections.retrieval.batches import (
     guest_tasks,
     law_lines,
     live_queries,
+    needs_speaker_check,
+    official_host,
     read_output,
     recall_documents,
     script_speaker_rows,
@@ -352,6 +354,35 @@ def test_script_speaker_rows_use_host_roles_and_leader_dates() -> None:
         "p-d8": ("none", "R4_speaker_unclear"),
     }
     assert {r["checker"] for r in rows} == {"script"}
+
+
+def test_live_pages_follow_the_rule_of_their_query() -> None:
+    l1 = {
+        "doc_id": "l1",
+        "candidate_id": "alpha",
+        "stream": "L",
+        "group": "L1",
+        "url": "https://www.jeandupuis2027.fr/a",
+        "date": "2026-06-01",
+    }
+    l2 = {
+        "doc_id": "l2",
+        "candidate_id": "alpha",
+        "stream": "L",
+        "group": "L2",
+        "url": "https://www.publicsenat.fr/b",
+        "date": "2026-06-01",
+    }
+    assert official_host(l1) == "jeandupuis2027.fr"
+    assert official_host(l2) == ""
+    assert not needs_speaker_check(l1)
+    assert needs_speaker_check(l2)
+    passages = [
+        {"passage_id": f"p-{d['doc_id']}", "doc_id": d["doc_id"], "candidate_id": "alpha"}
+        for d in (l1, l2)
+    ]
+    rows = script_speaker_rows(passages, {"l1": l1, "l2": l2}, FRAME, LEADERS)
+    assert [(r["passage_id"], r["level"]) for r in rows] == [("p-l1", "S2")]
 
 
 # --- screening ---------------------------------------------------------------------------
