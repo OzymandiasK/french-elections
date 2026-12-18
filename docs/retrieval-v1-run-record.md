@@ -259,16 +259,20 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 ### P5 — live queries
 
 - `live-queries` on the resolved screening: 289 weak cells (a core clause without a statement, or only statements older than 12 months), 867 queries (`live_queries.json`, hash `ce9c5ba04247552b`, locked). L1 for each candidate: riner 37, zemmour 33, philippe 32, roussel 30, lepen 27, attal 24, dupont-aignan 24, glucksmann 24, lisnard 20, villepin 20, retailleau 12, melenchon 6.
-- **Live searcher** (deviation 11, owner choice): 578 requests (L1 and L2), `$R/P5/live.req.jsonl`, hash `3861f8165d095193`. Sonnet 5.5, medium effort, tool `web_search_20250305`, `max_uses` 1, `allowed_domains` = the hosts of the query. Running.
+- **Live searcher** (deviation 11, owner choice): 578 requests (L1 and L2), `$R/P5/live.req.jsonl`, hash `3861f8165d095193`. Sonnet 5.5, medium effort, tool `web_search_20250305`, `max_uses` 1, `allowed_domains` = the hosts of the query. Batch `msgbatch_011zQg68NEjuy8cHcBikvhxx`, sent 15:03 UTC, ended about 17:00 UTC.
+- **Result:** 578 of 578 requests succeeded; 0 problems; 0 queries changed by the model. 8,185,416 input and 45,552 output tokens, 578 searches, 14.1932 USD. Results per query: 10 URLs for 537 queries, 5 to 9 URLs for the 41 others. 5,634 URLs in total for the 289 cells (`$R/P5/out/live_urls.json`).
+- **Check** (`check-live-queries`): 578 lines kept, `queries_search.jsonl` locked (sha256 `61dbd60befe9bc3f`). 289 lines rejected as `missing`: these are the L3 queries (YouTube), not run because stream V is closed (deviation 6).
+- **Fetch** (`freeze-live`): started at about 17:05 UTC. It opens the first 5 results of each query that are not in the list of documents (protocol 3.3). Running.
+- **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
-| Anthropic API (batches) | 13.52 USD (P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.6121) |
+| Anthropic API (batches) | 55.23 USD (P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932) |
 | Vertex AI (gate G11 test, 3 clips) | about 0.11 USD |
-| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3 running |
+| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178 |
 
 ## 4. Change log of this file
 
@@ -280,3 +284,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 14:40 UTC: screening round 2 (gate failed again, 7.02 %); stop for an owner decision.
 - 2026-12-18 14:54 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
 - 2026-12-18 15:03 UTC: tie-break, resolution, live queries, live search sent.
+- 2026-12-18 17:12 UTC: live search result and check, fetch started, cost table brought up to date (it stopped at P4s).
