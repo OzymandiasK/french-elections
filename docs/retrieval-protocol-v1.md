@@ -1,6 +1,6 @@
 # Retrieval protocol v1: how the project finds and selects candidate material
 
-**Status:** stage 2, part A approved by the owner on 2026-12-17. `D49` accepted on 2026-12-17. `D37` changes only if the caption test of the plan (section 1.2) passes. Nothing in the corpus has changed.
+**Status:** stage 2, part A approved by the owner on 2026-12-17. `D49` accepted on 2026-12-17. `D37` revised by the owner on 2026-12-18: the captions find the passages, and Gemini 3.8 Flash on Vertex AI checks each video quote that is published (gate G11). Nothing in the corpus has changed.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol`.
 **Plan and staffing:** [`docs/plans/retrieval-protocol-v1-plan.md`](./plans/retrieval-protocol-v1-plan.md).
 
@@ -421,10 +421,13 @@ Each selected statement must pass all gates before the coding. A failed statemen
 | G8 Typography | `check_french_typography()` gives 0 errors. |
 | G9 Identity | `find_identity_leaks()` gives 0 errors on the masked packet. Package P0c adds a list of offices, cities, books, allies and slogans for the 12 candidates. |
 | G10 Schema | The present Pydantic and Zod schemas accept the seed file. |
+| G11 Video check | Only for stream V, after G1 to G10. `gemini-3.8-flash` on Vertex AI watches the clip from 15 s before the quote to 15 s after it. It writes the words and names the speaker. The quote counts only if both agree (rule below). Else the quote is "not verified" and sets no position. |
 
 **Why G3.** A test on 2026-12-17 changed three quotes. The existing gate G2 accepted all of them: a removed negation (0.948), "augmenter" in place of "baisser" (0.939) and 100 billion in place of 150 (0.966).
 
 A caption is not an official transcript. For each video quote, a second agent compares the extract with the captions from 30 seconds before to 30 seconds after.
+
+**Rule of G11 (`D37`, owner decision of 2026-12-18).** The captions find the passages. Gemini 3.8 Flash checks only the quotes that pass G1 to G10, never complete videos. The script `video.py` stores the request, the answer and the SHA-256 of the instruction for each clip, so the replay reads the stored answers. The words agree if at least 85% of the quote words are in the best Gemini span, in order, and the G3 terms (negation, numbers, units, direction, names) are equal. The speaker agrees if that span names the candidate. The model reading is not deterministic: a new request can give another answer. A test on ten passages on 2026-12-17 gave all speakers right and no known word error. In one passage, the caption test had a journalist's words as the candidate's words. Cost limit: 20 USD for the run.
 
 ## 11. Blinding and separation of roles
 
@@ -478,7 +481,7 @@ No decision changes before the owner agrees. The proposals are for [`decisions.m
 
 | Decision | Conflict | Proposal |
 |---|---|---|
-| `D37` | It asks for native Gemini analysis of YouTube videos. Our Antigravity workers have no video tool. | Revise: captions, guest check and gate G3 replace it until a tool is available. The channel list becomes the 21 channels of the frame. |
+| `D37` | It asks for native Gemini analysis of YouTube videos. Our Antigravity workers have no video tool. | Decided by the owner on 2026-12-18: captions, guest check and gate G3 find the passages. Gemini 3.8 Flash on Vertex AI checks each published video quote (G11). The channel list becomes the 21 channels of the frame. |
 | Rule for compound items (`v0.2.0-deepen-stances.md`) | It has no core clause and no exact count. | New decision `D49`: this protocol is the only method to set a position. |
 | `D20` | It accepts votes as citations for a position. | `D49`: votes stay in the parliamentary check and set no position. |
 | `D15` | It includes official social media and the platforms of 2022–2026. | `D49`: social media are outside, and texts before 2024-07-08 are history only. |
@@ -495,6 +498,7 @@ A run never follows a plan completely. Write each deviation in `docs/retrieval-v
 
 - 18 large press sites are closed to our tools. Their interviews are in the corpus only if a channel of the frame shows them.
 - Automatic captions have errors. Gate G3 rejects some good quotes.
+- Gate G11 uses one model reading of each clip. The reading is stored, but a new request can give another answer.
 - The media line labels come from this project. The owner can change them before the freeze.
 - Two models can share an error. Agreement is not truth. So the owner also checks a random 5% of the cells where both agree.
 - Most numbers in this document come from tests with 1 to 3 candidates. The run can need other limits. Change a limit only before the freeze.
