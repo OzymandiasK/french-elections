@@ -252,7 +252,15 @@ The correction removed most `R3_context` disagreements (`R3`→`OK` 28 → 11). 
 
 Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `OK`→`R2_off_clause` 232, `R2_off_clause`→`OK` 207, `OK`→`R1_not_candidate` 102, `R3_context`→`OK` 91, `OK`→`R5_paraphrase` 66. Two different models disagree twice as often as two runs of Sonnet.
 
-- **Tie-break:** 752 pairs (all pairs with two lines that disagree), 620 tasks, 8 folders (`$R/P4g/tie`). Swarm, lead and workers `gemini-4-neon-medium` (a Hydrogen worker would judge its own disagreement). Running.
+- **Tie-break:** 752 pairs (all pairs with two lines that disagree), 620 tasks, 8 folders (`$R/P4g/tie`). Swarm, lead and 8 workers `gemini-4-neon-medium` (a Hydrogen worker would judge its own disagreement). Conversation `2b9edf2c-a22e-47d9-800e-7a26727ec404`, 522 s, 79,365 lead tokens. No input file changed. All 752 lines valid at the first try. `screening_3.jsonl`, hash `28665ad8f95b787e` (locked).
+- **Resolution** (`resolve-screening`): `screening_resolved.jsonl`, 5,958 lines, hash `141947ca7b366601` (locked); report `screening_resolution.json`. 5,211 pairs have two lines; 752 disagree (14.4 %); the third screener agrees with the second line in 464 cases and with the first in 288. No pair lacks a third line. Lines kept by screener: Sonnet 5,535, Hydrogen Medium 423. `OK` lines: 1,608 before, 1,630 after.
+- **Status of the screening gate:** the sample gate of protocol 4.4.6 failed twice (7.04 %, 7.02 %). After deviation 12, every stream-O pair and the 10 % sample of the other streams have two independent lines, and every disagreement has a third. The remaining error is the error of a majority of three, which this run does not measure.
+
+### P5 — live queries
+
+- `live-queries` on the resolved screening: 289 weak cells (a core clause without a statement, or only statements older than 12 months), 867 queries (`live_queries.json`, hash `ce9c5ba04247552b`, locked). L1 for each candidate: riner 37, zemmour 33, philippe 32, roussel 30, lepen 27, attal 24, dupont-aignan 24, glucksmann 24, lisnard 20, villepin 20, retailleau 12, melenchon 6.
+- **Live searcher** (deviation 11, owner choice): 578 requests (L1 and L2), `$R/P5/live.req.jsonl`, hash `3861f8165d095193`. Sonnet 5.5, medium effort, tool `web_search_20250305`, `max_uses` 1, `allowed_domains` = the hosts of the query. Running.
+
 
 ## 3. Cost so far
 
@@ -271,3 +279,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 14:20 UTC: waves 2 and 3, second screening (gate failed), diagnosis, corrected instruction, round 2 started.
 - 2026-12-18 14:40 UTC: screening round 2 (gate failed again, 7.02 %); stop for an owner decision.
 - 2026-12-18 14:54 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
+- 2026-12-18 15:03 UTC: tie-break, resolution, live queries, live search sent.
