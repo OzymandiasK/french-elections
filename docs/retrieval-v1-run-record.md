@@ -285,12 +285,23 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
+### P6 — selection, gates and video check
+
+- **Gates** (`gates`, from `pipeline/`): 20:35 to 22:00 UTC. The gates are G1 (exact copy), G2 and G3 (captions, video only), G4 (speaker level S1, S2 or S3 with proof), G5 (the URL answers, or an archive copy), G6 (Wayback copy), G7 (date in the window) and G9 (identity mask). The network gates (G5, G6, the Wayback part of G7) run only after the other gates pass. A statement that fails is replaced by the next one of its clause (protocol 4.5).
+- 2,088 statements (main and live) in `selection.jsonl` (locked `59caab2d8755`): 920 selected (top2 875, oldest 45); not selected 894; failed G4 224 rows; failed G1 50 rows. 1,003 statements checked, 5,684 rows in `gates.jsonl` (locked `4d8b78fe5cc6`).
+- Results by gate: G1 958 pass, 45 fail; G4 820 pass, 183 fail; G7 and G9 1,003 pass; G2 and G3 61 pass; G5 775 pass; G6 539 pass, 236 "no archive copy" (G6 alone does not reject: G5 passed for all 775).
+- **G4 failures are the speaker check at work, not a fault.** By source: lafrancehumaniste.fr 89 (owner decision of 2026-12-17: La France humaniste texts are S3 only from the candidacy date, 2026-11-20), live L1 39, video 39, live L2 11, other 5.
+- **G1 failures: a known limit.** 34 of the 45 failures are a plain copy of the stored text. They fail the word-boundary rule because the text extraction glued two page blocks together (example: "5 ansAucune hausse d'impôts"). 27 of the 45 are on attalpresident.fr. The gate was not changed after the run. Effect: 2 cells lost their only statement (attal|q-deep-07, zemmour|q-deep-11); the other failures were replaced by the next statement.
+- Cells: 337 cells have at least one statement; 320 have a selected statement after the gates. The 17 cells without one: 13 by G4 only, 2 by G1 only, 2 by G4 and G1.
+- **Video check G11** (D37: `gemini-3.8-flash` on Vertex AI, project `french-elections-video`, global endpoint, checks each published clip from t0−15 s to t1+15 s for words and speaker). `video-tasks`: 22 clips (`video_tasks.jsonl`, locked `8053e7a630b6`). `video-ask --limit-usd 20 --yes`: 22:01:52 to 22:07:48 UTC, 22 of 22 answers (HTTP 200), cost count 0.3997 USD. `video-check`: `video_checks.jsonl` (locked `ee8426700d9e`): 13 verified; 9 not verified (8 speaker: the clip shows another speaker, for example Édouard Philippe for a Retailleau quote; 1 misquote). The 9 statements are dropped from the packets. 6 verified clips have the speaker "unknown" (no name on screen); the judge accepts them on the words.
+- `packets`: 318 masked packets in `packets/`, 762 statements in `packet_index.jsonl` (locked `22fe40b966f0`).
+
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
 | Anthropic API (batches) | 55.23 USD (P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932) |
-| Vertex AI (gate G11 test, 3 clips) | about 0.11 USD |
+| Vertex AI (gate G11) | about 0.51 USD (test 3 clips about 0.11; P6 22 clips 0.3997) |
 | Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178 |
 
 ## 4. Change log of this file
@@ -310,3 +321,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 20:22 UTC: live waves 1 and 2, merge, second screening started.
 - 2026-12-18 20:24 UTC: live second screening, gate failed, deviation 17, full second screening started.
 - 2026-12-18 20:35 UTC: live full second screening, tie-break and resolution.
+- 2026-12-18 22:08 UTC: P6 (gates, video check G11, packets).
