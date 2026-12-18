@@ -1346,3 +1346,18 @@ def test_owner_text_file_is_read_as_kind_text(run_dir: Path, tmp_path: Path) -> 
     freeze.finish_documents(run_dir, ["melenchon"])
     text = (run_dir / "text" / f"{row['doc_id']}.txt").read_text()
     assert "Madame, Monsieur," in text and "\n\n\n" not in text
+
+
+def test_ytdlp_null_answer_is_not_cached_and_shows_a_wall(tmp_path: Path) -> None:
+    """yt-dlp prints "null" when it fails. The answer is not cached and a bot check is a wall."""
+    args = ["-J", "--no-playlist", "https://www.youtube.com/watch?v=abcdefghijk"]
+
+    def walled(_: list[str]) -> tuple[str, str]:
+        return "null", "ERROR: Sign in to confirm you're not a bot"
+
+    def failed(_: list[str]) -> tuple[str, str]:
+        return "null", "ERROR: some other fault"
+
+    assert freeze._ytdlp(walled, args, tmp_path) == (None, True)
+    assert freeze._ytdlp(failed, args, tmp_path) == (None, False)
+    assert not (tmp_path / "yt").exists()

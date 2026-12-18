@@ -163,7 +163,9 @@ Transport = Callable[[str, Mapping[str, str]], tuple[int, Mapping[str, str], byt
 
 
 def _httpx_transport(url: str, headers: Mapping[str, str]) -> tuple[int, Mapping[str, str], bytes]:
-    response = httpx.get(url, headers=dict(headers), timeout=30, follow_redirects=False)
+    # HTTP/2 when the host offers it: the AN open data host is very slow over HTTP/1.1.
+    with httpx.Client(http2=True, timeout=30, follow_redirects=False) as client:
+        response = client.get(url, headers=dict(headers))
     return (
         response.status_code,
         {k.lower(): v for k, v in response.headers.items()},
@@ -910,6 +912,8 @@ def _ytdlp(runner: Runner, args: list[str], cache_dir: Path) -> tuple[dict[str, 
     try:
         data = json.loads(out)
     except json.JSONDecodeError:
+        data = None
+    if data is None:  # yt-dlp prints "null" when it fails: never cache it, look for a wall
         return None, bool(WALL_TEXT.search(err))
     if not cached:
         path.parent.mkdir(parents=True, exist_ok=True)
