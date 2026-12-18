@@ -156,8 +156,9 @@
 
 ---
 
-## Area 11: Retrieval protocol v1 for quiz positions (D49)
+## Area 11: Retrieval protocol v1 for quiz positions (D49–D50)
 
 | # | Decision Topic | Agreed Decision |
 |---|---|---|
 | D49 | **One Method for Quiz Positions** | Positions come only from the retrieval protocol v1: frozen sources, fixed patterns, masked double coding by clause, and a script that computes the value. A cell without evidence is `null`. A person cannot correct a value by hand. A correction needs new evidence and a new run of the cell for all 12 candidates. Votes set no position (they stay in the parliamentary check, see `D20`). Social media are outside the frame, and one coding window starts on 2024-07-08 (see `D15`). *(Accepted by the owner on 2026-12-17. Protocol: [`docs/retrieval-protocol-v1.md`](./retrieval-protocol-v1.md). It replaces the rule for compound items of [`docs/v0.2.0-deepen-stances.md`](./v0.2.0-deepen-stances.md) and makes it exact.)* |
+| D50 | **The Complete Reader Is Gemini Hydrogen High** | The complete reading of the documents (channel 2 of the protocol, step P3) always uses `gemini-4-hydrogen-high` through Antigravity (`agy --no-swarm`, one folder for each run). Do not use Sonnet for this task. Reason (2026-12-18): on the 40 documents of the first recall test, against 140 extracts of the Opus check reader, Sonnet 5.5 at medium effort found 37 (0.26) in two reads, and the union with the patterns found 114 (0.81, fail). Hydrogen High alone found 132 (0.94), and the union with Hydrogen found 137 (0.98). The recall test (P3t) still uses a reader of another model. Owner decision of 2026-12-18. |
