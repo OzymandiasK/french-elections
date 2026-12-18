@@ -171,14 +171,14 @@ Before each lock, a dry run of the check (`dry_screen.py`, scratch output only) 
 
 | Code | Meaning | Lines |
 |---|---|---|
-| `OK` | a statement of the candidate on a clause | 1,155 |
-| `R2_off_clause` | not on a clause of the item | 2,996 |
-| `R5_paraphrase` | a paraphrase, not the candidate's words | 706 |
-| `R3_context` | the context changes the meaning | 590 |
-| `R1_not_candidate` | another person speaks | 96 |
-| `R6_not_own_position` | not the candidate's own position | 41 |
-| `R4_speaker_unclear` | the speaker is not clear | 32 |
-| `R7_past_only` | only a past position | 31 |
+| `OK` | an own statement of the candidate on one or more clauses | 1,155 |
+| `R2_off_clause` | no position on a clause of the item (for example, criticism of a government) | 2,996 |
+| `R5_paraphrase` | a paraphrase by a journalist | 706 |
+| `R3_context` | the context is too short to understand the direction | 590 |
+| `R1_not_candidate` | a question or summary by the host, or the words of another person | 96 |
+| `R6_not_own_position` | irony, joke, or a report of the opinion of another person | 41 |
+| `R4_speaker_unclear` | the speaker is unclear | 32 |
+| `R7_past_only` | a past action without a present position (kept as history) | 31 |
 
 ### P4a — screening, wave 2 (running)
 
