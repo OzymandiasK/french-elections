@@ -1361,3 +1361,98 @@ def test_ytdlp_null_answer_is_not_cached_and_shows_a_wall(tmp_path: Path) -> Non
     assert freeze._ytdlp(walled, args, tmp_path) == (None, True)
     assert freeze._ytdlp(failed, args, tmp_path) == (None, False)
     assert not (tmp_path / "yt").exists()
+
+
+def big_video_world() -> Runner:
+    """The video world with 26 more guest videos in the group ``public``."""
+    runner = video_world()
+    for n in range(15, 41):
+        runner.channels["chanB"].append(
+            {"id": vid(n), "title": f"Gabriel ATTAL face à la presse {n}", "duration": 1800}
+        )
+        runner.meta[vid(n)] = {"upload_date": f"2025{(n // 28) + 1:02d}{(n % 28) + 1:02d}",
+                               "title": f"Attal {n}", "description": "d",
+                               "subtitles": {"fr": [{}]}, "automatic_captions": {}}  # fmt: skip
+    return runner
+
+
+def _taken(run_dir: Path, rows: list[dict[str, Any]], decisions: dict[str, str]) -> set[str]:
+    lines = [
+        {"doc_id": r["doc_id"], "decision": decisions[r["doc_id"]], "proof": "t",
+         "banner_used": False, "checker": "test"}
+        for r in rows if r["code"] == "OK" and r["doc_id"] in decisions
+    ]  # fmt: skip
+    locks_path = run_dir / "locks.json"
+    locks = core.load_json(locks_path) if locks_path.exists() else {}
+    locks.pop("guests.jsonl", None)  # a new trial: a new guest file
+    core.write_json(locks_path, locks)
+    core.write_jsonl(run_dir / "guests.jsonl", lines)
+    core.lock(run_dir, "guests.jsonl")
+    (run_dir / "parts" / "V-attal.json").unlink(missing_ok=True)
+    out = freeze.take_videos(FRAME, ATTAL, SEED, run_dir, fake_captions, SLEEPS.append)
+    return {r["video_id"] for r in out if r["taken"]}
+
+
+def test_guest_queue_gives_the_same_taken_set_as_a_full_guest_check(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    """Decide only the videos of the queue, round by round: the taken set does not change."""
+    import random
+
+    rows = freeze.list_videos(
+        FRAME, ATTAL, SEED, run_dir, big_video_world(), tmp_path / "c", SLEEPS.append
+    )
+    ok = [r for r in rows if r["code"] == "OK"]
+    assert len(ok) > 30
+    for trial in range(25):
+        rng = random.Random(trial)
+        truth = {r["doc_id"]: rng.choice(["guest", "guest", "not_guest", "unsure"]) for r in ok}
+        full = _taken(run_dir, rows, truth)
+        decided: dict[str, str] = {}
+        asked = 0
+        for _ in range(20):
+            queue = freeze.guest_queue(FRAME, ["attal"], SEED, run_dir, decided)
+            if not queue:
+                break
+            asked += len(queue)
+            decided.update({d: truth[d] for d in queue})
+        assert not freeze.guest_queue(FRAME, ["attal"], SEED, run_dir, decided)
+        assert _taken(run_dir, rows, decided) == full
+        assert asked < len(ok)
+        out = core.load_json(run_dir / "parts" / "V-attal.json")["documents"]
+        assert {r["doc_id"] for r in out if r["code"] == "V_not_checked"} == (
+            {r["doc_id"] for r in ok} - decided.keys()
+        )
+
+
+def test_take_videos_raises_when_a_needed_decision_is_missing(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    rows = freeze.list_videos(
+        FRAME, ATTAL, SEED, run_dir, big_video_world(), tmp_path / "c", SLEEPS.append
+    )
+    ok = [r for r in rows if r["code"] == "OK"]
+    newest = max(ok, key=lambda r: (r["date"], r["video_id"]))
+    decisions = {r["doc_id"]: "guest" for r in ok if r is not newest}
+    with pytest.raises(ValueError, match="no decision"):
+        _taken(run_dir, rows, decisions)
+
+
+def test_guest_captions_only_downloads_the_queue(run_dir: Path, tmp_path: Path) -> None:
+    rows = freeze.list_videos(
+        FRAME, ATTAL, SEED, run_dir, big_video_world(), tmp_path / "c", SLEEPS.append
+    )
+    freeze.write_guest_candidates(run_dir)
+    queue = freeze.guest_queue(FRAME, ["attal"], SEED, run_dir, {})
+    assert 0 < len(queue) <= 16  # at most 8 in each of the 2 groups
+    calls: list[str] = []
+
+    def captions(url: str) -> list[TranscriptSegment]:
+        calls.append(url)
+        return fake_captions(url)
+
+    counts = freeze.fetch_guest_captions(
+        run_dir, captions=captions, sleep=SLEEPS.append, doc_ids=set(queue)
+    )
+    assert counts["downloaded"] == len(queue) == len(calls)
+    assert len([r for r in rows if r["code"] == "OK"]) > len(queue)

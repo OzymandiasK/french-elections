@@ -47,6 +47,8 @@ AnswersOpt = Annotated[Path | None, typer.Option(help="Answers file; none means 
 OutDir = Annotated[Path, typer.Option(help="Folder for the agent folders (outside the repo).")]
 Requests = Annotated[Path, typer.Option(help="The requests file (JSON lines).")]
 Tasks = Annotated[Path, typer.Option(help="The tasks file of the batch builder.")]
+Only = Annotated[Path | None, typer.Option(help="JSON list of doc ids (from guest-queue).")]
+WORK_GUESTS = "state/guests-work.jsonl"  # the decisions between rounds (not locked)
 
 
 @dataclass
@@ -215,11 +217,14 @@ def guest_candidates(ctx: typer.Context) -> None:
 
 
 @app.command("guest-captions")
-def guest_captions(ctx: typer.Context, candidate: Candidates = None) -> None:
+def guest_captions(ctx: typer.Context, candidate: Candidates = None, only: Only = None) -> None:
     """Download the captions of the guest candidates (before guest-batches)."""
     s = _setup(ctx)
     counts = freeze.fetch_guest_captions(
-        s.run_dir, [c["id"] for c in s.people(candidate)] if candidate else [], _captions()
+        s.run_dir,
+        [c["id"] for c in s.people(candidate)] if candidate else [],
+        _captions(),
+        doc_ids=set(core.load_json(only)) if only else (),
     )
     typer.echo(core.canonical_json(counts))
     if counts["walled"]:
@@ -394,16 +399,33 @@ def run_recall(
     typer.echo(core.canonical_json({"total": report["total"], "pass": report["pass"]}))
 
 
+@app.command("guest-queue")
+def guest_queue(
+    ctx: typer.Context, out: Annotated[Path, typer.Option(help="JSON list of doc ids.")]
+) -> None:
+    """Write the videos that need a guest decision now (reads state/guests-work.jsonl)."""
+    s = _setup(ctx)
+    work = s.run_dir / WORK_GUESTS
+    decisions = {r["doc_id"]: r["decision"] for r in core.read_jsonl(work)} if work.exists() else {}
+    ids = [c["id"] for c in s.people(None)]
+    queue = freeze.guest_queue(core.load_json(s.frame), ids, s.seed, s.run_dir, decisions)
+    core.write_json(out, queue)
+    typer.echo(f"{len(queue)} videos need a guest decision ({len(decisions)} decided)")
+
+
 @app.command("guest-batches")
-def guest_batches(ctx: typer.Context, out_dir: OutDir) -> None:
+def guest_batches(ctx: typer.Context, out_dir: OutDir, only: Only = None) -> None:
     """Write the folders of the guest check. Run guest-captions first."""
     s = _setup(ctx)
-    tasks = _guest_tasks(s)
+    tasks = _guest_tasks(s, only)
     typer.echo(f"{len(batches.build_guest_batches(out_dir, tasks))} batches, {len(tasks)} videos")
 
 
-def _guest_tasks(s: Setup) -> list[dict[str, Any]]:
+def _guest_tasks(s: Setup, only: Path | None = None) -> list[dict[str, Any]]:
     rows = list(core.read_jsonl(s.run_dir / "guest_candidates.jsonl"))
+    if only:
+        keep = set(core.load_json(only))
+        rows = [r for r in rows if r["doc_id"] in keep]
     descriptions = {r["doc_id"]: r["description"] for r in rows}
 
     def captions(doc_id: str) -> str:
@@ -415,14 +437,20 @@ def _guest_tasks(s: Setup) -> list[dict[str, Any]]:
 
 
 @app.command("check-guests")
-def check_guests(ctx: typer.Context, answers: Answers, checker: str = "claude-sonnet-5-5") -> None:
+def check_guests(
+    ctx: typer.Context,
+    answers: Answers,
+    checker: str = "claude-sonnet-5-5",
+    only: Only = None,
+    work: Annotated[bool, typer.Option(help="Write state/guests-work.jsonl, no lock.")] = False,
+) -> None:
     """Check the guest decisions, write guests.jsonl and lock it."""
     s = _setup(ctx)
-    rejects = batches.check_guests(
-        _lines(answers), _guest_tasks(s), checker, s.run_dir / "guests.jsonl"
-    )
-    core.lock(s.run_dir, "guests.jsonl")
-    _rejects(s, "guests", rejects)
+    out = s.run_dir / (WORK_GUESTS if work else "guests.jsonl")
+    rejects = batches.check_guests(_lines(answers), _guest_tasks(s, only), checker, out)
+    if not work:
+        core.lock(s.run_dir, "guests.jsonl")
+    _rejects(s, "guests-work" if work else "guests", rejects)
 
 
 def _speaker_inputs(s: Setup) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:

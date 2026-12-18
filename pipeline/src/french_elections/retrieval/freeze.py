@@ -1120,6 +1120,7 @@ def fetch_guest_captions(
     candidate_ids: Collection[str] = (),
     captions: Callable[[str], list[TranscriptSegment]] = fetch_polite_captions,
     sleep: Callable[[float], None] = time.sleep,
+    doc_ids: Collection[str] = (),
 ) -> dict[str, int]:
     """Download the captions of the guest candidates before the guest check (P2).
 
@@ -1127,6 +1128,7 @@ def fetch_guest_captions(
     ``guest_candidates.jsonl`` and stores the captions of each video with ``fetch_captions``.
     It uses the same pacing as ``take_videos``. A stored file is not downloaded again,
     so ``take_videos`` reuses it. ``candidate_ids`` limits the work to some candidates.
+    ``doc_ids`` limits the work to some videos (the queue of ``guest_queue``).
     A video without captions stays without files: the guest check gets an empty text.
     On an HTTP 429 or a bot check the function waits and stops. Then ``walled`` is 1.
     Return the counts ``downloaded``, ``stored``, ``failed`` and ``walled``.
@@ -1134,6 +1136,8 @@ def fetch_guest_captions(
     counts = {"downloaded": 0, "stored": 0, "failed": 0, "walled": 0}
     for row in core.read_jsonl(run_dir / "guest_candidates.jsonl"):
         if candidate_ids and row["candidate_id"] not in candidate_ids:
+            continue
+        if doc_ids and row["doc_id"] not in doc_ids:
             continue
         if (run_dir / "text" / f"{row['doc_id']}.json").exists():
             counts["stored"] += 1
@@ -1152,6 +1156,83 @@ def fetch_guest_captions(
     return counts
 
 
+def _guest_walk(
+    rows: Sequence[dict[str, Any]],
+    decisions: Mapping[str, str],
+    seed: str,
+    spec: Mapping[str, Any],
+    has_text: Callable[[str], bool],
+) -> list[dict[str, Any]]:
+    """Return the undecided rows of one group that the selection of ``take_videos`` can reach.
+
+    The walk is the walk of ``take_videos``: the newest guests first, then the seeded order,
+    up to the cap. An undecided row counts as a guest with captions. A decided guest counts
+    only if its captions are stored. So the walk can reach more rows, never fewer.
+    """
+    ok = [r for r in rows if decisions.get(r["doc_id"], "guest") == "guest"]
+    by_date = sorted(ok, key=lambda r: (r["date"], r["video_id"]), reverse=True)
+    rest = sorted(by_date[spec["newest"] :], key=lambda r: core.order_key(seed, r["video_id"]))
+    reached: list[dict[str, Any]] = []
+    taken = 0
+    for row in by_date[: spec["newest"]] + rest:
+        if taken >= spec["cap_per_candidate_and_group"]:
+            break
+        undecided = row["doc_id"] not in decisions
+        if undecided:
+            reached.append(row)
+        if undecided or has_text(row["doc_id"]):
+            taken += 1
+    return reached
+
+
+def guest_queue(
+    frame: Mapping[str, Any],
+    candidate_ids: Sequence[str],
+    seed: str,
+    run_dir: Path,
+    decisions: Mapping[str, str],
+) -> list[str]:
+    """Return the videos that need a guest decision before ``take_videos`` can run.
+
+    The selection of stream V takes at most 8 guest videos in each group. Only the videos
+    that the walk of the selection reaches need a decision. Call this function again after
+    each round of guest checks, until it returns an empty list. The taken set is the same
+    as with a decision for every video, because the seeded order is a sort by
+    ``sha256(seed + video_id)``: it does not depend on the other videos.
+    """
+    spec = frame["streams"]["V"]
+
+    def has_text(doc_id: str) -> bool:
+        return (run_dir / "text" / f"{doc_id}.json").exists()
+
+    queue: list[str] = []
+    for candidate_id in candidate_ids:
+        state = core.load_json(run_dir / "state" / f"V-list-{candidate_id}.json")
+        rows = [r for r in state["documents"] if r["code"] == "OK"]
+        for group in sorted({r["group"] for r in rows}):
+            in_group = [r for r in rows if r["group"] == group]
+            queue += [r["doc_id"] for r in _guest_walk(in_group, decisions, seed, spec, has_text)]
+    return sorted(queue)
+
+
+def _cannot_be_reached(
+    row: Mapping[str, Any],
+    by_date: Sequence[Mapping[str, Any]],
+    last: Mapping[str, Any] | None,
+    seed: str,
+    newest: int,
+) -> bool:
+    """Say if an undecided video cannot change the taken set, even as a guest."""
+    if len(by_date) < newest or last is None:
+        return False
+    edge = by_date[newest - 1]
+    if (row["date"], row["video_id"]) > (edge["date"], edge["video_id"]):
+        return False  # it would be one of the newest guests
+    if any(last is r for r in by_date[:newest]):
+        return True
+    return core.order_key(seed, row["video_id"]) > core.order_key(seed, last["video_id"])
+
+
 def take_videos(
     frame: Mapping[str, Any],
     candidate: dict[str, Any],
@@ -1166,6 +1247,8 @@ def take_videos(
     ``core.seeded_order``. A video whose captions fail gives its place to the next video.
     On an HTTP 429 or a bot check the function logs ``A_wall``, waits, and stops that group.
     The part is then not saved. A new call keeps the stored captions and goes on.
+    A video without a guest decision gets ``V_not_checked``, but only if it cannot change
+    the taken set even as a guest (see ``guest_queue``). Else the function raises.
     """
     core.check_lock(run_dir, "guests.jsonl")
     state = core.load_json(run_dir / "state" / f"V-list-{candidate['id']}.json")
@@ -1179,12 +1262,12 @@ def take_videos(
     def build() -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = state["documents"]
         for group in sorted({r["group"] for r in rows}):
-            ok = []
+            ok, undecided = [], []
             for row in (r for r in rows if r["group"] == group and r["code"] == "OK"):
                 decision = decisions.get(row["doc_id"])
                 if decision is None:
-                    raise ValueError(f"guests.jsonl has no decision for {row['doc_id']}")
-                if decision == "guest":
+                    undecided.append(row)
+                elif decision == "guest":
                     ok.append(row)
                 else:
                     row["code"] = "V_not_guest" if decision == "not_guest" else "V_unsure"
@@ -1194,7 +1277,7 @@ def take_videos(
             order = by_date[: spec["newest"]] + sorted(
                 rest, key=lambda r: seeded.index(r["video_id"])
             )
-            taken = 0
+            taken, last = 0, None
             for rank, row in enumerate(order, 1):
                 row["rank"] = rank
                 if taken >= spec["cap_per_candidate_and_group"]:
@@ -1204,6 +1287,8 @@ def take_videos(
                     fetch_captions(row, run_dir, captions)
                     row["taken"] = True
                     taken += 1
+                    if taken == spec["cap_per_candidate_and_group"]:
+                        last = row
                 except CaptionNotFoundError:
                     row["code"] = "V_no_captions"
                 except Exception as error:  # noqa: BLE001 - yt-dlp and httpx raise many types
@@ -1213,6 +1298,12 @@ def take_videos(
                         sleep(BACKOFF_SECONDS)
                         break
                     row["code"] = "A_error"
+            if not ctx.complete:
+                continue  # the part is not saved: a new call decides again
+            for row in undecided:
+                if not _cannot_be_reached(row, by_date, last, seed, spec["newest"]):
+                    raise ValueError(f"guests.jsonl has no decision for {row['doc_id']}")
+                row["code"] = "V_not_checked"
         return rows
 
     return _part(ctx, f"V-{candidate['id']}", build)
