@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from french_elections.retrieval import core
+import pytest
+
+from french_elections.retrieval import core, selection
 from french_elections.retrieval.selection import (
     apply_overrides,
     candidacy_starts,
@@ -272,3 +274,12 @@ def test_g7_override_changes_the_date_for_the_selection():
     changed = apply_overrides(statements, [gate])
     assert changed[2]["date"] == "2026-12-20" and changed[2]["date_basis"] == "t0"
     assert chosen(select(changed, SEED, {})) == [("p3", "top2"), ("p1", "top2")]
+
+
+def test_load_documents_before_live_needs_no_live_file(tmp_path: Path) -> None:
+    core.write_jsonl(tmp_path / "documents.jsonl", [{"doc_id": "d-1", "taken": True}])
+    assert [d["doc_id"] for d in selection.load_documents(tmp_path, before_live=True)] == ["d-1"]
+    with pytest.raises(FileNotFoundError):
+        selection.load_documents(tmp_path)  # the selection needs the live file
+    core.write_jsonl(tmp_path / "documents_live.jsonl", [{"doc_id": "d-2", "taken": True}])
+    assert len(selection.load_documents(tmp_path, before_live=True)) == 2

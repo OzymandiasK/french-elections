@@ -48,9 +48,16 @@ def first_domain(seed: str, codebook_path: Path = core.CODEBOOK_PATH) -> str:
     return core.seeded_order(seed, domains)[0]
 
 
-def load_documents(run_dir: Path) -> list[dict[str, Any]]:
-    """Read documents.jsonl and documents_live.jsonl. Both files must exist."""
-    names = ("documents.jsonl", "documents_live.jsonl")
+def load_documents(run_dir: Path, before_live: bool = False) -> list[dict[str, Any]]:
+    """Read documents.jsonl and documents_live.jsonl. Both files must exist.
+
+    The steps before the live queries (find, read, speaker check, screening) use
+    ``before_live``: then ``documents_live.jsonl`` is read only if it exists. The live
+    stream comes after the first screening (protocol section 3.3).
+    """
+    names = ["documents.jsonl", "documents_live.jsonl"]
+    if before_live and not (run_dir / names[1]).exists():
+        names.pop()
     return [d for name in names for d in core.read_jsonl(run_dir / name)]
 
 

@@ -94,7 +94,7 @@ class Setup:
 
     def docs(self) -> list[dict[str, Any]]:
         """Return the documents of both files that a script took."""
-        return [d for d in selection.load_documents(self.run_dir) if d["taken"]]
+        return [d for d in selection.load_documents(self.run_dir, before_live=True) if d["taken"]]
 
     def people(self, ids: list[str] | None) -> list[dict[str, Any]]:
         """Return the candidates of the frame. ``ids`` keeps some of them."""
@@ -466,7 +466,7 @@ def check_guests(
 
 def _speaker_inputs(s: Setup) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     passages = list(core.read_jsonl(s.run_dir / "passages_union.jsonl"))
-    return passages, {d["doc_id"]: d for d in selection.load_documents(s.run_dir)}
+    return passages, {d["doc_id"]: d for d in selection.load_documents(s.run_dir, before_live=True)}
 
 
 @app.command("speaker-batches")
@@ -528,7 +528,7 @@ def screen_pairs(
         first = core.read_jsonl(s.run_dir / "screening.jsonl")
         chosen = batches.second_screening_pairs(first, passages, s.seed)
     else:
-        docs = {d["doc_id"]: d for d in selection.load_documents(s.run_dir)}
+        docs = {d["doc_id"]: d for d in selection.load_documents(s.run_dir, before_live=True)}
         orders = {}
         for p in passages:
             for item in p["items"]:
