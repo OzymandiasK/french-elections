@@ -213,6 +213,31 @@ Most changes of code: `R3_context`→`OK` 28, `R2_off_clause`→`OK` 30, `OK`→
 
 **Action (deviation 10).** Corrected instruction `ebe4dc9`: 5 rules for the difficult cases (own texts without quotation marks, short lines with a direction, `R3`, positions against a clause, `R5`). The two examples in the rules come from the disagreement sample. `run.json` 10th file, lock time 2026-12-18 14:08:50 UTC (only the hash of `batches.py` and of the screener instruction changed). The round-1 files and their hashes are kept in `data/runs/retrieval-v1/round1/` (`round1/locks.json`). Round 2 screens all 8 domains again, with waves 1 to 3 and a new second screening (driver `$R/P4a/round2.sh`, log `$R/P4r2/round2.log`).
 
+### P4a and P4b — round 2 (corrected instruction): gate failed again
+
+Driver `$R/P4a/round2.sh`, 14:09 to 14:36 UTC, log `$R/P4r2/round2.log`. Sonnet 5.5, medium effort, the corrected instruction of `ebe4dc9`.
+
+| Step | Batch ids (first, then repeats) | Pairs | Cost | Valid lines | File, hash |
+|---|---|---|---|---|---|
+| Wave 1 | `msgbatch_01VjdhtcnE3T7EUzZix1AnLv`, `…01YQ2mRb7Ldyx8zN6tN2bJtx`, `…01Ube9KWJhYrjQjRvmLZT6LK`, `…017hNwM6q7w15uh5eQXQZi9R` | 5,649 | 9.3181 USD | 5,648 (1 without a line after 3 repeats) | `screening_w1.jsonl`, `077fe341bf60ff27` |
+| Wave 2 | `msgbatch_01U7B2KUoZFLftf6XFu4etpg`, `…013DxrfBczhVute9zDqKNfPh` | 239 | 0.5255 USD | 239 | `screening_w2.jsonl`, `24e573827265b41a` |
+| Wave 3 | `msgbatch_01VtVjHJmBaH5FKLongxU1Ym` | 71 | 0.1470 USD | 71 | `screening_w3.jsonl`, `11ac45aaca7e0564` |
+| Merge | — | — | — | 5,958 | `screening.jsonl`, `fb6b124b4629187c` |
+| Second screening | `msgbatch_01KWGR2kdoDYpaiJKRmPt15P`, `…01JHx75tt6ovvWSNKBTLRrrb`, `…011SaMqe27qBKv9VRkMmQvb9` | 1,154 | 2.4434 USD | 1,154 | `screening_2.jsonl`, `bbbc9d33201f6623` |
+
+Codes of round 2: `OK` 1,608 (27.0 %, round 1: 20.2 %), `R2_off_clause` 3,010, `R5_paraphrase` 751, `R3_context` 382, `R1_not_candidate` 128, `R6_not_own_position` 34, `R4_speaker_unclear` 27, `R7_past_only` 18.
+
+**Result:** 81 of 1,154 cases disagree: **7.02 %, fail**. Flagged: total; 5 domains (budget_debt 12.3 %, economy_tax 5.5 %, education 8.8 %, europe_foreign 9.9 %, immigration 11.4 %); 8 candidates (highest melenchon 12.6 %, glucksmann 12.4 %, dupont-aignan 9.7 %). Below 5 %: energy_climate, health, security_justice; philippe, riner, villepin, zemmour.
+
+| Stream | Round 1 | Round 2 |
+|---|---|---|
+| O (official pages) | 91 / 1,154 = 7.9 % | 78 / 932 = 8.4 % |
+| P (floor speeches) | 3 / 76 = 3.9 % | 1 / 72 = 1.4 % |
+| V (videos) | 2 / 54 = 3.7 % | 1 / 38 = 2.6 % |
+| W (press) | 3 / 122 = 2.5 % | 1 / 112 = 0.9 % |
+
+The correction removed most `R3_context` disagreements (`R3`→`OK` 28 → 11). The rest is now symmetric `R2_off_clause` against `OK` (26 and 26): whether a text of a candidate's own page takes a position on a clause. The direction of the change is also balanced (46 cases the second screener accepts, 35 the first). So the remaining disagreement is noise of the relevance judgment on official pages, not a one-sided bias. The protocol has no rule for a second failure: the run stops here for an owner decision (2026-12-18 14:40 UTC).
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -228,3 +253,4 @@ Most changes of code: `R3_context`→`OK` 28, `R2_off_clause`→`OK` 30, `OK`→
 - 2026-12-18 13:38 UTC: speaker check after read 3, dedupe, screening wave 1 sent.
 - 2026-12-18 13:52 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
 - 2026-12-18 14:20 UTC: waves 2 and 3, second screening (gate failed), diagnosis, corrected instruction, round 2 started.
+- 2026-12-18 14:40 UTC: screening round 2 (gate failed again, 7.02 %); stop for an owner decision.
