@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -434,6 +434,17 @@ def _guest_tasks(s: Setup, only: Path | None = None) -> list[dict[str, Any]]:
 
     docs = [{**r, "type": "video"} for r in rows]
     return batches.guest_tasks(docs, _names(s), descriptions, captions)
+
+
+@app.command("close-captions")
+def close_captions(
+    ctx: typer.Context,
+    reason: Annotated[str, typer.Option(help="Why the caption source is closed.")],
+) -> None:
+    """Stop all caption downloads: a video without stored captions gets A_wall (lock)."""
+    s = _setup(ctx)
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    typer.echo(f"captions_closed.json: lock {freeze.close_captions(s.run_dir, now, reason)[:12]}")
 
 
 @app.command("check-guests")

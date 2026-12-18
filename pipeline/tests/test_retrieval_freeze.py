@@ -1456,3 +1456,40 @@ def test_guest_captions_only_downloads_the_queue(run_dir: Path, tmp_path: Path) 
     )
     assert counts["downloaded"] == len(queue) == len(calls)
     assert len([r for r in rows if r["code"] == "OK"]) > len(queue)
+
+
+def test_closed_captions_take_only_stored_videos_and_never_download(
+    run_dir: Path, tmp_path: Path
+) -> None:
+    """After close_captions: no download, A_wall for each video without text, no raise."""
+    rows = freeze.list_videos(
+        FRAME, ATTAL, SEED, run_dir, big_video_world(), tmp_path / "c", SLEEPS.append
+    )
+    ok = [r for r in rows if r["code"] == "OK"]
+    stored = sorted(ok, key=lambda r: core.order_key("s", r["video_id"]))[:5]
+    for row in stored:
+        freeze.fetch_captions(row, run_dir, fake_captions)
+    decisions = {r["doc_id"]: "guest" for r in stored}
+    decisions[stored[0]["doc_id"]] = "not_guest"
+    freeze.close_captions(run_dir, "2026-12-18T10:00:00Z", "test")
+    calls: list[str] = []
+
+    def captions(url: str) -> list[TranscriptSegment]:
+        calls.append(url)
+        raise AssertionError("no download after close_captions")
+
+    lines = [
+        {"doc_id": d, "decision": v, "proof": "t", "banner_used": False, "checker": "test"}
+        for d, v in decisions.items()
+    ]
+    core.write_jsonl(run_dir / "guests.jsonl", lines)
+    core.lock(run_dir, "guests.jsonl")
+    out = freeze.take_videos(FRAME, ATTAL, SEED, run_dir, captions, SLEEPS.append)
+    assert not calls
+    taken = {r["doc_id"] for r in out if r["taken"]}
+    assert taken == {r["doc_id"] for r in stored[1:]}
+    walled = {r["doc_id"] for r in out if r["code"] == "A_wall"}
+    assert walled == {r["doc_id"] for r in ok} - {r["doc_id"] for r in stored}
+    assert not any(r["code"] == "V_not_checked" for r in out)
+    with pytest.raises(ValueError):
+        freeze.close_captions(run_dir, "2026-12-18T11:00:00Z", "another time")

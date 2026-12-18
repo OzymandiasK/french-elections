@@ -1233,6 +1233,20 @@ def _cannot_be_reached(
     return core.order_key(seed, row["video_id"]) > core.order_key(seed, last["video_id"])
 
 
+CLOSED_FILE = "captions_closed.json"
+
+
+def close_captions(run_dir: Path, closed_at_utc: str, reason: str) -> str:
+    """Stop all caption downloads of the run. Write ``captions_closed.json`` and lock it.
+
+    After this step ``take_videos`` downloads nothing. A video without stored captions
+    gets ``A_wall`` and gives its place to the next video. Use it only when the caption
+    source refuses all calls (HTTP 429) and the owner chose not to wait. Return the hash.
+    """
+    core.write_json(run_dir / CLOSED_FILE, {"closed_at_utc": closed_at_utc, "reason": reason})
+    return core.lock(run_dir, CLOSED_FILE)
+
+
 def take_videos(
     frame: Mapping[str, Any],
     candidate: dict[str, Any],
@@ -1249,8 +1263,17 @@ def take_videos(
     The part is then not saved. A new call keeps the stored captions and goes on.
     A video without a guest decision gets ``V_not_checked``, but only if it cannot change
     the taken set even as a guest (see ``guest_queue``). Else the function raises.
+    After ``close_captions``, a video without stored captions gets ``A_wall``, also when it
+    has no guest decision, and the walk goes on.
     """
     core.check_lock(run_dir, "guests.jsonl")
+    closed = (run_dir / CLOSED_FILE).exists()
+    if closed:
+        core.check_lock(run_dir, CLOSED_FILE)
+
+    def stored(row: Mapping[str, Any]) -> bool:
+        return (run_dir / "text" / f"{row['doc_id']}.json").exists()
+
     state = core.load_json(run_dir / "state" / f"V-list-{candidate['id']}.json")
     if not state["complete"]:
         raise ValueError("the video list is not complete: run list_videos again")
@@ -1265,7 +1288,9 @@ def take_videos(
             ok, undecided = [], []
             for row in (r for r in rows if r["group"] == group and r["code"] == "OK"):
                 decision = decisions.get(row["doc_id"])
-                if decision is None:
+                if closed and decision in (None, "guest") and not stored(row):
+                    row["code"] = "A_wall"  # the caption source is closed (close_captions)
+                elif decision is None:
                     undecided.append(row)
                 elif decision == "guest":
                     ok.append(row)
