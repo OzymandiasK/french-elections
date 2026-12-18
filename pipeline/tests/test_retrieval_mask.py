@@ -87,6 +87,11 @@ def test_link_is_masked() -> None:
     assert masked == "Voir [LIEN] et [LIEN]"
 
 
+def test_link_with_a_space_after_the_scheme_is_masked() -> None:
+    masked = mask_text("6. https:// site.fr/pdfs/ projet.pdf [7]", "alpha", IDENTITY)
+    assert masked == "6. [LIEN] projet.pdf [7]"
+
+
 def test_unknown_candidate_is_an_error() -> None:
     with pytest.raises(ValueError):
         mask_text("texte", "zeta", IDENTITY)

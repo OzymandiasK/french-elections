@@ -52,7 +52,8 @@ _FIRST_PARTY: Final = DEFAULT_IDENTITY_TOKENS.index("LFI")
 _FIRST_SLOGAN: Final = DEFAULT_IDENTITY_TOKENS.index("L'Avenir en commun")
 LINK: Final = "[LIEN]"
 
-_URL = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+")
+# A PDF text can put a space after "://" (deviation 15): the space belongs to the link.
+_URL = re.compile(r"(?:https?://\s*|www\.)[^\s<>\"')\]]+")
 _DASHES = str.maketrans(dict.fromkeys("‐‑‒–—−", "-"))
 _SEPARATORS = re.compile(r"[\s\-]+")
 _WORD = re.compile(r"\S+")
