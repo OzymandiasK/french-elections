@@ -1,6 +1,6 @@
 # Plan: retrieval protocol v1 (staffing and packages)
 
-**Status:** stage 2, part A runs since 2026-12-17 (orchestrator Opus, high; second orchestrator `gemini-4-neon-high`). P0 is in progress.
+**Status:** stage 2, part A runs since 2026-12-17 (orchestrator Opus, high; second orchestrator `gemini-4-neon-high`). P5 runs (2026-12-18 15:10 UTC).
 **Part A branch:** `claude/retrieval-part-a-be9d48`. **Part A run folder:** `~/.cache/tandem/french-elections-2026-12-17-2050`.
 **Date:** 2026-12-17. **Branch:** `tandem/retrieval-protocol` (local, from `main` at `3188c49`).
 **Run folder:** `~/.cache/tandem/french-elections-2026-12-17-1609`
@@ -244,9 +244,13 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | P0 | Done. Scripts P0a, P0b1, P0b2, P0e, P0f, G3, PRG and VID merged. |
 | Label "evidence under review" | Done on the branch (`4d78779`). Checked in light, dark, mobile and masked mode. Not deployed. |
 | `D37` (owner rule for video quotes) | Decided 2026-12-18: captions find the passages; gate G11 (Gemini 3.8 Flash on Vertex AI watches each published clip) checks words and speaker. No face or voice recognition: the name must come from a banner or words, or the turn must be the single interviewee of a guest video. Live test: 3 clips, 0.11 USD. |
-| Lock | `run.json` written 2026-12-18 01:11 UTC, again at 01:55, 03:40 and 04:45 UTC (deviations 3, 4 and 5 in `docs/retrieval-v1-deviations.md`). Seed `fe-retrieval-v1-2026-12-19`, T0 2026-12-19 00:00 Paris and first domain `health` (chosen by the seed) did not change. Only script hashes changed. |
-| Fixes during P1 | FIX1 (Sonnet): a `<meta>` tag without a name, a short Sénat ZIP answer, owner text files. Orchestrator fix `27a8515`: HTTP/2 for polite fetches (the AN open data host is very slow over HTTP/1.1); a `null` yt-dlp answer is not cached and is checked for a wall. 854 tests pass. Orchestrator change `beb505f`: guest check in selection order (`guest-queue`); 331 videos need a decision instead of 1,548; a 25-trial test gives the same selection (deviation 5). 857 tests pass. |
-| P1 (freeze) | Streams O, P and W done; stream V lists done. O: 2,333 taken pages, with 4 owner-assisted RN files (174 pages of `melenchon2027.fr` behind a wall). P: 40 speeches each for attal, glucksmann, lepen, retailleau (the 8 others have no mandate). W: 12 of 12 candidates, 20 to 40 taken articles each, no wall (ended 2026-12-18 09:03 UTC). V: lists done for 12 candidates; 3 failed metadata calls left. |
-| P2 (guest check) | Started 2026-12-18 04:45 UTC with `rounds.sh`. Blocked: YouTube refuses all caption downloads (HTTP 429) since 03:21 UTC. We do not get past the limit (no browser impersonation). The driver tries one call every 15 minutes. |
-| P3 to P10 | Not started. `finish-documents` needs the V parts from `take-videos`. |
+| Lock | `run.json` written 12 times; the last at 2026-12-18 15:07 UTC (deviations 3 to 13 in `docs/retrieval-v1-deviations.md`). Seed `fe-retrieval-v1-2026-12-19`, T0 2026-12-19 00:00 Paris and first domain `health` (chosen by the seed) did not change. Only script hashes changed. |
+| Fixes during P1 | FIX1 (Sonnet): a `<meta>` tag without a name, a short Sénat ZIP answer, owner text files. Orchestrator fix `27a8515`: HTTP/2 for polite fetches. Orchestrator change `beb505f`: guest check in selection order (deviation 5). |
+| P1 (freeze) | Done. O 2,333 taken pages (4 owner-assisted RN files), P 160 speeches (4 candidates), W 12 of 12 candidates. V closed at 03:21 UTC after HTTP 429 (deviation 6): only videos with stored captions stay. Run record: `docs/retrieval-v1-run-record.md`. |
+| P2 (guest check) | Done for the stored captions (deviation 6). |
+| P3 (find) | Done. Patterns, Sonnet read, Hydrogen High complete read of 71 folders (D50, Hydrogen High is always the complete reader). Recall test 2 passes (0.97); test 1 is published (0.94, fails on lepen). The Neon challenge shows that the Opus reference is narrow (deviation 7). |
+| P4 (speaker check, dedupe, screening) | Done. Screening gate (at most 5 % disagreement in the second screening) failed twice (7.04 %, 7.02 %). Owner choice: full double screening of stream O by a Hydrogen Medium swarm, Neon Medium tie-break, majority of three (deviation 12). `screening_resolved.jsonl` locked. |
+| Model rule (owner, 2026-12-18) | No Opus through the API. Steps planned for Sonnet run on `gemini-4-hydrogen-medium`, steps planned for Opus on `gemini-4-neon-medium`, through Antigravity; complex steps as a swarm (Neon lead, Hydrogen workers). Exceptions: coder A is `claude-opus-5-5` at medium effort; the live search uses the API web search with Sonnet (deviation 11). |
+| P5 (live search) | 289 weak cells, 867 queries (L3 not run, stream V closed). 578 searches sent as one API batch. Live documents run in the branch `live/` (deviation 13). |
+| P6 to P10 | Not started. |
 | Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools built by the Antigravity swarm (Neon High coordinator, Hydrogen High workers) and merged (`97a056b`). Not run yet: part B needs the part A values. |
