@@ -64,6 +64,7 @@ from french_elections.citations import (
     get_tier_4_orientation_disclosure,
     normalize_doi,
 )
+from french_elections.claims_v1 import cli as claims_v1_cli
 from french_elections.compass_math import compute_item_stance_variance
 from french_elections.config import (
     CORE_DOMAINS,
@@ -195,6 +196,7 @@ app.add_typer(audit_app, name="audit")
 app.add_typer(export_app, name="export")
 app.add_typer(portraits_app, name="portraits")
 app.add_typer(retrieval_cli.app, name="retrieval")
+app.add_typer(claims_v1_cli.app, name="claims")
 
 
 def _console() -> Console:

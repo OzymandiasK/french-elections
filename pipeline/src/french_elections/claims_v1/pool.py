@@ -1,0 +1,325 @@
+"""Select and lock the candidate claims pool for Batch 004 (protocol section 11.1).
+
+This module filters accepted S1 and S2 extracts marked ``fact=yes`` and ``testable=yes``,
+removes exact and near-duplicate quotes, checks Part A verification gates, and selects
+at most one claim per candidate and policy domain (up to 96 total).
+"""
+
+from __future__ import annotations
+
+import difflib
+import json
+import math
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Final
+from urllib.parse import parse_qs, urlparse
+
+from french_elections.ingestion.youtube import TranscriptSegment, extract_youtube_video_id
+from french_elections.retrieval import core, freeze, gates, mask, selection
+
+MAX_CLAIMS_TOTAL: Final[int] = 96
+NEAR_DUPLICATE_THRESHOLD: Final[float] = 0.80
+ELIGIBLE_LEVELS: Final[tuple[str, str]] = ("S1", "S2")
+DEFAULT_EXISTING_CLAIMS_PATH: Final[Path] = core.DATA_DIR / "processed" / "claims.json"
+
+_TIME_RE: Final[re.Pattern[str]] = re.compile(r"^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$")
+
+
+def _default_fetch() -> gates.Fetch:
+    """Return a lazy polite HTTP fetcher compatible with ``gates.Fetch``."""
+    polite: freeze.PoliteFetcher | None = None
+
+    def fetch(url: str) -> tuple[int, bytes]:
+        nonlocal polite
+        if polite is None:
+            polite = freeze.PoliteFetcher()
+        got = polite(url)
+        return got.status, got.body
+
+    return fetch
+
+
+def _load_existing_quotes(existing_path: Path | None) -> list[str]:
+    """Read and normalise existing ``verbatim_quote_fr`` texts for near-duplicate checks."""
+    if existing_path is None:
+        return []
+    if existing_path == DEFAULT_EXISTING_CLAIMS_PATH and not existing_path.exists():
+        return []
+    data = core.load_json(existing_path)
+    if isinstance(data, list):
+        claims = data
+    elif isinstance(data, dict) and isinstance(data.get("claims"), list):
+        claims = data["claims"]
+    else:
+        raise ValueError(f"unsupported claims JSON format in {existing_path}")
+    quotes = []
+    for claim in claims:
+        quote = claim.get("verbatim_quote_fr") if isinstance(claim, Mapping) else None
+        if isinstance(quote, str) and quote.strip():
+            norm = core.normalise(quote)
+            if norm:
+                quotes.append(norm)
+    return quotes
+
+
+def _is_near_duplicate(norm_extract: str, existing_quotes: Iterable[str]) -> bool:
+    """Return True if ``norm_extract`` matches any existing quote at >= 0.80 ratio."""
+    for quote in existing_quotes:
+        if difflib.SequenceMatcher(None, norm_extract, quote).ratio() >= NEAR_DUPLICATE_THRESHOLD:
+            return True
+    return False
+
+
+def _parse_url_time_seconds(url: str) -> int | None:
+    """Parse ``t`` or ``start`` timestamp parameter in seconds from a video URL."""
+    query = parse_qs(urlparse(url).query)
+    raw = (query.get("t") or query.get("start") or [None])[0]
+    if not raw:
+        return None
+    match = _TIME_RE.match(raw.strip().lower())
+    if not match or not any(match.groups()):
+        return None
+    hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def _video_metadata(
+    doc: Mapping[str, Any],
+    extract: str,
+    url: str,
+    text_dir: Path,
+) -> tuple[str | None, int | None]:
+    """Return ``(video_id, video_time_seconds)`` for a video document, else ``(None, None)``."""
+    video_id = doc.get("video_id")
+    is_video = bool(video_id) or doc.get("stream") == "V" or doc.get("type") == "video"
+    if not is_video:
+        return None, None
+    if not video_id:
+        try:
+            video_id = extract_youtube_video_id(url)
+        except ValueError:
+            video_id = None
+
+    captions_path = text_dir / f"{doc['doc_id']}.json"
+    if captions_path.exists():
+        raw = json.loads(captions_path.read_text(encoding="utf-8"))
+        segments = [TranscriptSegment(float(a), float(b), str(t)) for a, b, t in raw]
+        window = gates.caption_window(extract, segments)
+        if window is not None:
+            return video_id, max(0, int(math.floor(window[0])))
+
+    return video_id, _parse_url_time_seconds(url)
+
+
+def _check_pool_locks(run_dir: Path) -> None:
+    """Verify locks on all required Part A files and ``claim_marks.jsonl``."""
+    required = (
+        "run.json",
+        "claim_marks.jsonl",
+        "screening.jsonl",
+        "passages.jsonl",
+        "speakers.jsonl",
+        "documents.jsonl",
+    )
+    for name in required:
+        core.check_lock(run_dir, name)
+    if (run_dir / "gates.jsonl").exists():
+        core.check_lock(run_dir, "gates.jsonl")
+    if (run_dir / "documents_live.jsonl").exists():
+        core.check_lock(run_dir, "documents_live.jsonl")
+
+
+def _load_marked_candidates(
+    run_dir: Path, seed: str, domain_of: Mapping[str, str]
+) -> list[dict[str, Any]]:
+    """Join locked run files and keep S1/S2 extracts marked ``fact=yes`` and ``testable=yes``."""
+    raw_docs = (
+        selection.load_documents(run_dir)
+        if (run_dir / "documents_live.jsonl").exists()
+        else list(core.read_jsonl(run_dir / "documents.jsonl"))
+    )
+    docs = {d["doc_id"]: d for d in raw_docs}
+    passages = {p["passage_id"]: p for p in core.read_jsonl(run_dir / "passages.jsonl")}
+    by_passage_mask = {mask.mask_key(seed, pid): p for pid, p in passages.items()}
+    speakers = {s["passage_id"]: s for s in core.read_jsonl(run_dir / "speakers.jsonl")}
+    marks = {r["mask_key"]: r for r in core.read_jsonl(run_dir / "claim_marks.jsonl")}
+
+    candidates: list[dict[str, Any]] = []
+    for row in core.read_jsonl(run_dir / "screening.jsonl"):
+        if row.get("code") != "OK":
+            continue
+        passage = by_passage_mask.get(row["mask_key"])
+        if passage is None:
+            raise ValueError(f"unknown passage mask_key in screening.jsonl: {row['mask_key']}")
+        pid = passage["passage_id"]
+        speaker = speakers.get(pid, {})
+        if speaker.get("code", "OK") != "OK" or speaker.get("level") not in ELIGIBLE_LEVELS:
+            continue
+        statement_id = f"{pid}|{row['item_id']}"
+        mark = marks.get(mask.mask_key(seed, statement_id))
+        if not mark or mark.get("fact") != "yes" or mark.get("testable") != "yes":
+            continue
+        doc = docs[passage["doc_id"]]
+        candidates.append(
+            {
+                "statement_id": statement_id,
+                "passage_id": pid,
+                "item_id": row["item_id"],
+                "candidate_id": passage["candidate_id"],
+                "domain": domain_of[row["item_id"]],
+                "doc_id": doc["doc_id"],
+                "url": doc["url"],
+                "date": doc.get("date"),
+                "date_basis": doc.get("date_basis"),
+                "level": speaker["level"],
+                "proof": speaker.get("proof"),
+                "extract": row["extract"],
+                "stream": doc["stream"],
+                "video_id": doc.get("video_id"),
+                "doc": doc,
+            }
+        )
+    return candidates
+
+
+def build_pool(
+    run_dir: Path,
+    *,
+    existing_path: Path | None = DEFAULT_EXISTING_CLAIMS_PATH,
+    codebook_path: Path = core.CODEBOOK_PATH,
+    identity_path: Path = mask.IDENTITY_PATH,
+    fetch: gates.Fetch | None = None,
+    today: str | None = None,
+) -> list[dict[str, Any]]:
+    """Select up to 96 verified claims, write ``claims_pool.jsonl``, and lock it.
+
+    Selection steps:
+    1. Keep S1/S2 extracts marked ``fact == "yes"`` and ``testable == "yes"``.
+    2. Remove exact normalised duplicates (keep first in seeded passage order).
+    3. Remove near-duplicates (``SequenceMatcher >= 0.80``) against existing claims.
+    4. Group by ``(candidate_id, domain)`` and order groups by ``order_key(seed, key)``.
+    5. In each group, order by ``order_key(seed, passage_id)`` (tie-break ``item_id``) and
+       take the first extract that passes all verification gates.
+    6. Keep at most 1 claim per group and 96 total, sorted by ``claim_key``.
+    """
+    _check_pool_locks(run_dir)
+    run = core.load_json(run_dir / "run.json")
+    seed = str(run["seed"])
+    t0 = datetime.fromisoformat(run["t0"])
+    domain_of = {i["id"]: i["domain"] for i in core.load_json(codebook_path)["items"]}
+
+    candidates = _load_marked_candidates(run_dir, seed, domain_of)
+    candidates.sort(key=lambda r: (core.order_key(seed, r["passage_id"]), r["item_id"]))
+
+    seen_texts: set[str] = set()
+    unique: list[dict[str, Any]] = []
+    for row in candidates:
+        norm = core.normalise(row["extract"])
+        if norm and norm not in seen_texts:
+            seen_texts.add(norm)
+            unique.append(row)
+
+    existing_quotes = _load_existing_quotes(existing_path)
+    filtered = [
+        row
+        for row in unique
+        if not _is_near_duplicate(core.normalise(row["extract"]), existing_quotes)
+    ]
+
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in filtered:
+        groups[(row["candidate_id"], row["domain"])].append(row)
+
+    gates_path = run_dir / "gates.jsonl"
+    existing_gate_rows = list(core.read_jsonl(gates_path)) if gates_path.exists() else []
+    checked_in_file = {r["statement_id"] for r in existing_gate_rows}
+    failed_in_file = selection.failed_gates(existing_gate_rows)
+    g2_urls = {
+        r["statement_id"]: r["detail"]
+        for r in existing_gate_rows
+        if r["gate"] == "G2" and r["pass"]
+    }
+
+    identity: mask.Identity | None = None
+    active_fetch = fetch or _default_fetch()
+    effective_today = today or t0.astimezone(core.PARIS).date().isoformat()
+    text_dir = run_dir / "text"
+
+    def evaluate(statement: dict[str, Any]) -> tuple[bool, dict[str, Any], str | None]:
+        nonlocal identity
+        sid = statement["statement_id"]
+        if sid in checked_in_file:
+            if sid in failed_in_file:
+                return False, statement, None
+            updated = selection.apply_overrides([statement], existing_gate_rows)[0]
+            return True, updated, g2_urls.get(sid)
+        if identity is None:
+            identity = core.load_json(identity_path)
+        new_rows = gates.check_statement(
+            statement,
+            text_dir=text_dir,
+            t0=t0,
+            mask=lambda text, cand: mask.mask_text(text, cand, identity),
+            leaks=lambda text: mask.masked_leaks(text, identity),
+            fetch=active_fetch,
+            today=effective_today,
+        )
+        if selection.failed_gates(new_rows):
+            return False, statement, None
+        updated = selection.apply_overrides([statement], new_rows)[0]
+        g2_detail = next((r["detail"] for r in new_rows if r["gate"] == "G2" and r["pass"]), None)
+        return True, updated, g2_detail
+
+    ordered_groups = sorted(
+        groups.items(),
+        key=lambda kv: core.order_key(seed, f"{kv[0][0]}|{kv[0][1]}"),
+    )
+
+    pool_rows: list[dict[str, Any]] = []
+    for (_, _), group in ordered_groups:
+        if len(pool_rows) >= MAX_CLAIMS_TOTAL:
+            break
+        group.sort(key=lambda r: (core.order_key(seed, r["passage_id"]), r["item_id"]))
+        for row in group:
+            passed, resolved, g2_url = evaluate(row)
+            if not passed:
+                continue
+            final_url = g2_url or resolved["url"]
+            video_id, video_time_seconds = _video_metadata(
+                resolved["doc"], resolved["extract"], final_url, text_dir
+            )
+            pool_rows.append(
+                {
+                    "claim_key": f"c-{core.order_key(seed, resolved['statement_id'])[:12]}",
+                    "candidate_id": resolved["candidate_id"],
+                    "domain": resolved["domain"],
+                    "item_id": resolved["item_id"],
+                    "passage_id": resolved["passage_id"],
+                    "doc_id": resolved["doc_id"],
+                    "url": final_url,
+                    "date": resolved["date"],
+                    "level": resolved["level"],
+                    "extract": resolved["extract"],
+                    "stream": resolved["stream"],
+                    "video_id": video_id,
+                    "video_time_seconds": video_time_seconds,
+                }
+            )
+            break
+
+    pool_rows.sort(key=lambda r: r["claim_key"])
+    core.write_jsonl(run_dir / "claims_pool.jsonl", pool_rows)
+    core.lock(run_dir, "claims_pool.jsonl")
+    return pool_rows
+
+
+__all__ = [
+    "DEFAULT_EXISTING_CLAIMS_PATH",
+    "MAX_CLAIMS_TOTAL",
+    "NEAR_DUPLICATE_THRESHOLD",
+    "build_pool",
+]
