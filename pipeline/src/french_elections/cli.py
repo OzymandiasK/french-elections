@@ -147,9 +147,7 @@ _DEFAULT_SEAL_LABELS = "A,B,C,D,E,F,G,H,I,J,K,L"
 _NON_EDITORIAL_TYPOGRAPHY_CONTAINERS = frozenset({"youtube_verification_audit"})
 _NON_EDITORIAL_TYPOGRAPHY_KEYS = frozenset({"matched_text_fr"})
 _VALID_CHAMBERS = frozenset({"assemblee_nationale", "senat", "european_parliament"})
-_VALID_CONSISTENCY_STATUSES = frozenset(
-    {"aligned", "contradicted", "nuanced", "no_vote_record"}
-)
+_VALID_CONSISTENCY_STATUSES = frozenset({"aligned", "contradicted", "nuanced", "no_vote_record"})
 _VALID_VOTE_POSITIONS = frozenset({"for", "against", "abstain", "absent", "non_voting"})
 
 app = typer.Typer(
@@ -314,8 +312,10 @@ def _coerce_raw_citation(raw: Mapping[str, Any], *, now: datetime) -> Citation:
     authors = [str(a).strip() for a in authors_raw if isinstance(a, str) and a.strip()]
 
     stance_raw = raw.get("stance", "contextual")
-    stance = stance_raw if stance_raw in ("supporting", "contradicting", "contextual") else (
-        "contextual"
+    stance = (
+        stance_raw
+        if stance_raw in ("supporting", "contradicting", "contextual")
+        else ("contextual")
     )
 
     payload: dict[str, Any] = {
@@ -408,9 +408,7 @@ def _coerce_quiz_item(raw: Mapping[str, Any]) -> QuizItem:
         linked_briefs.append(clean_brief)
 
     payload: dict[str, Any] = {
-        key: value
-        for key, value in raw.items()
-        if key not in seed_only_keys
+        key: value for key, value in raw.items() if key not in seed_only_keys
     }
     payload["linked_topic_brief_ids"] = linked_briefs
     return QuizItem.model_validate(payload)
@@ -550,13 +548,9 @@ def _audit_quiz_items(quiz_items: Sequence[QuizItem]) -> dict[str, Any]:
     if duplicates:
         errors.append(f"Duplicate quiz item IDs: {sorted(set(duplicates))}")
     if len(core_items) != CORE_QUIZ_COUNT:
-        errors.append(
-            f"Expected exactly {CORE_QUIZ_COUNT} core_15 items, found {len(core_items)}"
-        )
+        errors.append(f"Expected exactly {CORE_QUIZ_COUNT} core_15 items, found {len(core_items)}")
     if core_items and abs(pos_pol - neg_pol) > 1:
-        errors.append(
-            f"Core-15 polarity imbalanced: +1={pos_pol}, -1={neg_pol} (diff > 1)"
-        )
+        errors.append(f"Core-15 polarity imbalanced: +1={pos_pol}, -1={neg_pol} (diff > 1)")
     if core_items and (x_pos == 0 or x_neg == 0):
         errors.append(f"Core-15 X-axis loadings lack both signs (+={x_pos}, -={x_neg})")
     if core_items and (y_pos == 0 or y_neg == 0):
@@ -608,10 +602,7 @@ def polls_aggregate(
         Path | None,
         typer.Option(
             "--output-dir",
-            help=(
-                "Optional directory to write processed polls.json and "
-                "candidates_polling.json."
-            ),
+            help=("Optional directory to write processed polls.json and candidates_polling.json."),
         ),
     ] = None,
     withdrawn: Annotated[
@@ -1497,12 +1488,8 @@ def _load_framing_pairs(path: Path) -> list[tuple[str, float | None, float | Non
     for idx, item in enumerate(items):
         if isinstance(item, list) and len(item) == 3:
             item_id = str(item[0])
-            s_left = _coerce_optional_framing_score(
-                item[1], label=f"Framing item {item_id!r}[1]"
-            )
-            s_right = _coerce_optional_framing_score(
-                item[2], label=f"Framing item {item_id!r}[2]"
-            )
+            s_left = _coerce_optional_framing_score(item[1], label=f"Framing item {item_id!r}[1]")
+            s_right = _coerce_optional_framing_score(item[2], label=f"Framing item {item_id!r}[2]")
             triples.append((item_id, s_left, s_right))
         elif isinstance(item, Mapping):
             item_id = str(item.get("id") or item.get("item_id") or f"pair-{idx}")
@@ -1516,8 +1503,7 @@ def _load_framing_pairs(path: Path) -> list[tuple[str, float | None, float | Non
             )
             if left_key is None or right_key is None:
                 _fail(
-                    f"Framing item {item_id!r} in {path} must contain "
-                    "'score_left'/'score_right'."
+                    f"Framing item {item_id!r} in {path} must contain 'score_left'/'score_right'."
                 )
             s_left = _coerce_optional_framing_score(
                 item[left_key], label=f"Framing item {item_id!r}.{left_key}"
@@ -1535,9 +1521,7 @@ def _load_documented_domains(path: Path) -> dict[str, list[str]]:
     """Parse a JSON mapping of partial-program `candidate_id -> list[PolicyDomain]`."""
     payload = _load_json_file(path, label="Documented domains JSON")
     if not isinstance(payload, Mapping):
-        _fail(
-            f"Expected a JSON object mapping candidate_id -> list[domain] in {path}."
-        )
+        _fail(f"Expected a JSON object mapping candidate_id -> list[domain] in {path}.")
     mapping_raw: Mapping[str, Any] = payload
     for wrapper_key in ("candidate_documented_domains", "documented_domains"):
         if wrapper_key in payload and isinstance(payload[wrapper_key], Mapping):
@@ -1557,9 +1541,7 @@ def _load_documented_domains(path: Path) -> dict[str, list[str]]:
         domains: list[str] = []
         for raw_dom in raw_domains:
             if not isinstance(raw_dom, str):
-                _fail(
-                    f"Invalid domain value {raw_dom!r} for {cid!r} in {path}; expected string."
-                )
+                _fail(f"Invalid domain value {raw_dom!r} for {cid!r} in {path}; expected string.")
             try:
                 domains.append(PolicyDomain(raw_dom).value)
             except ValueError:
@@ -1579,8 +1561,7 @@ def audit_run(
         typer.Option(
             "--benchmark",
             help=(
-                "Path to calibration benchmark JSON "
-                "(e.g. data/calibration/benchmark_claims.json)."
+                "Path to calibration benchmark JSON (e.g. data/calibration/benchmark_claims.json)."
             ),
         ),
     ] = None,
@@ -1785,19 +1766,10 @@ def audit_run(
 
     if has_claims:
         sym = report.coverage_symmetry
-        blocking_gaps = [
-            gap for gap in sym.gaps if not gap.startswith("partial_program:")
-        ]
-        partial_notes = [
-            gap for gap in sym.gaps if gap.startswith("partial_program:")
-        ]
-        sym_ok = (
-            sym.symmetry_index >= DEFAULT_MIN_SYMMETRY_INDEX
-            and len(blocking_gaps) == 0
-        )
-        partial_suffix = (
-            f" | partial_program={len(partial_notes)}" if partial_notes else ""
-        )
+        blocking_gaps = [gap for gap in sym.gaps if not gap.startswith("partial_program:")]
+        partial_notes = [gap for gap in sym.gaps if gap.startswith("partial_program:")]
+        sym_ok = sym.symmetry_index >= DEFAULT_MIN_SYMMETRY_INDEX and len(blocking_gaps) == 0
+        partial_suffix = f" | partial_program={len(partial_notes)}" if partial_notes else ""
         table.add_row(
             "Coverage Symmetry",
             _badge(sym_ok),
@@ -2367,9 +2339,7 @@ def validate_all(
     if json_errors:
         checks.append(("JSON Syntax", "FAIL", "; ".join(json_errors)))
     else:
-        checks.append(
-            ("JSON Syntax", "PASS", f"{len(json_files)} JSON file(s) parsed cleanly")
-        )
+        checks.append(("JSON Syntax", "PASS", f"{len(json_files)} JSON file(s) parsed cleanly"))
 
     # 2. Polls seed & Loi 1977 validation
     polls_path = raw_dir / "polls_2027_seed.json"
@@ -2378,9 +2348,7 @@ def validate_all(
     if polls_path.is_file() and polls_path in parsed_files:
         try:
             polls_loaded = load_polls_seed(polls_path, require_certified=True)
-            loi_issues = [
-                msg for poll in polls_loaded for msg in check_loi_1977_metadata(poll)
-            ]
+            loi_issues = [msg for poll in polls_loaded for msg in check_loi_1977_metadata(poll)]
             uncert = [
                 poll.pollster
                 for poll in polls_loaded
@@ -2479,9 +2447,7 @@ def validate_all(
     if slug_errors:
         checks.append(("SlugStr & Cross-File Alignment", "FAIL", "; ".join(slug_errors)))
     else:
-        total_unique_slugs = len(
-            poll_candidate_ids | candidates_seed_ids | parl_ids | portrait_ids
-        )
+        total_unique_slugs = len(poll_candidate_ids | candidates_seed_ids | parl_ids | portrait_ids)
         summary = (
             f"{total_unique_slugs} valid slugs aligned "
             f"(polls={len(poll_candidate_ids)}, roster={len(candidates_seed_ids)}, "
@@ -2551,9 +2517,7 @@ def validate_all(
                     or not isinstance(exp_max, (int, float))
                     or not (0.0 <= float(exp_min) <= float(exp_max) <= 100.0)
                 ):
-                    bench_errors.append(
-                        f"{bid}: invalid support bounds [{exp_min!r}, {exp_max!r}]"
-                    )
+                    bench_errors.append(f"{bid}: invalid support bounds [{exp_min!r}, {exp_max!r}]")
 
             for cit in item.get("citations", []):
                 cit_count += 1
@@ -2614,9 +2578,7 @@ def validate_all(
                 tb_cit_count += 1
                 res = _verify_citation_dry_run(tb.id, cit_raw)
                 if not res["verified"]:
-                    brief_errors.append(
-                        f"{tb.id}/{res['citation_id']}: {'; '.join(res['errors'])}"
-                    )
+                    brief_errors.append(f"{tb.id}/{res['citation_id']}: {'; '.join(res['errors'])}")
             for school in item.get("schools_of_thought", []):
                 for ref_cid in school.get("citation_ids", []):
                     if ref_cid not in cit_ids:
@@ -2690,9 +2652,7 @@ def validate_all(
                     )
                 )
             else:
-                checks.append(
-                    ("Core-15 Quiz & Polarity", "FAIL", "; ".join(q_audit["errors"]))
-                )
+                checks.append(("Core-15 Quiz & Polarity", "FAIL", "; ".join(q_audit["errors"])))
         except ValidationError as exc:
             checks.append(("Core-15 Quiz & Polarity", "FAIL", f"Schema error: {exc.error_count()}"))
     else:
@@ -2950,20 +2910,14 @@ def validate_all(
     proc_claims_path = processed_dir / "claims.json"
     proc_polling_path = processed_dir / "candidates_polling.json"
     proc_parl_path = processed_dir / "parliamentary_consistency.json"
-    if (
-        proc_claims_path.is_file()
-        or proc_polling_path.is_file()
-        or proc_parl_path.is_file()
-    ):
+    if proc_claims_path.is_file() or proc_polling_path.is_file() or proc_parl_path.is_file():
         proc_errors: list[str] = []
         proc_parts: list[str] = []
 
         if proc_polling_path.is_file():
             try:
                 poll_proc = json.loads(proc_polling_path.read_text(encoding="utf-8"))
-                cands_proc = (
-                    poll_proc.get("candidates") if isinstance(poll_proc, Mapping) else None
-                )
+                cands_proc = poll_proc.get("candidates") if isinstance(poll_proc, Mapping) else None
                 if not isinstance(cands_proc, list) or not cands_proc:
                     proc_errors.append(
                         "processed/candidates_polling.json: missing non-empty 'candidates' list"
@@ -2994,9 +2948,7 @@ def validate_all(
                                     "FR typography issue in scenario_notes.fr"
                                 )
                         except (ValueError, ValidationError) as exc:
-                            proc_errors.append(
-                                f"processed/candidates_polling.json ({cid}): {exc}"
-                            )
+                            proc_errors.append(f"processed/candidates_polling.json ({cid}): {exc}")
                     proc_parts.append(f"polling={active_proc} active/{len(cands_proc)} total")
             except (OSError, json.JSONDecodeError) as exc:
                 proc_errors.append(f"processed/candidates_polling.json: {exc}")

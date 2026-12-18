@@ -77,6 +77,34 @@ def to_date(value: str | None) -> date | None:
     return moment.date()
 
 
+_FRENCH_MONTHS = (
+    ("janvier février mars avril mai juin") + (" juillet août septembre octobre novembre décembre")
+).split()  # noqa: SIM905
+_FRENCH_DATE = re.compile(r"(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})", re.IGNORECASE)
+
+
+def read_text(text: str) -> Page:
+    """Read a plain text file that the owner copied from a page.
+
+    The title is the first line. The date is the first line that holds only a French date,
+    such as "07 septembre 2026". A run of blank lines becomes one blank line.
+    """
+    lines = [line.strip() for line in text.splitlines()]
+    title = next((line for line in lines if line), "")
+    published = None
+    for line in lines[:60]:
+        match = _FRENCH_DATE.fullmatch(line)
+        if match and match.group(2).lower() in _FRENCH_MONTHS:
+            try:
+                month = _FRENCH_MONTHS.index(match.group(2).lower()) + 1
+                published = date(int(match.group(3)), month, int(match.group(1)))
+            except ValueError:
+                continue
+            break
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return Page(title=title, published=published, text=body, links=(), closed=False)
+
+
 class _Scan(HTMLParser):
     """Collect the title, the date sources and the links of one HTML page."""
 
@@ -93,7 +121,7 @@ class _Scan(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
         if tag == "meta":
-            key = (values.get("property") or values.get("name")).lower()
+            key = (values.get("property") or values.get("name") or "").lower()
             if key and "content" in values:
                 self.metas.setdefault(key, values["content"])
         elif tag == "time" and values.get("datetime"):

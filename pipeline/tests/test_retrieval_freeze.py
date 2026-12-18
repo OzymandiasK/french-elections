@@ -1260,3 +1260,89 @@ def test_owner_file_off_host_is_refused(run_dir: Path, tmp_path: Path) -> None:
     folder = owner_folder(tmp_path, [entry])
     with pytest.raises(ValueError, match="official host"):
         freeze.import_owner_files(MELENCHON, SEED, run_dir, Web(), folder)
+
+
+def test_meta_tag_without_name_is_skipped() -> None:
+    html = (
+        '<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">'
+        '<meta property="article:published_time" content="2026-10-10"><title>T</title>'
+        "</head><body><p>Texte</p></body></html>"
+    )
+    got = clean.read_html(html, "https://m.example/")
+    assert got.title == "T" and got.published == date(2026, 10, 10)
+
+
+def _senat_zip() -> tuple[bytes, tuple[str, int, int, int]]:
+    xml = (FIX / "senat_sitting.xml").read_bytes()
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("index.bin", bytes(range(256)) * 20, zipfile.ZIP_STORED)
+        z.writestr("cri/d20240718.xml", xml)
+    whole = archive.getvalue()
+    web = Web({freeze.SENAT_ZIP: whole})
+    entry = freeze._zip_index(web, freeze.SENAT_ZIP)[1]
+    return whole, entry
+
+
+def _answer(status: int, body: bytes, code: str = "OK") -> Any:
+    return lambda url, byte_range=None: freeze.Fetched(url, status, body, code)
+
+
+def test_zip_member_reads_a_ranged_answer_and_a_whole_file() -> None:
+    whole, entry = _senat_zip()
+    xml = (FIX / "senat_sitting.xml").read_bytes()
+    assert freeze._zip_member(Web({freeze.SENAT_ZIP: whole}), freeze.SENAT_ZIP, entry) == xml
+    full = _answer(200, whole)  # the server ignored the range
+    assert freeze._zip_member(full, freeze.SENAT_ZIP, entry) == xml
+
+
+def test_zip_member_gives_none_for_a_bad_answer() -> None:
+    whole, entry = _senat_zip()
+    for fetch in (
+        _answer(206, b"PK\x03\x04short"),
+        _answer(206, b""),
+        _answer(206, b"x" * 400),
+        _answer(206, whole[: entry[3] + 40]),
+        _answer(0, b"", "A_robots"),
+    ):
+        assert freeze._zip_member(fetch, freeze.SENAT_ZIP, entry) is None
+
+
+def test_senat_speeches_count_a_member_that_fails() -> None:
+    class Broken(Web):
+        def __call__(self, url: str, byte_range: str | None = None) -> freeze.Fetched:
+            got = super().__call__(url, byte_range)
+            if url == freeze.SENAT_ZIP and byte_range and not byte_range.startswith("bytes=-"):
+                return freeze.Fetched(url, 206, got.body[:10], "OK")
+            return got
+
+    broken = Broken(speech_world().pages)
+    ctx = freeze._Ctx(
+        Path("."), "r", freeze.datetime(2026, 12, 18, tzinfo=core.PARIS), SEED, broken,
+        {"id": "lepen"}, "P",
+    )  # fmt: skip
+    found = freeze._speeches_senat(ctx, "04033B", date(2024, 7, 1), date(2024, 12, 31))
+    assert found == []
+    assert ctx.queries[0]["query"].endswith(":skipped=2")
+
+
+def test_owner_text_file_is_read_as_kind_text(run_dir: Path, tmp_path: Path) -> None:
+    folder = tmp_path / "owner"
+    folder.mkdir()
+    raw = (FIX / "owner_letter.txt").read_bytes()
+    (folder / "lettre.txt").write_bytes(raw)
+    url = "https://m.example/lettres/buralistes"
+    core.write_json(
+        folder / "sources.json",
+        [{"file": "lettre.txt", "url": url, "date_seen": "2026-12-18"}],
+    )
+    (row,) = freeze.import_owner_files(MELENCHON, SEED, run_dir, Web(), folder)
+    assert row["type"] == "page" and row["code"] == "OK" and row["taken"]
+    assert row["owner_assisted"] and row["date_seen"] == "2026-12-18"
+    assert row["date"] == "2026-09-07" and row["date_basis"] == "published"
+    assert row["title"] == "Lettre ouverte aux buralistes."
+    assert row["file_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert (run_dir / "files" / f"{row['doc_id']}.txt").read_bytes() == raw
+    freeze.finish_documents(run_dir, ["melenchon"])
+    text = (run_dir / "text" / f"{row['doc_id']}.txt").read_text()
+    assert "Madame, Monsieur," in text and "\n\n\n" not in text
