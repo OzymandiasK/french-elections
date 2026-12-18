@@ -279,7 +279,9 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - `merge-screening`: `live/screening.jsonl`, 2,097 lines, locked `614d6eb3c361`.
 - **Second screening** (protocol 4.4, point 5: 10 % of accepted and 10 % of rejected lines, and all rejected lines of cells without an accepted line): 876 pairs, 8 folders, 706 tasks (`$R/PL/scr/s2`). Swarm, Neon Medium lead and Hydrogen Medium workers, brief `$R/PL/scr/BRIEF_s2.md`. About 20:19 to 20:23 UTC (first written as "started 20:21"), conversation `bd64f056-6083-487f-b191-cddd46ccb736`, 216 s, 72,619 lead tokens. 876 of 876 lines valid; `live/screening_2.jsonl` locked. The first and the second screener are the same model, as in the frozen corpus (two independent Sonnet runs there).
 - **Gate** (`screening-disagreement`): total 18 of 876 (2.05 %); flagged: domain europe_foreign 9.21 % (7 of 76), zemmour 7.48 % (8 of 107), lisnard 5.66 % (3 of 53). Gate failed: deviation 17.
-- **Full second screening** (deviation 17): 1,221 pairs, 9 folders, 939 tasks (`$R/PL/scr/full`), same swarm set-up, brief `$R/PL/scr/BRIEF_full.md`. Started 20:23 UTC.
+- **Full second screening** (deviation 17): 1,221 pairs, 9 folders, 939 tasks (`$R/PL/scr/full`), same swarm set-up, brief `$R/PL/scr/BRIEF_full.md`. 20:23 to 20:30 UTC, conversation `5795ba6c-9762-4d72-b338-fa53964da6d7`, 417 s, 82,799 lead tokens. 1,221 of 1,221 lines valid; `live/screening_2_full.jsonl` locked. All 2,097 live pairs now have two lines; they disagree (`OK` against not) on 124 (5.91 %; stream O of the frozen corpus: 16.5 %).
+- **Tie-break:** 124 pairs, 8 folders, 103 tasks (`$R/PL/scr/tie`), swarm with lead and workers `gemini-4-neon-medium`, brief `$R/PL/scr/TIE_BRIEF.md` (the brief of the main tie-break, same folder names). 20:31 to 20:35 UTC, conversation `956f3146-4bcc-4f22-97b9-6e30a3d07b83`, 252 s, 84,465 lead tokens. 124 of 124 lines valid; `live/screening_3.jsonl` locked.
+- **Resolution:** `live/screening_resolved.jsonl`, 2,097 lines, locked `7296146cacd7`. The third screener agrees with the second line in 57 cases and with the first in 67. `OK` lines: 350 before (waves 1 and 2), 379 after. R2_off_clause 1,061, R1_not_candidate 526.
 - **Preview, no data step:** `select` and `gates` ran on a copy of the run folder in the scratch folder, to time P6. `select` gave 852 of 1,704 statements before the gates. The `gates` preview was stopped before its end, so that only one fetcher calls each host.
 
 
@@ -307,3 +309,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 20:06 UTC: live speaker check, dedupe, wave 1 started.
 - 2026-12-18 20:22 UTC: live waves 1 and 2, merge, second screening started.
 - 2026-12-18 20:24 UTC: live second screening, gate failed, deviation 17, full second screening started.
+- 2026-12-18 20:37 UTC: live full second screening, tie-break and resolution.
