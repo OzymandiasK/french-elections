@@ -1097,9 +1097,7 @@ def to_dataframe(
             )
         resolved_type = inferred
     elif resolved_type is None:
-        raise ValueError(
-            "entity_type must be specified when projecting an empty record sequence"
-        )
+        raise ValueError("entity_type must be specified when projecting an empty record sequence")
 
     if resolved_type == "candidate":
         return candidates_to_dataframe(records)  # type: ignore[arg-type]
@@ -1250,8 +1248,7 @@ def filter_claims_for_export(
             if best_tier > required_tier:
                 continue
         if allowed_consensus is not None and (
-            claim.evaluation is None
-            or claim.evaluation.consensus_strength not in allowed_consensus
+            claim.evaluation is None or claim.evaluation.consensus_strength not in allowed_consensus
         ):
             continue
         matched.append(claim)
@@ -1517,9 +1514,7 @@ def format_citation_bibtex(citation: Citation, *, key: str | None = None) -> str
     if citation.orientation_disclosure is not None:
         fr_disc = citation.orientation_disclosure.fr.rstrip(".")
         en_disc = citation.orientation_disclosure.en.rstrip(".")
-        note_parts.append(
-            f"Orientation disclosure (FR): {fr_disc} | (EN): {en_disc}."
-        )
+        note_parts.append(f"Orientation disclosure (FR): {fr_disc} | (EN): {en_disc}.")
     if citation.archive_url is not None:
         note_parts.append(f"Archive URL: {citation.archive_url}.")
     note_parts.append(f"Verified: {citation.verified_at.date().isoformat()}.")
@@ -1988,8 +1983,7 @@ def verify_bundle_manifest(bundle_dir: Path | str) -> list[str]:
         actual_sha = compute_sha256(target)
         if actual_sha != entry.sha256:
             errors.append(
-                f"SHA-256 mismatch for {entry.filename}: "
-                f"expected {entry.sha256}, got {actual_sha}"
+                f"SHA-256 mismatch for {entry.filename}: expected {entry.sha256}, got {actual_sha}"
             )
     return errors
 

@@ -630,6 +630,10 @@ def _parse(url: str, body: bytes, kind: str) -> _Read:
     if kind == "pdf" or body[:5] == b"%PDF-":
         kind = "pdf"
         title, text = clean.read_pdf(body)
+    elif kind == "text":
+        kind = "page"  # the row type stays "page": the text came from a page
+        page = clean.read_text(body.decode("utf-8", "replace"))
+        title, text, day = page.title, page.text, page.published
     else:
         page = clean.read_html(body.decode("utf-8", "replace"), url)
         title, text, day, links, closed = (
@@ -1241,13 +1245,27 @@ def _zip_index(fetch: Fetch, url: str) -> list[tuple[str, int, int, int]]:
     return entries
 
 
-def _zip_member(fetch: Fetch, url: str, entry: tuple[str, int, int, int]) -> bytes:
-    """Read one file of a remote ZIP with one ranged request."""
+def _zip_member(fetch: Fetch, url: str, entry: tuple[str, int, int, int]) -> bytes | None:
+    """Read one file of a remote ZIP with one ranged request. Return ``None`` if it fails.
+
+    A server can ignore the range and send the whole file (status 200).
+    Then the body is longer than the range, and the member starts at its offset.
+    """
     _, method, packed, offset = entry
-    body = fetch(url, f"bytes={offset}-{offset + 30 + 1024 + packed}").body
+    want = 30 + 1024 + packed
+    got = fetch(url, f"bytes={offset}-{offset + want}")
+    body = got.body[offset:] if got.status == 200 and len(got.body) > want + 1 else got.body
+    if got.code != "OK" or len(body) < 30 or body[:4] != b"PK\x03\x04":
+        return None
     name_len, extra_len = struct.unpack("<HH", body[26:30])
-    data = body[30 + name_len + extra_len : 30 + name_len + extra_len + packed]
-    return zlib.decompress(data, -15) if method == 8 else data
+    start = 30 + name_len + extra_len
+    data = body[start : start + packed]
+    if len(data) < packed:
+        return None
+    try:
+        return zlib.decompress(data, -15) if method == 8 else data
+    except zlib.error:
+        return None
 
 
 def _as_day(value: date | str | None, default: date) -> date:
@@ -1272,16 +1290,22 @@ def _speeches_an(ctx: _Ctx, person: str, start: date, end: date) -> list[clean.S
 
 def _speeches_senat(ctx: _Ctx, matricule: str, start: date, end: date) -> list[clean.Speech]:
     found: list[clean.Speech] = []
+    skipped = 0
     index = _zip_index(ctx.fetch, SENAT_ZIP)
     for entry in index:
         match = re.fullmatch(r"cri/d(\d{4})(\d{2})(\d{2})\.xml", entry[0])
         if match and start <= date(*(int(p) for p in match.groups())) <= end:
             day = "-".join(match.groups())
-            found += clean.senat_speeches(_zip_member(ctx.fetch, SENAT_ZIP, entry), day, matricule)
+            xml = _zip_member(ctx.fetch, SENAT_ZIP, entry)
+            if xml is None:
+                skipped += 1
+            else:
+                found += clean.senat_speeches(xml, day, matricule)
+    gap = f":skipped={skipped}" if skipped else ""
     ctx.query(
         CHAMBERS["senat"],
         "open_data",
-        f"senat:{matricule}:{start}:{end}",
+        f"senat:{matricule}:{start}:{end}{gap}",
         len(found),
         200 if index else 0,
     )
@@ -1538,8 +1562,9 @@ def import_owner_files(
 ) -> list[dict[str, Any]]:
     """Import the files that the owner saved by hand and return their document rows.
 
-    ``folder/sources.json`` is a list of ``{"file", "url", "date_seen"}``. ``file`` is an HTML
-    or PDF file in the folder. The URL must be on an official host of the candidate.
+    ``folder/sources.json`` is a list of ``{"file", "url", "date_seen"}``. ``file`` is an HTML,
+    PDF or plain text (``.txt``) file in the folder.
+    The URL must be on an official host of the candidate.
     Each row is a row of stream O with ``owner_assisted`` true. It follows the same rules as
     stream O: the 2022 rule, the dates, the window, the hash and the text cleaning.
     ``date_seen`` is for the record only. It never sets the date of a document.
@@ -1563,12 +1588,14 @@ def import_owner_files(
             continue
         body = (folder / entry["file"]).read_bytes()
         kind = "pdf" if body[:5] == b"%PDF-" or _is_pdf(entry["file"]) else "page"
+        if kind == "page" and entry["file"].lower().endswith(".txt"):
+            kind = "text"
         if old_programme(urlsplit(url).path):
             got = _Got({"code": "D_out_of_window", "type": kind}, "", ())
         else:
             got = _official_fields(ctx, url, _parse(url, body, kind))
         fields = dict(got.fields)
-        suffix = ".pdf" if kind == "pdf" else ".html"
+        suffix = {"pdf": ".pdf", "text": ".txt"}.get(kind, ".html")
         fields["file_sha256"] = _store_file(run_dir, doc_id_for(url), body, suffix)
         if fields["code"] == "OK":
             fields["taken"] = True

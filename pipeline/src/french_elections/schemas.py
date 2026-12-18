@@ -531,8 +531,7 @@ class CrossModelScores(StrictModel):
             )
 
         requires_reconciliation = (
-            actual_delta > DISAGREEMENT_THRESHOLD
-            or self.gemini_consensus != self.claude_consensus
+            actual_delta > DISAGREEMENT_THRESHOLD or self.gemini_consensus != self.claude_consensus
         )
         if requires_reconciliation and not self.reconciliation_triggered:
             raise ValueError(
@@ -559,9 +558,7 @@ class ClaimEvaluation(StrictModel):
     def _validate_evaluation_consistency(self) -> ClaimEvaluation:
         if self.consensus_strength == ConsensusStrength.INSUFFICIENT_DATA:
             if self.empirical_support_score is None and self.support_tier is not None:
-                raise ValueError(
-                    "support_tier must be None when empirical_support_score is None"
-                )
+                raise ValueError("support_tier must be None when empirical_support_score is None")
             if self.empirical_support_score is not None:
                 expected = support_tier_from_score(self.empirical_support_score)
                 if self.support_tier is None:

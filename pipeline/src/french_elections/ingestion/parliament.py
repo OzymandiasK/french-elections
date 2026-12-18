@@ -425,9 +425,7 @@ class VoteRecord:
             raise ValueError("candidate_id must be non-empty")
         if not self.source_url.strip():
             raise ValueError("source_url must be non-empty")
-        if isinstance(self.bill_polarity, bool) or not isinstance(
-            self.bill_polarity, (int, float)
-        ):
+        if isinstance(self.bill_polarity, bool) or not isinstance(self.bill_polarity, (int, float)):
             raise TypeError(
                 "bill_polarity must be a finite non-zero number, "
                 f"got {type(self.bill_polarity).__name__}"
@@ -799,11 +797,7 @@ def parse_datan_votes(
         ).strip()
         legislature = str(raw.get("legislature") or default_legislature).strip()
         vote_id = (
-            numero
-            if numero.startswith("an-")
-            else f"an-{legislature}-{numero}"
-            if numero
-            else ""
+            numero if numero.startswith("an-") else f"an-{legislature}-{numero}" if numero else ""
         )
         raw_date = raw.get("dateScrutin") or raw.get("date") or raw.get("vote_date")
         if not vote_id or not raw_date:
@@ -1005,13 +999,9 @@ def parse_senat_votes(
         vote_id = numero if numero.startswith("senat-") else f"senat-{session}-{numero}"
         position = normalize_vote_position(raw_pos)
         source_url = str(
-            raw.get("url_scrutin")
-            or raw.get("url")
-            or build_senat_scrutin_url(session, numero)
+            raw.get("url_scrutin") or raw.get("url") or build_senat_scrutin_url(session, numero)
         ).strip()
-        senator = str(
-            raw.get("senateur") or raw.get("nom") or member_name or candidate_id
-        ).strip()
+        senator = str(raw.get("senateur") or raw.get("nom") or member_name or candidate_id).strip()
         group = raw.get("groupe") or raw.get("groupe_politique")
         theme_hint = " ".join(
             str(x) for x in (title, raw.get("theme") or "", raw.get("commission") or "") if x
@@ -1177,9 +1167,9 @@ def parse_senat_scrutin_html(
     if m_grp:
         folded_name = _strip_accents_lower(resolved_name)
         last_token = folded_name.split()[-1] if folded_name else ""
-        for gitem in re.split(
-            r'<div[^>]*class="[^"]*accordion-item[^"]*"[^>]*>', m_grp.group(1)
-        )[1:]:
+        for gitem in re.split(r'<div[^>]*class="[^"]*accordion-item[^"]*"[^>]*>', m_grp.group(1))[
+            1:
+        ]:
             unesc = unescape(gitem)
             folded_item = _strip_accents_lower(re.sub(r"<[^>]+>", " ", unesc))
             if (folded_name and folded_name in folded_item) or (
@@ -1296,10 +1286,7 @@ def parse_howtheyvote_votes(
         raw_id = str(vote_meta.get("id") or raw.get("vote_id") or "").strip()
         raw_ts = vote_meta.get("timestamp") or raw.get("timestamp") or raw.get("date")
         title = str(
-            vote_meta.get("display_title")
-            or vote_meta.get("description")
-            or raw.get("title")
-            or ""
+            vote_meta.get("display_title") or vote_meta.get("description") or raw.get("title") or ""
         ).strip()
         raw_pos = str(raw.get("position") or "").strip()
         if not raw_id or not raw_ts or not title or not raw_pos:
@@ -1505,9 +1492,7 @@ def parse_ep_api_v2_votes(
 
     records: list[VoteRecord] = []
     for raw in items:
-        raw_id = str(
-            raw.get("activity_id") or raw.get("identifier") or raw.get("id") or ""
-        ).strip()
+        raw_id = str(raw.get("activity_id") or raw.get("identifier") or raw.get("id") or "").strip()
         raw_date = raw.get("activity_date") or raw.get("date")
         heading = _extract_localized_str(raw.get("headingLabel"))
         label = _extract_localized_str(
@@ -2166,9 +2151,7 @@ def compare_program_vs_votes(
                 discrepancies.append(vote)
 
         decisive_count = len(supporting) + len(discrepancies)
-        alignment_ratio = (
-            round(len(supporting) / decisive_count, 4) if decisive_count > 0 else None
-        )
+        alignment_ratio = round(len(supporting) / decisive_count, 4) if decisive_count > 0 else None
 
         if not matched:
             status: ConsistencyStatus = "no_vote_record"
