@@ -151,10 +151,39 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 
 `dedupe` writes `passages.jsonl`: 2,557 passages, hash `87cf0530d57aaaad` (locked).
 
-### P4a — screening, wave 1 (running)
+### P4a — screening, wave 1
 
 - **Rule (protocol 4.4):** screen the first 24 passages of each cell. Screen the next 24 if a core clause has no statement from the 12 months before T0. Stop at 72 or when no passage is left.
-- **Wave 1:** 5,649 (passage, item) pairs, 3,572 tasks in 27 requests (`screen1`), requests hash `b9640e7855cbd53c`, 6,469,039 input tokens (6.4690 USD for the input).
+- **Model:** Sonnet 5.5, medium effort, Batch API. Masked passages, batches of up to 160 passages of one domain, 12 candidates mixed in seeded order.
+
+| Batch | Batch id | Pairs | Tasks | Requests | Input / output tokens | Cost | Note |
+|---|---|---|---|---|---|---|---|
+| `screen1` | `msgbatch_01TrxfFVTrybqaUbWYQAs1Ms` | 5,649 | 3,572 | 27 | 6,469,039 / 527,203 | 9.1051 USD | 5 requests stopped at `max_tokens`: 678 pairs without a line |
+| `screen1r` | `msgbatch_012Uuaqqpatp1qFDHRjt4Xtc` | 678 | 429 | 6 | 782,714 / 83,119 | 1.1983 USD | 1 request stopped at `max_tokens` |
+| `screen1s` | `msgbatch_01TeCxoUE6RMgw6K7dPe56zp` | 147 | 100 | 8 | 277,282 / 12,891 | 0.3417 USD | — |
+| `screen1t` | `msgbatch_01UqeUdNH1EKE1iivzUPbQnN` | 3 | 3 | 2 | 33,410 / 302 | 0.0349 USD | — |
+
+Before each lock, a dry run of the check (`dry_screen.py`, scratch output only) listed the pairs without a valid line. Deviation 9 gives the repeat rule.
+
+- **Output:** `screening_w1.jsonl`, 5,647 lines, hash `2c099cb642b1b5cf` (locked). 2 pairs have no line (deviation 9).
+- **Rejected lines (52):** 37 `extract_not_exact` (the extract is not in the masked passage), 10 `ok_needs_extract_and_clause`, 3 `unknown_passage_or_item`, 2 `missing`.
+- **Codes:**
+
+| Code | Meaning | Lines |
+|---|---|---|
+| `OK` | a statement of the candidate on a clause | 1,155 |
+| `R2_off_clause` | not on a clause of the item | 2,996 |
+| `R5_paraphrase` | a paraphrase, not the candidate's words | 706 |
+| `R3_context` | the context changes the meaning | 590 |
+| `R1_not_candidate` | another person speaks | 96 |
+| `R6_not_own_position` | not the candidate's own position | 41 |
+| `R4_speaker_unclear` | the speaker is not clear | 32 |
+| `R7_past_only` | only a past position | 31 |
+
+### P4a — screening, wave 2 (running)
+
+- **Code fix before the wave:** `a03d769` (deviation 8). `run.json` 9th file, lock time 2026-12-18 13:51:16 UTC.
+- **Wave 2:** 378 pairs, 368 tasks, 7 requests (`screen2`), requests hash `22b5a7b0b656472f`, 631,209 input tokens.
 
 ## 3. Cost so far
 
@@ -169,3 +198,4 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 - 2026-12-18 11:10 UTC: first version (P1 to P4s, partial).
 - 2026-12-18 13:45 UTC: read 3, its incident, the union after read 3, recall after read 3 (gate passed), speaker batch 2.
 - 2026-12-18 14:10 UTC: speaker check after read 3, dedupe, screening wave 1 sent.
+- 2026-12-18 14:25 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
