@@ -270,4 +270,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 13:52 UTC: screening wave 1 (4 batches, locked), code fix `a03d769`, wave 2 sent.
 - 2026-12-18 14:20 UTC: waves 2 and 3, second screening (gate failed), diagnosis, corrected instruction, round 2 started.
 - 2026-12-18 14:40 UTC: screening round 2 (gate failed again, 7.02 %); stop for an owner decision.
-- 2026-12-18 15:00 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
+- 2026-12-18 14:54 UTC: full second screening of stream O (Hydrogen Medium swarm), tie-break started.
