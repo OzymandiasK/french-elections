@@ -1,0 +1,139 @@
+# Retrieval protocol v1 — run record (methods and results)
+
+This file records each step of the run `fe-retrieval-v1-2026-12-19`: the inputs and their hashes,
+the model and its settings, the counts, the rejected lines, the cost and the result.
+It also records each gate (a stop rule fixed before the run) and each deviation (a change after the lock).
+Each deviation has one row in [`retrieval-v1-deviations.md`](./retrieval-v1-deviations.md).
+The protocol is [`retrieval-protocol-v1.md`](./retrieval-protocol-v1.md). The plan is
+[`plans/retrieval-protocol-v1-plan.md`](./plans/retrieval-protocol-v1-plan.md).
+
+## 0. Conventions
+
+- **Run folder:** `data/runs/retrieval-v1/` (page texts are Git-ignored for copyright).
+- **Work folder:** `~/.cache/tandem/french-elections-2026-12-17-2050/` (batch requests, answers, logs). Its path is `$R` below.
+- **Hashes:** SHA-256 of the file. The run folder keeps the full hashes in `locks.json`. A short hash is the first 16 characters.
+- **Batch:** an Anthropic Message Batch. Settings in `pipeline/src/french_elections/retrieval/batch.py`: effort `medium`, adaptive thinking, `max_tokens` 32,000. The prices are batch prices (Sonnet 5.5: 1 / 5 USD per million input / output tokens; Opus 5.5: 2 / 10). The cost comes from the `usage` fields of each answer.
+- **Antigravity run:** one `agy` run through `~/.claude/skills/antigravity-swarm/scripts/agy_swarm.py`, `--no-swarm` unless stated. At most 2 runs at the same time. Gemini runs cost no money; they use the Gemini quota of the plan.
+- **Time:** UTC.
+
+## 1. Fixed parameters
+
+| Parameter | Value |
+|---|---|
+| Run id and seed | `fe-retrieval-v1-2026-12-19` |
+| T0 (reference date) | 2026-12-19 00:00 Paris |
+| First domain (chosen by the seed) | `health` |
+| Cells | 12 candidates × 40 items = 480 |
+| `run.json` | Written 7 times on 2026-12-18 (deviations 3 to 7). Seed, T0 and first domain never changed. Only script hashes changed. Last write 09:57:56 UTC, hash `ad2d87af6cc66d2f`. Old copies: `$R/run.json.first` to `$R/run.json.seventh`. |
+
+## 2. Steps
+
+### P1 — freeze of the sources (2026-12-18 01:15 to 09:03 UTC)
+
+- **Method:** scripts only (no model). Polite access: `robots.txt`, a pause for each host, no bypass of a wall (HTTP 429, bot check). HTTP/2 since `27a8515`.
+- **Output:** `documents.jsonl`, 18,370 rows, hash `807059d779e0258d` (locked). 2,954 rows taken; 2,917 distinct documents (a document can count for several candidates).
+
+| Stream | Meaning | Rows | Taken | Main other codes |
+|---|---|---|---|---|
+| O | official pages of the candidate | 5,315 | 2,333 | `D_over_limit` (over the take limit) 2,264; `D_type` (wrong type) 437; `A_wall` (behind a wall) 174, all `melenchon2027.fr` |
+| P | floor speeches (Assemblée nationale, Sénat) | 667 | 160 | `D_over_limit` 507 |
+| W | press articles | 9,224 | 446 | `D_over_limit` 8,722; `D_out_of_window` (outside the date window) 54 |
+| V | YouTube videos (≥ 600 s) | 3,164 | 15 | `A_wall` 1,489 (stream closed, deviation 6); `D_out_of_window` 1,304; `D_no_date` 264; `V_no_captions` 68 |
+
+Taken documents for each candidate:
+
+| Candidate | O | P | V | W | Total |
+|---|---|---|---|---|---|
+| attal | 300 | 40 | 8 | 40 | 388 |
+| dupont-aignan | 300 | 0 | 0 | 20 | 320 |
+| glucksmann | 145 | 40 | 2 | 40 | 227 |
+| lepen | 46 (4 owner-assisted) | 40 | 2 | 40 | 128 |
+| lisnard | 300 | 0 | 0 | 40 | 340 |
+| melenchon | 265 | 0 | 1 | 40 | 306 |
+| philippe | 237 | 0 | 0 | 40 | 277 |
+| retailleau | 300 | 40 | 2 | 40 | 382 |
+| riner | 15 | 0 | 0 | 34 | 49 |
+| roussel | 298 | 0 | 0 | 39 | 337 |
+| villepin | 114 | 0 | 0 | 34 | 148 |
+| zemmour | 13 | 0 | 0 | 39 | 52 |
+
+- **Gaps:** YouTube refused every caption download (HTTP 429) from 03:21 UTC. The owner chose not to wait: stream V was closed (`close-captions`, `captions_closed.json` hash `518f96350dfebc8e`, deviation 6). A later, separate video run adds the videos. Riner and zemmour have few official pages, so they depend most on videos.
+
+### P2 — guest check of the videos (2026-12-18 ~09:50 UTC)
+
+- **Question:** does the candidate speak as a guest in the video?
+- **Input:** the 25 videos with stored captions (37 tasks: a video can count for several candidates). Title, description and the first 300 words of the captions.
+- **Model:** Sonnet 5.5, batch `msgbatch_015j2PXFFAeZX8xWNefDZZMg`, requests hash `b0d2a4f5c88c0a41`. 41,781 input and 3,028 output tokens, 0.0569 USD.
+- **First try:** batch `msgbatch_01PE9fWHA5hEDPdyAGEmsCsi` (0.0545 USD) gave fake tool calls and no valid line. Fix `7b2ce8a`: each batch request now says that it has no tools.
+- **Output:** `guests.jsonl`, 25 decisions, hash `994607b125ba1469` (locked). 11 lines rejected as duplicates: the check keeps one decision for each video, not one for each candidate (known limit; the speaker check P4s then checks each passage).
+- **Result:** 15 videos taken (attal 8, glucksmann 2, lepen 2, retailleau 2, melenchon 1).
+
+### P3 — finding the passages
+
+**Channel 1, patterns.** `find-patterns`: 2,524 passages (`passages_pattern.jsonl`, hash `e8d50866a9bff9de`).
+
+**Channel 2, complete reading.** Each reader gets folders of about 60,000 words of masked documents (names replaced) and the 40 items. It writes extracts: mask key, item, exact words. A script keeps a line only if the words are in the masked text (at least 6 words).
+
+| Read | Model | Batch or run | Folders | Input / output tokens | Cost | Extracts kept |
+|---|---|---|---|---|---|---|
+| Read 1 | Sonnet 5.5, medium | `msgbatch_016qaMi6VEtruxFTiTAQCjHS`, requests `fc3e7874109b1b07` | 71 | 5,371,232 / 109,003 | 5.9162 USD | 1,370 |
+| Read 2 | Sonnet 5.5, medium | `msgbatch_01R5Rf35ZMcoKSHWKnM5RDyj`, requests `75ce43ac2669a38c` | 71 | 5,371,232 / 96,042 | 5.8514 USD | 1,910 with read 1 |
+| Read 3 | `gemini-4-hydrogen-high` (D50) | Antigravity, `$R/P3/hfull/` | 71 | running | 0 USD | running |
+
+The union of both channels after reads 1 and 2: 2,562 passages (`passages_union.jsonl`, hash `c85950912f434dbf`).
+
+### P3t — recall test (gate)
+
+- **Gate (fixed before the run, protocol section 3.4):** a check reader of another model reads a seeded sample: 5 documents for each candidate (2 O, 2 V, 1 P or W). An extract of the check reader is found if a union passage in the same document, for the same item, covers at least half of its words. Pass: recall ≥ 0.90 in total and no candidate with 5 or more extracts below 0.75. Fail: read all documents again and test on other documents. Second fail: stop and ask the owner.
+- **Check reader:** Opus 5.5, medium effort.
+
+| Test | Documents | Batch | Cost | Opus extracts | Found | Recall | Result |
+|---|---|---|---|---|---|---|---|
+| Test 1 | 40 (`$R/P3/recall-docs.json`) | `msgbatch_01YPYKnBuVoHNqd9nV7oWXTE` | 0.7488 USD | 140 | 113 | 0.807 | fail |
+| Test 1 after read 2 | same | — | — | 140 | 114 | 0.814 | fail |
+| Test 2 | 38 others (`$R/P3/recall2-docs.json`) | `msgbatch_01XF4Sm5TBUHKrxsEn7XoiyC` | 0.2763 USD | 71 | 59 | 0.831 | fail |
+
+Weak candidates in test 1: lepen 0.33 (6 extracts), villepin 0.50, dupont-aignan 0.65, attal 0.71.
+
+**Diagnosis.** Each of the 28 missed extracts (6 to 48 words) is inside a long union passage (117 to 3,657 words) that has other items. So the Sonnet readers did not extract that sentence for that item: these are real misses.
+
+**Owner decision (2026-12-18 ~10:30 UTC).** Test of Gemini Hydrogen High on the 5 folders of test 1 (5 Antigravity runs, 690,400 Gemini tokens, no money), scored with the same rule:
+
+| Reader on test 1 | Found / 140 | Recall |
+|---|---|---|
+| Sonnet extracts alone (reads 1 and 2) | 37 | 0.26 |
+| Union (patterns + Sonnet) | 114 | 0.81 |
+| Hydrogen High alone | 132 | 0.94 |
+| Union + Hydrogen High | 137 | 0.98 |
+
+The owner chose Hydrogen High for the complete reading, always (D50, deviation 7). Test 1 chose the reader, so only test 2 decides the gate.
+
+**Challenge of the check reader.** Neon High read 2 of the 5 test-1 folders (`recall-001`, `recall-002`, the first two by name; 18 documents; 398,383 Gemini tokens). Same task and same rule, each pair of readers:
+
+| Reader | Extracts | Median length | Finds the extracts of Opus |
+|---|---|---|---|
+| Opus 5.5 (check reader) | 54 | 16 words | — |
+| Neon High | 221 | 52 words | 53 / 54 |
+| Hydrogen High | 198 | 38 words | 52 / 54 |
+| Sonnet 5.5 (2 reads) | 37 | 15 words | 21 / 54 |
+
+Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus reference is narrow, and recall against it is higher than the true recall of every reader. The precision of the Gemini readers is not measured; the screening (P4a) judges each passage. The owner kept Opus as the only reference of the gate (2026-12-18). Script: `$R/P3/neon/score.py`.
+
+### P4s — speaker check (partly done)
+
+- **Question:** is the candidate the speaker of the passage (streams V and W)?
+- **Batch 1:** Sonnet 5.5, `msgbatch_01Vf1jkULGDdcyrtew5f1b7v`, 318 tasks, 0.4856 USD. 78 tasks missing in the answers, 5 bad proofs, 2 unknown passages.
+- **Repeat:** `speaker-batches --only` (`fb9b7df`), `msgbatch_011bG8av2j6Wah1GNsoYtCSt`, 78 tasks, 0.1265 USD.
+- **Status:** waits for the union with read 3. The check runs again on the new passages only.
+
+## 3. Cost so far
+
+| Account | Spent |
+|---|---|
+| Anthropic API (batches) | 13.52 USD (P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.6121) |
+| Vertex AI (gate G11 test, 3 clips) | about 0.11 USD |
+| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3 running |
+
+## 4. Change log of this file
+
+- 2026-12-18 11:10 UTC: first version (P1 to P4s, partial).
