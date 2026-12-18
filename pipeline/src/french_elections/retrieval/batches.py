@@ -557,6 +557,25 @@ Write the file `output.jsonl` in this folder. Write one JSON object on each line
 | Criticism of a government without a position on the clause | `R2_off_clause` |
 | Context too short to understand the direction | `R3_context` |
 | The speaker is unclear | `R4_speaker_unclear` |
+
+## Difficult cases (correction after the second screening, protocol 4.4, point 6)
+
+1. Some passages are texts of the candidate in their own name: a programme line, a heading,
+   a list item, a slogan, or a text in the first person ("je", "nous"). If no journalist,
+   host or other person reports the words, they are the words of the candidate. They need
+   no quotation marks.
+2. Such a text can be short. "Baisse de la majorité pénale à 16 ans" is `OK` for a clause
+   on the age of criminal majority. A plan, a number or a target on the subject of a
+   clause also shows a direction: "Un plan de 150 Mds€ d'économies" is `OK` for a clause
+   on lower public spending.
+3. Use `R3_context` only if you cannot tell if the text is for or against the clause.
+   A short text with a clear direction is not `R3_context`.
+4. A position against a clause is a position. A concrete proposal that cannot exist
+   together with the clause is `OK`. Use `R2_off_clause` only if the text is neither for
+   nor against a clause of the item.
+5. Use `R5_paraphrase` only if another person reports the position in their own words,
+   for example "il veut", "elle propose", "[AUTRE PERSONNE] propose". A text of the
+   candidate in their own name is not a paraphrase.
 """
 
 
