@@ -104,9 +104,9 @@ All tests wrote only to the run folder. They are test samples and not results.
 | P4b | Second screener | 15 | 6 | Sonnet, high | Subagent | 10% of both results, all rejects of the empty cells | Names, first result | Second result | Difference ≤ 5% | 0.2% |
 | P5 | Live searcher (retriever) | 8 | 4 | Sonnet, high | Subagent | Weak cells of one domain, fixed queries | Seeds, old values | `queries.jsonl`, pages | Query text equal by script | 0.5% |
 | P6 | Quote verifier | 2 | 2 | Sonnet, high | Subagent | Selected statements, captions | Codes | Gate result | Gates G1 to G10 | 0.1% |
-| P7A | Coder A | 8 | 4 | Sonnet, high | Subagent | Masked packets, codebook | Names, seeds, docs, coder B | `coding_a` | Schema, hash | 0.1% |
-| P7B | Coder B | 8 | 2 | `gemini-4-hydrogen-high` | Antigravity single | The same packets, other order | The same as P7A, coder A | `coding_b` | Schema, hash | 0.3% of Gemini |
-| P8 | Adjudicator | 1 | 1 | Opus, high | Subagent | Packets with a difference, both reasons | Names, names of the coders | `adjudication` | Schema | <0.1% |
+| P7A | Coder A | 8 | 4 | `claude-opus-5-5`, medium (deviation 14) | Batch API | Masked packets, codebook | Names, seeds, docs, coder B | `coding_a` | Schema, hash | 0.1% |
+| P7B | Coder B | 8 | 2 | `gemini-helium-high` (deviation 14) | Antigravity single | The same packets, other order | The same as P7A, coder A | `coding_b` | Schema, hash | 0.3% of Gemini |
+| P8 | Adjudicator | 1 | 1 | `gemini-4-neon-medium` (deviation 14) | Antigravity single | Packets with a difference, both reasons | Names, names of the coders | `adjudication` | Schema | <0.1% |
 | P9 | Integrator | 1 | 1 | Sonnet, high | Subagent | Locked values, seeds, tests | May not change a value | Seed, evidence file, comparison | All project checks | 0.1% |
 | P10 | Final reviewers | 2 | 2 | Opus, high; Neon, high | Subagent; `carbon.sh` with `TANDEM_CARBON_MODEL` | Diff, logs | Opinion of the orchestrator | Findings | Tested | 0.1% |
 | – | Orchestrator | 1 | 1 | Opus, high | Main session | All except vaults | Vaults before the lock | Plan, log, report | Owner | Not measured |
