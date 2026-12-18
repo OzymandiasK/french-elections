@@ -142,7 +142,19 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 - **Question:** is the candidate the speaker of the passage (streams V and W)?
 - **Batch 1:** Sonnet 5.5, `msgbatch_01Vf1jkULGDdcyrtew5f1b7v`, 318 tasks, 0.4856 USD. 78 tasks missing in the answers, 5 bad proofs, 2 unknown passages.
 - **Repeat:** `speaker-batches --only` (`fb9b7df`), `msgbatch_011bG8av2j6Wah1GNsoYtCSt`, 78 tasks, 0.1265 USD.
-- **After read 3:** 525 passages of streams V and W have no duplicate; 422 have an answer from batch 1 or the repeat. The 103 others (new windows) go to batch `speaker2` (2 requests, 158,940 input tokens, requests hash `516922ca03a91610`).
+- **After read 3:** 525 passages of streams V and W have no duplicate; 422 have an answer from batch 1 or the repeat. The 103 others (new windows) went to batch `speaker2`: `msgbatch_01DanPBASP3Aj8XBEagLenjp`, requests hash `516922ca03a91610`, 158,940 / 20,945 tokens, 0.2637 USD. 101 of 103 got a line.
+- **Check 2:** `check-speakers` on the four answer files together. 2 tasks had no line, and the first batch had 5 bad proofs. The lock of `speakers.jsonl` was removed (copy in `$R/P4/second-check/`), and the 7 tasks went to batch `speaker3`: `msgbatch_012oZ9K9F9Ng6DqN8z7XQ2Wv` (requests hash `b0c30151c6f1de20`), 9,487 / 627 tokens, 0.0126 USD.
+- **Note:** the 5 bad-proof tasks already had a valid line from the repeat (`spk1`). The check keeps the first valid line of each passage, so the 5 new lines are rejected as `duplicate`. One of them disagrees: `p-bc3a2aa1d5a20d44` has `OK` in the repeat and `R1_not_candidate` in `speaker3`. The kept line is `OK`. So the speaker check is not fully stable between two runs of the same model.
+- **Output:** `speakers.jsonl`, 2,385 lines, hash `4a514d1b624a1671` (locked): 2,032 lines of the script (streams O and P) and 353 lines of Sonnet. Levels: S1 300, S2 814, S3 813, none 458. Rejected lines (`speakers.rejected.jsonl`): 71 `unknown_passage` (old windows before read 3), 5 `bad_proof`, 5 `duplicate`.
+
+### Dedupe
+
+`dedupe` writes `passages.jsonl`: 2,557 passages, hash `87cf0530d57aaaad` (locked).
+
+### P4a — screening, wave 1 (running)
+
+- **Rule (protocol 4.4):** screen the first 24 passages of each cell. Screen the next 24 if a core clause has no statement from the 12 months before T0. Stop at 72 or when no passage is left.
+- **Wave 1:** 5,649 (passage, item) pairs, 3,572 tasks in 27 requests (`screen1`), requests hash `b9640e7855cbd53c`, 6,469,039 input tokens (6.4690 USD for the input).
 
 ## 3. Cost so far
 
@@ -156,3 +168,4 @@ Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus r
 
 - 2026-12-18 11:10 UTC: first version (P1 to P4s, partial).
 - 2026-12-18 13:45 UTC: read 3, its incident, the union after read 3, recall after read 3 (gate passed), speaker batch 2.
+- 2026-12-18 14:10 UTC: speaker check after read 3, dedupe, screening wave 1 sent.
