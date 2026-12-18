@@ -1,0 +1,138 @@
+"""Tests for P9 of the retrieval protocol v1 (``stance_release``)."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from french_elections import stance_release as sr
+from french_elections.typography import check_french_typography
+
+SEEDS = Path(__file__).resolve().parents[2] / "data" / "seeds"
+
+
+def _load(name: str) -> dict[str, Any]:
+    return json.loads((SEEDS / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def old_seed() -> dict[str, Any]:
+    return _load("candidate_stances_seed.json")
+
+
+@pytest.fixture(scope="module")
+def quiz_seed() -> dict[str, Any]:
+    return _load("quiz_items_seed.json")
+
+
+def _cell(cand: str, item: str, value: float | None, reason: str, null: str | None) -> dict:
+    quote = None
+    if value is not None:
+        quote = {
+            "text": "Nous ferons le choix des économies : pas d'impôt nouveau.",
+            "url": f"https://example.org/{cand}/{item}",
+            "archive_url": None,
+            "date": "2026-10-01",
+            "level": "S1",
+            "doc_id": "d-1",
+        }
+    return {
+        "cell": f"{cand}|{item}",
+        "candidate_id": cand,
+        "item_id": item,
+        "value": value,
+        "value_reason": reason,
+        "null_type": null,
+        "flags": [],
+        "clause_codes": {},
+        "quote": quote,
+        "quotes_other_side": [],
+        "history": [],
+        "not_verified": [],
+        "n": {},
+    }
+
+
+def _evidence(old_seed: dict[str, Any]) -> dict[str, Any]:
+    """Every cell gets -0.5, except q-core-01, which is null_searched."""
+    cells = []
+    for item, rows in old_seed["stances_by_quiz_item"].items():
+        for r in rows:
+            if item == "q-core-01":
+                cells.append(_cell(r["candidate_id"], item, None, "no_clause", "null_searched"))
+            else:
+                cells.append(_cell(r["candidate_id"], item, -0.5, "oppose_part", None))
+    return {"cells": cells, "run_id": "run", "t0": "2026-12-19T00:00:00+01:00", "seed": "s"}
+
+
+def test_old_seed_statistics_are_reproduced(old_seed, quiz_seed) -> None:
+    """The preview, the CHES summary and the variances of v0.3.0 come back exactly."""
+    stances = old_seed["stances_by_quiz_item"]
+    items = sr.quiz_items(quiz_seed, stances)
+    for cand, preview in old_seed["computed_coordinates_preview"].items():
+        ches = old_seed["ches_reference_coords"][cand]
+        assert sr.coordinates_preview(cand, items, stances, ches) == preview
+    meta = old_seed["metadata"]
+    preview = old_seed["computed_coordinates_preview"]
+    summary = sr.ches_summary(preview, old_seed["ches_reference_coords"])
+    assert summary == meta["ches_all_40_summary"]
+    assert sr.item_variances(stances) == meta["item_stance_variances"]
+
+
+def test_values_come_from_the_evidence_unchanged(old_seed, quiz_seed) -> None:
+    seed = sr.build_seed(copy.deepcopy(old_seed), _evidence(old_seed), quiz_seed, "2026-12-19")
+    for item, rows in seed["stances_by_quiz_item"].items():
+        for r in rows:
+            assert r["stance"] == (None if item == "q-core-01" else -0.5)
+    meta = seed["metadata"]
+    assert meta["null_stance_count"] == 12
+    assert meta["non_null_stance_count"] == 468
+    assert "D49" in meta["decision_refs"]
+    assert seed["as_of_date"] == "2026-12-19"
+
+
+def test_entry_keeps_the_schema_fields_and_claim_links() -> None:
+    cell = _cell("lepen", "q-deep-01", 1.0, "support_all", None)
+    old = {"linked_claim_ids": ["c-1"], "candidate_id": "lepen"}
+    entry = sr.stance_entry(cell, old)
+    assert set(entry) == {
+        "candidate_id",
+        "stance",
+        "rationale",
+        "source_urls",
+        "verbatim_quote_fr",
+        "linked_claim_ids",
+    }
+    assert entry["linked_claim_ids"] == ["c-1"]
+    assert entry["source_urls"] == ["https://example.org/lepen/q-deep-01"]
+
+
+def test_quote_only_changes_spaces() -> None:
+    cell = _cell("lepen", "q-deep-01", 1.0, "support_all", None)
+    quote = sr.quote_text(cell)
+    assert quote is not None
+    assert not check_french_typography(quote)
+    assert quote.split() == cell["quote"]["text"].replace(":", " :").split()
+
+
+@pytest.mark.parametrize("key", sorted(sr.REASON_FR))
+def test_each_rationale_passes_gate_g8(key: str) -> None:
+    null = key if key.startswith("null_") else None
+    value = None if null else 0.5
+    cell = _cell("lepen", "q-deep-01", value, "no_clause" if null else key, null)
+    text = sr.rationale(cell)
+    assert not check_french_typography(text["fr"])
+    assert text["en"].startswith("Retrieval protocol v1")
+    assert set(sr.REASON_EN) == set(sr.REASON_FR)
+
+
+def test_evidence_marks_open_owner_review(old_seed) -> None:
+    ev = sr.build_evidence(_evidence(old_seed), "abc", ["lepen|q-deep-01"])
+    flagged = [c["cell"] for c in ev["cells"] if c["owner_review_open"]]
+    assert flagged == ["lepen|q-deep-01"]
+    assert ev["evidence_sha256"] == "abc"
+    assert len(ev["cells"]) == 480
