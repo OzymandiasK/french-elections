@@ -35,6 +35,7 @@ from french_elections.retrieval import (
     mask,
     run,
     selection,
+    video,
 )
 
 app = typer.Typer(help="Retrieval protocol v1: the steps of the run.", no_args_is_help=True)
@@ -676,6 +677,46 @@ def run_gates(
     typer.echo(f"gates.jsonl: {len(checks)} rows, lock {s.write('gates.jsonl', checks)}")
 
 
+@app.command("video-tasks")
+def video_tasks(ctx: typer.Context) -> None:
+    """Write video_tasks.jsonl (locked): the video quotes that passed the gates."""
+    s = _setup(ctx)
+    rows = video.video_tasks(s.run_dir, _statements(s))
+    typer.echo(f"video_tasks.jsonl: {len(rows)} tasks, {len({r['clip'] for r in rows})} clips")
+
+
+def _vertex() -> dict[str, Any]:
+    """Return the real network functions of ``video.ask_vertex``. A test replaces them."""
+    return {}
+
+
+@app.command("video-ask")
+def video_ask(
+    ctx: typer.Context,
+    limit_usd: Annotated[float, typer.Option(help="Stop at this cost count (20 or less).")],
+    max_clips: Annotated[int | None, typer.Option("--max", help="Most clips to send.")] = None,
+    yes: Annotated[bool, typer.Option("--yes", help="Accept the cost of Vertex AI.")] = False,
+) -> None:
+    """Send the clips to gemini-3.8-flash on Vertex AI. This costs money: give --yes."""
+    if not yes:
+        raise typer.BadParameter("this step costs money: give --yes")
+    if limit_usd > video.MAX_LIMIT_USD:
+        raise typer.BadParameter(f"--limit-usd must be {video.MAX_LIMIT_USD:g} or less")
+    s = _setup(ctx)
+    result = video.ask_vertex(s.run_dir, limit_usd, max_clips, log=typer.echo, **_vertex())
+    typer.echo(core.canonical_json(result))
+
+
+@app.command("video-check")
+def video_check(ctx: typer.Context) -> None:
+    """Judge the stored answers and write video_checks.jsonl (locked)."""
+    s = _setup(ctx)
+    rows = video.check_videos(s.run_dir, s.frame, s.identity)
+    kinds = sorted({r["reason"] for r in rows})
+    counts = {k: sum(r["reason"] == k for r in rows) for k in kinds}
+    typer.echo(f"video_checks.jsonl: {len(rows)} rows {core.canonical_json(counts)}")
+
+
 def _packets(s: Setup, run_data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     identity = core.load_json(s.identity)
     return coding.build_packets(
@@ -691,13 +732,14 @@ def _packets(s: Setup, run_data: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def packets(ctx: typer.Context, domain: Domains = None) -> None:
     """Write packet_index.jsonl (locked) and the masked packets/ of the locked selection."""
     s = _setup(ctx)
-    for name in ("selection.jsonl", "gates.jsonl"):
+    for name in ("selection.jsonl", "gates.jsonl", "video_checks.jsonl"):
         core.check_lock(s.run_dir, name)
     items = {i["id"]: i for i in s.items if not domain or i["domain"] in domain}
     gate_rows = list(core.read_jsonl(s.run_dir / "gates.jsonl"))
     statements = [
         st for st in selection.apply_overrides(_statements(s), gate_rows) if st["item_id"] in items
     ]
+    statements = video.verified_only(statements, core.read_jsonl(s.run_dir / "video_checks.jsonl"))
     cells = coding.packet_statements(
         statements, core.read_jsonl(s.run_dir / "selection.jsonl"), s.seed
     )
