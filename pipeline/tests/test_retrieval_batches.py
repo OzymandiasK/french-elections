@@ -639,3 +639,10 @@ def test_build_refuses_a_folder_that_holds_an_identity_word(tmp_path: Path) -> N
     items = [{**ITEMS[0], "statement_fr": "Jean Dupuis veut un impôt."}, *ITEMS[1:]]
     with pytest.raises(ValueError):
         build_reading_batches(tmp_path / "x", docs, text_of, broken, items, SEED)
+
+
+def test_speaker_repeat_uses_its_own_folder_names(tmp_path: Path) -> None:
+    tasks = [{"passage_id": f"p-{n}", "text": "t"} for n in range(3)]
+    names = build_speaker_batches(tmp_path, tasks, prefix="speaker-r1")
+    assert names == ["speaker-r1-001"]
+    assert (tmp_path / "speaker-r1-001" / "INSTRUCTION.md").is_file()

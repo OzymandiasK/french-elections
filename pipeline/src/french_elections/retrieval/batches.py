@@ -404,11 +404,16 @@ def speaker_tasks(
     return tasks
 
 
-def build_speaker_batches(out_dir: Path, tasks: Sequence[Mapping[str, Any]]) -> list[str]:
-    """Write the folders of the speaker check. Return the folder names."""
+def build_speaker_batches(
+    out_dir: Path, tasks: Sequence[Mapping[str, Any]], prefix: str = "speaker"
+) -> list[str]:
+    """Write the folders of the speaker check. Return the folder names.
+
+    A second call for the missing or rejected lines uses another ``prefix``.
+    """
     names = []
     for number, chunk in enumerate(_chunks(tasks, SPEAKER_BATCH)):
-        name = f"speaker-{number + 1:03d}"
+        name = f"{prefix}-{number + 1:03d}"
         _write_folder(out_dir / name, SPEAKER_INSTRUCTION, {"tasks.jsonl": _jsonl(chunk)})
         names.append(name)
     return names

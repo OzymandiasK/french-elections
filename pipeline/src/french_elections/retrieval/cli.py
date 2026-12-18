@@ -470,12 +470,22 @@ def _speaker_inputs(s: Setup) -> tuple[list[dict[str, Any]], dict[str, dict[str,
 
 
 @app.command("speaker-batches")
-def speaker_batches(ctx: typer.Context, out_dir: OutDir, domain: Domains = None) -> None:
+def speaker_batches(
+    ctx: typer.Context,
+    out_dir: OutDir,
+    domain: Domains = None,
+    only: Annotated[Path | None, typer.Option(help="JSON list of passage ids (a repeat).")] = None,
+    prefix: str = "speaker",
+) -> None:
     """Write the folders of the speaker check (streams V and W)."""
     s = _setup(ctx)
     passages, docs = _speaker_inputs(s)
     tasks = batches.speaker_tasks(passages, docs, _names(s), s.text_of, s.seed, s.items, domain)
-    typer.echo(f"{len(batches.build_speaker_batches(out_dir, tasks))} batches, {len(tasks)} tasks")
+    if only:
+        keep = set(core.load_json(only))
+        tasks = [t for t in tasks if t["passage_id"] in keep]
+    names = batches.build_speaker_batches(out_dir, tasks, prefix)
+    typer.echo(f"{len(names)} batches, {len(tasks)} tasks")
 
 
 @app.command("check-speakers")
