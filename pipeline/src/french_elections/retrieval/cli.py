@@ -13,6 +13,7 @@ No command prints a credential.
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -271,6 +272,30 @@ def freeze_live(
     typer.echo(f"live: {len(rows)} rows, lock {digest}")
 
 
+@app.command("live-branch")
+def live_branch(ctx: typer.Context) -> None:
+    """Write the folder ``live`` for the documents of stream L (deviation 13).
+
+    The folder gets a copy of run.json, the taken rows of documents_live.jsonl as its
+    documents.jsonl, and their texts. All steps from find-patterns to resolve-screening then
+    run with ``--run-dir <run>/live``. The selection and the evidence read its final files.
+    """
+    s = _setup(ctx)
+    core.check_lock(s.run_dir, "documents_live.jsonl")
+    live = s.run_dir / core.LIVE_DIR
+    if (live / "documents.jsonl").exists():
+        raise typer.BadParameter(f"{live} exists already")
+    (live / "text").mkdir(parents=True)
+    shutil.copyfile(s.run_dir / "run.json", live / "run.json")
+    core.lock(live, "run.json")
+    rows = [d for d in core.read_jsonl(s.run_dir / "documents_live.jsonl") if d["taken"]]
+    for row in rows:
+        name = f"{row['doc_id']}.txt"
+        shutil.copyfile(s.run_dir / "text" / name, live / "text" / name)
+    core.write_jsonl(live / "documents.jsonl", rows)
+    typer.echo(f"live: {len(rows)} documents, lock {core.lock(live, 'documents.jsonl')[:12]}")
+
+
 @app.command("import-owner-files")
 def import_owner_files(
     ctx: typer.Context,
@@ -526,6 +551,9 @@ def screen_pairs(
     pairs: Annotated[Path, typer.Option(help="Output file of the pairs.")],
     wave: int = 1,
     second: Annotated[bool, typer.Option(help="Pairs of the second screening.")] = False,
+    cells: Annotated[
+        Path | None, typer.Option(help="live_queries.json: keep only these cells (live branch).")
+    ] = None,
 ) -> None:
     """Choose the pairs (passage, item) to screen in a wave, or for the second screening.
 
@@ -565,6 +593,8 @@ def screen_pairs(
         chosen = find.wave_pairs(
             wave, orders, s.items, by_cell, s.t0.astimezone(core.PARIS).date(), done
         )
+        if cells:
+            chosen = batches.keep_cells(chosen, passages, core.load_json(cells))
     core.write_json(pairs, [list(p) for p in chosen])
     typer.echo(f"{len(chosen)} pairs")
 

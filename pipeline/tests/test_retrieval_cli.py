@@ -40,6 +40,7 @@ COMMANDS = [
     "screening-disagreement",
     "live-queries",
     "check-live-queries",
+    "live-branch",
     "select",
     "gates",
     "coder-batches",
@@ -222,3 +223,25 @@ def test_import_owner_files_then_finish_documents_writes_programmes(
         app, [*base, "import-owner-files", "--folder", str(tmp_path), "--candidate", "beta"]
     )
     assert bad.exit_code == 1 and "FAILED" in bad.output
+
+
+def test_live_branch_copies_run_json_documents_and_texts(tmp_path: Path) -> None:
+    run_dir = tmp_path / "run"
+    (run_dir / "text").mkdir(parents=True)
+    core.write_json(run_dir / "run.json", {"run_id": "t", "seed": "s", "t0": "2026-12-19"})
+    core.lock(run_dir, "run.json")
+    rows = [{"doc_id": "d-1", "taken": True}, {"doc_id": "d-2", "taken": False}]
+    core.write_jsonl(run_dir / "documents_live.jsonl", rows)
+    (run_dir / "text" / "d-1.txt").write_text("texte\n", encoding="utf-8")
+    base = ["retrieval", "--run-dir", str(run_dir)]
+    refused = runner.invoke(app, [*base, "live-branch"])
+    assert refused.exit_code != 0  # documents_live.jsonl is not locked
+    core.lock(run_dir, "documents_live.jsonl")
+    out = runner.invoke(app, [*base, "live-branch"])
+    assert out.exit_code == 0 and "live: 1 documents" in out.output
+    live = run_dir / core.LIVE_DIR
+    core.check_lock(live, "run.json")
+    core.check_lock(live, "documents.jsonl")
+    assert [d["doc_id"] for d in core.read_jsonl(live / "documents.jsonl")] == ["d-1"]
+    assert (live / "text" / "d-1.txt").read_text(encoding="utf-8") == "texte\n"
+    assert runner.invoke(app, [*base, "live-branch"]).exit_code != 0  # never twice

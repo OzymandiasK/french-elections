@@ -744,6 +744,21 @@ def merge_screening(run_dir: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def keep_cells(
+    pairs: Iterable[tuple[str, str]],
+    passages: Iterable[Mapping[str, Any]],
+    queries: Iterable[Mapping[str, Any]],
+) -> list[tuple[str, str]]:
+    """Keep the pairs (passage id, item id) whose cell has a live query (deviation 13).
+
+    The live branch screens only the weak cells of section 3.3. A live document never adds a
+    statement to a cell that did not get the live queries.
+    """
+    keep = {core.cell_id(q["candidate_id"], q["item_id"]) for q in queries}
+    owner = {p["passage_id"]: p["candidate_id"] for p in passages}
+    return [(pid, item) for pid, item in pairs if core.cell_id(owner[pid], item) in keep]
+
+
 def full_second_pairs(
     first_rows: Iterable[Mapping[str, Any]],
     second_rows: Iterable[Mapping[str, Any]],

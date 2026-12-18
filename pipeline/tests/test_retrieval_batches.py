@@ -697,3 +697,13 @@ def test_final_screening_prefers_the_resolved_file(tmp_path) -> None:
     assert core.final_screening(tmp_path) == "screening.jsonl"
     (tmp_path / "screening_resolved.jsonl").write_text("", encoding="utf-8")
     assert core.final_screening(tmp_path) == "screening_resolved.jsonl"
+
+
+def test_keep_cells_keeps_only_the_cells_of_the_live_queries() -> None:
+    passages = [
+        {"passage_id": "p1", "candidate_id": "attal"},
+        {"passage_id": "p2", "candidate_id": "riner"},
+    ]
+    queries = [{"candidate_id": "attal", "item_id": "q-core-01", "nr": "L1"}]
+    pairs = [("p1", "q-core-01"), ("p1", "q-core-02"), ("p2", "q-core-01")]
+    assert batches.keep_cells(pairs, passages, queries) == [("p1", "q-core-01")]

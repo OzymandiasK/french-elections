@@ -288,3 +288,51 @@ def test_load_documents_before_live_needs_no_live_file(tmp_path: Path) -> None:
         selection.load_documents(tmp_path)  # the selection needs the live file
     core.write_jsonl(tmp_path / "documents_live.jsonl", [{"doc_id": "d-2", "taken": True}])
     assert len(selection.load_documents(tmp_path, before_live=True)) == 2
+
+
+def test_statements_of_the_live_branch_join_the_main_ones(tmp_path: Path) -> None:
+    doc = {
+        "candidate_id": "attal",
+        "group": "g",
+        "date": "2026-10-01",
+        "date_basis": "published",
+        "date_estimated": False,
+        "taken": True,
+        "code": "OK",
+    }
+
+    def write(folder: Path, did: str, pid: str, stream: str) -> None:
+        folder.mkdir(exist_ok=True)
+        core.write_jsonl(
+            folder / "documents.jsonl", [{**doc, "doc_id": did, "stream": stream, "url": did}]
+        )
+        passage = {"passage_id": pid, "doc_id": did, "candidate_id": "attal"}
+        core.write_jsonl(folder / "passages.jsonl", [{**passage, "items": ["q-core-01"]}])
+        core.write_jsonl(
+            folder / "speakers.jsonl", [{"passage_id": pid, "level": "S1", "code": "OK"}]
+        )
+        line = {"mask_key": mask_key(SEED, pid), "item_id": "q-core-01", "clauses": ["A"]}
+        rows = [{**line, "flags": [], "extract": "x", "code": "OK"}]
+        core.write_jsonl(folder / "screening.jsonl", rows)
+
+    write(tmp_path, "d1", "p1", "O")
+    core.write_jsonl(tmp_path / "documents_live.jsonl", [])
+    assert core.live_inputs(tmp_path) == []
+    live = tmp_path / core.LIVE_DIR
+    write(live, "d2", "p2", "L")
+    assert core.live_inputs(tmp_path) == ["passages.jsonl", "speakers.jsonl", "screening.jsonl"]
+    for name in core.live_inputs(tmp_path):
+        core.lock(live, name)
+    rows = load_statements(tmp_path, SEED, {"attal": "2026-09-15"})
+    assert [(s["statement_id"], s["stream"]) for s in rows] == [
+        ("p1|q-core-01", "O"),
+        ("p2|q-core-01", "L"),
+    ]
+    # a wave reads only the files it names: no live statement
+    named = load_statements(
+        tmp_path, SEED, {"attal": "2026-09-15"}, screening_files=["screening.jsonl"]
+    )
+    assert [s["statement_id"] for s in named] == ["p1|q-core-01"]
+    core.write_jsonl(live / "speakers.jsonl", [])  # a changed live file fails its lock
+    with pytest.raises(ValueError):
+        load_statements(tmp_path, SEED, {"attal": "2026-09-15"})

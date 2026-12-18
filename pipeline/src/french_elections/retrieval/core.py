@@ -125,6 +125,22 @@ def final_screening(run_dir: Path) -> str:
     return SCREENING_RESOLVED if (run_dir / SCREENING_RESOLVED).exists() else SCREENING_MERGED
 
 
+LIVE_DIR: Final = "live"
+
+
+def live_inputs(run_dir: Path) -> list[str]:
+    """Return the locked files of the live branch (``live/``), or ``[]`` if it has none.
+
+    Deviation 13: the documents of the live search (stream L) go through the same steps in
+    the subfolder ``live`` of the run folder. Its passages, speakers and final screening
+    join the main files in the selection and in the evidence.
+    """
+    live = run_dir / LIVE_DIR
+    if not (live / "passages.jsonl").exists():
+        return []
+    return ["passages.jsonl", "speakers.jsonl", final_screening(live)]
+
+
 def lock(run_dir: Path, name: str) -> str:
     """Record the SHA-256 of a finished file in ``locks.json`` and return it.
 

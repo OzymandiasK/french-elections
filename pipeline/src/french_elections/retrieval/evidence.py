@@ -131,19 +131,31 @@ def load_run(
     if packet_index(packets, seed) != list(core.read_jsonl(run_dir / "packet_index.jsonl")):
         raise ValueError("packet_index.jsonl differs from the packets of the locked files")
 
-    def rows(name: str) -> list[Row]:
-        return list(core.read_jsonl(run_dir / name)) if name in names else []
+    live = run_dir / core.LIVE_DIR
+    live_names = core.live_inputs(run_dir)
+    for name in live_names:
+        core.check_lock(live, name)
+    live_locks = core.load_json(live / "locks.json") if live_names else {}
+
+    def rows(name: str, live_name: str | None = None) -> list[Row]:
+        main = list(core.read_jsonl(run_dir / name)) if name in names else []
+        extra = live_name or name
+        return main + (list(core.read_jsonl(live / extra)) if extra in live_names else [])
 
     return {
         "run_id": run.get("run_id", seed),
         "seed": seed,
         "t0": run["t0"],
-        "inputs": {**{name: locks[name] for name in names}, **hashes},
+        "inputs": {
+            **{name: locks[name] for name in names},
+            **{f"{core.LIVE_DIR}/{n}": live_locks[n] for n in live_names},
+            **hashes,
+        },
         "items": items,
         "candidates": sorted(c["id"] for c in core.load_json(frame_path)["candidates"]),
         "documents": load_documents(run_dir),
         "passages": rows("passages.jsonl"),
-        "screening": rows(final),
+        "screening": rows(final, core.final_screening(live) if live_names else None),
         "statements": statements,
         "selection": selection,
         "packets": packets,
