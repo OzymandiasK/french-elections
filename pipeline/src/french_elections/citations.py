@@ -446,7 +446,9 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
 )
 
 # Path-scoped Tier 3 rules (e.g., OFCE publications hosted under ife.eco/ofce/).
-TIER_3_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (("ife.eco", "/ofce"),)
+TIER_3_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
+    ("ife.eco", "/ofce"),
+)
 
 TIER_3_DOI_PREFIXES: Final[tuple[str, ...]] = (
     "10.3386/",  # NBER Working Papers
@@ -1430,11 +1432,10 @@ def _parse_openalex_work(
         else None
     )
 
-    is_peer_reviewed = source_type == "journal" and work_type in {
-        "article",
-        "review",
-        "journal-article",
-    }
+    is_peer_reviewed = (
+        source_type == "journal"
+        and work_type in {"article", "review", "journal-article"}
+    )
     is_meta = _detect_meta_analysis_text(title, venue)
 
     return AcademicWorkRecord(
@@ -1894,7 +1895,9 @@ class CitationGate:
             return []
 
         return [
-            _parse_hal_doc(doc, response.status_code) for doc in docs if isinstance(doc, Mapping)
+            _parse_hal_doc(doc, response.status_code)
+            for doc in docs
+            if isinstance(doc, Mapping)
         ]
 
     async def _resolve_eurlex_cellar(
@@ -2161,7 +2164,10 @@ class CitationGate:
 
         waf_sample = ""
         if status_code == 200 and (
-            not lower_ct or "html" in lower_ct or "xml" in lower_ct or lower_ct.startswith("text/")
+            not lower_ct
+            or "html" in lower_ct
+            or "xml" in lower_ct
+            or lower_ct.startswith("text/")
         ):
             waf_sample = response.text[:8192]
         is_waf = _is_waf_challenge_response(status_code, response.headers, waf_sample)
@@ -2193,10 +2199,8 @@ class CitationGate:
 
         title: str | None = None
         text_snippet: str | None = None
-        if (
-            "html" in lower_ct
-            or "xml" in lower_ct
-            or (not lower_ct and "<html" in response.text[:512].lower())
+        if "html" in lower_ct or "xml" in lower_ct or (
+            not lower_ct and "<html" in response.text[:512].lower()
         ):
             parser = _HtmlMetadataExtractor()
             parser.feed(response.text[:500_000])
@@ -2436,8 +2440,9 @@ class CitationGate:
                 doi=None,
                 venue_or_institution=effective_venue,
             )
-            is_meta_analysis = base_tier <= EvidenceTier.TIER_2 and _detect_meta_analysis_text(
-                url_res.title, citation.title
+            is_meta_analysis = (
+                base_tier <= EvidenceTier.TIER_2
+                and _detect_meta_analysis_text(url_res.title, citation.title)
             )
             if url_res.title:
                 remote_texts.append(url_res.title)
@@ -2520,7 +2525,9 @@ class CitationGate:
                         f"threshold={self.min_passage_overlap:.2f})"
                     )
             else:
-                warnings.append("No remote text/title extracted to verify citation excerpt overlap")
+                warnings.append(
+                    "No remote text/title extracted to verify citation excerpt overlap"
+                )
         elif resolved_title:
             title_overlap, _ = compute_passage_overlap(citation.title, [resolved_title])
             if title_overlap == 0.0 and cellar_fallback_used and remote_texts:
@@ -2682,8 +2689,12 @@ class CitationGate:
         }
         if len(directional_t12) == 1:
             dominant_stance = next(iter(directional_t12))
-            opposite_stance = "contradicting" if dominant_stance == "supporting" else "supporting"
-            has_t13_opposition = any(cit.stance == opposite_stance for cit in tier_1_3)
+            opposite_stance = (
+                "contradicting" if dominant_stance == "supporting" else "supporting"
+            )
+            has_t13_opposition = any(
+                cit.stance == opposite_stance for cit in tier_1_3
+            )
             opposing_t4 = [
                 res
                 for cit, res in verified_pairs
@@ -2730,7 +2741,9 @@ class CitationGate:
         enable_cellar_fallback: bool | None = None,
     ) -> UrlResolutionResult:
         """Synchronous wrapper for `resolve_url`."""
-        return self._run_sync(self.resolve_url(url, enable_cellar_fallback=enable_cellar_fallback))
+        return self._run_sync(
+            self.resolve_url(url, enable_cellar_fallback=enable_cellar_fallback)
+        )
 
     def check_wayback_snapshot_sync(self, url: str) -> WaybackSnapshot:
         """Synchronous wrapper for `check_wayback_snapshot`."""

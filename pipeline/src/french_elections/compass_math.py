@@ -92,7 +92,8 @@ def _validate_likert_response(value: float | None, item_id: str) -> float | None
 def _validate_responses(responses: Mapping[str, float | None]) -> dict[str, float | None]:
     """Validate every entry in a user or candidate response mapping."""
     return {
-        item_id: _validate_likert_response(value, item_id) for item_id, value in responses.items()
+        item_id: _validate_likert_response(value, item_id)
+        for item_id, value in responses.items()
     }
 
 

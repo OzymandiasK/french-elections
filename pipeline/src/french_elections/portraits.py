@@ -69,7 +69,9 @@ DEFAULT_WIKIMEDIA_USER_AGENT = (
 )
 
 _HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
-_VALID_ENGRAVING_MODES: frozenset[str] = frozenset({"copperplate", "stipple", "lithograph"})
+_VALID_ENGRAVING_MODES: frozenset[str] = frozenset(
+    {"copperplate", "stipple", "lithograph"}
+)
 _SUPPORTED_FORMATS: frozenset[str] = frozenset({"WEBP", "PNG", "JPEG"})
 _WIKIMEDIA_API_ENDPOINT = "https://commons.wikimedia.org/w/api.php"
 _ALLOWED_WIKIMEDIA_SUFFIXES = (".wikimedia.org", ".wikipedia.org")
@@ -162,7 +164,9 @@ class WikimediaFetchResult(TypedDict):
 def _validate_hex_color(value: str, field_name: str) -> str:
     """Validate that ``value`` is a 6-digit ``#RRGGBB`` hex color string."""
     if not isinstance(value, str) or not _HEX_COLOR_RE.match(value):
-        raise ValueError(f"{field_name} must be a 6-digit hex color (#RRGGBB), got {value!r}.")
+        raise ValueError(
+            f"{field_name} must be a 6-digit hex color (#RRGGBB), got {value!r}."
+        )
     return value
 
 
@@ -260,20 +264,30 @@ class PortraitStylePreset:
         if self.size_px < 16:
             raise ValueError(f"size_px must be >= 16, got {self.size_px}.")
         if not (0.1 <= self.eye_line_ratio <= 0.9):
-            raise ValueError(f"eye_line_ratio must be in [0.1, 0.9], got {self.eye_line_ratio}.")
+            raise ValueError(
+                f"eye_line_ratio must be in [0.1, 0.9], got {self.eye_line_ratio}."
+            )
         if self.engraving_mode not in _VALID_ENGRAVING_MODES:
             raise ValueError(
                 f"engraving_mode must be one of {sorted(_VALID_ENGRAVING_MODES)}, "
                 f"got {self.engraving_mode!r}."
             )
         if not (0.1 <= self.contrast <= 5.0):
-            raise ValueError(f"contrast must be in [0.1, 5.0], got {self.contrast}.")
+            raise ValueError(
+                f"contrast must be in [0.1, 5.0], got {self.contrast}."
+            )
         if self.line_pitch_px <= 0.0:
-            raise ValueError(f"line_pitch_px must be > 0, got {self.line_pitch_px}.")
+            raise ValueError(
+                f"line_pitch_px must be > 0, got {self.line_pitch_px}."
+            )
         if not (0.0 <= self.hatch_strength <= 1.0):
-            raise ValueError(f"hatch_strength must be in [0.0, 1.0], got {self.hatch_strength}.")
+            raise ValueError(
+                f"hatch_strength must be in [0.0, 1.0], got {self.hatch_strength}."
+            )
         if not (0.0 <= self.paper_grain <= 0.5):
-            raise ValueError(f"paper_grain must be in [0.0, 0.5], got {self.paper_grain}.")
+            raise ValueError(
+                f"paper_grain must be in [0.0, 0.5], got {self.paper_grain}."
+            )
         if self.gamma <= 0.0:
             raise ValueError(f"gamma must be > 0, got {self.gamma}.")
 
@@ -424,7 +438,9 @@ def get_style_preset(name: str, **overrides: Any) -> PortraitStylePreset:
     key = name.strip().lower()
     if key not in STYLE_PRESETS:
         available = ", ".join(sorted(STYLE_PRESETS))
-        raise KeyError(f"Unknown portrait preset {name!r}. Available presets: {available}.")
+        raise KeyError(
+            f"Unknown portrait preset {name!r}. Available presets: {available}."
+        )
     preset = STYLE_PRESETS[key]
     return preset.with_overrides(**overrides) if overrides else preset
 
@@ -432,8 +448,9 @@ def get_style_preset(name: str, **overrides: Any) -> PortraitStylePreset:
 def _prepare_rgb_image(image: Image.Image, paper_rgb: tuple[int, int, int]) -> Image.Image:
     """Orient EXIF metadata and flatten alpha transparency onto paper ground."""
     oriented = ImageOps.exif_transpose(image)
-    has_alpha = oriented.mode in ("RGBA", "LA") or (
-        oriented.mode == "P" and "transparency" in oriented.info
+    has_alpha = (
+        oriented.mode in ("RGBA", "LA")
+        or (oriented.mode == "P" and "transparency" in oriented.info)
     )
     if has_alpha:
         rgba = oriented.convert("RGBA")
@@ -526,7 +543,9 @@ def _apply_copperplate_screen(
 
     # Subtle luminance-coupled phase bend mimics burin lines following facial contour.
     phase_warp = 0.35 * lum
-    primary_wave = 0.5 + 0.5 * np.sin((2.0 * math.pi / preset.line_pitch_px) * u + phase_warp)
+    primary_wave = 0.5 + 0.5 * np.sin(
+        (2.0 * math.pi / preset.line_pitch_px) * u + phase_warp
+    )
 
     midtone_env = 4.0 * lum * (1.0 - lum)
     hatch_mod = (primary_wave - 0.5) * (0.35 + 0.65 * midtone_env)
@@ -835,14 +854,16 @@ def render_guilloche_seal_svg(
     rule_hex = _mix_hex(paper_hex, ink_hex, 0.68)
     hatch_hex = _mix_hex(paper_hex, ink_hex, 0.88)
 
-    sig = hashlib.sha256(f"{clean_label}|{paper_hex}|{ink_hex}|{accent_hex}".encode()).hexdigest()[
-        :8
-    ]
+    sig = hashlib.sha256(
+        f"{clean_label}|{paper_hex}|{ink_hex}|{accent_hex}".encode()
+    ).hexdigest()[:8]
     uid = f"seal_{sig}"
 
     font_size = 46 if len(clean_label) == 1 else 35 if len(clean_label) == 2 else 28
     rosette_primary = _build_guilloche_path(60.0, 60.0, 47.4, 1.4, 24)
-    rosette_secondary = _build_guilloche_path(60.0, 60.0, 47.4, 1.05, 24, phase_rad=math.pi / 2.0)
+    rosette_secondary = _build_guilloche_path(
+        60.0, 60.0, 47.4, 1.05, 24, phase_rad=math.pi / 2.0
+    )
 
     parts = [
         (
@@ -975,7 +996,9 @@ def _is_wikimedia_host(hostname: str | None) -> bool:
     if not hostname:
         return False
     host = hostname.lower()
-    return host in ("wikimedia.org", "wikipedia.org") or host.endswith(_ALLOWED_WIKIMEDIA_SUFFIXES)
+    return host in ("wikimedia.org", "wikipedia.org") or host.endswith(
+        _ALLOWED_WIKIMEDIA_SUFFIXES
+    )
 
 
 def parse_wikimedia_commons_file(source_url: str) -> str:
@@ -996,7 +1019,9 @@ def parse_wikimedia_commons_file(source_url: str) -> str:
     """
     parsed = urllib.parse.urlparse(source_url.strip())
     if parsed.scheme not in ("http", "https") or not _is_wikimedia_host(parsed.hostname):
-        raise ValueError(f"Expected a Wikimedia/Wikipedia HTTP(S) URL, got {source_url!r}.")
+        raise ValueError(
+            f"Expected a Wikimedia/Wikipedia HTTP(S) URL, got {source_url!r}."
+        )
 
     raw_title: str | None = None
     if parsed.path.startswith("/wiki/"):
@@ -1008,7 +1033,9 @@ def parse_wikimedia_commons_file(source_url: str) -> str:
             raw_title = urllib.parse.unquote(titles[0])
 
     if not raw_title:
-        raise ValueError(f"Could not extract a Wikimedia File: title from URL {source_url!r}.")
+        raise ValueError(
+            f"Could not extract a Wikimedia File: title from URL {source_url!r}."
+        )
 
     lowered = raw_title.lower()
     for prefix in _FILE_NAMESPACE_PREFIXES:
@@ -1191,12 +1218,16 @@ def fetch_wikimedia_portrait(
     """
     clean_ua = user_agent.strip()
     if not clean_ua:
-        raise ValueError("A descriptive, non-empty Wikimedia User-Agent string is required.")
+        raise ValueError(
+            "A descriptive, non-empty Wikimedia User-Agent string is required."
+        )
 
     clean_url = source_url.strip()
     parsed = urllib.parse.urlparse(clean_url)
     if parsed.scheme not in ("http", "https") or not _is_wikimedia_host(parsed.hostname):
-        raise ValueError(f"Expected a Wikimedia/Wikipedia HTTP(S) URL, got {source_url!r}.")
+        raise ValueError(
+            f"Expected a Wikimedia/Wikipedia HTTP(S) URL, got {source_url!r}."
+        )
 
     is_direct_upload = (parsed.hostname or "").lower() == "upload.wikimedia.org"
     file_title: str | None = None
@@ -1309,11 +1340,17 @@ def _coerce_credit_entry(
         source_url = entry.source_url
         normalized = entry
     elif isinstance(entry, Mapping):
-        candidate_id = str(entry.get("candidate_id") or entry.get("candidateId") or "").strip()
-        name = str(entry.get("name") or entry.get("candidate_name") or "").strip()
+        candidate_id = str(
+            entry.get("candidate_id") or entry.get("candidateId") or ""
+        ).strip()
+        name = str(
+            entry.get("name") or entry.get("candidate_name") or ""
+        ).strip()
         author = str(entry.get("author") or "").strip()
         license_name = str(entry.get("license") or "").strip()
-        source_url = str(entry.get("source_url") or entry.get("sourceUrl") or "").strip()
+        source_url = str(
+            entry.get("source_url") or entry.get("sourceUrl") or ""
+        ).strip()
         normalized = PortraitCreditEntry(
             candidate_id=candidate_id,
             name=name,
@@ -1330,7 +1367,8 @@ def _coerce_credit_entry(
         )
     else:
         raise TypeError(
-            f"Credit entry must be a PortraitCreditEntry or mapping, got {type(entry).__name__}."
+            "Credit entry must be a PortraitCreditEntry or mapping, "
+            f"got {type(entry).__name__}."
         )
 
     missing = [
@@ -1345,7 +1383,9 @@ def _coerce_credit_entry(
         if not val
     ]
     if missing:
-        raise ValueError(f"Portrait credit entry is missing required fields: {', '.join(missing)}.")
+        raise ValueError(
+            f"Portrait credit entry is missing required fields: {', '.join(missing)}."
+        )
     return normalized
 
 

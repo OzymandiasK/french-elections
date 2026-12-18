@@ -73,10 +73,8 @@ class IdentityLeakError(ValueError):
         detail = ", ".join(
             f"{lang}={tokens!r}" for lang, tokens in sorted(matches.items()) if tokens
         )
-        prefix = (
-            f"Identity leak detected in blind proposition {blind_id}: "
-            if blind_id
-            else ("Identity leak detected in blind proposition: ")
+        prefix = f"Identity leak detected in blind proposition {blind_id}: " if blind_id else (
+            "Identity leak detected in blind proposition: "
         )
         super().__init__(f"{prefix}{detail}")
 
@@ -757,7 +755,9 @@ def _serialize_neutralization_item(
 
         return payload
 
-    raise TypeError(f"Unsupported neutralization item type at index {idx}: {type(entry).__name__}")
+    raise TypeError(
+        f"Unsupported neutralization item type at index {idx}: {type(entry).__name__}"
+    )
 
 
 def _check_neutralization_item_leaks(
@@ -883,7 +883,9 @@ def build_framing_neutralization_prompt(
         serialized_items.append(item_payload)
 
     payload_json = json.dumps(serialized_items, indent=2, ensure_ascii=False)
-    neutralized_schema = '{"fr": "...", "en": "..."}' if output_bilingual else '"..."'
+    neutralized_schema = (
+        '{"fr": "...", "en": "..."}' if output_bilingual else '"..."'
+    )
     bilingual_rule = (
         "5. Output `neutralized_proposition` as balanced bilingual JSON "
         '`{"fr": "...", "en": "..."}` directly compatible with Stage 3 blind scoring, '
@@ -1269,7 +1271,9 @@ def _extract_model_score(result: Mapping[str, Any], label: str) -> float:
             if isinstance(val, bool) or not isinstance(val, (int, float)):
                 raise TypeError(f"{label} score must be numeric, got {type(val).__name__}")
             return float(val)
-    raise ValueError(f"{label}_result must include a numeric 'empirical_support_score' or 'score'")
+    raise ValueError(
+        f"{label}_result must include a numeric 'empirical_support_score' or 'score'"
+    )
 
 
 def _extract_model_consensus(result: Mapping[str, Any], label: str) -> ConsensusStrength:
@@ -1278,7 +1282,9 @@ def _extract_model_consensus(result: Mapping[str, Any], label: str) -> Consensus
         if key in result and result[key] is not None:
             val = result[key]
             return val if isinstance(val, ConsensusStrength) else ConsensusStrength(str(val))
-    raise ValueError(f"{label}_result must include 'consensus_strength' or 'consensus'")
+    raise ValueError(
+        f"{label}_result must include 'consensus_strength' or 'consensus'"
+    )
 
 
 def _extract_model_id(result: Mapping[str, Any], label: str) -> str | None:
@@ -1512,7 +1518,8 @@ def relink_locked_evaluations(
     unknown_cits = set(cit_map) - set(vault)
     if unknown_cits:
         raise RelinkIntegrityError(
-            f"citations_by_blind_id contains unknown blind_ids not in vault: {sorted(unknown_cits)}"
+            f"citations_by_blind_id contains unknown blind_ids not in vault: "
+            f"{sorted(unknown_cits)}"
         )
 
     # First pass: strict blind-side validation & zero-normative-scoring gate

@@ -274,7 +274,9 @@ def _claim_passes_bilingual_parity(claim: Claim) -> bool:
 
     for citation in claim.citations:
         if citation.orientation_disclosure is not None:
-            pairs.append((citation.orientation_disclosure.fr, citation.orientation_disclosure.en))
+            pairs.append(
+                (citation.orientation_disclosure.fr, citation.orientation_disclosure.en)
+            )
     for revision in claim.revisions:
         pairs.append((revision.reason.fr, revision.reason.en))
     for annotation in claim.editorial_annotations:
@@ -359,7 +361,8 @@ def compute_coverage_symmetry(
     total_domains = len(all_domains)
 
     counts: dict[str, dict[PolicyDomain, int]] = {
-        cid: {domain: 0 for domain in all_domains} for cid in unique_candidates
+        cid: {domain: 0 for domain in all_domains}
+        for cid in unique_candidates
     }
 
     for claim in claims:
@@ -656,7 +659,9 @@ def evaluate_calibration_benchmark_detailed(
     max_drift = float(np.max(errors_arr))
     pass_rate = passed_count / len(benchmark_items)
     passed = (
-        pass_rate >= min_pass_rate and mae <= max_allowed_mae and max_drift <= max_allowed_drift
+        pass_rate >= min_pass_rate
+        and mae <= max_allowed_mae
+        and max_drift <= max_allowed_drift
     )
 
     result = CalibrationBenchmarkResult(
@@ -905,10 +910,14 @@ def krippendorff_alpha(
     paired_rows: list[tuple[float, float]] = []
     for idx, (val_a, val_b) in enumerate(zip(ratings_a, ratings_b, strict=True)):
         checked_a = (
-            _validate_finite_rating(val_a, f"ratings_a[{idx}]") if val_a is not None else None
+            _validate_finite_rating(val_a, f"ratings_a[{idx}]")
+            if val_a is not None
+            else None
         )
         checked_b = (
-            _validate_finite_rating(val_b, f"ratings_b[{idx}]") if val_b is not None else None
+            _validate_finite_rating(val_b, f"ratings_b[{idx}]")
+            if val_b is not None
+            else None
         )
         if checked_a is not None and checked_b is not None:
             paired_rows.append((checked_a, checked_b))

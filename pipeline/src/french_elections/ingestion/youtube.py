@@ -792,7 +792,9 @@ def fetch_ytdlp_captions(
     with factory(ydl_opts) as ydl:
         info = ydl.extract_info(video_url, download=False) or {}
 
-    track = _select_caption_track(info.get("subtitles"), lang, preferred_format, prefer_orig=False)
+    track = _select_caption_track(
+        info.get("subtitles"), lang, preferred_format, prefer_orig=False
+    )
     if track is None and allow_auto_captions:
         track = _select_caption_track(
             info.get("automatic_captions"), lang, preferred_format, prefer_orig=True
@@ -959,7 +961,8 @@ def verify_quote_against_transcript(
 
     if isinstance(min_similarity, bool) or not isinstance(min_similarity, (int, float)):
         raise TypeError(
-            f"min_similarity must be a finite number in [0, 1], got {type(min_similarity).__name__}"
+            "min_similarity must be a finite number in [0, 1], "
+            f"got {type(min_similarity).__name__}"
         )
     if not math.isfinite(min_similarity) or not (0.0 <= min_similarity <= 1.0):
         raise ValueError(f"min_similarity must be finite and within [0, 1], got {min_similarity!r}")
@@ -1015,7 +1018,9 @@ def verify_quote_against_transcript(
     content_tokens = {tok for tok in quote_tokens if len(tok) >= 3} or set(quote_tokens)
 
     candidate_starts = [
-        idx for idx, toks in enumerate(seg_tokens_list) if content_tokens.intersection(toks)
+        idx
+        for idx, toks in enumerate(seg_tokens_list)
+        if content_tokens.intersection(toks)
     ]
     if not candidate_starts:
         candidate_starts = list(range(len(segments)))
@@ -1096,7 +1101,9 @@ def verify_quote_against_transcript(
     timestamped_url = (
         build_timestamped_youtube_url(resolved_vid, verified_start) if resolved_vid else None
     )
-    nocookie_url = build_nocookie_embed_url(resolved_vid, verified_start) if resolved_vid else None
+    nocookie_url = (
+        build_nocookie_embed_url(resolved_vid, verified_start) if resolved_vid else None
+    )
 
     return TranscriptVerificationResult(
         verified=verified,
