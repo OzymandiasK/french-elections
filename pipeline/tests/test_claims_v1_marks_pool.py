@@ -807,3 +807,13 @@ def test_cost_test_keys_are_fixed_and_split() -> None:
     assert cost_test_keys(list(reversed(keys)), "seed-x") == first
     assert cost_test_keys(keys, "seed-y") != first
     assert cost_test_keys(keys[:5], "seed-x") == sorted(keys[:5])
+
+
+def test_blind_text_check_ignores_the_word_marche_with_accent() -> None:
+    from french_elections import blinding
+    from french_elections.claims_v1.score import _assert_clean_blind_text
+
+    _assert_clean_blind_text("Les contrôles en marché imparfaitement concurrentiel.", "x")
+    _assert_clean_blind_text("Les marchés EN MARCHÉS ouverts.", "x")
+    with pytest.raises(blinding.IdentityLeakError):
+        _assert_clean_blind_text("Le parti En Marche a voté.", "x")

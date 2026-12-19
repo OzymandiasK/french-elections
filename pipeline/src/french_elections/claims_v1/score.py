@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -111,9 +112,15 @@ def _is_http_url(value: Any) -> bool:
     return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
 
 
+# The leak check strips accents, so the common word "marché" ("market", as in "en marché
+# concurrentiel") matches the party name "En Marche". Only the accented word is ignored;
+# "En Marche" without an accent is still a leak (deviation 26).
+_MARKET_WORD: Final[re.Pattern[str]] = re.compile(r"(?i)marché(s?)(?![a-z0-9])")
+
+
 def _assert_clean_blind_text(text: str, context: str) -> None:
     """Raise ``IdentityLeakError`` if candidate or party tokens appear in ``text``."""
-    leaks = blinding.find_identity_leaks(text)
+    leaks = blinding.find_identity_leaks(_MARKET_WORD.sub("marketword", text))
     if leaks:
         raise blinding.IdentityLeakError({context: leaks})
 
