@@ -453,6 +453,21 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Final batch 004a:** moderate 7, contested 2, high 2, insufficient_data 1.
 - A step that failed on a lock (`check-stage4` tried to lock `citations_batch_004.json` of round 1) was repaired by archiving that file with its hash and running the step again; the result hash is the same as the first try.
 
+### Part B — batch 004b (34 claims; deviations 28 and 29, 2026-12-19)
+
+- **Owner go:** 2026-12-19 15:22 UTC. Run in the subfolder `batch_004b/` with a byte copy of `run.json` (lock `cef82d0c30ad`, same as the main folder) and its own `locks.json`.
+- **Envelope:** `envelope_batch_004b.json` (`d93f6786fc49`), 34 propositions, 0 identity leaks; no claim key is shared with batch 004a (12 + 34 = 46).
+- **Q3, Gemini scorer** (`gemini-4-neon-xhigh` through agy, 3 folders, 2 at a time, 15:16 to 16:20 UTC): 34 kept, 0 rejected; 1,742,098 tokens (598,484 + 616,745 + 526,869). `scores_gemini.json` `39b42b7e9775`, `citations_gemini.json` `3a6f8fb045f7`.
+- **Q4, Claude scorer** (3 Opus Claude Code subagents, one per folder, about 25 minutes each): 34 kept, 0 rejected; 670,035 subagent tokens (224,505 + 237,064 + 208,466). `scores_claude.json` `8eadde386f31`, `citations_claude.json` `acfeb835be01`. The prompt added the Tier 4 disclosure reminder (deviation 28 b).
+- **Raw agreement:** mean absolute score difference 7.0 points over 32 claims scored by both (maximum 24); same consensus class on 24 of 34.
+- **Live citation audit:** Gemini 184 of 207 verified (23 failures: 16 Tier 4 without disclosure, 6 excerpt-overlap failures, 1 URL failure); Claude 91 of 99 (8 failures: 4 Tier 4 without disclosure, 3 excerpt-overlap failures, 1 URL failure). `citation_audit_gemini.json` `340dd02336b1`, `citation_audit_claude.json` `adf38e2b341c`. Some official sources still fall to Tier 4 (for example campusfrance.org, energie-info.fr, lassuranceretraite.fr); the rule was not changed again during the batch (limit).
+- **Reconciliation:** 19 agreed, 15 escalated (`reconciled.json`, `de43c1570f11`).
+- **Stage 4 input mask** (deviation 29, commit `6c64535`): 9 masks in 6 of the 15 items (party group named as amendment author, author first names that match a candidate token, "Renaissance" in a paper title, "RN" inside "Bjørn").
+- **Q5, Stage 4** (Opus Claude Code subagent, 164,689 tokens, 7.9 minutes): 15 lines; moderate 9, high 2, contested 2, insufficient_data 2. The adjudicator did not use facts that the judges cited without a verified citation.
+- **Result:** `evaluations_batch_004.json` (`bb2adbb0d1f1`), `citations_batch_004.json` (`6f05e838f3ea`): moderate 25, high 4, contested 3, insufficient_data 2.
+- **All 46 claims (004a + 004b):** moderate 32, high 6, contested 5, insufficient_data 3.
+- **Cost:** $0 on the Anthropic API and $0 on Vertex. Gemini: 1,742,098 tokens. Claude plan: about 0.83 M subagent tokens.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -488,3 +503,5 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
 - 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
 - 2026-12-19 15:20 UTC: Tier 4 classifier fix (deviation 27); batch 004a audited, reconciled and adjudicated again.
+
+- 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).\n
