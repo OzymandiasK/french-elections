@@ -162,6 +162,13 @@ def _build_scoring_instruction(
         "When `consensus_strength` is `insufficient_data`, set "
         "`empirical_support_score` to `null`.\n"
         "When `consensus_strength` is `contested`, include at least 2 `schools_of_thought`.\n"
+        "Each entry in `schools_of_thought` must include: `label`, `core_assumptions` and\n"
+        "`empirical_estimate_summary` (each a bilingual object with `fr` and `en`),\n"
+        "`citation_ids` (at least one cited id), and optional numbers `estimate_low` and\n"
+        "`estimate_high`. Example: "
+        '{"label": {"fr": "...", "en": "..."}, "core_assumptions": {"fr": "...", "en": "..."}, '
+        '"empirical_estimate_summary": {"fr": "...", "en": "..."}, "estimate_low": null, '
+        '"estimate_high": null, "citation_ids": ["<citation_id>"]}\n'
         "Each entry in `proposed_citations` must include: `id`, `title`, `authors`, `year`,\n"
         "`venue_or_institution`, `tier` (1..4), `doi` or `url`, `excerpt`, and `stance`\n"
         "(`supporting`, `contradicting`, or `contextual`).\n\n"
