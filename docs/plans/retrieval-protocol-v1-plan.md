@@ -257,6 +257,6 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | P8 (adjudication, values) | Done. Neon Medium, 94 cases. 306 values, 174 `null`. `evidence.json` locked; replay gives the same bytes. Comparison with v0.3.0: 211 same, 111 half point, 40 sign, 115 to `null`, 3 new values. |
 | Owner decisions before P9 | Taken 2026-12-18: accept the domain agreement and publish AC1 (deviation 19); owner list skipped for now, cells marked open (deviation 20). |
 | P9 (integration v0.3.1) | Seeds written (`e5c7131`) by `fe-pipeline stance-release write`. Checks: 3 deepen items below the variance rule, Philippe below the ranking rule. Owner: ship, and run a supplement search (deviation 22). |
-| Supplement search | 105 `null` cells (at most 10 for each candidate), `gemini-helium-high`, period from 2022-01-01. Then script check, speaker check, coders A and B, adjudication, as in P4 to P8. |
-| P10 | After the supplement. |
+| Supplement search | Done 2026-12-19: 105 cells searched, 140 statements kept, 70 cells coded, 58 new values. Final v0.3.1 seed `6f86f11` (364 values; owner exceptions q-deep-16, q-deep-23). |
+| P10 | Reviews (Opus subagent, Neon High). Stop before push, tag or deploy. |
 | Q1 to Q6 (part B) | Approved by the owner on 2026-12-18 01:30 UTC. Tools merged (`97a056b`). Started 2026-12-18 22:27 UTC with the claim marks (first written as 22:45 by mistake); staffing in deviations 18 and 21. The marks gate failed (18.4 %, deviation 23): part B waits for the owner. |

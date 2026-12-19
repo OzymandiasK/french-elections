@@ -345,6 +345,21 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Script check (`steps.py verify`, polite fetch with robots.txt, gate G1 exact text, period 2022-01-01 to 2026-12-18): 140 kept, 33 rejected (16 page not readable, 15 G1 quote not on the page, 2 no date). The 140 statements cover 73 cells. Date basis: page 82, searcher 58 (flag `date_estimated`). 22 statements are before 2024-07-08 (flag `before_window`). Files: `cells.json` `eea7717f9d518ff9`, `kept.jsonl` `2c69347849746b87`, `rejected.jsonl` `1c498d335e8a53b5` (sha256, first 16).
 - Speaker check: the 28 statements on a campaign host of the candidate get S2 by script. The other 112 went to `gemini-4-hydrogen-medium` (rule of the owner: Sonnet steps run on Hydrogen Medium), 2 folders of 56, 00:20 to 00:24:47 UTC, 156,430 Gemini tokens. A level counts only if its proof is a copy of the shown text. Result: S1 50, S2 83, none 7. `statements.jsonl` `8c0c319818c9a4e1`.
 - Packets: 70 cells, 133 statements, masked as in P7; gate G9 (identity mask): 0 leaks. `packets.json` `b4ca031216f26d1f`. Coder A (`claude-opus-5-5`, effort medium, Batch API, 2 requests, 39,354 input tokens counted) and coder B (`gemini-helium-high`, 2 folders) started at 00:27 UTC.
+- Coder A (`claude-opus-5-5`, effort medium): batch `msgbatch_01PJvpQ5EHRBb5H44JnJAvEB`, 2 of 2 succeeded, 39,354 input and 23,727 output tokens, 0.316 USD. One packet lacked 2 lines; it went alone in gap batch (1,298 input, 470 output tokens, 0.0073 USD), as in P7. Its lines replace that packet only. `coding_a.jsonl` lock `d90355e490be`.
+- Coder B (`gemini-helium-high`, 2 folders, 00:24 to 00:27:44 UTC): 276 of 276 lines, 190,702 Gemini tokens. `coding_b.jsonl` lock `2b372b1ea81b`.
+- Agreement (same measures as P7; the gate stops below 0.67): 70 cells, 53 with a value from both coders; alpha 0.957, kappa 0.680, AC1 0.855, raw agreement 0.90, 0 opposite signs. Kappa is in the warning band (0.67 to 0.80): go, with a warning.
+- Adjudication: 32 cases, `gemini-4-neon-medium`, one agent, 173 s, 95,729 Gemini tokens; no other file changed. Decisions: balance 8, oppose_partial 8, null 7, support_partial 4, support 3, oppose 2. `adjudication.jsonl` lock `927ab33ede07`.
+- Values (`stance_supplement.evidence_cells`: rule 6.3, value rule, public quote as in the main run): 58 values, 12 still `null`. By candidate: retailleau 8; attal, lepen, philippe, villepin 7; lisnard, roussel 6; dupont-aignan 4; glucksmann, zemmour 3; riner 0. 10 values rest on a statement before 2024-07-08 (`before_window`); 24 on a date from the searcher (`date_estimated`). `supplement_cells.json` lock `9f517a1719f1`.
+- Claude spot check of the cells on q-deep-14 and q-deep-23 against their quotes: each value follows the quote and the clause codes. Limit: the retailleau q-deep-23 quote is a press report that holds his quoted words (speaker S1 accepted).
+- Files: `data/runs/retrieval-v1/supplement/` (page text Git-ignored).
+
+### P9 — final v0.3.1 seed (with the supplement)
+
+- `fe-pipeline stance-release write --supplement supplement/supplement_cells.json --variance-exception q-deep-16 --variance-exception q-deep-23` (commit `6f86f11`). The merge replaces only `null` cells (test). 364 values (306 + 58), 116 `null`. The evidence file holds `supplement_sha256` and `replaces_null_type` for each supplement cell.
+- Variance (rule D20, at least 0.15 for a deepen item): q-deep-14 now passes; q-deep-16 (0.035) and q-deep-23 (0.122) stay below and carry the owner exception; `validate-all`: 10 passed, 1 WARN, 0 failed. Core items below 0.15 (no rule): q-core-05 0.122, q-core-15 0.109.
+- Coverage (values of 40): melenchon 40, lisnard 40, retailleau 39, dupont-aignan 34, attal 33, villepin 31, lepen 30, roussel 30, glucksmann 28, zemmour 27, philippe 26, riner 6. All candidates except riner pass the ranking rule (half of the items) and the partial-coverage rule of the web (50 %).
+- Compass against CHES (9 candidates): mean distance 0.1941 (v0.3.0: 0.3225); Pearson r economic 0.955, GAL-TAN 0.978.
+- Checks: Python 893 passed, 1 failed (`test_repo_and_data_paths`, worktree folder name, known). Web 141 of 141, typecheck and lint pass, build passes. Tests that fix data facts are updated to v0.3.1; the parity fixture is regenerated.
 
 ### Part B — claim marks
 
@@ -380,3 +395,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 22:19 UTC: P7 (both coders, format repair, agreement gate passed).
 - 2026-12-18 22:26 UTC: P8, values, evidence, replay, reports; agreement by group below 0.67 for 2 domains (stop for the owner).
 - 2026-12-18 22:42 UTC: owner decisions after P8, P9 integration and checks, supplement search started, part B marks (gate failed).
+- 2026-12-19 00:37 UTC: supplement search coded and merged; final v0.3.1 seed; checks.
