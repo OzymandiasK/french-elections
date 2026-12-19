@@ -29,7 +29,7 @@ from french_elections.retrieval.freeze import on_host
 PER_CANDIDATE: Final[int] = 10
 SALT: Final[str] = "supplement|"
 START: Final[str] = "2022-01-01"
-END: Final[str] = "2026-12-18"
+END: Final[str] = "2026-12-19"  # the day of T0 (Paris)
 MAX_PER_CELL: Final[int] = 3
 CONTEXT_CHARS: Final[int] = 1500
 
@@ -43,7 +43,7 @@ statement or on one of its clauses.
 ## Rules
 
 - Use web search and open each page that you use. Use only text that you read on the page.
-- Period: from 2022-01-01 to 2026-12-18. The date is the date of the statement.
+- Period: from 2022-01-01 to 2026-12-19. The date is the date of the statement.
 - Accept only these kinds:
   - `own_words`: the person speaks or writes (interview, speech, article signed by the
     person, statement of the person on the web page of a newspaper, of a chamber or of the
@@ -157,10 +157,66 @@ def _in_period(day: str | None) -> bool:
         return False
 
 
+PARTY_ROLES: Final[frozenset[str]] = frozenset(
+    {"party_president", "party_leader_without_title", "founder", "official_2027_candidate"}
+)
+
+
+def statement_date(
+    page_day: str | None, first_capture: Callable[[str], str | None], url: str
+) -> tuple[str, str]:
+    """Return ``(day, basis)`` with protocol rule 2.7, adapted to the supplement period.
+
+    A page with a date keeps it (``page``). Without a date, the first Wayback capture
+    gives the day (``wayback``); a capture before the period gives the first day of the
+    period (``period_start``). Without a capture, the day is T0 (``t0``). The date that the
+    searcher wrote is never used.
+    """
+    if page_day:
+        return page_day, "page"
+    capture = first_capture(url)
+    if capture is None:
+        return END, "t0"
+    if capture < START:
+        return START, "period_start"
+    return capture, "wayback"
+
+
+def script_level(
+    cand: str,
+    url: str,
+    day: str,
+    hosts: Mapping[str, Mapping[str, str]],
+    leaders: Mapping[str, Sequence[Mapping[str, Any]]],
+) -> tuple[str | None, str | None]:
+    """Return ``(level, proof)`` by script, as ``batches.script_speaker_rows`` does in P4.
+
+    A campaign host of the candidate is S2. A party host is S3 only if ``day`` is in a
+    period where the candidate leads the party (roles of ``PARTY_ROLES``), else ``none``.
+    Other hosts return ``(None, None)``: the speaker checker decides.
+    """
+    role = next((r for h, r in hosts.get(cand, {}).items() if on_host(url, h)), None)
+    if role == "campaign":
+        return "S2", f"campaign host of the candidate: {url}"
+    if role == "party":
+        led = any(
+            (r["start"] or "") <= day and (r["end"] is None or day <= r["end"])
+            for r in leaders.get(cand, [])
+            if r["role"] in PARTY_ROLES
+        )
+        return (
+            "S3" if led else "none"
+        ), f"party host, {'leader' if led else 'not leader'} on {day}"
+    return None, None
+
+
 def verify(
     found: Iterable[Mapping[str, Any]],
     read_page: Callable[[str], tuple[str, str | None]],
     hosts: Mapping[str, Mapping[str, str]],
+    leaders: Mapping[str, Sequence[Mapping[str, Any]]],
+    first_capture: Callable[[str], str | None],
+    sample: Iterable[str],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Check each found statement by script. Return (kept, rejected).
 
@@ -170,11 +226,13 @@ def verify(
     1. the cell is in the sample and the kind is allowed;
     2. the page can be read (polite fetch, robots.txt);
     3. gate G1: the quote is in the page text, after normalisation;
-    4. the date is in the period. The page date wins over the searcher's date.
+    4. the date (rule 2.7, :func:`statement_date`) is in the period.
 
-    A host of the candidate with the role ``campaign`` gives the level S2 by script. Other
-    statements go to the speaker checker.
+    The level of a campaign or party host of the candidate comes from :func:`script_level`.
+    A statement with the level ``none`` is rejected. Other statements go to the speaker
+    checker.
     """
+    allowed = set(sample)
     kept, rejected = [], []
     seen: set[tuple[str, str]] = set()
     per_cell: dict[str, int] = {}
@@ -182,6 +240,9 @@ def verify(
         cell, url, quote = str(row["cell"]), str(row["url"]), str(row.get("quote") or "")
         cand = cell.split("|")[0]
         base = {"cell": cell, "url": url, "quote": quote}
+        if cell not in allowed:
+            rejected.append({**base, "reason": "cell not in the sample"})
+            continue
         if row.get("kind") not in ("own_words", "campaign_site", "programme") or not quote:
             rejected.append({**base, "reason": "kind or quote"})
             continue
@@ -197,15 +258,14 @@ def verify(
         if not ok:
             rejected.append({**base, "reason": "G1: quote not in the page"})
             continue
-        day = page_day or row.get("date")
-        basis = "page" if page_day else "searcher"
-        if not _in_period(day):
+        day, basis = statement_date(page_day, first_capture, url)
+        if not START <= day <= END:
             rejected.append({**base, "reason": f"date {day} outside {START} to {END}"})
             continue
-        role = next(
-            (r for h, r in hosts.get(cand, {}).items() if on_host(url, h)),
-            None,
-        )
+        level, proof = script_level(cand, url, day, hosts, leaders)
+        if level == "none":
+            rejected.append({**base, "reason": f"G4: {proof}"})
+            continue
         seen.add((cell, quote))
         per_cell[cell] = per_cell.get(cell, 0) + 1
         norm = core.normalise(text)
@@ -214,12 +274,12 @@ def verify(
             {
                 **base,
                 "statement_id": f"sup-{core.sha256_text(cell + url + quote)[:16]}",
-                "date": str(day),
+                "date": day,
                 "date_basis": basis,
+                "searcher_date": row.get("date"),
                 "kind": row["kind"],
-                "host_role": role,
-                "level": "S2" if role == "campaign" else None,
-                "proof": f"campaign host of the candidate: {url}" if role == "campaign" else None,
+                "level": level,
+                "proof": proof,
                 "before": norm[max(0, at - CONTEXT_CHARS) : at] if at >= 0 else "",
                 "after": norm[at + len(quote) : at + len(quote) + CONTEXT_CHARS] if at >= 0 else "",
             }
@@ -281,17 +341,17 @@ def packets(
     seed: str,
     t0: datetime,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
-    """Return the masked packets and the statement groups of the cells with an S1 or S2 level.
+    """Return the masked packets and the statement groups of the cells with a level S1 to S3.
 
     The statements of a cell are sorted newest first, then by seed, as in P6. A statement
     before 2024-07-08 gets the flag ``before_window``; the owner accepted 2022 as the start
-    (deviation 22). A date from the searcher (the page shows no date) gets ``date_estimated``.
+    (deviation 22). A date that the page does not show (rule 2.7) gets ``date_estimated``.
     """
     groups: dict[str, list[dict[str, Any]]] = {}
     for s in statements:
-        if s["level"] in ("S1", "S2"):
+        if s["level"] in ("S1", "S2", "S3"):
             flags = ["before_window"] if s["date"] < core.WINDOW_START.isoformat() else []
-            if s.get("date_basis") == "searcher":
+            if s.get("date_basis") != "page":
                 flags.append("date_estimated")
             groups.setdefault(s["cell"], []).append(
                 {

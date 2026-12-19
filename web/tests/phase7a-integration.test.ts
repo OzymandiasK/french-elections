@@ -151,6 +151,8 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     const varianceExceptions = new Set(
       Object.keys(stanceSeed.metadata.deepen_variance_exceptions ?? {}),
     );
+    // The owner accepted exactly these two items; a new item below the rule must fail.
+    assert.deepEqual([...varianceExceptions].sort(), ["q-deep-16", "q-deep-23"]);
     const activeIds = corpus.compassCandidates.map((c) => c.id);
     const answered = new Set<string>(
       corpus.quizItems.filter((q) => q.tier === "core_15").map((q) => q.id),

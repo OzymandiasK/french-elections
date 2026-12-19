@@ -171,3 +171,25 @@ def test_supplement_rationale_names_the_search() -> None:
     assert "depuis 2022" in text["fr"]
     assert "supplement search" in text["en"]
     assert not check_french_typography(text["fr"])
+
+
+def test_dates_in_french_and_english_form() -> None:
+    assert sr.date_fr("2026-12-01") == "1er décembre 2026"
+    assert sr.date_fr("2024-07-08") == "8 juillet 2024"
+    assert sr.date_en("2026-12-01") == "1 December 2026"
+
+
+def test_rationale_marks_an_estimated_date() -> None:
+    cell = _sup_cell("a|q-1", 0.5, ["date_estimated"])
+    cell["quote"] = {"date": "2026-12-19", "level": "S2"}
+    text = sr.rationale(cell)
+    assert "date estimée" in text["fr"]
+    assert "19 décembre 2026" in text["fr"]
+    assert "estimated date" in text["en"]
+    assert not check_french_typography(text["fr"])
+
+
+def test_merge_needs_the_supplement_flag() -> None:
+    ev = {"cells": [_sup_cell("a|q-1", None)]}
+    with pytest.raises(ValueError, match="no flag"):
+        sr.merge_supplement(ev, [_sup_cell("a|q-1", 0.5)])

@@ -688,6 +688,9 @@ class TestDeepenPrecisionSelector:
         # 1. Every single deepen_pool item must satisfy D20 variance >= 0.15, unless the
         # seed names an owner exception for it (retrieval-v1 deviation 22).
         exceptions = stances_seed["metadata"].get("deepen_variance_exceptions", {})
+        # The owner accepted exactly these two items (deviation 22). A new item below the
+        # rule must fail this test.
+        assert set(exceptions) == {"q-deep-16", "q-deep-23"}
         variances: dict[str, float] = {}
         for item in deepen_items:
             var = compute_item_stance_variance(item, active_ids)

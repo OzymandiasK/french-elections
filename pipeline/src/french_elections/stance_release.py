@@ -106,6 +106,48 @@ def quote_text(cell: Mapping[str, Any]) -> str | None:
     return format_french_typography(str(quote["text"]))
 
 
+MONTHS_FR: Final[tuple[str, ...]] = (
+    "janvier",
+    "février",
+    "mars",
+    "avril",
+    "mai",
+    "juin",
+    "juillet",
+    "août",
+    "septembre",
+    "octobre",
+    "novembre",
+    "décembre",
+)
+MONTHS_EN: Final[tuple[str, ...]] = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+
+def date_fr(day: str) -> str:
+    """Return an ISO date in French form: ``2026-12-01`` becomes ``1er décembre 2026``."""
+    year, month, dom = (int(x) for x in day.split("-"))
+    return f"{'1er' if dom == 1 else dom} {MONTHS_FR[month - 1]} {year}"
+
+
+def date_en(day: str) -> str:
+    """Return an ISO date in English form: ``2026-12-01`` becomes ``1 December 2026``."""
+    year, month, dom = (int(x) for x in day.split("-"))
+    return f"{dom} {MONTHS_EN[month - 1]} {year}"
+
+
 def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
     """Return the fixed bilingual rationale of one cell (no free text by a model)."""
     key = _key(cell)
@@ -124,8 +166,14 @@ def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
     quote = cell.get("quote")
     if quote:
         level = str(quote["level"])
-        fr += f" Citation datée du {quote['date']} ({LEVEL_FR[level]})."
-        en += f" Quote dated {quote['date']} ({LEVEL_EN[level]})."
+        estimated = "date_estimated" in cell.get("flags", [])
+        day_fr, day_en = date_fr(str(quote["date"])), date_en(str(quote["date"]))
+        if estimated:
+            fr += f" Citation de date estimée{NNBSP}: {day_fr} ({LEVEL_FR[level]})."
+            en += f" Quote with an estimated date: {day_en} ({LEVEL_EN[level]})."
+        else:
+            fr += f" Citation datée du {day_fr} ({LEVEL_FR[level]})."
+            en += f" Quote dated {day_en} ({LEVEL_EN[level]})."
     return {"fr": fr, "en": en}
 
 
@@ -250,6 +298,8 @@ def merge_supplement(
             raise ValueError(f"unknown supplement cell {sup['cell']}")
         if main["value"] is not None:
             raise ValueError(f"supplement cell {sup['cell']} already has a value")
+        if "supplement" not in sup.get("flags", []):
+            raise ValueError(f"supplement cell {sup['cell']} has no flag 'supplement'")
         if sup["value"] is not None:
             cells[sup["cell"]] = {**sup, "replaces_null_type": main["null_type"]}
     return {**evidence, "cells": [cells[k] for k in sorted(cells)]}
@@ -340,7 +390,8 @@ def build_evidence(
     """Return ``stance_evidence.json``: the public part of each cell of ``evidence.json``.
 
     ``owner_review_open`` lists the cells of the owner list that the owner did not review
-    (deviation 20). The page shows them as "evidence under review".
+    (deviation 20). The web does not read this field yet: its label "evidence under review"
+    shows only a position without a quote.
     """
     open_cells = set(owner_review_open)
     cells = []
