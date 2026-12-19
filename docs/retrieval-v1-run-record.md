@@ -503,5 +503,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
 - 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
 - 2026-12-19 15:20 UTC: Tier 4 classifier fix (deviation 27); batch 004a audited, reconciled and adjudicated again.
-
 - 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).\n
