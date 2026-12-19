@@ -50,3 +50,9 @@ data/runs/retrieval-v1/supplement/statements.jsonl
 data/runs/retrieval-v1/supplement/packets.json
 data/runs/retrieval-v1/supplement/groups.json
 data/runs/retrieval-v1/supplement/A*.jsonl
+data/runs/retrieval-v1/supplement/round*/kept.jsonl
+data/runs/retrieval-v1/supplement/round*/rejected.jsonl
+data/runs/retrieval-v1/supplement/round*/statements.jsonl
+data/runs/retrieval-v1/supplement/round*/packets.json
+data/runs/retrieval-v1/supplement/round*/groups.json
+data/runs/retrieval-v1/supplement/round*/A*.jsonl

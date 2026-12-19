@@ -83,7 +83,7 @@ describe("Phase 7A — Quiz tier schema contracts", () => {
 // ---------------------------------------------------------------------------
 
 describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
-  it("hydrates all 40/40 quiz items with 12 declared candidates each (364 non-null, 116 null)", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (361 non-null, 119 null)", () => {
     const seedPath = path.resolve(
       process.cwd(),
       "..",
@@ -135,8 +135,8 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
 
     assert.equal(totalSlots, 480);
-    assert.equal(nonNullSlots, 364);
-    assert.equal(nullSlots, 116);
+    assert.equal(nonNullSlots, 361);
+    assert.equal(nullSlots, 119);
   });
 
   it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {
@@ -151,8 +151,8 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     const varianceExceptions = new Set(
       Object.keys(stanceSeed.metadata.deepen_variance_exceptions ?? {}),
     );
-    // The owner accepted exactly these two items; a new item below the rule must fail.
-    assert.deepEqual([...varianceExceptions].sort(), ["q-deep-16", "q-deep-23"]);
+    // The owner accepted exactly this item; a new item below the rule must fail.
+    assert.deepEqual([...varianceExceptions].sort(), ["q-deep-16"]);
     const activeIds = corpus.compassCandidates.map((c) => c.id);
     const answered = new Set<string>(
       corpus.quizItems.filter((q) => q.tier === "core_15").map((q) => q.id),
