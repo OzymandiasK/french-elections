@@ -468,6 +468,13 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **All 46 claims (004a + 004b):** moderate 32, high 6, contested 5, insufficient_data 3.
 - **Cost:** $0 on the Anthropic API and $0 on Vertex. Gemini: 1,742,098 tokens. Claude plan: about 0.83 M subagent tokens.
 
+### Part B — Q6 code review (deviation 30, 2026-12-19)
+
+- **Reviewer:** Opus 5.5 high, Claude Code subagent, read-only, 169,439 tokens, 4.8 minutes; input the part B diff (`97a056b^..HEAD`, 11 files, 5,133 lines added).
+- **Verdict:** not ready; 9 findings (1 blocker, 4 important, 4 minor). Fixed in `fd09d47`, except finding 6 (pool rejects not written; limit).
+- **Data checks after the fixes:** no identity word in any blind input of 004a or 004b under the full lexicon, except one false positive ("Eric A. Hanushek") in the 004b Stage 4 input; audits live; shared citation ids name the same work; replay of reconcile gives the locked bytes for both batches.
+- **Tests:** 933 passed, 1 known failure (`test_repo_and_data_paths`).
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -504,3 +511,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
 - 2026-12-19 15:20 UTC: Tier 4 classifier fix (deviation 27); batch 004a audited, reconciled and adjudicated again.
 - 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).\n
+- 2026-12-19 16:56 UTC: Q6 review of part B; fixes committed (deviation 30).
