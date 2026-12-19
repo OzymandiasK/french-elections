@@ -817,3 +817,25 @@ def test_blind_text_check_ignores_the_word_marche_with_accent() -> None:
     _assert_clean_blind_text("Les marchés EN MARCHÉS ouverts.", "x")
     with pytest.raises(blinding.IdentityLeakError):
         _assert_clean_blind_text("Le parti En Marche a voté.", "x")
+
+
+def test_stage4_mask_hides_identity_tokens_and_keeps_market_word() -> None:
+    from french_elections.claims_v1 import score
+
+    item = {
+        "blind_id": "b-1",
+        "verified_citations": [
+            {
+                "authors": ["Groupe Rassemblement National (Assemblée nationale)"],
+                "title": "Amendement",
+            },
+            {"authors": ["Behrang Shirizadeh"], "title": "en marché concurrentiel"},
+        ],
+    }
+    masked, hits = score.mask_identity_tokens(item)
+    assert masked["blind_id"] == "b-1"
+    assert masked["verified_citations"][0]["authors"] == ["Groupe [masqué] (Assemblée nationale)"]
+    assert masked["verified_citations"][1]["title"] == "en marché concurrentiel"
+    assert len(hits) == 1 and "assemblement" in hits[0]
+    text = json.dumps(masked, ensure_ascii=False)
+    assert score.blinding.find_identity_leaks(score._MARKET_WORD.sub("marketword", text)) == []

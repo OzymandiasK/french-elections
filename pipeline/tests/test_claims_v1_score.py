@@ -642,7 +642,7 @@ class TestReconcileAndStage4RoundTrip:
         # Stage 4 folder generation
         stage4_out = tmp_path / "stage4_folders"
         s4_manifest = pkg3_score.stage4_folders(run_dir, stage4_out, envelope_path=envelope_path)
-        assert s4_manifest == {"batches": ["stage4-001"], "escalated_count": 2}
+        assert s4_manifest == {"batches": ["stage4-001"], "escalated_count": 2, "masked_tokens": {}}
         s4_folder = stage4_out / "stage4-001"
         assert sorted(p.name for p in s4_folder.iterdir()) == [
             "INSTRUCTION.md",

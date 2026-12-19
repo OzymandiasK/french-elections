@@ -125,6 +125,78 @@ def _assert_clean_blind_text(text: str, context: str) -> None:
         raise blinding.IdentityLeakError({context: leaks})
 
 
+STAGE4_MASK: Final[str] = "[masqué]"
+
+
+def _mask_identity_in_text(text: str) -> tuple[str, list[str]]:
+    """Replace each identity-token match in ``text`` with ``STAGE4_MASK``.
+
+    The match uses the same lexicon and the same normalization as the leak check.
+    Each original character is normalized alone, so a match maps back to the
+    original characters. The accented word "marché" is not masked (deviation 26).
+    """
+    if not text:
+        return text, []
+    norm_chars: list[str] = []
+    origin: list[int] = []
+    for index, char in enumerate(text):
+        for out in blinding._normalize_text(char):
+            norm_chars.append(out)
+            origin.append(index)
+    normalized = "".join(norm_chars)
+    keep = {i for m in _MARKET_WORD.finditer(text) for i in range(m.start(), m.end())}
+    spans: list[tuple[int, int, str]] = []
+    patterns = blinding._compile_token_patterns(tuple(blinding.DEFAULT_IDENTITY_TOKENS))
+    for display, regex in patterns:
+        for match in regex.finditer(normalized):
+            start, end = origin[match.start()], origin[match.end() - 1] + 1
+            if any(i in keep for i in range(start, end)):
+                continue
+            spans.append((start, end, display))
+    if not spans:
+        return text, []
+    spans.sort()
+    merged: list[list[Any]] = []
+    for start, end, display in spans:
+        if merged and start < merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+            merged[-1][2].append(display)
+        else:
+            merged.append([start, end, [display]])
+    out, last, hits = [], 0, []
+    for start, end, displays in merged:
+        out.append(text[last:start])
+        out.append(STAGE4_MASK)
+        last = end
+        hits.extend(displays)
+    out.append(text[last:])
+    return "".join(out), hits
+
+
+def mask_identity_tokens(value: Any, hits: list[str] | None = None) -> tuple[Any, list[str]]:
+    """Mask identity tokens in every string of ``value`` (dicts, lists, strings).
+
+    Dict keys and ``blind_id`` values are not changed. Returns the masked copy and
+    the list of masked tokens, in order of appearance (deviation 29).
+    """
+    found: list[str] = [] if hits is None else hits
+    if isinstance(value, str):
+        masked, new = _mask_identity_in_text(value)
+        found.extend(new)
+        return masked, found
+    if isinstance(value, Mapping):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            if key == "blind_id":
+                out[key] = item
+            else:
+                out[key], _ = mask_identity_tokens(item, found)
+        return out, found
+    if isinstance(value, list):
+        return [mask_identity_tokens(item, found)[0] for item in value], found
+    return value, found
+
+
 def _assert_clean_proposition(prop: BlindProposition, serialized: Mapping[str, Any]) -> None:
     """Verify zero identity leaks and zero forbidden source fields on a proposition."""
     blinding.assert_no_identity_leak(prop)
@@ -1013,6 +1085,18 @@ def stage4_folders(
                 disputed[key] = val
         disputed_items.append(disputed)
 
+    # Citations found by the scorers can name a party or a person (for example the
+    # authors of an amendment). The adjudicator must stay blind, so every identity
+    # token in the Stage 4 input is masked by rule before the leak check (deviation 29).
+    masked_counts: dict[str, list[str]] = {}
+    masked_items: list[dict[str, Any]] = []
+    for item in disputed_items:
+        masked, hits = mask_identity_tokens(item)
+        if hits:
+            masked_counts[str(item["blind_id"])] = hits
+        masked_items.append(masked)
+    disputed_items = masked_items
+
     serialized_payload = json.dumps(disputed_items, ensure_ascii=False, sort_keys=True)
     _assert_clean_blind_text(serialized_payload, "stage4_disputed_items")
     instruction = _stage4_instruction(disputed_items)
@@ -1023,7 +1107,11 @@ def stage4_folders(
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "INSTRUCTION.md").write_text(instruction, encoding="utf-8")
     core.write_json(folder / "disputed_items.json", disputed_items)
-    return {"batches": [folder_name], "escalated_count": len(disputed_items)}
+    return {
+        "batches": [folder_name],
+        "escalated_count": len(disputed_items),
+        "masked_tokens": masked_counts,
+    }
 
 
 def _validate_stage4_line(

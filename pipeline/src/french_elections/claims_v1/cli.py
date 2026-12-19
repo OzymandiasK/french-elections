@@ -406,6 +406,8 @@ def stage4_folders(
     cfg = _cfg(ctx)
     result = score.stage4_folders(cfg["run_dir"], out_dir, envelope_path=envelope)
     typer.echo(f"{len(result['batches'])} batches, {result['escalated_count']} escalated")
+    for bid, tokens in sorted(result.get("masked_tokens", {}).items()):
+        typer.echo(f"masked {bid}: {len(tokens)} ({', '.join(sorted(set(tokens)))})")
 
 
 @app.command("check-stage4")
