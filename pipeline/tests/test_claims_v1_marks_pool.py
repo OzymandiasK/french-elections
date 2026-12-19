@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 
+from french_elections.claims_v1 import marks
 from french_elections.claims_v1.marks import (
     MARK_BATCH_SIZE,
     build_mark_batches,
@@ -724,3 +725,63 @@ def test_pool_works_without_documents_live(tmp_path: Path) -> None:
     pool = build_pool(run_dir, existing_path=None, codebook_path=codebook)
     assert len(pool) == 1
     assert pool[0]["doc_id"] == "d1"
+
+
+def _m(key: str, fact: str, testable: str, marker: str) -> dict[str, Any]:
+    return {"mask_key": key, "fact": fact, "testable": testable, "marker": marker}
+
+
+def test_resolve_marks_majority_per_question() -> None:
+    first = {
+        "k1": _m("k1", "yes", "yes", "a"),
+        "k2": _m("k2", "yes", "no", "a"),
+        "k3": _m("k3", "no", "no", "a"),
+        "k4": _m("k4", "yes", "yes", "a"),
+        "k5": _m("k5", "yes", "yes", "a"),
+    }
+    second = {
+        "k1": _m("k1", "yes", "yes", "b"),
+        "k2": _m("k2", "yes", "yes", "b"),
+        "k3": _m("k3", "yes", "yes", "b"),
+        "k4": _m("k4", "no", "yes", "b"),
+    }
+    third = {
+        "k2": _m("k2", "no", "yes", "c"),
+        "k3": _m("k3", "no", "yes", "c"),
+    }
+    assert marks.tiebreak_keys(first, second) == ["k2", "k3", "k4"]
+    rows, report = marks.resolve_marks(first, second, third)
+    by = {r["mask_key"]: r for r in rows}
+    assert by["k1"]["rule"] == "agree" and by["k1"]["markers"] == ["a", "b"]
+    # k2: fact agrees (yes) and stays; testable differs, third says yes.
+    assert (by["k2"]["fact"], by["k2"]["testable"]) == ("yes", "yes")
+    # k3: both questions differ; third decides each one.
+    assert (by["k3"]["fact"], by["k3"]["testable"]) == ("no", "yes")
+    assert by["k3"]["markers"] == ["a", "b", "c"]
+    # k4 needs a third mark and has none; k5 has no second mark: both are gaps.
+    assert "k4" not in by and "k5" not in by
+    assert report["no_third"] == 1 and report["no_second"] == 1
+    assert report["disagree"] == 3 and report["with_second"] == 4
+    assert report["decided_by_third"] == {"fact": 1, "testable": 2}
+    assert report["third_sided_with"] == {"first": 1, "second": 2}
+    assert report["eligible_yes_yes"] == 2
+
+
+def test_final_marks_prefers_resolved(tmp_path: Path) -> None:
+    assert marks.final_marks(tmp_path) == "claim_marks.jsonl"
+    (tmp_path / "claim_marks_resolved.jsonl").write_text("", encoding="utf-8")
+    assert marks.final_marks(tmp_path) == "claim_marks_resolved.jsonl"
+
+
+def test_check_mark_lines_writes_lock_and_rejects(tmp_path: Path) -> None:
+    lines = [
+        {"mask_key": "k1", "fact": "yes", "testable": "no"},
+        {"mask_key": "k1", "fact": "yes", "testable": "no"},
+        {"mask_key": "k9", "fact": "yes", "testable": "no"},
+        {"mask_key": "k2", "fact": "maybe", "testable": "no"},
+    ]
+    rejects = marks.check_mark_lines(tmp_path, lines, {"k1", "k2", "k3"}, "m.jsonl", "x")
+    core.check_lock(tmp_path, "m.jsonl")
+    assert [r["mask_key"] for r in core.read_jsonl(tmp_path / "m.jsonl")] == ["k1"]
+    reasons = sorted(r["reason"] for r in rejects)
+    assert reasons == ["bad_fact", "duplicate", "missing", "missing", "unknown_mask_key"]

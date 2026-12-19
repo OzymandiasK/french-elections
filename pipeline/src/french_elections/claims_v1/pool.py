@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Final
 from urllib.parse import parse_qs, urlparse
 
+from french_elections.claims_v1 import marks
 from french_elections.ingestion.youtube import TranscriptSegment, extract_youtube_video_id
 from french_elections.retrieval import core, freeze, gates, mask, selection
 
@@ -116,11 +117,11 @@ def _video_metadata(
 
 
 def _check_pool_locks(run_dir: Path) -> None:
-    """Verify locks on all required Part A files and ``claim_marks.jsonl``."""
+    """Verify locks on all required Part A files and the final marks file."""
     required = (
         "run.json",
-        "claim_marks.jsonl",
-        "screening.jsonl",
+        marks.final_marks(run_dir),
+        core.final_screening(run_dir),
         "passages.jsonl",
         "speakers.jsonl",
         "documents.jsonl",
@@ -146,21 +147,22 @@ def _load_marked_candidates(
     passages = {p["passage_id"]: p for p in core.read_jsonl(run_dir / "passages.jsonl")}
     by_passage_mask = {mask.mask_key(seed, pid): p for pid, p in passages.items()}
     speakers = {s["passage_id"]: s for s in core.read_jsonl(run_dir / "speakers.jsonl")}
-    marks = {r["mask_key"]: r for r in core.read_jsonl(run_dir / "claim_marks.jsonl")}
+    mark_rows = {r["mask_key"]: r for r in core.read_jsonl(run_dir / marks.final_marks(run_dir))}
+    screening = core.final_screening(run_dir)
 
     candidates: list[dict[str, Any]] = []
-    for row in core.read_jsonl(run_dir / "screening.jsonl"):
+    for row in core.read_jsonl(run_dir / screening):
         if row.get("code") != "OK":
             continue
         passage = by_passage_mask.get(row["mask_key"])
         if passage is None:
-            raise ValueError(f"unknown passage mask_key in screening.jsonl: {row['mask_key']}")
+            raise ValueError(f"unknown passage mask_key in {screening}: {row['mask_key']}")
         pid = passage["passage_id"]
         speaker = speakers.get(pid, {})
         if speaker.get("code", "OK") != "OK" or speaker.get("level") not in ELIGIBLE_LEVELS:
             continue
         statement_id = f"{pid}|{row['item_id']}"
-        mark = marks.get(mask.mask_key(seed, statement_id))
+        mark = mark_rows.get(mask.mask_key(seed, statement_id))
         if not mark or mark.get("fact") != "yes" or mark.get("testable") != "yes":
             continue
         doc = docs[passage["doc_id"]]

@@ -111,6 +111,112 @@ def marks_disagreement(ctx: typer.Context) -> None:
     )
 
 
+Names = Annotated[
+    list[str], typer.Option("--have", help="Locked marks file of this marker (repeat).")
+]
+FirstNames = Annotated[
+    list[str], typer.Option("--first", help="Locked marks file of the first marker (repeat).")
+]
+SecondNames = Annotated[
+    list[str], typer.Option("--second", help="Locked marks file of the second marker (repeat).")
+]
+OutName = Annotated[str, typer.Option("--out", help="Marks file name to write and lock.")]
+Marker = Annotated[str, typer.Option("--marker", help="Marker model label.")]
+
+
+@app.command("mark-gap-batches")
+def mark_gap_batches(
+    ctx: typer.Context,
+    out_dir: OutDir,
+    prefix: Annotated[str, typer.Option("--prefix", help="Folder name prefix.")],
+    have: Names = [],  # noqa: B006
+) -> None:
+    """Write mark folders for the eligible extracts that the --have files do not mark."""
+    cfg = _cfg(ctx)
+    identity = core.load_json(cfg["identity"])
+    rows = marks.gap_extracts(cfg["run_dir"], have, identity)
+    tasks = marks.write_mark_folders(rows, out_dir, prefix, identity)
+    typer.echo(f"{len({t['batch'] for t in tasks})} batches, {len(tasks)} extracts")
+
+
+@app.command("check-gap-marks")
+def check_gap_marks(
+    ctx: typer.Context,
+    answers: Answers,
+    out: OutName,
+    marker: Marker,
+    have: Names = [],  # noqa: B006
+) -> None:
+    """Validate marks for the gap of the --have files, then write and lock --out."""
+    cfg = _cfg(ctx)
+    identity = core.load_json(cfg["identity"])
+    expected = {r["mask_key"] for r in marks.gap_extracts(cfg["run_dir"], have, identity)}
+    rejects = marks.check_mark_lines(
+        cfg["run_dir"], marks.read_answers(answers), expected, out, marker
+    )
+    typer.echo(f"{out}: {len(expected)} expected, {len(rejects)} rejected lines")
+
+
+def _tiebreak_rows(cfg: dict[str, Path], first: list[str], second: list[str]) -> list[dict]:
+    run_dir = cfg["run_dir"]
+    keys = set(
+        marks.tiebreak_keys(marks.marker_rows(run_dir, first), marks.marker_rows(run_dir, second))
+    )
+    _seed, rows = marks.eligible_extracts(run_dir, core.load_json(cfg["identity"]))
+    return [r for r in rows if r["mask_key"] in keys]
+
+
+@app.command("mark-tiebreak-batches")
+def mark_tiebreak_batches(
+    ctx: typer.Context, out_dir: OutDir, first: FirstNames, second: SecondNames
+) -> None:
+    """Write blind mark folders for the extracts where the first and second marker differ."""
+    cfg = _cfg(ctx)
+    rows = _tiebreak_rows(cfg, first, second)
+    tasks = marks.write_mark_folders(rows, out_dir, "tie", core.load_json(cfg["identity"]))
+    typer.echo(f"{len({t['batch'] for t in tasks})} batches, {len(tasks)} extracts")
+
+
+@app.command("check-tiebreak-marks")
+def check_tiebreak_marks(
+    ctx: typer.Context,
+    answers: Answers,
+    first: FirstNames,
+    second: SecondNames,
+    out: OutName,
+    marker: Marker,
+) -> None:
+    """Validate the third marker's lines for the tie-break extracts, write and lock --out."""
+    cfg = _cfg(ctx)
+    expected = {r["mask_key"] for r in _tiebreak_rows(cfg, first, second)}
+    rejects = marks.check_mark_lines(
+        cfg["run_dir"], marks.read_answers(answers), expected, out, marker
+    )
+    typer.echo(f"{out}: {len(expected)} expected, {len(rejects)} rejected lines")
+
+
+@app.command("resolve-marks")
+def resolve_marks(
+    ctx: typer.Context,
+    first: FirstNames,
+    second: SecondNames,
+    third: Annotated[list[str], typer.Option("--third", help="Locked third-marker file.")],
+) -> None:
+    """Write claim_marks_resolved.jsonl (locked): the majority of three markers decides."""
+    run_dir = _cfg(ctx)["run_dir"]
+    rows, report = marks.resolve_marks(
+        marks.marker_rows(run_dir, first),
+        marks.marker_rows(run_dir, second),
+        marks.marker_rows(run_dir, third),
+    )
+    report["inputs"] = {"first": first, "second": second, "third": third}
+    core.write_jsonl(run_dir / marks.MARKS_RESOLVED, rows)
+    core.lock(run_dir, marks.MARKS_RESOLVED)
+    core.write_json(run_dir / "claim_marks_resolved_report.json", report)
+    core.lock(run_dir, "claim_marks_resolved_report.json")
+    typer.echo(core.canonical_json(report))
+
+
 @app.command("pool")
 def build_pool(
     ctx: typer.Context,
