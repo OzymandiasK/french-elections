@@ -839,3 +839,74 @@ def test_stage4_mask_hides_identity_tokens_and_keeps_market_word() -> None:
     assert len(hits) == 1 and "assemblement" in hits[0]
     text = json.dumps(masked, ensure_ascii=False)
     assert score.blinding.find_identity_leaks(score._MARKET_WORD.sub("marketword", text)) == []
+
+
+def test_stage4_mask_uses_the_protocol_identity_table() -> None:
+    from french_elections.claims_v1 import score
+
+    item = {
+        "blind_id": "b-2",
+        "verified_citations": [
+            {
+                "id": "c-1",
+                "title": "Proposition de loi de Teddy Riner",
+                "venue": "Institut La Boétie",
+            }
+        ],
+    }
+    masked, hits = score.mask_identity_tokens(item)
+    cit = masked["verified_citations"][0]
+    assert cit["id"] == "c-1"
+    assert "Riner" not in cit["title"] and "Boétie" not in cit["venue"]
+    assert hits
+    assert score._find_leaks(json.dumps(masked, ensure_ascii=False)) == []
+
+
+def test_offline_or_foreign_audit_is_refused(tmp_path: Path) -> None:
+    import pytest
+
+    from french_elections.claims_v1 import score
+    from french_elections.retrieval import core
+
+    offline = tmp_path / "a.json"
+    core.write_json(
+        offline, {"mode": "dry_run", "source_file": "citations_gemini.json", "results": []}
+    )
+    with pytest.raises(ValueError, match="not a live audit"):
+        score._index_audit_results(offline, "citations_gemini.json")
+    other = tmp_path / "b.json"
+    core.write_json(
+        other, {"mode": "live", "source_file": "x/citations_claude.json", "results": []}
+    )
+    with pytest.raises(ValueError, match="checks"):
+        score._index_audit_results(other, "citations_gemini.json")
+
+
+def test_same_citation_id_for_two_sources_is_refused() -> None:
+    import pytest
+
+    from french_elections.claims_v1 import score
+
+    same = score._merge_verified_citations(
+        [{"id": "x", "doi": "10.1/A", "url": "https://doi.org/10.1/a"}],
+        [{"id": "x", "doi": "10.1/a", "url": "https://www.aeaweb.org/a"}],
+    )
+    assert len(same) == 1
+    with pytest.raises(ValueError, match="two different sources"):
+        score._merge_verified_citations(
+            [{"id": "insee-2023", "url": "https://www.insee.fr/a"}],
+            [{"id": "insee-2023", "url": "https://www.oecd.org/b"}],
+        )
+
+
+def test_locked_file_is_not_overwritten(tmp_path: Path) -> None:
+    import pytest
+
+    from french_elections.retrieval import core
+
+    core.write_json(tmp_path / "f.json", {"v": 1})
+    core.lock(tmp_path, "f.json")
+    core.write_json(tmp_path / "f.json", {"v": 1})  # same bytes: allowed
+    with pytest.raises(ValueError, match="it was not written"):
+        core.write_json(tmp_path / "f.json", {"v": 2})
+    assert core.load_json(tmp_path / "f.json") == {"v": 1}

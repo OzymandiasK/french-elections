@@ -562,7 +562,11 @@ def _run_full_chain(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, 
             }
             for bid in blind_ids
         ]
-        core.write_json(audit_path, {"mode": "live", "results": results})
+        scorer = "gemini" if suffix == "g" else "claude"
+        core.write_json(
+            audit_path,
+            {"mode": "live", "source_file": f"citations_{scorer}.json", "results": results},
+        )
 
     gem_audit = root / "audits" / "gemini_live.json"
     cla_audit = root / "audits" / "claude_live.json"

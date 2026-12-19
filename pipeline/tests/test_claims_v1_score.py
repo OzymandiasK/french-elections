@@ -149,6 +149,17 @@ def _write_answers_jsonl(path: Path, custom_id: str, objects: list[dict[str, Any
     core.write_jsonl(path, [{"custom_id": custom_id, "type": "succeeded", "text": body}])
 
 
+def _split_audit(audit: Path) -> tuple[Path, Path]:
+    """Write one audit as a Gemini audit and a Claude audit with the right source file."""
+    payload = core.load_json(audit)
+    pair = []
+    for scorer in ("gemini", "claude"):
+        out = audit.with_name(f"{scorer}_{audit.name}")
+        core.write_json(out, {**payload, "source_file": f"citations_{scorer}.json"})
+        pair.append(out)
+    return pair[0], pair[1]
+
+
 def _write_audit_json(
     path: Path,
     results: list[dict[str, Any]],
@@ -157,10 +168,11 @@ def _write_audit_json(
     passed = sum(1 for r in results if r["verified"])
     failed = len(results) - passed
     warned = sum(1 for r in results if r["status"] == "WARN")
+    source = "citations_claude.json" if "cla" in path.name else "citations_gemini.json"
     core.write_json(
         path,
         {
-            "source_file": "citations.json",
+            "source_file": source,
             "mode": "live",
             "check_archive": False,
             "cellar_fallback": True,
@@ -769,7 +781,7 @@ class TestReconcileAndStage4RoundTrip:
                 }
             ],
         )
-        rec = pkg3_score.reconcile(run_dir, audit, audit, envelope_path=envelope_path)
+        rec = pkg3_score.reconcile(run_dir, *_split_audit(audit), envelope_path=envelope_path)
         assert rec["agreed"] == 1
         assert rec["escalated"] == 0
 
@@ -844,7 +856,7 @@ class TestReconcileAndStage4RoundTrip:
                     },
                 ],
             )
-            pkg3_score.reconcile(run_dir, audit, audit, envelope_path=envelope_path)
+            pkg3_score.reconcile(run_dir, *_split_audit(audit), envelope_path=envelope_path)
             pkg3_score.check_stage4(run_dir, None)
             outputs.append(
                 {

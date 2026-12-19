@@ -339,9 +339,12 @@ def check_scores(
     scorer: ScorerOpt,
     model_id: Annotated[str, typer.Option("--model-id", help="Exact model identifier.")],
     envelope: Annotated[
-        Path | None,
-        typer.Option("--envelope", help="Optional blind envelope for blind_id checks."),
-    ] = None,
+        Path,
+        typer.Option(
+            "--envelope",
+            help="Blind envelope: required for the missing, normative and cited-id checks.",
+        ),
+    ],
 ) -> None:
     """Validate blind scores and lock scores_<scorer>.json and citations_<scorer>.json."""
     cfg = _cfg(ctx)

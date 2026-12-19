@@ -83,10 +83,26 @@ def canonical_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+def _refuse_locked_overwrite(path: Path, data: str) -> None:
+    """Raise before a write that would change a file locked in its folder.
+
+    ``lock`` refuses a second hash, but only after the write; this check keeps the
+    locked bytes on disk (Q6 review finding 3, deviation 30).
+    """
+    locks_path = path.parent / "locks.json"
+    if path.name == "locks.json" or not locks_path.exists():
+        return
+    locks = json.loads(locks_path.read_text(encoding="utf-8"))
+    locked = locks.get(path.name)
+    if locked is not None and locked != sha256_text(data):
+        raise ValueError(f"{path.name} is locked with another hash; it was not written")
+
+
 def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> str:
     """Write rows as canonical JSON lines and return the SHA-256 of the file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     data = "".join(canonical_json(row) + "\n" for row in rows)
+    _refuse_locked_overwrite(path, data)
     path.write_text(data, encoding="utf-8")
     return sha256_text(data)
 
@@ -103,6 +119,7 @@ def write_json(path: Path, value: Any) -> str:
     """Write one canonical JSON document with indentation and return its SHA-256."""
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    _refuse_locked_overwrite(path, data)
     path.write_text(data, encoding="utf-8")
     return sha256_text(data)
 

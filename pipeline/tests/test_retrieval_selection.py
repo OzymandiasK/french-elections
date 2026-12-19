@@ -333,6 +333,6 @@ def test_statements_of_the_live_branch_join_the_main_ones(tmp_path: Path) -> Non
         tmp_path, SEED, {"attal": "2026-09-15"}, screening_files=["screening.jsonl"]
     )
     assert [s["statement_id"] for s in named] == ["p1|q-core-01"]
-    core.write_jsonl(live / "speakers.jsonl", [])  # a changed live file fails its lock
+    (live / "speakers.jsonl").write_text("", encoding="utf-8")  # a changed live file fails its lock
     with pytest.raises(ValueError):
         load_statements(tmp_path, SEED, {"attal": "2026-09-15"})

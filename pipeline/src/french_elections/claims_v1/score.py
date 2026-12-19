@@ -10,6 +10,7 @@ This module implements Package 3 of Part B in the retrieval protocol v1:
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 import re
@@ -118,14 +119,44 @@ def _is_http_url(value: Any) -> bool:
 _MARKET_WORD: Final[re.Pattern[str]] = re.compile(r"(?i)marché(s?)(?![a-z0-9])")
 
 
+@functools.cache
+def _identity_tokens() -> tuple[str, ...]:
+    """Return the full identity lexicon: the default list and the protocol identity table.
+
+    The table adds every candidate, party, ally, office, city, book and slogan word of
+    ``docs/protocol/retrieval-v1-identity.json``, and the full name and surname of each
+    candidate of the frame (Q6 review finding 1, deviation 30).
+    """
+    from french_elections.retrieval import core as retrieval_core
+    from french_elections.retrieval import mask as retrieval_mask
+
+    table = retrieval_mask.identity_words(retrieval_mask.load_identity())
+    names: list[str] = []
+    for candidate in retrieval_core.load_json(retrieval_core.FRAME_PATH)["candidates"]:
+        full = str(candidate["name"]).strip()
+        names.append(full)
+        if " " in full:
+            names.append(full.split(" ", 1)[1])  # the surname: the name without the first word
+    return tuple(blinding.DEFAULT_IDENTITY_TOKENS) + tuple(table) + tuple(names)
+
+
+def _find_leaks(text: str) -> list[str]:
+    """Return identity tokens in ``text``; the accented word "marché" is ignored."""
+    return blinding.find_identity_leaks(
+        _MARKET_WORD.sub("marketword", text), base_tokens=_identity_tokens()
+    )
+
+
 def _assert_clean_blind_text(text: str, context: str) -> None:
     """Raise ``IdentityLeakError`` if candidate or party tokens appear in ``text``."""
-    leaks = blinding.find_identity_leaks(_MARKET_WORD.sub("marketword", text))
+    leaks = _find_leaks(text)
     if leaks:
         raise blinding.IdentityLeakError({context: leaks})
 
 
 STAGE4_MASK: Final[str] = "[masqué]"
+STAGE4_MASKS: Final[str] = "stage4_masks.json"
+_MASK_KEEP_KEYS: Final[frozenset[str]] = frozenset({"blind_id", "id", "citation_ids"})
 
 
 def _mask_identity_in_text(text: str) -> tuple[str, list[str]]:
@@ -146,7 +177,7 @@ def _mask_identity_in_text(text: str) -> tuple[str, list[str]]:
     normalized = "".join(norm_chars)
     keep = {i for m in _MARKET_WORD.finditer(text) for i in range(m.start(), m.end())}
     spans: list[tuple[int, int, str]] = []
-    patterns = blinding._compile_token_patterns(tuple(blinding.DEFAULT_IDENTITY_TOKENS))
+    patterns = blinding._compile_token_patterns(_identity_tokens())
     for display, regex in patterns:
         for match in regex.finditer(normalized):
             start, end = origin[match.start()], origin[match.end() - 1] + 1
@@ -176,8 +207,10 @@ def _mask_identity_in_text(text: str) -> tuple[str, list[str]]:
 def mask_identity_tokens(value: Any, hits: list[str] | None = None) -> tuple[Any, list[str]]:
     """Mask identity tokens in every string of ``value`` (dicts, lists, strings).
 
-    Dict keys and ``blind_id`` values are not changed. Returns the masked copy and
-    the list of masked tokens, in order of appearance (deviation 29).
+    Dict keys and the values of ``blind_id``, ``id`` and ``citation_ids`` are not
+    changed, so citation ids stay the same as in ``reconciled.json``; an id that holds
+    an identity token makes the leak check fail loudly (Q6 finding 5). Returns the
+    masked copy and the list of masked tokens, in order of appearance (deviation 29).
     """
     found: list[str] = [] if hits is None else hits
     if isinstance(value, str):
@@ -187,7 +220,7 @@ def mask_identity_tokens(value: Any, hits: list[str] | None = None) -> tuple[Any
     if isinstance(value, Mapping):
         out: dict[str, Any] = {}
         for key, item in value.items():
-            if key == "blind_id":
+            if key in _MASK_KEEP_KEYS:
                 out[key] = item
             else:
                 out[key], _ = mask_identity_tokens(item, found)
@@ -717,9 +750,19 @@ def check_scores(
     }
 
 
-def _index_audit_results(audit_path: Path) -> dict[tuple[str, str], dict[str, Any]]:
+def _index_audit_results(
+    audit_path: Path, expected_source: str | None = None
+) -> dict[tuple[str, str], dict[str, Any]]:
     """Index ``fe-pipeline citations verify`` results by ``(blind_id, citation_id)``."""
     payload = core.load_json(audit_path)
+    if payload.get("mode") != "live":
+        raise ValueError(f"Citation audit {audit_path} is not a live audit (Q6 finding 2)")
+    if expected_source is not None:
+        source = Path(str(payload.get("source_file", ""))).name
+        if source != expected_source:
+            raise ValueError(
+                f"Citation audit {audit_path} checks {source!r}, not {expected_source!r}"
+            )
     results = payload.get("results")
     if not isinstance(results, list):
         raise ValueError(f"Citation audit {audit_path} has no 'results' list")
@@ -860,7 +903,30 @@ def _merge_verified_citations(
         cid = str(cit["id"])
         if cid not in merged:
             merged[cid] = dict(cit)
+        elif not _same_source(merged[cid], cit):
+            raise ValueError(
+                f"Citation id {cid!r} names two different sources in the two scorers "
+                "(Q6 finding 4)"
+            )
     return [merged[cid] for cid in sorted(merged)]
+
+
+def _same_source(first: Mapping[str, Any], second: Mapping[str, Any]) -> bool:
+    """Return True when two citations with one id are the same work.
+
+    Same DOI (case ignored), or same URL host: one publisher's report and its landing
+    page or press page count as one source. All 6 shared ids of batch 004 pass.
+    """
+    doi_a = str(first.get("doi") or "").strip().lower()
+    doi_b = str(second.get("doi") or "").strip().lower()
+    if doi_a and doi_a == doi_b:
+        return True
+
+    def host(cit: Mapping[str, Any]) -> str:
+        netloc = urlparse(str(cit.get("url") or "")).netloc.lower()
+        return netloc.removeprefix("www.")
+
+    return bool(host(first)) and host(first) == host(second)
 
 
 def _pick_agreed_narrative(
@@ -889,8 +955,8 @@ def reconcile(
 
     gemini_data = core.load_json(run_dir / "scores_gemini.json")
     claude_data = core.load_json(run_dir / "scores_claude.json")
-    gemini_audit = _index_audit_results(gemini_audit_path)
-    claude_audit = _index_audit_results(claude_audit_path)
+    gemini_audit = _index_audit_results(gemini_audit_path, "citations_gemini.json")
+    claude_audit = _index_audit_results(claude_audit_path, "citations_claude.json")
     envelope_meta, _ = _load_envelope_index(envelope_path)
 
     gemini_by_id = {ev["blind_id"]: ev for ev in gemini_data["evaluations"]}
@@ -1031,6 +1097,8 @@ def _stage4_instruction(disputed_items: Sequence[Mapping[str, Any]]) -> str:
     return (
         f"{base_prompt}\n"
         "## Output Instructions for Batch Execution (Fenced JSON Lines)\n"
+        "This section replaces the \"Required Output Format\" above: use only the\n"
+        "format below.\n"
         "Read `disputed_items.json` in this folder.\n"
         "Write one JSON object per line inside a fenced ```jsonl block (one line per\n"
         "`blind_id`), including `steelman` and `counter_evidence` so each item validates\n"
@@ -1107,6 +1175,8 @@ def stage4_folders(
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "INSTRUCTION.md").write_text(instruction, encoding="utf-8")
     core.write_json(folder / "disputed_items.json", disputed_items)
+    core.write_json(run_dir / STAGE4_MASKS, masked_counts)
+    core.lock(run_dir, STAGE4_MASKS)
     return {
         "batches": [folder_name],
         "escalated_count": len(disputed_items),
