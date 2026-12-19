@@ -443,6 +443,16 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Measured cost of the test:** Anthropic API 0 USD; Vertex 0 USD; Claude week 64 % → 65 % used (scorer, adjudicator and orchestration together); Gemini week 48 % left before and after (5-hour window 99 % → 98 %). Lead tokens: Gemini 636,598; Claude subagents 296,435.
 - **Estimate for batch 004b (34 claims, 3 folders for each scorer):** Gemini about 1.9 million tokens; Claude subagents about 0.6 million for scoring plus about 0.3 million for Stage 4 (if about 1 claim in 3 is escalated). About 1 to 3 points of the Claude week. About 1.5 hours with the checks.
 
+### Part B — Tier 4 classifier fix and batch 004a audited again (deviation 27, 2026-12-19)
+
+- **Owner decision** (14:57 UTC): fix the Tier 4 fault with an Opus 5.5 high subagent before batch 004b.
+- **Fix** (commit `4248e6e`, `pipeline/src/french_elections/citations.py`; subagent 103,842 tokens, 4.7 minutes; reviewed by the orchestrator, who kept `info.gouv.fr` on the fallback). Hosts under `gouv.fr` and `europa.eu` get Tier 2 by a structural rule placed after the Tier 4 registry and every explicit list. Explicit entries: cleiss.fr Tier 2; anil.org, apur.org and paris.fr Tier 3. Tests: `test_citations.py` 172 → 197 passed; full suite 928 passed, 1 known failure (`test_repo_and_data_paths`); `validate-all` 10 passed, 1 warning; offline audit of `data/processed/claims.json` 802 of 802 citations pass.
+- **Batch 004a again:** the first audit, reconciliation and Stage 4 files and their lock hashes are in `batch_004a_round1/`. New live audit: Gemini 63 of 63 verified (`citation_audit_gemini.json`, `65bd61b47748`); Claude 22 of 32 (`citation_audit_claude.json`, `380f2e10caac`); the 10 Claude failures are 9 press or legal sources without disclosure (correct under D09) and 1 HTTP 429. Reconciliation: 10 agreed, 2 escalated (`reconciled.json`, `5a649ef3a4e0`). The 2 escalations removed by the fix were the ones caused by the citation loss.
+- **Stage 4 again** (Opus, Claude Code subagent, 86,158 tokens, 2 minutes; the round-1 folder was kept as `PB/q5_round1`): 03a2157c 27 contested; 209792fc 70 moderate. `evaluations_batch_004.json` (`ec44a4a71a38`), `citations_batch_004.json` (`dbc0afc51e3a`).
+- **Changes against round 1:** 0127d24a 30 → 27.5 (now agreed, mean of the two scorers); 03a2157c 30 → 27 (contested both times); f3cc2a54 45 moderate → 50.5 contested (now agreed: Gemini's contested schools keep their verified citations). The other 9 claims are unchanged.
+- **Final batch 004a:** moderate 7, contested 2, high 2, insufficient_data 1.
+- A step that failed on a lock (`check-stage4` tried to lock `citations_batch_004.json` of round 1) was repaired by archiving that file with its hash and running the step again; the result hash is the same as the first try.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -477,3 +487,5 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 14:05 UTC: part B marks: input fix (deviation 24), full double marking, Neon tie-break, majority of three.
 - 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
 - 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
+
+- 2026-12-19 15:20 UTC: Tier 4 classifier fix (deviation 27); batch 004a audited, reconciled and adjudicated again.
