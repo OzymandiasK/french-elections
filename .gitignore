@@ -44,3 +44,9 @@ data/runs/retrieval-v1/live/parts/
 data/runs/retrieval-v1/live/files/
 data/runs/retrieval-v1/packets/
 data/runs/retrieval-v1/owner_review.md
+data/runs/retrieval-v1/supplement/kept.jsonl
+data/runs/retrieval-v1/supplement/rejected.jsonl
+data/runs/retrieval-v1/supplement/statements.jsonl
+data/runs/retrieval-v1/supplement/packets.json
+data/runs/retrieval-v1/supplement/groups.json
+data/runs/retrieval-v1/supplement/A*.jsonl
