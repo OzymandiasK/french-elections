@@ -353,26 +353,48 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Claude spot check of the cells on q-deep-14 and q-deep-23 against their quotes: each value follows the quote and the clause codes. Limit: the retailleau q-deep-23 quote is a press report that holds his quoted words (speaker S1 accepted).
 - Files: `data/runs/retrieval-v1/supplement/` (page text Git-ignored).
 
-### P9 — final v0.3.1 seed (with the supplement)
+### P10 — reviews (2026-12-19)
 
-- `fe-pipeline stance-release write --supplement supplement/supplement_cells.json --variance-exception q-deep-16 --variance-exception q-deep-23` (commit `6f86f11`). The merge replaces only `null` cells (test). 364 values (306 + 58), 116 `null`. The evidence file holds `supplement_sha256` and `replaces_null_type` for each supplement cell.
-- Variance (rule D20, at least 0.15 for a deepen item): q-deep-14 now passes; q-deep-16 (0.035) and q-deep-23 (0.122) stay below and carry the owner exception; `validate-all`: 10 passed, 1 WARN, 0 failed. Core items below 0.15 (no rule): q-core-05 0.122, q-core-15 0.109.
-- Coverage (values of 40): melenchon 40, lisnard 40, retailleau 39, dupont-aignan 34, attal 33, villepin 31, lepen 30, roussel 30, glucksmann 28, zemmour 27, philippe 26, riner 6. All candidates except riner pass the ranking rule (half of the items) and the partial-coverage rule of the web (50 %).
-- Compass against CHES (9 candidates): mean distance 0.1941 (v0.3.0: 0.3225); Pearson r economic 0.955, GAL-TAN 0.978.
-- Checks: Python 893 passed, 1 failed (`test_repo_and_data_paths`, worktree folder name, known). Web 141 of 141, typecheck and lint pass, build passes. Tests that fix data facts are updated to v0.3.1; the parity fixture is regenerated.
+- Reviewers: an Opus Claude Code subagent (read-only, 208 s) and `gemini-4-neon-high` through `carbon.sh` on a cleaned tracked copy (every e-mail address replaced; 726 s, 365,639 Gemini tokens). Brief: `$R/P10/review-question.md`. Answers: `$R/P10/neon-review-answer.md` and the subagent report (summary below).
+- Both verdicts: **not ready**. Both found the same blocker: in supplement round 1, texts on party hosts went to the model speaker checker, which gave 46 of them S2. The main run decides party hosts by script (S3 only in a leader period, else rejected at G4, the speaker-level gate). 7 villepin values rested on texts from before his leader period.
+- Other findings that were fixed (commits `81d6703`, `344b375`): undated pages took the searcher's date (now protocol rule 2.7: first Wayback capture, else T0); `verify` did not check sample membership; packets had no `before_candidacy` flag (P6 sets it, and the coders see it); supplement cells had an empty history; no public-quote fallback when the adjudicator chose a side that no coder gave to one statement; the merge erased the main-run counts and history, did not check the supplement lock, and kept two replaced cells "under owner review"; context slices used the raw quote length; rationale dates were ISO and estimated dates were not marked; the tests read the exception list from the seed under test; the method page did not say that a supplement search exists; deviation rows 6, 7, 14 to 17 and 22 had wrong column counts; stale lines in this record.
+- Findings kept as stated limits (not changed): see "Supplement limits" below.
 
-### Part B — claim marks
+### Supplement rounds 2 and 3 (after the review)
 
-- `mark-batches`: 15 folders, 866 masked S1 and S2 extracts. Marker `gemini-4-hydrogen-medium` (deviation 18), one agent for each folder, 22:27:23 to 22:35:09 UTC, 685,155 Gemini tokens. `claim_marks.jsonl`: 866 lines, 0 rejected; fact and testable 139, fact only 96, neither 631.
-- Second marks (10 %): 87 extracts, 2 folders, same model; 0 rejected. `marks-disagreement`: 16 of 87 differ (18.4 %), above 5 %: gate failed (deviation 23). Part B waits for the owner.
+- Round 1 (above) is kept as a record in `data/runs/retrieval-v1/supplement/round1/` and is not used.
+- Round 2 (`SUP2`): same search answers, new script check. Its packets lacked `before_candidacy`, so its codes were not used (coder A batch `msgbatch_01BzpbQeKKwkqrGFzVG1e5je` 0.2907 USD and a gap batch 0.0176 USD; coder B 141,659 Gemini tokens). Kept in `round2/`.
+- Round 3 (`SUP3`, used): script check 128 kept, 45 rejected (16 page not readable, 15 G1 quote not on the page, 14 G4 party host outside a leader period). Dates: page 68, Wayback first capture 45, T0 15; the searcher's date is never used. Levels: S3 42 and S2 30 by script; 56 by the speaker checker (round-1 answers reused for the same statement ids, `gemini-4-hydrogen-medium`), giving S1 40, S2 9, none 7. Packets: 68 cells, 121 statements, 40 with `before_candidacy`; G9 (identity mask): 0 leaks.
+- Coder A (`claude-opus-5-5`, medium): batch `msgbatch_014PTjfrXdZK1BDFrXqSSM5d` (36,606 input, 21,207 output tokens, 0.2853 USD); 13 lines missing in 3 packets. Gap 1 (0.0253 USD) filled 12 lines; gap 2, one packet alone (0.018 USD), filled the last line. Rule as in P7: keep the first-run lines, fill only the missing keys. `coding_a.jsonl` lock `b54b9f431f15`.
+- Coder B (`gemini-helium-high`): 255 of 255 lines, 139,886 Gemini tokens. `coding_b.jsonl` lock `9337a7fa1089`.
+- Agreement: 68 cells, 55 with a value from both coders; alpha 0.935, kappa 1.000, AC1 1.000, raw agreement 1.000, 1 cell with opposite signs. Gate: go.
+- Adjudication (`gemini-4-neon-medium`, 160 s, 117,892 Gemini tokens): 22 cases. Lock `86f8fd852554`.
+- Values: 55 values of 68 cells; every value has a public quote; 7 cells hold a history. By candidate: attal 8, retailleau 8, lepen 7, philippe 7, lisnard 6, roussel 6, dupont-aignan 4, glucksmann 3, villepin 3, zemmour 3. Levels of the public quotes: S2 21, S1 20, S3 14. Flags: `date_estimated` 29, `before_candidacy` 19, `before_window` 8. `supplement_cells.json` lock `596d5349c1eb` (sha256 `596d5349c1ebea16`).
+- The 3 villepin values rest on programme chapters of `lafrancehumaniste.fr`. The pages show no date; their first Wayback capture is 2026-11-20, the first day of his leader period, so they are S3.
+
+### P9 — final v0.3.1 seed
+
+- `fe-pipeline stance-release write --supplement <round 3 supplement_cells.json> --variance-exception q-deep-16` (commit `22e9b98`). 361 values (306 + 55), 119 `null`; 56 cells under owner review (2 owner-list cells were replaced by the supplement).
+- Variance (rule D20, at least 0.15 for a deepen item): only q-deep-16 (0.035) stays below and carries the owner exception; q-deep-14 and q-deep-23 now pass. `validate-all`: 10 passed, 1 WARN, 0 failed. Core items below 0.15 (no rule): q-core-05 0.122, q-core-15 0.109.
+- Coverage (values of 40): melenchon 40, lisnard 40, retailleau 39, attal 34, dupont-aignan 34, lepen 30, roussel 30, glucksmann 28, villepin 27, zemmour 27, philippe 26, riner 6. All candidates except riner pass the ranking rule of the quiz (half of the items) and the partial-coverage rule of the web (50 %).
+- Compass against CHES (9 candidates): mean distance 0.2064 (v0.3.0: 0.3225); Pearson r economic 0.950, GAL-TAN 0.979.
+- Checks: Python 897 passed, 1 failed (`test_repo_and_data_paths`, worktree folder name, known); ruff clean; web 141 of 141, typecheck, lint and build pass. The parity fixture is regenerated.
+
+### Supplement limits
+
+- Unequal chance per cell: the owner rule gives each candidate at most 10 searched cells. A null cell of lisnard (6 of 6) or retailleau (9 of 9) was always searched; a null cell of riner (10 of 34) had a 29 % chance and of philippe (10 of 21) 48 %.
+- The same model (`gemini-helium-high`) found the quotes without the mask and then coded them as coder B (masked, in another conversation).
+- The supplement statements skip the screening step (protocol 4.4); the speaker check and the coders filter them.
+- Gates G5 and G6 (live URL or archive copy) were not run on supplement URLs; each page answered during the script check. The seed field `live_http_200_verified_urls` counts all URLs without a new check.
+- The web does not read `owner_review_open`; its label "evidence under review" shows only a position without a quote.
 
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
-| Anthropic API (batches) | 57.44 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932) |
+| Anthropic API (batches) | 58.44 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286) |
 | Vertex AI (gate G11) | about 0.51 USD (test 3 clips about 0.11; P6 22 clips 0.3997) |
-| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178 |
+| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639 |
 
 ## 4. Change log of this file
 
@@ -396,3 +418,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 22:26 UTC: P8, values, evidence, replay, reports; agreement by group below 0.67 for 2 domains (stop for the owner).
 - 2026-12-18 22:42 UTC: owner decisions after P8, P9 integration and checks, supplement search started, part B marks (gate failed).
 - 2026-12-19 00:37 UTC: supplement search coded and merged; final v0.3.1 seed; checks.
+- 2026-12-19 01:05 UTC: P10 reviews; supplement rounds 2 and 3; final v0.3.1 seed `22e9b98`; supplement limits.
