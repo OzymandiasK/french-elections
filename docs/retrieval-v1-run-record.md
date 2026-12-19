@@ -420,6 +420,29 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Observation:** several propositions are proposals or value judgements ("should be attenuated"), not facts. The marks and Q1 let them through as `fiscal_legal_feasibility`. The scorers can give `insufficient_data`; the cost test shows how often.
 - **Scoring started 14:04 UTC:** Q3 `gemini-4-neon-xhigh` (Antigravity single agent, web search) and Q4 Opus (Claude Code subagent, WebSearch and WebFetch, no access to the Q3 folder). Quota before: Claude week 64 % used; Gemini week 52 % used.
 
+### Part B — batch 004a, the 12-claim cost test: scoring, citation audit, reconciliation, Stage 4 (2026-12-19)
+
+| Step | Who | Time (UTC) | Tokens | Result | File (SHA-256 first 12) |
+|---|---|---|---:|---|---|
+| Q3 blind scorer 1 | `gemini-4-neon-xhigh`, Antigravity single agent, web | 14:04–14:37 (repair 14:37–14:39) | 613,941 + 22,657 repair | 12 lines; 63 citations proposed | `scores_gemini.json` (`f8f2e6a99e59`), `citations_gemini.json` (`c6c9d292631e`) |
+| Q4 blind scorer 2 | Opus, Claude Code subagent, WebSearch and WebFetch | 14:04–14:25 (repair 25 s) | 188,993 + 3,172 repair | 12 lines; 32 citations; about 32 sources opened | `scores_claude.json` (`aa8a9e403926`), `citations_claude.json` (`dfa1f7f45989`) |
+| Live citation audit | `fe-pipeline citations verify --live` (CitationGate) | 14:39–14:41 | – | Gemini 59 of 63 verified, Claude 17 of 32 | `citation_audit_gemini.json` (`1dce130360a2`), `citation_audit_claude.json` (`67dd79a38026`) |
+| Reconciliation | `claims reconcile` (threshold 15 points or a consensus mismatch) | 14:42 | – | 8 agreed, 4 escalated | `reconciled.json` (`715c1a77084b`) |
+| Q5 Stage 4 adjudicator | Opus, Claude Code subagent, no web, only the folder | 14:45–14:48 | 104,270 | 4 lines, 0 rejected | `evaluations_batch_004.json` (`dab9163f2a66`, 12 evaluations) |
+
+- **Format repair** (deviation 26): 2 Claude lines and 1 Gemini line had `schools_of_thought` without the schema fields, because the instruction did not name them. Each scorer restructured only that field; a script confirmed that nothing else changed. Instruction fixed in commit `44c6ca0`.
+- **Agreement before the audit:** mean absolute score difference 8.9 points over 11 claims (maximum 29); both scorers gave `insufficient_data` to the same claim. Same consensus class on 9 of 12.
+- **Citation audit:** no source was found invented. Of the 19 failures, 1 is an HTTP 429 (a law-firm page); 18 are official or institutional domains that the deterministic tier classifier puts in Tier 4 (for example eea.europa.eu, climate.ec.europa.eu, hcfea.gouv.fr, presse.economie.gouv.fr, paris.fr, apur.org, publicsenat.fr), where the rule D09 (Tier 4 needs a bilingual orientation disclosure) then fails them. The classifier is an existing gate; it was not changed. Effect: Claude lost 15 of 32 citations, and 2 of the 4 escalations come partly from that loss (one Claude line fell to `insufficient_data`, one lost its `contested` schools).
+- **Escalations:** 0127d24a (consensus mismatch after the citation loss), 03a2157c (moderate against contested), 209792fc (29 points, high against moderate), f3cc2a54 (contested against moderate). Stage 4 decided: 30 moderate, 30 contested, 70 moderate, 45 moderate.
+- **Final result (12 claims):** consensus moderate 8, high 2, contested 1, insufficient_data 1. Scores: 7, 11, 28, 30, 30, 45, 59.5, 60.5, 70, 73, 75 and one `null`.
+- **Quality observations:**
+  - 1 proposition lost its subject in the masking ("This policy will make it possible…"), so both scorers gave `insufficient_data`. Q1 and Q2 did not catch it.
+  - 3 propositions are value judgements ("should be attenuated", "should be abolished", "no benefits should be paid"). The scorers scored their testable parts; the marks and Q1 typed them `fiscal_legal_feasibility`.
+  - The pool has no claim for Lisnard and Riner, and 8 of the 46 come from one candidate.
+- **Output name:** `check-stage4` writes `evaluations_batch_004.json`; batch 004b needs another name, because a lock never changes.
+- **Measured cost of the test:** Anthropic API 0 USD; Vertex 0 USD; Claude week 64 % → 65 % used (scorer, adjudicator and orchestration together); Gemini week 48 % left before and after (5-hour window 99 % → 98 %). Lead tokens: Gemini 636,598; Claude subagents 296,435.
+- **Estimate for batch 004b (34 claims, 3 folders for each scorer):** Gemini about 1.9 million tokens; Claude subagents about 0.6 million for scoring plus about 0.3 million for Stage 4 (if about 1 claim in 3 is escalated). About 1 to 3 points of the Claude week. About 1.5 hours with the checks.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -453,3 +476,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 01:05 UTC: P10 reviews; supplement rounds 2 and 3; final v0.3.1 seed `22e9b98`; supplement limits.
 - 2026-12-19 14:05 UTC: part B marks: input fix (deviation 24), full double marking, Neon tie-break, majority of three.
 - 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
+- 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
