@@ -136,3 +136,38 @@ def test_evidence_marks_open_owner_review(old_seed) -> None:
     assert flagged == ["lepen|q-deep-01"]
     assert ev["evidence_sha256"] == "abc"
     assert len(ev["cells"]) == 480
+
+
+def _sup_cell(cell: str, value: float | None, flags: list[str] | None = None) -> dict[str, Any]:
+    cand, item = cell.split("|")
+    return {
+        "cell": cell,
+        "candidate_id": cand,
+        "item_id": item,
+        "value": value,
+        "value_reason": "support_all" if value is not None else None,
+        "null_type": None if value is not None else "null_access",
+        "flags": flags or [],
+    }
+
+
+def test_supplement_replaces_only_null_cells() -> None:
+    ev = {"cells": [_sup_cell("a|q-1", None), _sup_cell("a|q-2", None), _sup_cell("a|q-3", 1.0)]}
+    sup = [_sup_cell("a|q-1", 0.5, ["supplement"]), _sup_cell("a|q-2", None, ["supplement"])]
+    out = {c["cell"]: c for c in sr.merge_supplement(ev, sup)["cells"]}
+    assert out["a|q-1"]["value"] == 0.5
+    assert out["a|q-1"]["replaces_null_type"] == "null_access"
+    assert out["a|q-2"]["null_type"] == "null_access"
+    assert out["a|q-3"]["value"] == 1.0
+    with pytest.raises(ValueError, match="already has a value"):
+        sr.merge_supplement(ev, [_sup_cell("a|q-3", -1.0, ["supplement"])])
+
+
+def test_supplement_rationale_names_the_search() -> None:
+    cell = _sup_cell("a|q-1", 0.5, ["supplement"])
+    cell["quote"] = {"date": "2023-04-02", "level": "S1"}
+    text = sr.rationale(cell)
+    assert "recherche complémentaire" in text["fr"]
+    assert "depuis 2022" in text["fr"]
+    assert "supplement search" in text["en"]
+    assert not check_french_typography(text["fr"])

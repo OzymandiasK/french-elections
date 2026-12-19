@@ -2839,6 +2839,7 @@ def validate_all(
     if stances_path.is_file() and stances_path in parsed_files:
         stances_data = parsed_files[stances_path]
         stances_errors: list[str] = []
+        stances_warnings: list[str] = []
         if not isinstance(stances_data, Mapping):
             stances_errors.append("candidate_stances_seed.json root must be a JSON object")
         else:
@@ -2909,6 +2910,16 @@ def validate_all(
                     and meta["active_candidate_ids"]
                     else discovered_cands
                 )
+                # Owner exceptions to the variance rule D20 (the deepen item must separate the
+                # candidates). Each entry names the decision that accepts it.
+                raw_exceptions = (
+                    meta.get("deepen_variance_exceptions") if isinstance(meta, Mapping) else None
+                )
+                variance_exceptions: dict[str, str] = (
+                    {str(k): str(v) for k, v in raw_exceptions.items()}
+                    if isinstance(raw_exceptions, Mapping)
+                    else {}
+                )
                 for q_item in quiz_models:
                     if q_item.tier != QuizTier.DEEPEN_POOL or q_item.id not in validated_stances:
                         continue
@@ -2917,7 +2928,14 @@ def validate_all(
                         update={"candidate_positions": validated_stances[q_item.id]}
                     )
                     var = compute_item_stance_variance(hydrated, active_ids)
-                    if var < MIN_DEEPEN_STANCE_VARIANCE:
+                    if var < MIN_DEEPEN_STANCE_VARIANCE and q_item.id in variance_exceptions:
+                        deepen_checked -= 1
+                        stances_warnings.append(
+                            f"{q_item.id}: deepen stance variance {var:.4f} < "
+                            f"{MIN_DEEPEN_STANCE_VARIANCE:.2f}, owner exception "
+                            f"({variance_exceptions[q_item.id]})"
+                        )
+                    elif var < MIN_DEEPEN_STANCE_VARIANCE:
                         stances_errors.append(
                             f"{q_item.id}: deepen stance variance {var:.4f} < "
                             f"{MIN_DEEPEN_STANCE_VARIANCE:.2f}"
@@ -2925,6 +2943,15 @@ def validate_all(
 
             if stances_errors:
                 checks.append(("Candidate Stances Seed", "FAIL", "; ".join(stances_errors[:5])))
+            elif stances_warnings:
+                checks.append(
+                    (
+                        "Candidate Stances Seed",
+                        "WARN",
+                        f"{len(validated_stances)} items, {deepen_checked} deepen "
+                        f"var>={MIN_DEEPEN_STANCE_VARIANCE:.2f}; " + "; ".join(stances_warnings),
+                    )
+                )
             else:
                 null_slots = total_slots - coded_slots
                 deepen_note = (

@@ -12,7 +12,7 @@ has a value.
 3. :func:`verify`: the script check of each found statement.
 4. :func:`speaker_folders`: the masked-free folders of the speaker checker.
 5. :func:`packets`: the masked packets for the coders, in the format of P7.
-6. :func:`cell_values`: rule 6.3, the decisions and the value rule.
+6. :func:`evidence_cells`: rule 6.3, the decisions, the value rule and the public quote.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Final
 
-from french_elections.retrieval import coding, core, gates, mask, value
+from french_elections.retrieval import coding, core, evidence, gates, mask, value
 from french_elections.retrieval.freeze import on_host
 
 PER_CANDIDATE: Final[int] = 10
@@ -308,30 +308,72 @@ def packets(
     return built, groups
 
 
-def cell_values(
+def _public(s: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "text": gates.public_text(s["quote"]),
+        "url": s["url"],
+        "archive_url": None,
+        "date": s["date"],
+        "level": s["level"],
+        "doc_id": None,
+    }
+
+
+def evidence_cells(
     built: Mapping[str, Mapping[str, Any]],
     groups: Mapping[str, list[Mapping[str, Any]]],
     rows_a: Iterable[Mapping[str, Any]],
     rows_b: Iterable[Mapping[str, Any]],
     decisions: Mapping[tuple[str, str], str | None],
     items: Mapping[str, Mapping[str, Any]],
-) -> dict[str, dict[str, Any]]:
-    """Return the final codes and the value of each supplement cell."""
-    codes_a, codes_b = coding.statement_codes(rows_a), coding.statement_codes(rows_b)
-    out = {}
-    for cell, packet in built.items():
-        res_a = coding.clause_results(packet, groups[cell], codes_a)
-        res_b = coding.clause_results(packet, groups[cell], codes_b)
-        final = coding.final_codes(packet, res_a, res_b, decisions)
-        clauses = items[cell.split("|")[1]]["clauses"]
+) -> list[dict[str, Any]]:
+    """Return the supplement cells in the form of the cells of ``evidence.json``.
+
+    The public quote follows the rule of the main run (``evidence.public_quote``). Each
+    cell has the flag ``supplement``. A cell without a value gets ``null_off_clause``.
+    """
+    raw = {"a": coding.statement_codes(rows_a), "b": coding.statement_codes(rows_b)}
+    out = []
+    for cell, packet in sorted(built.items()):
+        group = groups[cell]
+        cand, item_id = cell.split("|")
+        res = {x: coding.clause_results(packet, group, raw[x]) for x in ("a", "b")}
+        final = coding.final_codes(packet, res["a"], res["b"], decisions)
+        clauses = items[item_id]["clauses"]
         val, reason = value.stance_value(clauses, final)
-        out[cell] = {
-            "value": None if val is None else val + 0.0,
-            "value_reason": reason,
-            "clause_codes": {
-                k: {"a": res_a[k]["code"], "b": res_b[k]["code"], "final": final[k]} for k in final
-            },
-            "results_a": res_a,
-            "results_b": res_b,
+        val = None if val is None else val + 0.0
+        c = {
+            "group": group,
+            "packet": packet,
+            "codes": {x: coding.capped_codes(packet, group, raw[x]) for x in ("a", "b")},
         }
+        quote, others = evidence.public_quote(c, final, val, reason)
+        flags = {f for r in (*res["a"].values(), *res["b"].values()) for f in r["flags"]}
+        flags.add("supplement")
+        for st in [quote, *others] if quote else []:
+            flags.update(set(st["flags"]) & {"before_window"})
+        out.append(
+            {
+                "cell": cell,
+                "candidate_id": cand,
+                "item_id": item_id,
+                "value": val,
+                "value_reason": reason,
+                "null_type": None if val is not None else "null_off_clause",
+                "clause_codes": {
+                    k["id"]: {
+                        "a": res["a"][k["id"]]["code"],
+                        "b": res["b"][k["id"]]["code"],
+                        "final": final[k["id"]],
+                    }
+                    for k in clauses
+                },
+                "flags": sorted(flags),
+                "quote": _public(quote) if quote else None,
+                "quotes_other_side": [_public(st) for st in others],
+                "history": [],
+                "not_verified": [],
+                "n": {"documents": 0, "passages": 0, "screened": 0, "statements": len(group)},
+            }
+        )
     return out

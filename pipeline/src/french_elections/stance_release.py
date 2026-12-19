@@ -109,8 +109,18 @@ def quote_text(cell: Mapping[str, Any]) -> str | None:
 def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
     """Return the fixed bilingual rationale of one cell (no free text by a model)."""
     key = _key(cell)
-    fr = f"Protocole de recherche v1, gel du 19 décembre 2026{NNBSP}: {REASON_FR[key]}."
-    en = f"Retrieval protocol v1, freeze of 19 December 2026: {REASON_EN[key]}."
+    if "supplement" in cell.get("flags", []):
+        fr = (
+            "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 "
+            f"(déclarations depuis 2022){NNBSP}: {REASON_FR[key]}."
+        )
+        en = (
+            "Retrieval protocol v1, supplement search of 19 December 2026 "
+            f"(statements since 2022): {REASON_EN[key]}."
+        )
+    else:
+        fr = f"Protocole de recherche v1, gel du 19 décembre 2026{NNBSP}: {REASON_FR[key]}."
+        en = f"Retrieval protocol v1, freeze of 19 December 2026: {REASON_EN[key]}."
     quote = cell.get("quote")
     if quote:
         level = str(quote["level"])
@@ -225,13 +235,39 @@ def ches_summary(
     return out
 
 
+def merge_supplement(
+    evidence: Mapping[str, Any], supplement: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Return ``evidence`` with the supplement cells that have a value (deviation 22).
+
+    A supplement cell replaces only a cell of ``evidence.json`` that is ``null``. A cell
+    with a value never changes. A supplement cell without a value changes nothing.
+    """
+    cells = {c["cell"]: c for c in evidence["cells"]}
+    for sup in supplement:
+        main = cells.get(sup["cell"])
+        if main is None:
+            raise ValueError(f"unknown supplement cell {sup['cell']}")
+        if main["value"] is not None:
+            raise ValueError(f"supplement cell {sup['cell']} already has a value")
+        if sup["value"] is not None:
+            cells[sup["cell"]] = {**sup, "replaces_null_type": main["null_type"]}
+    return {**evidence, "cells": [cells[k] for k in sorted(cells)]}
+
+
 def build_seed(
     old_seed: Mapping[str, Any],
     evidence: Mapping[str, Any],
     quiz_seed: Mapping[str, Any],
     as_of_date: str,
+    variance_exceptions: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Return the new stance seed. Each value comes from ``evidence.json`` unchanged."""
+    """Return the new stance seed. Each value comes from ``evidence.json`` unchanged.
+
+    ``variance_exceptions`` maps a deepen item to the owner decision that accepts it below
+    the variance rule D20 (the item must separate the candidates). ``validate-all`` then
+    reports the item as WARN, not FAIL.
+    """
     cells = {c["cell"]: c for c in evidence["cells"]}
     stances: dict[str, list[dict[str, Any]]] = {}
     for item_id, old_rows in old_seed["stances_by_quiz_item"].items():
@@ -260,6 +296,10 @@ def build_seed(
     metadata["item_stance_variances"] = item_variances(stances)
     metadata["stance_evidence_file"] = "data/seeds/stance_evidence.json"
     metadata["retrieval_run_id"] = evidence["run_id"]
+    if variance_exceptions:
+        metadata["deepen_variance_exceptions"] = dict(sorted(variance_exceptions.items()))
+    else:
+        metadata.pop("deepen_variance_exceptions", None)
     if len(candidates) != metadata["active_candidate_count"]:
         raise ValueError("active candidate count does not match")
     seed = dict(old_seed)
@@ -269,6 +309,10 @@ def build_seed(
     seed["computed_coordinates_preview"] = preview
     return seed
 
+
+VARIANCE_EXCEPTION_REF: Final[str] = (
+    "retrieval-v1 deviation 22: the owner ships v0.3.1 with this item below the rule"
+)
 
 EVIDENCE_FIELDS: Final[tuple[str, ...]] = (
     "cell",
@@ -288,7 +332,10 @@ EVIDENCE_FIELDS: Final[tuple[str, ...]] = (
 
 
 def build_evidence(
-    evidence: Mapping[str, Any], evidence_sha256: str, owner_review_open: Sequence[str]
+    evidence: Mapping[str, Any],
+    evidence_sha256: str,
+    owner_review_open: Sequence[str],
+    supplement_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Return ``stance_evidence.json``: the public part of each cell of ``evidence.json``.
 
@@ -299,6 +346,8 @@ def build_evidence(
     cells = []
     for c in sorted(evidence["cells"], key=lambda c: c["cell"]):
         row = {k: c[k] for k in EVIDENCE_FIELDS}
+        if "replaces_null_type" in c:
+            row["replaces_null_type"] = c["replaces_null_type"]
         row["owner_review_open"] = c["cell"] in open_cells
         cells.append(row)
     return {
@@ -307,6 +356,7 @@ def build_evidence(
         "t0": evidence["t0"],
         "seed": evidence["seed"],
         "evidence_sha256": evidence_sha256,
+        **({"supplement_sha256": supplement_sha256} if supplement_sha256 else {}),
         "protocol": "docs/retrieval-protocol-v1.md",
         "cells": cells,
     }
@@ -338,15 +388,29 @@ def write(
     owner_review_open: Annotated[
         bool, typer.Option(help="Mark the cells of owner_list.json as not reviewed.")
     ] = True,
+    variance_exception: Annotated[
+        list[str] | None,
+        typer.Option(help="A deepen item that the owner accepts below the variance rule D20."),
+    ] = None,
+    exception_ref: Annotated[
+        str, typer.Option(help="The decision that accepts the variance exceptions.")
+    ] = VARIANCE_EXCEPTION_REF,
+    supplement: Annotated[
+        Path | None,
+        typer.Option(help="supplement_cells.json of the supplement search (deviation 22)."),
+    ] = None,
 ) -> None:
     """Write candidate_stances_seed.json and stance_evidence.json. No value changes."""
     core.check_lock(run_dir, "evidence.json")
     evidence = core.load_json(run_dir / "evidence.json")
     digest = core.sha256_file(run_dir / "evidence.json")
+    if supplement is not None:
+        evidence = merge_supplement(evidence, core.load_json(supplement))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")
-    seed = build_seed(old, evidence, quiz, as_of_date)
+    exceptions = {item: exception_ref for item in variance_exception or []}
+    seed = build_seed(old, evidence, quiz, as_of_date, exceptions)
     errors = typography_errors(seed)
     if errors:
         raise typer.BadParameter(f"gate G8 (French typography) fails for {errors}")
@@ -358,7 +422,8 @@ def write(
         open_cells = sorted(
             {by_mask[r["mask_key"]] for r in core.load_json(run_dir / "owner_list.json")}
         )
-    ev = build_evidence(evidence, digest, open_cells)
+    sup_digest = core.sha256_file(supplement) if supplement is not None else None
+    ev = build_evidence(evidence, digest, open_cells, sup_digest)
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     values = sum(

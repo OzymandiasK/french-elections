@@ -685,12 +685,14 @@ class TestDeepenPrecisionSelector:
         assert len(core_items) == 15
         assert len(deepen_items) == DEEPEN_QUIZ_COUNT == 25
 
-        # 1. Every single deepen_pool item must satisfy D20 variance >= 0.15.
+        # 1. Every single deepen_pool item must satisfy D20 variance >= 0.15, unless the
+        # seed names an owner exception for it (retrieval-v1 deviation 22).
+        exceptions = stances_seed["metadata"].get("deepen_variance_exceptions", {})
         variances: dict[str, float] = {}
         for item in deepen_items:
             var = compute_item_stance_variance(item, active_ids)
             variances[item.id] = var
-            assert var >= MIN_DEEPEN_STANCE_VARIANCE, (
+            assert item.id in exceptions or var >= MIN_DEEPEN_STANCE_VARIANCE, (
                 f"{item.id} variance {var:.4f} < {MIN_DEEPEN_STANCE_VARIANCE}"
             )
             assert var == pytest.approx(
