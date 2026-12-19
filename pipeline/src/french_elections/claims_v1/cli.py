@@ -298,10 +298,13 @@ def raw_claims(
     ctx: typer.Context,
     out: Annotated[Path, typer.Option("--out", help="Output raw claims JSON file.")],
     batch_id: Annotated[str, typer.Option("--batch-id", help="Batch identifier.")] = "batch_004",
+    part: Annotated[
+        str, typer.Option("--part", help="all, a (the 12-claim cost test) or b (the rest).")
+    ] = "all",
 ) -> None:
     """Build raw claims JSON for fe-pipeline blind prepare."""
     cfg = _cfg(ctx)
-    rows = raw.build_raw_claims(cfg["run_dir"], out, batch_id=batch_id)
+    rows = raw.build_raw_claims(cfg["run_dir"], out, batch_id=batch_id, part=part)
     typer.echo(f"{out}: {len(rows)} raw claims")
 
 

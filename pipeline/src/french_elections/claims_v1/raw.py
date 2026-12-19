@@ -16,6 +16,15 @@ from french_elections.retrieval import core
 from french_elections.schemas import ClaimSourceType, ClaimType, PolicyDomain
 
 DEFAULT_BATCH_ID: Final[str] = "batch-004"
+COST_TEST_SIZE: Final[int] = 12
+PARTS: Final[tuple[str, str, str]] = ("all", "a", "b")
+
+
+def cost_test_keys(claim_keys: list[str], seed: str, size: int = COST_TEST_SIZE) -> list[str]:
+    """Return the claim keys of the cost test (deviation 25): the first ``size`` keys in the
+    seeded order with the label ``cost-test``. Both blind scorers score the same keys."""
+    labels = {f"cost-test:{key}": key for key in claim_keys}
+    return sorted(labels[x] for x in core.seeded_order(seed, labels)[:size])
 
 
 def source_type_for(stream: str, level: str = "S1") -> str:
@@ -63,8 +72,12 @@ def build_raw_claims(
     out_path: Path,
     *,
     batch_id: str = DEFAULT_BATCH_ID,
+    part: str = "all",
 ) -> list[dict[str, Any]]:
     """Build sorted raw claims from locked pool and propositions, and write ``out_path``.
+
+    ``part`` is ``all``, ``a`` (the 12 claims of the cost test, deviation 25) or ``b``
+    (the other claims).
 
     Checks locks on ``claims_pool.jsonl`` and ``propositions.jsonl``. Produces records
     matching the input contract of ``blinding.create_blind_batch``.
@@ -81,6 +94,14 @@ def build_raw_claims(
         core.read_jsonl(run_dir / "propositions.jsonl"),
         key=lambda row: str(row["claim_key"]),
     )
+
+    if part not in PARTS:
+        raise ValueError(f"part must be one of {PARTS}, got {part!r}")
+    if part != "all":
+        core.check_lock(run_dir, "run.json")
+        seed = str(core.load_json(run_dir / "run.json")["seed"])
+        test = set(cost_test_keys([str(p["claim_key"]) for p in propositions], seed))
+        propositions = [p for p in propositions if (p["claim_key"] in test) == (part == "a")]
 
     raw_claims: list[dict[str, Any]] = []
     for prop in propositions:

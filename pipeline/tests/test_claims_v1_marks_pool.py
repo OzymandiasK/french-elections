@@ -796,3 +796,14 @@ def test_existing_quotes_read_export_records(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert _load_existing_quotes(path) == [core.normalise("Un  Deux")]
+
+
+def test_cost_test_keys_are_fixed_and_split() -> None:
+    from french_elections.claims_v1.raw import cost_test_keys
+
+    keys = [f"c-{i:03d}" for i in range(46)]
+    first = cost_test_keys(keys, "seed-x")
+    assert len(first) == 12 and first == sorted(first)
+    assert cost_test_keys(list(reversed(keys)), "seed-x") == first
+    assert cost_test_keys(keys, "seed-y") != first
+    assert cost_test_keys(keys[:5], "seed-x") == sorted(keys[:5])
