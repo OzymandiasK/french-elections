@@ -449,6 +449,136 @@ class TestEvidenceTierClassification:
         )
         assert tier == EvidenceTier.TIER_4
 
+    @pytest.mark.parametrize(
+        ("url", "venue", "expected"),
+        [
+            # Structural rule: hosts under gouv.fr and europa.eu are official sources (Tier 2).
+            (
+                "https://presse.economie.gouv.fr/communique-de-presse-budget-2026/",
+                "Ministère de l'Économie (communiqué de presse)",
+                EvidenceTier.TIER_2,
+            ),
+            (
+                "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en",
+                "European Commission, DG CLIMA",
+                EvidenceTier.TIER_2,
+            ),
+            (
+                "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions",
+                "European Environment Agency",
+                EvidenceTier.TIER_2,
+            ),
+            (
+                "https://www.hcfea.gouv.fr/sites/default/files/rapport-accueil-enfants.pdf",
+                "Haut Conseil de la famille, de l'enfance et de l'âge",
+                EvidenceTier.TIER_2,
+            ),
+            # Explicit Tier 2 entry: State public administrative body.
+            (
+                "https://www.cleiss.fr/docs/regimes/regime_france.html",
+                "CLEISS",
+                EvidenceTier.TIER_2,
+            ),
+            # Explicit Tier 3 entries: official agencies and local authority, not independent.
+            (
+                "https://www.anil.org/aj-loi-climat-resilience-logement/",
+                "ANIL",
+                EvidenceTier.TIER_3,
+            ),
+            (
+                "https://www.apur.org/fr/nos-travaux/logements-vacants-paris",
+                "Atelier parisien d'urbanisme",
+                EvidenceTier.TIER_3,
+            ),
+            (
+                "https://www.paris.fr/pages/le-budget-de-la-ville-de-paris-2026",
+                "Ville de Paris",
+                EvidenceTier.TIER_3,
+            ),
+            # Wayback copies of an official host keep the official tier.
+            (
+                "https://web.archive.org/web/20260501/https://www.eea.europa.eu/en/analysis",
+                "Archive",
+                EvidenceTier.TIER_2,
+            ),
+        ],
+    )
+    def test_official_public_bodies_are_not_tier_4(
+        self, url: str, venue: str, expected: EvidenceTier
+    ) -> None:
+        assert classify_evidence_tier(url=url, doi=None, venue_or_institution=venue) == expected
+
+    @pytest.mark.parametrize(
+        ("url", "venue"),
+        [
+            # Press, news, law firms, blogs, advocacy and NGO legal databases stay Tier 4.
+            ("https://www.publicsenat.fr/actualites/politique/budget-2026", "Public Sénat"),
+            ("https://www.maire-info.com/finances-locales/article.asp?param=1", "Maire info"),
+            (
+                "https://localtis.banquedesterritoires.fr/habitat/logement-social",
+                "Localtis, Banque des Territoires",
+            ),
+            ("https://www.touteleurope.eu/environnement/marche-carbone/", "Toute l'Europe"),
+            (
+                "https://www.connaissancedesenergies.org/fiche-pedagogique/ets",
+                "Connaissance des Énergies",
+            ),
+            (
+                "https://www.leclubdesjuristes.com/politique/loi-immigration/",
+                "Le Club des juristes",
+            ),
+            ("https://www.dlapiper.com/en/insights/publications/2025/eu-ets", "DLA Piper"),
+            (
+                "https://blog.landot-avocats.net/2025/03/01/fonction-publique-territoriale/",
+                "Landot & associés",
+            ),
+            (
+                "https://www.asylumlawdatabase.eu/en/case-law/france-conseil-detat",
+                "European Database of Asylum Law",
+            ),
+            # Look-alike hosts must not match the official suffixes.
+            ("https://fakegouv.fr/communique", "Unknown"),
+            ("https://presse.economie.gouv.fr.example.com/communique", "Unknown"),
+            ("https://noteuropa.eu/analysis", "Unknown"),
+            # Unknown non-official hosts still fall back to Tier 4.
+            ("https://unknown-commentary-blog.example/opinion-budget", "Editorial Blog"),
+        ],
+    )
+    def test_news_commentary_and_unknown_hosts_stay_tier_4(self, url: str, venue: str) -> None:
+        assert (
+            classify_evidence_tier(url=url, doi=None, venue_or_institution=venue)
+            == EvidenceTier.TIER_4
+        )
+
+    def test_explicit_tier_3_entries_win_over_official_suffix_rule(self) -> None:
+        assert (
+            classify_evidence_tier(url="https://www.strategie.gouv.fr/publications/note")
+            == EvidenceTier.TIER_3
+        )
+        assert (
+            classify_evidence_tier(url="https://www.ecb.europa.eu/pub/economic-bulletin")
+            == EvidenceTier.TIER_3
+        )
+
+    def test_tier_4_registry_wins_over_official_suffix_rule(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A Tier 4 venue on an official host stays Tier 4 (registry check runs first).
+        assert (
+            classify_evidence_tier(
+                url="https://www.hcfea.gouv.fr/sites/default/files/annexe.pdf",
+                venue_or_institution="Institut Montaigne",
+            )
+            == EvidenceTier.TIER_4
+        )
+        # A registry host under an official suffix is never promoted.
+        disclosure = TIER_4_ORIENTATION_DISCLOSURES["institutmontaigne.org"]
+        monkeypatch.setitem(TIER_4_ORIENTATION_DISCLOSURES, "thinktank.europa.eu", disclosure)
+        assert (
+            classify_evidence_tier(url="https://thinktank.europa.eu/analysis/budget")
+            == EvidenceTier.TIER_4
+        )
+
     @respx.mock
     async def test_blog_titled_meta_analysis_is_not_promoted_to_tier_1(self) -> None:
         blog_url = "https://opinion-blog.example/meta-analyse-budget-2027"
@@ -1931,3 +2061,13 @@ class TestEurlexCellarFallback:
         assert res.passage_verified is False
         assert res.cellar_fallback_used is True
         assert any("overlap" in reason.lower() for reason in res.rejection_reasons)
+
+
+def test_government_communication_host_keeps_tier_4_fallback() -> None:
+    from french_elections.citations import EvidenceTier, classify_evidence_tier
+
+    assert classify_evidence_tier(url="https://www.info.gouv.fr/actualite/x") == EvidenceTier.TIER_4
+    assert classify_evidence_tier(url="https://www.elysee.fr/x") == EvidenceTier.TIER_4
+    assert (
+        classify_evidence_tier(url="https://presse.economie.gouv.fr/x") == EvidenceTier.TIER_2
+    )

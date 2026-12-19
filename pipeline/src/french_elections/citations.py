@@ -346,6 +346,31 @@ TIER_2_DOMAINS: Final[frozenset[str]] = frozenset(
         "nato.int",
         "nces.ed.gov",
         "juricaf.org",
+        # Public bodies outside the official suffixes (see OFFICIAL_PUBLIC_HOST_SUFFIXES).
+        # CLEISS: Centre des liaisons européennes et internationales de sécurité sociale,
+        # a State public administrative body (EPA) that publishes official social-security data.
+        "cleiss.fr",
+    }
+)
+
+# Structural Tier 2 rule for official public hosts (D09 independent public bodies and
+# official sources). The `gouv.fr` zone is reserved to French State services. The
+# `europa.eu` zone is reserved to EU institutions, bodies and agencies. A ministry press
+# release on these hosts is the official statement of the body, so it stays Tier 2.
+# `classify_evidence_tier` applies this rule last, after the Tier 4 registry and every
+# explicit Tier 1-3 list, so an explicit entry (e.g. strategie.gouv.fr, ecb.europa.eu
+# in Tier 3) always wins. The rule only replaces the Tier 4 fallback.
+OFFICIAL_PUBLIC_HOST_SUFFIXES: Final[tuple[str, ...]] = (
+    "gouv.fr",
+    "europa.eu",
+)
+
+# Hosts under an official suffix that carry political communication of the executive,
+# not evidence. They keep the Tier 4 fallback, as elysee.fr does.
+OFFICIAL_SUFFIX_POLITICAL_HOSTS: Final[frozenset[str]] = frozenset(
+    {
+        # Government spokesperson and government communication service.
+        "info.gouv.fr",
     }
 )
 
@@ -442,6 +467,23 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
         "strategie.gouv.fr",
         "strategie-plan.gouv.fr",
         "who.int",
+    }
+)
+
+# Public agencies and local authorities that are official but not independent statistical,
+# judicial or audit bodies (Tier 3 under D09). They are primary sources for their own
+# studies, models and decisions, but they cannot count as Tier 1-2 evidence.
+TIER_3_PUBLIC_AGENCY_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        # ANIL: Agence nationale pour l'information sur le logement, a State-approved
+        # association (not a public body in law) that publishes legal and housing studies.
+        "anil.org",
+        # APUR: Atelier parisien d'urbanisme, the urban-planning agency of Paris
+        # (association funded by the City, the State and partners). Studies and models.
+        "apur.org",
+        # City of Paris: an elected local executive, not an independent body. Its site
+        # also carries political communication of the municipal majority.
+        "paris.fr",
     }
 )
 
@@ -982,12 +1024,21 @@ def classify_evidence_tier(
       statistical, scientific, judicial, and audit institutions (INSEE, Eurostat, Cour
       des comptes, IPP, CAE, RTE, Haut Conseil pour le Climat, Conseil d'État, Conseil
       constitutionnel, Vie-publique, DREES, DARES, COR).
-    - **Tier 3:** Academic working-paper repositories (NBER, CEPR, HAL, IZA, SSRN) and
+    - **Tier 3:** Academic working-paper repositories (NBER, CEPR, HAL, IZA, SSRN),
       major intergovernmental/institutional macro models (OECD, IMF, World Bank, ECB,
-      OFCE, ADEME, Banque de France).
+      OFCE, ADEME, Banque de France), and official public agencies or local authorities
+      that are not independent bodies (`TIER_3_PUBLIC_AGENCY_DOMAINS`: ANIL, APUR,
+      City of Paris).
+    - **Tier 2 (structural rule):** Any other host under an official public suffix
+      (`OFFICIAL_PUBLIC_HOST_SUFFIXES`: `gouv.fr` for French State services, `europa.eu`
+      for EU institutions, bodies and agencies), including ministry press releases, except
+      the executive's political communication hosts (`OFFICIAL_SUFFIX_POLITICAL_HOSTS`).
+      This rule runs after the Tier 4 registry and all explicit Tier 1-3 rules, so it
+      never promotes a listed think tank and never overrides an explicit entry. It only
+      replaces the Tier 4 fallback for official hosts.
     - **Tier 4:** Think tanks & expert commentary (Institut Montaigne, Terra Nova,
       iFRAP, Institut Rousseau, CEPII, Fondapol, etc.) and conservative fallback for
-      unclassified sources.
+      all other unclassified sources (press, law firms, blogs, advocacy sites).
 
     Args:
         url: Source URL string (optional).
@@ -1037,8 +1088,10 @@ def classify_evidence_tier(
         return EvidenceTier.TIER_2
 
     # --- Tier 3: Academic working papers & institutional macro models ---
-    if _host_matches(host, TIER_3_WORKING_PAPER_DOMAINS) or _host_matches(
-        host, TIER_3_MACRO_MODEL_DOMAINS
+    if (
+        _host_matches(host, TIER_3_WORKING_PAPER_DOMAINS)
+        or _host_matches(host, TIER_3_MACRO_MODEL_DOMAINS)
+        or _host_matches(host, TIER_3_PUBLIC_AGENCY_DOMAINS)
     ):
         return EvidenceTier.TIER_3
     if host and any(
@@ -1050,6 +1103,13 @@ def classify_evidence_tier(
         return EvidenceTier.TIER_3
     if folded_venue and any(pat.search(folded_venue) for pat in _TIER_3_VENUE_PATTERNS):
         return EvidenceTier.TIER_3
+
+    # --- Tier 2: Structural rule for official public hosts (gouv.fr, europa.eu) ---
+    # Runs after the Tier 4 registry and all explicit lists: it only replaces the fallback.
+    if _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES) and not _host_matches(
+        host, OFFICIAL_SUFFIX_POLITICAL_HOSTS
+    ):
+        return EvidenceTier.TIER_2
 
     # --- Tier 4: Conservative fallback for commentary / unclassified sources ---
     return EvidenceTier.TIER_4
@@ -2795,6 +2855,8 @@ __all__ = [
     "DEFAULT_USER_AGENT",
     "HAL_SEARCH_API",
     "MAX_CELLAR_READ_BYTES",
+    "OFFICIAL_PUBLIC_HOST_SUFFIXES",
+    "OFFICIAL_SUFFIX_POLITICAL_HOSTS",
     "OPENALEX_WORKS_API",
     "TIER_1_DOMAINS",
     "TIER_2_DOMAINS",
@@ -2802,6 +2864,7 @@ __all__ = [
     "TIER_2_PATH_PREFIXES",
     "TIER_3_MACRO_MODEL_DOMAINS",
     "TIER_3_PATH_PREFIXES",
+    "TIER_3_PUBLIC_AGENCY_DOMAINS",
     "TIER_3_WORKING_PAPER_DOMAINS",
     "TIER_4_ORIENTATION_DISCLOSURES",
     "TIER_4_THINK_TANK_DOMAINS",
