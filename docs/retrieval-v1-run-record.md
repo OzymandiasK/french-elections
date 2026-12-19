@@ -341,7 +341,10 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 ### Supplement search (deviation 22)
 
 - Sample: 105 cells (at most 10 `null` cells for each candidate; melenchon has none; lisnard 6, retailleau 9). It reaches q-deep-14 for 10 candidates, q-deep-23 for 3 and q-core-15 for 2. Tools: `pipeline/src/french_elections/stance_supplement.py` (commit `841a23f`, 6 tests); runner `$R/SUP/steps.py`.
-- Search: `gemini-helium-high`, one Antigravity agent for each candidate folder, 2 at a time, web allowed; started 22:41:18 UTC.
+- Search: `gemini-helium-high`, one Antigravity agent for each candidate folder, 2 at a time, web allowed; 22:41:18 to 00:20:09 UTC; 11 of 11 folders in the first pass; 5,897,808 Gemini tokens (sum of the 11 reports). 200 lines: 173 statements with a URL, 27 cells with nothing found. Kinds: own_words 92, programme 48, campaign_site 33. Four agents report that the agy sandbox blocked their first `curl` calls; they then fetched outside the sandbox. No denied approval.
+- Script check (`steps.py verify`, polite fetch with robots.txt, gate G1 exact text, period 2022-01-01 to 2026-12-18): 140 kept, 33 rejected (16 page not readable, 15 G1 quote not on the page, 2 no date). The 140 statements cover 73 cells. Date basis: page 82, searcher 58 (flag `date_estimated`). 22 statements are before 2024-07-08 (flag `before_window`). Files: `cells.json` `eea7717f9d518ff9`, `kept.jsonl` `2c69347849746b87`, `rejected.jsonl` `1c498d335e8a53b5` (sha256, first 16).
+- Speaker check: the 28 statements on a campaign host of the candidate get S2 by script. The other 112 went to `gemini-4-hydrogen-medium` (rule of the owner: Sonnet steps run on Hydrogen Medium), 2 folders of 56, 00:20 to 00:24:47 UTC, 156,430 Gemini tokens. A level counts only if its proof is a copy of the shown text. Result: S1 50, S2 83, none 7. `statements.jsonl` `8c0c319818c9a4e1`.
+- Packets: 70 cells, 133 statements, masked as in P7; gate G9 (identity mask): 0 leaks. `packets.json` `b4ca031216f26d1f`. Coder A (`claude-opus-5-5`, effort medium, Batch API, 2 requests, 39,354 input tokens counted) and coder B (`gemini-helium-high`, 2 folders) started at 00:27 UTC.
 
 ### Part B — claim marks
 
