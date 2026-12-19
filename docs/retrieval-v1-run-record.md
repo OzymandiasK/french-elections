@@ -409,6 +409,17 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Limits:** the first and second marker are the same model with the same instruction, so 13.8 % measures the instability of one model on these questions. The run does not measure how often a majority of three is wrong. The 5 % gate of protocol 11.1, point 2 (the second marker may differ on at most 5 % of extracts) is not met; the owner's rule replaces it, as for the screening.
 - Report: `claim_marks_resolved_report.json` (locked, `faaa5606aa37`).
 
+### Part B — pool, Q1 neutral rewrite, Q2 meaning check, batch 004a (2026-12-19)
+
+- **Pool** (`fe-pipeline claims pool`, 13:58–13:59 UTC; first run stopped on the layout of `data/processed/claims.json`, fixed in commit `235a951`). Funnel: 175 extracts marked `fact` yes and `testable` yes → 163 after exact duplicates → 163 after near-duplicates of the 108 existing claims (`SequenceMatcher` ratio 0.80 or more) → 47 groups (candidate, domain) → 46 claims (one Villepin group had no extract that passed the gates). `claims_pool.jsonl` (46 lines, `115568f1f32a`, locked).
+  - By candidate: dupont-aignan 8, melenchon 7, attal 6, lepen 6, retailleau 6, roussel 5, glucksmann 3, philippe 2, zemmour 2, villepin 1, lisnard 0, riner 0.
+  - By domain: budget_debt 8, energy_climate 7, immigration 7, education 6, europe_foreign 6, security_justice 5, economy_tax 4, health 3.
+- **Q1 neutral rewrite** (`gemini-4-hydrogen-medium`, deviation 18 (b); 2 folders; 13:59–14:00 UTC; tokens 75,721): 46 kept, 0 rejected. `rewrites.jsonl` (46, `710cb930368d`).
+- **Q2 meaning check** (`gemini-4-neon-medium`, deviation 18 (c); 2 folders; 14:01–14:03 UTC; tokens 119,996): 46 kept, 0 rejected; `same_meaning` yes 29, no 17 (the checker wrote a corrected proposition for each "no"). Claim types: fiscal_legal_feasibility 32, causal_policy 7, empirical_fact 7. `propositions.jsonl` (46, `de08419b8f8a`).
+- **Batch 004a, the 12-claim cost test** (deviation 25): `raw-claims --part a`, then `fe-pipeline blind prepare --stage blind_scoring --target-model both`. 12 propositions, 0 identity leaks. `envelope_batch_004a.json` (`35234aee3408`). The relink vault is outside the repository (mode 0600) and was not opened. Claim types: fiscal_legal_feasibility 9, causal_policy 2, empirical_fact 1.
+- **Observation:** several propositions are proposals or value judgements ("should be attenuated"), not facts. The marks and Q1 let them through as `fiscal_legal_feasibility`. The scorers can give `insufficient_data`; the cost test shows how often.
+- **Scoring started 14:04 UTC:** Q3 `gemini-4-neon-xhigh` (Antigravity single agent, web search) and Q4 Opus (Claude Code subagent, WebSearch and WebFetch, no access to the Q3 folder). Quota before: Claude week 64 % used; Gemini week 52 % used.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -441,3 +452,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 00:37 UTC: supplement search coded and merged; final v0.3.1 seed; checks.
 - 2026-12-19 01:05 UTC: P10 reviews; supplement rounds 2 and 3; final v0.3.1 seed `22e9b98`; supplement limits.
 - 2026-12-19 14:05 UTC: part B marks: input fix (deviation 24), full double marking, Neon tie-break, majority of three.
+- 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
