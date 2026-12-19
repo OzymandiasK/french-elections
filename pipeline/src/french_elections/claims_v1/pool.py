@@ -55,6 +55,9 @@ def _load_existing_quotes(existing_path: Path | None) -> list[str]:
         claims = data
     elif isinstance(data, dict) and isinstance(data.get("claims"), list):
         claims = data["claims"]
+    elif isinstance(data, dict) and isinstance(data.get("records"), list):
+        # The export layout of ``data/processed/claims.json`` keeps the claims in ``records``.
+        claims = data["records"]
     else:
         raise ValueError(f"unsupported claims JSON format in {existing_path}")
     quotes = []

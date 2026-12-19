@@ -785,3 +785,14 @@ def test_check_mark_lines_writes_lock_and_rejects(tmp_path: Path) -> None:
     assert [r["mask_key"] for r in core.read_jsonl(tmp_path / "m.jsonl")] == ["k1"]
     reasons = sorted(r["reason"] for r in rejects)
     assert reasons == ["bad_fact", "duplicate", "missing", "missing", "unknown_mask_key"]
+
+
+def test_existing_quotes_read_export_records(tmp_path: Path) -> None:
+    from french_elections.claims_v1.pool import _load_existing_quotes
+
+    path = tmp_path / "claims.json"
+    path.write_text(
+        json.dumps({"schema_version": "1", "records": [{"verbatim_quote_fr": "Un  Deux"}]}),
+        encoding="utf-8",
+    )
+    assert _load_existing_quotes(path) == [core.normalise("Un  Deux")]
