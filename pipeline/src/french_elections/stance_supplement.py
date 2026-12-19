@@ -285,12 +285,14 @@ def packets(
 
     The statements of a cell are sorted newest first, then by seed, as in P6. A statement
     before 2024-07-08 gets the flag ``before_window``; the owner accepted 2022 as the start
-    (deviation 22).
+    (deviation 22). A date from the searcher (the page shows no date) gets ``date_estimated``.
     """
     groups: dict[str, list[dict[str, Any]]] = {}
     for s in statements:
         if s["level"] in ("S1", "S2"):
             flags = ["before_window"] if s["date"] < core.WINDOW_START.isoformat() else []
+            if s.get("date_basis") == "searcher":
+                flags.append("date_estimated")
             groups.setdefault(s["cell"], []).append(
                 {
                     **s,
@@ -351,7 +353,7 @@ def evidence_cells(
         flags = {f for r in (*res["a"].values(), *res["b"].values()) for f in r["flags"]}
         flags.add("supplement")
         for st in [quote, *others] if quote else []:
-            flags.update(set(st["flags"]) & {"before_window"})
+            flags.update(set(st["flags"]) & {"before_window", "date_estimated"})
         out.append(
             {
                 "cell": cell,
