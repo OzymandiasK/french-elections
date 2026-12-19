@@ -388,6 +388,27 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Gates G5 and G6 (live URL or archive copy) were not run on supplement URLs; each page answered during the script check. The seed field `live_http_200_verified_urls` counts all URLs without a new check.
 - The web does not read `owner_review_open`; its label "evidence under review" shows only a position without a quote.
 
+### Part B — claim marks, double marking and majority of three (deviations 23 and 24, 2026-12-19)
+
+- **Owner decision** (2026-12-19 13:41 UTC): use the rule of deviation 12 for the marks. Every extract is marked twice; a third marker decides where the two marks differ.
+- **Input fix (deviation 24, commit `4274b59`):** part B now reads the final screening (`core.final_screening`, here `screening_resolved.jsonl`), as part A does. Before, it read the first screener's file. Eligible extracts (levels S1 and S2, speaker check OK): 855. The first marks of 2026-12-18 cover 747 of them, the 10 % second marks 74.
+- **Instruction:** the same `MARK_INSTRUCTION` for every marker (two yes/no questions: `fact`, a fact, a cause or a number; `testable`, a published source can measure or test it). Masked extracts, no web.
+
+| Step | Model | Folders | Extracts | Rejected | Time (UTC) | Tokens (lead) | File (lines, SHA-256 first 12) |
+|---|---|---:|---:|---:|---|---:|---|
+| First marks (2026-12-18) | `gemini-4-hydrogen-medium` | 15 | 866 | 0 | 22:27–22:35 | – | `claim_marks.jsonl` (866, `92d8104613a0`) |
+| First-mark gap | `gemini-4-hydrogen-medium` | 2 | 108 | 0 | 13:46–13:47 | 94,018 | `claim_marks_1b.jsonl` (108, `474e229733f0`) |
+| Second marks, 10 % (2026-12-18) | `gemini-4-hydrogen-medium` | 2 | 87 | 0 | 22:36 | – | `claim_marks_2.jsonl` (87, `a6ce2d2e677f`) |
+| Second marks, the rest | `gemini-4-hydrogen-medium` | 14 | 781 | 0 | 13:47–13:54 | 452,849 | `claim_marks_2b.jsonl` (781, `a08e33205b7d`) |
+| Tie-break, blind | `gemini-4-neon-medium` | 2 | 118 | 0 | 13:55–13:58 | 124,983 | `claim_marks_3.jsonl` (118, `d93390c5d268`) |
+| Majority of three | script `resolve-marks` | – | 855 | – | 13:58 | – | `claim_marks_resolved.jsonl` (855, `8b3d1aea5ad5`) |
+
+- **Disagreement of the first and second marks, all 855 extracts:** 118 (13.8 %; the 10 % sample gave 18.4 %). By question: `fact` 81, `testable` 72. On eligibility (both `yes`) they differ on 72 extracts; the first marks give 141 eligible extracts, the second 159.
+- **Third marker:** it decided 81 `fact` and 72 `testable` answers. It agreed with the first marker 71 times and with the second 82 times. No extract lacked a needed mark.
+- **Result:** 175 eligible extracts (both `yes`). This is more than either marker alone, because each question is decided alone: an extract with `fact` from one marker and `testable` from the other can become eligible.
+- **Limits:** the first and second marker are the same model with the same instruction, so 13.8 % measures the instability of one model on these questions. The run does not measure how often a majority of three is wrong. The 5 % gate of protocol 11.1, point 2 (the second marker may differ on at most 5 % of extracts) is not met; the owner's rule replaces it, as for the screening.
+- Report: `claim_marks_resolved_report.json` (locked, `faaa5606aa37`).
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -419,3 +440,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-18 22:42 UTC: owner decisions after P8, P9 integration and checks, supplement search started, part B marks (gate failed).
 - 2026-12-19 00:37 UTC: supplement search coded and merged; final v0.3.1 seed; checks.
 - 2026-12-19 01:05 UTC: P10 reviews; supplement rounds 2 and 3; final v0.3.1 seed `22e9b98`; supplement limits.
+- 2026-12-19 14:05 UTC: part B marks: input fix (deviation 24), full double marking, Neon tie-break, majority of three.
