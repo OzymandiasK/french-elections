@@ -268,8 +268,8 @@ def verify(
             continue
         seen.add((cell, quote))
         per_cell[cell] = per_cell.get(cell, 0) + 1
-        norm = core.normalise(text)
-        at = norm.find(core.normalise(quote)[:60])
+        norm, nquote = core.normalise(text), core.normalise(quote)
+        at = norm.find(nquote[:60])
         kept.append(
             {
                 **base,
@@ -281,7 +281,9 @@ def verify(
                 "level": level,
                 "proof": proof,
                 "before": norm[max(0, at - CONTEXT_CHARS) : at] if at >= 0 else "",
-                "after": norm[at + len(quote) : at + len(quote) + CONTEXT_CHARS] if at >= 0 else "",
+                "after": norm[at + len(nquote) : at + len(nquote) + CONTEXT_CHARS]
+                if at >= 0
+                else "",
             }
         )
     return kept, rejected
@@ -340,12 +342,15 @@ def packets(
     identity: mask.Identity,
     seed: str,
     t0: datetime,
+    candidacy: Mapping[str, str | None],
 ) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """Return the masked packets and the statement groups of the cells with a level S1 to S3.
 
     The statements of a cell are sorted newest first, then by seed, as in P6. A statement
     before 2024-07-08 gets the flag ``before_window``; the owner accepted 2022 as the start
-    (deviation 22). A date that the page does not show (rule 2.7) gets ``date_estimated``.
+    (deviation 22). A date that the page does not show (rule 2.7) gets ``date_estimated``. A
+    statement before the start of the candidacy (``selection.candidacy_starts``) gets
+    ``before_candidacy``, as in P6; the coders see this flag.
     """
     groups: dict[str, list[dict[str, Any]]] = {}
     for s in statements:
@@ -353,11 +358,15 @@ def packets(
             flags = ["before_window"] if s["date"] < core.WINDOW_START.isoformat() else []
             if s.get("date_basis") != "page":
                 flags.append("date_estimated")
+            start = candidacy.get(s["cell"].split("|")[0])
+            if start is None or s["date"] < start:
+                flags.append("before_candidacy")
             groups.setdefault(s["cell"], []).append(
                 {
                     **s,
                     "passage_id": s["statement_id"],
                     "extract": s["quote"],
+                    "stream": "S",
                     "flags": flags,
                 }
             )
@@ -410,10 +419,25 @@ def evidence_cells(
             "codes": {x: coding.capped_codes(packet, group, raw[x]) for x in ("a", "b")},
         }
         quote, others = evidence.public_quote(c, final, val, reason)
+        if val is not None and quote is None:
+            # The adjudicator chose a side that no coder gave to one statement. Take the
+            # newest statement with a code on a core clause (deviation 22, review fix).
+            core_ids = [k["id"] for k in clauses if k["kind"] == "independent" and k["core"]]
+            quote = next(
+                st
+                for n, st in enumerate(group, start=1)
+                if any(
+                    c["codes"][x][(packet["mask_key"], n, k)] for x in ("a", "b") for k in core_ids
+                )
+            )
         flags = {f for r in (*res["a"].values(), *res["b"].values()) for f in r["flags"]}
         flags.add("supplement")
         for st in [quote, *others] if quote else []:
-            flags.update(set(st["flags"]) & {"before_window", "date_estimated"})
+            flags.update(
+                set(st["flags"])
+                & {"before_window", "date_estimated", "before_candidacy", "conditional"}
+            )
+        history = evidence._history({**c, **res}, [], [], flags)
         out.append(
             {
                 "cell": cell,
@@ -433,7 +457,7 @@ def evidence_cells(
                 "flags": sorted(flags),
                 "quote": _public(quote) if quote else None,
                 "quotes_other_side": [_public(st) for st in others],
-                "history": [],
+                "history": history,
                 "not_verified": [],
                 "n": {"documents": 0, "passages": 0, "screened": 0, "statements": len(group)},
             }

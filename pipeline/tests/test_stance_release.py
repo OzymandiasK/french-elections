@@ -148,6 +148,9 @@ def _sup_cell(cell: str, value: float | None, flags: list[str] | None = None) ->
         "value_reason": "support_all" if value is not None else None,
         "null_type": None if value is not None else "null_access",
         "flags": flags or [],
+        "history": [],
+        "not_verified": [],
+        "n": {"documents": 3, "passages": 1, "screened": 1, "statements": 1},
     }
 
 
@@ -157,6 +160,8 @@ def test_supplement_replaces_only_null_cells() -> None:
     out = {c["cell"]: c for c in sr.merge_supplement(ev, sup)["cells"]}
     assert out["a|q-1"]["value"] == 0.5
     assert out["a|q-1"]["replaces_null_type"] == "null_access"
+    assert out["a|q-1"]["n"]["documents"] == 3
+    assert out["a|q-1"]["n"]["supplement_statements"] == 1
     assert out["a|q-2"]["null_type"] == "null_access"
     assert out["a|q-3"]["value"] == 1.0
     with pytest.raises(ValueError, match="already has a value"):

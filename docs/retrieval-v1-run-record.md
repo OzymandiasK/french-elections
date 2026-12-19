@@ -24,7 +24,7 @@ The protocol is [`retrieval-protocol-v1.md`](./retrieval-protocol-v1.md). The pl
 | T0 (reference date) | 2026-12-19 00:00 Paris |
 | First domain (chosen by the seed) | `health` |
 | Cells | 12 candidates × 40 items = 480 |
-| `run.json` | Written 7 times on 2026-12-18 (deviations 3 to 7). Seed, T0 and first domain never changed. Only script hashes changed. Last write 09:57:56 UTC, hash `ad2d87af6cc66d2f`. Old copies: `$R/run.json.first` to `$R/run.json.seventh`. |
+| `run.json` | Written 14 times on 2026-12-18 (deviations 3 to 16; the 7 writes up to 09:57:56 UTC are listed here). Seed, T0 and first domain never changed. Only script hashes changed. Last write 09:57:56 UTC, hash `ad2d87af6cc66d2f`. Old copies: `$R/run.json.first` to `$R/run.json.seventh`. |
 
 ## 2. Steps
 
@@ -137,7 +137,7 @@ The owner chose Hydrogen High for the complete reading, always (D50, deviation 7
 
 Opus finds only 18 of the 221 Neon extracts (77 with any overlap). So the Opus reference is narrow, and recall against it is higher than the true recall of every reader. The precision of the Gemini readers is not measured; the screening (P4a) judges each passage. The owner kept Opus as the only reference of the gate (2026-12-18). Script: `$R/P3/neon/score.py`.
 
-### P4s — speaker check (partly done)
+### P4s — speaker check
 
 - **Question:** is the candidate the speaker of the passage (streams V and W)?
 - **Batch 1:** Sonnet 5.5, `msgbatch_01Vf1jkULGDdcyrtew5f1b7v`, 318 tasks, 0.4856 USD. 78 tasks missing in the answers, 5 bad proofs, 2 unknown passages.
@@ -319,7 +319,7 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Old/new comparison** (480 cells, protocol 6.7): same 211; half point 111; sign change 40; value to `null` 115 (`null_access` 65, `null_searched` 46, `null_off_clause` 4); `null` to value 3. Sign changes by candidate: villepin 11, attal 5, retailleau 5, lisnard 4, philippe 4, dupont-aignan 3, zemmour 3, glucksmann 2, roussel 2, lepen 1, melenchon 0, riner 0.
 - **Effort by candidate** (documents / passages / screened pairs / statements): attal 435/1,103/750/156; dupont-aignan 431/1,774/1,125/391; glucksmann 284/669/355/96; lepen 186/981/567/133; lisnard 428/1,595/962/143; melenchon 335/2,155/1,075/404; philippe 344/673/551/49; retailleau 412/1,044/713/218; riner 92/149/123/8; roussel 400/820/597/134; villepin 195/944/721/153; zemmour 123/746/516/124.
 - Statements from campaign sites only (S2, no S1): 144 of 306 valued cells (47.1 %).
-- **Agreement by group** (protocol 6.6, point 6; plan risk row "Kappa can fail by prevalence": the gate does not change, a failure stops and goes to the owner). Below 0.67: domain budget_debt (kappa 0.656, alpha 0.941, AC1 0.975, raw 0.977, 43 cells) and domain energy_climate (kappa −0.027, alpha 0.974, AC1 0.945, raw 0.947, 38 cells); candidates attal (kappa 0.649), lisnard (0.000) and retailleau (−0.032), each with alpha above 0.97 and raw agreement above 0.93. Warning band (0.67 to 0.80): domain health (kappa 0.780). In each case almost all cells have a value from both coders, so 1 or 2 "value against `null`" cells move kappa a lot. **P9 waits for the owner.**
+- **Agreement by group** (protocol 6.6, point 6; plan risk row "Kappa can fail by prevalence": the gate does not change, a failure stops and goes to the owner). Below 0.67: domain budget_debt (kappa 0.656, alpha 0.941, AC1 0.975, raw 0.977, 43 cells) and domain energy_climate (kappa −0.027, alpha 0.974, AC1 0.945, raw 0.947, 38 cells); candidates attal (kappa 0.649), lisnard (0.000) and retailleau (−0.032), each with alpha above 0.97 and raw agreement above 0.93. Warning band (0.67 to 0.80): domain health (kappa 0.780). In each case almost all cells have a value from both coders, so 1 or 2 "value against `null`" cells move kappa a lot. P9 waited for the owner (decisions below).
 
 ### Owner decisions after P8 (2026-12-18, about 22:25 UTC)
 
@@ -344,7 +344,7 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Search: `gemini-helium-high`, one Antigravity agent for each candidate folder, 2 at a time, web allowed; 22:41:18 to 00:20:09 UTC; 11 of 11 folders in the first pass; 5,897,808 Gemini tokens (sum of the 11 reports). 200 lines: 173 statements with a URL, 27 cells with nothing found. Kinds: own_words 92, programme 48, campaign_site 33. Four agents report that the agy sandbox blocked their first `curl` calls; they then fetched outside the sandbox. No denied approval.
 - Script check (`steps.py verify`, polite fetch with robots.txt, gate G1 exact text, period 2022-01-01 to 2026-12-18): 140 kept, 33 rejected (16 page not readable, 15 G1 quote not on the page, 2 no date). The 140 statements cover 73 cells. Date basis: page 82, searcher 58 (flag `date_estimated`). 22 statements are before 2024-07-08 (flag `before_window`). Files: `cells.json` `eea7717f9d518ff9`, `kept.jsonl` `2c69347849746b87`, `rejected.jsonl` `1c498d335e8a53b5` (sha256, first 16).
 - Speaker check: the 28 statements on a campaign host of the candidate get S2 by script. The other 112 went to `gemini-4-hydrogen-medium` (rule of the owner: Sonnet steps run on Hydrogen Medium), 2 folders of 56, 00:20 to 00:24:47 UTC, 156,430 Gemini tokens. A level counts only if its proof is a copy of the shown text. Result: S1 50, S2 83, none 7. `statements.jsonl` `8c0c319818c9a4e1`.
-- Packets: 70 cells, 133 statements, masked as in P7; gate G9 (identity mask): 0 leaks. `packets.json` `b4ca031216f26d1f`. Coder A (`claude-opus-5-5`, effort medium, Batch API, 2 requests, 39,354 input tokens counted) and coder B (`gemini-helium-high`, 2 folders) started at 00:27 UTC.
+- Packets: 70 cells, 133 statements, masked as in P7; gate G9 (identity mask): 0 leaks. `packets.json` `b4ca031216f26d1f`. Coder A (`claude-opus-5-5`, effort medium, Batch API, 2 requests, 39,354 input tokens counted) and coder B (`gemini-helium-high`, 2 folders) started at about 00:24 UTC.
 - Coder A (`claude-opus-5-5`, effort medium): batch `msgbatch_01PJvpQ5EHRBb5H44JnJAvEB`, 2 of 2 succeeded, 39,354 input and 23,727 output tokens, 0.316 USD. One packet lacked 2 lines; it went alone in gap batch (1,298 input, 470 output tokens, 0.0073 USD), as in P7. Its lines replace that packet only. `coding_a.jsonl` lock `d90355e490be`.
 - Coder B (`gemini-helium-high`, 2 folders, 00:24 to 00:27:44 UTC): 276 of 276 lines, 190,702 Gemini tokens. `coding_b.jsonl` lock `2b372b1ea81b`.
 - Agreement (same measures as P7; the gate stops below 0.67): 70 cells, 53 with a value from both coders; alpha 0.957, kappa 0.680, AC1 0.855, raw agreement 0.90, 0 opposite signs. Kappa is in the warning band (0.67 to 0.80): go, with a warning.

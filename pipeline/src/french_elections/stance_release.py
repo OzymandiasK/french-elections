@@ -301,7 +301,20 @@ def merge_supplement(
         if "supplement" not in sup.get("flags", []):
             raise ValueError(f"supplement cell {sup['cell']} has no flag 'supplement'")
         if sup["value"] is not None:
-            cells[sup["cell"]] = {**sup, "replaces_null_type": main["null_type"]}
+            # Keep what the main run found for this cell: its history, its unverified
+            # statements and its counts. The supplement adds its own statements.
+            n = dict(main["n"])
+            n["supplement_statements"] = sup["n"]["statements"]
+            cells[sup["cell"]] = {
+                **sup,
+                "history": sorted(
+                    [*main["history"], *sup["history"]],
+                    key=lambda h: (h["date"], h["statement_id"]),
+                ),
+                "not_verified": main["not_verified"],
+                "n": n,
+                "replaces_null_type": main["null_type"],
+            }
     return {**evidence, "cells": [cells[k] for k in sorted(cells)]}
 
 
@@ -456,6 +469,7 @@ def write(
     evidence = core.load_json(run_dir / "evidence.json")
     digest = core.sha256_file(run_dir / "evidence.json")
     if supplement is not None:
+        core.check_lock(supplement.parent, supplement.name)
         evidence = merge_supplement(evidence, core.load_json(supplement))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
@@ -473,6 +487,9 @@ def write(
         open_cells = sorted(
             {by_mask[r["mask_key"]] for r in core.load_json(run_dir / "owner_list.json")}
         )
+    # A cell that the supplement replaced is not the cell of the owner list any more.
+    replaced = {c["cell"] for c in evidence["cells"] if "replaces_null_type" in c}
+    open_cells = [c for c in open_cells if c not in replaced]
     sup_digest = core.sha256_file(supplement) if supplement is not None else None
     ev = build_evidence(evidence, digest, open_cells, sup_digest)
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
