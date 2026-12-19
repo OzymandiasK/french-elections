@@ -346,7 +346,7 @@ def evidence_cells(
         val = None if val is None else val + 0.0
         c = {
             "group": group,
-            "packet": packet,
+            "packet": {"mask_key": packet["mask_key"], "clauses": clauses},
             "codes": {x: coding.capped_codes(packet, group, raw[x]) for x in ("a", "b")},
         }
         quote, others = evidence.public_quote(c, final, val, reason)

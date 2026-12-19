@@ -4,6 +4,7 @@
   "t0": "2026-12-19T00:00:00+01:00",
   "seed": "fe-retrieval-v1-2026-12-19",
   "evidence_sha256": "b80926602347052c5c52802ad57a0b301ff72274bc79dfec83c968bf5b81c20d",
+  "supplement_sha256": "9f517a1719f124b426fe577bb6f529dddb26d879ee21ba16e7621a5d7ff19a93",
   "protocol": "docs/retrieval-protocol-v1.md",
   "cells": [
     {
@@ -180,15 +181,18 @@
       "cell": "attal|q-core-05",
       "candidate_id": "attal",
       "item_id": "q-core-05",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -196,24 +200,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-12-02",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Rendre à l'hôpital sa mission : les soins complexes et l'urgence vitale. Sortir de la tarification à l’activité, revaloriser les métiers, désengorger les urgences grâce à des maisons médicales adossées aux hôpitaux partout en France.",
+        "url": "https://doc.parti.re/2026/Un%20temps%20d%27avance.pdf"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2024-10-01",
-          "reason": "R7_past_only",
-          "statement_id": "p-3a0da294f1a719dc|q-core-05",
-          "url": "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N001.xml#p3512240"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 13,
-        "screened": 9,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -487,32 +491,42 @@
       "cell": "attal|q-core-12",
       "candidate_id": "attal",
       "item_id": "q-core-12",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-08-25",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Gabriel Attal veut renforcer la coordination au sein de l'espace Schengen, pour qu'aucun État membre ne puisse plus décider seul de régularisations massives.",
+        "url": "https://attalpresident.fr/programme/mesures/schengen-aucune-regularisation-massive-seul"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 7,
-        "screened": 7,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -876,10 +890,12 @@
       "cell": "attal|q-deep-07",
       "candidate_id": "attal",
       "item_id": "q-deep-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -887,26 +903,34 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-12-10",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Moi, je veux aller très vite et très loin : un réacteur par an, les construire en série, ce qui permettra de limiter les coûts, et développer de petits réacteurs modulaires en plus.",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 40,
-        "screened": 34,
-        "statements": 1
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -982,59 +1006,80 @@
       "cell": "attal|q-deep-10",
       "candidate_id": "attal",
       "item_id": "q-deep-10",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
+          "b": "support_partial",
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-16",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Sur le logement social, Gabriel Attal a défendu une attribution davantage fondée sur le travail que sur la nationalité, s'opposant ainsi aux propositions de Marine Le Pen.",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-lci-restos-du-coeur-nouveau-modele-social"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 35,
-        "screened": 22,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "attal|q-deep-11",
       "candidate_id": "attal",
       "item_id": "q-deep-11",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-05-26",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Enfin, parler d’immigration, c’est aussi affirmer des principes intangibles. Nous refusons la suppression du droit du sol sur le territoire hexagonal. C’est un intangible dans notre parti.",
+        "url": "https://doc.parti.re/conventions/Restitution-Regalien-Une-Republique-ferme-une-France-apaisee.pdf"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 2,
-        "screened": 2,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -1427,14 +1472,17 @@
       "cell": "attal|q-deep-20",
       "candidate_id": "attal",
       "item_id": "q-deep-20",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
+          "b": "oppose_partial",
           "final": null
         },
         "B": {
@@ -1443,56 +1491,67 @@
           "final": null
         },
         "C": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-12-02",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Sanctionner les patients qui ne se présentent pas à leur rendez-vous : + 10 millions de RDV (sur 27 millions de RDV non honorés par an).",
+        "url": "https://doc.parti.re/2026/Un%20temps%20d%27avance.pdf"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 21,
-        "screened": 15,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "attal|q-deep-21",
       "candidate_id": "attal",
       "item_id": "q-deep-21",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-07-15",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Un droit nouveau, très strictement encadré. L'aide à mourir ne sera ouverte qu'aux personnes majeures, atteintes d'une affection grave et incurable, engageant le pronostic vital à court ou moyen terme, et souffrant de douleurs constantes qui ne peuvent être apaisées ou qui sont jugées insupportables. La demande doit être libre, éclairée et réitérée par le patient lui-même.",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2024-10-01",
-          "reason": "R7_past_only",
-          "statement_id": "p-3a0da294f1a719dc|q-deep-21",
-          "url": "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N001.xml#p3512240"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 435,
-        "passages": 12,
-        "screened": 10,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -1915,15 +1974,20 @@
       "cell": "dupont-aignan|q-core-04",
       "candidate_id": "dupont-aignan",
       "item_id": "q-core-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "changed",
+        "contradiction",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "balance",
+          "final": "balance"
         },
         "M1": {
           "a": null,
@@ -1931,45 +1995,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-09-15",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Réindexer les pensions de retraite et les traitements des fonctionnaires sur l’inflation, car l’État doit respecter son engagement vis-à-vis des Français qui ont cotisé toute leur vie professionnelle. Rétablir la possibilité du cumul emploi-retraite entre 62 et 67 ans. L’âge de départ à la retraite restera au niveau actuel de 62 ans et 9 mois.",
+        "url": "https://www.debout-la-france.fr/projet/economie-travail/"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2022-09-15",
-          "reason": "before_window",
-          "statement_id": "p-91381c4cc15d49fc|q-core-04",
-          "url": "https://www.debout-la-france.fr/projet/retraites/"
-        },
-        {
-          "codes": {},
-          "date": "2022-09-15",
-          "reason": "before_window",
-          "statement_id": "p-d1c076e6eac05ae8|q-core-04",
-          "url": "https://www.debout-la-france.fr/projet/economie-travail/"
-        },
-        {
-          "codes": {},
-          "date": "2023-01-10",
-          "reason": "before_window",
-          "statement_id": "p-27497436dec5ac82|q-core-04",
-          "url": "https://www.debout-la-france.fr/actualite/retraites-nicolas-dupont-aignan-propose-un-referendum-dinitiative-partagee/"
-        },
-        {
-          "codes": {},
-          "date": "2023-01-14",
-          "reason": "before_window",
-          "statement_id": "p-b3bb3bb70967e489|q-core-04",
-          "url": "https://www.debout-la-france.fr/actualite/referendum-pour-les-retraites-bloquons-le-gouvernement-sans-bloquer-le-pays/"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 431,
-        "passages": 34,
-        "screened": 34,
-        "statements": 4
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -2990,10 +3033,14 @@
       "cell": "dupont-aignan|q-core-14",
       "candidate_id": "dupont-aignan",
       "item_id": "q-core-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -3001,26 +3048,34 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "C": {
           "a": null,
-          "b": null,
+          "b": "support_partial",
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2023-03-22",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Avec les caméras augmentées, vous demandez des pouvoirs extravagants, alors que vous avez déjà abusé de tous ceux dont vous disposiez.",
+        "url": "https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2022-2023/deuxieme-seance-du-mercredi-22-mars-2023"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 431,
-        "passages": 15,
-        "screened": 15,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -3104,10 +3159,15 @@
       "cell": "dupont-aignan|q-deep-01",
       "candidate_id": "dupont-aignan",
       "item_id": "q-deep-01",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "changed",
+        "contradiction",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -3115,29 +3175,38 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
-      "quotes_other_side": [],
-      "history": [
+      "quote": {
+        "archive_url": null,
+        "date": "2022-09-15",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Autoriser les communes à construire directement du logement social, sur des terrains municipaux.",
+        "url": "https://www.debout-la-france.fr/projet/logement/"
+      },
+      "quotes_other_side": [
         {
-          "codes": {},
-          "date": "2022-04-26",
-          "reason": "R7_past_only",
-          "statement_id": "p-7fc2c3f98a4a1657|q-deep-01",
-          "url": "https://debout-la-france.fr/contenu/nicolas-dupont-aignan"
+          "archive_url": null,
+          "date": "2022-09-15",
+          "doc_id": null,
+          "level": "S2",
+          "text": "Adapter la loi Solidarité et renouvellement urbain (SRU) en incluant les logements en accession sociale dans le quota des logements sociaux.",
+          "url": "https://www.debout-la-france.fr/projet/logement/"
         }
       ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 431,
-        "passages": 11,
-        "screened": 11,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -4421,19 +4490,22 @@
       "cell": "dupont-aignan|q-deep-20",
       "candidate_id": "dupont-aignan",
       "item_id": "q-deep-20",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "oppose_partial",
+          "final": "balance"
         },
         "B": {
           "a": null,
-          "b": null,
+          "b": "support_partial",
           "final": null
         },
         "C": {
@@ -4442,16 +4514,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-09-15",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Créer des bourses d’études pour les étudiants en médecine, en contrepartie d’un engagement d’installation de cinq ans dans une zone sous-dotée. Pour les jeunes médecins, rendre ces installations attractives grâce à des exonérations fiscales et sociales temporaires, des aides à la reprise de cabinets, des solutions de logement et un accompagnement des collectivités locales. Organiser progressivement une participation des nouveaux médecins à l’effort national dans les territoires les moins bien dotés, selon des modalités concertées, proportionnées et clairement définies.",
+        "url": "https://www.debout-la-france.fr/projet/sante/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 431,
-        "passages": 43,
-        "screened": 43,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -5516,27 +5596,37 @@
       "cell": "glucksmann|q-deep-04",
       "candidate_id": "glucksmann",
       "item_id": "q-deep-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-17",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Je ne suis pas d'accord quand on explique que le système de retraites par répartition est condamné. Je pense qu'il faut tout faire pour le sauver.",
+        "url": "https://actu.orange.fr/politique/presidentielle-2027-les-candidats-s-echarpent-sur-la-retraite-par-capitalisation-ou-par-repartition-l-express-via-6medias-CNT000002tLaTb.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 284,
-        "passages": 29,
-        "screened": 12,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -5875,27 +5965,38 @@
       "cell": "glucksmann|q-deep-14",
       "candidate_id": "glucksmann",
       "item_id": "q-deep-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-06-23",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Organiser une convention citoyenne sur la politique vis-à-vis des drogues, notamment la question de la légalisation du cannabis.",
+        "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 284,
-        "passages": 11,
-        "screened": 9,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -6064,27 +6165,49 @@
       "cell": "glucksmann|q-deep-19",
       "candidate_id": "glucksmann",
       "item_id": "q-deep-19",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
-      "quotes_other_side": [],
+      "quote": {
+        "archive_url": null,
+        "date": "2025-06-23",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Mutualiser les systèmes d’information entre assurance maladie obligatoire et complémentaires santé, afin de limiter les frais de fonctionnement du double système et simplifier les remboursements pour les patients.",
+        "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+      },
+      "quotes_other_side": [
+        {
+          "archive_url": null,
+          "date": "2025-06-23",
+          "doc_id": null,
+          "level": "S2",
+          "text": "Ouvrir un grand chantier afin d’aller vers une Sécurité sociale unique, simple et juste, qui fusionne tous les régimes pour garantir une couverture universelle, éliminer les inégalités et simplifier les démarches. Une Sécu pour toutes et tous plus solidaire et efficace qui respecte les réalités professionnelles spécifiques.",
+          "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 284,
-        "passages": 5,
-        "screened": 5,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -6628,15 +6751,18 @@
       "cell": "lepen|q-core-08",
       "candidate_id": "lepen",
       "item_id": "q-core-08",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
-          "final": null
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -6644,21 +6770,29 @@
           "final": null
         },
         "X": {
-          "a": "support_partial",
-          "b": "support_partial",
-          "final": "support_partial"
+          "a": null,
+          "b": null,
+          "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-14",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Le mécanisme actuel deviendra une véritable taxe carbone aux frontières qui touchera les importations des pays pollueurs plutôt que ceux qui fournissent vraiment des efforts.",
+        "url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 30,
-        "screened": 27,
-        "statements": 6
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -7045,56 +7179,76 @@
       "cell": "lepen|q-deep-03",
       "candidate_id": "lepen",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
+          "a": "oppose_partial",
           "b": null,
-          "final": null
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-06",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Le plan est équilibré par un effort des plus aisés : flat tax et remplacement de l’impôt sur la fortune immobilière par un impôt sur la fortune financière, qui épargne l’immobilier et les biens professionnels.",
+        "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 5,
-        "screened": 4,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
       "cell": "lepen|q-deep-04",
       "candidate_id": "lepen",
       "item_id": "q-deep-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-17",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Marine Le Pen annonce un pilier de capitalisation obligatoire, conçu avec l’UDR d’Éric Ciotti. La candidate permet un nouvel acquis social qui fera tomber « le privilège de l’accès aux services financiers ». Elle est la première candidate à proposer une solution concrète à ce défi, souvent lancé sans modalités d’application par ses concurrents.",
+        "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+      },
       "quotes_other_side": [],
       "history": [],
-      "not_verified": [
-        "p-42ec0c8d77623448|q-deep-04"
-      ],
+      "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 34,
-        "screened": 10,
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
         "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -7137,20 +7291,26 @@
       "cell": "lepen|q-deep-06",
       "candidate_id": "lepen",
       "item_id": "q-deep-06",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "date_estimated",
+        "supplement",
+        "weaker_later"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "balance",
+          "final": "balance"
         },
         "M1": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         },
         "M2": {
           "a": null,
@@ -7158,21 +7318,38 @@
           "final": null
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
-      "quotes_other_side": [],
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-14",
+        "doc_id": null,
+        "level": "S2",
+        "text": "La Banque centrale européenne devrait financer à taux favorable des investissements d’avenir : ruptures technologiques et neutralité carbone, une politique parfaitement compatible avec son mandat actuel.",
+        "url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+      },
+      "quotes_other_side": [
+        {
+          "archive_url": null,
+          "date": "2026-10-06",
+          "doc_id": null,
+          "level": "S1",
+          "text": "Compte tenu de la hausse des taux et du budget indigent que proposent Sébastien Lecornu et Emmanuel Macron, je vous annonce dès maintenant que nous portons l'ajustement nécessaire à 140 milliards d'euros nets d'économies en 2032 par rapport à 2026",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/france-marine-le-pen-veut-ramener-le-deficit-budgetaire-a-3-d-ici-2030-bb848b4526eef42f74f57c27ac395738"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 37,
-        "screened": 30,
-        "statements": 4
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -7573,20 +7750,23 @@
       "cell": "lepen|q-deep-17",
       "candidate_id": "lepen",
       "item_id": "q-deep-17",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "C": {
           "a": null,
@@ -7594,16 +7774,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-04-12",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Le collège unique est une machine à échec",
+        "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-duel-macron-le-pen-quelles-sont-les-propositions-des-candidats-en"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 10,
-        "screened": 6,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -7701,42 +7889,58 @@
       "cell": "lepen|q-deep-21",
       "candidate_id": "lepen",
       "item_id": "q-deep-21",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-03-22",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Je suis opposée à l'euthanasie et au suicide assisté. Je pense qu'il ne faut pas aller plus loin que la loi Leonetti mais qu'il faut en revanche développer les moyens accordés aux soins palliatifs.",
+        "url": "https://www.admd.org/presidentielle/marine-le-pen.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 10,
-        "screened": 7,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
       "cell": "lepen|q-deep-22",
       "candidate_id": "lepen",
       "item_id": "q-deep-22",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "B": {
           "a": null,
@@ -7744,21 +7948,29 @@
           "final": null
         },
         "M1": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-03-22",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Je suis opposée à l'euthanasie et au suicide assisté. Je pense qu'il ne faut pas aller plus loin que la loi Leonetti mais qu'il faut en revanche développer les moyens accordés aux soins palliatifs.",
+        "url": "https://www.admd.org/presidentielle/marine-le-pen.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 186,
-        "passages": 11,
-        "screened": 8,
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
         "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -8487,10 +8699,13 @@
       "cell": "lisnard|q-core-14",
       "candidate_id": "lisnard",
       "item_id": "q-core-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -8498,9 +8713,9 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "C": {
           "a": null,
@@ -8508,16 +8723,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-17",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Pour cela, il faut : donner aux préfets les moyens de commander réellement, avec des marges d’action locales sur les effectifs et les équipements, ramener les forces de sécurité sur le terrain (50 % de présence minimum, contre 37 % aujourd’hui), réduire la bureaucratie policière et moderniser les outils (vidéoprotection, radios numériques, IA de prévention, instaurer un audit public annuel de la performance sécuritaire, localement et nationalement.",
+        "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 23,
-        "screened": 21,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -8859,39 +9082,48 @@
       "cell": "lisnard|q-deep-07",
       "candidate_id": "lisnard",
       "item_id": "q-deep-07",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_access",
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
       "flags": [
-        "party_only"
+        "supplement",
+        "weaker_later"
       ],
       "clause_codes": {
         "A": {
-          "a": "support_partial",
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "X": {
-          "a": "support",
+          "a": "support_partial",
           "b": "support",
           "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-27",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Il propose de relancer le nucléaire, de prolonger les centrales existantes jusqu’à 60 ans sous le contrôle de l’autorité de sûreté nucléaire, de développer l’hydroélectricité et de poursuivre la recherche sur les technologies d'avenir. Sans s'opposer aux énergies renouvelables, notamment au solaire en autoconsommation, il appelle à évaluer chaque investissement selon son rapport coût-bénéfice économique et environnemental.",
+        "url": "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 37,
-        "screened": 22,
-        "statements": 3
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": true
     },
     {
@@ -8935,32 +9167,42 @@
       "cell": "lisnard|q-deep-09",
       "candidate_id": "lisnard",
       "item_id": "q-deep-09",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-27",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Sur les transports, David Lisnard défend le principe de neutralité technologique : fixer des objectifs de réduction des émissions et laisser les entreprises développer les solutions les plus efficaces. Voiture électrique, hydrogène, biocarburants : il refuse une approche dogmatique qui privilégierait une seule technologie, au risque de fragiliser l’industrie européenne et le pouvoir d’achat des Français.",
+        "url": "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 8,
-        "screened": 8,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -9135,27 +9377,39 @@
       "cell": "lisnard|q-deep-14",
       "candidate_id": "lisnard",
       "item_id": "q-deep-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-12-10",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Non, je pense que c’est un vrai débat",
+        "url": "https://softsecrets.com/fr/article/david-lisnard-est-il-favorable-la-legalisation"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 22,
-        "screened": 20,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -9382,27 +9636,37 @@
       "cell": "lisnard|q-deep-19",
       "candidate_id": "lisnard",
       "item_id": "q-deep-19",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-03",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Non. David Lisnard propose de mettre la Sécurité sociale en concurrence sur le modèle des Pays-Bas : un panier de soins obligatoire, qu’aucun organisme ne peut refuser de rembourser, et le libre choix de son organisme par l’assuré. Il y voit le moyen de mieux couvrir pour moins cher, et propose de supprimer les agences régionales de santé.",
+        "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 21,
-        "screened": 20,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -9540,32 +9804,54 @@
       "cell": "lisnard|q-deep-23",
       "candidate_id": "lisnard",
       "item_id": "q-deep-23",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
+          "a": "support_partial",
           "b": null,
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
-      "quotes_other_side": [],
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-17",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Nous proposons d’en finir avec les surtranspositions françaises, l’alignement réglementaire avec le marché commun, et la mise en œuvre de clauses miroirs obligatoires pour les produits importés. Ce que nous interdisons ici ne doit plus être autorisé là-bas.",
+        "url": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+      },
+      "quotes_other_side": [
+        {
+          "archive_url": null,
+          "date": "2026-10-27",
+          "doc_id": null,
+          "level": "S2",
+          "text": "Sur l’accord commercial entre l’Union européenne et le Mercosur, David Lisnard défend le libre-échange tout en refusant de sacrifier l’élevage français. Il propose d’exclure cette filière de l’accord ou d’imposer des clauses miroirs garantissant des conditions de concurrence équitables.",
+          "url": "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 428,
-        "passages": 11,
-        "screened": 10,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12108,15 +12394,18 @@
       "cell": "philippe|q-core-07",
       "candidate_id": "philippe",
       "item_id": "q-core-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -12129,16 +12418,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-18",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Oui. Édouard Philippe veut zéro surtransposition agricole : aucune règle française ne viendra plus s’ajouter à celles de l’Union européenne. Nos agriculteurs ne seront plus désavantagés face à leurs voisins européens.",
+        "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 28,
-        "screened": 28,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12509,37 +12806,48 @@
       "cell": "philippe|q-deep-02",
       "candidate_id": "philippe",
       "item_id": "q-deep-02",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "C": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Ce sont des zones où les normes seront simplifiées et la fiscalité allégée pour construire plus vite. Édouard Philippe veut les créer près des grands sites industriels de demain (EPR), près des futurs RER métropolitains et là où le tourisme explose et nécessite de nombreux saisonniers.",
+        "url": "https://www.edouardphilippe.fr/programme/logement"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 13,
-        "screened": 13,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12676,10 +12984,13 @@
       "cell": "philippe|q-deep-07",
       "candidate_id": "philippe",
       "item_id": "q-deep-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -12687,34 +12998,34 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-18",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Édouard Philippe propose de lancer 8 EPR supplémentaires, en plus des 6 déjà prévus, soit 14 nouveaux réacteurs. La France assurera ainsi sa souveraineté énergétique et produira l’électricité décarbonée dont son industrie et les technologies d’avenir auront besoin.",
+        "url": "https://www.edouardphilippe.fr/programme/energie"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2026-07-05",
-          "reason": "R7_past_only",
-          "statement_id": "p-6c3ee131b57d4a74|q-deep-07",
-          "url": "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 16,
-        "screened": 16,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12780,15 +13091,17 @@
       "cell": "philippe|q-deep-10",
       "candidate_id": "philippe",
       "item_id": "q-deep-10",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -12796,16 +13109,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-07-05",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Ces pays n'ont pas modifié leur constitution, ils ne sont pas sortis de la Convention européenne des droits de l'homme, ils ne sont pas sortis des traités européens. Eh bien nous ferons comme eux, en veillant notamment à ce que les étrangers délinquants soient expulsés et n'aient plus droit aux aides sociales.",
+        "url": "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 21,
-        "screened": 20,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12924,27 +13245,38 @@
       "cell": "philippe|q-deep-14",
       "candidate_id": "philippe",
       "item_id": "q-deep-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-30",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Non, ni dépénalisation ni légalisation. Édouard Philippe propose une politique de prévention inspirée du modèle islandais. Il sera très ferme avec les consommateurs, parce que chaque achat finance le narcotrafic : il propose une amende proportionnelle à leurs revenus.",
+        "url": "https://www.edouardphilippe.fr/programme/sante"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 14,
-        "screened": 14,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13194,42 +13526,54 @@
       "cell": "philippe|q-deep-21",
       "candidate_id": "philippe",
       "item_id": "q-deep-21",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-01-27",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Le maire du Havre ne souhaite pas pour autant une inscription de l’aide à la fin de vie dans la loi : « Autant j’ai une conviction intime sur le fait qu’il peut y avoir et il peut être normal et il peut être sain d’aider à mourir quelqu’un, autant je trouve que l’inscrire dans la loi pose des problèmes qui sont redoutablement complexes et qu’il faut entendre », explique-t-il, en appelant à écouter les médecins qui sont « directement concernés ».",
+        "url": "https://actu.orange.fr/politique/fin-de-vie-edouard-philippe-se-confie-sur-son-parcours-personnel-sans-etre-pour-une-inscription-dans-la-loi-magic-CNT000002hd3Ip.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 8,
-        "screened": 7,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
       "cell": "philippe|q-deep-22",
       "candidate_id": "philippe",
       "item_id": "q-deep-22",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -13242,16 +13586,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-01-27",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Le maire du Havre ne souhaite pas pour autant une inscription de l’aide à la fin de vie dans la loi : « Autant j’ai une conviction intime sur le fait qu’il peut y avoir et il peut être normal et il peut être sain d’aider à mourir quelqu’un, autant je trouve que l’inscrire dans la loi pose des problèmes qui sont redoutablement complexes et qu’il faut entendre », explique-t-il, en appelant à écouter les médecins qui sont « directement concernés ».",
+        "url": "https://actu.orange.fr/politique/fin-de-vie-edouard-philippe-se-confie-sur-son-parcours-personnel-sans-etre-pour-une-inscription-dans-la-loi-magic-CNT000002hd3Ip.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 344,
-        "passages": 11,
-        "screened": 10,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13389,27 +13741,37 @@
       "cell": "retailleau|q-core-01",
       "candidate_id": "retailleau",
       "item_id": "q-core-01",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-11-24",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Nous reviendrons sur les folies fiscales de LFI et du RN, comme la taxe sur le patrimoine improductif, qui taxe les livrets A et les contrats d’assurance-vie, c’est-à-dire l’épargne des familles.",
+        "url": "https://republicains.fr/actualites/2025/11/24/bruno-retailleau-ce-budget-cest-le-hold-up-du-siecle/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 21,
-        "screened": 18,
-        "statements": 4
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13462,34 +13824,42 @@
       "cell": "retailleau|q-core-03",
       "candidate_id": "retailleau",
       "item_id": "q-core-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": "support_partial",
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-12",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Le leader de droite a expliqué vouloir « donner un grand coup de frein à la dépense publique et un coup d'accélérateur à la croissance ». « Un pays où celui qui se lève à 6 heures paie pour ceux qui ne se lèvent pas finit par exploser », a également déclaré Bruno Retailleau, qui aspire à mettre en place « une société du travail gagnant » et à parler à « la France des honnêtes gens ».",
+        "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+      },
       "quotes_other_side": [],
       "history": [],
-      "not_verified": [
-        "p-5d907d2f748e16fe|q-core-03"
-      ],
+      "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 75,
-        "screened": 26,
-        "statements": 11
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": true
     },
     {
@@ -14137,27 +14507,38 @@
       "cell": "retailleau|q-deep-03",
       "candidate_id": "retailleau",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-09-01",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Pour les patrimoines anciens déjà amortis, ouvrir sur option l'accès au prélèvement forfaitaire unique à 30 %, en contrepartie de l'absence d'amortissement.",
+        "url": "https://www.avecretailleau.fr/projet/mesure/alleger-l-impot-sur-les-loyers"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 5,
-        "screened": 5,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -14363,15 +14744,17 @@
       "cell": "retailleau|q-deep-09",
       "candidate_id": "retailleau",
       "item_id": "q-deep-09",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
           "a": null,
@@ -14379,16 +14762,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-13",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Deux positions renvoyées dos à dos par Bruno Retailleau, qui a rappelé que le groupe du Parti populaire européen, dans lequel siègent les eurodéputés LR, s’était opposé à l’instauration de cette règle lorsqu’elle a été votée au Parlement européen. “Ma position, elle est très nette, elle n’a pas changé, ça fait des années que je le demande, je dénonce cet accord”, a insisté le candidat des Républicains. Il aurait préféré voir “imposer le principe de la neutralité technologique”, via un “cadre très exigeant”, mais progressif pour les constructeurs.",
+        "url": "https://www.politico.eu/article/philippe-glucksmann-retailleau-les-temps-forts-du-sommet-sur-la-competitivite-economique-de-politico/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 12,
-        "screened": 12,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -14555,27 +14946,38 @@
       "cell": "retailleau|q-deep-14",
       "candidate_id": "retailleau",
       "item_id": "q-deep-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-02-19",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Les députés qui siègent à l'Assemblée nationale sont libres de produire des rapports, et le gouvernement est libre de défendre une position radicalement contraire. Je le rappelle, devant François Bayrou, premier ministre de la France : nous sommes opposés à la légalisation du cannabis.",
+        "url": "https://questions.assemblee-nationale.fr/q17/17-418QG.htm"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 37,
-        "screened": 36,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -14764,37 +15166,50 @@
       "cell": "retailleau|q-deep-19",
       "candidate_id": "retailleau",
       "item_id": "q-deep-19",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
-          "final": null
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-04-15",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Sur la santé, la question de l’opt-out se heurte à une réalité structurelle que je ne veux pas contourner par une formule : le financement de l’hôpital public est aujourd’hui directement adossé aux cotisations maladie. Extraire une partie des bons risques vers le privé sans refonder les règles de péréquation hospitalière, c’est déstabiliser le système avant d’avoir construit l’alternative. Ce n’est pas un refus de principe, c’est un diagnostic de séquence.",
+        "url": "https://contrepoints.org/flat-tax-aides-aux-entreprises-assurances-sociales-calendrier-des-reformes-bruno-retailleau-repond-a-nos-questions/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 10,
-        "screened": 10,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
       "cell": "retailleau|q-deep-20",
       "candidate_id": "retailleau",
       "item_id": "q-deep-20",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement",
+        "weaker_later"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -14807,21 +15222,29 @@
           "final": null
         },
         "C": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-08-28",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Nous sommes un des pays d’Europe où le reste à charge est le plus faible. On ne peut plus faire le « tout gratuit », il faut augmenter la franchise, c’est absolument nécessaire. C’est une question de responsabilité.",
+        "url": "https://republicains.fr/actualites/2025/08/28/bruno-retailleau-la-france-nest-pas-condamnee-au-chaos/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 12,
-        "screened": 11,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -14908,10 +15331,14 @@
       "cell": "retailleau|q-deep-23",
       "candidate_id": "retailleau",
       "item_id": "q-deep-23",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "supplement",
+        "weaker_later"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -14919,21 +15346,29 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-10-13",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Sur la question des échanges commerciaux avec Pékin, le Vendéen rejoint la position d’Edouard Philippe en s’affichant en faveur de “vrais droits de douane” sur les importations chinoises. “A partir du moment où les règles ne sont pas loyales, on doit pouvoir les compenser”, a défendu Bruno Retailleau.",
+        "url": "https://www.politico.eu/article/philippe-glucksmann-retailleau-les-temps-forts-du-sommet-sur-la-competitivite-economique-de-politico/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 412,
-        "passages": 14,
-        "screened": 14,
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
         "statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -17034,15 +17469,18 @@
       "cell": "roussel|q-core-13",
       "candidate_id": "roussel",
       "item_id": "q-core-13",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
           "a": null,
@@ -17055,16 +17493,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-06-08",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Peines planchers : « Qu'il y ait une automaticité des peines, je n'y suis pas favorable », déclare Fabien Roussel (PCF)",
+        "url": "https://actu.orange.fr/videos/france/peines-planchers-qu-il-y-ait-une-automaticite-des-peines-je-n-y-suis-pas-favorable-declare-fabien-roussel-pcf-CNT000002j4ODI.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 9,
-        "screened": 9,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -17460,42 +17906,37 @@
       "cell": "roussel|q-deep-08",
       "candidate_id": "roussel",
       "item_id": "q-deep-08",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
-          "final": null
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-08-25",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Enfin, les traités de libre-échange et les politiques de l’Union européenne ne protègent pas notre agriculture. Au contraire, ils aggravent la situation, tant par la frénésie du libre-échange que par une Politique agricole commune (PAC) qui encourage la course au gigantisme des exploitations et la spécialisation des producteurs comme des régions agricoles, sans se soucier de garantir des prix rémunérateurs aux agriculteurs, de préserver la biodiversité et de réduire les émissions de gaz à effet de serre.",
+        "url": "https://www.pcf.fr/posts/1r1V4DceIofEuPT6rFH8CW/lettre-de-fabien-roussel-a-francois-bayrou-sur-la-loi-duplomb"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2024-02-07",
-          "reason": "before_window",
-          "statement_id": "p-536faa7cc8cbf75b|q-deep-08",
-          "url": "https://www.pcf.fr/posts/19zk6Ejn3NZqfzrKuZIseR/un-pacte-d-avenir-avec-tous-les-agriculteurs-de-notre-pays-15-propositions-pour-repondre-a-la-crise-agricole"
-        },
-        {
-          "codes": {},
-          "date": "2024-04-05",
-          "reason": "before_window",
-          "statement_id": "p-750bebb4ebec455b|q-deep-08",
-          "url": "https://www.pcf.fr/posts/6CTVS65hiOJmOf4UpUqejJ/projet-de-loi-d-orientation-agricole"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 7,
-        "screened": 7,
-        "statements": 2
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -17698,27 +18139,38 @@
       "cell": "roussel|q-deep-14",
       "candidate_id": "roussel",
       "item_id": "q-deep-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-03-29",
+        "doc_id": null,
+        "level": "S1",
+        "text": "« Je ne suis pas pour la légalisation du cannabis », explique Fabien Roussel. « Je serais plutôt pour la dépénalisation, parce que la légalisation du cannabis, c’est légaliser du cannabis avec un taux de THC qui sera forcément faible, pour des raisons de santé publique. Et donc, il y aura toujours, à côté, un trafic avec du cannabis avec un fort taux de THC et qui sera sur le marché noir ».",
+        "url": "https://greenboyz.fr/cannabis-cbd-election-presidentielle-candidats-legalisation/"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 15,
-        "screened": 15,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -17829,10 +18281,13 @@
       "cell": "roussel|q-deep-17",
       "candidate_id": "roussel",
       "item_id": "q-deep-17",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -17845,21 +18300,29 @@
           "final": null
         },
         "C": {
-          "a": null,
+          "a": "oppose_partial",
           "b": null,
-          "final": null
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Dans le même temps, les formations privées coûteuses se multiplient, ce qui renforce la sélection par l'argent. Fabien Roussel propose d'ouvrir 300 000 places supplémentaires dans l'enseignement supérieur public, afin que chaque bachelier puisse suivre les études de son choix, quels que soient son origine sociale et les moyens de sa famille.",
+        "url": "https://www.fabienroussel2027.fr/pages/5IjXcQscIoaGp08b3hJgRF/creation-de-300-000-places-dans-l-enseignement-superieur"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 17,
-        "screened": 17,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -17992,82 +18455,86 @@
       "cell": "roussel|q-deep-21",
       "candidate_id": "roussel",
       "item_id": "q-deep-21",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_window",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-12-10",
+        "doc_id": null,
+        "level": "S1",
+        "text": "L'ancien candidat communiste à l'élection présidentielle confirme d'ailleurs que les communistes participeront aux débats et rappelle qu'il est personnellement « favorable » à l'euthanasie. Mais il juge « complexe » d'avoir « une ligne politique sur ce sujet ». Fabien Roussel préfère donc « laisser à chacun, y compris au sein des parlementaires communistes, le soin d'exprimer sa propre opinion ».",
+        "url": "https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2024-06-12",
-          "reason": "before_window",
-          "statement_id": "p-b36c55d1e158ee0b|q-deep-21",
-          "url": "https://www.pcf.fr/posts/3o1JvKCiNPxdosglFR6oYi/contrat-de-legislature-projet-propose-par-le-pcf"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 6,
-        "screened": 6,
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
         "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "roussel|q-deep-22",
       "candidate_id": "roussel",
       "item_id": "q-deep-22",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_off_clause",
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
       "flags": [
-        "party_only"
+        "before_window",
+        "supplement"
       ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         },
         "B": {
           "a": "support",
-          "b": "support_partial",
-          "final": "support_partial"
+          "b": "support",
+          "final": "support"
         },
         "M1": {
           "a": null,
-          "b": null,
-          "final": null
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2022-12-10",
+        "doc_id": null,
+        "level": "S1",
+        "text": "« Il existe aussi des unités de soins palliatifs très efficaces dans les hôpitaux, mais il en manque énormément en France », déplore-t-il. Cela dit, Fabien Roussel ne souhaite pas que l'éventuelle décision prise à la suite de cette Convention citoyenne se fasse par dépit. « Il ne faudrait pas que la décision que l'on prendrait de plus accompagner l'aide active à mourir vienne parce qu'il n'y aurait pas assez de moyens dans les unités de soins palliatifs ou pas assez de connaissance de ce qui existe comme les directives anticipées », lance-t-il.",
+        "url": "https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html"
+      },
       "quotes_other_side": [],
-      "history": [
-        {
-          "codes": {},
-          "date": "2024-06-12",
-          "reason": "before_window",
-          "statement_id": "p-b36c55d1e158ee0b|q-deep-22",
-          "url": "https://www.pcf.fr/posts/3o1JvKCiNPxdosglFR6oYi/contrat-de-legislature-projet-propose-par-le-pcf"
-        }
-      ],
+      "history": [],
       "not_verified": [],
       "n": {
-        "documents": 400,
-        "passages": 8,
-        "screened": 8,
-        "statements": 3
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_off_clause",
       "owner_review_open": false
     },
     {
@@ -18404,42 +18871,55 @@
       "cell": "villepin|q-core-05",
       "candidate_id": "villepin",
       "item_id": "q-core-05",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-12-04",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Garanties d’accès d’abord, en réarmant l’hôpital tout en le rendant plus agile, en combattant les déserts médicaux — en faisant notamment appel aux nouvelles technologies —, en déployant des guichets de proximité et une juste distance au service public qui rende chaque droit effectivement accessible, à portée de trajet, de rendez-vous ou de clic.",
+        "url": "https://lafrancehumaniste.fr/articles/protection-sociale.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 9,
-        "screened": 9,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "villepin|q-core-06",
       "candidate_id": "villepin",
       "item_id": "q-core-06",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -18447,58 +18927,76 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Proposition 194. Le privé, largement financé sur fonds publics, doit prendre toute sa part de la mixité sociale. Assigner des objectifs clairs, publier des chiffres annuels, impliquer davantage dans l’inclusion, moduler la prise en charge publique en fonction de la condition sociale des élèves et des publics accueillis sont des jalons nécessaires d’une politique publique de l’égalité des chances.",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 8,
-        "screened": 8,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "villepin|q-core-07",
       "candidate_id": "villepin",
       "item_id": "q-core-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
-          "b": null,
-          "final": null
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-06-28",
+        "doc_id": null,
+        "level": "S2",
+        "text": "La puissance publique est la colonne vertébrale de la transformation : elle fixe une règle commune et la fait respecter ; elle planifie l’électrification des usages avec des moyens pluriannuels, non des objectifs sans budget ; elle rétablit un juste prix du carbone, intégralement rendu aux ménages ; elle réencastre le marché dans l’intérêt général. C’est l’inverse de l’incantation : à chaque objectif, un moyen.",
+        "url": "https://lafrancehumaniste.fr/articles/pourquoi-je-suis-ecogaulliste.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 44,
-        "screened": 24,
-        "statements": 10
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -18763,37 +19261,47 @@
       "cell": "villepin|q-core-14",
       "candidate_id": "villepin",
       "item_id": "q-core-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "C": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2025-11-28",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Enfin, il faut encourager la mobilité quotidienne et résidentielle, lutter contre la « douane intérieure » des contrôles au faciès. Les récépissés ne sont pas un totem administratif, mais un outil de confiance.",
+        "url": "https://lafrancehumaniste.fr/articles/recoudre-la-france.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 12,
-        "screened": 12,
-        "statements": 1
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -18927,27 +19435,38 @@
       "cell": "villepin|q-deep-03",
       "candidate_id": "villepin",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "supplement",
+        "weaker_later"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-08-28",
+        "doc_id": null,
+        "level": "S2",
+        "text": "C’est un vrai acte de soulagement et de justice, car les revenus du capital, les monopoles numériques et les retraites contribueront ainsi à l’ensemble de notre système social, allégeant l’inégalité sociale et générationnelle qui pèse sur notre société.",
+        "url": "https://lafrancehumaniste.fr/articles/big-bang-la-regle-republicaine.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 6,
-        "screened": 6,
-        "statements": 1
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -19135,27 +19654,38 @@
       "cell": "villepin|q-deep-08",
       "candidate_id": "villepin",
       "item_id": "q-deep-08",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "date_estimated",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Proposition 222. Co-construire avec les agriculteurs une stratégie nationale de transformation de l’agriculture française dotée d’1,5 milliard d’euros supplémentaires annuels. Elle sera mise en œuvre en partenariat avec les chambres d’agriculture, sur des contrats d’objectifs terroir par terroir en cohérence avec la stratégie nationale de réduction des gaz à effet de serre.",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 22,
-        "screened": 22,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -19718,32 +20248,51 @@
       "cell": "villepin|q-deep-23",
       "candidate_id": "villepin",
       "item_id": "q-deep-23",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "mixed_equal",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
-      "quotes_other_side": [],
+      "quote": {
+        "archive_url": null,
+        "date": "2026-08-21",
+        "doc_id": null,
+        "level": "S2",
+        "text": "L’Europe enfin, car l’inachèvement de l’euro, du marché de capitaux et d’un système obligataire viable n’ont cessé de donner des injonctions contradictoires. Certes elle n’a cessé d’encourager à maitriser les dettes publiques nationales, mais paradoxalement elle n’a pas su donner les moyens concrets et solidaires de résoudre la crise de la dette.",
+        "url": "https://lafrancehumaniste.fr/articles/la-dette-cest-la-defaite.html"
+      },
+      "quotes_other_side": [
+        {
+          "archive_url": null,
+          "date": "2026-03-06",
+          "doc_id": null,
+          "level": "S2",
+          "text": "Repenser nos partenariats mondiaux et notre politique commerciale devient alors une évidence : les modèles d’accords comme celui du Mercosur ne font plus le poids dans la nouvelle géoéconomie. Cela impose de protéger le modèle de production européen respectueux des consommateurs et de l’environnement grâce à la taxe carbone aux frontières (MACF), qui doit être étendue et améliorée, grâce à des standards fiscaux communs (OCDE et taxation minimale des bénéfices à 15 %).",
+          "url": "https://lafrancehumaniste.fr/articles/moment-europeen-europe-souveraine.html"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 195,
-        "passages": 13,
-        "screened": 12,
-        "statements": 4
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 3
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -19958,15 +20507,17 @@
       "cell": "zemmour|q-core-04",
       "candidate_id": "zemmour",
       "item_id": "q-core-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "M1": {
           "a": null,
@@ -19974,16 +20525,24 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-09-18",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Éric Zemmour s'est prononcé en faveur d'un allongement de la durée du travail, assumant « n'être absolument pas d'accord avec Marine Le Pen là-dessus », suggérant « 64 voire 65 ans. »",
+        "url": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-immigration-voile-marine-le-pen-ce-qu-il-faut-retenir-de-l-interview-d-eric-zemmour-sur-bfmtv_AV-202609170966.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 123,
-        "passages": 16,
-        "screened": 17,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -20575,27 +21134,37 @@
       "cell": "zemmour|q-deep-04",
       "candidate_id": "zemmour",
       "item_id": "q-deep-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-09-18",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Il fallait faire les fonds de pension en 86. On va progressivement mettre de la capitalisation et on va progressivement sortir de la répartition mais je reconnais que ça va prendre très longtemps.",
+        "url": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-immigration-voile-marine-le-pen-ce-qu-il-faut-retenir-de-l-interview-d-eric-zemmour-sur-bfmtv_AV-202609170966.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 123,
-        "passages": 12,
-        "screened": 13,
-        "statements": 0
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -20969,20 +21538,22 @@
       "cell": "zemmour|q-deep-15",
       "candidate_id": "zemmour",
       "item_id": "q-deep-15",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_off_clause",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
+          "a": "oppose_partial",
+          "b": "oppose",
+          "final": "oppose"
+        },
+        "B": {
           "a": null,
           "b": null,
           "final": null
-        },
-        "B": {
-          "a": "support",
-          "b": "support_partial",
-          "final": "support_partial"
         },
         "C": {
           "a": null,
@@ -20995,16 +21566,24 @@
           "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": null,
+        "date": "2026-11-12",
+        "doc_id": null,
+        "level": "S1",
+        "text": "« Je vais recruter 40 000 gardiens de prison parce que je veux construire très rapidement 100 000 places de prison en préfabriqué », indique Eric Zemmour. Sur les peines, « moi ce que je propose ce sont des peines planchers pour imposer un minimum de peine à un délinquant ».",
+        "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
-        "documents": 123,
-        "passages": 16,
-        "screened": 16,
-        "statements": 4
+        "documents": 0,
+        "passages": 0,
+        "screened": 0,
+        "statements": 1
       },
+      "replaces_null_type": "null_off_clause",
       "owner_review_open": false
     },
     {

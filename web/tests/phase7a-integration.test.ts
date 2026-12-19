@@ -83,7 +83,7 @@ describe("Phase 7A — Quiz tier schema contracts", () => {
 // ---------------------------------------------------------------------------
 
 describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
-  it("hydrates all 40/40 quiz items with 12 declared candidates each (418 non-null, 62 null)", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (364 non-null, 116 null)", () => {
     const seedPath = path.resolve(
       process.cwd(),
       "..",
@@ -135,12 +135,22 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
 
     assert.equal(totalSlots, 480);
-    assert.equal(nonNullSlots, 418);
-    assert.equal(nullSlots, 62);
+    assert.equal(nonNullSlots, 364);
+    assert.equal(nullSlots, 116);
   });
 
   it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {
     const corpus = getCorpusData();
+    // Owner exceptions to the variance rule D20 (retrieval-v1 deviation 22), read from the seed.
+    const stanceSeed = JSON.parse(
+      fs.readFileSync(
+        path.resolve(process.cwd(), "..", "data", "seeds", "candidate_stances_seed.json"),
+        "utf-8",
+      ),
+    ) as { metadata: { deepen_variance_exceptions?: Record<string, string> } };
+    const varianceExceptions = new Set(
+      Object.keys(stanceSeed.metadata.deepen_variance_exceptions ?? {}),
+    );
     const activeIds = corpus.compassCandidates.map((c) => c.id);
     const answered = new Set<string>(
       corpus.quizItems.filter((q) => q.tier === "core_15").map((q) => q.id),
@@ -155,7 +165,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
 
       const variance = computeItemStanceVariance(nextItem, activeIds);
       assert.ok(
-        variance >= 0.15,
+        variance >= 0.15 || varianceExceptions.has(nextItem.id),
         `Expected variance >= 0.15 for ${nextItem.id}, got ${variance}`,
       );
       selectedOrder.push({ id: nextItem.id, variance });

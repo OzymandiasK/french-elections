@@ -1382,10 +1382,13 @@ def test_validate_all_real_data_tree_passes() -> None:
     assert res.exit_code == 0, res.output
     normalized = " ".join(res.output.split())
     assert "0 failed" in normalized
-    assert "11 passed" in normalized
+    # v0.3.1: two deepen items are below the variance rule D20 with an owner exception
+    # (retrieval-v1 deviation 22), so the stance seed check is WARN, not PASS.
+    assert "10 passed, 1 warnings" in normalized
     assert "Contract A nullable" in normalized
     assert "quiz_tier=all_40" in normalized
-    assert "25 deepen var>=0.15" in normalized
+    assert "23 deepen var>=0.15" in normalized
+    assert "owner exception (retrieval-v1 deviation 22" in normalized
     assert "claims=108" in normalized
     assert "108 archived" in normalized
     assert "parliamentary=8" in normalized

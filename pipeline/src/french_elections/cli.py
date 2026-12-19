@@ -2943,15 +2943,6 @@ def validate_all(
 
             if stances_errors:
                 checks.append(("Candidate Stances Seed", "FAIL", "; ".join(stances_errors[:5])))
-            elif stances_warnings:
-                checks.append(
-                    (
-                        "Candidate Stances Seed",
-                        "WARN",
-                        f"{len(validated_stances)} items, {deepen_checked} deepen "
-                        f"var>={MIN_DEEPEN_STANCE_VARIANCE:.2f}; " + "; ".join(stances_warnings),
-                    )
-                )
             else:
                 null_slots = total_slots - coded_slots
                 deepen_note = (
@@ -2959,14 +2950,15 @@ def validate_all(
                     if deepen_checked
                     else ""
                 )
+                detail = (
+                    f"{len(validated_stances)} items (quiz_tier={seed_tier}, "
+                    f"{total_slots} slots: {coded_slots} coded / {null_slots} null"
+                    f"{deepen_note})"
+                )
+                if stances_warnings:
+                    detail += "; " + "; ".join(stances_warnings)
                 checks.append(
-                    (
-                        "Candidate Stances Seed",
-                        "PASS",
-                        f"{len(validated_stances)} items (quiz_tier={seed_tier}, "
-                        f"{total_slots} slots: {coded_slots} coded / {null_slots} null"
-                        f"{deepen_note})",
-                    )
+                    ("Candidate Stances Seed", "WARN" if stances_warnings else "PASS", detail)
                 )
     else:
         checks.append(
