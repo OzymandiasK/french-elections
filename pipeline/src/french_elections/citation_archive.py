@@ -534,10 +534,25 @@ def _blank_row(url: str, tools: Tools) -> dict[str, Any]:
     }
 
 
-def _store_text(row: dict[str, Any], tools: Tools, body: bytes, content_type: str, url: str):
-    """Extract text from a body. Write it to the text folder. Set the text fields of the row."""
-    kind = sniff_kind(body, content_type, url)
-    text, pages = extract_text(body, kind, content_type)
+SOFT_WALL = re.compile(
+    r"javascript|\bjs\b|cookies|captcha|robot|access denied|acc[eè]s refus[eé]|just a moment",
+    re.IGNORECASE,
+)
+SOFT_WALL_MAX_CHARS = 400
+
+
+def is_soft_wall(kind: str, text: str) -> bool:
+    """A short HTML page that asks for JavaScript, cookies or a bot check is a wall.
+
+    The server answers 200, but the page holds no content.
+    """
+    return (
+        kind == "html" and len(text.strip()) < SOFT_WALL_MAX_CHARS and bool(SOFT_WALL.search(text))
+    )
+
+
+def _store_text(row: dict[str, Any], tools: Tools, text: str, pages: int | None, kind: str) -> None:
+    """Write the text to the text folder. Set the text fields of the row."""
     if kind == "pdf":
         row["pdf_pages"] = pages
         row["pdf_has_text"] = len(text.strip()) >= MIN_PDF_TEXT_CHARS
@@ -546,7 +561,6 @@ def _store_text(row: dict[str, Any], tools: Tools, body: bytes, content_type: st
         name = f"{url_key(row['url'])}.txt"
         _write_atomic_bytes(tools.text_dir / name, text.encode("utf-8"))
         row["text_file"] = name
-    return kind
 
 
 def _content_type(tools: Tools, final_url: str) -> str:
@@ -571,9 +585,15 @@ def process_url(url: str, tools: Tools) -> dict[str, Any]:
     kind = "other"
     if opened:
         content_type = _content_type(tools, str(row["final_url"]))
-        row.update(content_type=content_type, bytes=len(body), sha256=sha256_bytes(body))
-        kind = _store_text(row, tools, body, content_type, url)
-        row.update(kind=kind, text_source="live" if row["text_file"] else None)
+        kind = sniff_kind(body, content_type, url)
+        text, pages = extract_text(body, kind, content_type)
+        if is_soft_wall(kind, text):
+            row.update(fetch_code="A_wall", note="soft wall: a short page asks for JS or cookies")
+            opened = False
+        else:
+            row.update(content_type=content_type, bytes=len(body), sha256=sha256_bytes(body))
+            _store_text(row, tools, text, pages, kind)
+            row.update(kind=kind, text_source="live" if row["text_file"] else None)
 
     alternate = row["final_url"] if row["final_url"] and row["final_url"] != url else None
     snapshot, source, spn_status, reason = tools.wayback.find_or_save(
@@ -618,7 +638,19 @@ def _read_snapshot(row: dict[str, Any], tools: Tools, snapshot: Snapshot, url: s
         return
     content_type = _content_type(tools, got.url)
     row.update(snapshot_bytes=len(got.body), snapshot_sha256=sha256_bytes(got.body))
-    kind = _store_text(row, tools, got.body, content_type, url)
+    kind = sniff_kind(got.body, content_type, url)
+    text, pages = extract_text(got.body, kind, content_type)
+    if is_soft_wall(kind, text):
+        # The Wayback Machine saved the wall page. It cannot prove what the page said.
+        row.update(
+            snapshot_sha256=None,
+            wayback_url=None,
+            wayback_timestamp=None,
+            wayback_source=None,
+            wayback_reason="the Wayback snapshot is a wall page (JS or cookies)",
+        )
+        return
+    _store_text(row, tools, text, pages, kind)
     row.update(kind=kind, text_source="wayback" if row["text_file"] else None)
 
 

@@ -688,3 +688,30 @@ def test_cli_lists_four_commands() -> None:
     assert result.exit_code == 0
     for name in ("run", "apply", "verbatim", "recheck"):
         assert name in result.output
+
+
+def test_soft_wall_page_counts_as_wall(tmp_path: Path) -> None:
+    wall = html_answer(b"<html><body>This website requires JS enabled and cookies</body></html>")
+    tools, _, wayback, _ = make_tools(tmp_path, {PAGE: wall})
+    row = ca.process_url(PAGE, tools)
+    assert row["fetch_code"] == "A_wall"
+    assert row["status"] == 200
+    assert row["sha256"] is None
+    assert row["text_file"] is None
+    assert row["local_path"] is None
+    assert wayback.spn_urls == []
+    assert "soft wall" in row["note"]
+
+
+def test_wayback_snapshot_that_is_a_wall_is_not_kept(tmp_path: Path) -> None:
+    raw = f"https://web.archive.org/web/20260101000000id_/{PAGE}"
+    wall = html_answer(b"<html><body>This website requires JS enabled and cookies</body></html>")
+    tools, _, _, _ = make_tools(
+        tmp_path, {PAGE: wall, raw: wall}, snapshots={PAGE: "20260101000000"}
+    )
+    row = ca.process_url(PAGE, tools)
+    assert row["fetch_code"] == "A_wall"
+    assert row["wayback_url"] is None
+    assert row["snapshot_sha256"] is None
+    assert row["text_file"] is None
+    assert "wall page" in row["wayback_reason"]
