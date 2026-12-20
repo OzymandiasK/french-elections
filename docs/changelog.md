@@ -25,9 +25,11 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 ### Added — sources (P1-7, P1-8)
 - `excerpt` is the coder's summary; new `verbatim_quote` holds exact page text only. Stricter passage check (0.60 overlap, 5 shared words); a PDF without text fails.
 - `fe-pipeline archive` (run, apply, verbatim, recheck): Wayback availability, Save Page Now (at most 1 request each 5 s), SHA-256 of each copy. Raw copies stay out of Git.
+- 883 of 1,127 citations now have `archive_url` (before: 0); 366 have a `verbatim_quote`; 50 empty excerpts filled with exact page text. 32 of the 34 "could not open" citations open now.
 
 ### Added — method (P1-6, P2-9, P3-14, P3-15, P3-16)
-- Calibration benchmark and framing test re-scored by both families on the current Stage 3 instruction (deviation 41).
+- Calibration benchmark and framing test re-scored by both families on the current Stage 3 instruction (deviation 41). audit-v0.3.3: coverage, agreement (alpha 0.909 on 125 numeric pairs, null pairs kept), quiz and typography pass; calibration (MAE 8.25) and framing (mean shift 7.12) still fail; `overall_passed` is false.
+- Open-data bundle `data/exports/v0.3.3/` (schema 0.3.3, 15 files); the audit notes take their subset numbers from the calibration inputs.
 - Frozen masked evidence packet for future batches; cost estimate of a full re-score in [`docs/plans/rescore-cost-estimate-v0.3.3.md`](plans/rescore-cost-estimate-v0.3.3.md).
 - Gold-standard protocol and a seeded sample of 40 claims for 2 blinded experts ([`docs/gold-standard-protocol.md`](gold-standard-protocol.md)); not run.
 - Timeline filter also drops citations published after the cutoff date.

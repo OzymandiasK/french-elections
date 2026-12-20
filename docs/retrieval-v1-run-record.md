@@ -568,6 +568,50 @@ Owner order: implement P1 to P3 of the veracity review of 2026-12-20 (tandem run
 
 Scores near a band edge (less than 1 point): attal, glucksmann, melenchon. The v0.3.2 column is the replay of the review (test `test_bootstrap_replays_the_review_numbers`, frozen bundle `data/exports/v0.3.2/claims.json` in its corpus order, fixture `pipeline/tests/fixtures/claims_v032_order.json`). Cost: Claude Code subagents and Antigravity only; API USD 0.
 
+### Veracity review fixes v0.3.3: archive, verbatim quotes, excerpts and audit-v0.3.3 (deviations 40 to 42, 2026-12-20)
+
+**Step 8 — archive (P1-8, deviation 40).** Commit `27e2c9b`.
+
+1. Ran `fe-pipeline archive run` on the 971 unique cited URLs. The first run (1 process) reached about 4 URLs each minute, so it was stopped at 108 rows.
+2. Ran 3 shards by host hash, each with a 15 s Save Page Now gap. The total rate stays at most 1 Save Page Now request each 5 s (owner limit).
+3. A driver bug wrote the shard copies to `data/data/cache/`, which Git does not ignore. The files were moved to `data/cache/`, 35 `local_path` values were rewritten, and `data/data/` was removed. Nothing from that path was committed.
+4. Merged the ledgers into `data/archive/citations-ledger.jsonl` (971 rows, SHA-256 `3331edc3f157`).
+5. Ran `fe-pipeline archive apply`: 883 of 1,127 citations got `archive_url`, 872 `archive_sha256`, 45 `archive_local_path` (before: 0).
+
+Ledger: 752 URLs opened directly and 219 did not (wall, robots.txt or error). 765 URLs have a Wayback copy: 616 from the availability API, 149 new captures. 37 captures failed; 206 URLs have no copy.
+
+**Step 9 — recheck of the 34 "could not open" citations (P1-3).** `fe-pipeline archive recheck` on `data/archive/recheck-34-pairs.txt`: 32 open now, 32 have a Wayback copy, 31 have page text, 2 do not open. Report `data/archive/recheck-34-report.json` (`2f924546b86b`).
+
+**Step 10 — verbatim quotes (P1-7, deviation 42).** `fe-pipeline archive verbatim` matched each excerpt on the cached page text: exact 282, partial 33, not found 436, no page text 155, no excerpt 181, title only 38, too short 2. Report `data/archive/verbatim-report-v0.3.3.json` (`1b99e389c18d`).
+
+**Step 11 — excerpts (P2-11).** Script `pipeline/scripts/veracity_v033_excerpts.py`.
+
+1. `candidates`: for each empty or title-only excerpt with page text, it took the 5 best passages by word overlap. Result: 84 with candidates, 127 without page text, 8 without a passage.
+2. A Sonnet subagent chose one passage or null for each of the 84 (93,512 tokens). It chose 51.
+3. The orchestrator read the 4 picks that the subagent flagged as weak. It rejected 1 (`clm-2026-glucksmann-yt-01` / `cit-b2-s1-i4-cae-exo`: exemptions in general, not the CSG proposition) and kept 3.
+4. `apply` wrote a passage only if its normalised text is in the page text. Result: 50 excerpts filled, also as `verbatim_quote`. Choices: `data/processed/excerpt_choices_v0.3.3.json` (`e428f7d064e7`).
+
+After steps 8 to 11: 366 citations have a `verbatim_quote`, 140 excerpts are empty and 28 hold only the title. No score changed. `data/processed/claims.json` `55577f94dda6` → `c7d36ad30144`; `veracity_summary.json` rebuilt (`bca60394aefa`).
+
+**Step 12 — audit-v0.3.3 and bundle (P1-6, deviation 41).** Commit `02e4481`.
+
+1. `fe-pipeline release-exports candidates --base data/exports/v0.3.2/candidates.json --updated-at 2026-12-20T18:00:00Z --schema-version 0.3.3`.
+2. `fe-pipeline audit run` with the re-scored calibration inputs (`data/blind/calibration_v3/`, Git-ignored: observed `a6f03589970f`, framing `1bfa88690b36`, documented domains `8c8bbd2b6e17`), report id `audit-v0.3.3`, corpus 0.3.3.
+3. `fe-pipeline release-exports audit-notes` with the new options `--benchmark --observed --framing --calibration v3`. The subset numbers now come from the inputs. A replay with the v0.2.0 inputs gives the old constants (test `test_calibration_detail_replays_the_v020_constants`).
+4. `fe-pipeline export bundle --schema-version 0.3.3 --out-dir data/exports/v0.3.3`: 15 files, 0 SHA-256 mismatches (manifest `67a85603eaa0`, audit `f55b7c99706c`, candidates `088eb1a0c789`). `latest/audit_report.json` mirrors it; `cd.yml` default is v0.3.3.
+
+| Gate | audit-v0.3.2 | audit-v0.3.3 |
+|---|---|---|
+| Coverage symmetry | pass, index 0.795 | pass, index 0.795 (151 claims) |
+| Calibration benchmark | fail, MAE 8.39, tier accuracy 0.393 | fail, MAE 8.25, tier accuracy 0.536, max drift 100 |
+| Counterfactual framing | fail, mean shift 9.64 | fail, mean shift 7.12, max 100 |
+| Krippendorff alpha | pass, 141 numeric pairs | pass, alpha 0.909 on 125 numeric pairs; 12 one-sided and 1 null-null pairs kept; abstention agreement 0.913; support-band alpha 0.383 |
+| Quiz psychometrics | pass | pass |
+| French typography | pass, 0 issues | pass, 0 issues |
+| Overall | failed | failed |
+
+The two failures come from abstentions: `cal-12` (one wording abstains, delta 100) and `cal-25` (both abstain). Without them, 27 framing pairs have a mean shift of 3.69 and alpha 0.986. Cost: Claude Code subagents and Antigravity only; API USD 0.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -609,4 +653,5 @@ Scores near a band edge (less than 1 point): attal, glucksmann, melenchon. The v
 - 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).
 - 2026-12-20 00:48 UTC: review of the release code (deviation 34) and fixes; consistency rebuilt.
 - 2026-12-20 10:35 UTC: open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35).
-- 2026-12-20 16:50 UTC: veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).
+- 2026-12-20 16:50 UTC (approximate): veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).
+- 2026-12-20 18:38 UTC: veracity review fixes v0.3.3, steps 8 to 12 (archive, recheck of 34, verbatim quotes, excerpts, audit-v0.3.3 and bundle; deviations 40 to 42).
