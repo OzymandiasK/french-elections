@@ -48,6 +48,12 @@ DUPLICATES = [
         "clm-2026-attal-b2-03",
         "Same proposition (fossil share 60 % to 30 % by 2035); S 62.0 and 63.5.",
     ),
+    (
+        "batch_004b-c-c63324714fac",
+        "clm-2026-lepen-b2-02",
+        "Same promise (no sentence adjustment above six months for offences against "
+        "persons); found by the meaning check of package D; S 35.0 and 15.5.",
+    ),
 ]
 
 # P1-2: the 13 propositions with "should" wording (checked one by one on 2026-12-20).
