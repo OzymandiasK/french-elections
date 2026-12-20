@@ -17,7 +17,8 @@ from french_elections.schemas import ClaimSourceType, ClaimType, PolicyDomain
 
 DEFAULT_BATCH_ID: Final[str] = "batch-004"
 COST_TEST_SIZE: Final[int] = 12
-PARTS: Final[tuple[str, str, str]] = ("all", "a", "b")
+PARTS: Final[tuple[str, ...]] = ("all", "a", "b", "sample")
+SAMPLE_FILE: Final[str] = "sample.jsonl"
 
 
 def cost_test_keys(claim_keys: list[str], seed: str, size: int = COST_TEST_SIZE) -> list[str]:
@@ -76,8 +77,9 @@ def build_raw_claims(
 ) -> list[dict[str, Any]]:
     """Build sorted raw claims from locked pool and propositions, and write ``out_path``.
 
-    ``part`` is ``all``, ``a`` (the 12 claims of the cost test, deviation 25) or ``b``
-    (the other claims).
+    ``part`` is ``all``, ``a`` (the 12 claims of the cost test, deviation 25), ``b``
+    (the other claims) or ``sample`` (the claims of the locked ``sample.jsonl`` that
+    ``claims sample`` writes, P2-10: the stratified sample for future batches).
 
     Checks locks on ``claims_pool.jsonl`` and ``propositions.jsonl``. Produces records
     matching the input contract of ``blinding.create_blind_batch``.
@@ -97,7 +99,11 @@ def build_raw_claims(
 
     if part not in PARTS:
         raise ValueError(f"part must be one of {PARTS}, got {part!r}")
-    if part != "all":
+    if part == "sample":
+        core.check_lock(run_dir, SAMPLE_FILE)
+        sampled = {str(r["claim_key"]) for r in core.read_jsonl(run_dir / SAMPLE_FILE)}
+        propositions = [p for p in propositions if p["claim_key"] in sampled]
+    elif part != "all":
         core.check_lock(run_dir, "run.json")
         seed = str(core.load_json(run_dir / "run.json")["seed"])
         test = set(cost_test_keys([str(p["claim_key"]) for p in propositions], seed))
