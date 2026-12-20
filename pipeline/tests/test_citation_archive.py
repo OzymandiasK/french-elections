@@ -413,6 +413,10 @@ def test_apply_fills_archive_fields_and_validates() -> None:
     envelope = _sample_envelope()
     first = envelope["records"][0]["citations"][0]
     second = envelope["records"][0]["citations"][-1]
+    # The sample comes from the live claims, which already hold archive fields (v0.3.3).
+    for citation in (first, second):
+        citation["archive_sha256"] = None
+        citation["archive_local_path"] = None
     first["archive_url"] = None
     first_url = ca.normalise_url(first["url"])
     ledger = {

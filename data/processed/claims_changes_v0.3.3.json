@@ -2291,6 +2291,320 @@
         "removed": "batch_004b-c-c63324714fac"
       }
     ],
+    "excerpts": {
+      "counts": {
+        "filled": 50,
+        "skipped": 34
+      },
+      "filled": [
+        {
+          "citation_id": "cit-chalfin-mccrary-2018",
+          "claim_id": "clm-2025-roussel-03",
+          "new": "Our analysis suggests that U.S. cities are substantially underpoliced.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-eurlex-primaute-synthese",
+          "claim_id": "clm-2025-lepen-03",
+          "new": "Le principe de primauté (dénommé également «priorité» ou «suprématie») du droit de l’Union européenne (UE) repose sur l’idée qu’en cas de conflit entre un aspect du droit de l’UE et celui du droit d’un État membre (droit national), le droit de l’UE prévaut.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-ce-fdn-2021-shield",
+          "claim_id": "clm-2025-lepen-03",
+          "new": "D’autre part, le Conseil d’État rappelle que la Constitution française demeure la norme suprême du droit national.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-dgef-bilan-2025",
+          "claim_id": "clm-2026-retailleau-02",
+          "new": "Interpellations d’étrangers en situation irrégulière 2021 2022 2023 2024 2025 2025 / 2024 Nombre d’interpellations 120 898 119 386 123 800 147 156 175 051 + 19 % Champ : France métropolitaine, tous pays.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-oecd-tw-2024",
+          "claim_id": "clm-2026-lisnard-01",
+          "new": "For the single worker earning the average wage, the OECD average tax wedge in 2023 was 34.8%, an increase of 0.13 percentage points (p.p.) with respect to 2022.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-eurostat-labour-costs",
+          "claim_id": "clm-2026-lisnard-01",
+          "new": "It is defined as income tax on gross wage earnings plus employee and employer social security contributions, expressed as a percentage of total labour costs. This tax wedge for the EU was 39.5% (39.5% for the euro area) in 2025.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-insee-homicides-sec",
+          "claim_id": "clm-2026-lisnard-03",
+          "new": "En 2019, les parquets ont enregistré 2 850 affaires d’homicides ou de tentatives d’homicide, contre 2 300 en 2016, soit une hausse de 23 %.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-oecd-eag-2025",
+          "claim_id": "clm-2026-glucksmann-03",
+          "new": "In all countries, children from disadvantaged backgrounds are far less likely to reach higher levels of education than those from more advantaged backgrounds.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-salaires-europe-enseignants",
+          "claim_id": "clm-2026-glucksmann-03",
+          "new": "S’il faut douze ans à un enseignant au Danemark pour atteindre le salaire maximum, cela nécessite une ancienneté de 42 ans pour un enseignant hongrois. La rémunération des enseignants français Les salaires français se situent en deçà de bon nombre de pays européens, selon le rapport. La rémunération des enseignants est aussi inférieure à la moyenne de l‘OCDE.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-insee-bilan-demog-2024",
+          "claim_id": "clm-2026-attal-03",
+          "new": "Les naissances diminuent de 2,2 % entre 2023 et 2024 Le nombre de naissances en France est estimé à 663 000 en 2024, en baisse de 2,2 % par rapport à 2023 (figure 2).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-insee-salaires-2025",
+          "claim_id": "clm-2026-roussel-01",
+          "new": "En 2025, les femmes gagnent en moyenne 12,8 % de moins que les hommes en EQTP.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-ccomptes-epr-2025",
+          "claim_id": "clm-2026-retailleau-01",
+          "new": "La filière industrielle nucléaire reste cependant exposée à des risques persistants : le programme EPR 2 accuse un retard de conception et de plan de financement.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-rte-fe2050",
+          "claim_id": "clm-2026-retailleau-01",
+          "new": "À l'horizon 2030, le développement rapide des énergies renouvelables matures et la prolongation des réacteurs nucléaires existants, dans une logique de maximisation de la production bas-carbone, augmentent les chances d'atteindre l'objectif européen de réduction des émissions nettes de 55 %.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-eurlex-return-detention",
+          "claim_id": "clm-2026-retailleau-03",
+          "new": "Chaque État membre fixe une durée déterminée de rétention, qui ne peut pas dépasser six mois.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-oecd-pisa-2025",
+          "claim_id": "clm-2026-retailleau-04",
+          "new": "In mathematics, average scores fell by 22 points between 2015 and 2025 across the OECD, with performance also declining among non-OECD members.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-depp-pisa-2025",
+          "claim_id": "clm-2026-retailleau-04",
+          "new": "PISA 2025 Résumé En 2025, en France, les performances des élèves de 15 ans en compréhension de l’écrit et en culture mathématique se situent dans la moyenne de l’OCDE.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-nakatani-2024-iclr",
+          "claim_id": "clm-2026-glucksmann-04",
+          "new": "The freezing of assets is a legal countermeasure against aggression. Confiscation is lawful only if certain conditions are satisfied. Management is a realistic option which avoids the legal risks which might arise from confiscation.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-bruegel-russian-reserves",
+          "claim_id": "clm-2026-glucksmann-04",
+          "new": "Confiscation now would set a problematic precedent and incentivise global financial fragmentation. Trust in international monetary arrangements would be undermined to a considerably greater extent by confiscation than by the inherently reversible immobilisation, for which precedents exist9. That would disincentivise several central banks from holding their reserve assets in euros.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-senat-plf2025-ue",
+          "claim_id": "clm-2026-lepen-04",
+          "new": "Avec un solde net estimé à - 9,333 milliards d'euros, la France était en 2023 le deuxième contributeur net au budget de l'Union européenne, loin derrière l'Allemagne (- 19,8 milliards d'euros) mais devant les Pays-Bas (- 6,3 milliards d'euros) et l'Italie (- 6 milliards d'euros).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-ec-rep-fr-budget",
+          "claim_id": "clm-2026-lepen-04",
+          "new": "Entre 2021 et 2024, l’Europe n’a « coûté » que 15 euros par an et par personne ! Entre 2021 et 2024, la France a contribué à hauteur de 26,2 milliards d’euros en moyenne par an, soit environ 0,9 % de son PIB.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-drees-lits-2024",
+          "claim_id": "clm-2026-melenchon-03",
+          "new": "Une baisse de 0,5 % du nombre de lits pouvant accueillir des patients et une progression de 3,1 % du nombre de places en 2024 Depuis une vingtaine d’années, l’organisation de l’offre de soins évolue vers une hausse importante de la capacité de l’hospitalisation partielle (sans nuitée) et de l’hospitalisation à domicile, et en parallèle une diminution continue des capacités d’hospitalisation complète (lits).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-lits-2024",
+          "claim_id": "clm-2026-melenchon-03",
+          "new": "En 2024, l'étude note une légère inflexion de la baisse du nombre de lits (-0,5% en 2024 contre -1,2% en 2023 et -1,8% en 2022).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-eu-tfeu-258",
+          "claim_id": "clm-2026-melenchon-04",
+          "new": "Si l'État en cause ne se conforme pas à cet avis dans le délai déterminé par la Commission, celle-ci peut saisir la Cour de justice de l'Union européenne.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-ce-fdn-2021",
+          "claim_id": "clm-2026-melenchon-04",
+          "new": "Il a, tout d’abord, précisé le cadre de son contrôle. D’une part, et contrairement à ce que lui demandait le Gouvernement, il refuse de contrôler que les organes de l’Union européenne, et notamment la CJUE, n’ont pas excédé leurs compétences (contrôle dit de l’« ultra vires »). D’autre part, le Conseil d’État rappelle que la Constitution française demeure la norme suprême du droit national.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-ofce-psmt-2025",
+          "claim_id": "clm-2026-philippe-02",
+          "new": "Le déficit de la France de 5,8% du PIB en 2024 est bien supérieur à la moyenne de la zone euro, qui est de 3,1%. L’écart de déficit entre la France et la zone euro s’est accru principalement de 2000 à 2007, puis après 2019 (voir ici). Sans surprise, les différents historiques des déficits publics se traduisent par des évolutions différenciées des dettes publiques des Etats Membres de la zone euro.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-senat-plf2026-def",
+          "claim_id": "clm-2026-philippe-04",
+          "new": "Depuis 2022, KNDS a ainsi porté sa capacité de production d'obus de 155 mm significativement au-delà de 100.000 par an en tenant compte de l'ensemble de ses implantations européennes, mais cette montée en puissance demeure sujette aux commandes fermes pluriannuelles passées par l'État.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-hal-rep-class-size",
+          "claim_id": "clm-2026-roussel-04",
+          "new": "Réduction de la taille des classes : évaluer les effets au-delà des modifications de performances Résumé Une politique de réduction du nombre d’élèves en classe de CP dans l’éducation prioritaire (REP+) a débuté en 2017 en France.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-attractivite-enseignants",
+          "claim_id": "clm-2026-roussel-04",
+          "new": "Toutefois, malgré une augmentation du nombre de postes pourvus cette année, près de 3 200 postes restent vacants à l’issue des concours. En bref Enseignant, une profession en crise : trois questions à Iannis Roder Quelles sont les raisons de la crise de vocation du métier de professeur ? Quelles sont les principales difficultés rencontrées par les enseignants dans leur pratique quotidienne ?",
+          "old": null
+        },
+        {
+          "citation_id": "cit-drees-apl-2024",
+          "claim_id": "clm-2026-attal-04",
+          "new": "Une dégradation de l’accessibilité aux médecins généralistes et aux infirmières Mesurée ainsi, l’accessibilité aux médecins généralistes se dégrade entre 2022 et 2023 (-1,4 %), en raison de la baisse du nombre de médecins généralistes libéraux et de leur activité moyenne, ainsi que de la croissance de la population.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-vp-dgef-2025-cra",
+          "claim_id": "clm-2026-melenchon-02",
+          "new": "L’augmentation de la durée moyenne de rétention en centre de rétention administrative, régulière en France métropolitaine depuis 2022, s’explique en grande partie par l’évolution de la doctrine de rétention administrative.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-drees-fiche28-rac",
+          "claim_id": "clm-2026-philippe-03",
+          "new": "166 Les dépenses de santé en 2023 > édition 2024 > DREES> En 2023, le reste à charge (RAC) des ménages en France s’élève à 10,2 % de la dépense courante de santé au sens international (DCSi) ; c’est un des plus bas de l’Union européenne.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s1-i16-oni-2023",
+          "claim_id": "clm-2025-lepen-b2-04",
+          "new": "Parmi les principales causes de violence qu’ils ont identifiées : les reproches liés à la prise en charge (48%), les troubles cognitifs (42%), l’état d’ébriété ou de prise de stupéfiant (23%) ou le temps d’attente jugé trop long (28%).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s3-44-rte2024",
+          "claim_id": "clm-2026-lisnard-b2-01",
+          "new": "En 2024, la filière nucléaire a représenté 65 % du mix de production français.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s3-45-drees679",
+          "claim_id": "clm-2026-zemmour-yt-01",
+          "new": "Sous l’hypothèse d’un numerus clau- sus maintenu à 7 000 après 2030, le nombre de médecins actifs serait de 256 000 en 2060 (graphique 5). ... mais la densité médicale serait plus faible qu’aujourd’hui Entre 2006 et 2030, la population française devrait croître d’environ 10 %.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s4-eurlex-tfeu-art45",
+          "claim_id": "clm-2026-glucksmann-b2-02",
+          "new": "Freedom of movement for workers shall be secured within the Union.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s3-41-drees25",
+          "claim_id": "clm-2026-retailleau-b2-03",
+          "new": "25 Les indemnités journalières 144 Les dépenses de santé en 2024 > Édition 2025 > DREES Les indemnités journalières (IJ) versées par les régimes de base augmentent de 6,2 % en 2024, à 21,4 milliards d’euros.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s1-i14-cae-heures",
+          "claim_id": "clm-2026-lepen-yt-02",
+          "new": "Principaux enseignements : • La France affiche 100 heures de travail par adulte de moins que l’Allemagne. Cet écart s’explique entièrement par des taux d’emploi plus faibles chez les jeunes et les seniors.",
+          "old": "Favoriser l’emploi et le volume total d’heures travaillées : perspectives pour la France et l’Allemagne"
+        },
+        {
+          "citation_id": "cit-b2-s4-fs-2024-fonction-publique",
+          "claim_id": "clm-2026-zemmour-b2-02",
+          "new": "Les postes à pourvoir d’ici 2030 représenteraient 31 % de l’emploi de la fonction publique en 2019, soit 30 % de départs en fin de carrière et 1 % de créations d’emplois, ce qui représente 1,65 million de postes.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s4-hal-diversite-enseignants",
+          "claim_id": "clm-2026-lepen-b2-03",
+          "new": "Très critiques avec les modalités d’affectation des candidats sur la plateforme Parcoursup, ils sont également réticents à assumer une éducation à l’orientation pour laquelle ils disent manquer de ressources pédagogiques, de formation et de reconnaissance.",
+          "old": "Les enseignants à l’épreuve des nouvelles politiques d’orientation des lycéens"
+        },
+        {
+          "citation_id": "cit-b2-s2-i35-jusot-ame-2024",
+          "claim_id": "clm-2026-lisnard-b2-02",
+          "new": "Il s’agit le plus souvent de réduire les garanties ou de la remplacer par une aide d’urgence [2].",
+          "old": "L’Aide Médicale de l’État : un dispositif humaniste et efficient."
+        },
+        {
+          "citation_id": "cit-b2-s1-i0-crozet-hal",
+          "claim_id": "clm-2026-philippe-b2-01",
+          "new": "Résumé Dans un double souci de relancer l’économie et d’assurer la transition écologique, le gouvernement s’est fixé pour objectif de doubler d’ici 2030 la part du fret ferroviaire. Ce serait un renversement historique, alors que cette activité ne fait que dégringoler depuis des années. Parvenir à stabiliser enfin la part du rail ne serait déjà pas si mal...",
+          "old": "Fret ferroviaire : que peut-on raisonnablement espérer ?"
+        },
+        {
+          "citation_id": "cit-b2-s4-vp-otan-2025-5pct",
+          "claim_id": "clm-2026-roussel-b2-04",
+          "new": "Un niveau de référence pour les investissements de défense à 5% du PIB En amont du sommet, le secrétaire général de l'OTAN, Mark Rutte, avait déjà annoncé l'adoption par les Alliés d'\"un nouveau grand plan d'investissement de défense, qui portera à 5% du PIB le niveau de référence pour les investissements de défense\".",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s1-i15-eurostat-govfin",
+          "claim_id": "clm-2026-villepin-b2-02",
+          "new": "In the euro area (EA20) the government deficit to GDP ratio remained unchanged at -3.0% in 2024 and 2025, and in the EU it remained unchanged at -3.1% in 2025. In the euro area the government debt to GDP ratio increased from 86.6% at the end of 2024 to 87.7% at the end of 2025, and in the EU from 80.3% to 81.5%.",
+          "old": "Government finance statistics"
+        },
+        {
+          "citation_id": "cit-b2-s3-47-cae76",
+          "claim_id": "clm-2026-villepin-b2-03",
+          "new": "Étendre le recours aux contrats de long terme (CfD et PPA) à l’ensemble de la production électrique décarbonée, développer le marché des prix à terme et organiser un marché secondaire pour les contrats bilatéraux d’achat d’énergie (PPA).",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s1-i11-irdes-qes245",
+          "claim_id": "clm-2026-villepin-b2-04",
+          "new": "Même après cinq années ou plus de résidence en France, 35 % des personnes sans titre de séjour n'ont pas l'AME. Ce troisième Questions d'économie de la santé sur l'accès à l'Aide médicale de l'Etat des personnes étrangères en situation irrégulière s'inscrit dans une série.",
+          "old": "Le recours à l’Aide médicale de l’état des personnes en situation irrégulière en France : premiers enseignements de l’enquête Premiers pas."
+        },
+        {
+          "citation_id": "cit-b2-s3-52-eupop",
+          "claim_id": "clm-2026-villepin-b2-08",
+          "new": "The most populous EU countries were: - Germany (83.4 million, 19% of the EU total) - France (68.4 million, 15%) - Italy (58.9 million, 13%) - Spain (48.6 million, 11%) - Poland (36.6 million, 8%) In total, these 5 countries accounted for 66% of the EU population.",
+          "old": null
+        },
+        {
+          "citation_id": "cit-b2-s2-i27-le-normand-2026",
+          "claim_id": "clm-2026-lepen-b2-01",
+          "new": "Réductions et crédits d’impôt L’essentiel à retenir • Le barème de l’IR est revalorisé et l’abattement de 10 % pour les pensions de retraite est maintenu. • De nombreux aménagements sont apportés à la fiscalité des management packages et des BSPCE. • Le régime fiscal de l’apport-cession est fortement durci dans ses conditions.",
+          "old": "Mesures de la loi de finances pour 2026 en matière d’impôt sur le revenu."
+        },
+        {
+          "citation_id": "cit-b2-s1-i12-bdf-mandat",
+          "claim_id": "clm-2026-dupont-aignan-b2-02",
+          "new": "En outre, le principe d’interdiction de financement monétaire (TFUE, article 123), ainsi que le principe d’indépendance de la banque centrale (TFUE, article 130) ont été établis afin d'éviter toute pression politique sur l’Eurosystème de la part des États membres de la zone euro. Enfin, la BCE dispose des meilleurs instruments de contrôle de l’inflation, comme la faculté de déterminer les taux d’intérêt directeurs.",
+          "old": "Le mandat de la BCE vu à travers le prisme de la nouvelle stratégie monétaire"
+        },
+        {
+          "citation_id": "cit-b2-s4-insee-dormont-suisse",
+          "claim_id": "clm-2026-philippe-yt-01",
+          "new": "Le modèle de la « concurrence régulée » est ainsi appliqué pour l'assurance maladie de base en Suisse, aux Pays-Bas, en Allemagne, en Israël.",
+          "old": "Assurance maladie en Suisse : les assurances supplémentaires nuisent-elles à la concurrence sur l'assurance de base ?"
+        },
+        {
+          "citation_id": "cit-b2-s4-drees-fiche27-comparaisons",
+          "claim_id": "clm-2026-philippe-yt-01",
+          "new": "Enfin, le poids des dépenses de gouvernance dépend du système de santé : en moyenne, elles sont plus faibles pour les services nationaux de santé et plus élevées pour les systèmes d’assurance maladie gérés par des assureurs privés.",
+          "old": null
+        }
+      ],
+      "orchestrator_rejected": [
+        [
+          "clm-2026-glucksmann-yt-01",
+          "cit-b2-s1-i4-cae-exo"
+        ]
+      ]
+    },
     "normative": [
       {
         "claim_id": "batch_004a-c-646ec34af1c8",

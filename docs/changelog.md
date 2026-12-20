@@ -4,6 +4,37 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.3.3] — not released (branch `claude/veracity-p1-p3-929aa2`, waits for the owner)
+
+Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 43 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
+
+### Changed — claims (P1-1, P1-2, P1-3, P1-6, P2-11)
+- 3 duplicate claims removed (154 → 151); a new meaning check finds same-candidate duplicates in future batches.
+- 13 "should" claims are `normative_value` and have no score (138 evaluated, 129 scored). A new gate rejects such propositions before Stage 3.
+- 106 checked corrections of citations and texts (package F); 10 duplicate citations inside a claim merged (1,157 → 1,127).
+- 13 one-sided cross-model pairs filled; the agreement statistics keep null pairs (pair counts, abstention agreement, support-band alpha).
+
+### Changed — evidence tiers (P1-4, P3-13; deviation 36 replaces deviation 27)
+- Explicit tier rules: ministry and parliament pages are Tier 3, ministry press releases Tier 4, working papers Tier 3, meta-analyses Tier 1; the venue text cannot promote a press host; legal and fiscal claims use primary texts as Tier 1.
+- `fe-pipeline retier` and a Crossref cache (`data/processed/doi_metadata.json`). Tiers on 1,127 citations: T1 28 → 85, T2 950 → 531, T3 102 → 476, T4 47 → 35. 2 claims go from high to moderate consensus (deviation 39).
+
+### Added — uncertainty on the site (P1-5, P2-10, P2-12)
+- 95 % bootstrap interval, scored-claim count, band span, "few claims" mark (below 8, Riner) and near-edge mark; no ranking; balanced score by domain and claim type; weight-sensitivity table on `/methode#incertitude`. Built by `fe-pipeline veracity summary` (`data/processed/veracity_summary.json`; 17 of 66 pairs separable).
+- Stratified sampler by candidate × domain × claim type for future batches.
+
+### Added — sources (P1-7, P1-8)
+- `excerpt` is the coder's summary; new `verbatim_quote` holds exact page text only. Stricter passage check (0.60 overlap, 5 shared words); a PDF without text fails.
+- `fe-pipeline archive` (run, apply, verbatim, recheck): Wayback availability, Save Page Now (at most 1 request each 5 s), SHA-256 of each copy. Raw copies stay out of Git.
+
+### Added — method (P1-6, P2-9, P3-14, P3-15, P3-16)
+- Calibration benchmark and framing test re-scored by both families on the current Stage 3 instruction (deviation 41).
+- Frozen masked evidence packet for future batches; cost estimate of a full re-score in [`docs/plans/rescore-cost-estimate-v0.3.3.md`](plans/rescore-cost-estimate-v0.3.3.md).
+- Gold-standard protocol and a seeded sample of 40 claims for 2 blinded experts ([`docs/gold-standard-protocol.md`](gold-standard-protocol.md)); not run.
+- Timeline filter also drops citations published after the cutoff date.
+- `methodology.md`, `decisions.md` and `config.py` match the code (no Semantic Scholar; schema 0.3.3; 9-channel legacy roster vs 21 retrieval-v1 channels; Riner 4 of 8 domains).
+
+---
+
 ## [v0.3.2] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
 
 ### Added — 46 new blind-scored claims (retrieval protocol v1, part B, Batch 004)
