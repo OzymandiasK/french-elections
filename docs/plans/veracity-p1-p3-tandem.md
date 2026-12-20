@@ -8,7 +8,7 @@ Status: **running**. Orchestrator: Claude Opus 5.5 high (not Fable 5.2, owner ch
 - Source of the task: `docs/project-log/veracity-review-2026-12-20.md` (main checkout, not in Git) and the folder `sources/veracity-review-2026-12-20/`. Extract for workers: `$R/review-faults.md`.
 - No push, no tag, no deploy, no merge into `main`.
 
-## Baseline (before any change, 2026-12-20 12:40 UTC)
+## Baseline (before any change, 2026-12-20 15:40 UTC)
 - Pipeline: 962 passed, 1 failed (`test_repo_and_data_paths`: the worktree folder name, known). Ruff: pass. `validate-all`: 10 passed, 1 warning (q-deep-16, deviation 22 (owner exception for the deepen variance rule)).
 - Web: 141 of 141 tests, lint, typecheck and build pass.
 
@@ -45,19 +45,20 @@ Status: **running**. Orchestrator: Claude Opus 5.5 high (not Fable 5.2, owner ch
 | S0 | Shared schema fields (Citation archive and verbatim fields, null pairs) | `schemas.py`, `test_schemas.py` | — | orchestrator | pytest | done `4132ea6` |
 | A | Tier rules, claim-type tiers, DOI metadata cache, re-tier command, passage check | `citations.py`, new `citations_retier.py`, `tests/test_citations*.py`, `data/processed/doi_metadata.json` | S0 | Opus subagent | pytest, ruff, before/after table | running |
 | B | Archive and fetch command, verbatim matcher, re-check of the 34 | new `citation_archive.py`, `tests/test_citation_archive.py` | S0 | Sonnet subagent | pytest on fakes, 10-URL live sample | running |
-| C | Interval, balanced view, sensitivity, band edge, timeline citation filter, summary file, null pairs in the audit | `veracity.py`, new `veracity_summary.py`, `audits.py`, `release_exports.py`, their tests | S0 | Opus subagent | pytest, replay of the review numbers | running |
+| C | Interval, balanced view, sensitivity, band edge, timeline citation filter, summary file, null pairs in the audit | `veracity.py`, new `veracity_summary.py`, `audits.py`, `release_exports.py`, their tests | S0 | Opus subagent | pytest, replay of the review numbers | merged `63ed233` (+ fixes `5e2f594`): replay exact, 14 of 66 pairs separable |
 | D | Should gate, meaning-based duplicate check, stratified sampler, frozen packet, null pairs in reconcile | `claims_v1/*.py`, `tests/test_claims_v1_*.py` | S0 | Opus subagent | pytest | running |
-| E | Web display of interval, count, bands, few claims, balanced view, sensitivity table | `web/src/**` except compass annotations, `web/messages/*` except `quiz.likert`, `web/tests/*` | C interface | Sonnet subagent | npm test, lint, typecheck, build, browser | pending |
+| E | Web display of interval, count, bands, few claims, balanced view, sensitivity table | `web/src/**` except compass annotations, `web/messages/*` except `quiz.likert`, `web/tests/*` | C interface | Sonnet subagent | npm test, lint, typecheck, build, browser | running |
 | F | Corrections, the 34 re-checks, empty excerpts, verbatim quotes | patch files in `$R/F/` only | B fetch run | Sonnet subagents | orchestrator applies | pending |
-| G | Gold standard protocol and seeded sample script | new `docs/gold-standard-protocol.md`, new `pipeline/scripts/gold_sample.py` | — | Antigravity single (claude-sonnet-5-5-medium) | script runs | running |
-| CAL | Calibration and framing re-scoring | `$R/CAL/` | — | orchestrator + Opus subagents + Neon in Antigravity | audit run | pending |
+| G | Gold standard protocol and seeded sample script | new `docs/gold-standard-protocol.md`, new `pipeline/scripts/gold_sample.py` | — | Antigravity single (claude-sonnet-5-5-medium) | script runs | merged `3975c74` |
+| CAL | Calibration and framing re-scoring | `$R/CAL/` | — | orchestrator + Opus subagents + Neon in Antigravity | audit run | Q1 done (56 of 56, Hydrogen Medium); Gemini Stage 3 running; Claude Stage 3 waits for a slot |
 | ORCH | Data script, CLI registration, config, docs, deviations, run record, changelog, exports, audit | `cli.py`, `config.py`, `data/**`, `docs/**` | all | orchestrator | all checks | pending |
 
 ## Carbon
-- Round 1 (conversation `93b14cb8-ba59-47aa-80f9-2c536dbe3237`, 729 s): answered 2026-12-20 15:50 UTC. No round 2: no open disagreement.
+- Round 1 (conversation `93b14cb8-ba59-47aa-80f9-2c536dbe3237`, 729 s): answered 2026-12-20 15:48 UTC. No round 2: no open disagreement.
 - Adopted: 13 claims (not 4) have no cross-model pair (12 null against number, 1 null against null): backfill all 13. Root cause of working papers at Tier 2: the peer-review check runs before the Tier 3 lists, and book chapters count as peer-reviewed. Raw page copies are not committed (copyright): hash and Git-ignored path only. The frozen packet comes from a separate retriever role, not from the scorers. The web already has a pilot badge (N < 8), claim counts and bands: only the interval is new. Interval only for the headline (no lens filter). 218 citations have no passage text (182 null, 36 equal to the title). Four band edges (19.5, 39.5, 59.5, 79.5). Tests pin 154 claims, 1,157 citations, 141 pairs and `overall_passed` false.
 - Different from Carbon, with reason: ministry press releases go to Tier 4 (Carbon) but written questions stay Tier 3 (mine): a question has a minister's answer, which is an official statement. Archiver in its own module (mine), not in `citations.py`: two packages must not change one file.
 
 ## Change log
 - 2026-12-20 15:40 UTC: plan written; S0 committed.
 - 2026-12-20 15:55 UTC: Carbon round 1 adopted; packages A, B, C, D (Claude subagents) and G (Antigravity) started.
+- 2026-12-20 16:05 UTC: G and C merged; schema fields for interval and null pairs; support-band alpha made nominal; pair backfill extract (13 pairs); E started.
