@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2.0",
-  "generated_at": "2026-12-16T13:30:00Z",
-  "as_of_date": "2026-12-16",
+  "generated_at": "2026-12-20T00:37:38Z",
+  "as_of_date": "2026-12-19",
   "candidates": [
     {
       "candidate_id": "lepen",
@@ -14,36 +14,14 @@
         {
           "candidate_id": "lepen",
           "domain": "economy_tax",
-          "status": "aligned",
-          "stated_stance_summary": "Rejeter la taxe Zucman et l’ISF classique, instaurer un impôt sur la fortune financière (IFF) et alléger les impôts de production plutôt que relever autoritairement le Smic.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : plutôt d’accord (+0,5) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 4,
-          "aligned_vote_count": 4,
-          "contradicted_vote_count": 0,
+          "aligned_vote_count": 2,
+          "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
+          "alignment_ratio": 0.6667,
           "supporting_votes": [
-            {
-              "vote_id": "an-17-3300",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2025-10-31",
-              "bill_title": "l'amendement n° 2359 de M. Vallaud et les amendements identiques suivants après l'article 3 (examen prioritaire) du projet de loi de finances pour 2026 (première lecture).",
-              "domain": "economy_tax",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
-              "archive_url": "https://web.archive.org/web/20261116161546/https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
-              "group_or_party": "RN",
-              "candidate_id": "lepen",
-              "member_name": "Marine Le Pen",
-              "summary": "Voter Pour instaure un impôt plancher annuel de 2 % sur les patrimoines nets supérieurs à 100 millions d'euros (taxe Zucman) dans le PLF 2026.",
-              "topic_tags": [
-                "wealth-tax",
-                "taxe-zucman",
-                "plf-2026",
-                "fiscalite"
-              ]
-            },
             {
               "vote_id": "an-17-3292",
               "chamber": "assemblee_nationale",
@@ -87,7 +65,34 @@
                 "smic",
                 "salaires"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [
+            {
+              "vote_id": "an-17-3300",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "17",
+              "vote_date": "2025-10-31",
+              "bill_title": "l'amendement n° 2359 de M. Vallaud et les amendements identiques suivants après l'article 3 (examen prioritaire) du projet de loi de finances pour 2026 (première lecture).",
+              "domain": "economy_tax",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+              "archive_url": "https://web.archive.org/web/20261116161546/https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+              "group_or_party": "RN",
+              "candidate_id": "lepen",
+              "member_name": "Marine Le Pen",
+              "summary": "Voter Pour instaure un impôt plancher annuel de 2 % sur les patrimoines nets supérieurs à 100 millions d'euros (taxe Zucman) dans le PLF 2026.",
+              "topic_tags": [
+                "wealth-tax",
+                "taxe-zucman",
+                "plf-2026",
+                "fiscalite"
+              ]
+            }
+          ],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "ep-ep8-69211",
               "chamber": "european_parliament",
@@ -111,18 +116,29 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
-          "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 4 vote(s) aligné(s) sur 4 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 4 aligned vote(s) out of 4 matched ballot(s) (0 abstention(s) or absence(s))."
+          "discrepancy_citations": [
+            {
+              "vote_id": "an-17-3300",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "17",
+              "vote_date": "2025-10-31",
+              "bill_title": "l'amendement n° 2359 de M. Vallaud et les amendements identiques suivants après l'article 3 (examen prioritaire) du projet de loi de finances pour 2026 (première lecture).",
+              "domain": "economy_tax",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+              "archive_url": "https://web.archive.org/web/20261116161546/https://www.assemblee-nationale.fr/dyn/17/scrutins/3300",
+              "group_or_party": "RN"
+            }
+          ],
+          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
+          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
         },
         {
           "candidate_id": "lepen",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Réduire la dépense publique sans hausse d’impôts sur les ménages (plan de 140 milliards d’euros d’économies) tout en abrogeant le report de la retraite à 64 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : d’accord (+1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -205,7 +221,7 @@
           "candidate_id": "lepen",
           "domain": "energy_climate",
           "status": "aligned",
-          "stated_stance_summary": "Alléger les normes environnementales sur l’agriculture et l’industrie, démanteler les subventions aux renouvelables intermittents et privilégier le nucléaire.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt d’accord (+0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 5,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -334,7 +350,7 @@
           "candidate_id": "lepen",
           "domain": "immigration",
           "status": "nuanced",
-          "stated_stance_summary": "Durcir nettement l’entrée, le séjour, le droit du sol et le regroupement familial, supprimer l’AME au profit d’une aide d’urgence et refuser les régularisations.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : d’accord (+1,0) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 6,
           "aligned_vote_count": 5,
           "contradicted_vote_count": 1,
@@ -495,56 +511,14 @@
         {
           "candidate_id": "lepen",
           "domain": "security_justice",
-          "status": "nuanced",
-          "stated_stance_summary": "Rétablir les peines planchers, construire des places de prison, généraliser la vidéoprotection et renforcer les prérogatives des forces de l’ordre.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt d’accord (+0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : position non sourcée.",
           "matched_vote_count": 5,
-          "aligned_vote_count": 4,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 2,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.8,
+          "alignment_ratio": 1.0,
           "supporting_votes": [
-            {
-              "vote_id": "an-17-7987",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2026-07-07",
-              "bill_title": "l'ensemble de la proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre, dans l'exercice de leurs fonctions (première lecture).",
-              "domain": "security_justice",
-              "position": "for",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
-              "archive_url": "https://web.archive.org/web/20261129194142/https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
-              "group_or_party": "RN",
-              "candidate_id": "lepen",
-              "member_name": "Marine Le Pen",
-              "summary": "Voter Pour adopte en première lecture la proposition de loi instaurant une présomption de légitime défense pour les forces de l'ordre dans l'exercice de leurs fonctions.",
-              "topic_tags": [
-                "police",
-                "legitime-defense",
-                "forces-de-l-ordre"
-              ]
-            },
-            {
-              "vote_id": "an-17-5296",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2026-02-03",
-              "bill_title": "l'ensemble du projet de loi relatif à l'organisation des jeux Olympiques et Paralympiques de 2030 (texte de la commission mixte paritaire).",
-              "domain": "security_justice",
-              "position": "for",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5296",
-              "archive_url": "https://web.archive.org/web/20260209224537/https://www.assemblee-nationale.fr/dyn/17/scrutins/5296",
-              "group_or_party": "RN",
-              "candidate_id": "lepen",
-              "member_name": "Marine Le Pen",
-              "summary": "Voter Pour adopte définitivement le projet de loi relatif aux JO d'hiver 2030 prolongeant le dispositif de vidéosurveillance algorithmique.",
-              "topic_tags": [
-                "videosurveillance-algorithmique",
-                "jo-2030",
-                "securite"
-              ]
-            },
             {
               "vote_id": "an-17-1624",
               "chamber": "assemblee_nationale",
@@ -589,7 +563,51 @@
               ]
             }
           ],
-          "discrepancy_votes": [
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-17-7987",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "17",
+              "vote_date": "2026-07-07",
+              "bill_title": "l'ensemble de la proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre, dans l'exercice de leurs fonctions (première lecture).",
+              "domain": "security_justice",
+              "position": "for",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
+              "archive_url": "https://web.archive.org/web/20261129194142/https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
+              "group_or_party": "RN",
+              "candidate_id": "lepen",
+              "member_name": "Marine Le Pen",
+              "summary": "Voter Pour adopte en première lecture la proposition de loi instaurant une présomption de légitime défense pour les forces de l'ordre dans l'exercice de leurs fonctions.",
+              "topic_tags": [
+                "police",
+                "legitime-defense",
+                "forces-de-l-ordre"
+              ]
+            },
+            {
+              "vote_id": "an-17-5296",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "17",
+              "vote_date": "2026-02-03",
+              "bill_title": "l'ensemble du projet de loi relatif à l'organisation des jeux Olympiques et Paralympiques de 2030 (texte de la commission mixte paritaire).",
+              "domain": "security_justice",
+              "position": "for",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5296",
+              "archive_url": "https://web.archive.org/web/20260209224537/https://www.assemblee-nationale.fr/dyn/17/scrutins/5296",
+              "group_or_party": "RN",
+              "candidate_id": "lepen",
+              "member_name": "Marine Le Pen",
+              "summary": "Voter Pour adopte définitivement le projet de loi relatif aux JO d'hiver 2030 prolongeant le dispositif de vidéosurveillance algorithmique.",
+              "topic_tags": [
+                "videosurveillance-algorithmique",
+                "jo-2030",
+                "securite"
+              ]
+            },
             {
               "vote_id": "ep-ep8-66468",
               "chamber": "european_parliament",
@@ -613,31 +631,15 @@
               ]
             }
           ],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "ep-ep8-66468",
-              "chamber": "european_parliament",
-              "legislature_or_term": "EP8",
-              "vote_date": "2016-04-14",
-              "bill_title": "Directive relative à l’utilisation des données des dossiers passagers (PNR européen) contre le terrorisme et la criminalité grave (A8-0248/2015)",
-              "domain": "security_justice",
-              "position": "against",
-              "bill_polarity": 1.0,
-              "source_url": "https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/PV-8-2016-04-14-RCV/PV-8-2016-04-14-RCV-FNL_fr.xhtml",
-              "archive_url": null,
-              "group_or_party": "ENF"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 4 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 4 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "lepen",
           "domain": "education",
           "status": "aligned",
-          "stated_stance_summary": "Rétablir l’autorité scolaire par l’uniforme obligatoire, des sanctions-plancher et un pilotage national fort de l’Éducation nationale.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : position non sourcée ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -698,13 +700,16 @@
           "candidate_id": "lepen",
           "domain": "health",
           "status": "nuanced",
-          "stated_stance_summary": "Réinvestir dans l’hôpital public tout en refusant la régulation coercitive de l’installation des médecins libéraux.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : position non sourcée.",
           "matched_vote_count": 2,
-          "aligned_vote_count": 1,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 0,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.5,
-          "supporting_votes": [
+          "alignment_ratio": null,
+          "supporting_votes": [],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-15-2760",
               "chamber": "assemblee_nationale",
@@ -725,9 +730,7 @@
                 "ehpad",
                 "financement-sante"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "an-17-4758",
               "chamber": "assemblee_nationale",
@@ -751,31 +754,15 @@
               ]
             }
           ],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "an-17-4758",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2025-12-16",
-              "bill_title": "l'ensemble du projet de loi de financement de la sécurité sociale pour 2026 (lecture définitive).",
-              "domain": "health",
-              "position": "against",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4758",
-              "archive_url": "https://web.archive.org/web/20261117005022/https://www.assemblee-nationale.fr/dyn/17/scrutins/4758",
-              "group_or_party": "RN"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
         },
         {
           "candidate_id": "lepen",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Instaurer le patriotisme économique et la primauté constitutionnelle nationale, et rejeter tout approfondissement supranational de l’Union européenne.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : plutôt d’accord (+0,5) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : pas d’accord (-1,0).",
           "matched_vote_count": 8,
           "aligned_vote_count": 7,
           "contradicted_vote_count": 0,
@@ -975,7 +962,7 @@
           "candidate_id": "attal",
           "domain": "economy_tax",
           "status": "aligned",
-          "stated_stance_summary": "S’engager sur zéro hausse d’impôts sur le patrimoine et l’héritage et alléger la fiscalité sur le travail et les très petites entreprises.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : plutôt pas d’accord (-0,5) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 4,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -1081,7 +1068,7 @@
           "candidate_id": "attal",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Inscrire une règle d’or budgétaire fondée sur les économies de dépense sans hausse d’impôts et refuser le retour à la retraite à 60 ou 62 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : d’accord (+1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 4,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -1186,7 +1173,7 @@
           "candidate_id": "attal",
           "domain": "energy_climate",
           "status": "nuanced",
-          "stated_stance_summary": "Simplifier les procédures agricoles et relancer le nucléaire aux côtés des renouvelables tout en maintenant l’objectif de réduction de moitié des émissions.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt d’accord (+0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 1,
@@ -1285,7 +1272,7 @@
           "candidate_id": "attal",
           "domain": "immigration",
           "status": "nuanced",
-          "stated_stance_summary": "Durcir le regroupement familial et instaurer des quotas migratoires biennaux tout en refusant les régularisations massives unilatérales.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : plutôt d’accord (+0,5) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 1,
@@ -1383,7 +1370,7 @@
           "candidate_id": "attal",
           "domain": "security_justice",
           "status": "aligned",
-          "stated_stance_summary": "Renforcer la sévérité pénale pour les récidivistes, pérenniser la vidéoprotection algorithmique et étendre les moyens des forces de l’ordre.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt d’accord (+0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -1466,9 +1453,9 @@
           "candidate_id": "attal",
           "domain": "education",
           "status": "aligned",
-          "stated_stance_summary": "Accroître l’autonomie d’organisation des chefs d’établissement et renforcer la discipline scolaire dès l’école primaire.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : plutôt d’accord (+0,5) ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 3,
+          "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
@@ -1514,7 +1501,11 @@
                 "discipline",
                 "telephone-portable"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-15-351",
               "chamber": "assemblee_nationale",
@@ -1538,24 +1529,43 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "attal",
           "domain": "health",
-          "status": "nuanced",
-          "stated_stance_summary": "Position équilibrée : soutenir une loi de programmation pluriannuelle en santé et la réponse médicale en 48 heures sans régulation coercitive de l’installation.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 0,
+          "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": null,
-          "supporting_votes": [],
+          "alignment_ratio": 1.0,
+          "supporting_votes": [
+            {
+              "vote_id": "an-17-2106",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "17",
+              "vote_date": "2025-05-27",
+              "bill_title": "l’ensemble de la proposition de loi visant à garantir l'égal accès de tous à l’accompagnement et aux soins palliatifs (première lecture).",
+              "domain": "health",
+              "position": "for",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2106",
+              "archive_url": "https://web.archive.org/web/20261204212452/https://www.assemblee-nationale.fr/dyn/17/scrutins/2106",
+              "group_or_party": "EPR",
+              "candidate_id": "attal",
+              "member_name": "Gabriel Attal",
+              "summary": "Voter Pour adopte en première lecture la proposition de loi créant un droit opposable aux soins palliatifs et renforçant l'offre hospitalière d'accompagnement.",
+              "topic_tags": [
+                "soins-palliatifs",
+                "hopital",
+                "sante"
+              ]
+            }
+          ],
           "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [
@@ -1580,43 +1590,22 @@
                 "assurance-maladie",
                 "sante"
               ]
-            },
-            {
-              "vote_id": "an-17-2106",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2025-05-27",
-              "bill_title": "l’ensemble de la proposition de loi visant à garantir l'égal accès de tous à l’accompagnement et aux soins palliatifs (première lecture).",
-              "domain": "health",
-              "position": "for",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2106",
-              "archive_url": "https://web.archive.org/web/20261204212452/https://www.assemblee-nationale.fr/dyn/17/scrutins/2106",
-              "group_or_party": "EPR",
-              "candidate_id": "attal",
-              "member_name": "Gabriel Attal",
-              "summary": "Voter Pour adopte en première lecture la proposition de loi créant un droit opposable aux soins palliatifs et renforçant l'offre hospitalière d'accompagnement.",
-              "topic_tags": [
-                "soins-palliatifs",
-                "hopital",
-                "sante"
-              ]
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "attal",
           "domain": "europe_foreign",
-          "status": "nuanced",
-          "stated_stance_summary": "Approfondir l’intégration politique, économique et de défense de l’Union européenne et préserver le marché unique sans barrières douanières nationales unilatérales.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : plutôt d’accord (+0,5) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : d’accord (+1,0).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 2,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 3,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.6667,
+          "alignment_ratio": 1.0,
           "supporting_votes": [
             {
               "vote_id": "an-17-1203",
@@ -1659,9 +1648,7 @@
                 "defense-europeenne",
                 "union-europeenne"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "an-17-456",
               "chamber": "assemblee_nationale",
@@ -1670,7 +1657,7 @@
               "bill_title": "la déclaration du Gouvernement portant sur les négociations en cours relatives à l'accord d'association entre l'Union européenne et le Mercosur (application de l'article 50-1 de la Constitution).",
               "domain": "europe_foreign",
               "position": "for",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/456",
               "archive_url": "https://web.archive.org/web/20261201011516/https://www.assemblee-nationale.fr/dyn/17/scrutins/456",
               "group_or_party": "EPR",
@@ -1684,25 +1671,12 @@
               ]
             }
           ],
+          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "an-17-456",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "17",
-              "vote_date": "2024-11-26",
-              "bill_title": "la déclaration du Gouvernement portant sur les négociations en cours relatives à l'accord d'association entre l'Union européenne et le Mercosur (application de l'article 50-1 de la Constitution).",
-              "domain": "europe_foreign",
-              "position": "for",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/456",
-              "archive_url": "https://web.archive.org/web/20261201011516/https://www.assemblee-nationale.fr/dyn/17/scrutins/456",
-              "group_or_party": "EPR"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
         }
       ]
     },
@@ -1717,12 +1691,12 @@
           "candidate_id": "retailleau",
           "domain": "economy_tax",
           "status": "nuanced",
-          "stated_stance_summary": "Refuser tout nouvel impôt sur la fortune ou la taxe Zucman et abaisser les impôts de production et les cotisations sociales pour la compétitivité.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : pas d’accord (-1,0) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : d’accord (+1,0).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 2,
+          "aligned_vote_count": 1,
           "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.6667,
+          "alignment_ratio": 0.5,
           "supporting_votes": [
             {
               "vote_id": "senat-2025-2026-69",
@@ -1745,29 +1719,6 @@
                 "impots-production",
                 "cebge",
                 "plf-2026"
-              ]
-            },
-            {
-              "vote_id": "senat-2025-2026-63",
-              "chamber": "senat",
-              "legislature_or_term": "2025-2026",
-              "vote_date": "2025-11-28",
-              "bill_title": "sur les amendements identiques n° I-643 rectifié, présenté par M. Thierry Cozic et les membres du groupe Socialiste, Écologiste et Républicain, n° I-1352 rectifié, présenté par M. Grégory Blanc et les membres du groupe Écologiste - Solidarité et Territoires, et n° I-2539 rectifié ter, présenté par M. Bernard Delcros et plusieurs de ses collègues, à l'article 2 du projet de loi de finances pour 2026",
-              "domain": "economy_tax",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.senat.fr/scrutin-public/2025/scr2025-63.html",
-              "archive_url": "https://web.archive.org/web/20261107122609/https://www.senat.fr/scrutin-public/2025/scr2025-63.html",
-              "group_or_party": "Les Républicains",
-              "candidate_id": "retailleau",
-              "member_name": "Bruno Retailleau",
-              "summary": "Pérenniser la contribution différentielle sur les très hauts revenus (CDHR) tant que le déficit public excède 3 % du PIB, dans le cadre du PLF 2026.",
-              "topic_tags": [
-                "fiscalite",
-                "hauts-revenus",
-                "cdhr",
-                "plf-2026",
-                "patrimoine"
               ]
             }
           ],
@@ -1797,7 +1748,31 @@
             }
           ],
           "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "senat-2025-2026-63",
+              "chamber": "senat",
+              "legislature_or_term": "2025-2026",
+              "vote_date": "2025-11-28",
+              "bill_title": "sur les amendements identiques n° I-643 rectifié, présenté par M. Thierry Cozic et les membres du groupe Socialiste, Écologiste et Républicain, n° I-1352 rectifié, présenté par M. Grégory Blanc et les membres du groupe Écologiste - Solidarité et Territoires, et n° I-2539 rectifié ter, présenté par M. Bernard Delcros et plusieurs de ses collègues, à l'article 2 du projet de loi de finances pour 2026",
+              "domain": "economy_tax",
+              "position": "against",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.senat.fr/scrutin-public/2025/scr2025-63.html",
+              "archive_url": "https://web.archive.org/web/20261107122609/https://www.senat.fr/scrutin-public/2025/scr2025-63.html",
+              "group_or_party": "Les Républicains",
+              "candidate_id": "retailleau",
+              "member_name": "Bruno Retailleau",
+              "summary": "Pérenniser la contribution différentielle sur les très hauts revenus (CDHR) tant que le déficit public excède 3 % du PIB, dans le cadre du PLF 2026.",
+              "topic_tags": [
+                "fiscalite",
+                "hauts-revenus",
+                "cdhr",
+                "plf-2026",
+                "patrimoine"
+              ]
+            }
+          ],
           "discrepancy_citations": [
             {
               "vote_id": "senat-2026-2027-171",
@@ -1813,14 +1788,14 @@
               "group_or_party": "Les Républicains"
             }
           ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
         },
         {
           "candidate_id": "retailleau",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Réduire massivement la dépense publique sans hausse de prélèvements obligatoires et défendre intégralement le relèvement de l’âge de la retraite à 64 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : d’accord (+1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : pas d’accord (-1,0).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -1884,9 +1859,9 @@
           "candidate_id": "retailleau",
           "domain": "energy_climate",
           "status": "aligned",
-          "stated_stance_summary": "Assouplir les normes environnementales sur l’agriculture et miser sur le nucléaire et l’hydraulique pilotables plutôt que sur les renouvelables intermittents.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt d’accord (+0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : neutre (+0,0).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 3,
+          "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
@@ -1912,7 +1887,11 @@
                 "eau",
                 "souverainete-alimentaire"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "senat-2022-2023-281",
               "chamber": "senat",
@@ -1959,18 +1938,15 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "retailleau",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "Durcir nettement les flux migratoires, le regroupement familial et les expulsions, restreindre l’AME et s’opposer aux régularisations par le travail.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : plutôt d’accord (+0,5) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : pas d’accord (-1,0).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -2032,14 +2008,15 @@
         {
           "candidate_id": "retailleau",
           "domain": "security_justice",
-          "status": "nuanced",
-          "stated_stance_summary": "Rétablir des peines minimales, accroître la fermeté carcérale, soutenir la vidéoprotection algorithmique et rejeter l’encadrement accru des contrôles.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt d’accord (+0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 1,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 0,
+          "contradicted_vote_count": 2,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.5,
-          "supporting_votes": [
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
+          "discrepancy_votes": [
             {
               "vote_id": "senat-2022-2023-273",
               "chamber": "senat",
@@ -2048,7 +2025,7 @@
               "bill_title": "sur l'ensemble du texte élaboré par la commission mixte paritaire sur le projet de loi relatif aux jeux Olympiques et Paralympiques de 2024 et portant diverses autres dispositions",
               "domain": "security_justice",
               "position": "for",
-              "bill_polarity": 1.0,
+              "bill_polarity": -1.0,
               "source_url": "https://www.senat.fr/scrutin-public/2022/scr2022-273.html",
               "archive_url": "https://web.archive.org/web/20261107122343/https://www.senat.fr/scrutin-public/2022/scr2022-273.html",
               "group_or_party": "Les Républicains",
@@ -2061,9 +2038,7 @@
                 "jo-2024",
                 "libertes-publiques"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "senat-2026-2027-260",
               "chamber": "senat",
@@ -2092,6 +2067,19 @@
           "neutral_context_votes": [],
           "discrepancy_citations": [
             {
+              "vote_id": "senat-2022-2023-273",
+              "chamber": "senat",
+              "legislature_or_term": "2022-2023",
+              "vote_date": "2023-04-12",
+              "bill_title": "sur l'ensemble du texte élaboré par la commission mixte paritaire sur le projet de loi relatif aux jeux Olympiques et Paralympiques de 2024 et portant diverses autres dispositions",
+              "domain": "security_justice",
+              "position": "for",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.senat.fr/scrutin-public/2022/scr2022-273.html",
+              "archive_url": "https://web.archive.org/web/20261107122343/https://www.senat.fr/scrutin-public/2022/scr2022-273.html",
+              "group_or_party": "Les Républicains"
+            },
+            {
               "vote_id": "senat-2026-2027-260",
               "chamber": "senat",
               "legislature_or_term": "2026-2027",
@@ -2105,14 +2093,14 @@
               "group_or_party": "Les Républicains"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
         },
         {
           "candidate_id": "retailleau",
           "domain": "education",
           "status": "aligned",
-          "stated_stance_summary": "Accorder une large autonomie aux établissements, élargir le libre choix scolaire et rétablir une discipline stricte avec tenue commune.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : d’accord (+1,0) ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 1,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
@@ -2152,14 +2140,15 @@
         {
           "candidate_id": "retailleau",
           "domain": "health",
-          "status": "aligned",
-          "stated_stance_summary": "Refuser la régulation contraignante de l’installation des médecins libéraux au profit du volontariat et de la réorganisation territoriale.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 1,
-          "aligned_vote_count": 1,
-          "contradicted_vote_count": 0,
+          "aligned_vote_count": 0,
+          "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
+          "discrepancy_votes": [
             {
               "vote_id": "senat-2025-2026-305",
               "chamber": "senat",
@@ -2168,7 +2157,7 @@
               "bill_title": "sur les amendements identiques n° 3, présenté par Mme Silvana Silvani et les membres du groupe Communiste Républicain Citoyen et Écologiste - Kanaky, n° 19, présenté par Mme Anne Souyris et plusieurs de ses collègues, et n° 34, présenté par Mme Annie Le Houerou et les membres du groupe Socialiste, Écologiste et Républicain, à l'article 1er de la proposition de loi visant à lutter contre les déserts médicaux, d'initiative transpartisane",
               "domain": "health",
               "position": "against",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
               "archive_url": "https://web.archive.org/web/20261107122559/https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
               "group_or_party": "Les Républicains",
@@ -2184,18 +2173,31 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "discrepancy_citations": [
+            {
+              "vote_id": "senat-2025-2026-305",
+              "chamber": "senat",
+              "legislature_or_term": "2025-2026",
+              "vote_date": "2026-06-11",
+              "bill_title": "sur les amendements identiques n° 3, présenté par Mme Silvana Silvani et les membres du groupe Communiste Républicain Citoyen et Écologiste - Kanaky, n° 19, présenté par Mme Anne Souyris et plusieurs de ses collègues, et n° 34, présenté par Mme Annie Le Houerou et les membres du groupe Socialiste, Écologiste et Républicain, à l'article 1er de la proposition de loi visant à lutter contre les déserts médicaux, d'initiative transpartisane",
+              "domain": "health",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
+              "archive_url": "https://web.archive.org/web/20261107122559/https://www.senat.fr/scrutin-public/2025/scr2025-305.html",
+              "group_or_party": "Les Républicains"
+            }
+          ],
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
         },
         {
           "candidate_id": "retailleau",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Renforcer la protection douanière aux frontières extérieures de l’UE et affirmer la primauté constitutionnelle du droit national sur les normes supranationales.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : plutôt d’accord (+0,5) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : neutre (+0,0).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -2267,14 +2269,17 @@
         {
           "candidate_id": "glucksmann",
           "domain": "economy_tax",
-          "status": "aligned",
-          "stated_stance_summary": "Instaurer une taxation accrue des plus hauts patrimoines et méga-héritages et relever le Smic plutôt que multiplier les baisses de cotisations patronales.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : plutôt d’accord (+0,5) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : position non sourcée.",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": null,
+          "supporting_votes": [],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "ep-htv-147342",
               "chamber": "european_parliament",
@@ -2320,24 +2325,22 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
         },
         {
           "candidate_id": "glucksmann",
           "domain": "budget_debt",
-          "status": "aligned",
-          "stated_stance_summary": "Refuser l’austérité récessive et engager un plan d’investissement écologique public financé par la fiscalité sur les plus hauts patrimoines.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : plutôt d’accord (+0,5) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : neutre (+0,0).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
-          "contradicted_vote_count": 0,
+          "aligned_vote_count": 0,
+          "contradicted_vote_count": 2,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
+          "discrepancy_votes": [
             {
               "vote_id": "ep-htv-177332",
               "chamber": "european_parliament",
@@ -2346,7 +2349,7 @@
               "bill_title": "Rapport sur la mise en œuvre de la facilité pour la reprise et la résilience — NextGenerationEU (A10-0098/2025)",
               "domain": "budget_debt",
               "position": "for",
-              "bill_polarity": 1.0,
+              "bill_polarity": -1.0,
               "source_url": "https://howtheyvote.eu/votes/177332",
               "archive_url": "https://web.archive.org/web/20260315074654/https://howtheyvote.eu/votes/177332",
               "group_or_party": "S&D",
@@ -2368,7 +2371,7 @@
               "bill_title": "Réforme de la gouvernance économique de l’UE : accélération et clarification de la procédure concernant les déficits excessifs (A9-0444/2023)",
               "domain": "budget_debt",
               "position": "against",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://howtheyvote.eu/votes/168426",
               "archive_url": "https://web.archive.org/web/20240611152552/https://howtheyvote.eu/votes/168426",
               "group_or_party": "S&D",
@@ -2383,18 +2386,44 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "discrepancy_citations": [
+            {
+              "vote_id": "ep-htv-177332",
+              "chamber": "european_parliament",
+              "legislature_or_term": "EP10",
+              "vote_date": "2025-06-18",
+              "bill_title": "Rapport sur la mise en œuvre de la facilité pour la reprise et la résilience — NextGenerationEU (A10-0098/2025)",
+              "domain": "budget_debt",
+              "position": "for",
+              "bill_polarity": -1.0,
+              "source_url": "https://howtheyvote.eu/votes/177332",
+              "archive_url": "https://web.archive.org/web/20260315074654/https://howtheyvote.eu/votes/177332",
+              "group_or_party": "S&D"
+            },
+            {
+              "vote_id": "ep-htv-168426",
+              "chamber": "european_parliament",
+              "legislature_or_term": "EP9",
+              "vote_date": "2024-04-23",
+              "bill_title": "Réforme de la gouvernance économique de l’UE : accélération et clarification de la procédure concernant les déficits excessifs (A9-0444/2023)",
+              "domain": "budget_debt",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://howtheyvote.eu/votes/168426",
+              "archive_url": "https://web.archive.org/web/20240611152552/https://howtheyvote.eu/votes/168426",
+              "group_or_party": "S&D"
+            }
+          ],
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
         },
         {
           "candidate_id": "glucksmann",
           "domain": "energy_climate",
           "status": "aligned",
-          "stated_stance_summary": "Refuser tout recul des normes climatiques et phytosanitaires et accélérer la sortie des énergies fossiles ainsi que l’essor des renouvelables.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt pas d’accord (-0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 4,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -2502,7 +2531,7 @@
           "candidate_id": "glucksmann",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "Rejeter les durcissements répressifs unilatéraux, faciliter la régularisation par le travail dans les métiers en tension et défendre l’AME.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : pas d’accord (-1,0) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -2586,7 +2615,7 @@
           "candidate_id": "glucksmann",
           "domain": "security_justice",
           "status": "aligned",
-          "stated_stance_summary": "Rejeter les automatismes pénaux, développer la police de proximité et encadrer démocratiquement les outils de surveillance algorithmique.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt pas d’accord (-0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 1,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
@@ -2627,14 +2656,17 @@
         {
           "candidate_id": "glucksmann",
           "domain": "education",
-          "status": "aligned",
-          "stated_stance_summary": "Défendre le service public scolaire et la mixité sociale contre la mise en concurrence marchande des établissements.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : plutôt pas d’accord (-0,5) ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : position non sourcée.",
           "matched_vote_count": 1,
-          "aligned_vote_count": 1,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": null,
+          "supporting_votes": [],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "ep-htv-163025",
               "chamber": "european_parliament",
@@ -2658,24 +2690,24 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Position déclarée neutre : 1 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 1 scrutin(s) analysé(s).",
+          "summary_en": "Neutral stated stance: 1 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 1 matched ballot(s)."
         },
         {
           "candidate_id": "glucksmann",
           "domain": "health",
-          "status": "aligned",
-          "stated_stance_summary": "Réinvestir massivement dans l’hôpital public, les centres de santé et la souveraineté sanitaire européenne.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 1,
-          "aligned_vote_count": 1,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": null,
+          "supporting_votes": [],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "ep-htv-183050",
               "chamber": "european_parliament",
@@ -2698,23 +2730,20 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Position déclarée neutre : 1 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 1 scrutin(s) analysé(s).",
+          "summary_en": "Neutral stated stance: 1 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 1 matched ballot(s)."
         },
         {
           "candidate_id": "glucksmann",
           "domain": "europe_foreign",
           "status": "nuanced",
-          "stated_stance_summary": "Approfondir l’intégration politique, industrielle et de défense de l’Union européenne tout en préservant un marché unique doté d’instruments communs.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : plutôt d’accord (+0,5) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : d’accord (+1,0).",
           "matched_vote_count": 5,
-          "aligned_vote_count": 3,
-          "contradicted_vote_count": 2,
+          "aligned_vote_count": 4,
+          "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.6,
+          "alignment_ratio": 0.8,
           "supporting_votes": [
             {
               "vote_id": "ep-htv-181587",
@@ -2781,9 +2810,7 @@
                 "parlement-europeen",
                 "integration-ue"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "ep-htv-183884",
               "chamber": "european_parliament",
@@ -2792,7 +2819,7 @@
               "bill_title": "Demande d’avis à la Cour de justice de l’UE sur la compatibilité avec les traités de l’accord UE-Mercosur (B10-0060/2026)",
               "domain": "europe_foreign",
               "position": "for",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://howtheyvote.eu/votes/183884",
               "archive_url": "https://web.archive.org/web/20261205213810/https://howtheyvote.eu/votes/183884",
               "group_or_party": "S&D",
@@ -2805,7 +2832,9 @@
                 "commerce",
                 "protectionnisme"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [
             {
               "vote_id": "ep-htv-170611",
               "chamber": "european_parliament",
@@ -2832,19 +2861,6 @@
           "neutral_context_votes": [],
           "discrepancy_citations": [
             {
-              "vote_id": "ep-htv-183884",
-              "chamber": "european_parliament",
-              "legislature_or_term": "EP10",
-              "vote_date": "2026-01-21",
-              "bill_title": "Demande d’avis à la Cour de justice de l’UE sur la compatibilité avec les traités de l’accord UE-Mercosur (B10-0060/2026)",
-              "domain": "europe_foreign",
-              "position": "for",
-              "bill_polarity": -1.0,
-              "source_url": "https://howtheyvote.eu/votes/183884",
-              "archive_url": "https://web.archive.org/web/20261205213810/https://howtheyvote.eu/votes/183884",
-              "group_or_party": "S&D"
-            },
-            {
               "vote_id": "ep-htv-170611",
               "chamber": "european_parliament",
               "legislature_or_term": "EP10",
@@ -2858,8 +2874,8 @@
               "group_or_party": "S&D"
             }
           ],
-          "summary_fr": "Bilan nuancé : 3 vote(s) aligné(s), 2 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 3 aligned vote(s), 2 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 4 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
+          "summary_en": "Nuanced record: 4 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
         }
       ]
     },
@@ -2874,35 +2890,13 @@
           "candidate_id": "roussel",
           "domain": "economy_tax",
           "status": "aligned",
-          "stated_stance_summary": "Rétablir un ISF renforcé et la taxe Zucman, augmenter fortement le Smic et remettre en cause les exonérations de cotisations patronales.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : plutôt d’accord (+0,5) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 3,
+          "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
           "supporting_votes": [
-            {
-              "vote_id": "an-16-2717",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "16",
-              "vote_date": "2023-10-10",
-              "bill_title": "l'ensemble du projet de loi pour le plein emploi (première lecture).",
-              "domain": "economy_tax",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2717",
-              "archive_url": "https://web.archive.org/web/20260910090653/https://www.assemblee-nationale.fr/dyn/16/scrutins/2717",
-              "group_or_party": "GDR-NUPES",
-              "candidate_id": "roussel",
-              "member_name": "Fabien Roussel",
-              "summary": "Voter Pour adopte le projet de loi pour le plein emploi créant France Travail et conditionnant le RSA à 15 heures d'activité hebdomadaire.",
-              "topic_tags": [
-                "emploi",
-                "travail",
-                "rsa",
-                "france-travail"
-              ]
-            },
             {
               "vote_id": "an-15-164",
               "chamber": "assemblee_nationale",
@@ -2950,16 +2944,39 @@
           ],
           "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-16-2717",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "16",
+              "vote_date": "2023-10-10",
+              "bill_title": "l'ensemble du projet de loi pour le plein emploi (première lecture).",
+              "domain": "economy_tax",
+              "position": "against",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2717",
+              "archive_url": "https://web.archive.org/web/20260910090653/https://www.assemblee-nationale.fr/dyn/16/scrutins/2717",
+              "group_or_party": "GDR-NUPES",
+              "candidate_id": "roussel",
+              "member_name": "Fabien Roussel",
+              "summary": "Voter Pour adopte le projet de loi pour le plein emploi créant France Travail et conditionnant le RSA à 15 heures d'activité hebdomadaire.",
+              "topic_tags": [
+                "emploi",
+                "travail",
+                "rsa",
+                "france-travail"
+              ]
+            }
+          ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "roussel",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Refuser l’austérité budgétaire, taxer le capital pour financer les services publics et abroger la réforme des retraites à 64 ans pour revenir à 60 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : pas d’accord (-1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : d’accord (+1,0).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -3042,14 +3059,15 @@
         {
           "candidate_id": "roussel",
           "domain": "energy_climate",
-          "status": "aligned",
-          "stated_stance_summary": "Défendre un mix bas-carbone appuyé sur le nucléaire public et les normes sanitaires tout en rejetant les restrictions punitives sur les ménages.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt pas d’accord (-0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
-          "contradicted_vote_count": 0,
+          "aligned_vote_count": 0,
+          "contradicted_vote_count": 2,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
+          "discrepancy_votes": [
             {
               "vote_id": "an-16-1533",
               "chamber": "assemblee_nationale",
@@ -3058,7 +3076,7 @@
               "bill_title": "l'ensemble du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
               "domain": "energy_climate",
               "position": "for",
-              "bill_polarity": 1.0,
+              "bill_polarity": -1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
               "archive_url": "https://web.archive.org/web/20261020082615/https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
               "group_or_party": "GDR-NUPES",
@@ -3079,7 +3097,7 @@
               "bill_title": "la motion de rejet préalable, déposée par Mme Mathilde Panot, du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
               "domain": "energy_climate",
               "position": "against",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1532",
               "archive_url": "https://web.archive.org/web/20260920175128/https://www.assemblee-nationale.fr/dyn/16/scrutins/1532",
               "group_or_party": "GDR-NUPES",
@@ -3093,18 +3111,44 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "discrepancy_citations": [
+            {
+              "vote_id": "an-16-1533",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "16",
+              "vote_date": "2023-05-16",
+              "bill_title": "l'ensemble du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
+              "domain": "energy_climate",
+              "position": "for",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
+              "archive_url": "https://web.archive.org/web/20261020082615/https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
+              "group_or_party": "GDR-NUPES"
+            },
+            {
+              "vote_id": "an-16-1532",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "16",
+              "vote_date": "2023-05-16",
+              "bill_title": "la motion de rejet préalable, déposée par Mme Mathilde Panot, du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
+              "domain": "energy_climate",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1532",
+              "archive_url": "https://web.archive.org/web/20260920175128/https://www.assemblee-nationale.fr/dyn/16/scrutins/1532",
+              "group_or_party": "GDR-NUPES"
+            }
+          ],
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
         },
         {
           "candidate_id": "roussel",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "S’opposer aux lois migratoires restrictives, régulariser les travailleurs sans papiers et maintenir l’accès universel à l’AME.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : plutôt pas d’accord (-0,5) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -3165,11 +3209,11 @@
           "candidate_id": "roussel",
           "domain": "security_justice",
           "status": "aligned",
-          "stated_stance_summary": "Rejeter les peines planchers automatiques, défendre la police de proximité et garantir l’encadrement strict des dispositifs de surveillance et de maintien de l’ordre.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt pas d’accord (-0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : position non sourcée.",
           "matched_vote_count": 3,
-          "aligned_vote_count": 2,
+          "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
-          "abstain_or_absent_count": 1,
+          "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
           "supporting_votes": [
             {
@@ -3192,7 +3236,11 @@
                 "prison",
                 "lopj"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-15-3254",
               "chamber": "assemblee_nationale",
@@ -3214,10 +3262,7 @@
                 "surveillance",
                 "drones"
               ]
-            }
-          ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [
+            },
             {
               "vote_id": "an-16-1305",
               "chamber": "assemblee_nationale",
@@ -3240,22 +3285,24 @@
               ]
             }
           ],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (1 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (1 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "roussel",
           "domain": "education",
-          "status": "aligned",
-          "stated_stance_summary": "Défendre un service public unifié de l’Éducation nationale et s’opposer à la mise en concurrence des établissements et à la sélection.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : position non sourcée ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : position non sourcée.",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
-          "supporting_votes": [
+          "alignment_ratio": null,
+          "supporting_votes": [],
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-15-1709",
               "chamber": "assemblee_nationale",
@@ -3300,45 +3347,21 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
+          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
         },
         {
           "candidate_id": "roussel",
           "domain": "health",
           "status": "aligned",
-          "stated_stance_summary": "Engager un plan d’urgence pour l’hôpital public, renforcer la prise en charge solidaire des soins et réguler l’installation des médecins.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
+          "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
           "supporting_votes": [
-            {
-              "vote_id": "an-16-4000",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "16",
-              "vote_date": "2024-05-30",
-              "bill_title": "l'ensemble de la proposition de loi visant la prise en charge intégrale des soins liés au traitement du cancer du sein par l'assurance maladie (première lecture).",
-              "domain": "health",
-              "position": "for",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/4000",
-              "archive_url": "https://web.archive.org/web/20260219102447/https://www.assemblee-nationale.fr/dyn/16/scrutins/4000",
-              "group_or_party": "GDR-NUPES",
-              "candidate_id": "roussel",
-              "member_name": "Fabien Roussel",
-              "summary": "Voter Pour adopte la proposition de loi instituant la prise en charge intégrale par l'assurance maladie des soins et dispositifs liés au cancer du sein.",
-              "topic_tags": [
-                "assurance-maladie",
-                "sante",
-                "soins"
-              ]
-            },
             {
               "vote_id": "an-15-2760",
               "chamber": "assemblee_nationale",
@@ -3363,16 +3386,38 @@
           ],
           "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-16-4000",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "16",
+              "vote_date": "2024-05-30",
+              "bill_title": "l'ensemble de la proposition de loi visant la prise en charge intégrale des soins liés au traitement du cancer du sein par l'assurance maladie (première lecture).",
+              "domain": "health",
+              "position": "for",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/4000",
+              "archive_url": "https://web.archive.org/web/20260219102447/https://www.assemblee-nationale.fr/dyn/16/scrutins/4000",
+              "group_or_party": "GDR-NUPES",
+              "candidate_id": "roussel",
+              "member_name": "Fabien Roussel",
+              "summary": "Voter Pour adopte la proposition de loi instituant la prise en charge intégrale par l'assurance maladie des soins et dispositifs liés au cancer du sein.",
+              "topic_tags": [
+                "assurance-maladie",
+                "sante",
+                "soins"
+              ]
+            }
+          ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "roussel",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Défendre la souveraineté industrielle et énergétique contre la libéralisation du marché unique et promouvoir une Europe de coopérations non alignée.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : plutôt d’accord (+0,5) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : pas d’accord (-1,0).",
           "matched_vote_count": 4,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -3487,11 +3532,11 @@
           "candidate_id": "melenchon",
           "domain": "economy_tax",
           "status": "aligned",
-          "stated_stance_summary": "Rétablir un ISF climatique et un impôt plancher de 2 % sur les très hauts patrimoines, porter le Smic à 1 700 euros net et refuser les baisses de cotisations.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : d’accord (+1,0) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 5,
-          "aligned_vote_count": 4,
+          "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
-          "abstain_or_absent_count": 1,
+          "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
           "supporting_votes": [
             {
@@ -3513,27 +3558,6 @@
                 "isf",
                 "wealth-tax",
                 "motion-de-rejet"
-              ]
-            },
-            {
-              "vote_id": "an-15-314",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "15",
-              "vote_date": "2017-11-28",
-              "bill_title": "l'ensemble du projet de loi ratifiant diverses ordonnances prises sur le fondement de la loi n° 2017-1340 du 15 septembre 2017 d'habilitation à prendre les mesures pour le renforcement du dialogue social (première lecture).",
-              "domain": "economy_tax",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/314",
-              "archive_url": "https://web.archive.org/web/20241107192024/https://www.assemblee-nationale.fr/dyn/15/scrutins/314",
-              "group_or_party": "FI",
-              "candidate_id": "melenchon",
-              "member_name": "Jean-Luc Mélenchon",
-              "summary": "Voter Pour ratifie les ordonnances réformant le code du travail (barème prud'homal, accords d'entreprise, flexibilité du marché du travail).",
-              "topic_tags": [
-                "code-du-travail",
-                "ordonnances",
-                "competitivite"
               ]
             },
             {
@@ -3583,7 +3607,29 @@
             }
           ],
           "discrepancy_votes": [],
-          "abstain_or_absent_votes": [
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-15-314",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "15",
+              "vote_date": "2017-11-28",
+              "bill_title": "l'ensemble du projet de loi ratifiant diverses ordonnances prises sur le fondement de la loi n° 2017-1340 du 15 septembre 2017 d'habilitation à prendre les mesures pour le renforcement du dialogue social (première lecture).",
+              "domain": "economy_tax",
+              "position": "against",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/314",
+              "archive_url": "https://web.archive.org/web/20241107192024/https://www.assemblee-nationale.fr/dyn/15/scrutins/314",
+              "group_or_party": "FI",
+              "candidate_id": "melenchon",
+              "member_name": "Jean-Luc Mélenchon",
+              "summary": "Voter Pour ratifie les ordonnances réformant le code du travail (barème prud'homal, accords d'entreprise, flexibilité du marché du travail).",
+              "topic_tags": [
+                "code-du-travail",
+                "ordonnances",
+                "competitivite"
+              ]
+            },
             {
               "vote_id": "ep-ep8-69211",
               "chamber": "european_parliament",
@@ -3607,16 +3653,15 @@
               ]
             }
           ],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 4 vote(s) aligné(s) sur 5 scrutin(s) analysé(s) (1 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 4 aligned vote(s) out of 5 matched ballot(s) (1 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "melenchon",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Rejeter les coupes budgétaires austéritaires, taxer le capital et abroger immédiatement la réforme des retraites à 64 ans pour rétablir la retraite à 60 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : pas d’accord (-1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : d’accord (+1,0).",
           "matched_vote_count": 4,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -3722,7 +3767,7 @@
           "candidate_id": "melenchon",
           "domain": "energy_climate",
           "status": "aligned",
-          "stated_stance_summary": "Refuser tout recul des normes environnementales et conduire une planification écologique visant la sobriété et 100 % d’énergies renouvelables.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt pas d’accord (-0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : d’accord (+1,0).",
           "matched_vote_count": 4,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -3829,7 +3874,7 @@
           "candidate_id": "melenchon",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "Rejeter tout durcissement migratoire, défendre le droit du sol intégral, la régularisation des travailleurs et le maintien intégral de l’AME.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : pas d’accord (-1,0) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : d’accord (+1,0).",
           "matched_vote_count": 5,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -3958,7 +4003,7 @@
           "candidate_id": "melenchon",
           "domain": "security_justice",
           "status": "aligned",
-          "stated_stance_summary": "S’opposer aux peines planchers et au tout-carcéral, interdire la surveillance algorithmique généralisée et instaurer un contrôle indépendant de la police.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt pas d’accord (-0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : d’accord (+1,0).",
           "matched_vote_count": 5,
           "aligned_vote_count": 5,
           "contradicted_vote_count": 0,
@@ -4086,9 +4131,9 @@
           "candidate_id": "melenchon",
           "domain": "education",
           "status": "aligned",
-          "stated_stance_summary": "Défendre le service public unifié et gratuit de l’école et de l’université et s’opposer à la sélection ainsi qu’aux mesures disciplinaires autoritaires.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : pas d’accord (-1,0) ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 4,
-          "aligned_vote_count": 3,
+          "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
           "abstain_or_absent_count": 1,
           "alignment_ratio": 1.0,
@@ -4112,28 +4157,6 @@
                 "ecole-de-la-confiance",
                 "ecole-privee",
                 "education"
-              ]
-            },
-            {
-              "vote_id": "an-15-351",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "15",
-              "vote_date": "2017-12-19",
-              "bill_title": "l'ensemble du projet de loi relatif à l'orientation et à la réussite des étudiants (première lecture).",
-              "domain": "education",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/351",
-              "archive_url": null,
-              "group_or_party": "FI",
-              "candidate_id": "melenchon",
-              "member_name": "Jean-Luc Mélenchon",
-              "summary": "Voter Pour adopte la loi ORE instaurant Parcoursup et permettant aux universités de sélectionner les candidats selon des attendus définis localement.",
-              "topic_tags": [
-                "parcoursup",
-                "loi-ore",
-                "universite",
-                "autonomie"
               ]
             },
             {
@@ -4184,16 +4207,39 @@
               ]
             }
           ],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-15-351",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "15",
+              "vote_date": "2017-12-19",
+              "bill_title": "l'ensemble du projet de loi relatif à l'orientation et à la réussite des étudiants (première lecture).",
+              "domain": "education",
+              "position": "against",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/351",
+              "archive_url": null,
+              "group_or_party": "FI",
+              "candidate_id": "melenchon",
+              "member_name": "Jean-Luc Mélenchon",
+              "summary": "Voter Pour adopte la loi ORE instaurant Parcoursup et permettant aux universités de sélectionner les candidats selon des attendus définis localement.",
+              "topic_tags": [
+                "parcoursup",
+                "loi-ore",
+                "universite",
+                "autonomie"
+              ]
+            }
+          ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 4 scrutin(s) analysé(s) (1 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 3 aligned vote(s) out of 4 matched ballot(s) (1 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (1 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (1 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "melenchon",
           "domain": "health",
           "status": "aligned",
-          "stated_stance_summary": "Déployer un plan massif de sauvetage de l’hôpital public et réguler l’installation des médecins libéraux contre les déserts médicaux.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : d’accord (+1,0).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -4277,7 +4323,7 @@
           "candidate_id": "melenchon",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Instaurer des protections douanières nationales, refuser les traités de libre-échange et contester l’intégration supranationale libérale des traités européens.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : d’accord (+1,0) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 8,
           "aligned_vote_count": 8,
           "contradicted_vote_count": 0,
@@ -4478,7 +4524,7 @@
           "candidate_id": "dupont-aignan",
           "domain": "economy_tax",
           "status": "nuanced",
-          "stated_stance_summary": "Alléger la fiscalité patrimoniale et réduire les impôts de production ainsi que les charges sociales pour relocaliser l’emploi industriel.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : d’accord (+1,0) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 1,
@@ -4556,7 +4602,7 @@
           "candidate_id": "dupont-aignan",
           "domain": "budget_debt",
           "status": "nuanced",
-          "stated_stance_summary": "Réduire les gaspillages publics face à la dette sans alourdir les impôts tout en s’opposant au recul de l’âge légal de la retraite au-delà de 62 ans.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : d’accord (+1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 2,
@@ -4668,7 +4714,7 @@
           "candidate_id": "dupont-aignan",
           "domain": "energy_climate",
           "status": "aligned",
-          "stated_stance_summary": "Supprimer les ZFE et les normes environnementales jugées pénalisantes et défendre le modèle électronucléaire contre les renouvelables intermittents.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt d’accord (+0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : pas d’accord (-1,0).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -4751,7 +4797,7 @@
           "candidate_id": "dupont-aignan",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "Rétablir les frontières nationales, suspendre le regroupement familial, supprimer le droit du sol et remplacer l’AME par une aide d’urgence stricte.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : d’accord (+1,0) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : plutôt pas d’accord (-0,5).",
           "matched_vote_count": 3,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -4833,13 +4879,13 @@
         {
           "candidate_id": "dupont-aignan",
           "domain": "security_justice",
-          "status": "nuanced",
-          "stated_stance_summary": "Durcir les peines automatiques en récidive, étendre le parc carcéral et alléger les contraintes administratives pesant sur les forces de l’ordre.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt d’accord (+0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 3,
-          "aligned_vote_count": 2,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 3,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.6667,
+          "alignment_ratio": 1.0,
           "supporting_votes": [
             {
               "vote_id": "an-16-623",
@@ -4882,9 +4928,7 @@
                 "loi-taubira",
                 "justice-penale"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "an-16-1305",
               "chamber": "assemblee_nationale",
@@ -4893,7 +4937,7 @@
               "bill_title": "l'ensemble du projet de loi relatif aux jeux Olympiques et Paralympiques de 2024 et portant diverses autres dispositions (première lecture).",
               "domain": "security_justice",
               "position": "against",
-              "bill_polarity": 1.0,
+              "bill_polarity": -1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1305",
               "archive_url": "https://web.archive.org/web/20261206230818/https://www.assemblee-nationale.fr/dyn/16/scrutins/1305",
               "group_or_party": "NI",
@@ -4907,59 +4951,24 @@
               ]
             }
           ],
+          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "an-16-1305",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "16",
-              "vote_date": "2023-03-28",
-              "bill_title": "l'ensemble du projet de loi relatif aux jeux Olympiques et Paralympiques de 2024 et portant diverses autres dispositions (première lecture).",
-              "domain": "security_justice",
-              "position": "against",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1305",
-              "archive_url": "https://web.archive.org/web/20261206230818/https://www.assemblee-nationale.fr/dyn/16/scrutins/1305",
-              "group_or_party": "NI"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "dupont-aignan",
           "domain": "education",
-          "status": "nuanced",
-          "stated_stance_summary": "Rétablir l’autorité traditionnelle à l’école publique par l’uniforme obligatoire, la discipline stricte et des programmes nationaux recentrés.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : position non sourcée ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 1,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.5,
-          "supporting_votes": [
-            {
-              "vote_id": "an-14-291",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "14",
-              "vote_date": "2013-03-19",
-              "bill_title": "l'ensemble du projet de loi d'orientation et de programmation pour la refondation de l'école de la République.",
-              "domain": "education",
-              "position": "against",
-              "bill_polarity": -1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/291",
-              "archive_url": "https://web.archive.org/web/20250512220336/https://www.assemblee-nationale.fr/dyn/14/scrutins/291",
-              "group_or_party": "NI",
-              "candidate_id": "dupont-aignan",
-              "member_name": "Nicolas Dupont-Aignan",
-              "summary": "Voter Pour adopte la loi Peillon de refondation de l'école de la République renforçant le pilotage national centralisé, la semaine de 4,5 jours et le recrutement de 60 000 postes publics.",
-              "topic_tags": [
-                "loi-peillon",
-                "ecole",
-                "education-nationale"
-              ]
-            }
-          ],
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
           "discrepancy_votes": [
             {
               "vote_id": "an-16-830",
@@ -4984,7 +4993,29 @@
             }
           ],
           "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-14-291",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "14",
+              "vote_date": "2013-03-19",
+              "bill_title": "l'ensemble du projet de loi d'orientation et de programmation pour la refondation de l'école de la République.",
+              "domain": "education",
+              "position": "against",
+              "bill_polarity": -1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/291",
+              "archive_url": "https://web.archive.org/web/20250512220336/https://www.assemblee-nationale.fr/dyn/14/scrutins/291",
+              "group_or_party": "NI",
+              "candidate_id": "dupont-aignan",
+              "member_name": "Nicolas Dupont-Aignan",
+              "summary": "Voter Pour adopte la loi Peillon de refondation de l'école de la République renforçant le pilotage national centralisé, la semaine de 4,5 jours et le recrutement de 60 000 postes publics.",
+              "topic_tags": [
+                "loi-peillon",
+                "ecole",
+                "education-nationale"
+              ]
+            }
+          ],
           "discrepancy_citations": [
             {
               "vote_id": "an-16-830",
@@ -5000,19 +5031,19 @@
               "group_or_party": "NI"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
         },
         {
           "candidate_id": "dupont-aignan",
           "domain": "health",
-          "status": "nuanced",
-          "stated_stance_summary": "Défendre le redressement de l’hôpital public tout en rejetant la coercition générale sur l’installation des médecins libéraux.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 1,
-          "contradicted_vote_count": 1,
+          "aligned_vote_count": 2,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.5,
+          "alignment_ratio": 1.0,
           "supporting_votes": [
             {
               "vote_id": "an-15-2760",
@@ -5034,9 +5065,7 @@
                 "ehpad",
                 "financement-sante"
               ]
-            }
-          ],
-          "discrepancy_votes": [
+            },
             {
               "vote_id": "an-15-1814",
               "chamber": "assemblee_nationale",
@@ -5045,7 +5074,7 @@
               "bill_title": "l'ensemble du projet de loi relatif à l'organisation et à la transformation du système de santé (première lecture).",
               "domain": "health",
               "position": "against",
-              "bill_polarity": 1.0,
+              "bill_polarity": -1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/1814",
               "archive_url": "https://web.archive.org/web/20260205004702/https://www.assemblee-nationale.fr/dyn/15/scrutins/1814",
               "group_or_party": "NI",
@@ -5059,31 +5088,18 @@
               ]
             }
           ],
+          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "an-15-1814",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "15",
-              "vote_date": "2019-03-26",
-              "bill_title": "l'ensemble du projet de loi relatif à l'organisation et à la transformation du système de santé (première lecture).",
-              "domain": "health",
-              "position": "against",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/1814",
-              "archive_url": "https://web.archive.org/web/20260205004702/https://www.assemblee-nationale.fr/dyn/15/scrutins/1814",
-              "group_or_party": "NI"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "dupont-aignan",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Instaurer un protectionnisme douanier national, refuser les accords de libre-échange et remplacer l’UE supranationale par une coopération des nations.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : d’accord (+1,0) ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : pas d’accord (-1,0).",
           "matched_vote_count": 4,
           "aligned_vote_count": 4,
           "contradicted_vote_count": 0,
@@ -5195,12 +5211,12 @@
         {
           "candidate_id": "philippe",
           "domain": "economy_tax",
-          "status": "nuanced",
-          "stated_stance_summary": "Ne créer aucun nouvel impôt sur le patrimoine et engager un choc de compétitivité de 50 milliards d’euros par la baisse des impôts de production et des charges.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-01 « Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse. » : pas d’accord (-1,0) ; q-core-02 « Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
-          "abstain_or_absent_count": 1,
+          "abstain_or_absent_count": 0,
           "alignment_ratio": 1.0,
           "supporting_votes": [
             {
@@ -5227,7 +5243,8 @@
             }
           ],
           "discrepancy_votes": [],
-          "abstain_or_absent_votes": [
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-14-481",
               "chamber": "assemblee_nationale",
@@ -5251,16 +5268,15 @@
               ]
             }
           ],
-          "neutral_context_votes": [],
           "discrepancy_citations": [],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 0 vote(s) en contradiction et 1 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 0 contradicting vote(s), and 1 abstention(s) or absence(s)."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "philippe",
           "domain": "budget_debt",
           "status": "aligned",
-          "stated_stance_summary": "Réduire massivement la dépense publique sous règle d’or constitutionnelle et allonger la durée d’activité vers 65 ans sans hausse de cotisations.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-03 « Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires. » : d’accord (+1,0) ; q-core-04 « Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées. » : pas d’accord (-1,0).",
           "matched_vote_count": 3,
           "aligned_vote_count": 3,
           "contradicted_vote_count": 0,
@@ -5342,13 +5358,13 @@
         {
           "candidate_id": "philippe",
           "domain": "energy_climate",
-          "status": "aligned",
-          "stated_stance_summary": "Refuser la surtransposition normative et l’écologie punitive et miser prioritairement sur la relance du parc nucléaire français.",
+          "status": "nuanced",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-07 « Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions. » : plutôt d’accord (+0,5) ; q-core-09 « Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 2,
-          "contradicted_vote_count": 0,
+          "aligned_vote_count": 1,
+          "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 1.0,
+          "alignment_ratio": 0.5,
           "supporting_votes": [
             {
               "vote_id": "an-14-1083",
@@ -5370,7 +5386,9 @@
                 "normes-environnementales",
                 "agriculture"
               ]
-            },
+            }
+          ],
+          "discrepancy_votes": [
             {
               "vote_id": "an-14-914",
               "chamber": "assemblee_nationale",
@@ -5379,7 +5397,7 @@
               "bill_title": "l'ensemble du projet de loi relatif à la transition énergétique pour la croissance verte (première lecture).",
               "domain": "energy_climate",
               "position": "against",
-              "bill_polarity": -1.0,
+              "bill_polarity": 1.0,
               "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/914",
               "archive_url": "https://web.archive.org/web/20260314065303/https://www.assemblee-nationale.fr/dyn/14/scrutins/914",
               "group_or_party": "UMP",
@@ -5393,18 +5411,31 @@
               ]
             }
           ],
-          "discrepancy_votes": [],
           "abstain_or_absent_votes": [],
           "neutral_context_votes": [],
-          "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "discrepancy_citations": [
+            {
+              "vote_id": "an-14-914",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "14",
+              "vote_date": "2014-10-14",
+              "bill_title": "l'ensemble du projet de loi relatif à la transition énergétique pour la croissance verte (première lecture).",
+              "domain": "energy_climate",
+              "position": "against",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/914",
+              "archive_url": "https://web.archive.org/web/20260314065303/https://www.assemblee-nationale.fr/dyn/14/scrutins/914",
+              "group_or_party": "UMP"
+            }
+          ],
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
         },
         {
           "candidate_id": "philippe",
           "domain": "immigration",
           "status": "aligned",
-          "stated_stance_summary": "Diviser l’immigration légale par deux, durcir le regroupement familial et l’asile, et refuser les régularisations massives.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-11 « Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires. » : plutôt d’accord (+0,5) ; q-core-12 « Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME). » : position non sourcée.",
           "matched_vote_count": 1,
           "aligned_vote_count": 1,
           "contradicted_vote_count": 0,
@@ -5443,13 +5474,13 @@
         {
           "candidate_id": "philippe",
           "domain": "security_justice",
-          "status": "nuanced",
-          "stated_stance_summary": "Rétablir les peines planchers, bâtir 30 000 places de prison et déployer la vidéoprotection assistée par intelligence artificielle.",
+          "status": "aligned",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-13 « Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire. » : plutôt d’accord (+0,5) ; q-core-14 « Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre. » : position non sourcée.",
           "matched_vote_count": 3,
           "aligned_vote_count": 2,
-          "contradicted_vote_count": 1,
+          "contradicted_vote_count": 0,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.6667,
+          "alignment_ratio": 1.0,
           "supporting_votes": [
             {
               "vote_id": "an-14-1245",
@@ -5494,7 +5525,9 @@
               ]
             }
           ],
-          "discrepancy_votes": [
+          "discrepancy_votes": [],
+          "abstain_or_absent_votes": [],
+          "neutral_context_votes": [
             {
               "vote_id": "an-14-1109",
               "chamber": "assemblee_nationale",
@@ -5517,31 +5550,15 @@
               ]
             }
           ],
-          "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
-          "discrepancy_citations": [
-            {
-              "vote_id": "an-14-1109",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "14",
-              "vote_date": "2015-05-05",
-              "bill_title": "l'ensemble du projet de loi relatif au renseignement (première lecture)",
-              "domain": "security_justice",
-              "position": "against",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/1109",
-              "archive_url": "https://web.archive.org/web/20251215173043/https://www.assemblee-nationale.fr/dyn/14/scrutins/1109",
-              "group_or_party": "UMP"
-            }
-          ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "discrepancy_citations": [],
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "philippe",
           "domain": "education",
           "status": "aligned",
-          "stated_stance_summary": "Développer l’autonomie des chefs d’établissement et recentrer l’école sur les savoirs fondamentaux et l’autorité éducative.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-06 « Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat. » : plutôt d’accord (+0,5) ; q-core-15 « Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
@@ -5601,36 +5618,14 @@
         {
           "candidate_id": "philippe",
           "domain": "health",
-          "status": "nuanced",
-          "stated_stance_summary": "Investir davantage dans le système de santé public et recourir à la régulation de l’installation médicale si la concertation échoue.",
+          "status": "contradicted",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-05 « Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
-          "aligned_vote_count": 1,
+          "aligned_vote_count": 0,
           "contradicted_vote_count": 1,
           "abstain_or_absent_count": 0,
-          "alignment_ratio": 0.5,
-          "supporting_votes": [
-            {
-              "vote_id": "an-14-1070",
-              "chamber": "assemblee_nationale",
-              "legislature_or_term": "14",
-              "vote_date": "2015-03-17",
-              "bill_title": "l'ensemble de la proposition de loi créant de nouveaux droits en faveur des malades et des personnes en fin de vie (première lecture).",
-              "domain": "health",
-              "position": "for",
-              "bill_polarity": 1.0,
-              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/1070",
-              "archive_url": "https://web.archive.org/web/20250806093926/https://www.assemblee-nationale.fr/dyn/14/scrutins/1070",
-              "group_or_party": "UMP",
-              "candidate_id": "philippe",
-              "member_name": "Édouard Philippe",
-              "summary": "Voter Pour adopte la loi Claeys–Leonetti créant de nouveaux droits hospitaliers pour les malades en fin de vie (sédation profonde et directives anticipées).",
-              "topic_tags": [
-                "fin-de-vie",
-                "soins-palliatifs",
-                "sante"
-              ]
-            }
-          ],
+          "alignment_ratio": 0.0,
+          "supporting_votes": [],
           "discrepancy_votes": [
             {
               "vote_id": "an-14-1106",
@@ -5656,7 +5651,29 @@
             }
           ],
           "abstain_or_absent_votes": [],
-          "neutral_context_votes": [],
+          "neutral_context_votes": [
+            {
+              "vote_id": "an-14-1070",
+              "chamber": "assemblee_nationale",
+              "legislature_or_term": "14",
+              "vote_date": "2015-03-17",
+              "bill_title": "l'ensemble de la proposition de loi créant de nouveaux droits en faveur des malades et des personnes en fin de vie (première lecture).",
+              "domain": "health",
+              "position": "for",
+              "bill_polarity": 1.0,
+              "source_url": "https://www.assemblee-nationale.fr/dyn/14/scrutins/1070",
+              "archive_url": "https://web.archive.org/web/20250806093926/https://www.assemblee-nationale.fr/dyn/14/scrutins/1070",
+              "group_or_party": "UMP",
+              "candidate_id": "philippe",
+              "member_name": "Édouard Philippe",
+              "summary": "Voter Pour adopte la loi Claeys–Leonetti créant de nouveaux droits hospitaliers pour les malades en fin de vie (sédation profonde et directives anticipées).",
+              "topic_tags": [
+                "fin-de-vie",
+                "soins-palliatifs",
+                "sante"
+              ]
+            }
+          ],
           "discrepancy_citations": [
             {
               "vote_id": "an-14-1106",
@@ -5672,14 +5689,14 @@
               "group_or_party": "UMP"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
         },
         {
           "candidate_id": "philippe",
           "domain": "europe_foreign",
           "status": "aligned",
-          "stated_stance_summary": "Achever le marché unique européen et renforcer la puissance énergétique et militaire commune de l’Union européenne.",
+          "stated_stance_summary": "Positions v0.3.1 : q-core-08 « L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen. » : position non sourcée ; q-core-10 « Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen. » : plutôt d’accord (+0,5).",
           "matched_vote_count": 2,
           "aligned_vote_count": 2,
           "contradicted_vote_count": 0,
