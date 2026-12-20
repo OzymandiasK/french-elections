@@ -385,7 +385,7 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - Unequal chance per cell: the owner rule gives each candidate at most 10 searched cells. A null cell of lisnard (6 of 6) or retailleau (9 of 9) was always searched; a null cell of riner (10 of 34) had a 29 % chance and of philippe (10 of 21) 48 %.
 - The same model (`gemini-helium-high`) found the quotes without the mask and then coded them as coder B (masked, in another conversation).
 - The supplement statements skip the screening step (protocol 4.4); the speaker check and the coders filter them.
-- Gates G5 and G6 (live URL or archive copy) were not run on supplement URLs; each page answered during the script check. The seed field `live_http_200_verified_urls` counts all URLs without a new check.
+- Gates G5 and G6 (live URL or archive copy) did not run on supplement URLs at P9. They ran on 2026-12-20 (deviation 33): G5 55 of 55, G6 51 of 55. The seed field `live_http_200_verified_urls` still counts all URLs without a separate check.
 - The web does not read `owner_review_open`; its label "evidence under review" shows only a position without a quote.
 
 ### Part B — claim marks, double marking and majority of three (deviations 23 and 24, 2026-12-19)
@@ -486,13 +486,34 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Checks:** `validate-all` 10 passed, 1 warning (q-deep-16 owner exception); claims=154 (144 archived). Pipeline 944 passed, 1 known failure; web 141 tests, typecheck, lint and build pass. Fixed counts updated in `test_cli.py` and `phase7a-integration.test.ts`; the model-name test now keeps human names such as "Claude Raynal" (senator cited in one synthesis), with the rule of `neutralizeAiModelNames`.
 - **Not included:** Batch 003 (owner agreement needed, protocol section 12).
 
+### Parliamentary consistency for v0.3.1 (deviation 32, 2026-12-20)
+
+- **Input:** `data/processed/parliamentary_consistency.json` of v0.3.0 (copy `$R/PC/parliamentary_consistency.v0.2.0.json`, `9937685e13ce`): 8 candidates, 64 checks, 144 unique votes, 193 (candidate, vote) entries. 50 of the 64 checks rest on a core stance that v0.3.1 changed.
+- **Tasks** (`fe-pipeline consistency-release tasks`): 144 tasks (`a239ebba9bf5`), one for each vote, with title and summary masked by the identity lexicon (19 masked words; leak check 0). No candidate, member, group, position or old polarity. Instruction `5fffb7ba165e`.
+- **Annotator a:** Opus 5.5 high, Claude Code subagent, 103,594 tokens, 194 s; output `dcc66be68578`; 19 votes "none"; 15 votes marked as hard (for example nuclear plants against q-core-09, the EU migration pact, university laws against q-core-06).
+- **Annotator b:** Hydrogen Medium, Antigravity, 112 s, 124,380 tokens; output `082871a20557`; 21 votes "none".
+- **a against b:** 124 of 144 agree (86.1 %). `consistency-release disagree` wrote 20 tasks for annotator c.
+- **Annotator c:** Neon Medium, Antigravity, 113 s, 60,458 tokens; output `af07ff4b50e5`. The majority of three decided all 20 votes.
+- **Final codes** (`$R/PC/codes_resolved.jsonl`, `4595e849efd1`): 12 votes "none".
+- **Validity check:** the item polarity agrees with the v0.2.0 curation on 166 of 171 comparable entries (97.1 %).
+- **Rebuild** (`consistency-release rebuild --as-of 2026-12-19`): `data/processed/parliamentary_consistency.json` (`0c04d515dc58`, commit `71926f3`). Status: aligned 46 → 44, nuanced 18 → 14, contradicted 0 → 6. Changed checks: 19 of 64.
+- **Contradicted checks** (signals for the owner, no value changed): retailleau security_justice (q-core-13 and q-core-14, both `support_part`), retailleau health (q-core-05, supplement value), glucksmann budget_debt (q-core-03 +0.5 from "supprimer les dépenses inefficaces"), roussel energy_climate (q-core-09; nuclear votes coded "away from" the item), dupont-aignan education (q-core-15), philippe health (q-core-05, conditional support). All 6 rest on `support_part` codes of compound items.
+- **Checks:** `validate-all` 10 passed, 1 warning (q-deep-16); pipeline 951 passed (1 known path failure deselected); web 141 of 141.
+
+### Supplement quotes: gates G5 and G6 (deviation 33, 2026-12-20)
+
+- Script with `gates.g5_live`, `gates.g6_archive` and the polite fetcher, run on 2026-12-20 (about 20 minutes). Output `data/runs/retrieval-v1/supplement_gates/g5g6.jsonl` (locked, `4d86cd39e42b`).
+- G5: 55 of 55 pass. G6: 51 of 55 have a Wayback address; 4 have none ("no archive copy": glucksmann q-deep-04, lisnard q-deep-14, roussel q-core-13, roussel q-deep-08).
+- `stance-release write --supplement <SUP3>/supplement_cells.json --supplement-gates <g5g6.jsonl> --variance-exception q-deep-16`: `stance_evidence.json` `2579d6e5959c` (commit `3989ea9`); `candidate_stances_seed.json` byte-identical. A replay of the final P9 command without the new option first gave byte-identical seeds.
+- This removes the supplement limit "G5 and G6 were not run on supplement URLs". The other supplement limits stay.
+
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
 | Anthropic API (batches) | 58.44 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286) |
 | Vertex AI (gate G11) | about 0.53 USD (test 3 clips about 0.11; P6 22 clips 0.3997; part B clip 0.0192) |
-| Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639 |
+| Gemini plan (Antigravity) | consistency annotators b 124,380 and c 60,458; Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639 |
 
 ## 4. Change log of this file
 
@@ -524,3 +545,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).
 - 2026-12-19 16:56 UTC: Q6 review of part B; fixes committed (deviation 30).
 - 2026-12-20 00:20 UTC: part B relink and integration (deviation 31); removed a literal `\n` in the change log.
+- 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).

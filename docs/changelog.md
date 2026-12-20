@@ -4,6 +4,33 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.3.2] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+
+### Added — 46 new blind-scored claims (retrieval protocol v1, part B, Batch 004)
+- **Selection:** extracts of the frozen part A corpus, marked twice (majority of three markers), at most one claim for each candidate and domain, in a seeded order (protocol 11.1). Neutral rewrite (Q1) and meaning check (Q2).
+- **Scoring:** two blind scorers (`gemini-4-neon-xhigh` and Opus), live `CitationGate` audit, reconciliation, blind Stage 4 when the scores differ by more than 15 points or the consensus differs (`D12`, `D13`, `D34`). Results: moderate 32, high 6, contested 5, insufficient data 3.
+- **Gates for publication:** G5 (the page answers) 46 of 46; G6 (Wayback copy) 36 of 46, `null` with the reason for 10; G11 (Gemini on Vertex AI hears the candidate say the words) for the one video claim.
+- **Data:** `data/processed/claims.json` 108 → 154 records; `data/raw/claims_batch_004_seed.json` (outlet names). Lisnard and Riner get no new claim.
+- **Not included:** Batch 003 (12 parliamentary claims) needs an owner agreement.
+- Records: [`docs/retrieval-v1-run-record.md`](retrieval-v1-run-record.md), deviations 23 to 31 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md).
+
+### Fixed
+- Tier classifier: official sites under `gouv.fr` and `europa.eu` are Tier 2 when no explicit list classifies them (deviation 27).
+
+---
+
+## [v0.3.1] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+
+### Changed — stance values from retrieval protocol v1, part A
+- 480 cells (40 items × 12 candidates) coded again from a frozen corpus with exact quotes: 361 values, 119 `null`. Two blind coders (Opus 5.5 medium, `gemini-helium-high`), agreement alpha 0.973, kappa 0.827; differences decided by Neon Medium.
+- New file `data/seeds/stance_evidence.json` (dates, speaker levels, archives, history). The schema of `candidate_stances_seed.json` does not change.
+- Compass against CHES (9 candidates): mean distance 0.21 (v0.3.0: 0.32).
+- Owner exception: q-deep-16 stays below the deepen variance rule (`D20`, deviation 22). Riner stays unranked (6 of 40 values).
+- Parliamentary consistency computed again from the new stances (deviation 32).
+- Records: the run record and deviations 1 to 22, 32.
+
+---
+
 ## [v0.3.0] — 2026-12-17
 
 ### Changed — Quiz Match Score & Coverage Rule (`D48`)
