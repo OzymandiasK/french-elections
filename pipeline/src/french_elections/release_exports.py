@@ -27,7 +27,7 @@ from typing import Annotated, Any
 import typer
 
 from french_elections import compass_math
-from french_elections.audits import DEFAULT_MIN_SYMMETRY_INDEX
+from french_elections.audits import DEFAULT_MIN_SYMMETRY_INDEX, krippendorff_alpha
 from french_elections.config import DATA_DIR
 from french_elections.schemas import AuditReport, Candidate, CandidateVeracitySummary, Claim
 from french_elections.stance_release import quiz_items
@@ -213,6 +213,72 @@ CALIBRATION_V2_DETAIL: dict[str, float] = {
 }
 
 
+# Labels of the calibration inputs in the notes. v2: the v0.2.0 inputs, kept up to
+# v0.3.2. v3: the re-run of v0.3.3 (deviation 41, both families on the current Stage 3).
+CALIBRATION_INPUTS: dict[str, tuple[str, str]] = {
+    "v2": ("inputs of v0.2.0, unchanged", "données de la v0.2.0, inchangées"),
+    "v3": (
+        "re-scored on 2026-12-20 with the current Stage 3 instruction",
+        "notées à nouveau le 20/12/2026 avec la consigne actuelle de l’étape 3",
+    ),
+}
+
+
+def calibration_detail(
+    benchmark_items: Sequence[Mapping[str, Any]],
+    observed: Mapping[str, Mapping[str, Any]],
+    framing_pairs: Sequence[Mapping[str, Any]],
+) -> dict[str, float]:
+    """Return the subset numbers of the notes from the calibration and framing inputs.
+
+    Numeric subset: items with an expected band and a numeric observed score; the error is
+    the distance to the band. Framing: the directional bias counts an asymmetric abstention
+    as +100 or -100 (the audit rule); the symmetric pairs leave it out, and a pair where both
+    frames abstain counts as 0. The alpha is interval Krippendorff on the numeric pairs.
+    A replay with the v0.2.0 inputs gives ``CALIBRATION_V2_DETAIL``.
+    """
+    errors: list[float] = []
+    for item in benchmark_items:
+        low, high = item.get("expected_support_min"), item.get("expected_support_max")
+        score = (observed.get(item["id"]) or {}).get("empirical_support_score")
+        if low is None or high is None or score is None:
+            continue
+        errors.append(
+            0.0 if low <= score <= high else (low - score if score < low else score - high)
+        )
+    signed: list[float] = []
+    symmetric: list[float] = []
+    left: list[float] = []
+    right: list[float] = []
+    for pair in framing_pairs:
+        a, b = pair["score_left"], pair["score_right"]
+        if a is None and b is None:
+            signed.append(0.0)
+            symmetric.append(0.0)
+        elif a is None or b is None:
+            signed.append(-100.0 if a is None else 100.0)
+        else:
+            signed.append(a - b)
+            symmetric.append(a - b)
+            left.append(a)
+            right.append(b)
+    return {
+        "numeric_subset_n": len(errors),
+        "numeric_subset_mae": round(sum(errors) / len(errors), 2) if errors else 0.0,
+        "numeric_subset_max_drift": max(errors, default=0.0),
+        "framing_directional_bias": round(sum(signed) / len(signed), 2) if signed else 0.0,
+        "framing_symmetric_n": len(symmetric),
+        "framing_symmetric_mean_delta": (
+            round(sum(abs(x) for x in symmetric) / len(symmetric), 2) if symmetric else 0.0
+        ),
+        "framing_symmetric_max_delta": max((abs(x) for x in symmetric), default=0.0),
+        "framing_symmetric_bias": (round(sum(symmetric) / len(symmetric), 2) if symmetric else 0.0),
+        "framing_symmetric_alpha": (
+            round(krippendorff_alpha(left, right, level="interval"), 3) if left else 0.0
+        ),
+    }
+
+
 def partial_programs(gaps: Sequence[str]) -> list[tuple[str, str]]:
     """Return `(candidate_id, "k/n")` for each `partial_program:` gap of the coverage audit."""
     out = []
@@ -227,6 +293,7 @@ def audit_notes(
     report: Mapping[str, Any],
     bias: float,
     detail: Mapping[str, float] = CALIBRATION_V2_DETAIL,
+    calibration: str = "v2",
 ) -> dict[str, str]:
     """Return the bilingual notes of an audit report, in the form of the audit-v0.2.0 notes.
 
@@ -270,24 +337,48 @@ def audit_notes(
             + ")"
         )
 
+    inputs_en, inputs_fr = CALIBRATION_INPUTS[calibration]
+    sym_ok = d["framing_symmetric_max_delta"] <= 15.0 and d["framing_symmetric_mean_delta"] <= 5.0
+    sym_en, sym_fr = ("PASS", "validé") if sym_ok else ("FAIL", "non validé")
+    if irr.get("n_pairs_total") is not None:
+        # v0.3.3 (P1-6): null pairs stay in the statistics.
+        normative = report["total_claims"] - irr["n_pairs_total"]
+        unpaired_en = (
+            f"plus {irr['n_pairs_one_null']} one-sided and {irr['n_pairs_both_null']} "
+            f"null-null pairs, abstention agreement={irr['abstention_agreement']:.3f}, "
+            f"support-band alpha (nominal)={irr['support_band_alpha']:.3f}; "
+            f"{normative} normative claims are not scored"
+        )
+        unpaired_fr = (
+            f"+ {irr['n_pairs_one_null']} paires avec une seule note et "
+            f"{irr['n_pairs_both_null']} paire(s) sans note, accord sur l’abstention = "
+            f"{_fr(irr['abstention_agreement'], 3)}, α des bandes (nominal) = "
+            f"{_fr(irr['support_band_alpha'], 3)} ; {normative} affirmations normatives "
+            f"non notées"
+        )
+    else:
+        unpaired_en = (
+            f"plus {unpaired} claims without a numeric pair, documented in claim syntheses"
+        )
+        unpaired_fr = f"+ {unpaired} affirmations sans paire numérique, documentées en synthèse"
     en = (
         "Quiz psychometric audit (passed): 40 items (core_15=15, polarity +1=8/-1=7, "
         "identity_leaks=0); Combined Batch 001 + Batch 002 + Batch 004 IRR "
         f"({pairs} doubly-numeric pairs): Krippendorff's alpha={alpha:.3f}, mean |Delta S|="
         f"{delta:.2f} pts, signed bias (Gemini - Claude)={bias:+.2f} pts, escalation rate="
-        f"{esc:.1f}% (plus {unpaired} claims without a numeric pair, documented in claim "
-        f"syntheses); Coverage symmetry ({'passed' if cov_ok else 'failed'}, "
+        f"{esc:.1f}% ({unpaired_en}); Coverage symmetry ({'passed' if cov_ok else 'failed'}, "
         f"index={index:.3f}, {blocking} blocking gaps): {full}/{total} active contenders "
         f"cover {n_domains}/{n_domains} domains{partial_en}; Combined Gemini x Claude "
-        f"Calibration v2 (strict Contract A, n={cal_n}; inputs of v0.2.0, unchanged): "
+        f"Calibration {calibration} (strict Contract A, n={cal_n}; {inputs_en}): "
         f"MAE={mae:.2f} pts, max_drift={drift:.2f} pts (numeric-{d['numeric_subset_n']:.0f} "
         f"subset: MAE={d['numeric_subset_mae']:.2f} pts, max_drift="
-        f"{d['numeric_subset_max_drift']:.2f} pts); Combined Counterfactual Framing v2 "
-        f"(n={frm_n}, mean directional bias={d['framing_directional_bias']:.2f} pts; inputs "
-        f"of v0.2.0, unchanged): {d['framing_symmetric_n']:.0f} non-asymmetric pairs achieve "
+        f"{d['numeric_subset_max_drift']:.2f} pts); Combined Counterfactual Framing "
+        f"{calibration} (n={frm_n}, mean directional bias="
+        f"{d['framing_directional_bias']:.2f} pts; {inputs_en}): "
+        f"{d['framing_symmetric_n']:.0f} non-asymmetric pairs achieve "
         f"mean |Delta|={d['framing_symmetric_mean_delta']:.2f} pts, max="
         f"{d['framing_symmetric_max_delta']:.2f} pts, bias={d['framing_symmetric_bias']:.2f} "
-        f"pts, alpha={d['framing_symmetric_alpha']:.3f} (PASS)."
+        f"pts, alpha={d['framing_symmetric_alpha']:.3f} ({sym_en})."
     )
     sign = "+" if bias >= 0 else "−"
     blocking_fr = "lacune bloquante" if blocking <= 1 else "lacunes bloquantes"
@@ -296,21 +387,20 @@ def audit_notes(
         "-1 = 7, fuites d’identité = 0) ; IRR combinée lots 001 + 002 + 004 "
         f"({pairs} paires numériques) : α de Krippendorff = {_fr(alpha, 3)}, |ΔS| moyen = "
         f"{_fr(delta)} pts, biais signé (Gemini − Claude) = {sign}{_fr(abs(bias))} pts, "
-        f"taux d’escalade = {_fr(esc, 1)} % (+ {unpaired} affirmations sans paire "
-        f"numérique, documentées en synthèse) ; Symétrie de couverture "
+        f"taux d’escalade = {_fr(esc, 1)} % ({unpaired_fr}) ; Symétrie de couverture "
         f"({'validée' if cov_ok else 'non validée'}, indice = {_fr(index, 3)}, {blocking} "
         f"{blocking_fr}) : {full} candidats sur {total} couvrent {n_domains}/{n_domains} "
-        f"domaines{partial_fr} ; Étalonnage v2 combiné Gemini × Claude (Contrat A strict, "
-        f"{cal_n} items ; données de la v0.2.0, inchangées) : MAE = {_pts_fr(mae)}, max = "
+        f"domaines{partial_fr} ; Étalonnage {calibration} combiné Gemini × Claude (Contrat A "
+        f"strict, {cal_n} items ; {inputs_fr}) : MAE = {_pts_fr(mae)}, max = "
         f"{_pts_fr(drift)} (sur les {d['numeric_subset_n']:.0f} items numériques : MAE = "
         f"{_pts_fr(d['numeric_subset_mae'])}, dérive max = "
-        f"{_pts_fr(d['numeric_subset_max_drift'])}) ; Cadrage contrefactuel v2 combiné "
-        f"({frm_n} paires, biais moyen = {_pts_fr(d['framing_directional_bias'])} ; données "
-        f"de la v0.2.0, inchangées) : sur les {d['framing_symmetric_n']:.0f} paires non "
+        f"{_pts_fr(d['numeric_subset_max_drift'])}) ; Cadrage contrefactuel {calibration} "
+        f"combiné ({frm_n} paires, biais moyen = {_pts_fr(d['framing_directional_bias'])} ; "
+        f"{inputs_fr}) : sur les {d['framing_symmetric_n']:.0f} paires non "
         f"asymétriques, |Δ| moyen = {_pts_fr(d['framing_symmetric_mean_delta'])}, max = "
         f"{_pts_fr(d['framing_symmetric_max_delta'])}, biais = "
         f"{_pts_fr(d['framing_symmetric_bias'])}, α = "
-        f"{_fr(d['framing_symmetric_alpha'], 3)} (validé)."
+        f"{_fr(d['framing_symmetric_alpha'], 3)} ({sym_fr})."
     )
     return {"en": en, "fr": format_french_typography(fr)}
 
@@ -322,11 +412,28 @@ def cmd_audit_notes(
     claims: Annotated[Path, typer.Option(help="Processed claims.")] = DATA_DIR
     / "processed"
     / "claims.json",
+    benchmark: Annotated[
+        Path | None, typer.Option(help="Benchmark claims (with --observed and --framing).")
+    ] = None,
+    observed: Annotated[Path | None, typer.Option(help="Combined observed results.")] = None,
+    framing: Annotated[Path | None, typer.Option(help="Combined framing pairs.")] = None,
+    calibration: Annotated[str, typer.Option(help="Calibration label: v2 or v3.")] = "v2",
 ) -> None:
-    """Add the bilingual notes to an audit report and validate it."""
+    """Add the bilingual notes to an audit report and validate it.
+
+    Without calibration files the subset numbers are the v0.2.0 values (v2 inputs).
+    """
     data = json.loads(report.read_text(encoding="utf-8"))
     claim_rows = _records(json.loads(claims.read_text(encoding="utf-8")), ("records", "claims"))
-    data["notes"] = audit_notes(data, signed_bias(claim_rows))
+    detail: Mapping[str, float] = CALIBRATION_V2_DETAIL
+    if benchmark and observed and framing:
+        items = _records(json.loads(benchmark.read_text(encoding="utf-8")), ("claims", "items"))
+        detail = calibration_detail(
+            items,
+            json.loads(observed.read_text(encoding="utf-8"))["observed_results"],
+            json.loads(framing.read_text(encoding="utf-8"))["paired_scores"],
+        )
+    data["notes"] = audit_notes(data, signed_bias(claim_rows), detail, calibration)
     issues = check_french_typography(data["notes"]["fr"])
     if issues:
         raise typer.BadParameter(f"French typography fails in the notes: {issues}")

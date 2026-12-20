@@ -1046,6 +1046,13 @@ export const InterRaterReliabilityResultSchema = z
     krippendorff_alpha: z.number().min(-1).max(1),
     mean_abs_delta: z.number().min(0).max(100),
     escalation_rate: z.number().min(0).max(1),
+    // v0.3.3 (P1-6): null pairs stay in the statistics.
+    n_pairs_total: z.number().int().nonnegative().nullable().optional(),
+    n_pairs_numeric: z.number().int().nonnegative().nullable().optional(),
+    n_pairs_one_null: z.number().int().nonnegative().nullable().optional(),
+    n_pairs_both_null: z.number().int().nonnegative().nullable().optional(),
+    abstention_agreement: z.number().min(0).max(1).nullable().optional(),
+    support_band_alpha: z.number().min(-1).max(1).nullable().optional(),
   })
   .strict();
 

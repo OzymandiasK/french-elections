@@ -549,24 +549,28 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the 4-pillar audit-v0.3.2 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.3 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.3.2");
-    assert.equal(audit.corpus_version, "0.3.2");
+    assert.equal(audit.report_id, "audit-v0.3.3");
+    assert.equal(audit.corpus_version, "0.3.3");
     assert.equal(audit.total_candidates, 12);
-    assert.equal(audit.total_claims, 154);
-    assert.equal(audit.total_citations, 1157);
+    assert.equal(audit.total_claims, 151);
+    assert.equal(audit.total_citations, 1127);
     assert.equal(audit.citation_gate_pass_rate, 1);
     assert.equal(audit.bilingual_parity_pass_rate, 1);
     assert.equal(audit.french_typography_issue_count, 0);
     assert.equal(audit.overall_passed, false);
 
-    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (141 doubly-numeric pairs)
+    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (125 doubly-numeric pairs; v0.3.3 keeps
+    // the 12 one-sided pairs and the 1 null-null pair in the statistics, P1-6).
     assert.ok(audit.inter_rater_reliability);
-    assert.equal(audit.inter_rater_reliability.paired_claim_count, 141);
+    assert.equal(audit.inter_rater_reliability.paired_claim_count, 125);
+    assert.equal(audit.inter_rater_reliability.n_pairs_total, 138);
+    assert.equal(audit.inter_rater_reliability.n_pairs_one_null, 12);
+    assert.equal(audit.inter_rater_reliability.n_pairs_both_null, 1);
     assert.ok(audit.inter_rater_reliability.krippendorff_alpha >= 0.85);
 
     // Pillar 2: 12-candidate Coverage Symmetry (0 blocking gaps, 1 non-blocking riner partial_program note)
@@ -590,7 +594,7 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       "security_justice",
     ]);
 
-    // Pillars 3 & 4: Calibration v2 & Counterfactual Framing v2
+    // Pillars 3 & 4: Calibration v3 & Counterfactual Framing v3 (re-scored, deviation 41)
     assert.equal(audit.calibration_benchmark?.benchmark_size, 28);
     assert.equal(audit.counterfactual_framing?.sample_size, 28);
 

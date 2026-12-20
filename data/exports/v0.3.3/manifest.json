@@ -1,0 +1,115 @@
+{
+  "exported_at": "2026-12-20T18:33:28.740039Z",
+  "files": [
+    {
+      "filename": "audit_report.json",
+      "format": "json",
+      "record_count": 1,
+      "sha256": "f55b7c99706c6a689e6fcbf86cc6456ad079de5ae8c4d3447970a941089035d1",
+      "size_bytes": 6527
+    },
+    {
+      "filename": "candidates.csv",
+      "format": "csv",
+      "record_count": 12,
+      "sha256": "5ce9191c45ceae0087592e85177a59f8a984e8342efd5b31618e3855121557b4",
+      "size_bytes": 16526
+    },
+    {
+      "filename": "candidates.json",
+      "format": "json",
+      "record_count": 12,
+      "sha256": "088eb1a0c789c9745da13b4b3efdb63262db5e4837d00f00457554d34b4c3d73",
+      "size_bytes": 283984
+    },
+    {
+      "filename": "candidates.parquet",
+      "format": "parquet",
+      "record_count": 12,
+      "sha256": "942d772dcd56b25d42ccacce7808c9cef71f9937daa9891e3d3fb743702ab89d",
+      "size_bytes": 22181
+    },
+    {
+      "filename": "citations.bib",
+      "format": "bibtex",
+      "record_count": 1018,
+      "sha256": "286cc8f0465973c2b7345843b582b68b69db7b15ea336d6b98ac988b738f7359",
+      "size_bytes": 633709
+    },
+    {
+      "filename": "citations_apa.txt",
+      "format": "text",
+      "record_count": 1018,
+      "sha256": "9f24310286de98edb3df4cbda4bbe62de4d7062aca69e23a0b95eb3843c597ca",
+      "size_bytes": 421754
+    },
+    {
+      "filename": "claims.csv",
+      "format": "csv",
+      "record_count": 151,
+      "sha256": "7586c2e525703ce10a8f51c28a0a1bcda64df5360ac508e0ab45cc1bbf800f07",
+      "size_bytes": 862140
+    },
+    {
+      "filename": "claims.json",
+      "format": "json",
+      "record_count": 151,
+      "sha256": "7bd16f773154d9502bd02f9a8382fb72b97d0950461166b0b979a41e36aa2cf7",
+      "size_bytes": 2608629
+    },
+    {
+      "filename": "claims.parquet",
+      "format": "parquet",
+      "record_count": 151,
+      "sha256": "9088b3046d173cc5f6c693cedd8f0a96821146e024f4e6670d15ee2ba74708d9",
+      "size_bytes": 546620
+    },
+    {
+      "filename": "polls.csv",
+      "format": "csv",
+      "record_count": 832,
+      "sha256": "2447aecd5fe0167cd6bdb6a485738b3f69a08c29641acf60e39db5c325a3ebf3",
+      "size_bytes": 506399
+    },
+    {
+      "filename": "polls.json",
+      "format": "json",
+      "record_count": 74,
+      "sha256": "3c3eb17ce22ba889b837eb23db6c1313c0b55bf2b0eec2095f58f3305414975c",
+      "size_bytes": 257403
+    },
+    {
+      "filename": "polls.parquet",
+      "format": "parquet",
+      "record_count": 832,
+      "sha256": "e6ee7c65d76c7369493bf06a13f55de74bab6101a0bb5336b41e5211366f3903",
+      "size_bytes": 16683
+    },
+    {
+      "filename": "quiz_items.json",
+      "format": "json",
+      "record_count": 40,
+      "sha256": "8aba2fa91ce98e3b96223a9ba9220343fb388b9758fe810465cc5c1cda4f9518",
+      "size_bytes": 57568
+    },
+    {
+      "filename": "topic_briefs.json",
+      "format": "json",
+      "record_count": 12,
+      "sha256": "72acf405aed39fcd9746640edcb365a2d408f2bafe98b9a1265ac686bde41fcf",
+      "size_bytes": 99508
+    }
+  ],
+  "project_name": "France 2027 — Bas les masques",
+  "project_slug": "french-elections",
+  "record_counts": {
+    "candidates": 12,
+    "citations": 1018,
+    "claims": 151,
+    "poll_rows": 832,
+    "polls": 74,
+    "quiz_items": 40,
+    "topic_briefs": 12
+  },
+  "schema_version": "0.3.3"
+}

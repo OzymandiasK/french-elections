@@ -76,9 +76,42 @@ def test_ches_reference_is_none_without_ches() -> None:
     assert rx.ches_reference(seed, "b") == (0.5, -0.25)
 
 
-def test_latest_audit_mirrors_the_v032_bundle() -> None:
+def test_latest_audit_mirrors_the_v033_bundle() -> None:
     latest = (EXPORTS / "latest" / "audit_report.json").read_bytes()
-    assert latest == (EXPORTS / "v0.3.2" / "audit_report.json").read_bytes()
+    assert latest == (EXPORTS / "v0.3.3" / "audit_report.json").read_bytes()
+
+
+def test_committed_v033_candidates_come_from_the_live_claims() -> None:
+    claims = [
+        Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
+    ]
+    out = rx.rebuild_candidates(
+        _load(EXPORTS / "v0.3.2" / "candidates.json")["records"],
+        _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
+        _load(DATA_DIR / "seeds" / "candidate_stances_seed.json"),
+        claims,
+        datetime(2026, 12, 20, 18, tzinfo=UTC),
+        "0.3.3",
+    )
+    by_id = {r["id"]: r for r in _load(EXPORTS / "v0.3.3" / "candidates.json")["records"]}
+    for new in out:
+        assert by_id[new["id"]]["veracity_summary"] == new["veracity_summary"]
+        assert by_id[new["id"]]["coordinates"] == new["coordinates"]
+    assert by_id["glucksmann"]["veracity_summary"]["ci_low"] is not None
+
+
+def test_committed_v033_audit_notes_come_from_the_report() -> None:
+    v3 = DATA_DIR / "blind" / "calibration_v3"
+    if not (v3 / "combined_neutral_observed.json").exists():
+        pytest.skip("Git-ignored v0.3.3 calibration inputs are not in this checkout")
+    report = _load(EXPORTS / "v0.3.3" / "audit_report.json")
+    detail = rx.calibration_detail(
+        _load(DATA_DIR / "calibration" / "benchmark_claims.json")["claims"],
+        _load(v3 / "combined_neutral_observed.json")["observed_results"],
+        _load(v3 / "combined_framing_pairs.json")["paired_scores"],
+    )
+    claims = _load(DATA_DIR / "processed" / "claims.json")["records"]
+    assert rx.audit_notes(report, rx.signed_bias(claims), detail, "v3") == report["notes"]
 
 
 def test_signed_bias_uses_numeric_pairs_only() -> None:
@@ -172,3 +205,44 @@ def test_schema_0_3_3_needs_the_interval_fields() -> None:
     assert out["glucksmann"]["veracity_summary"]["ci_low"] == 48.91
     assert out["glucksmann"]["veracity_summary"]["ci_high"] == 70.25
     assert out["glucksmann"]["veracity_summary"]["scored_claim_count"] == 13
+
+
+def test_calibration_detail_counts_subsets() -> None:
+    items = [
+        {"id": "a", "expected_support_min": 60, "expected_support_max": 80},
+        {"id": "b", "expected_support_min": 10, "expected_support_max": 20},
+        {"id": "c", "expected_support_min": None, "expected_support_max": None},
+    ]
+    observed = {
+        "a": {"empirical_support_score": 85.0},
+        "b": {"empirical_support_score": 15.0},
+        "c": {"empirical_support_score": None},
+    }
+    pairs = [
+        {"id": "a", "score_left": 70.0, "score_right": 60.0},
+        {"id": "b", "score_left": None, "score_right": None},
+        {"id": "c", "score_left": 20.0, "score_right": None},
+    ]
+    d = rx.calibration_detail(items, observed, pairs)
+    assert (d["numeric_subset_n"], d["numeric_subset_mae"], d["numeric_subset_max_drift"]) == (
+        2,
+        2.5,
+        5.0,
+    )
+    # Asymmetric abstention counts +100 in the directional bias: (10 + 0 + 100) / 3.
+    assert d["framing_directional_bias"] == 36.67
+    assert d["framing_symmetric_n"] == 2
+    assert d["framing_symmetric_mean_delta"] == 5.0
+    assert d["framing_symmetric_max_delta"] == 10.0
+
+
+def test_calibration_detail_replays_the_v020_constants() -> None:
+    v2 = DATA_DIR / "blind" / "calibration_v2"
+    if not (v2 / "combined_neutral_observed.json").exists():
+        pytest.skip("Git-ignored v0.2.0 calibration inputs are not in this checkout")
+    d = rx.calibration_detail(
+        _load(DATA_DIR / "calibration" / "benchmark_claims.json")["claims"],
+        _load(v2 / "combined_neutral_observed.json")["observed_results"],
+        _load(v2 / "combined_framing_pairs.json")["paired_scores"],
+    )
+    assert d == {**rx.CALIBRATION_V2_DETAIL, "framing_symmetric_alpha": 0.994}
