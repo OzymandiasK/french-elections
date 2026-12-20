@@ -13,6 +13,7 @@ import typer
 
 from french_elections.claims_v1 import (
     marks,
+    packets,
     pool,
     propcheck,
     raw,
@@ -31,6 +32,10 @@ app = typer.Typer(
 OutDir = Annotated[Path, typer.Option("--out-dir", help="Folder for agent batch folders.")]
 Answers = Annotated[Path, typer.Option("--answers", help="Batch answers JSONL file.")]
 ScorerOpt = Annotated[str, typer.Option("--scorer", help="Scorer name: gemini or claude.")]
+FrozenOpt = typer.Option(
+    "--frozen-packets",
+    help="Use the locked frozen evidence packets (P2-9, future batches only).",
+)
 
 
 def _cfg(ctx: typer.Context) -> dict[str, Path]:
@@ -377,6 +382,61 @@ def sample(
     typer.echo(core.canonical_json(report))
 
 
+# --- Stage 2: frozen evidence packets (P2-9, future batches only) ----------------------------
+
+
+@app.command("build-packets")
+def build_packets(
+    ctx: typer.Context,
+    envelope: Annotated[Path, typer.Option("--envelope", help="Blind batch envelope JSON file.")],
+    out_dir: OutDir,
+) -> None:
+    """Write masked retrieval folders for the retriever role (sources only, no score)."""
+    cfg = _cfg(ctx)
+    manifest = packets.build_packets(envelope, out_dir, run_dir=cfg["run_dir"])
+    total = sum(entry["count"] for entry in manifest)
+    typer.echo(f"{len(manifest)} batches, {total} propositions")
+
+
+@app.command("check-retrieval")
+def check_retrieval(
+    ctx: typer.Context,
+    answers: Answers,
+    model_id: Annotated[str, typer.Option("--model-id", help="Retriever model identifier.")],
+    envelope: Annotated[Path, typer.Option("--envelope", help="Blind batch envelope JSON file.")],
+) -> None:
+    """Validate retriever answers and lock retrieval_candidates.json."""
+    cfg = _cfg(ctx)
+    result = packets.check_retrieval(cfg["run_dir"], answers, model_id, envelope_path=envelope)
+    typer.echo(
+        f"{packets.RETRIEVAL_CANDIDATES}: {result['kept']} propositions, "
+        f"{result['citations']} citations, {result['rejected']} rejected, "
+        f"lock {result['sha256'][:12]}"
+    )
+
+
+@app.command("freeze-packets")
+def freeze_packets(
+    ctx: typer.Context,
+    audit: Annotated[
+        Path, typer.Option("--audit", help="Live citation audit of retrieval_candidates.json.")
+    ],
+    envelope: Annotated[Path, typer.Option("--envelope", help="Blind batch envelope JSON file.")],
+    out_envelope: Annotated[
+        Path, typer.Option("--out-envelope", help="Envelope file with the frozen packets.")
+    ],
+) -> None:
+    """Freeze one masked evidence packet for each claim and lock packets.json."""
+    cfg = _cfg(ctx)
+    result = packets.freeze_packets(
+        cfg["run_dir"], audit, envelope_path=envelope, out_envelope_path=out_envelope
+    )
+    typer.echo(
+        f"{packets.PACKETS}: {result['packets']} packets, {result['citations']} citations, "
+        f"{result['rejected']} rejected, lock {result['packets_sha256'][:12]}"
+    )
+
+
 # --- Package 3: scoring, reconciliation, and Stage 4 -----------------------------------------
 
 
@@ -387,6 +447,7 @@ def score_folders(
     out_dir: OutDir,
     scorer: ScorerOpt,
     seed: Annotated[str | None, typer.Option("--seed", help="Optional seed override.")] = None,
+    frozen_packets: Annotated[bool, FrozenOpt] = False,
 ) -> None:
     """Write masked blind scoring folders of at most 12 propositions."""
     cfg = _cfg(ctx)
@@ -396,6 +457,7 @@ def score_folders(
         scorer,
         seed=seed,
         run_dir=cfg["run_dir"],
+        frozen_packets=frozen_packets,
     )
     total = sum(entry["count"] for entry in manifest)
     typer.echo(f"{len(manifest)} batches, {total} propositions")
@@ -414,6 +476,7 @@ def check_scores(
             help="Blind envelope: required for the missing, normative and cited-id checks.",
         ),
     ],
+    frozen_packets: Annotated[bool, FrozenOpt] = False,
 ) -> None:
     """Validate blind scores and lock scores_<scorer>.json and citations_<scorer>.json."""
     cfg = _cfg(ctx)
@@ -423,6 +486,7 @@ def check_scores(
         scorer,
         model_id,
         envelope_path=envelope,
+        frozen_packets=frozen_packets,
     )
     typer.echo(
         f"scores_{result['scorer']}.json: {result['kept']} kept, {result['rejected']} rejected, "
@@ -434,13 +498,13 @@ def check_scores(
 def reconcile(
     ctx: typer.Context,
     gemini_audit: Annotated[
-        Path,
+        Path | None,
         typer.Option("--gemini-audit", help="Live citation audit JSON for Gemini."),
-    ],
+    ] = None,
     claude_audit: Annotated[
-        Path,
+        Path | None,
         typer.Option("--claude-audit", help="Live citation audit JSON for Claude."),
-    ],
+    ] = None,
     envelope: Annotated[
         Path | None,
         typer.Option("--envelope", help="Optional blind envelope for Stage 4 context."),
@@ -449,15 +513,19 @@ def reconcile(
         float | None,
         typer.Option("--threshold", help="Optional cross-model score divergence threshold."),
     ] = None,
+    frozen_packets: Annotated[bool, FrozenOpt] = False,
 ) -> None:
     """Apply live citation audits, reconcile scores, and lock reconciled.json."""
     cfg = _cfg(ctx)
+    if not frozen_packets and (gemini_audit is None or claude_audit is None):
+        raise typer.BadParameter("--gemini-audit and --claude-audit are required")
     result = score.reconcile(
         cfg["run_dir"],
         gemini_audit,
         claude_audit,
         envelope_path=envelope,
         threshold=threshold,
+        frozen_packets=frozen_packets,
     )
     typer.echo(
         f"reconciled.json: {result['agreed']} agreed, {result['escalated']} escalated, "
