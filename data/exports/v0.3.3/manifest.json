@@ -1,11 +1,11 @@
 {
-  "exported_at": "2026-12-20T18:33:28.740039Z",
+  "exported_at": "2026-12-20T18:50:10.832097Z",
   "files": [
     {
       "filename": "audit_report.json",
       "format": "json",
       "record_count": 1,
-      "sha256": "f55b7c99706c6a689e6fcbf86cc6456ad079de5ae8c4d3447970a941089035d1",
+      "sha256": "9c35015b42cdd6ba8be652bc70e04fbcb1ec94dbeb47cf2aa88547fd23b6ed34",
       "size_bytes": 6527
     },
     {
@@ -19,7 +19,7 @@
       "filename": "candidates.json",
       "format": "json",
       "record_count": 12,
-      "sha256": "088eb1a0c789c9745da13b4b3efdb63262db5e4837d00f00457554d34b4c3d73",
+      "sha256": "e6757bb10eb979208ad2068c66a5623889581520906b36a8afe2973283bcf44b",
       "size_bytes": 283984
     },
     {
@@ -32,37 +32,37 @@
     {
       "filename": "citations.bib",
       "format": "bibtex",
-      "record_count": 1018,
-      "sha256": "286cc8f0465973c2b7345843b582b68b69db7b15ea336d6b98ac988b738f7359",
-      "size_bytes": 633709
+      "record_count": 1019,
+      "sha256": "7a0859a762391835edd49e7eb0bda56be379aa596926a0ac17ebeb39e93fad2b",
+      "size_bytes": 634226
     },
     {
       "filename": "citations_apa.txt",
       "format": "text",
-      "record_count": 1018,
-      "sha256": "9f24310286de98edb3df4cbda4bbe62de4d7062aca69e23a0b95eb3843c597ca",
-      "size_bytes": 421754
+      "record_count": 1019,
+      "sha256": "7824128c13d488f32101066eaefbed37b5af6bcaa52813d94adb8a0d7ae3114a",
+      "size_bytes": 422096
     },
     {
       "filename": "claims.csv",
       "format": "csv",
       "record_count": 151,
-      "sha256": "7586c2e525703ce10a8f51c28a0a1bcda64df5360ac508e0ab45cc1bbf800f07",
-      "size_bytes": 862140
+      "sha256": "d038091ab34e4026360e8f9eb85e28d45fe2ba53ffbd07f36eb4a08b8e7445e0",
+      "size_bytes": 862193
     },
     {
       "filename": "claims.json",
       "format": "json",
       "record_count": 151,
-      "sha256": "7bd16f773154d9502bd02f9a8382fb72b97d0950461166b0b979a41e36aa2cf7",
-      "size_bytes": 2608629
+      "sha256": "8432b20d6999f6425caa473d5ece808396fb8a700d090c610e11da05f76750cd",
+      "size_bytes": 2611413
     },
     {
       "filename": "claims.parquet",
       "format": "parquet",
       "record_count": 151,
-      "sha256": "9088b3046d173cc5f6c693cedd8f0a96821146e024f4e6670d15ee2ba74708d9",
-      "size_bytes": 546620
+      "sha256": "4a12b0cd1dd85170bab0d12cb45ce62935db4f15898ba748e3433ca92aa8a8bf",
+      "size_bytes": 546647
     },
     {
       "filename": "polls.csv",
@@ -75,7 +75,7 @@
       "filename": "polls.json",
       "format": "json",
       "record_count": 74,
-      "sha256": "3c3eb17ce22ba889b837eb23db6c1313c0b55bf2b0eec2095f58f3305414975c",
+      "sha256": "181113c3a662b6f35753216e9115132eeafc241366b7f511aa380f8504476a43",
       "size_bytes": 257403
     },
     {
@@ -89,14 +89,14 @@
       "filename": "quiz_items.json",
       "format": "json",
       "record_count": 40,
-      "sha256": "8aba2fa91ce98e3b96223a9ba9220343fb388b9758fe810465cc5c1cda4f9518",
+      "sha256": "0dce8653ffcef5f4f8767cecfc7add5279fd7845bad0e9667d679791a4047585",
       "size_bytes": 57568
     },
     {
       "filename": "topic_briefs.json",
       "format": "json",
       "record_count": 12,
-      "sha256": "72acf405aed39fcd9746640edcb365a2d408f2bafe98b9a1265ac686bde41fcf",
+      "sha256": "4aee53af09626a64575e3dda6d8a5a0da3262c06ef54af4b8b820054fbac2821",
       "size_bytes": 99508
     }
   ],
@@ -104,7 +104,7 @@
   "project_slug": "french-elections",
   "record_counts": {
     "candidates": 12,
-    "citations": 1018,
+    "citations": 1019,
     "claims": 151,
     "poll_rows": 832,
     "polls": 74,

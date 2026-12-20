@@ -1,23 +1,23 @@
 {
   "inputs": {
-    "claims": "/private/tmp/claude-501/s/713467505222/scratchpad/real/c5.json",
-    "claims_sha256": "b4b0de4a2d8a507ab3d5bab54f3d6c296cb6ad20437e3117a38bbf4be253f701",
+    "claims": "/private/tmp/claude-501/s/713467505222/scratchpad/replay/y5.json",
+    "claims_sha256": "ce1945bc3a8cab1ffc005f77eb4062342f06f06f10cab626cd85a1dc36ae99fa",
     "doi_metadata": "../data/processed/doi_metadata.json",
     "doi_metadata_sha256": "0e11a37a76956985b18edfcd17a47112988e907372447e64965d932ec4798f6a"
   },
   "schema_version": "retier-report-v1",
   "claim_count": 151,
-  "citation_count": 1127,
+  "citation_count": 1129,
   "tier_counts_before": {
     "1": 28,
-    "2": 950,
+    "2": 952,
     "3": 102,
     "4": 47
   },
   "tier_counts_after": {
-    "1": 85,
-    "2": 531,
-    "3": 476,
+    "1": 86,
+    "2": 533,
+    "3": 475,
     "4": 35
   },
   "transition_matrix": {
@@ -28,9 +28,9 @@
       "4": 0
     },
     "2": {
-      "1": 57,
-      "2": 527,
-      "3": 360,
+      "1": 58,
+      "2": 529,
+      "3": 359,
       "4": 6
     },
     "3": {
@@ -53,14 +53,14 @@
     "peer_reviewed_journal": 179,
     "secondary_summary": 95,
     "tier3_doi_prefix": 45,
+    "primary_legal_text_fiscal": 40,
     "independent_public_body_path": 39,
-    "primary_legal_text_fiscal": 39,
     "macro_model_institution": 37,
     "official_not_independent": 35,
     "hosted_copy_independent_body": 25,
     "meta_analysis_doi": 23,
-    "ssm_path": 21,
-    "court_or_judicial_body": 17,
+    "ssm_path": 22,
+    "court_or_judicial_body": 18,
     "primary_legal_text": 17,
     "working_paper_host": 17,
     "unclassified_fallback": 15,
@@ -70,9 +70,9 @@
     "non_journal_work_type": 9,
     "tier1_review_doi_prefix": 8,
     "ssm_venue_on_ministry_host": 6,
-    "official_host_unlisted": 5,
     "eu_preparatory_document": 4,
     "journal_article_index_page": 4,
+    "official_host_unlisted": 4,
     "venue_independent_body": 4,
     "executive_communication": 3,
     "tier1_assessment_host": 3,
@@ -86,16 +86,16 @@
   "rule_counts_changed": {
     "parliament": 210,
     "secondary_summary": 95,
-    "primary_legal_text_fiscal": 39,
+    "primary_legal_text_fiscal": 40,
     "official_not_independent": 32,
     "hosted_copy_official_body": 13,
     "court_decision_fiscal": 12,
     "non_journal_work_type": 9,
     "meta_analysis_doi": 6,
     "tier3_doi_prefix": 6,
-    "official_host_unlisted": 5,
     "press_host": 5,
     "eu_preparatory_document": 4,
+    "official_host_unlisted": 4,
     "executive_communication": 2,
     "peer_reviewed_journal": 2,
     "ssm_doi_prefix": 2,
@@ -4452,8 +4452,8 @@
       "doi": null,
       "venue_or_institution": "Official Journal of the European Union, L, 15.10.2026",
       "old_tier": 2,
-      "new_tier": 3,
-      "rule": "official_host_unlisted"
+      "new_tier": 1,
+      "rule": "primary_legal_text_fiscal"
     },
     {
       "claim_id": "batch_004b-c-65bdac43d8a1",

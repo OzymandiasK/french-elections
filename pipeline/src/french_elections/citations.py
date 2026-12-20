@@ -356,6 +356,7 @@ TIER_2_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
     ("ec.europa.eu", "/eurostat"),
     ("banque-france.fr", "/statistiques"),
     ("banque-france.fr", "/fr/statistiques"),
+    ("banque-france.fr", "/fr/publications-et-statistiques/statistiques"),
     ("interieur.gouv.fr", "/interstats"),
     ("immigration.interieur.gouv.fr", "/info-ressources/etudes-et-statistiques"),
     ("justice.gouv.fr", "/documentation/etudes-et-statistiques"),
@@ -429,6 +430,15 @@ PRIMARY_LEGAL_TEXT_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
     ("elysee.fr", "/en/french-presidency/constitution"),
     ("elysee.fr", "/la-presidence/la-constitution"),
     ("echr.coe.int", "/documents/d/echr/convention"),
+    # ELI address of an adopted EU act (regulation, directive, decision) in the Official
+    # Journal. Other data.europa.eu pages are datasets and keep their own rule.
+    ("data.europa.eu", "/eli/"),
+    # Full text of the Constitution on the Conseil constitutionnel site.
+    (
+        "conseil-constitutionnel.fr",
+        "/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution",
+    ),
+    ("conseil-constitutionnel.fr", "/la-constitution"),
 )
 
 # Courts and judicial bodies. Their decisions are primary legal texts.
@@ -522,6 +532,19 @@ SECONDARY_SUMMARY_DOMAINS: Final[frozenset[str]] = frozenset(
         "vie-publique.fr",
         "service-public.gouv.fr",
         "service-public.fr",
+        # Our World in Data: compiles series from primary statistical sources.
+        "ourworldindata.org",
+    }
+)
+
+# Scholarly platforms without a confirmed journal DOI (Tier 3). They host journal
+# articles, books and magazines, so the platform alone cannot show peer review.
+SCHOLARLY_PLATFORM_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "cairn.info",
+        "persee.fr",
+        "journals.openedition.org",
+        "hal.science",
     }
 )
 
@@ -694,6 +717,14 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
 # their own decisions and studies, but they cannot count as Tier 1-2 evidence.
 TIER_3_PUBLIC_AGENCY_DOMAINS: Final[frozenset[str]] = frozenset(
     {
+        # Social protection bodies: Urssaf (contribution collection), Unédic
+        # (unemployment insurance) and France Travail (public employment service).
+        "urssaf.org",
+        "urssaf.fr",
+        "unedic.org",
+        "francetravail.org",
+        "francetravail.fr",
+        "france-travail.fr",
         # ANIL: Agence nationale pour l'information sur le logement, a State-approved
         # association (not a public body in law) that publishes legal and housing studies.
         "anil.org",
@@ -1366,6 +1397,8 @@ def get_default_tier_4_disclosure(
 
     The think-tank registry comes first. Then press hosts get the generic press disclosure,
     and executive communication gets the "communication of the executive" disclosure.
+    A source that only the conservative fallback put in Tier 4 gets no default: a person
+    must write its orientation, and the gate and the re-tier report it until then.
 
     Args:
         url: Source URL (optional).
@@ -1695,6 +1728,10 @@ def explain_evidence_tier(
         # 13. Official bodies that are not independent.
         if _host_matches(host, TIER_3_PUBLIC_AGENCY_DOMAINS):
             return TierDecision(t3, "official_not_independent")
+
+        # 13b. Scholarly platform without a confirmed journal DOI.
+        if _host_matches(host, SCHOLARLY_PLATFORM_DOMAINS):
+            return TierDecision(t3, "scholarly_platform")
 
         # 15a. Unlisted official host: official, but not an independent body.
         if _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES):
@@ -3383,10 +3420,10 @@ class CitationGate:
         effective_disclosure = citation.orientation_disclosure
         orientation_disclosure_attached = False
         if classified_tier == EvidenceTier.TIER_4 and effective_disclosure is None:
-            registered_disclosure = get_tier_4_orientation_disclosure(
+            registered_disclosure = get_default_tier_4_disclosure(
                 url=resolved_url,
                 venue_or_institution=effective_venue,
-            ) or get_tier_4_orientation_disclosure(
+            ) or get_default_tier_4_disclosure(
                 url=raw_url,
                 venue_or_institution=citation.venue_or_institution,
             )
@@ -3667,6 +3704,7 @@ __all__ = [
     "compute_verbatim_match",
     "explain_evidence_tier",
     "get_default_tier_4_disclosure",
+    "SCHOLARLY_PLATFORM_DOMAINS",
     "is_executive_communication",
     "is_press_host",
     "extract_domain",

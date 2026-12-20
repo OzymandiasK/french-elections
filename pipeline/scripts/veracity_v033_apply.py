@@ -268,6 +268,7 @@ def _work_key(cit: dict[str, Any]) -> str:
 def dedup_citations(data: dict[str, Any]) -> dict[str, Any]:
     """Merge citations of one claim that point to the same source (URL, DOI or work)."""
     merged = []
+    kept_apart: list[dict[str, Any]] = []
     for record in data["records"]:
         keep: list[dict[str, Any]] = []
         seen: dict[str, dict[str, Any]] = {}
@@ -283,6 +284,19 @@ def dedup_citations(data: dict[str, Any]) -> dict[str, Any]:
                 if k
             ]
             first = next((seen[k] for k in keys if k in seen), None)
+            if first is not None and first.get("stance") != cit.get("stance"):
+                # Two passages of one work with different stances: merging would hide
+                # one of them (final review of v0.3.3), so both stay.
+                kept_apart.append(
+                    {
+                        "claim_id": record["id"],
+                        "citations": [first["id"], cit["id"]],
+                        "stances": [first.get("stance"), cit.get("stance")],
+                        "keys": keys,
+                    }
+                )
+                keep.append(cit)
+                continue
             if first is None:
                 keep.append(cit)
                 for k in keys:
@@ -310,6 +324,7 @@ def dedup_citations(data: dict[str, Any]) -> dict[str, Any]:
             ids = [remap.get(i, i) for i in school["citation_ids"]]
             school["citation_ids"] = list(dict.fromkeys(ids))
     _record_change("dedup_citations", merged)
+    _record_change("dedup_citations_kept_apart", kept_apart)
     return data
 
 

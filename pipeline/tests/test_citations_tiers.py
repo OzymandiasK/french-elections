@@ -544,3 +544,38 @@ def test_every_decision_has_a_rule_name() -> None:
         "official_host_unlisted",
         "unclassified_fallback",
     ]
+
+
+# --- Final review of v0.3.3 -------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("url", "rule"),
+    [
+        ("https://www.cairn.info/revue-economique-2020-1-page-1.htm", "scholarly_platform"),
+        ("https://www.persee.fr/doc/estat_0336-1454_1998_num_311_1_2604", "scholarly_platform"),
+        ("https://www.unedic.org/publications/x", "official_not_independent"),
+        ("https://www.urssaf.org/accueil/statistiques.html", "official_not_independent"),
+        ("https://www.francetravail.org/statistiques-analyses/x", "official_not_independent"),
+        ("https://ourworldindata.org/grapher/x", "secondary_summary"),
+    ],
+)
+def test_common_hosts_are_not_left_to_the_fallback(url: str, rule: str) -> None:
+    decision = explain_evidence_tier(url=url)
+    assert decision.rule == rule
+    assert decision.tier == EvidenceTier.TIER_3
+
+
+def test_eli_address_of_an_eu_act_is_a_primary_legal_text() -> None:
+    url = "https://data.europa.eu/eli/reg/2026/2280/oj"
+    fiscal = explain_evidence_tier(url=url, claim_type="fiscal_legal_feasibility")
+    assert (fiscal.tier, fiscal.rule) == (EvidenceTier.TIER_1, "primary_legal_text_fiscal")
+    assert explain_evidence_tier(url=url).tier == EvidenceTier.TIER_2
+    dataset = explain_evidence_tier(url="https://data.europa.eu/data/datasets/x")
+    assert dataset.tier == EvidenceTier.TIER_3
+
+
+def test_fallback_tier_4_source_needs_a_written_disclosure() -> None:
+    url = "https://unknown-blog.example/post"
+    assert explain_evidence_tier(url=url).rule == "unclassified_fallback"
+    assert get_default_tier_4_disclosure(url=url) is None

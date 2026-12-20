@@ -885,7 +885,7 @@ def _apply_citation_audit(
         if updated["tier"] == EvidenceTier.TIER_4.value and not updated.get(
             "orientation_disclosure"
         ):
-            disclosure = citations.get_tier_4_orientation_disclosure(
+            disclosure = citations.get_default_tier_4_disclosure(
                 url=updated.get("url"),
                 venue_or_institution=updated.get("venue_or_institution"),
             )

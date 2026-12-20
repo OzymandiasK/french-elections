@@ -1,10 +1,10 @@
 {
   "counts": {
-    "citations": 1127,
+    "citations": 1129,
     "no_excerpt": 181,
     "not_found": 436,
-    "exact": 282,
-    "no_text": 155,
+    "exact": 283,
+    "no_text": 156,
     "partial": 33,
     "title_only": 38,
     "short": 2
@@ -7015,6 +7015,12 @@
     },
     {
       "claim_id": "batch_004b-c-25f093832088",
+      "citation_id": "conseil_etat_2026_courtes_peines",
+      "url": "https://www.conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
+      "result": "no_text"
+    },
+    {
+      "claim_id": "batch_004b-c-25f093832088",
       "citation_id": "grenet_2024_em_sweden",
       "url": "https://doi.org/10.1016/j.jpubeco.2023.105051",
       "similarity": 0.4237,
@@ -7561,6 +7567,15 @@
       "similarity": 1.0,
       "excerpt_tokens": 30,
       "quote_chars": 186,
+      "result": "exact"
+    },
+    {
+      "claim_id": "batch_004b-c-2acb15e4acf5",
+      "citation_id": "depp-syn8-2026-long",
+      "url": "https://www.education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
+      "similarity": 1.0,
+      "excerpt_tokens": 11,
+      "quote_chars": 79,
       "result": "exact"
     },
     {

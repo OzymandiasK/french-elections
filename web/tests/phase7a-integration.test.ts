@@ -558,7 +558,7 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     assert.equal(audit.corpus_version, "0.3.3");
     assert.equal(audit.total_candidates, 12);
     assert.equal(audit.total_claims, 151);
-    assert.equal(audit.total_citations, 1127);
+    assert.equal(audit.total_citations, 1129);
     assert.equal(audit.citation_gate_pass_rate, 1);
     assert.equal(audit.bilingual_parity_pass_rate, 1);
     assert.equal(audit.french_typography_issue_count, 0);

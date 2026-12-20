@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-20T18:33:28.740039Z",
+  "exported_at": "2026-12-20T18:50:10.832097Z",
   "filters_applied": {},
   "record_count": 151,
   "records": [
@@ -1633,6 +1633,28 @@
           "url": "https://conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
           "venue_or_institution": "Conseil d'État (avis consultatif au Gouvernement)",
           "verbatim_quote": "aucun principe constitutionnel ne fait obstacle",
+          "verification_source": "http",
+          "verified_at": "2026-12-19T00:00:00+01:00",
+          "year": 2026
+        },
+        {
+          "archive_local_path": null,
+          "archive_sha256": null,
+          "archive_url": null,
+          "authors": [
+            "Conseil d'État"
+          ],
+          "doi": null,
+          "excerpt": "Depuis la loi n° 2019-222 du 23 mars 2019, l'article 132-19 du code pénal interdit uniquement le prononcé d'une peine d'emprisonnement ferme inférieure ou égale à un mois. Entre 2019 et 2024, les peines d'un à six mois sont passées de 86 564 à 67 702 (-22 %) tandis que celles de six mois à un an sont passées de 27 786 à 41 947 (+51 %).",
+          "id": "conseil_etat_2026_courtes_peines",
+          "orientation_disclosure": null,
+          "published_on": null,
+          "stance": "contradicting",
+          "tier": 2,
+          "title": "Avis relatif à l'expérimentation des courtes peines",
+          "url": "https://www.conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
+          "venue_or_institution": "Conseil d'État (avis rendu sur saisine du 30 décembre 2025)",
+          "verbatim_quote": null,
           "verification_source": "http",
           "verified_at": "2026-12-19T00:00:00+01:00",
           "year": 2026
@@ -7506,6 +7528,28 @@
           "url": "https://www.education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
           "venue_or_institution": "DEPP, ministère de l'Éducation nationale",
           "verbatim_quote": "les travaux récents sur données françaises font globalement \nconsensus quant à un effet positif de la réduction des effectifs par classe sur la réussite scolaire, au \nmoins à court terme",
+          "verification_source": "http",
+          "verified_at": "2026-12-19T00:00:00+01:00",
+          "year": 2026
+        },
+        {
+          "archive_local_path": null,
+          "archive_sha256": "df32a39198f0af04b4417d4bb4a624bef0fd3ac9774c020b66d7c6b7ff062f0c",
+          "archive_url": "https://web.archive.org/web/20260305010956/https://www.education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
+          "authors": [
+            "Axelle Charpentier"
+          ],
+          "doi": null,
+          "excerpt": "Plusieurs éléments peuvent éclairer l'absence d'effets persistants observée ici.",
+          "id": "depp-syn8-2026-long",
+          "orientation_disclosure": null,
+          "published_on": null,
+          "stance": "contradicting",
+          "tier": 2,
+          "title": "Réduction de la taille de classe en éducation prioritaire : que nous apprennent les données de la DEPP ? (Synthèse de la DEPP n° 8)",
+          "url": "https://www.education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
+          "venue_or_institution": "DEPP, ministère de l'Éducation nationale",
+          "verbatim_quote": "Plusieurs éléments peuvent éclairer l’absence d’effets persistants observée ici",
           "verification_source": "http",
           "verified_at": "2026-12-19T00:00:00+01:00",
           "year": 2026
@@ -17210,7 +17254,7 @@
             "Conseil d’analyse économique"
           ],
           "doi": null,
-          "excerpt": null,
+          "excerpt": "Les effets des exonérations de cotisations sociales, enseignements d’un workshop international",
           "id": "cit-b2-s1-i4-cae-exo",
           "orientation_disclosure": null,
           "published_on": null,
@@ -18250,7 +18294,7 @@
           "orientation_disclosure": null,
           "published_on": null,
           "stance": "supporting",
-          "tier": 3,
+          "tier": 1,
           "title": "Regulation (EU) 2026/2280 of the European Parliament and of the Council of 7 October 2026 establishing a common system for the return of third-country nationals staying illegally in the Union, and repealing Directive 2008/115/EC (PE-CONS 40/26)",
           "url": "https://data.europa.eu/eli/reg/2026/2280/oj",
           "venue_or_institution": "Official Journal of the European Union, L, 15.10.2026",

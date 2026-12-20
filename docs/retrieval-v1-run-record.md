@@ -612,6 +612,26 @@ After steps 8 to 11: 366 citations have a `verbatim_quote`, 140 excerpts are emp
 
 The two failures come from abstentions: `cal-12` (one wording abstains, delta 100) and `cal-25` (both abstain). Without them, 27 framing pairs have a mean shift of 3.69 and alpha 0.986. Cost: Claude Code subagents and Antigravity only; API USD 0.
 
+### Veracity review fixes v0.3.3: fixes after the final review (deviation 44, 2026-12-20)
+
+A fresh Opus 5.5 review subagent read the code diff `2ff6d10..HEAD` (212,275 tokens). The orchestrator tested each finding before a change.
+
+| Finding | Test | Action |
+|---|---|---|
+| `cairn.info`, `persee.fr`, Urssaf, Unédic, France Travail and Our World in Data fall to Tier 4 with no default disclosure | `explain_evidence_tier` gave rule `unclassified_fallback`; 0 cases in the corpus | New host rules: scholarly platforms and social protection bodies are Tier 3, Our World in Data is a Tier 3 summary |
+| `data.europa.eu/eli/reg/2026/2280/oj` (an EU regulation) is Tier 3 | Rule `official_host_unlisted` | ELI addresses are primary legal texts: Tier 1 for a fiscal or legal claim, else Tier 2 |
+| The citation merge of step 5 keeps the first stance | 2 of 10 merges joined copies with different stances (contextual/contradicting on `batch_004b-c-25f093832088`; supporting/contradicting on `batch_004b-c-2acb15e4acf5`) | Merge only citations with the same stance; record the others as `dedup_citations_kept_apart` |
+| The citation gate uses only the think-tank list for a default Tier 4 disclosure | Code read | The gate, the packet builder and the scorer use `get_default_tier_4_disclosure` (think tank, press, executive), as the re-tier does |
+| Constitution page and Banque de France statistics paths | No case in the corpus | Path rules added |
+
+Not changed: a generic "not classified" disclosure for the fallback. Two existing tests protect the rule that a person writes the orientation of an unknown Tier 4 source. Not changed: `archive_sha256` is the hash of the direct copy, not of the Wayback snapshot; the schema text says so. Not changed: the web rounds half up and Python half to even; no current score is at a .xx5 boundary.
+
+Replay. The orchestrator replayed the chain from step 3 (`f87e08328d36`) with the fixed script. Step 4 gave `4f86fc596126` again, not the `b7ebd90284c9` that the step table records: the table hashes for steps 4 to 6 came from an earlier run. The replay of steps 4 to 7 with the old merge rule gave the committed records exactly (only `exported_at` and the EU tier differed). With the new rule: step 5 `ce1945bc3a8c` (1,129 citations, 8 merges, 2 kept apart), step 6 `5a867b3b0a19`, step 7 `37c53e1f3aa8`. Then `archive apply` (884 `archive_url`, 873 SHA-256, 45 local paths), `archive verbatim` (exact 283, partial 33, not found 436, no text 156) and the excerpt step (50 filled) ran again.
+
+The replay also corrected an orchestrator error: the rejected excerpt of `clm-2026-glucksmann-yt-01` / `cit-b2-s1-i4-cae-exo` had been set to empty by hand; its value before step 11 was the title, and the replay keeps the title.
+
+Result: 1,129 citations; tiers T1 86, T2 533, T3 475, T4 35; a second re-tier changes 0 citations. No score, consensus or interval changes; 17 of 66 pairs stay separable. `claims.json` `36bba4369594`, summary `ed5acf36abc4`, change file `99fd76514591`, re-tier report `d84a82a42506`. Bundle `data/exports/v0.3.3/` built again: 15 files, 0 SHA-256 mismatches (manifest `786bb651523b`, audit `9c35015b42cd`, candidates `e6757bb10eb9`). The audit gates do not change (total citations 1,129).
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -655,3 +675,4 @@ The two failures come from abstentions: `cal-12` (one wording abstains, delta 10
 - 2026-12-20 10:35 UTC: open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35).
 - 2026-12-20 16:50 UTC (approximate): veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).
 - 2026-12-20 18:38 UTC: veracity review fixes v0.3.3, steps 8 to 12 (archive, recheck of 34, verbatim quotes, excerpts, audit-v0.3.3 and bundle; deviations 40 to 42).
+- 2026-12-20 18:51 UTC: fixes after the final review (deviation 44); replay of steps 4 to 11; bundle built again.

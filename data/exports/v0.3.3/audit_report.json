@@ -146,7 +146,7 @@
     "symmetry_index": 0.7950619061330262
   },
   "french_typography_issue_count": 0,
-  "generated_at": "2026-12-20T18:31:13.665816Z",
+  "generated_at": "2026-12-20T18:50:08.620492Z",
   "inter_rater_reliability": {
     "abstention_agreement": 0.9130434782608695,
     "escalation_rate": 0.4492753623188406,
@@ -166,6 +166,6 @@
   "overall_passed": false,
   "report_id": "audit-v0.3.3",
   "total_candidates": 12,
-  "total_citations": 1127,
+  "total_citations": 1129,
   "total_claims": 151
 }

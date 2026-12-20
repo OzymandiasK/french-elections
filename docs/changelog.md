@@ -6,17 +6,17 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ## [v0.3.3] — not released (branch `claude/veracity-p1-p3-929aa2`, waits for the owner)
 
-Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 43 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
+Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
 
 ### Changed — claims (P1-1, P1-2, P1-3, P1-6, P2-11)
 - 3 duplicate claims removed (154 → 151); a new meaning check finds same-candidate duplicates in future batches.
 - 13 "should" claims are `normative_value` and have no score (138 evaluated, 129 scored). A new gate rejects such propositions before Stage 3.
-- 106 checked corrections of citations and texts (package F); 10 duplicate citations inside a claim merged (1,157 → 1,127).
+- 106 checked corrections of citations and texts (package F); 8 duplicate citations inside a claim merged (1,157 → 1,129); 2 copies with a different stance stay apart.
 - 13 one-sided cross-model pairs filled; the agreement statistics keep null pairs (pair counts, abstention agreement, support-band alpha).
 
 ### Changed — evidence tiers (P1-4, P3-13; deviation 36 replaces deviation 27)
 - Explicit tier rules: ministry and parliament pages are Tier 3, ministry press releases Tier 4, working papers Tier 3, meta-analyses Tier 1; the venue text cannot promote a press host; legal and fiscal claims use primary texts as Tier 1.
-- `fe-pipeline retier` and a Crossref cache (`data/processed/doi_metadata.json`). Tiers on 1,127 citations: T1 28 → 85, T2 950 → 531, T3 102 → 476, T4 47 → 35. 2 claims go from high to moderate consensus (deviation 39).
+- `fe-pipeline retier` and a Crossref cache (`data/processed/doi_metadata.json`). Tiers on 1,129 citations: T1 28 → 86, T2 952 → 533, T3 102 → 475, T4 47 → 35. 2 claims go from high to moderate consensus (deviation 39).
 
 ### Added — uncertainty on the site (P1-5, P2-10, P2-12)
 - 95 % bootstrap interval, scored-claim count, band span, "few claims" mark (below 8, Riner) and near-edge mark; no ranking; balanced score by domain and claim type; weight-sensitivity table on `/methode#incertitude`. Built by `fe-pipeline veracity summary` (`data/processed/veracity_summary.json`; 17 of 66 pairs separable).
@@ -25,7 +25,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 ### Added — sources (P1-7, P1-8)
 - `excerpt` is the coder's summary; new `verbatim_quote` holds exact page text only. Stricter passage check (0.60 overlap, 5 shared words); a PDF without text fails.
 - `fe-pipeline archive` (run, apply, verbatim, recheck): Wayback availability, Save Page Now (at most 1 request each 5 s), SHA-256 of each copy. Raw copies stay out of Git.
-- 883 of 1,127 citations now have `archive_url` (before: 0); 366 have a `verbatim_quote`; 50 empty excerpts filled with exact page text. 32 of the 34 "could not open" citations open now.
+- 884 of 1,129 citations now have `archive_url` (before: 0); 366 have a `verbatim_quote`; 50 empty excerpts filled with exact page text. 32 of the 34 "could not open" citations open now.
 
 ### Added — method (P1-6, P2-9, P3-14, P3-15, P3-16)
 - Calibration benchmark and framing test re-scored by both families on the current Stage 3 instruction (deviation 41). audit-v0.3.3: coverage, agreement (alpha 0.909 on 125 numeric pairs, null pairs kept), quiz and typography pass; calibration (MAE 8.25) and framing (mean shift 7.12) still fail; `overall_passed` is false.

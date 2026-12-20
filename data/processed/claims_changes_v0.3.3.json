@@ -1437,35 +1437,6 @@
     "dedup_citations": [
       {
         "claim_id": "batch_004b-c-25f093832088",
-        "kept": "ce_avis_courtes_peines_2026",
-        "keys": [
-          "url://conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
-          "work:avis relatif à l expérimentation des courtes peines|2026|conseil d'état"
-        ],
-        "record": {
-          "archive_url": null,
-          "authors": [
-            "Conseil d'État"
-          ],
-          "doi": null,
-          "excerpt": "Depuis la loi n° 2019-222 du 23 mars 2019, l'article 132-19 du code pénal interdit uniquement le prononcé d'une peine d'emprisonnement ferme inférieure ou égale à un mois. Entre 2019 et 2024, les peines d'un à six mois sont passées de 86 564 à 67 702 (-22 %) tandis que celles de six mois à un an sont passées de 27 786 à 41 947 (+51 %).",
-          "id": "conseil_etat_2026_courtes_peines",
-          "orientation_disclosure": null,
-          "stance": "contradicting",
-          "tier": 2,
-          "title": "Avis relatif à l'expérimentation des courtes peines",
-          "url": "https://www.conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
-          "venue_or_institution": "Conseil d'État (avis rendu sur saisine du 30 décembre 2025)",
-          "verification_source": "http",
-          "verified_at": "2026-12-19T00:00:00+01:00",
-          "year": 2026
-        },
-        "removed": "conseil_etat_2026_courtes_peines",
-        "stance_kept": "contextual",
-        "stance_removed": "contradicting"
-      },
-      {
-        "claim_id": "batch_004b-c-25f093832088",
         "kept": "henneguelle_2016_em_france",
         "keys": [
           "doi:10.1086/690005",
@@ -1526,35 +1497,6 @@
         "removed": "insee_premiere_1910_2022",
         "stance_kept": "supporting",
         "stance_removed": "supporting"
-      },
-      {
-        "claim_id": "batch_004b-c-2acb15e4acf5",
-        "kept": "depp-syn8-2026-court",
-        "keys": [
-          "url://education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
-          "work:réduction de la taille de classe en éducation prioritaire que nous apprennent les données de la depp synthèse de la depp n 8|2026|axelle charpentier"
-        ],
-        "record": {
-          "archive_url": null,
-          "authors": [
-            "Axelle Charpentier"
-          ],
-          "doi": null,
-          "excerpt": "Plusieurs éléments peuvent éclairer l'absence d'effets persistants observée ici.",
-          "id": "depp-syn8-2026-long",
-          "orientation_disclosure": null,
-          "stance": "contradicting",
-          "tier": 2,
-          "title": "Réduction de la taille de classe en éducation prioritaire : que nous apprennent les données de la DEPP ? (Synthèse de la DEPP n° 8)",
-          "url": "https://www.education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
-          "venue_or_institution": "DEPP, ministère de l'Éducation nationale",
-          "verification_source": "http",
-          "verified_at": "2026-12-19T00:00:00+01:00",
-          "year": 2026
-        },
-        "removed": "depp-syn8-2026-long",
-        "stance_kept": "supporting",
-        "stance_removed": "contradicting"
       },
       {
         "claim_id": "batch_004b-c-2acb15e4acf5",
@@ -1741,6 +1683,38 @@
         "removed": "arondine_einav_finkelstein_2013",
         "stance_kept": "contradicting",
         "stance_removed": "contradicting"
+      }
+    ],
+    "dedup_citations_kept_apart": [
+      {
+        "citations": [
+          "ce_avis_courtes_peines_2026",
+          "conseil_etat_2026_courtes_peines"
+        ],
+        "claim_id": "batch_004b-c-25f093832088",
+        "keys": [
+          "url://conseil-etat.fr/avis-consultatifs/derniers-avis-rendus/au-gouvernement/avis-relatif-a-l-experimentation-des-courtes-peines",
+          "work:avis relatif à l expérimentation des courtes peines|2026|conseil d'état"
+        ],
+        "stances": [
+          "contextual",
+          "contradicting"
+        ]
+      },
+      {
+        "citations": [
+          "depp-syn8-2026-court",
+          "depp-syn8-2026-long"
+        ],
+        "claim_id": "batch_004b-c-2acb15e4acf5",
+        "keys": [
+          "url://education.gouv.fr/sites/default/files/document/r-duction-de-la-taille-de-classe-en-ducation-prioritaire-que-nous-apprennent-les-donn-es-de-la-depp--478949.pdf",
+          "work:réduction de la taille de classe en éducation prioritaire que nous apprennent les données de la depp synthèse de la depp n 8|2026|axelle charpentier"
+        ],
+        "stances": [
+          "supporting",
+          "contradicting"
+        ]
       }
     ],
     "dedup_claims": [
