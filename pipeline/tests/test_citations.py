@@ -176,7 +176,8 @@ class TestEvidenceTierClassification:
                 True,
                 True,
             ),
-            (None, None, "Méta-analyse sur le salaire minimum", False, False),
+            (None, "10.1257/pol.2025.001", "Méta-analyse sur le salaire minimum", False, False),
+            (None, None, "Cochrane Database of Systematic Reviews", False, False),
         ],
     )
     def test_tier_1_classification(
@@ -219,39 +220,24 @@ class TestEvidenceTierClassification:
                 "Conseil constitutionnel",
                 False,
             ),
-            ("https://www.vie-publique.fr/rapports/12345", "Vie-publique", False),
             ("https://drees.solidarites-sante.gouv.fr/publications/etudes", "DREES", False),
             ("https://dares.travail-emploi.gouv.fr/donnees/chomage", "DARES", False),
             ("https://www.cor-retraites.fr/node/600", "COR", False),
             ("https://publications.europa.eu/resource/cellar/abc/DOC_1", "EUR-Lex", False),
             ("https://curia.europa.eu/site/upload/docs/cp210192en.pdf", "CJEU", False),
             ("https://www.education.gouv.fr/sites/default/files/depp.pdf", "DEPP", False),
-            ("https://www.justice.gouv.fr/sites/default/files/rapport.pdf", "Justice", False),
-            ("https://www.data.gouv.fr/datasets/plf-2026", "data.gouv.fr", False),
             ("https://www.cre.fr/fileadmin/Documents/CP_CRE.pdf", "CRE", False),
-            ("https://www2.assemblee-nationale.fr/static/17/PLF2025.pdf", "AN", False),
             ("https://en.asnr.fr/sites/enasnr/files/Report-2025.pdf", "ASNR", False),
-            ("https://bofip.impots.gouv.fr/bofip/14705-PGP.html", "BOFiP", False),
             ("https://www.irdes.fr/documentation/syntheses/assistants.pdf", "IRDES", False),
             ("https://www.nao.org.uk/wp-content/uploads/2014/02/report.pdf", "NAO", False),
             ("https://www.acer.europa.eu/sites/default/files/assessment.pdf", "ACER", False),
-            ("https://data.consilium.europa.eu/doc/document/PE-6/en/pdf", "Council EU", False),
-            ("https://prd.frontex.europa.eu/wp-content/uploads/doc.pdf", "Frontex", False),
-            ("https://economy-finance.ec.europa.eu/economic-surveillance/france_en", "EC", False),
-            ("https://defence-industry-space.ec.europa.eu/asap_en", "EC DEFIS", False),
-            ("https://www.senat.fr/rap/a25-654/a25-654-syn.pdf", "Sénat", False),
-            (
-                "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971",
-                "Service-public.gouv.fr (DILA)",
-                False,
-            ),
             (
                 "https://www.statistiques.developpement-durable.gouv.fr/bilan-annuel-des-transports-en-2024",
                 "SDES",
                 False,
             ),
             (
-                "https://www.fonction-publique.gouv.fr/files/files/publications/ra_2025.pdf",
+                "https://www.fonction-publique.gouv.fr/files/files/publications/vue-rapport-annuel/ra_2025.pdf",
                 "DGAFP",
                 False,
             ),
@@ -265,36 +251,17 @@ class TestEvidenceTierClassification:
                 "DGDDI",
                 False,
             ),
-            ("https://sante.gouv.fr/IMG/pdf/rapport_securite.pdf", "Ministère de la Santé", False),
             (
                 "https://ansm.sante.fr/qui-sommes-nous/rapport-dactivite-2025",
                 "ANSM",
                 False,
             ),
-            ("https://igas.gouv.fr/sites/igas/files/2025-07/rapport.pdf", "IGAS", False),
             (
                 "https://www.impots.gouv.fr/dgfip-statistiques-les-impots-de-production-en-2024",
                 "DGFiP",
                 False,
             ),
-            (
-                "https://www.entreprises.gouv.fr/files/files/presse/2026/barometre.pdf",
-                "DGE",
-                False,
-            ),
-            ("https://www.bmvg.de/de/aktuelles/deutschland-investiert", "BMVg", False),
-            ("https://www.bundestag.de/dokumente/textarchiv/2026/kw48", "Bundestag", False),
             ("https://www.echr.coe.int/documents/d/echr/convention_eng", "ECHR", False),
-            (
-                "https://research.europarl.europa.eu/EPRS_BRI(2025)775908",
-                "European Parliamentary Research Service",
-                False,
-            ),
-            (
-                "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration",
-                "NATO",
-                False,
-            ),
             ("https://nces.ed.gov/programs/coe/indicator/cnu", "NCES", False),
             (
                 "https://juricaf.org/arret/CONSEILDELEUROPE-COUREUROPEENNEDESDROITSDELHOMME-20210722-001211119",
@@ -452,32 +419,35 @@ class TestEvidenceTierClassification:
     @pytest.mark.parametrize(
         ("url", "venue", "expected"),
         [
-            # Structural rule: hosts under gouv.fr and europa.eu are official sources (Tier 2).
+            # P1-3: a ministry press release is executive communication (Tier 4).
             (
                 "https://presse.economie.gouv.fr/communique-de-presse-budget-2026/",
                 "Ministère de l'Économie (communiqué de presse)",
-                EvidenceTier.TIER_2,
+                EvidenceTier.TIER_4,
             ),
+            # P1-3: the European Commission is official but not independent (Tier 3).
             (
                 "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en",
                 "European Commission, DG CLIMA",
-                EvidenceTier.TIER_2,
+                EvidenceTier.TIER_3,
             ),
+            # Explicit Tier 2 entry: EU environmental data agency.
             (
                 "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions",
                 "European Environment Agency",
                 EvidenceTier.TIER_2,
             ),
+            # P1-3: an unlisted official host is Tier 3 (no generic Tier 2 fallback).
             (
                 "https://www.hcfea.gouv.fr/sites/default/files/rapport-accueil-enfants.pdf",
                 "Haut Conseil de la famille, de l'enfance et de l'âge",
-                EvidenceTier.TIER_2,
+                EvidenceTier.TIER_3,
             ),
-            # Explicit Tier 2 entry: State public administrative body.
+            # P1-3: a State public administrative body is official but not independent.
             (
                 "https://www.cleiss.fr/docs/regimes/regime_france.html",
                 "CLEISS",
-                EvidenceTier.TIER_2,
+                EvidenceTier.TIER_3,
             ),
             # Explicit Tier 3 entries: official agencies and local authority, not independent.
             (
@@ -1030,10 +1000,10 @@ class TestCitationGateApiResolution:
                 )
             )
 
-        assert pdf_res.verified is True
+        # P1-7: a PDF with no extractable text is not verified (it was a warning before).
+        assert pdf_res.verified is False
         assert pdf_res.passage_verified is None
-        assert any("No remote text" in w for w in pdf_res.warnings)
-        assert any("Wayback Machine" in w for w in pdf_res.warnings)
+        assert any("PDF has no extractable text" in r for r in pdf_res.rejection_reasons)
 
         assert net_res.verified is False
         assert net_res.http_status is None
@@ -1468,9 +1438,10 @@ class TestTier4DisclosureAndConsensusGating:
                 200, headers={"Content-Type": "text/html"}, text="<html></html>"
             )
         )
+        # P1-7: a PDF with no extractable text is rejected, so this fixture is HTML.
         respx.get(ofce_url).mock(
             return_value=httpx.Response(
-                200, headers={"Content-Type": "application/pdf"}, content=b"%PDF"
+                200, headers={"Content-Type": "text/html"}, text="<html></html>"
             )
         )
 
@@ -2068,6 +2039,7 @@ def test_government_communication_host_keeps_tier_4_fallback() -> None:
 
     assert classify_evidence_tier(url="https://www.info.gouv.fr/actualite/x") == EvidenceTier.TIER_4
     assert classify_evidence_tier(url="https://www.elysee.fr/x") == EvidenceTier.TIER_4
+    # P1-3: the press host of a ministry is executive communication (Tier 4).
     assert (
-        classify_evidence_tier(url="https://presse.economie.gouv.fr/x") == EvidenceTier.TIER_2
+        classify_evidence_tier(url="https://presse.economie.gouv.fr/x") == EvidenceTier.TIER_4
     )
