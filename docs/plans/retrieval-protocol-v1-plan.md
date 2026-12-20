@@ -263,4 +263,5 @@ A fresh Opus reviewer read the first draft and found 20 loopholes: 18 confirmed 
 | Parliamentary consistency (v0.3.1) | Done 2026-12-20 (deviation 32: method fixed first, then result). 144 votes coded blind by Opus 5.5 high and Hydrogen Medium (124 agree); Neon Medium and the majority of three decided the other 20. Validity against v0.2.0: 97.1 %. Status aligned 44, nuanced 14, contradicted 6 (signals for the owner; all rest on `support_part` codes). Code `477c6a8`, data `71926f3`. |
 | Supplement gates | Done 2026-12-20 (deviation 33): G5 55 of 55, G6 51 of 55; archives written into `stance_evidence.json` (`3989ea9`); seed unchanged. |
 | Release review | Done 2026-12-20 (deviation 34): Opus 5.5 high, 5 findings fixed in `c99fef2`; all checks pass. |
-| Next | Morning brief (`docs/project-log/morning-brief-2026-12-20.md`); owner decisions: merge v0.3.1 and v0.3.2, Batch 003, the 56 owner-list cells, the export folder `data/exports/v0.3.x` and the audit report. |
+| Exports | Done 2026-12-20 (deviation 35): `data/exports/v0.3.2` (15 files, manifest verified), `audit-v0.3.2`, `latest` mirror, `cd.yml` default v0.3.2 (`e8587a6`, `5837c43`). Not published. |
+| Next | Owner decisions: merge v0.3.1 and v0.3.2, Batch 003, the 56 owner-list cells and the 6 contradicted checks, claim dates; then publication by the owner (CD run with `publish_exports=true`). |

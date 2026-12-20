@@ -14,6 +14,11 @@ All notable project milestones, methodology revisions, and architectural updates
 - **Not included:** Batch 003 (12 parliamentary claims) needs an owner agreement.
 - Records: [`docs/retrieval-v1-run-record.md`](retrieval-v1-run-record.md), deviations 23 to 31 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md).
 
+### Added — open-data bundle `v0.3.2` and `audit-v0.3.2` (deviation 35)
+- `data/exports/v0.3.2/`: 15 files with a verified SHA-256 manifest; 154 claims, 1,028 unique citations, 12 candidates with new coordinates and veracity summaries. Polls, quiz items and topic briefs are the same as in `v0.2.0`.
+- `audit-v0.3.2`: Krippendorff's alpha 0.904 on 141 pairs; coverage symmetry 0.801 (rule `D17`: at least 0.70); calibration and framing inputs of `v0.2.0` unchanged. `latest/audit_report.json` mirrors it. Not published.
+- `fe-pipeline release-exports candidates` and `audit-notes` make the candidate records and the audit notes from committed code; a replay gives the `v0.2.0` records.
+
 ### Fixed
 - Tier classifier: official sites under `gouv.fr` and `europa.eu` are Tier 2 when no explicit list classifies them (deviation 27).
 

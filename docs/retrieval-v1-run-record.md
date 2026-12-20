@@ -508,6 +508,28 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - `stance-release write --supplement <SUP3>/supplement_cells.json --supplement-gates <g5g6.jsonl> --variance-exception q-deep-16`: `stance_evidence.json` `2579d6e5959c` (commit `3989ea9`); `candidate_stances_seed.json` byte-identical. A replay of the final P9 command without the new option first gave byte-identical seeds.
 - This removes the supplement limit "G5 and G6 were not run on supplement URLs". The other supplement limits stay.
 
+### Open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35, 2026-12-20)
+
+- **Replay of v0.2.0 first.** `release-exports candidates` with the `main` stance seed and claims gave the 12 v0.2.0 candidate records exactly (except `updated_at`). `audit run` with the v0.2.0 inputs gave every computed field of `audit-v0.2.0` (only `generated_at` and the hand-written notes differ). Signed bias method: +0.66 on 99 pairs, as published.
+- **Candidate records** (`release-exports candidates --updated-at 2026-12-20T10:31:39Z`): only `coordinates`, `veracity_summary` and `updated_at` change; polling is identical. Lisnard and Riner keep their veracity summary (no new claim).
+- **Audit** (`audit run --report-id audit-v0.3.2 --corpus-version 0.3.2`, same calibration, framing and documented-domain inputs as v0.2.0), then `release-exports audit-notes`:
+
+| Pillar | audit-v0.2.0 | audit-v0.3.2 |
+|---|---|---|
+| Claims, citations attached | 108, 802 | 154, 1,157 |
+| IRR (Krippendorff's alpha, pairs) | 0.904, 99 | 0.904, 141 |
+| Mean absolute score difference | 8.39 pts | 8.08 pts |
+| Signed bias (Gemini − Claude) | +0.66 pts | +1.27 pts |
+| Escalation rate | 43.4 % | 40.4 % |
+| Coverage symmetry index (D17 rule: at least 0.70) | 0.878 (min 4, max 10) | 0.801 (min 4, max 17) |
+| Calibration, framing | fail (inputs) | unchanged inputs, same result |
+| `overall_passed` | false | false |
+
+- **Bundle** (`export bundle --schema-version 0.3.2`, exported 2026-12-20T10:32:58Z): 15 files, manifest `6a84cb42a394`, 0 SHA-256 mismatches. 154 claims (same fields as `processed/claims.json`; the bundle sorts by id), 1,028 unique citations (BibTeX and APA), 12 candidates (`2541d38847c2`), audit `8f8ab935e814`. Polls, quiz items and topic briefs are identical to v0.2.0. `data/exports/v0.2.0/` did not change.
+- **Mirror and CD:** `latest/audit_report.json` is a byte copy of the v0.3.2 report; `cd.yml` default export version v0.3.2. Nothing was published to GCS.
+- **Checks:** `validate-all` 10 passed, 1 warning; pipeline 960 passed (1 known path failure deselected); web 141 of 141, typecheck, lint and build pass. The web test of the audit now checks the v0.3.2 values and the D17 rule (symmetry at least 0.70) instead of the v0.2.0 value 0.85.
+- **Why the symmetry index fell:** Batch 004 added claims for 10 candidates and none for Lisnard and Riner, so the largest count grew from 10 to 17 while the smallest stayed 4.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -548,3 +570,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-20 00:20 UTC: part B relink and integration (deviation 31); removed a literal `\n` in the change log.
 - 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).
 - 2026-12-20 00:48 UTC: review of the release code (deviation 34) and fixes; consistency rebuilt.
+- 2026-12-20 10:35 UTC: open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35).
