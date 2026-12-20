@@ -361,10 +361,21 @@ def build_pool(
         if len(pool_rows) >= MAX_CLAIMS_TOTAL:
             break
         group.sort(key=lambda r: (core.order_key(seed, r["passage_id"]), r["item_id"]))
+        # P1-2 (should/ought gate): an extract with normative wording cannot give a
+        # testable claim, so take the first passing extract without it. A normative
+        # extract stays only when the group has no other one (it is flagged below).
+        chosen: tuple[dict[str, Any], str | None] | None = None
+        fallback: tuple[dict[str, Any], str | None] | None = None
         for row in group:
             passed, resolved, g2_url = evaluate(row)
             if not passed:
                 continue
+            if propcheck.normative_hits(resolved["extract"], ""):
+                fallback = fallback or (resolved, g2_url)
+                continue
+            chosen = (resolved, g2_url)
+            break
+        for resolved, g2_url in [chosen or fallback] if (chosen or fallback) else []:
             final_url = g2_url or resolved["url"]
             video_id, video_time_seconds = _video_metadata(
                 resolved["doc"], resolved["extract"], final_url, text_dir
@@ -386,7 +397,6 @@ def build_pool(
                     "video_time_seconds": video_time_seconds,
                 }
             )
-            break
 
     pool_rows.sort(key=lambda r: r["claim_key"])
     core.write_jsonl(run_dir / "claims_pool.jsonl", pool_rows)

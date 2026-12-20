@@ -347,3 +347,30 @@ describe("veracity uncertainty: citations", () => {
     assert.ok(copy.includes('claimArchiveLocalCopy: "copie locale"'));
   });
 });
+
+describe("schema parity with the pipeline (v0.3.3 review)", () => {
+  it("accepts the interval of the v0.3.3 bundle candidate records", async () => {
+    const { CandidateVeracitySummarySchema } = await import("@/lib/schemas");
+    const file = path.resolve(process.cwd(), "..", "data", "exports", "v0.3.3", "candidates.json");
+    const records = JSON.parse(fs.readFileSync(file, "utf-8")).records as Array<{
+      veracity_summary: unknown;
+    }>;
+    assert.equal(records.length, 12);
+    for (const record of records) {
+      const summary = CandidateVeracitySummarySchema.parse(record.veracity_summary);
+      assert.ok(summary.ci_low === null || typeof summary.ci_low === "number");
+    }
+  });
+
+  it("accepts a summary file built with --as-of", async () => {
+    const { VeracitySummaryFileSchema } = await import("@/lib/schemas");
+    const file = path.resolve(process.cwd(), "..", "data", "processed", "veracity_summary.json");
+    const raw = JSON.parse(fs.readFileSync(file, "utf-8")) as Record<string, unknown>;
+    const parsed = VeracitySummaryFileSchema.parse({
+      ...raw,
+      as_of: "2026-06-30",
+      claims_with_later_evidence: 3,
+    });
+    assert.equal(parsed.as_of, "2026-06-30");
+  });
+});

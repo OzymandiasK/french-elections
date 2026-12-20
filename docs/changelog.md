@@ -21,6 +21,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 ### Added — uncertainty on the site (P1-5, P2-10, P2-12)
 - 95 % bootstrap interval, scored-claim count, band span, "few claims" mark (below 8, Riner) and near-edge mark; no ranking; balanced score by domain and claim type; weight-sensitivity table on `/methode#incertitude`. Built by `fe-pipeline veracity summary` (`data/processed/veracity_summary.json`; 17 of 66 pairs separable).
 - Stratified sampler by candidate × domain × claim type for future batches.
+- The home compass counts all claims at the latest stop, so its scores, claim counts and intervals match the candidate pages.
 
 ### Added — sources (P1-7, P1-8)
 - `excerpt` is the coder's summary; new `verbatim_quote` holds exact page text only. Stricter passage check (0.60 overlap, 5 shared words); a PDF without text fails.

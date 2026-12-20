@@ -491,7 +491,9 @@ export function CompassStage({
         domain: selectedDomain,
         sourceType: sourceFilter,
         claimType: claimTypeFilter,
-        asOf: activeSnapshot.asOfDate,
+        // The latest stop shows the whole corpus: claims recorded after the polling
+        // date must count, or the score differs from the candidate page (v0.3.3 review).
+        asOf: isLatestSnapshot ? null : activeSnapshot.asOfDate,
       });
 
       const filteredClaims = matched.map((m) => m.raw);
@@ -589,7 +591,7 @@ export function CompassStage({
       })),
     );
     const withinDate = filterClaims(allClaims, {
-      asOf: activeSnapshot.asOfDate,
+      asOf: isLatestSnapshot ? null : activeSnapshot.asOfDate,
     });
 
     const byDomain: Record<string, number> = { all: withinDate.length };
@@ -632,7 +634,7 @@ export function CompassStage({
     };
 
     return { byDomain, bySource, byClaimType };
-  }, [visibleCandidates, activeSnapshot.asOfDate, selectedDomain, selectedSource]);
+  }, [visibleCandidates, activeSnapshot.asOfDate, isLatestSnapshot, selectedDomain, selectedSource]);
 
   // Non-occluding anchor pin classification (open-paper pin vs cluster rim cue)
   const tetherSpecs = useMemo(() => {

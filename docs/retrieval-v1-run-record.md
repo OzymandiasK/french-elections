@@ -632,6 +632,20 @@ The replay also corrected an orchestrator error: the rejected excerpt of `clm-20
 
 Result: 1,129 citations; tiers T1 86, T2 533, T3 475, T4 35; a second re-tier changes 0 citations. No score, consensus or interval changes; 17 of 66 pairs stay separable. `claims.json` `36bba4369594`, summary `ed5acf36abc4`, change file `99fd76514591`, re-tier report `d84a82a42506`. Bundle `data/exports/v0.3.3/` built again: 15 files, 0 SHA-256 mismatches (manifest `786bb651523b`, audit `9c35015b42cd`, candidates `e6757bb10eb9`). The audit gates do not change (total citations 1,129).
 
+### Veracity review fixes v0.3.3: fixes after the Carbon review (deviation 44, 2026-12-20)
+
+Gemini 4 Carbon (High) read the same diff in conversation `93b14cb8-ba59-47aa-80f9-2c536dbe3237` (1,613,326 Gemini tokens, 12,077 s). It worked on the copy from before the Opus fixes. The orchestrator tested each finding.
+
+| Carbon finding | Test | Action |
+|---|---|---|
+| First fault: the compass cuts claims at the polling date (2026-12-15) even at the latest stop | 13 scored claims have a later date; the home page showed Attal at 59.3 % (candidate page 60.4 %) and Riner with 3 claims, and hid the interval | `CompassStage.tsx` (claim filter only, not the annotation layer): no date cut at the latest stop. Browser: Attal 60 % (12 claims), 95 % CI 46–73; Riner N = 4 |
+| The gate, packets and scorer use only the think-tank disclosure list | Already found by the Opus review | Fixed in `a5816f3` |
+| The web schemas reject `as_of` summaries and the bundle interval | `VeracitySummaryFileSchema` and `CandidateVeracitySummarySchema` are strict without these fields | Optional fields added; 2 web tests |
+| The pool keeps a "should" extract and loses the slot of its group | A new test with ids that sort the normative extracts first fails on the old code | The pool takes the first passing extract without normative wording; a normative extract stays only as the fallback, flagged |
+| `citations verify` drops the claim type, so P3-13 legal and fiscal Tier 1 rules do not run | Offline verify of `claims.json`: 71 tier differences without the claim type, 19 with it (the rest need DOI metadata) | Claim type read from each record, or from a new `--envelope` option for blind files |
+
+Not done: the home directory table shows the score and "Pilot sample · N" but no interval; its text is in `web/src/components/compass/copy.ts`, which is out of scope. The pool change applies to future batches; a replay of the Batch 004 pool can now check more statements. Checks: pytest 1,205 passed (1 known worktree failure), ruff clean, validate-all at baseline, web 166 of 166, lint, typecheck and build pass.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -676,3 +690,4 @@ Result: 1,129 citations; tiers T1 86, T2 533, T3 475, T4 35; a second re-tier ch
 - 2026-12-20 16:50 UTC (approximate): veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).
 - 2026-12-20 18:38 UTC: veracity review fixes v0.3.3, steps 8 to 12 (archive, recheck of 34, verbatim quotes, excerpts, audit-v0.3.3 and bundle; deviations 40 to 42).
 - 2026-12-20 18:51 UTC: fixes after the final review (deviation 44); replay of steps 4 to 11; bundle built again.
+- 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).

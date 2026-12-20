@@ -308,6 +308,24 @@ def test_pool_removes_meaning_duplicates_and_marks_normative_extracts(tmp_path: 
     assert sorted(r["candidate_id"] for r in rows) == ["alpha", "beta"]
 
 
+def test_pool_prefers_a_testable_extract_over_a_normative_one(tmp_path: Path) -> None:
+    codebook = _write_codebook(tmp_path / "codebook.json")
+    # Normative extracts and one testable extract in one (candidate, domain) group. The
+    # ids n24, n29 and n84 sort before t1 in the seeded order, so the old loop took one of
+    # them; the testable extract must take the slot (v0.3.3 review).
+    extracts = {
+        pid: ("beta", "t-01", f"Il faut baisser l'impôt de {pid[1:]} %.")
+        for pid in ("n24", "n29", "n84")
+    }
+    extracts["t1"] = ("beta", "t-01", "Le taux de chômage était de 7,4 % en 2024.")
+    run_dir = _pool_run(tmp_path, extracts)
+    rows = pool.build_pool(run_dir, codebook_path=codebook)
+    assert len(rows) == 1
+    assert rows[0]["passage_id"] == "t1"
+    checks = list(core.read_jsonl(run_dir / pool.POOL_CHECKS_FILE))
+    assert [c["check"] for c in checks] == []
+
+
 def _record(prop: dict[str, str]) -> dict[str, object]:
     return {"verbatim_quote_fr": "Une autre citation.", "neutral_proposition": prop}
 

@@ -297,6 +297,9 @@ export type CandidateCoordinates = z.infer<typeof CandidateCoordinatesSchema>;
 export const CandidateVeracitySummarySchema = z
   .object({
     weighted_score: z.number().min(0).max(100).nullable().optional(),
+    // Bundle schema 0.3.3 (P1-5): seeded bootstrap 95 % interval.
+    ci_low: z.number().min(0).max(100).nullable().optional(),
+    ci_high: z.number().min(0).max(100).nullable().optional(),
     support_tier: SupportTierSchema.nullable().optional(),
     scored_claim_count: z.number().int().nonnegative().default(0),
     insufficient_data_count: z.number().int().nonnegative().default(0),
@@ -381,6 +384,9 @@ export const VeracitySummaryFileSchema = z
     schema_version: NON_EMPTY_STR,
     generated_at: NON_EMPTY_STR,
     claims_sha256: NON_EMPTY_STR,
+    // Present only for a summary built with `--as-of` (timeline filter, P3-16).
+    as_of: NON_EMPTY_STR.optional(),
+    claims_with_later_evidence: z.number().int().nonnegative().optional(),
     method: z
       .object({
         ci_level: z.number().min(0).max(1),
