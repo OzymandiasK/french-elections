@@ -17,7 +17,8 @@ import {
   pickLocaleText,
 } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
-import { formatClaimScorePercent } from "@/lib/veracity-uncertainty";
+import { formatClaimScorePercent, formatModelScore } from "@/lib/veracity-uncertainty";
+import { isUnscoredNormative, normativeClaimText } from "@/lib/claim-status";
 import {
   consensusWeightLabel,
   extractYouTubeInfo,
@@ -393,7 +394,9 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                         ) : (
                           <div>
                             <div className="font-serif text-[0.92rem] italic text-[var(--ink-muted)]">
-                              {copy.claimPendingBadge}
+                              {isUnscoredNormative(claim)
+                                ? normativeClaimText(locale).badge
+                                : copy.claimPendingBadge}
                             </div>
                             <div className="mt-1 text-[0.75rem] text-[var(--ink-faint)]">
                               {tSources(claim.sourceType)}
@@ -516,9 +519,9 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                   <span className="tabular">
                                     · {copy.claimCrossModelLabel}
                                     {locale === "fr" ? "\u202F: " : ": "}
-                                    {formatClaimScorePercent(evaluation.cross_model_scores.gemini_score, locale)}{" "}
+                                    {formatModelScore(evaluation.cross_model_scores.gemini_score, locale)}{" "}
                                     /{" "}
-                                    {formatClaimScorePercent(evaluation.cross_model_scores.claude_score, locale)}
+                                    {formatModelScore(evaluation.cross_model_scores.claude_score, locale)}
                                     {evaluation.cross_model_scores
                                       .reconciliation_triggered && (
                                       <span className="ml-1.5 text-[var(--ochre)]">
@@ -799,6 +802,15 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                 </ul>
                               </div>
                             )}
+                          </div>
+                        ) : isUnscoredNormative(claim) ? (
+                          <div className="mt-4 border-t border-[var(--rule)] pt-3.5">
+                            <div className="editorial-kicker mb-1 text-[var(--ink-muted)]">
+                              {normativeClaimText(locale).badge}
+                            </div>
+                            <p className="m-0 max-w-[66ch] text-[0.83rem] leading-[1.52] text-[var(--ink-muted)]">
+                              {normativeClaimText(locale).body}
+                            </p>
                           </div>
                         ) : (
                           <div className="mt-4 border-t border-[var(--rule)] pt-3.5">

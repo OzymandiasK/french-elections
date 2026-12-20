@@ -1,9 +1,9 @@
 {
   "schema_version": "doi-metadata-v1",
   "source": "https://api.crossref.org/works/{doi}",
-  "user_agent": "french-elections/0.1.0 (France 2027 - Bas les masques; anti-hallucination-citation-gate)",
-  "generated_at": "2026-12-20T16:10:38Z",
-  "claims_sha256": "b4d71c304d0fee0e11319d15e0c026c6135e17d1a838b598a1545f19cb014b2a",
+  "user_agent": "french-elections/0.3.3 (France 2027 - Bas les masques; anti-hallucination-citation-gate)",
+  "generated_at": "2026-12-20T16:33:21Z",
+  "claims_sha256": "b3b2ab0286c60a31355dbcb3bde6102d9c4ba354f6e355e8ab50bf6d32778a28",
   "doi_count": 240,
   "status_counts": {
     "200": 238,
@@ -712,6 +712,19 @@
       ],
       "fetched_at": "2026-12-20T16:04:58Z"
     },
+    "10.1016/j.jpubeco.2010.10.006": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The effect of capital gains taxation on home sales: Evidence from the Taxpayer Relief Act of 1997",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2011-02",
+      "authors": [
+        "Hui Shan"
+      ],
+      "fetched_at": "2026-12-20T16:33:19Z"
+    },
     "10.1016/j.jpubeco.2011.04.003": {
       "status": 200,
       "error": null,
@@ -753,6 +766,19 @@
         "Carol Propper"
       ],
       "fetched_at": "2026-12-20T16:05:01Z"
+    },
+    "10.1016/j.jpubeco.2020.104206": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The long-run effects of reducing early school tracking",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2020-07",
+      "authors": [
+        "Serena Canaan"
+      ],
+      "fetched_at": "2026-12-20T16:33:20Z"
     },
     "10.1016/j.jpubeco.2023.104986": {
       "status": 200,
@@ -1511,24 +1537,6 @@
         "Sean Foley",
         "Jonathan R Karlsen",
         "Tālis J Putniņš"
-      ],
-      "fetched_at": "2026-12-20T16:07:52Z"
-    },
-    "10.1101/2020.07.07.20147975": {
-      "status": 200,
-      "error": null,
-      "type": "posted-content",
-      "title": "Accuracy of online symptom checkers and the potential impact on service utilisation",
-      "container_title": null,
-      "publisher": "openRxiv",
-      "issued": "2020-07-08",
-      "authors": [
-        "Adam Ceney",
-        "Stephanie Tolond",
-        "Andrzej Glowinski",
-        "Ben Marks",
-        "Simon Swift",
-        "Tom Palser"
       ],
       "fetched_at": "2026-12-20T16:07:52Z"
     },
@@ -2395,6 +2403,24 @@
       ],
       "fetched_at": "2026-12-20T16:08:51Z"
     },
+    "10.1371/journal.pone.0254088": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Accuracy of online symptom checkers and the potential impact on service utilisation",
+      "container_title": "PLOS ONE",
+      "publisher": "Public Library of Science (PLoS)",
+      "issued": "2021-07-15",
+      "authors": [
+        "Adam Ceney",
+        "Stephanie Tolond",
+        "Andrzej Glowinski",
+        "Ben Marks",
+        "Simon Swift",
+        "Tom Palser"
+      ],
+      "fetched_at": "2026-12-20T16:33:21Z"
+    },
     "10.1596/1813-9450-10881": {
       "status": 200,
       "error": null,
@@ -2407,19 +2433,6 @@
         "John Nana Francois",
         "Maty Konte",
         "Franz U Ruch"
-      ],
-      "fetched_at": "2026-12-20T16:08:53Z"
-    },
-    "10.17016/feds.2008.53": {
-      "status": 200,
-      "error": null,
-      "type": "journal-article",
-      "title": "The Effect of Capital Gains Taxation on Home Sales: Evidence from the Taxpayer Relief Act of 1997",
-      "container_title": "Finance and Economics Discussion Series",
-      "publisher": "Board of Governors of the Federal Reserve System",
-      "issued": "2008-11",
-      "authors": [
-        "Hui Shan"
       ],
       "fetched_at": "2026-12-20T16:08:53Z"
     },
@@ -2707,19 +2720,6 @@
         "Michael R. Smith"
       ],
       "fetched_at": "2026-12-20T16:09:16Z"
-    },
-    "10.2139/ssrn.3408317": {
-      "status": 200,
-      "error": null,
-      "type": "posted-content",
-      "title": "The Long-Run Effects of Reducing Early School Tracking",
-      "container_title": null,
-      "publisher": "Elsevier BV",
-      "issued": "2019",
-      "authors": [
-        "Serena Canaan"
-      ],
-      "fetched_at": "2026-12-20T16:09:17Z"
     },
     "10.2139/ssrn.6269935": {
       "status": 200,

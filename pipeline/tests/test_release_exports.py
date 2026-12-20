@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -19,11 +20,20 @@ def _load(path: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _v032_rows() -> list[dict[str, Any]]:
+    """Return the frozen v0.3.2 claims (bundle) in the corpus order of v0.3.2.
+
+    The live `data/processed/claims.json` is v0.3.3. The bootstrap needs the old order.
+    """
+    rows = _load(EXPORTS / "v0.3.2" / "claims.json")["records"]
+    order = _load(Path(__file__).parent / "fixtures" / "claims_v032_order.json")["ids"]
+    rank = {cid: i for i, cid in enumerate(order)}
+    return sorted(rows, key=lambda r: rank[r["id"]])
+
+
 def _rebuild() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     base = _load(EXPORTS / "v0.2.0" / "candidates.json")["records"]
-    claims = [
-        Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
-    ]
+    claims = [Claim.model_validate(c) for c in _v032_rows()]
     out = rx.rebuild_candidates(
         base,
         _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
@@ -81,7 +91,7 @@ def test_signed_bias_uses_numeric_pairs_only() -> None:
 
 def test_committed_audit_notes_come_from_the_report() -> None:
     report = _load(EXPORTS / "v0.3.2" / "audit_report.json")
-    claims = _load(DATA_DIR / "processed" / "claims.json")["records"]
+    claims = _v032_rows()
     assert rx.audit_notes(report, rx.signed_bias(claims)) == report["notes"]
 
 
@@ -131,9 +141,7 @@ def test_interval_only_from_schema_0_3_3() -> None:
 
 
 def test_candidate_intervals_match_the_review() -> None:
-    claims = [
-        Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
-    ]
+    claims = [Claim.model_validate(c) for c in _v032_rows()]
     intervals = rx.candidate_intervals(claims)
     assert intervals["glucksmann"] == (48.91, 70.25)
     assert intervals["zemmour"] == (14.15, 40.48)
@@ -147,9 +155,7 @@ def _schema_has_interval() -> bool:
 
 def test_schema_0_3_3_needs_the_interval_fields() -> None:
     base = _load(EXPORTS / "v0.2.0" / "candidates.json")["records"]
-    claims = [
-        Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
-    ]
+    claims = [Claim.model_validate(c) for c in _v032_rows()]
     args = (
         base,
         _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),

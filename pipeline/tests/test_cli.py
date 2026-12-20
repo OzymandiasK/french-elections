@@ -1389,8 +1389,8 @@ def test_validate_all_real_data_tree_passes() -> None:
     assert "quiz_tier=all_40" in normalized
     assert "24 deepen var>=0.15" in normalized
     assert "owner exception (retrieval-v1 deviation 22" in normalized
-    assert "claims=154" in normalized
-    assert "144 archived" in normalized
+    assert "claims=151" in normalized  # v0.3.3: 3 duplicates removed (deviation 37)
+    assert "141 archived" in normalized
     assert "parliamentary=8" in normalized
 
 

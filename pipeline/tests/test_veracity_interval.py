@@ -13,6 +13,7 @@ import json
 from collections import defaultdict
 from datetime import date
 from functools import cache
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -29,7 +30,11 @@ from french_elections.schemas import (
 )
 from tests.test_blinding import _make_citation, _make_claim
 
-CLAIMS_PATH = DATA_DIR / "processed" / "claims.json"
+# Replay input: the frozen v0.3.2 claims of the open-data bundle (the review scored them).
+# The live `data/processed/claims.json` is v0.3.3 and changes the scores on purpose.
+CLAIMS_PATH = DATA_DIR / "exports" / "v0.3.2" / "claims.json"
+V032_ORDER_PATH = Path(__file__).parent / "fixtures" / "claims_v032_order.json"
+LIVE_CLAIMS_PATH = DATA_DIR / "processed" / "claims.json"
 
 # The review's numbers (statistics.md section 8, v0.3.2): score, ci_low, ci_high, n.
 REVIEW_V032 = {
@@ -62,7 +67,9 @@ REVIEW_RHO = {
 def _committed() -> tuple[bytes, tuple[Claim, ...]]:
     raw = CLAIMS_PATH.read_bytes()
     claims, _ = vs.load_claims(raw)
-    return raw, tuple(claims)
+    # The bundle sorts records by id; the bootstrap needs the corpus order of v0.3.2.
+    order = {cid: i for i, cid in enumerate(json.loads(V032_ORDER_PATH.read_text())["ids"])}
+    return raw, tuple(sorted(claims, key=lambda c: order[c.id]))
 
 
 @cache
@@ -393,18 +400,35 @@ def test_cli_writes_byte_stable_output(tmp_path) -> None:  # noqa: ANN001
     outs = []
     for name in ("a.json", "b.json"):
         out = tmp_path / name
-        result = runner.invoke(vs.app, ["summary", "--claims", str(CLAIMS_PATH), "--out", str(out)])
+        result = runner.invoke(
+            vs.app, ["summary", "--claims", str(LIVE_CLAIMS_PATH), "--out", str(out)]
+        )
         assert result.exit_code == 0, result.output
         outs.append(out.read_bytes())
     assert outs[0] == outs[1]
     assert outs[0].endswith(b"}\n") and b"\r" not in outs[0]
     data = json.loads(outs[0])
-    assert data["claims_sha256"] == hashlib.sha256(CLAIMS_PATH.read_bytes()).hexdigest()
-    assert data["generated_at"] == "2026-12-20T00:12:52Z"  # exported_at of claims.json
+    assert data["claims_sha256"] == hashlib.sha256(LIVE_CLAIMS_PATH.read_bytes()).hexdigest()
+    live_raw = LIVE_CLAIMS_PATH.read_bytes()
+    live_claims, live_meta = vs.load_claims(live_raw)
+    assert data["generated_at"] == vs.default_generated_at(live_meta)  # exported_at
     assert outs[0] == vs.summary_bytes(
         vs.build_summary(
-            list(_committed()[1]),
+            live_claims,
             claims_sha256=data["claims_sha256"],
             generated_at=data["generated_at"],
         )
     )
+
+
+def test_committed_summary_file_comes_from_the_live_claims() -> None:
+    raw = LIVE_CLAIMS_PATH.read_bytes()
+    claims, meta = vs.load_claims(raw)
+    expected = vs.summary_bytes(
+        vs.build_summary(
+            claims,
+            claims_sha256=hashlib.sha256(raw).hexdigest(),
+            generated_at=vs.default_generated_at(meta),
+        )
+    )
+    assert (DATA_DIR / "processed" / "veracity_summary.json").read_bytes() == expected

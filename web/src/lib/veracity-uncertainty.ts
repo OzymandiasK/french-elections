@@ -104,6 +104,15 @@ export function formatClaimScorePercent(score: number, locale: AppLocale): strin
   return formatPercent(score, locale, isWhole ? 0 : 1);
 }
 
+/**
+ * Format the score of one model family for a claim. A family that abstained has a null
+ * score (P1-6, null pairs stay in the statistics); the text says so.
+ */
+export function formatModelScore(score: number | null, locale: AppLocale): string {
+  if (score === null) return locale === "fr" ? "sans score" : "no score";
+  return formatClaimScorePercent(score, locale);
+}
+
 /** Format the headline score as an integer. */
 export function formatHeadlineScore(score: number, locale: AppLocale): string {
   return formatPlain(Math.round(score), locale, 0);

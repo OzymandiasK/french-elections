@@ -10,7 +10,8 @@ import {
 import type { HydratedClaim } from "@/lib/data";
 import { mineralSpectrum } from "@/lib/math";
 import type { PolicyDomain } from "@/lib/schemas";
-import { formatClaimScorePercent } from "@/lib/veracity-uncertainty";
+import { formatClaimScorePercent, formatModelScore } from "@/lib/veracity-uncertainty";
+import { isUnscoredNormative, normativeClaimText } from "@/lib/claim-status";
 import {
   formatCoord,
   formatEditorialDate,
@@ -170,17 +171,9 @@ function ExhibitItem({
                 <div className="tabular mt-0.5 text-[0.73rem] text-[var(--ink-faint)]">
                   {copy.sheet.crossModelLabel}
                   {locale === "fr" ? "\u202F: " : ": "}
-                  {formatNumber(
-                    evaluation.cross_model_scores.gemini_score,
-                    locale,
-                    0,
-                  )}{" "}
+                  {formatModelScore(evaluation.cross_model_scores.gemini_score, locale)}{" "}
                   /{" "}
-                  {formatNumber(
-                    evaluation.cross_model_scores.claude_score,
-                    locale,
-                    0,
-                  )}
+                  {formatModelScore(evaluation.cross_model_scores.claude_score, locale)}
                   {evaluation.cross_model_scores.reconciliation_triggered && (
                     <span className="mt-0.5 block text-[0.7rem] font-medium text-[var(--ochre)]">
                       {copy.sheet.reconciliationEscalatedBadge}
@@ -320,7 +313,9 @@ function ExhibitItem({
         </div>
       ) : (
         <p className="m-0 border-l border-[var(--ochre)] pl-2.5 font-serif text-[0.82rem] italic text-[var(--ink-faint)]">
-          {copy.sheet.auditInProgressExhibit}
+          {isUnscoredNormative(claim)
+            ? normativeClaimText(locale).body
+            : copy.sheet.auditInProgressExhibit}
         </p>
       )}
     </article>

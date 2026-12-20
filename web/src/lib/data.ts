@@ -83,7 +83,7 @@ export interface HydratedClaim {
   evaluation: Claim["evaluation"] | null;
   citations: Claim["citations"];
   revisions: Claim["revisions"];
-  auditStatus: "evaluated" | "blind_audit_in_progress";
+  auditStatus: "evaluated" | "normative_not_scored" | "blind_audit_in_progress";
 }
 
 export interface HydratedQuizItem extends QuizItem {
@@ -467,7 +467,9 @@ function loadCorpusUncached(): CorpusData {
       revisions: stripEmDashesDeep(evaluated.revisions),
       auditStatus: evaluated.evaluation
         ? "evaluated"
-        : "blind_audit_in_progress",
+        : evaluated.claim_type === "normative_value"
+          ? "normative_not_scored"
+          : "blind_audit_in_progress",
     });
   }
 

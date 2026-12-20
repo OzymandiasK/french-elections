@@ -637,8 +637,8 @@ export type SchoolOfThought = z.infer<typeof SchoolOfThoughtSchema>;
 
 export const CrossModelScoresSchema = z
   .object({
-    gemini_score: z.number().min(0).max(100),
-    claude_score: z.number().min(0).max(100),
+    gemini_score: z.number().min(0).max(100).nullable(),
+    claude_score: z.number().min(0).max(100).nullable(),
     gemini_consensus: ConsensusStrengthSchema,
     claude_consensus: ConsensusStrengthSchema,
     score_delta: z.number().min(0).max(100).nullable().optional(),

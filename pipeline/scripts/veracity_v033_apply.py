@@ -30,6 +30,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from french_elections.citations import normalize_doi
 from french_elections.claims_v1.release import format_french_fields
+from french_elections.retrieval import gates
 from french_elections.schemas import Claim
 
 CHANGES = Path(__file__).resolve().parents[2] / "data" / "processed" / "claims_changes_v0.3.3.json"
@@ -238,7 +239,10 @@ def corrections(data: dict[str, Any], patch: Path) -> dict[str, Any]:
         current = target[int(last)] if isinstance(target, list) else target.get(last)
         if current != item["old"]:
             raise SystemExit(f"{item['claim_id']} {item['path']}: old value does not match")
-        _set_path(record, path, format_french_fields(item["new"]))
+        new = item["new"]
+        if isinstance(new, str) and (path[-1] == "fr" or path[-1].endswith("_fr")):
+            new = gates.public_text(new)  # French typography of a bare text value
+        _set_path(record, path, format_french_fields(new))
         done.append(
             {k: item[k] for k in ("claim_id", "path", "old", "new", "reason", "source_url")}
         )
@@ -336,10 +340,10 @@ def cap(data: dict[str, Any]) -> dict[str, Any]:
                 "v0.3.3-consensus-cap",
                 f"Niveau de consensus abaissé de « {level} » à « {new} » : après la "
                 "révision des paliers de preuve, les sources ne permettent plus ce "
-                "niveau (règle de la méthodologie, section 2.2).",
+                "niveau (règle de la méthodologie sur la force du consensus).",
                 f'Consensus level lowered from "{level}" to "{new}": after the evidence '
                 "tier revision, the sources no longer permit this level "
-                "(methodology rule, section 2.2).",
+                "(methodology rule on consensus strength).",
                 before,
                 evaluation.get("empirical_support_score"),
                 new,
