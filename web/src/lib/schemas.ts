@@ -316,6 +316,99 @@ export type CandidateVeracitySummary = z.infer<
   typeof CandidateVeracitySummarySchema
 >;
 
+// ---------------------------------------------------------------------------
+// Veracity summary file (data/processed/veracity_summary.json, schema 0.3.3)
+// Source of the 95 % interval, balanced score, band-edge flag and sensitivity.
+// ---------------------------------------------------------------------------
+
+const VeracityWeightsSchema = z
+  .object({
+    high: z.number(),
+    moderate: z.number(),
+    contested: z.number(),
+    insufficient_data: z.number(),
+  })
+  .strict();
+
+const VeracityCellScoreSchema = z
+  .object({
+    score: z.number().min(0).max(100).nullable(),
+    n: z.number().int().nonnegative(),
+    weight_sum: z.number().nonnegative(),
+  })
+  .strict();
+
+export const VeracitySummaryCandidateSchema = z
+  .object({
+    candidate_id: SLUG_STR,
+    weighted_score: z.number().min(0).max(100).nullable(),
+    ci_low: z.number().min(0).max(100).nullable(),
+    ci_high: z.number().min(0).max(100).nullable(),
+    scored_claim_count: z.number().int().nonnegative(),
+    weight_sum: z.number().nonnegative(),
+    insufficient_data_count: z.number().int().nonnegative(),
+    normative_claim_count: z.number().int().nonnegative(),
+    support_tier: SupportTierSchema.nullable(),
+    near_band_edge: z.boolean(),
+    ci_tiers: z.array(SupportTierSchema),
+    few_claims: z.boolean(),
+    balanced_score: z.number().min(0).max(100).nullable(),
+    balanced_cell_count: z.number().int().nonnegative(),
+    by_domain: z.record(z.string(), VeracityCellScoreSchema).default({}),
+    by_claim_type: z.record(z.string(), VeracityCellScoreSchema).default({}),
+  })
+  .strict();
+export type VeracitySummaryCandidate = z.infer<
+  typeof VeracitySummaryCandidateSchema
+>;
+
+export const VeracitySensitivitySchemeSchema = z
+  .object({
+    id: NON_EMPTY_STR,
+    label: BilingualTextSchema,
+    weights: VeracityWeightsSchema,
+    scores: z.record(z.string(), z.number().min(0).max(100).nullable()),
+    ranks: z.record(z.string(), z.number().int().positive().nullable()),
+    spearman_vs_base: z.number().min(-1).max(1).nullable(),
+  })
+  .strict();
+export type VeracitySensitivityScheme = z.infer<
+  typeof VeracitySensitivitySchemeSchema
+>;
+
+export const VeracitySummaryFileSchema = z
+  .object({
+    schema_version: NON_EMPTY_STR,
+    generated_at: NON_EMPTY_STR,
+    claims_sha256: NON_EMPTY_STR,
+    method: z
+      .object({
+        ci_level: z.number().min(0).max(1),
+        bootstrap_resamples: z.number().int().positive(),
+        seed: z.number().int(),
+        resample_unit: NON_EMPTY_STR,
+        weights: VeracityWeightsSchema,
+        few_claims_threshold: z.number().int().positive(),
+        band_edges: z.array(z.number()),
+        near_band_edge_margin: z.number().nonnegative(),
+        balanced_rule: NON_EMPTY_STR,
+      })
+      .strict(),
+    candidates: z.array(VeracitySummaryCandidateSchema),
+    separability: z
+      .object({
+        pairs_total: z.number().int().nonnegative(),
+        pairs_separable: z.number().int().nonnegative(),
+        rule: NON_EMPTY_STR,
+      })
+      .strict(),
+    sensitivity: z
+      .object({ schemes: z.array(VeracitySensitivitySchemeSchema) })
+      .strict(),
+  })
+  .strict();
+export type VeracitySummaryFile = z.infer<typeof VeracitySummaryFileSchema>;
+
 export const CandidateSchema = z
   .object({
     id: SLUG_STR,
@@ -507,6 +600,11 @@ export const CitationSchema = z
     verified_at: NON_EMPTY_STR,
     verification_source: NON_EMPTY_STR.nullable().optional(),
     excerpt: NON_EMPTY_STR.nullable().optional(),
+    // Optional fields from schema 0.3.3: archive hash, local copy, exact quote, date.
+    archive_sha256: NON_EMPTY_STR.nullable().optional(),
+    archive_local_path: NON_EMPTY_STR.nullable().optional(),
+    verbatim_quote: NON_EMPTY_STR.nullable().optional(),
+    published_on: NON_EMPTY_STR.nullable().optional(),
     stance: z
       .enum(["supporting", "contradicting", "contextual"])
       .default("contextual"),

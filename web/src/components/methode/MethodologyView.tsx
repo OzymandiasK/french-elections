@@ -14,10 +14,12 @@ import type {
   Poll,
   PortraitManifestCredit,
   TopicBriefSeed,
+  VeracitySummaryFile,
 } from "@/lib/schemas";
 import { formatEditorialDate } from "@/lib/typography";
 import { getMethodeCopy } from "./copy";
 import { EditorialMethodologySections } from "./EditorialMethodologySections";
+import { VeracityMethodSection } from "./VeracityMethodSection";
 import { CoverageSymmetryVisualizer } from "./CoverageSymmetryVisualizer";
 import {
   CrossModelReliabilityPanel,
@@ -38,6 +40,7 @@ export interface MethodologyViewProps {
   claims: readonly HydratedClaim[];
   portraitCredits: readonly PortraitManifestCredit[];
   auditReport: AuditReport | null;
+  veracitySummary: VeracitySummaryFile;
   batchMeta: BlindBatchMetadata;
 }
 
@@ -55,6 +58,7 @@ export function MethodologyView({
   claims,
   portraitCredits,
   auditReport,
+  veracitySummary,
   batchMeta,
 }: MethodologyViewProps) {
   const locale = useLocale() as AppLocale;
@@ -227,6 +231,12 @@ export function MethodologyView({
 
       {/* 1. Readable Editorial Methodology Sections */}
       <EditorialMethodologySections />
+
+      {/* 1b. Score uncertainty: interval, separability, band edges, sensitivity */}
+      <VeracityMethodSection
+        summary={veracitySummary}
+        candidates={candidates}
+      />
 
       {/* 2. Interactive Self-Audit Suite Dashboard */}
       <section

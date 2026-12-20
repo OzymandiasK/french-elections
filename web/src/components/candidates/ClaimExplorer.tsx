@@ -13,11 +13,11 @@ import {
 } from "@/lib/schemas";
 import {
   formatEditorialDate,
-  formatPercent,
   formatQuote,
   pickLocaleText,
 } from "@/lib/typography";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { formatClaimScorePercent } from "@/lib/veracity-uncertainty";
 import {
   consensusWeightLabel,
   extractYouTubeInfo,
@@ -368,10 +368,9 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                           <div>
                             {evaluation.empirical_support_score != null && (
                               <div className="tabular font-serif text-[1.5rem] leading-none text-[var(--ink)]">
-                                {formatPercent(
+                                {formatClaimScorePercent(
                                   evaluation.empirical_support_score,
                                   locale,
-                                  0,
                                 )}
                               </div>
                             )}
@@ -517,19 +516,9 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                   <span className="tabular">
                                     · {copy.claimCrossModelLabel}
                                     {locale === "fr" ? "\u202F: " : ": "}
-                                    {formatPercent(
-                                      evaluation.cross_model_scores
-                                        .gemini_score,
-                                      locale,
-                                      0,
-                                    )}{" "}
+                                    {formatClaimScorePercent(evaluation.cross_model_scores.gemini_score, locale)}{" "}
                                     /{" "}
-                                    {formatPercent(
-                                      evaluation.cross_model_scores
-                                        .claude_score,
-                                      locale,
-                                      0,
-                                    )}
+                                    {formatClaimScorePercent(evaluation.cross_model_scores.claude_score, locale)}
                                     {evaluation.cross_model_scores
                                       .reconciliation_triggered && (
                                       <span className="ml-1.5 text-[var(--ochre)]">
@@ -665,7 +654,17 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                             </a>
                                           </>
                                         )}
-                                        {cit.archive_url && (
+                                        {cit.published_on && (
+                                          <>
+                                            {" · "}
+                                            {copy.claimCitationPublishedOn}{" "}
+                                            {formatEditorialDate(
+                                              cit.published_on,
+                                              locale,
+                                            )}
+                                          </>
+                                        )}
+                                        {cit.archive_url ? (
                                           <>
                                             {" · "}
                                             <a
@@ -677,8 +676,60 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                               {copy.claimArchiveSnapshot} ↗
                                             </a>
                                           </>
+                                        ) : (
+                                          cit.archive_local_path && (
+                                            <>
+                                              {" · "}
+                                              <span
+                                                title={
+                                                  cit.archive_sha256
+                                                    ? `SHA-256${locale === "fr" ? "\u202F: " : ": "}${cit.archive_sha256}`
+                                                    : undefined
+                                                }
+                                              >
+                                                {copy.claimArchiveLocalCopy}
+                                              </span>
+                                            </>
+                                          )
                                         )}
                                       </div>
+                                      {(cit.verbatim_quote || cit.excerpt) &&
+                                        (masked ? (
+                                          <p className="mb-0 mt-1.5 text-[0.76rem] italic text-[var(--ink-faint)]">
+                                            {copy.claimCitationMasked}
+                                          </p>
+                                        ) : (
+                                          <div className="mt-1.5 space-y-1.5">
+                                            {cit.verbatim_quote && (
+                                              <figure className="m-0">
+                                                <figcaption className="text-[0.7rem] uppercase tracking-[0.06em] text-[var(--ink-faint)]">
+                                                  {copy.claimCitationQuoteLabel}
+                                                </figcaption>
+                                                <blockquote
+                                                  className="m-0 border-l-2 border-[var(--accent)] pl-3 font-serif text-[0.86rem] italic leading-[1.5] text-[var(--ink)]"
+                                                >
+                                                  {formatQuote(
+                                                    cit.verbatim_quote,
+                                                    locale,
+                                                  )}
+                                                </blockquote>
+                                              </figure>
+                                            )}
+                                            {cit.excerpt && (
+                                              <div>
+                                                <div className="text-[0.7rem] uppercase tracking-[0.06em] text-[var(--ink-faint)]">
+                                                  {copy.claimCitationExcerptLabel}
+                                                </div>
+                                                <p className="m-0 text-[0.8rem] leading-[1.5] text-[var(--ink-muted)]">
+                                                  {cit.excerpt}
+                                                </p>
+                                                <p className="mb-0 mt-0.5 text-[0.7rem] italic text-[var(--ink-faint)]">
+                                                  {copy.claimCitationExcerptNote}
+                                                </p>
+                                              </div>
+                                            )}
+                                          </div>
+                                        ))}
                                       {cit.tier === 4 &&
                                         cit.orientation_disclosure && (
                                           <p className="mb-0 mt-1 text-[0.76rem] italic text-[var(--ink-faint)]">
@@ -727,17 +778,9 @@ export function ClaimExplorer({ claims, locale }: ClaimExplorerProps) {
                                         rev.new_score != null && (
                                           <span className="tabular text-[var(--ink)]">
                                             (
-                                            {formatPercent(
-                                              rev.previous_score,
-                                              locale,
-                                              0,
-                                            )}{" "}
+                                            {formatClaimScorePercent(rev.previous_score, locale)}{" "}
                                             →{" "}
-                                            {formatPercent(
-                                              rev.new_score,
-                                              locale,
-                                              0,
-                                            )}
+                                            {formatClaimScorePercent(rev.new_score, locale)}
                                             )
                                           </span>
                                         )}
