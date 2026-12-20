@@ -530,6 +530,44 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Checks:** `validate-all` 10 passed, 1 warning; pipeline 960 passed (1 known path failure deselected); web 141 of 141, typecheck, lint and build pass. The web test of the audit now checks the v0.3.2 values and the D17 rule (symmetry at least 0.70) instead of the v0.2.0 value 0.85.
 - **Why the symmetry index fell:** Batch 004 added claims for 10 candidates and none for Lisnard and Riner, so the largest count grew from 10 to 17 while the smallest stayed 4.
 
+### Veracity review fixes v0.3.3: data steps 1 to 7 (deviations 36 to 39, 2026-12-20)
+
+Owner order: implement P1 to P3 of the veracity review of 2026-12-20 (tandem run, branch `claude/veracity-p1-p3-929aa2`). Script `pipeline/scripts/veracity_v033_apply.py` (steps 1 to 5 and 7) and `fe-pipeline retier run` (step 6). Each step reads the file of the step before it. Every record is validated with `Claim` before a write. Change file: `data/processed/claims_changes_v0.3.3.json` (`0f54d3726f92`). Commit `3fe6142`.
+
+| Step | Input (SHA-256, 12 characters) | Action | Result |
+|---|---|---|---|
+| 0 | `data/processed/claims.json` of v0.3.2 (`b4d71c304d0f`) | — | 154 claims, 1,157 citations, 145 scored |
+| 1 dedup-claims | `b4d71c304d0f` | Remove 3 `batch_004b` duplicates (deviation 37) | 151 claims (`5d0afca73344`) |
+| 2 normative | `5d0afca73344` | 13 "should" claims become `normative_value`, evaluation removed | `c80c1aa9e5e3` |
+| 3 backfill-pairs | `c80c1aa9e5e3`, `data/processed/cross_model_backfill_v0.3.3.json` | 13 one-sided cross-model pairs filled (deviation 38) | `f87e08328d36` |
+| 4 corrections | `f87e08328d36`, `data/processed/corrections_v0.3.3.json` (`2a9df2ef3d51`) | 106 checked patches of package F over 25 claims; French text gets the project typography | `b7ebd90284c9` |
+| 5 dedup-citations | `b7ebd90284c9` | 10 merges inside a claim by DOI, URL or work key | 1,127 citations (`b3b2ab0286c6`) |
+| 6 retier | `b3b2ab0286c6`, `data/processed/doi_metadata.json` (`0e11a37a7695`) | New tier rules (deviation 36); report `data/processed/retier_report_v0.3.3.json` | 447 of 1,127 tiers change (`6651091ad9c8`) |
+| 7 cap | `6651091ad9c8` | Consensus cap (deviation 39) | 2 claims high to moderate; final `claims.json` (`55577f94dda6` after the header time `exported_at` 2026-12-20T18:00:00Z) |
+
+**Package F (corrections).** Sonnet 5.5 high Claude Code subagent, 287,103 tokens. It opened each source and compared every `old` value with the file (0 mismatches). Not applied: 20 search-only patches that swap Conseil constitutionnel mirror links for the official site (no official page opened for the worker). The review was wrong on 4 points (Public Sénat "2045", the €41B Bpifrance figure, the year of `clm-2026-melenchon-b2-03`, the authors of `cheong_2025`). Not patched: `clm-2026-glucksmann-b2-01` (no verbatim quote found), `batch_004b-c-1551887f2292` (needs two new citations), the id of `cit-halter-2011-hscc`. The patch changes no score. Two scores may move at a re-score: `clm-2026-philippe-03` (DREES 2026 gives 9.7 to 9.8 %) and `clm-2026-zemmour-b2-04` (the 1945 text names "crédit public").
+
+**Step 6 (re-tier).** First run: 3 citations went to Tier 4 without a disclosure, because the patch had put new journal DOIs (PLOS ONE, Journal of Public Economics) that were not in the Crossref cache. Fix: `fe-pipeline retier fetch-doi` on the step-5 file (Crossref public pool, no contact e-mail; 240 DOIs, 238 found, 2 DEPP DOIs 404). Second run: 0 missing disclosures; 2 consensus violations, which step 7 removes. Tier counts on the 1,127 citations: before T1 28, T2 950, T3 102, T4 47; after T1 85, T2 531, T3 476, T4 35. Transitions: 2→1 57, 2→3 360, 2→4 6, 3→2 4, 3→4 1, 4→3 19. Disclosures: 5 added, 19 removed (parliament items that left Tier 4). On all 1,157 citations of v0.3.2 (package A report): T1 28→91, T2 980→542, T3 102→488, T4 47→36.
+
+**Result.** Claims 154 → 151; evaluated 154 → 138; scored 145 → 129; consensus high 46 → 42, moderate 83 → 76, contested 16 → 11, insufficient 9 → 9; normative 0 → 13. Cross-model pairs: 141 doubly numeric before; now every evaluated claim has a pair (138), with null scores kept. `data/processed/veracity_summary.json` (`08c04fb11abf`, `fe-pipeline veracity summary`): 17 of 66 candidate pairs are separable at 95 % (v0.3.2: 14).
+
+| Candidate | v0.3.2 score [95 % CI] n | v0.3.3 score [95 % CI] n |
+|---|---|---|
+| attal | 58.87 [46.29, 70.06] 15 | 60.43 [45.60, 73.21] 12 |
+| dupont-aignan | 33.96 [21.72, 48.79] 17 | 37.40 [23.49, 54.75] 14 |
+| glucksmann | 60.03 [48.91, 70.25] 13 | 60.71 [48.64, 71.77] 11 |
+| lepen | 36.24 [23.18, 51.76] 13 | 34.91 [21.78, 52.00] 11 |
+| lisnard | 44.30 [29.26, 60.99] 9 | 44.30 [29.02, 60.93] 9 |
+| melenchon | 38.89 [29.79, 49.24] 16 | 39.82 [30.00, 51.29] 14 |
+| philippe | 44.64 [28.11, 63.40] 8 | 44.64 [28.69, 63.58] 8 |
+| retailleau | 43.78 [30.90, 57.22] 15 | 43.60 [30.78, 57.61] 14 |
+| riner | 47.62 [44.40, 51.61] 4 | 47.62 [44.40, 51.61] 4 (few claims) |
+| roussel | 37.43 [24.72, 53.32] 14 | 35.35 [23.28, 49.82] 13 |
+| villepin | 59.88 [40.97, 75.82] 10 | 63.09 [44.28, 78.58] 9 |
+| zemmour | 25.49 [14.15, 40.48] 11 | 28.24 [16.08, 44.35] 10 |
+
+Scores near a band edge (less than 1 point): attal, glucksmann, melenchon. The v0.3.2 column is the replay of the review (test `test_bootstrap_replays_the_review_numbers`, frozen bundle `data/exports/v0.3.2/claims.json` in its corpus order, fixture `pipeline/tests/fixtures/claims_v032_order.json`). Cost: Claude Code subagents and Antigravity only; API USD 0.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -571,3 +609,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).
 - 2026-12-20 00:48 UTC: review of the release code (deviation 34) and fixes; consistency rebuilt.
 - 2026-12-20 10:35 UTC: open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35).
+- 2026-12-20 16:50 UTC: veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).

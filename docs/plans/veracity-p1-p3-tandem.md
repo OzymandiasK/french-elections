@@ -43,15 +43,15 @@ Status: **running**. Orchestrator: Claude Opus 5.5 high (not Fable 5.2, owner ch
 | ID | Result | Files it may change | Needs | Worker | Check | Status |
 |---|---|---|---|---|---|---|
 | S0 | Shared schema fields (Citation archive and verbatim fields, null pairs) | `schemas.py`, `test_schemas.py` | — | orchestrator | pytest | done `4132ea6` |
-| A | Tier rules, claim-type tiers, DOI metadata cache, re-tier command, passage check | `citations.py`, new `citations_retier.py`, `tests/test_citations*.py`, `data/processed/doi_metadata.json` | S0 | Opus subagent | pytest, ruff, before/after table | running |
-| B | Archive and fetch command, verbatim matcher, re-check of the 34 | new `citation_archive.py`, `tests/test_citation_archive.py` | S0 | Sonnet subagent | pytest on fakes, 10-URL live sample | running |
+| A | Tier rules, claim-type tiers, DOI metadata cache, re-tier command, passage check | `citations.py`, new `citations_retier.py`, `tests/test_citations*.py`, `data/processed/doi_metadata.json` | S0 | Opus subagent | pytest, ruff, before/after table | merged (`5466e26`, `a16a73d`); `retier` registered |
+| B | Archive and fetch command, verbatim matcher, re-check of the 34 | new `citation_archive.py`, `tests/test_citation_archive.py` | S0 | Sonnet subagent | pytest on fakes, 10-URL live sample | merged (`3170f78`, `57da7f0`); `archive` registered; full run started 16:14 UTC |
 | C | Interval, balanced view, sensitivity, band edge, timeline citation filter, summary file, null pairs in the audit | `veracity.py`, new `veracity_summary.py`, `audits.py`, `release_exports.py`, their tests | S0 | Opus subagent | pytest, replay of the review numbers | merged `63ed233` (+ fixes `5e2f594`): replay exact, 14 of 66 pairs separable |
-| D | Should gate, meaning-based duplicate check, stratified sampler, frozen packet, null pairs in reconcile | `claims_v1/*.py`, `tests/test_claims_v1_*.py` | S0 | Opus subagent | pytest | running |
-| E | Web display of interval, count, bands, few claims, balanced view, sensitivity table | `web/src/**` except compass annotations, `web/messages/*` except `quiz.likert`, `web/tests/*` | C interface | Sonnet subagent | npm test, lint, typecheck, build, browser | running |
-| F | Corrections, the 34 re-checks, empty excerpts, verbatim quotes | patch files in `$R/F/` only | B fetch run | Sonnet subagents | orchestrator applies | pending |
+| D | Should gate, meaning-based duplicate check, stratified sampler, frozen packet, null pairs in reconcile | `claims_v1/*.py`, `tests/test_claims_v1_*.py` | S0 | Opus subagent | pytest | merged; third duplicate (Le Pen) added |
+| E | Web display of interval, count, bands, few claims, balanced view, sensitivity table | `web/src/**` except compass annotations, `web/messages/*` except `quiz.likert`, `web/tests/*` | C interface | Sonnet subagent | npm test, lint, typecheck, build, browser | merged (`ea9adfe`); 164 of 164 web tests |
+| F | Corrections, the 34 re-checks, empty excerpts, verbatim quotes | patch files in `$R/F/` only | B fetch run | Sonnet subagents | orchestrator applies | applied (106 patches, commit `3fe6142`); 20 search-only patches not applied |
 | G | Gold standard protocol and seeded sample script | new `docs/gold-standard-protocol.md`, new `pipeline/scripts/gold_sample.py` | — | Antigravity single (claude-sonnet-5-5-medium) | script runs | merged `3975c74` |
-| CAL | Calibration and framing re-scoring | `$R/CAL/` | — | orchestrator + Opus subagents + Neon in Antigravity | audit run | Q1 done (56 of 56, Hydrogen Medium); Gemini Stage 3 running; Claude Stage 3 waits for a slot |
-| ORCH | Data script, CLI registration, config, docs, deviations, run record, changelog, exports, audit | `cli.py`, `config.py`, `data/**`, `docs/**` | all | orchestrator | all checks | pending |
+| CAL | Calibration and framing re-scoring | `$R/CAL/` | — | orchestrator + Opus subagents + Neon in Antigravity | audit run | Q1 done; Gemini Stage 3 done (84 lines); Claude neutral and right done, left running |
+| ORCH | Data script, CLI registration, config, docs, deviations, run record, changelog, exports, audit | `cli.py`, `config.py`, `data/**`, `docs/**` | all | orchestrator | all checks | data steps 1 to 7 done (`3fe6142`); P3-14 sync done; deviations 36 to 43 drafted; archive run in 3 host shards |
 
 ## Carbon
 - Round 1 (conversation `93b14cb8-ba59-47aa-80f9-2c536dbe3237`, 729 s): answered 2026-12-20 15:48 UTC. No round 2: no open disagreement.
@@ -62,3 +62,6 @@ Status: **running**. Orchestrator: Claude Opus 5.5 high (not Fable 5.2, owner ch
 - 2026-12-20 15:40 UTC: plan written; S0 committed.
 - 2026-12-20 15:55 UTC: Carbon round 1 adopted; packages A, B, C, D (Claude subagents) and G (Antigravity) started.
 - 2026-12-20 16:05 UTC: G and C merged; schema fields for interval and null pairs; support-band alpha made nominal; pair backfill extract (13 pairs); E started.
+
+- 2026-12-20 16:25 UTC: B, D, A and E merged. P3-14 config and decisions sync committed. Dry run of the data steps without F: 151 claims, 1,127 citations, tiers T1 85, T2 528, T3 479, T4 35.
+- 2026-12-20 16:55 UTC: F applied; data steps 1 to 7 committed (`3fe6142`): 151 claims, 138 evaluated, 129 scored, tiers T1 85, T2 531, T3 476, T4 35; 17 of 66 pairs separable. Archive run split into 3 host shards (15 s SPN gap each, so at most 1 SPN request each 5 s in total). P2-9 cost estimate in `docs/plans/rescore-cost-estimate-v0.3.3.md`.

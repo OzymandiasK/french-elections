@@ -107,7 +107,7 @@ To eliminate both partisan brand bias and single-model blind spots:
 5. **Identity Re-Linking & Bilingual Output (Stage 5):** Re-attach the locked dossier to the original candidate & verbatim French quote, validate FR/EN parity via Pydantic schemas, and write immutable versioned JSON artifacts.
 
 ### Self-Audit Suite (Published on Methodology Tab)
-- **Coverage Symmetry Index:** Tracks claim counts per candidate × 8 core policy domains to prevent uneven scrutiny.
+- **Coverage Symmetry Index:** Tracks claim counts per candidate × 8 core policy domains to prevent uneven scrutiny. Data v0.3.3: 11 candidates have claims in 8 of 8 domains. Riner has claims in 4 of 8 domains (budget and debt, economy and tax, education, Europe and foreign policy); the program is partial, and the site marks the score with "few claims" (4 scored claims, rule: fewer than 8).
 - **Gold-Standard Calibration Benchmark:** Fixed suite of ~25–30 canonical facts across macroeconomics, energy, demographics, and law run whenever prompts change to detect drift.
 - **Counterfactual Framing Test:** Re-runs a stratified sample with synthetically left-coded vs. right-coded framing to measure and report framing sensitivity ($\Delta S_{\text{framing}}$).
 - **Inter-Rater Reliability:** Publishes Krippendorff's $\alpha$ between Gemini and Claude blinded scores on the pairs with two numbers, and also the count of pairs with one or two null scores, the abstention agreement, and an ordinal $\alpha$ on bands with "insufficient" as a category (P1-6).
