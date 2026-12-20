@@ -342,8 +342,11 @@ def apply_supplement_gates(
         if not row["g5_pass"]:
             raise ValueError(f"supplement cell {cell['cell']} fails gate G5: {row['g5_detail']}")
         new_quote = dict(quote)
-        new_quote["archive_url"] = row["g6_detail"] if row["g6_pass"] else None
-        if not row["g6_pass"]:
+        if row["g6_pass"]:
+            new_quote["archive_url"] = row["g6_detail"]
+        elif not quote.get("archive_url"):
+            # G6 never removes an archive that the quote already has.
+            new_quote["archive_url"] = None
             new_quote["archive_reason"] = row["g6_detail"]
         new_quote["gates_checked_on"] = row["checked_on"]
         cells.append({**cell, "quote": new_quote})

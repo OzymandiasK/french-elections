@@ -141,14 +141,12 @@ describe("getCorpusData() hydrated editorial copy invariants", () => {
     );
   });
 
-  // A model name is "Gemini", or "Claude" that is not part of a human name such as
-  // "Jean-Claude" or "Claude Raynal" (the rule of neutralizeAiModelNames).
+  // Human names that contain "Claude" and appear in the corpus. Every other "Claude"
+  // (any case, not after a hyphen as in "Jean-Claude") counts as a model name.
+  const HUMAN_CLAUDE_NAMES = /Claude[ \u00A0\u202F]+(Raynal|Thélot|Evin|Malhuret)\b/gu;
   function hasAiModelName(text: string): boolean {
-    return (
-      /\bgemini\b/i.test(text) ||
-      /(?<![-\p{L}])Claude\b(?![ \u00A0\u202F]+[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+)/u.test(text) ||
-      /(?<![-\p{L}])(claude|CLAUDE)\b/u.test(text)
-    );
+    const rest = text.replace(HUMAN_CLAUDE_NAMES, "");
+    return /\bgemini\b/i.test(rest) || /(?<![-\p{L}])claude\b/iu.test(rest);
   }
 
   it("neutralizes AI-model names in hydrated claim syntheses and reconciliation notes while preserving human names", () => {

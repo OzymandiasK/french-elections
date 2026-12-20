@@ -259,6 +259,55 @@ def validity(
     return {"compared": total, "agree": agree, "rate": round(agree / total, 4) if total else None}
 
 
+def check_summaries(check: Mapping[str, Any]) -> tuple[str, str]:
+    """Return the French and English summaries of one rebuilt check.
+
+    The total counts every vote of the check, context votes included. A check without a
+    scored vote never says that the stance is neutral: it says that no vote compares with
+    the v0.3.1 positions.
+    """
+    aligned = len(check["supporting_votes"])
+    contra = len(check["discrepancy_votes"])
+    absent = len(check["abstain_or_absent_votes"])
+    context = len(check["neutral_context_votes"])
+    total = aligned + contra + absent + context
+    if aligned + contra + absent == 0:
+        fr = f"Aucun scrutin comparable aux positions v0.3.1 : {context} scrutin(s) en contexte."
+        en = f"No ballot compares with the v0.3.1 positions: {context} ballot(s) kept as context."
+        return format_french_typography(fr), en
+    if check["status"] == "aligned":
+        fr = (
+            f"Cohérent : {aligned} vote(s) aligné(s) sur {total} scrutin(s) analysé(s)"
+            f" ({absent} abstention(s) ou absence(s)"
+        )
+        en = (
+            f"Aligned: {aligned} aligned vote(s) out of {total} matched ballot(s)"
+            f" ({absent} abstention(s) or absence(s)"
+        )
+    elif check["status"] == "contradicted":
+        fr = (
+            f"Contradiction constatée : {contra} vote(s) opposé(s) à la position déclarée"
+            f" sur {total} scrutin(s) analysé(s) ({absent} abstention(s) ou absence(s)"
+        )
+        en = (
+            f"Contradicted: {contra} vote(s) opposing the stated position across {total}"
+            f" matched ballot(s) ({absent} abstention(s) or absence(s)"
+        )
+    else:
+        fr = (
+            f"Bilan nuancé : {aligned} vote(s) aligné(s), {contra} vote(s) en contradiction"
+            f" sur {total} scrutin(s) analysé(s) ({absent} abstention(s) ou absence(s)"
+        )
+        en = (
+            f"Nuanced record: {aligned} aligned vote(s), {contra} contradicting vote(s)"
+            f" across {total} matched ballot(s) ({absent} abstention(s) or absence(s)"
+        )
+    if context:
+        fr += f", {context} scrutin(s) en contexte"
+        en += f", {context} ballot(s) kept as context"
+    return format_french_typography(fr + ")."), en + ")."
+
+
 def rebuild(
     consistency: Mapping[str, Any],
     codes: Iterable[Mapping[str, Any]],
@@ -288,13 +337,15 @@ def rebuild(
                     else:
                         scored.append(_record(vote, float(code["polarity_for"] * sign)))
             summary = stance_summary(cid, domain, items, stances)
-            direction = "for" if scored else "neutral"
-            stance = {"domain": domain, "summary": summary, "expected_direction": direction}
-            result = compare_program_vs_votes(cid, [stance], scored or neutral)["results"][0]
-            payload = result.to_dict()
-            if scored:
-                payload["neutral_context_votes"] += [v.to_dict() for v in neutral]
-                payload["matched_vote_count"] += len(neutral)
+            stance = {"domain": domain, "summary": summary, "expected_direction": "for"}
+            # Only scored votes enter the comparison. Every vote with item "none" or a
+            # null or 0 stance, abstentions included, is a context vote (deviation 32, rule 4).
+            payload = compare_program_vs_votes(cid, [stance], scored)["results"][0].to_dict()
+            if not scored:
+                payload["status"] = "nuanced"
+            payload["neutral_context_votes"] = [v.to_dict() for v in neutral]
+            payload["matched_vote_count"] = len(scored) + len(neutral)
+            payload["summary_fr"], payload["summary_en"] = check_summaries(payload)
             checks.append({k: payload[k] for k in check})
         candidates.append({**cand, "checks": checks})
     return {

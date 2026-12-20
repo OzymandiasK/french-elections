@@ -239,3 +239,12 @@ def test_supplement_gates_refuse_g5_failure_and_missing_rows() -> None:
         sr.apply_supplement_gates(ev, [])
     with pytest.raises(ValueError, match="not the quote URL"):
         sr.apply_supplement_gates(ev, [_gate("a|q-2", "https://b.fr/p", True, True)])
+
+
+def test_supplement_gates_keep_an_existing_archive() -> None:
+    quote = {"url": "https://a.fr/p", "archive_url": "https://web.archive.org/web/1/x", "text": "t"}
+    ev = {"cells": [{**_sup_cell("a|q-2", 0.5, ["supplement"]), "quote": quote}]}
+    out = sr.apply_supplement_gates(ev, [_gate("a|q-2", "https://a.fr/p", True, False)])
+    kept = out["cells"][0]["quote"]
+    assert kept["archive_url"] == "https://web.archive.org/web/1/x"
+    assert "archive_reason" not in kept

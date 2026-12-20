@@ -135,7 +135,7 @@ def test_rebuild_puts_null_stance_votes_in_neutral_context() -> None:
     assert "position non sourcée" in check["stated_stance_summary"]
 
 
-def test_rebuild_with_no_scored_vote_is_nuanced_neutral() -> None:
+def test_rebuild_with_no_scored_vote_is_nuanced() -> None:
     old = _consistency([_vote("v1", "for", 1.0)])
     new = cr.rebuild(old, [_code("v1", "none", 0)], _seed({"q-core-01": 1.0}), QUIZ, "t", "d")
     check = new["candidates"][0]["checks"][0]
@@ -149,3 +149,28 @@ def test_validity_compares_with_the_old_curation() -> None:
     codes = [_code("v1", "q-core-01", 1), _code("v2", "q-core-01", 1)]
     out = cr.validity(old, codes, {("x", "q-core-01"): 0.5})
     assert out == {"compared": 2, "agree": 1, "rate": 0.5}
+
+
+def test_no_scored_vote_never_says_neutral_stance() -> None:
+    old = _consistency([_vote("v1", "for", 1.0), _vote("v2", "abstain", 1.0)])
+    codes = [_code("v1", "none", 0), _code("v2", "none", 0)]
+    new = cr.rebuild(old, codes, _seed({"q-core-01": 0.5}), QUIZ, "t", "d")
+    check = new["candidates"][0]["checks"][0]
+    assert check["status"] == "nuanced"
+    assert check["abstain_or_absent_votes"] == []
+    assert [v["vote_id"] for v in check["neutral_context_votes"]] == ["v1", "v2"]
+    assert "neutre" not in check["summary_fr"] and "Neutral" not in check["summary_en"]
+    assert "Aucun scrutin comparable" in check["summary_fr"]
+    assert "2 scrutin(s) en contexte" in check["summary_fr"]
+
+
+def test_summary_total_counts_context_votes() -> None:
+    old = _consistency([_vote("v1", "for", 1.0), _vote("v2", "for", 1.0)])
+    codes = [_code("v1", "q-core-01", 1), _code("v2", "none", 0)]
+    new = cr.rebuild(old, codes, _seed({"q-core-01": -0.5}), QUIZ, "t", "d")
+    check = new["candidates"][0]["checks"][0]
+    assert check["status"] == "contradicted"
+    assert check["matched_vote_count"] == 2
+    assert "sur 2 scrutin(s) analysé(s)" in check["summary_fr"]
+    assert "1 scrutin(s) en contexte" in check["summary_fr"]
+    assert "across 2 matched ballot(s)" in check["summary_en"]

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.0",
-  "generated_at": "2026-12-20T00:37:38Z",
+  "generated_at": "2026-12-20T00:47:35Z",
   "as_of_date": "2026-12-19",
   "candidates": [
     {
@@ -131,8 +131,8 @@
               "group_or_party": "RN"
             }
           ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction sur 4 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s) across 4 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "lepen",
@@ -505,8 +505,8 @@
               "group_or_party": "ENF"
             }
           ],
-          "summary_fr": "Bilan nuancé : 5 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 5 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 5 vote(s) aligné(s), 1 vote(s) en contradiction sur 6 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 5 aligned vote(s), 1 contradicting vote(s) across 6 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "lepen",
@@ -632,8 +632,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 5 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 3 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 5 matched ballot(s) (0 abstention(s) or absence(s), 3 ballot(s) kept as context)."
         },
         {
           "candidate_id": "lepen",
@@ -755,8 +755,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
+          "summary_fr": "Aucun scrutin comparable aux positions v0.3.1 : 2 scrutin(s) en contexte.",
+          "summary_en": "No ballot compares with the v0.3.1 positions: 2 ballot(s) kept as context."
         },
         {
           "candidate_id": "lepen",
@@ -1265,8 +1265,8 @@
               "group_or_party": "EPR"
             }
           ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s) across 3 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "attal",
@@ -1363,8 +1363,8 @@
               "group_or_party": "EPR"
             }
           ],
-          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 2 vote(s) aligné(s), 1 vote(s) en contradiction sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 2 aligned vote(s), 1 contradicting vote(s) across 3 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "attal",
@@ -1530,8 +1530,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "attal",
@@ -1593,8 +1593,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "attal",
@@ -1788,8 +1788,8 @@
               "group_or_party": "Les Républicains"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s) across 3 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "retailleau",
@@ -1939,8 +1939,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 2 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s), 2 ballot(s) kept as context)."
         },
         {
           "candidate_id": "retailleau",
@@ -2093,8 +2093,8 @@
               "group_or_party": "Les Républicains"
             }
           ],
-          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "retailleau",
@@ -2190,8 +2190,8 @@
               "group_or_party": "Les Républicains"
             }
           ],
-          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "retailleau",
@@ -2326,8 +2326,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
+          "summary_fr": "Aucun scrutin comparable aux positions v0.3.1 : 2 scrutin(s) en contexte.",
+          "summary_en": "No ballot compares with the v0.3.1 positions: 2 ballot(s) kept as context."
         },
         {
           "candidate_id": "glucksmann",
@@ -2416,8 +2416,8 @@
               "group_or_party": "S&D"
             }
           ],
-          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "glucksmann",
@@ -2691,8 +2691,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 1 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 1 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 1 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 1 matched ballot(s)."
+          "summary_fr": "Aucun scrutin comparable aux positions v0.3.1 : 1 scrutin(s) en contexte.",
+          "summary_en": "No ballot compares with the v0.3.1 positions: 1 ballot(s) kept as context."
         },
         {
           "candidate_id": "glucksmann",
@@ -2731,8 +2731,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 1 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 1 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 1 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 1 matched ballot(s)."
+          "summary_fr": "Aucun scrutin comparable aux positions v0.3.1 : 1 scrutin(s) en contexte.",
+          "summary_en": "No ballot compares with the v0.3.1 positions: 1 ballot(s) kept as context."
         },
         {
           "candidate_id": "glucksmann",
@@ -2874,8 +2874,8 @@
               "group_or_party": "S&D"
             }
           ],
-          "summary_fr": "Bilan nuancé : 4 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 4 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 4 vote(s) aligné(s), 1 vote(s) en contradiction sur 5 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 4 aligned vote(s), 1 contradicting vote(s) across 5 matched ballot(s) (0 abstention(s) or absence(s))."
         }
       ]
     },
@@ -2969,8 +2969,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "roussel",
@@ -3141,8 +3141,8 @@
               "group_or_party": "GDR-NUPES"
             }
           ],
-          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 2 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Contradicted: 2 vote(s) opposing the stated position across 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "roussel",
@@ -3286,8 +3286,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 2 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s), 2 ballot(s) kept as context)."
         },
         {
           "candidate_id": "roussel",
@@ -3348,8 +3348,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Position déclarée neutre : 2 vote(s) décisif(s) recensé(s) et 0 abstention(s) ou absence(s) sur 2 scrutin(s) analysé(s).",
-          "summary_en": "Neutral stated stance: 2 decisive vote(s) recorded and 0 abstention(s) or absence(s) across 2 matched ballot(s)."
+          "summary_fr": "Aucun scrutin comparable aux positions v0.3.1 : 2 scrutin(s) en contexte.",
+          "summary_en": "No ballot compares with the v0.3.1 positions: 2 ballot(s) kept as context."
         },
         {
           "candidate_id": "roussel",
@@ -3410,8 +3410,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "roussel",
@@ -3654,8 +3654,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 3 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 3 vote(s) aligné(s) sur 5 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 2 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 3 aligned vote(s) out of 5 matched ballot(s) (0 abstention(s) or absence(s), 2 ballot(s) kept as context)."
         },
         {
           "candidate_id": "melenchon",
@@ -4232,8 +4232,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (1 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (1 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 4 scrutin(s) analysé(s) (1 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 4 matched ballot(s) (1 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "melenchon",
@@ -4595,8 +4595,8 @@
               "group_or_party": "NI"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s) across 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "dupont-aignan",
@@ -4707,8 +4707,8 @@
               "group_or_party": "NI"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 2 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 2 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 2 vote(s) en contradiction sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 2 contradicting vote(s) across 3 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "dupont-aignan",
@@ -5031,8 +5031,8 @@
               "group_or_party": "NI"
             }
           ],
-          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 2 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "dupont-aignan",
@@ -5269,8 +5269,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 1 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 1 aligned vote(s) out of 1 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 1 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 1 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "philippe",
@@ -5428,8 +5428,8 @@
               "group_or_party": "UMP"
             }
           ],
-          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction et 0 abstention(s) ou absence(s).",
-          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s), and 0 abstention(s) or absence(s)."
+          "summary_fr": "Bilan nuancé : 1 vote(s) aligné(s), 1 vote(s) en contradiction sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
+          "summary_en": "Nuanced record: 1 aligned vote(s), 1 contradicting vote(s) across 2 matched ballot(s) (0 abstention(s) or absence(s))."
         },
         {
           "candidate_id": "philippe",
@@ -5551,8 +5551,8 @@
             }
           ],
           "discrepancy_citations": [],
-          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s)).",
-          "summary_en": "Aligned: 2 aligned vote(s) out of 2 matched ballot(s) (0 abstention(s) or absence(s))."
+          "summary_fr": "Cohérent : 2 vote(s) aligné(s) sur 3 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Aligned: 2 aligned vote(s) out of 3 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "philippe",
@@ -5689,8 +5689,8 @@
               "group_or_party": "UMP"
             }
           ],
-          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 1 scrutin(s) analysé(s).",
-          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 1 matched ballot(s)."
+          "summary_fr": "Contradiction constatée : 1 vote(s) opposé(s) à la position déclarée sur 2 scrutin(s) analysé(s) (0 abstention(s) ou absence(s), 1 scrutin(s) en contexte).",
+          "summary_en": "Contradicted: 1 vote(s) opposing the stated position across 2 matched ballot(s) (0 abstention(s) or absence(s), 1 ballot(s) kept as context)."
         },
         {
           "candidate_id": "philippe",
