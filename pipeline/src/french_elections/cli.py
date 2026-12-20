@@ -41,6 +41,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from french_elections import (
+    citation_archive,
     consistency_release,
     release_exports,
     stance_release,
@@ -207,6 +208,7 @@ app.add_typer(consistency_release.app, name="consistency-release")
 app.add_typer(release_exports.app, name="release-exports")
 app.add_typer(stance_release.app, name="stance-release")
 app.add_typer(veracity_summary.app, name="veracity")
+app.add_typer(citation_archive.app, name="archive")
 
 
 def _console() -> Console:
