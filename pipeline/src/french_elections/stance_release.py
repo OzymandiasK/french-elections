@@ -318,6 +318,38 @@ def merge_supplement(
     return {**evidence, "cells": [cells[k] for k in sorted(cells)]}
 
 
+def apply_supplement_gates(
+    evidence: Mapping[str, Any], gate_rows: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Return ``evidence`` with gates G5 and G6 applied to the supplement quotes (deviation 33).
+
+    G5 (the page answers today, or a working archive copy exists) must pass for each
+    supplement quote. G6 (a Wayback copy) never removes a quote (protocol section 10): a
+    pass writes the archive address, a failure keeps ``null`` and stores the reason.
+    """
+    rows = {r["cell"]: r for r in gate_rows}
+    cells = []
+    for cell in evidence["cells"]:
+        quote = cell.get("quote")
+        if quote is None or "supplement" not in cell.get("flags", []):
+            cells.append(cell)
+            continue
+        row = rows.get(cell["cell"])
+        if row is None:
+            raise ValueError(f"supplement cell {cell['cell']} has no G5/G6 row")
+        if row["url"] != quote["url"]:
+            raise ValueError(f"supplement cell {cell['cell']}: gate URL is not the quote URL")
+        if not row["g5_pass"]:
+            raise ValueError(f"supplement cell {cell['cell']} fails gate G5: {row['g5_detail']}")
+        new_quote = dict(quote)
+        new_quote["archive_url"] = row["g6_detail"] if row["g6_pass"] else None
+        if not row["g6_pass"]:
+            new_quote["archive_reason"] = row["g6_detail"]
+        new_quote["gates_checked_on"] = row["checked_on"]
+        cells.append({**cell, "quote": new_quote})
+    return {**evidence, "cells": cells}
+
+
 def build_seed(
     old_seed: Mapping[str, Any],
     evidence: Mapping[str, Any],
@@ -463,6 +495,10 @@ def write(
         Path | None,
         typer.Option(help="supplement_cells.json of the supplement search (deviation 22)."),
     ] = None,
+    supplement_gates: Annotated[
+        Path | None,
+        typer.Option(help="Locked G5/G6 rows of the supplement quotes (deviation 33)."),
+    ] = None,
 ) -> None:
     """Write candidate_stances_seed.json and stance_evidence.json. No value changes."""
     core.check_lock(run_dir, "evidence.json")
@@ -471,6 +507,9 @@ def write(
     if supplement is not None:
         core.check_lock(supplement.parent, supplement.name)
         evidence = merge_supplement(evidence, core.load_json(supplement))
+    if supplement_gates is not None:
+        core.check_lock(supplement_gates.parent, supplement_gates.name)
+        evidence = apply_supplement_gates(evidence, list(core.read_jsonl(supplement_gates)))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")

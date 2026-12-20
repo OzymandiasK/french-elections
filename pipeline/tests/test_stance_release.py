@@ -198,3 +198,44 @@ def test_merge_needs_the_supplement_flag() -> None:
     ev = {"cells": [_sup_cell("a|q-1", None)]}
     with pytest.raises(ValueError, match="no flag"):
         sr.merge_supplement(ev, [_sup_cell("a|q-1", 0.5)])
+
+
+def _gate(cell: str, url: str, g5: bool, g6: bool) -> dict[str, Any]:
+    return {
+        "cell": cell,
+        "url": url,
+        "g5_pass": g5,
+        "g5_detail": url if g5 else "HTTP 404",
+        "g6_pass": g6,
+        "g6_detail": f"http://web.archive.org/web/2026/{url}" if g6 else "no archive copy",
+        "checked_on": "2026-12-20",
+    }
+
+
+def test_supplement_gates_write_archive_or_reason() -> None:
+    quote = {"url": "https://a.fr/p", "archive_url": None, "text": "t"}
+    main = {**_sup_cell("a|q-1", 1.0), "quote": dict(quote)}
+    sup1 = {**_sup_cell("a|q-2", 0.5, ["supplement"]), "quote": dict(quote)}
+    sup2 = {**_sup_cell("a|q-3", 0.5, ["supplement"]), "quote": dict(quote)}
+    ev = {"cells": [main, sup1, sup2]}
+    gates = [
+        _gate("a|q-2", "https://a.fr/p", True, True),
+        _gate("a|q-3", "https://a.fr/p", True, False),
+    ]
+    out = {c["cell"]: c for c in sr.apply_supplement_gates(ev, gates)["cells"]}
+    assert out["a|q-1"] is main
+    assert out["a|q-2"]["quote"]["archive_url"].startswith("http://web.archive.org/")
+    assert out["a|q-3"]["quote"]["archive_url"] is None
+    assert out["a|q-3"]["quote"]["archive_reason"] == "no archive copy"
+    assert sup2["quote"]["archive_url"] is None and "archive_reason" not in sup2["quote"]
+
+
+def test_supplement_gates_refuse_g5_failure_and_missing_rows() -> None:
+    quote = {"url": "https://a.fr/p", "archive_url": None, "text": "t"}
+    ev = {"cells": [{**_sup_cell("a|q-2", 0.5, ["supplement"]), "quote": quote}]}
+    with pytest.raises(ValueError, match="fails gate G5"):
+        sr.apply_supplement_gates(ev, [_gate("a|q-2", "https://a.fr/p", False, True)])
+    with pytest.raises(ValueError, match="no G5/G6 row"):
+        sr.apply_supplement_gates(ev, [])
+    with pytest.raises(ValueError, match="not the quote URL"):
+        sr.apply_supplement_gates(ev, [_gate("a|q-2", "https://b.fr/p", True, True)])
