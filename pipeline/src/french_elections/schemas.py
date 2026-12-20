@@ -462,7 +462,8 @@ class Citation(StrictModel):
     doi: str | None = None
     url: HttpUrl
     archive_url: HttpUrl | None = None
-    # P1-8 (archive each cited page): SHA-256 of the page bytes at archive time, and a
+    # P1-8 (archive each cited page): SHA-256 of the bytes of the direct fetch at archive
+    # time (not of the `archive_url` snapshot, which can be older), and a
     # repository-relative path to a local copy when the Wayback Machine refuses the page.
     archive_sha256: str | None = None
     archive_local_path: NonEmptyStr | None = None
