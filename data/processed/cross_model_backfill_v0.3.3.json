@@ -1,0 +1,166 @@
+{
+  "pairs": [
+    {
+      "blind_id": "e53bb6b8-cc77-4082-90c0-f2f999512204",
+      "claim_id": "clm-2026-philippe-04",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 72.0,
+      "source_batch": "batch_001"
+    },
+    {
+      "blind_id": "fe2975ef-6648-4e26-a7b3-b583de75ee24",
+      "claim_id": "clm-2025-roussel-b2-02",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 62.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "7acc3a62-cecf-47c8-b8e5-8ed11becebdb",
+      "claim_id": "clm-2026-melenchon-b2-03",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "contested",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 50.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "80120031-965b-40e3-9f10-50f4cd1accef",
+      "claim_id": "clm-2026-retailleau-b2-02",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 26.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "47d34342-8c89-41b3-8093-a2192781a284",
+      "claim_id": "clm-2026-lepen-b2-03",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 34.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "9d1ff974-dccf-4d14-92d3-4c7594aced3f",
+      "claim_id": "clm-2026-villepin-b2-03",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 38.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "70eabe9d-3f3a-442d-a3bd-886a555215ac",
+      "claim_id": "clm-2026-villepin-b2-05",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 24.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "2d4d5221-b340-4a2c-bb76-64f32005765f",
+      "claim_id": "clm-2026-lepen-b2-01",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 66.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "2795af85-c5b2-45ae-ada3-1cede9933766",
+      "claim_id": "clm-2026-philippe-yt-01",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 76.0,
+      "source_batch": "batch_002"
+    },
+    {
+      "blind_id": "1e07d5c6-27a1-4dd8-85c2-d9fa3dd0acb5",
+      "claim_id": "batch_004a-c-38f8d901d901",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "insufficient_data",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": null,
+      "source_batch": "batch_004a"
+    },
+    {
+      "blind_id": "1f08d5bf-1aa3-47b5-bb39-361e22a498f3",
+      "claim_id": "batch_004b-c-4b1f59323083",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 18.0,
+      "source_batch": "batch_004b"
+    },
+    {
+      "blind_id": "536bcc0c-909f-4675-b9cc-e0a9c854a967",
+      "claim_id": "batch_004b-c-4ce5fc23e280",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 52.0,
+      "source_batch": "batch_004b"
+    },
+    {
+      "blind_id": "fa55622b-9b89-4d05-aa1d-3926114e15eb",
+      "claim_id": "batch_004b-c-713ff468c921",
+      "claude_consensus": "insufficient_data",
+      "claude_model_id": "claude-opus-5-5",
+      "claude_score": null,
+      "gemini_consensus": "moderate",
+      "gemini_model_id": "gemini-4-neon-xhigh",
+      "gemini_score": 48.0,
+      "source_batch": "batch_004b"
+    }
+  ],
+  "purpose": "P1-6 backfill of cross-model pairs",
+  "sources": {
+    "batch_001": {
+      "path": "batch_001_reconciliation_report.json",
+      "sha256": "7eb53803d1612e267e0d42767614405a263d13594f86768b773215696eb2ec8e"
+    },
+    "batch_002": {
+      "path": "batch_002/batch_002_reconciliation_report.json",
+      "sha256": "98142b64339ac458d9fcd4cc8eff21a46535e1d708a0036a33d717d37a77951b"
+    },
+    "batch_004a": {
+      "path": "reconciled.json",
+      "sha256": "5a649ef3a4e05801d75423e87a6c9b29f6fac05a8858b30ec8cec62c2be81817"
+    },
+    "batch_004b": {
+      "path": "batch_004b/reconciled.json",
+      "sha256": "de43c1570f112ae861569c7d2ccef751b9b9c783b456a6760f1959380248c3a2"
+    }
+  }
+}

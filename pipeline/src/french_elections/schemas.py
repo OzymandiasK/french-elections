@@ -367,6 +367,9 @@ class CandidateVeracitySummary(StrictModel):
     """Consensus-weighted headline veracity summary and breakdowns (Methodology §2.3)."""
 
     weighted_score: float | None = Field(default=None, ge=0.0, le=100.0)
+    # P1-5 (show the interval): seeded bootstrap 95 % interval, from schema 0.3.3.
+    ci_low: float | None = Field(default=None, ge=0.0, le=100.0)
+    ci_high: float | None = Field(default=None, ge=0.0, le=100.0)
     support_tier: SupportTier | None = None
     scored_claim_count: int = Field(default=0, ge=0)
     insufficient_data_count: int = Field(default=0, ge=0)
@@ -961,6 +964,13 @@ class InterRaterReliabilityResult(StrictModel):
     krippendorff_alpha: float = Field(ge=-1.0, le=1.0)
     mean_abs_delta: float = Field(ge=0.0, le=100.0)
     escalation_rate: float = Field(ge=0.0, le=1.0)
+    # P1-6 (keep null pairs in the agreement statistics). Optional: older reports load.
+    n_pairs_total: int | None = Field(default=None, ge=0)
+    n_pairs_numeric: int | None = Field(default=None, ge=0)
+    n_pairs_one_null: int | None = Field(default=None, ge=0)
+    n_pairs_both_null: int | None = Field(default=None, ge=0)
+    abstention_agreement: float | None = Field(default=None, ge=0.0, le=1.0)
+    support_band_alpha: float | None = Field(default=None, ge=-1.0, le=1.0)
 
 
 class AuditReport(StrictModel):
