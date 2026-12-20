@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Final
 
 from french_elections.blinding import find_identity_leaks
+from french_elections.claims_v1 import propcheck
 from french_elections.retrieval import batch, core, mask
 from french_elections.schemas import ClaimType
 
@@ -214,7 +215,9 @@ def check_rewrite(
     """Validate Q1 rewrite answers, write and lock ``rewrites.jsonl``, and log rejects.
 
     Rejects unknown keys, duplicates, empty fields, ``normative_value`` or invalid
-    ``claim_type``, and identity leaks in ``proposition_fr`` or ``proposition_en``.
+    ``claim_type``, normative wording in a testable claim (P1-2, the should/ought gate,
+    reason ``"normative wording"``), and identity leaks in ``proposition_fr`` or
+    ``proposition_en``.
     """
     core.check_lock(run_dir, "claims_pool.jsonl")
     pool = {row["claim_key"]: row for row in core.read_jsonl(run_dir / "claims_pool.jsonl")}
@@ -254,6 +257,11 @@ def check_rewrite(
             claim_type = ClaimType(claim_type_raw)
         except ValueError:
             rejects.append({"reason": "bad_claim_type", "line": line})
+            continue
+        # P1-2 (the should/ought gate): a testable claim must not say what should happen.
+        hits = propcheck.normative_hits(prop_fr, prop_en)
+        if claim_type.value in propcheck.TESTABLE_TYPES and hits:
+            rejects.append({"reason": propcheck.NORMATIVE_REASON, "hits": hits, "line": line})
             continue
 
         leaks = _check_proposition_leaks(
@@ -353,7 +361,8 @@ def check_meaning(
     """Validate Q2 meaning-check answers, write and lock ``propositions.jsonl``.
 
     Keeps the rewrite proposition when ``same_meaning`` is ``"yes"`` and applies the
-    corrected proposition when ``same_meaning`` is ``"no"``. Rejects identity leaks.
+    corrected proposition when ``same_meaning`` is ``"no"``. Rejects identity leaks and
+    normative wording in a testable claim (P1-2, the should/ought gate).
     """
     core.check_lock(run_dir, "claims_pool.jsonl")
     core.check_lock(run_dir, "rewrites.jsonl")
@@ -410,6 +419,11 @@ def check_meaning(
 
         if not final_fr or not final_en:
             rejects.append({"reason": "empty_proposition", "line": line})
+            continue
+        # P1-2 (the should/ought gate): a corrected proposition gets the same check.
+        hits = propcheck.normative_hits(final_fr, final_en)
+        if str(rw["claim_type"]) in propcheck.TESTABLE_TYPES and hits:
+            rejects.append({"reason": propcheck.NORMATIVE_REASON, "hits": hits, "line": line})
             continue
 
         leaks = _check_proposition_leaks(

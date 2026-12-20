@@ -11,7 +11,16 @@ from typing import Annotated
 
 import typer
 
-from french_elections.claims_v1 import marks, pool, raw, release, rewrite, score
+from french_elections.claims_v1 import (
+    marks,
+    pool,
+    propcheck,
+    raw,
+    release,
+    rewrite,
+    sampler,
+    score,
+)
 from french_elections.retrieval import core, freeze, gates, mask
 
 app = typer.Typer(
@@ -228,6 +237,20 @@ def build_pool(
         str | None,
         typer.Option("--today", help="ISO date YYYY-MM-DD for live gate checks."),
     ] = None,
+    sampler_name: Annotated[
+        str,
+        typer.Option(
+            "--sampler",
+            help="batch004 (seeded group order, the batch 004 rule) or stratified (P2-10).",
+        ),
+    ] = "batch004",
+    meaning_dedup: Annotated[
+        bool,
+        typer.Option(
+            "--meaning-dedup/--no-meaning-dedup",
+            help="Remove duplicates by meaning of existing claims (P1-1).",
+        ),
+    ] = True,
 ) -> None:
     """Select verified claims, write claims_pool.jsonl, and lock it."""
     cfg = _cfg(ctx)
@@ -238,8 +261,36 @@ def build_pool(
         identity_path=cfg["identity"],
         fetch=_fetch(),
         today=today,
+        sampler_name=sampler_name,
+        meaning_dedup=meaning_dedup,
     )
     typer.echo(f"claims_pool.jsonl: {len(rows)} claims")
+
+
+@app.command("dedup-check")
+def dedup_check(
+    claims: Annotated[Path, typer.Option("--claims", help="Claims JSON file to check.")],
+    report: Annotated[
+        Path | None, typer.Option("--report", help="Optional JSON report file to write.")
+    ] = None,
+) -> None:
+    """List pairs of claims with the same meaning (P1-1) and normative wording (P1-2)."""
+    data = core.load_json(claims)
+    result = propcheck.dedup_report(data)
+    result["normative_wording"] = propcheck.normative_report(data)
+    if report is not None:
+        core.write_json(report, result)
+    typer.echo(
+        f"{result['claims']} claims: {len(result['same_candidate'])} same-candidate pairs, "
+        f"{len(result['cross_candidate'])} cross-candidate pairs, "
+        f"{len(result['normative_wording'])} with normative wording"
+    )
+    for side in ("same_candidate", "cross_candidate"):
+        for row in result[side]:
+            typer.echo(
+                f"{side} {row['id_a']} {row['id_b']} {row['language']} "
+                f"jaccard={row['jaccard']} same_numbers={row['same_numbers']}"
+            )
 
 
 # --- Package 2: rewrite and raw claims -------------------------------------------------------
@@ -299,13 +350,31 @@ def raw_claims(
     out: Annotated[Path, typer.Option("--out", help="Output raw claims JSON file.")],
     batch_id: Annotated[str, typer.Option("--batch-id", help="Batch identifier.")] = "batch_004",
     part: Annotated[
-        str, typer.Option("--part", help="all, a (the 12-claim cost test) or b (the rest).")
+        str,
+        typer.Option(
+            "--part",
+            help="all, a (the 12-claim cost test), b (the rest) or sample (sample.jsonl).",
+        ),
     ] = "all",
 ) -> None:
     """Build raw claims JSON for fe-pipeline blind prepare."""
     cfg = _cfg(ctx)
     rows = raw.build_raw_claims(cfg["run_dir"], out, batch_id=batch_id, part=part)
     typer.echo(f"{out}: {len(rows)} raw claims")
+
+
+@app.command("sample")
+def sample(
+    ctx: typer.Context,
+    n: Annotated[int, typer.Option("--n", help="Number of claims to sample.")],
+    max_type_share: Annotated[
+        float, typer.Option("--max-type-share", help="Cap share of one claim type.")
+    ] = sampler.DEFAULT_MAX_TYPE_SHARE,
+) -> None:
+    """Write and lock a stratified sample of the locked propositions (P2-10)."""
+    cfg = _cfg(ctx)
+    report = sampler.sample_run(cfg["run_dir"], n, max_type_share=max_type_share)
+    typer.echo(core.canonical_json(report))
 
 
 # --- Package 3: scoring, reconciliation, and Stage 4 -----------------------------------------

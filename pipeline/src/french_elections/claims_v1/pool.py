@@ -12,13 +12,13 @@ import json
 import math
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Final
 from urllib.parse import parse_qs, urlparse
 
-from french_elections.claims_v1 import marks
+from french_elections.claims_v1 import marks, propcheck, sampler
 from french_elections.ingestion.youtube import TranscriptSegment, extract_youtube_video_id
 from french_elections.retrieval import core, freeze, gates, mask, selection
 
@@ -26,6 +26,7 @@ MAX_CLAIMS_TOTAL: Final[int] = 96
 NEAR_DUPLICATE_THRESHOLD: Final[float] = 0.80
 ELIGIBLE_LEVELS: Final[tuple[str, str]] = ("S1", "S2")
 DEFAULT_EXISTING_CLAIMS_PATH: Final[Path] = core.DATA_DIR / "processed" / "claims.json"
+POOL_CHECKS_FILE: Final[str] = "claims_pool.checks.jsonl"
 
 _TIME_RE: Final[re.Pattern[str]] = re.compile(r"^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$")
 
@@ -44,8 +45,8 @@ def _default_fetch() -> gates.Fetch:
     return fetch
 
 
-def _load_existing_quotes(existing_path: Path | None) -> list[str]:
-    """Read and normalise existing ``verbatim_quote_fr`` texts for near-duplicate checks."""
+def _load_existing_claims(existing_path: Path | None) -> list[Mapping[str, Any]]:
+    """Read the claim records of an existing claims JSON file (three layouts)."""
     if existing_path is None:
         return []
     if existing_path == DEFAULT_EXISTING_CLAIMS_PATH and not existing_path.exists():
@@ -60,6 +61,12 @@ def _load_existing_quotes(existing_path: Path | None) -> list[str]:
         claims = data["records"]
     else:
         raise ValueError(f"unsupported claims JSON format in {existing_path}")
+    return [c for c in claims if isinstance(c, Mapping)]
+
+
+def _load_existing_quotes(existing_path: Path | None) -> list[str]:
+    """Read and normalise existing ``verbatim_quote_fr`` texts for near-duplicate checks."""
+    claims = _load_existing_claims(existing_path)
     quotes = []
     for claim in claims:
         quote = claim.get("verbatim_quote_fr") if isinstance(claim, Mapping) else None
@@ -76,6 +83,38 @@ def _is_near_duplicate(norm_extract: str, existing_quotes: Iterable[str]) -> boo
         if difflib.SequenceMatcher(None, norm_extract, quote).ratio() >= NEAR_DUPLICATE_THRESHOLD:
             return True
     return False
+
+
+def _existing_meaning_texts(claims: Iterable[Mapping[str, Any]]) -> list[tuple[str, str]]:
+    """Return ``(claim id, French text)`` pairs for the duplicate-by-meaning check.
+
+    Each claim gives its ``verbatim_quote_fr`` and its French neutral proposition.
+    """
+    texts: list[tuple[str, str]] = []
+    for index, claim in enumerate(claims):
+        claim_id = str(claim.get("id") or f"existing[{index}]")
+        quote = claim.get("verbatim_quote_fr")
+        if isinstance(quote, str) and quote.strip():
+            texts.append((claim_id, quote))
+        prop = claim.get("neutral_proposition")
+        if isinstance(prop, Mapping) and isinstance(prop.get("fr"), str) and prop["fr"].strip():
+            texts.append((claim_id, prop["fr"]))
+    return texts
+
+
+def _meaning_duplicate_of(
+    extract: str, existing: Sequence[tuple[str, str]]
+) -> dict[str, Any] | None:
+    """Return the best duplicate-by-meaning match of ``extract`` (P1-1), else ``None``."""
+    matches = propcheck.duplicates_against(extract, [text for _, text in existing], "fr")
+    if not matches:
+        return None
+    index, match = max(matches, key=lambda m: (m[1].jaccard, -m[0]))
+    return {
+        "existing_id": existing[index][0],
+        "jaccard": match.jaccard,
+        "same_numbers": match.same_numbers,
+    }
 
 
 def _parse_url_time_seconds(url: str) -> int | None:
@@ -199,6 +238,8 @@ def build_pool(
     identity_path: Path = mask.IDENTITY_PATH,
     fetch: gates.Fetch | None = None,
     today: str | None = None,
+    sampler_name: str = "batch004",
+    meaning_dedup: bool = True,
 ) -> list[dict[str, Any]]:
     """Select up to 96 verified claims, write ``claims_pool.jsonl``, and lock it.
 
@@ -206,11 +247,21 @@ def build_pool(
     1. Keep S1/S2 extracts marked ``fact == "yes"`` and ``testable == "yes"``.
     2. Remove exact normalised duplicates (keep first in seeded passage order).
     3. Remove near-duplicates (``SequenceMatcher >= 0.80``) against existing claims.
-    4. Group by ``(candidate_id, domain)`` and order groups by ``order_key(seed, key)``.
+       With ``meaning_dedup``, also remove duplicates by meaning (P1-1) against the
+       quotes and French propositions of the existing claims.
+    4. Group by ``(candidate_id, domain)``. With ``sampler_name="batch004"`` (the batch
+       004 rule), order groups by ``order_key(seed, key)``. With ``"stratified"`` (P2-10),
+       order them round by round across candidates (``sampler.breadth_order``).
     5. In each group, order by ``order_key(seed, passage_id)`` (tie-break ``item_id``) and
        take the first extract that passes all verification gates.
     6. Keep at most 1 claim per group and 96 total, sorted by ``claim_key``.
+
+    The step also writes and locks ``claims_pool.checks.jsonl``. It lists each removed
+    duplicate by meaning, and each pool extract with normative wording (P1-2, the
+    should/ought gate; a mark only, the rewrite step rejects).
     """
+    if sampler_name not in sampler.SAMPLERS:
+        raise ValueError(f"sampler must be one of {sampler.SAMPLERS}, got {sampler_name!r}")
     _check_pool_locks(run_dir)
     run = core.load_json(run_dir / "run.json")
     seed = str(run["seed"])
@@ -234,6 +285,24 @@ def build_pool(
         for row in unique
         if not _is_near_duplicate(core.normalise(row["extract"]), existing_quotes)
     ]
+
+    checks: list[dict[str, Any]] = []
+    if meaning_dedup:
+        existing_texts = _existing_meaning_texts(_load_existing_claims(existing_path))
+        kept_rows = []
+        for row in filtered:
+            dup = _meaning_duplicate_of(row["extract"], existing_texts)
+            if dup is None:
+                kept_rows.append(row)
+            else:
+                checks.append(
+                    {
+                        "statement_id": row["statement_id"],
+                        "check": "meaning_duplicate",
+                        **dup,
+                    }
+                )
+        filtered = kept_rows
 
     groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in filtered:
@@ -279,10 +348,13 @@ def build_pool(
         g2_detail = next((r["detail"] for r in new_rows if r["gate"] == "G2" and r["pass"]), None)
         return True, updated, g2_detail
 
-    ordered_groups = sorted(
-        groups.items(),
-        key=lambda kv: core.order_key(seed, f"{kv[0][0]}|{kv[0][1]}"),
-    )
+    if sampler_name == "stratified":
+        ordered_groups = [(key, groups[key]) for key in sampler.breadth_order(groups, seed)]
+    else:
+        ordered_groups = sorted(
+            groups.items(),
+            key=lambda kv: core.order_key(seed, f"{kv[0][0]}|{kv[0][1]}"),
+        )
 
     pool_rows: list[dict[str, Any]] = []
     for (_, _), group in ordered_groups:
@@ -319,11 +391,22 @@ def build_pool(
     pool_rows.sort(key=lambda r: r["claim_key"])
     core.write_jsonl(run_dir / "claims_pool.jsonl", pool_rows)
     core.lock(run_dir, "claims_pool.jsonl")
+
+    for row in pool_rows:
+        hits = propcheck.normative_hits(row["extract"], "")
+        if hits:
+            checks.append(
+                {"claim_key": row["claim_key"], "check": "normative_wording", "hits": hits}
+            )
+    checks.sort(key=lambda r: (r["check"], r.get("claim_key") or r.get("statement_id")))
+    core.write_jsonl(run_dir / POOL_CHECKS_FILE, checks)
+    core.lock(run_dir, POOL_CHECKS_FILE)
     return pool_rows
 
 
 __all__ = [
     "DEFAULT_EXISTING_CLAIMS_PATH",
+    "POOL_CHECKS_FILE",
     "MAX_CLAIMS_TOTAL",
     "NEAR_DUPLICATE_THRESHOLD",
     "build_pool",
