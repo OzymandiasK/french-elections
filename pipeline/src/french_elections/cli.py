@@ -42,6 +42,7 @@ from rich.table import Table
 
 from french_elections import (
     citation_archive,
+    citations_retier,
     consistency_release,
     release_exports,
     stance_release,
@@ -209,6 +210,7 @@ app.add_typer(release_exports.app, name="release-exports")
 app.add_typer(stance_release.app, name="stance-release")
 app.add_typer(veracity_summary.app, name="veracity")
 app.add_typer(citation_archive.app, name="archive")
+app.add_typer(citations_retier.app, name="retier")
 
 
 def _console() -> Console:
