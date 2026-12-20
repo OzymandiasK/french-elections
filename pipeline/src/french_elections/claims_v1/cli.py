@@ -11,7 +11,7 @@ from typing import Annotated
 
 import typer
 
-from french_elections.claims_v1 import marks, pool, raw, rewrite, score
+from french_elections.claims_v1 import marks, pool, raw, release, rewrite, score
 from french_elections.retrieval import core, freeze, gates, mask
 
 app = typer.Typer(
@@ -433,3 +433,86 @@ def check_stage4(
         f"({result['agreed']} agreed, {result['adjudicated']} adjudicated), "
         f"{result['rejected']} rejected, lock {result['evaluations_sha256'][:12]}"
     )
+
+
+# --- Release: archives, video tasks, merge ---------------------------------------------------
+
+Relinked = Annotated[
+    list[Path],
+    typer.Option("--relinked", help="Relinked claims file claims_<batch>.json; repeat it."),
+]
+
+
+@app.command("release-archives")
+def release_archives(
+    ctx: typer.Context,
+    relinked: Relinked,
+    today: Annotated[str, typer.Option("--today", help="Day of the new G6 lookups.")],
+) -> None:
+    """Write relink/archives_004.jsonl (locked): G6 and G5 for each relinked claim."""
+    rows = release.archive_rows(_cfg(ctx)["run_dir"], relinked, _fetch(), today)
+    found = sum(r["g6_pass"] for r in rows)
+    live = sum(r["g5_pass"] for r in rows)
+    typer.echo(f"{release.ARCHIVES}: {len(rows)} claims, {found} archived, {live} pass G5")
+
+
+@app.command("release-video-tasks")
+def release_video_tasks(
+    ctx: typer.Context,
+    relinked: Relinked,
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="Folder for the G11 run.")],
+) -> None:
+    """Write video_tasks.jsonl (locked) in --out-dir for the claims with a YouTube source."""
+    rows = release.video_task_rows(_cfg(ctx)["run_dir"], relinked, out_dir)
+    typer.echo(f"video_tasks.jsonl: {len(rows)} tasks in {out_dir}")
+
+
+@app.command("release-merge")
+def release_merge(
+    ctx: typer.Context,
+    relinked: Relinked,
+    video_dir: Annotated[Path, typer.Option("--video-dir", help="Folder of the G11 run.")],
+    processed: Annotated[
+        Path, typer.Option("--processed", help="processed/claims.json to update.")
+    ],
+    exported_at: Annotated[str, typer.Option("--exported-at", help="ISO time of the merge.")],
+) -> None:
+    """Add the relinked claims to processed/claims.json (G5, G11 and duplicate checks)."""
+    run_dir = _cfg(ctx)["run_dir"]
+    core.check_lock(run_dir / "relink", release.ARCHIVES)
+    archives = list(core.read_jsonl(run_dir / "relink" / release.ARCHIVES))
+    payload = core.load_json(processed)
+    before = payload["record_count"]
+    merged = release.merge_claims(
+        payload, relinked, archives, release.verified_clips(video_dir), exported_at
+    )
+    release.write_merged(processed, merged)
+    typer.echo(f"{processed.name}: {before} -> {merged['record_count']} records")
+
+
+@app.command("release-seed")
+def release_seed(
+    ctx: typer.Context,
+    processed: Annotated[Path, typer.Option("--processed", help="Merged processed claims.")],
+    seeds: Annotated[
+        list[Path], typer.Option("--people-from", help="Older raw claims seed; repeat it.")
+    ],
+    out: Annotated[Path, typer.Option("--out", help="Raw seed file to write.")],
+    as_of: Annotated[str, typer.Option("--as-of", help="Day of the seed (YYYY-MM-DD).")],
+    prefix: Annotated[str, typer.Option("--prefix", help="Id prefix of the new claims.")] = (
+        "batch_004"
+    ),
+) -> None:
+    """Write the raw seed of the new claims (outlet labels for the web site)."""
+    run_dir = _cfg(ctx)["run_dir"]
+    docs = list(core.read_jsonl(run_dir / "documents.jsonl"))
+    people: dict[str, dict[str, str]] = {}
+    for path in seeds:
+        for claim in core.load_json(path)["claims"]:
+            people[claim["candidate_id"]] = {
+                k: claim[k] for k in ("candidate_name", "party", "party_short")
+            }
+    records = [r for r in core.load_json(processed)["records"] if r["id"].startswith(prefix)]
+    payload = release.seed_payload(records, docs, people, as_of)
+    release.write_merged(out, payload)
+    typer.echo(f"{out.name}: {payload['metadata']['total_claims']} claims")

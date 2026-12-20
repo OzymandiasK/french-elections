@@ -410,11 +410,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates 108/108 v0.2.0 claims with Wayback archives, source outlets, 16 YouTube timestamps, and preserved Batch 001 revisions", () => {
+  it("hydrates 154 claims (108 of v0.2.0, 46 of Batch 004) with Wayback archives, source outlets, 17 YouTube timestamps, and preserved Batch 001 revisions", () => {
     const corpus = getCorpusData();
-    assert.equal(corpus.claims.length, 108);
-    assert.equal(corpus.summary.totalExtractedClaims, 108);
-    assert.equal(corpus.summary.totalEvaluatedClaims, 108);
+    assert.equal(corpus.claims.length, 154);
+    assert.equal(corpus.summary.totalExtractedClaims, 154);
+    assert.equal(corpus.summary.totalEvaluatedClaims, 154);
+    let batch004Count = 0;
+    let batch004ArchivedCount = 0;
 
     const sourceTypeCounts: Record<string, number> = {};
     const candidateClaimCounts: Record<string, number> = {};
@@ -427,10 +429,19 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     for (const claim of corpus.claims) {
       assert.equal(claim.auditStatus, "evaluated");
       assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
-      assert.ok(
-        claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
-        `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
-      );
+      // Batch 004 follows retrieval protocol v1, section 10: gate G6 (a Wayback address)
+      // never removes a claim; a failed lookup stores null. Batches 001 and 002 are all archived.
+      const isBatch004 = claim.id.startsWith("batch_004");
+      if (isBatch004) batch004Count += 1;
+      if (isBatch004 && claim.archiveUrl === null) {
+        // allowed: no Wayback copy was found
+      } else {
+        assert.ok(
+          claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
+          `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
+        );
+        if (isBatch004) batch004ArchivedCount += 1;
+      }
       assert.ok(
         claim.sourceOutlet && claim.sourceOutlet.trim().length > 0,
         `Expected resolved French sourceOutlet on ${claim.id}`,
@@ -482,31 +493,34 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       }
     }
 
-    assert.equal(youtubeClaimsCount, 16);
+    assert.equal(batch004Count, 46);
+    assert.equal(batch004ArchivedCount, 36);
+    assert.equal(youtubeClaimsCount, 17);
     assert.equal(claimsWithRevisionsCount, 32);
-    assert.equal(pairedCrossModelCount, 99);
-    assert.equal(nullCrossModelCount, 9);
-    assert.equal(insufficientDataCount, 6);
+    assert.equal(pairedCrossModelCount, 141);
+    assert.equal(nullCrossModelCount, 13);
+    assert.equal(insufficientDataCount, 9);
 
-    assert.equal(sourceTypeCounts.official_program, 40);
-    assert.equal(sourceTypeCounts.public_statement, 54);
+    assert.equal(sourceTypeCounts.official_program, 76);
+    assert.equal(sourceTypeCounts.public_statement, 59);
     assert.equal(sourceTypeCounts.party_platform, 12);
-    assert.equal(sourceTypeCounts.parliamentary_record, 2);
+    assert.equal(sourceTypeCounts.parliamentary_record, 7);
 
-    // All 12 active declared contenders have verified claims (11 full-program 9-10, riner 4)
+    // All 12 active declared contenders have verified claims. Batch 004 adds at most one claim
+    // per candidate and domain (protocol 11.1), so lisnard and riner get none.
     assert.deepEqual(candidateClaimCounts, {
-      attal: 9,
-      "dupont-aignan": 9,
-      glucksmann: 10,
-      lepen: 10,
+      attal: 15,
+      "dupont-aignan": 17,
+      glucksmann: 13,
+      lepen: 16,
       lisnard: 9,
-      melenchon: 10,
-      philippe: 9,
-      retailleau: 10,
+      melenchon: 17,
+      philippe: 11,
+      retailleau: 16,
       riner: 4,
-      roussel: 10,
-      villepin: 9,
-      zemmour: 9,
+      roussel: 15,
+      villepin: 10,
+      zemmour: 11,
     });
 
     // Verify all 5 D15 reclassified Batch 001 claims preserve public_statement + revisions[]

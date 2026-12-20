@@ -905,8 +905,7 @@ def _merge_verified_citations(
             merged[cid] = dict(cit)
         elif not _same_source(merged[cid], cit):
             raise ValueError(
-                f"Citation id {cid!r} names two different sources in the two scorers "
-                "(Q6 finding 4)"
+                f"Citation id {cid!r} names two different sources in the two scorers (Q6 finding 4)"
             )
     return [merged[cid] for cid in sorted(merged)]
 
@@ -1097,7 +1096,7 @@ def _stage4_instruction(disputed_items: Sequence[Mapping[str, Any]]) -> str:
     return (
         f"{base_prompt}\n"
         "## Output Instructions for Batch Execution (Fenced JSON Lines)\n"
-        "This section replaces the \"Required Output Format\" above: use only the\n"
+        'This section replaces the "Required Output Format" above: use only the\n'
         "format below.\n"
         "Read `disputed_items.json` in this folder.\n"
         "Write one JSON object per line inside a fenced ```jsonl block (one line per\n"

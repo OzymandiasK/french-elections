@@ -141,6 +141,16 @@ describe("getCorpusData() hydrated editorial copy invariants", () => {
     );
   });
 
+  // A model name is "Gemini", or "Claude" that is not part of a human name such as
+  // "Jean-Claude" or "Claude Raynal" (the rule of neutralizeAiModelNames).
+  function hasAiModelName(text: string): boolean {
+    return (
+      /\bgemini\b/i.test(text) ||
+      /(?<![-\p{L}])Claude\b(?![ \u00A0\u202F]+[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+)/u.test(text) ||
+      /(?<![-\p{L}])(claude|CLAUDE)\b/u.test(text)
+    );
+  }
+
   it("neutralizes AI-model names in hydrated claim syntheses and reconciliation notes while preserving human names", () => {
     const corpus = getCorpusData();
     for (const claim of corpus.claims) {
@@ -148,13 +158,13 @@ describe("getCorpusData() hydrated editorial copy invariants", () => {
       for (const lang of ["fr", "en"] as const) {
         const syn = claim.evaluation.synthesis[lang];
         assert.ok(
-          !/\b(Gemini|Claude)\b/i.test(syn),
+          !hasAiModelName(syn),
           `AI model leak in ${claim.id}.evaluation.synthesis.${lang}: ${syn}`,
         );
         const rn = claim.evaluation.cross_model_scores?.reconciliation_notes?.[lang];
         if (rn) {
           assert.ok(
-            !/\b(Gemini|Claude)\b/i.test(rn),
+            !hasAiModelName(rn),
             `AI model leak in ${claim.id}.reconciliation_notes.${lang}: ${rn}`,
           );
         }
