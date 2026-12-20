@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import html
+import io
 import re
 import unicodedata
 from collections.abc import Coroutine, Mapping, Sequence
@@ -62,6 +63,15 @@ CELLAR_FALLBACK_TRIGGER_STATUS_CODES: Final[frozenset[int]] = frozenset(
 )
 MAX_HTML_SNIPPET_CHARS: Final[int] = 50_000
 MAX_CELLAR_READ_BYTES: Final[int] = 512_000
+MAX_PDF_PAGES: Final[int] = 400
+MAX_PDF_TEXT_CHARS: Final[int] = 2_000_000
+
+# P1-7 (passage check) thresholds. The tests in test_citations_passage.py justify them.
+DEFAULT_MIN_PASSAGE_OVERLAP: Final[float] = 0.6
+DEFAULT_MIN_PASSAGE_SHARED_TOKENS: Final[int] = 5
+DEFAULT_MIN_VERBATIM_CONTAINMENT: Final[float] = 0.65
+DEFAULT_MIN_VERBATIM_RUN_WORDS: Final[int] = 5
+VERBATIM_SHINGLE_SIZE: Final[int] = 3
 
 # ---------------------------------------------------------------------------
 # Regular expressions for DOI normalization, archiving, and tokenization
@@ -281,104 +291,104 @@ _TIER_1_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(r"\bipcc\b"),
     re.compile(r"\bgiec\b"),
     re.compile(r"\bipbes\b"),
-    re.compile(r"\bmeta[\s-]?analy(?:sis|ses|se|tic)\b"),
+    re.compile(r"\bmeta[\s\-\u2010-\u2015]?analy(?:sis|ses|se|tic)\b"),
+    re.compile(r"\bmeta[\s\-\u2010-\u2015]?regression(?:s)?\b"),
+    re.compile(r"\bmeta[\s\-\u2010-\u2015]?review(?:s)?\b"),
     re.compile(r"\bsystematic\s+review(?:s)?\b"),
+    re.compile(r"\bsystematic\s+assessment\s+of\s+the\s+evidence\b"),
     re.compile(r"\brevue(?:s)?\s+systematique(?:s)?\b"),
     re.compile(r"\bumbrella\s+review(?:s)?\b"),
 )
 
+# Names of Tier 1 assessment bodies. Without a URL host, the venue can name them.
+_TIER_1_BODY_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = _TIER_1_VENUE_PATTERNS[:5]
+
+# P1-3 (fix the evidence tier rules), review of 2026-12-20. Each list below is explicit
+# and tested. A host that is not in a list does not get Tier 2 from its suffix.
+
+# Independent statistics, audit, judicial, regulatory and scientific bodies (Tier 2).
+# Ministry statistics services (SSM) that have their own host are also here.
 TIER_2_DOMAINS: Final[frozenset[str]] = frozenset(
     {
+        # National statistics institute and ministry statistics services (SSM).
         "insee.fr",
-        "eurostat.ec.europa.eu",
-        "ccomptes.fr",
-        "ipp.eu",
-        "cae-eco.fr",
-        "rte-france.com",
-        "odre.opendatasoft.com",
-        "hautconseilclimat.fr",
-        "conseil-etat.fr",
-        "conseil-constitutionnel.fr",
-        "vie-publique.fr",
         "drees.solidarites-sante.gouv.fr",
         "drees.social-sante.gouv.fr",
         "dares.travail-emploi.gouv.fr",
-        "cor-retraites.fr",
+        "statistiques.developpement-durable.gouv.fr",
+        "archives-statistiques-depp.education.gouv.fr",
+        "agreste.agriculture.gouv.fr",
+        "lekiosque.finances.gouv.fr",
+        "injep.fr",
+        # EU statistics and audit bodies.
+        "eurostat.ec.europa.eu",
+        "eca.europa.eu",
+        "eea.europa.eu",
+        # Audit and public-finance bodies.
+        "ccomptes.fr",
         "hcfp.fr",
-        "legifrance.gouv.fr",
+        "nao.org.uk",
+        # Independent expert councils and research institutes.
+        "ipp.eu",
+        "cae-eco.fr",
+        "cor-retraites.fr",
+        "hautconseilclimat.fr",
         "ined.fr",
+        "irdes.fr",
+        # Grid operator and independent regulators.
+        "rte-france.com",
+        "odre.opendatasoft.com",
+        "cre.fr",
+        "acer.europa.eu",
+        "asnr.fr",
+        # Independent health and scientific authorities.
         "has-sante.fr",
         "santepubliquefrance.fr",
-        "eur-lex.europa.eu",
-        "publications.europa.eu",
-        "curia.europa.eu",
-        "education.gouv.fr",
-        "justice.gouv.fr",
-        "data.gouv.fr",
-        "cre.fr",
-        "assemblee-nationale.fr",
-        "asnr.fr",
-        "bofip.impots.gouv.fr",
-        "irdes.fr",
-        "nao.org.uk",
-        "acer.europa.eu",
-        "consilium.europa.eu",
-        "frontex.europa.eu",
-        "economy-finance.ec.europa.eu",
-        "defence-industry-space.ec.europa.eu",
-        # Sovereign parliamentary, judicial, ministerial, public-statistical,
-        # and intergovernmental primary-text domains (v0.2.0 Batch 002 audit).
-        "senat.fr",
-        "service-public.gouv.fr",
-        "statistiques.developpement-durable.gouv.fr",
-        "fonction-publique.gouv.fr",
-        "enseignementsup-recherche.gouv.fr",
-        "lekiosque.finances.gouv.fr",
-        "sante.gouv.fr",
         "ansm.sante.fr",
-        "igas.gouv.fr",
-        "impots.gouv.fr",
-        "entreprises.gouv.fr",
-        "bmvg.de",
-        "bundestag.de",
-        "echr.coe.int",
-        "europarl.europa.eu",
-        "nato.int",
+        # Foreign official statistics agencies.
         "nces.ed.gov",
-        "juricaf.org",
-        # Public bodies outside the official suffixes (see OFFICIAL_PUBLIC_HOST_SUFFIXES).
-        # CLEISS: Centre des liaisons européennes et internationales de sécurité sociale,
-        # a State public administrative body (EPA) that publishes official social-security data.
-        "cleiss.fr",
+        "webstat.banque-france.fr",
     }
 )
 
-# Structural Tier 2 rule for official public hosts (D09 independent public bodies and
-# official sources). The `gouv.fr` zone is reserved to French State services. The
-# `europa.eu` zone is reserved to EU institutions, bodies and agencies. A ministry press
-# release on these hosts is the official statement of the body, so it stays Tier 2.
-# `classify_evidence_tier` applies this rule last, after the Tier 4 registry and every
-# explicit Tier 1-3 list, so an explicit entry (e.g. strategie.gouv.fr, ecb.europa.eu
-# in Tier 3) always wins. The rule only replaces the Tier 4 fallback.
-OFFICIAL_PUBLIC_HOST_SUFFIXES: Final[tuple[str, ...]] = (
-    "gouv.fr",
-    "europa.eu",
-)
-
-# Hosts under an official suffix that carry political communication of the executive,
-# not evidence. They keep the Tier 4 fallback, as elysee.fr does.
-OFFICIAL_SUFFIX_POLITICAL_HOSTS: Final[frozenset[str]] = frozenset(
-    {
-        # Government spokesperson and government communication service.
-        "info.gouv.fr",
-    }
-)
-
-# Path-scoped Tier 2 institutional rules: (domain, path_prefix).
+# Path-scoped Tier 2 rules: (domain, path_prefix). Paths are lowercase.
 TIER_2_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
     ("ec.europa.eu", "/eurostat"),
-    ("elysee.fr", "/en/french-presidency/constitution"),
-    ("elysee.fr", "/la-presidence/la-constitution"),
+    ("banque-france.fr", "/statistiques"),
+    ("banque-france.fr", "/fr/statistiques"),
+    ("banque-france.fr", "/fr/publications-et-statistiques/statistiques"),
+    ("interieur.gouv.fr", "/interstats"),
+    ("immigration.interieur.gouv.fr", "/info-ressources/etudes-et-statistiques"),
+    ("justice.gouv.fr", "/documentation/etudes-et-statistiques"),
+)
+
+# Ministry hosts that also publish the work of a ministry statistics service (SSM).
+# A path marker or an SSM name in the venue gives Tier 2. Other pages are Tier 3.
+SSM_HOST_PATH_MARKERS: Final[dict[str, tuple[str, ...]]] = {
+    "education.gouv.fr": ("depp", "rers"),
+    "justice.gouv.fr": ("etudes-et-statistiques", "infostat", "infos_rapides_justice", "rsj"),
+    "enseignementsup-recherche.gouv.fr": ("sies",),
+    "fonction-publique.gouv.fr": ("rapport-annuel", "stats-rapides", "point-stat"),
+    "impots.gouv.fr": ("dgfip-statistiques",),
+    "interieur.gouv.fr": ("interstats",),
+    "culture.gouv.fr": ("etudes-et-statistiques",),
+    "agriculture.gouv.fr": ("agreste",),
+    "data.gouv.fr": (),
+}
+
+_SSM_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"\bdepp\b"),
+    re.compile(r"\bsdes\b"),
+    re.compile(r"\bsies\b"),
+    re.compile(r"\bssmsi\b"),
+    re.compile(r"\bdsed\b"),
+    re.compile(r"\bsdse\b"),
+    re.compile(r"\bsser\b"),
+    re.compile(r"\bdrees\b"),
+    re.compile(r"\bdares\b"),
+    re.compile(r"\bagreste\b"),
+    re.compile(r"\binjep\b"),
+    re.compile(r"\bservice\s+(?:de\s+la\s+)?statistique"),
 )
 
 # Recognized peer-reviewed academic journal publishers (Tier 2).
@@ -407,31 +417,251 @@ TIER_2_JOURNAL_DOMAINS: Final[frozenset[str]] = frozenset(
     }
 )
 
-_TIER_2_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
-    re.compile(r"\binsee\b"),
-    re.compile(r"\beurostat\b"),
-    re.compile(r"\bcour\s+des\s+comptes\b"),
-    re.compile(r"\binstitut\s+des\s+politiques\s+publiques\b"),
-    re.compile(r"\bipp\b"),
-    re.compile(r"\bconseil\s+d['’]analyse\s+economique\b"),
-    re.compile(r"\bcae\b"),
-    re.compile(r"\brte\b"),
-    re.compile(r"\bhaut\s+conseil\s+pour\s+le\s+climat\b"),
-    re.compile(r"\bconseil\s+d['’]etat\b"),
-    re.compile(r"\bconseil\s+constitutionnel\b"),
-    re.compile(r"\bvie[\s-]publique\b"),
-    re.compile(r"\bdrees\b"),
-    re.compile(r"\bdares\b"),
-    re.compile(r"\bconseil\s+d['’]orientation\s+des\s+retraites\b"),
-    re.compile(r"^cor(?:\s*\(|$)"),
-    re.compile(r"\bhaut\s+conseil\s+des\s+finances\s+publiques\b"),
-    re.compile(r"\bhcfp\b"),
-    re.compile(r"\bined\b"),
-    re.compile(r"\bhaute\s+autorite\s+de\s+sante\b"),
-    re.compile(r"\bcour\s+europeenne\s+des\s+droits\s+de\s+l['’]homme\b"),
-    re.compile(r"\beuropean\s+court\s+of\s+human\s+rights\b"),
+# Primary legal texts (Tier 2; Tier 1 for fiscal_legal_feasibility claims, P3-13).
+PRIMARY_LEGAL_TEXT_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "legifrance.gouv.fr",
+        "journal-officiel.gouv.fr",
+    }
 )
 
+# Path-scoped primary legal texts: (domain, path_prefix).
+PRIMARY_LEGAL_TEXT_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
+    ("elysee.fr", "/en/french-presidency/constitution"),
+    ("elysee.fr", "/la-presidence/la-constitution"),
+    ("echr.coe.int", "/documents/d/echr/convention"),
+    # ELI address of an adopted EU act (regulation, directive, decision) in the Official
+    # Journal. Other data.europa.eu pages are datasets and keep their own rule.
+    ("data.europa.eu", "/eli/"),
+    # Full text of the Constitution on the Conseil constitutionnel site.
+    (
+        "conseil-constitutionnel.fr",
+        "/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution",
+    ),
+    ("conseil-constitutionnel.fr", "/la-constitution"),
+)
+
+# Courts and judicial bodies. Their decisions are primary legal texts.
+COURT_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "conseil-constitutionnel.fr",
+        "conseil-etat.fr",
+        "courdecassation.fr",
+        "curia.europa.eu",
+        "echr.coe.int",
+    }
+)
+
+# Path markers that show the full text of a court decision on a court host.
+_COURT_DECISION_PATH_MARKERS: Final[tuple[str, ...]] = (
+    "/decision/",
+    "/arianeweb/",
+    "/decisions-de-justice/",
+    "/juris/",
+    "/jurisprudence/",
+)
+
+# Hosts that give the full text of court decisions from several courts.
+COURT_DECISION_DATABASE_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "juricaf.org",
+        "hudoc.echr.coe.int",
+    }
+)
+
+# EU official text repositories. The tier depends on the type of act (CELEX sector).
+EU_LEGAL_TEXT_REPOSITORY_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "eur-lex.europa.eu",
+        "publications.europa.eu",
+    }
+)
+
+# CELEX sectors of legal acts: 0 consolidated text, 1 treaties, 2 international
+# agreements, 3 legislation, 6 case law. Sector 5 is preparatory documents.
+_CELEX_LEGAL_ACT_SECTORS: Final[frozenset[str]] = frozenset({"0", "1", "2", "3", "6"})
+_CELEX_IN_TEXT_RE: Final[re.Pattern[str]] = re.compile(r"\bcelex\s*:?\s*([0-9][0-9a-z]+)")
+_EU_LEGAL_ACT_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"\bofficial\s+journal\b"),
+    re.compile(r"\bjournal\s+officiel\b"),
+    re.compile(r"\beuropean\s+court\s+reports\b"),
+    re.compile(r"\brecueil\b"),
+    re.compile(r"\bcjeu\b|\bcjue\b|\bcourt\s+of\s+justice\b|\bcour\s+de\s+justice\b"),
+)
+_EU_PREPARATORY_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"^european\s+commission\b"),
+    re.compile(r"^commission\s+europeenne\b"),
+    re.compile(r"^council\s+of\s+the\s+european\s+union\b"),
+)
+
+# Audited accounts (P3-13): Cour des comptes certification and budget execution reports,
+# HCFP opinions. Tier 1 for fiscal_legal_feasibility claims, Tier 2 otherwise.
+AUDITED_ACCOUNTS_DOMAINS: Final[frozenset[str]] = frozenset({"hcfp.fr"})
+_COUR_DES_COMPTES_DOMAINS: Final[frozenset[str]] = frozenset({"ccomptes.fr"})
+_AUDITED_ACCOUNTS_PATH_MARKERS: Final[tuple[str, ...]] = (
+    "certification",
+    "budget-de-letat",
+    "budget-de-l-etat",
+    "resultats-et-gestion",
+    "execution-du-budget",
+    "rbde",
+)
+_AUDITED_ACCOUNTS_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"\bhaut\s+conseil\s+des\s+finances\s+publiques\b"),
+    re.compile(r"\bhcfp\b"),
+    re.compile(r"\bcertification\s+des\s+comptes\b"),
+    re.compile(r"\bbudget\s+de\s+l['’]etat\b"),
+    re.compile(r"\bresultats\s+et\s+gestion\b"),
+)
+
+# Parliaments: reports by elected rapporteurs, written questions, bills and resolutions.
+# They are not independent bodies (Tier 3).
+PARLIAMENT_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "senat.fr",
+        "assemblee-nationale.fr",
+        "europarl.europa.eu",
+        "bundestag.de",
+        "parliament.uk",
+    }
+)
+
+# Secondary summaries of laws, reports and rights by official services (Tier 3).
+SECONDARY_SUMMARY_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "vie-publique.fr",
+        "service-public.gouv.fr",
+        "service-public.fr",
+        # Our World in Data: compiles series from primary statistical sources.
+        "ourworldindata.org",
+    }
+)
+
+# Scholarly platforms without a confirmed journal DOI (Tier 3). They host journal
+# articles, books and magazines, so the platform alone cannot show peer review.
+SCHOLARLY_PLATFORM_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "cairn.info",
+        "persee.fr",
+        "journals.openedition.org",
+        "hal.science",
+    }
+)
+
+# Repository hosts that also keep verbatim copies of reports: (domain, path_prefix).
+# The tier of a copy is the tier of the body that wrote the report (the venue).
+HOSTED_REPORT_COPY_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
+    ("vie-publique.fr", "/files/"),
+)
+
+# Executive political communication (Tier 4, with a bilingual disclosure).
+EXECUTIVE_COMMUNICATION_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        # Government spokesperson and government communication service.
+        "info.gouv.fr",
+        "gouvernement.fr",
+        "elysee.fr",
+        # Representations of the European Commission in the Member States.
+        "representation.ec.europa.eu",
+    }
+)
+
+# Path markers of press releases and news pages on ministry and other official hosts.
+_EXECUTIVE_PRESS_PATH_MARKERS: Final[tuple[str, ...]] = (
+    "communique",
+    "/presse/",
+    "/salle-de-presse",
+    "/actualites/",
+    "/presscorner/",
+)
+
+# Kept for compatibility: these hosts carry executive communication (Tier 4).
+OFFICIAL_SUFFIX_POLITICAL_HOSTS: Final[frozenset[str]] = frozenset({"info.gouv.fr"})
+
+# Official public suffixes. An unlisted host under one of them is official but it is
+# not an independent body, so it gets Tier 3 (not Tier 2, not Tier 4). Deviation 27
+# (the generic Tier 2 fallback) is withdrawn.
+OFFICIAL_PUBLIC_HOST_SUFFIXES: Final[tuple[str, ...]] = (
+    "gouv.fr",
+    "europa.eu",
+)
+
+# Press and other news media (Tier 4). The venue string never promotes these hosts.
+PRESS_DOMAINS: Final[frozenset[str]] = frozenset(
+    {
+        "publicsenat.fr",
+        "lcp.fr",
+        "world-nuclear-news.org",
+        "euronews.com",
+        "observalgerie.com",
+        "banquedesterritoires.fr",
+        "maire-info.com",
+        "caducee.net",
+        "revuepolitique.fr",
+        "lawfaremedia.org",
+        "touteleurope.eu",
+        "lemonde.fr",
+        "lefigaro.fr",
+        "liberation.fr",
+        "lesechos.fr",
+        "latribune.fr",
+        "lopinion.fr",
+        "la-croix.com",
+        "leparisien.fr",
+        "lexpress.fr",
+        "lepoint.fr",
+        "nouvelobs.com",
+        "marianne.net",
+        "mediapart.fr",
+        "challenges.fr",
+        "capital.fr",
+        "alternatives-economiques.fr",
+        "lejdd.fr",
+        "humanite.fr",
+        "valeursactuelles.com",
+        "ouest-france.fr",
+        "sudouest.fr",
+        "ladepeche.fr",
+        "20minutes.fr",
+        "huffingtonpost.fr",
+        "francetvinfo.fr",
+        "franceinfo.fr",
+        "radiofrance.fr",
+        "bfmtv.com",
+        "tf1info.fr",
+        "lci.fr",
+        "europe1.fr",
+        "rtl.fr",
+        "cnews.fr",
+        "rfi.fr",
+        "france24.com",
+        "lagazettedescommunes.com",
+        "acteurspublics.fr",
+        "contexte.com",
+        "usinenouvelle.com",
+        "lemoniteur.fr",
+        "reporterre.net",
+        "novethic.fr",
+        "theconversation.com",
+        "slate.fr",
+        "reuters.com",
+        "apnews.com",
+        "afp.com",
+        "bloomberg.com",
+        "ft.com",
+        "economist.com",
+        "politico.eu",
+        "euractiv.com",
+        "euractiv.fr",
+        "theguardian.com",
+        "nytimes.com",
+        "bbc.co.uk",
+        "bbc.com",
+    }
+)
+
+# Working-paper series and preprint servers (Tier 3). These rules run before the
+# peer-review check, so a working paper is never Tier 2 (P1-3).
 TIER_3_WORKING_PAPER_DOMAINS: Final[frozenset[str]] = frozenset(
     {
         "nber.org",
@@ -447,7 +677,17 @@ TIER_3_WORKING_PAPER_DOMAINS: Final[frozenset[str]] = frozenset(
         "socarxiv.org",
         "edworkingpapers.com",
         "povertyactionlab.org",
+        "imf.org",
+        "elibrary.imf.org",
     }
+)
+
+# Path-scoped working-paper series: (domain, path_prefix).
+TIER_3_WORKING_PAPER_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
+    ("federalreserve.gov", "/econres/feds"),
+    ("federalreserve.gov", "/econres/ifdp"),
+    ("federalreserve.gov", "/pubs/feds"),
+    ("federalreserve.gov", "/pubs/ifdp"),
 )
 
 TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
@@ -467,23 +707,65 @@ TIER_3_MACRO_MODEL_DOMAINS: Final[frozenset[str]] = frozenset(
         "strategie.gouv.fr",
         "strategie-plan.gouv.fr",
         "who.int",
+        "economy-finance.ec.europa.eu",
     }
 )
 
-# Public agencies and local authorities that are official but not independent statistical,
-# judicial or audit bodies (Tier 3 under D09). They are primary sources for their own
-# studies, models and decisions, but they cannot count as Tier 1-2 evidence.
+# Official bodies that are not independent statistical, judicial or audit bodies
+# (Tier 3 under D09): ministries, inspectorates, agencies, local authorities,
+# intergovernmental bodies and the European Commission. They are primary sources for
+# their own decisions and studies, but they cannot count as Tier 1-2 evidence.
 TIER_3_PUBLIC_AGENCY_DOMAINS: Final[frozenset[str]] = frozenset(
     {
+        # Social protection bodies: Urssaf (contribution collection), Unédic
+        # (unemployment insurance) and France Travail (public employment service).
+        "urssaf.org",
+        "urssaf.fr",
+        "unedic.org",
+        "francetravail.org",
+        "francetravail.fr",
+        "france-travail.fr",
         # ANIL: Agence nationale pour l'information sur le logement, a State-approved
         # association (not a public body in law) that publishes legal and housing studies.
         "anil.org",
-        # APUR: Atelier parisien d'urbanisme, the urban-planning agency of Paris
-        # (association funded by the City, the State and partners). Studies and models.
+        # APUR: Atelier parisien d'urbanisme, the urban-planning agency of Paris.
         "apur.org",
-        # City of Paris: an elected local executive, not an independent body. Its site
-        # also carries political communication of the municipal majority.
+        # City of Paris: an elected local executive, not an independent body.
         "paris.fr",
+        # CLEISS: a State public administrative body (social-security information).
+        "cleiss.fr",
+        # French ministries, inspectorates and State agencies.
+        "economie.gouv.fr",
+        "ecologie.gouv.fr",
+        "education.gouv.fr",
+        "justice.gouv.fr",
+        "interieur.gouv.fr",
+        "sante.gouv.fr",
+        "travail-emploi.gouv.fr",
+        "solidarites.gouv.fr",
+        "agriculture.gouv.fr",
+        "culture.gouv.fr",
+        "defense.gouv.fr",
+        "diplomatie.gouv.fr",
+        "enseignementsup-recherche.gouv.fr",
+        "fonction-publique.gouv.fr",
+        "impots.gouv.fr",
+        "bofip.impots.gouv.fr",
+        "entreprises.gouv.fr",
+        "finances.gouv.fr",
+        "budget.gouv.fr",
+        "tresor.economie.gouv.fr",
+        "igas.gouv.fr",
+        "sgdsn.gouv.fr",
+        "data.gouv.fr",
+        # Foreign ministries and intergovernmental bodies.
+        "bmvg.de",
+        "nato.int",
+        "consilium.europa.eu",
+        "frontex.europa.eu",
+        "eeas.europa.eu",
+        "ec.europa.eu",
+        "commission.europa.eu",
     }
 )
 
@@ -497,10 +779,80 @@ TIER_3_DOI_PREFIXES: Final[tuple[str, ...]] = (
     "10.2139/ssrn",  # SSRN
     "10.1787/",  # OECD
     "10.5089/",  # IMF
+    "10.17016/",  # Federal Reserve Board (FEDS, IFDP)
     "10.1596/",  # World Bank
     "10.2866/",  # ECB
     "10.48550/",  # arXiv
     "10.1101/",  # bioRxiv / medRxiv preprints
+)
+
+# DOI prefixes of ministry statistics services (SSM) that publish outside Crossref.
+TIER_2_SSM_DOI_PREFIXES: Final[tuple[str, ...]] = (
+    "10.48464/",  # DEPP (education statistics): Note d'information, Éducation & formations
+)
+
+# RePEc index pages of published journal articles (`/a/`), not working papers (`/p/`).
+JOURNAL_ARTICLE_INDEX_PATH_PREFIXES: Final[tuple[tuple[str, str], ...]] = (
+    ("ideas.repec.org", "/a/"),
+    ("econpapers.repec.org", "/article/"),
+)
+
+# Crossref work types that are not peer-reviewed journal articles (Tier 3).
+NON_JOURNAL_WORK_TYPES: Final[frozenset[str]] = frozenset(
+    {
+        "posted-content",
+        "report",
+        "report-component",
+        "report-series",
+        "working-paper",
+        "book",
+        "book-chapter",
+        "book-part",
+        "book-section",
+        "book-series",
+        "book-set",
+        "book-track",
+        "edited-book",
+        "monograph",
+        "reference-book",
+        "reference-entry",
+        "proceedings-article",
+        "dissertation",
+    }
+)
+
+_TIER_2_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"\binsee\b"),
+    re.compile(r"\beurostat\b"),
+    re.compile(r"\bcour\s+des\s+comptes\b"),
+    re.compile(r"\binstitut\s+des\s+politiques\s+publiques\b"),
+    re.compile(r"\bipp\b"),
+    re.compile(r"\bconseil\s+d['’]analyse\s+economique\b"),
+    re.compile(r"\bcae\b"),
+    re.compile(r"\brte\b"),
+    re.compile(r"\bhaut\s+conseil\s+pour\s+le\s+climat\b"),
+    re.compile(r"\bconseil\s+d['’]etat\b"),
+    re.compile(r"\bconseil\s+constitutionnel\b"),
+    re.compile(r"\bdrees\b"),
+    re.compile(r"\bdares\b"),
+    re.compile(r"\bdepp\b"),
+    re.compile(r"\bconseil\s+d['’]orientation\s+des\s+retraites\b"),
+    re.compile(r"^cor(?:\s*\(|$)"),
+    re.compile(r"\bhaut\s+conseil\s+des\s+finances\s+publiques\b"),
+    re.compile(r"\bhcfp\b"),
+    re.compile(r"\bined\b"),
+    re.compile(r"\bhaute\s+autorite\s+de\s+sante\b"),
+    re.compile(r"\bcour\s+europeenne\s+des\s+droits\s+de\s+l['’]homme\b"),
+    re.compile(r"\beuropean\s+court\s+of\s+human\s+rights\b"),
+)
+
+# Venue words that mark a working paper. They can lower Tier 2 to Tier 3, never raise.
+_WORKING_PAPER_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
+    re.compile(r"\bworking\s+paper(?:s)?\b"),
+    re.compile(r"\bdocument(?:s)?\s+de\s+travail\b"),
+    re.compile(r"\bdiscussion\s+paper(?:s)?\b"),
+    re.compile(r"\bpreprint\b"),
+    re.compile(r"\bfinance\s+and\s+economics\s+discussion\s+series\b"),
 )
 
 _TIER_3_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
@@ -526,6 +878,9 @@ _TIER_3_VENUE_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(r"\bademe\b"),
     re.compile(r"\bbanque\s+de\s+france\b"),
 )
+
+# Hosts that only resolve a DOI. The DOI decides the tier, not the host.
+_DOI_RESOLVER_HOSTS: Final[frozenset[str]] = frozenset({"doi.org", "dx.doi.org"})
 
 # ---------------------------------------------------------------------------
 # Tier 4 Think Tanks & Default Bilingual Orientation Disclosures (D09)
@@ -730,6 +1085,32 @@ _TIER_4_VENUE_ALIASES: Final[tuple[tuple[re.Pattern[str], str], ...]] = (
 
 TIER_4_THINK_TANK_DOMAINS: Final[frozenset[str]] = frozenset(
     set(TIER_4_ORIENTATION_DISCLOSURES.keys()) | set(_TIER_4_DOMAIN_ALIASES.keys())
+)
+
+# Default bilingual disclosures for Tier 4 sources outside the think-tank registry.
+PRESS_ARTICLE_DISCLOSURE: Final[BilingualText] = BilingualText(
+    fr=(
+        "Article de presse ou d'un média d'information\u202f: il rapporte des faits ou des "
+        "chiffres d'autres sources et n'est pas une source primaire (Tier 4\u202f: ne peut "
+        "se substituer seul aux Tiers 1 et 2)."
+    ),
+    en=(
+        "Press or news-media article: it reports facts or figures from other sources and "
+        "is not a primary source (Tier 4: cannot override Tiers 1–2 on its own)."
+    ),
+)
+
+EXECUTIVE_COMMUNICATION_DISCLOSURE: Final[BilingualText] = BilingualText(
+    fr=(
+        "Communication de l'exécutif (communiqué ou page d'actualité du Gouvernement ou "
+        "d'un ministère)\u202f: c'est la position de l'auteur de la politique, pas une "
+        "évaluation indépendante (Tier 4\u202f: ne peut se substituer seule aux Tiers 1 et 2)."
+    ),
+    en=(
+        "Communication of the executive (press release or news page of the Government or "
+        "a ministry): it states the position of the policy author, not an independent "
+        "assessment (Tier 4: cannot override Tiers 1–2 on its own)."
+    ),
 )
 
 
@@ -1008,111 +1389,404 @@ def get_tier_4_orientation_disclosure(
     return TIER_4_ORIENTATION_DISCLOSURES.get(key) if key else None
 
 
+def get_default_tier_4_disclosure(
+    url: str | None = None,
+    venue_or_institution: str | None = None,
+) -> BilingualText | None:
+    """Return a default bilingual disclosure for a Tier 4 source, or `None`.
+
+    The think-tank registry comes first. Then press hosts get the generic press disclosure,
+    and executive communication gets the "communication of the executive" disclosure.
+    A source that only the conservative fallback put in Tier 4 gets no default: a person
+    must write its orientation, and the gate and the re-tier report it until then.
+
+    Args:
+        url: Source URL (optional).
+        venue_or_institution: Think tank or institution name (optional).
+
+    Returns:
+        Bilingual disclosure, or `None` when no default applies.
+    """
+    registered = get_tier_4_orientation_disclosure(
+        url=url, venue_or_institution=venue_or_institution
+    )
+    if registered is not None:
+        return registered
+    if is_press_host(url):
+        return PRESS_ARTICLE_DISCLOSURE
+    host, path = _extract_host_and_path(url)
+    if is_executive_communication(url) or (host and _executive_press_path(host, path)):
+        return EXECUTIVE_COMMUNICATION_DISCLOSURE
+    return None
+
+
+@dataclass(frozen=True, slots=True)
+class TierDecision:
+    """Evidence tier and the short name of the rule that gave it."""
+
+    tier: EvidenceTier
+    rule: str
+
+
+def _host_path_matches(
+    host: str | None,
+    path: str,
+    rules: Sequence[tuple[str, str]],
+) -> bool:
+    """Return True if the host matches a domain and the path starts with its prefix."""
+    if not host:
+        return False
+    return any(
+        (host == domain or host.endswith(f".{domain}")) and path.startswith(prefix)
+        for domain, prefix in rules
+    )
+
+
+def _any_pattern(patterns: Sequence[re.Pattern[str]], folded: str) -> bool:
+    """Return True if one of the patterns matches the folded text."""
+    return bool(folded) and any(pat.search(folded) for pat in patterns)
+
+
+def _doi_from_url(url: str | None) -> str | None:
+    """Extract a DOI from a doi.org URL or from a `/doi/` path segment."""
+    if not url:
+        return None
+    parsed = urlparse(url.strip())
+    host = (parsed.hostname or "").lower()
+    if host in _DOI_RESOLVER_HOSTS:
+        return normalize_doi(unquote(parsed.path or "").lstrip("/"))
+    marker = "/doi/"
+    path = unquote(parsed.path or "")
+    if marker in path:
+        candidate = path.split(marker, 1)[1]
+        for prefix in ("abs/", "full/", "pdf/", "epdf/", "book/"):
+            if candidate.startswith(prefix):
+                candidate = candidate[len(prefix) :]
+        return normalize_doi(candidate)
+    return None
+
+
+def is_press_host(url: str | None) -> bool:
+    """Return True if the URL host is a press or news-media host (`PRESS_DOMAINS`)."""
+    return _host_matches(extract_domain(url), PRESS_DOMAINS)
+
+
+def is_executive_communication(url: str | None) -> bool:
+    """Return True if the URL is executive political communication (Tier 4).
+
+    Covers the government communication hosts, the press hosts of ministries
+    (`presse.*.gouv.fr`), and press-release or news paths on ministry hosts.
+    The Constitution pages of `elysee.fr` are primary legal texts, not communication.
+    """
+    host, path = _extract_host_and_path(url)
+    if not host:
+        return False
+    if _host_path_matches(host, path, PRIMARY_LEGAL_TEXT_PATH_PREFIXES):
+        return False
+    if _host_matches(host, EXECUTIVE_COMMUNICATION_DOMAINS):
+        return True
+    return host.startswith("presse.") and _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES)
+
+
+def _executive_press_path(host: str, path: str) -> bool:
+    """Return True for a press-release or news path on an official host."""
+    return _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES) and any(
+        marker in path for marker in _EXECUTIVE_PRESS_PATH_MARKERS
+    )
+
+
+def _eu_repository_decision(
+    host: str,
+    url: str | None,
+    folded_venue: str,
+    fiscal_legal: bool,
+) -> TierDecision:
+    """Classify a page of EUR-Lex or of the EU Publications Office (CELLAR)."""
+    legal = TierDecision(
+        EvidenceTier.TIER_1 if fiscal_legal else EvidenceTier.TIER_2,
+        "primary_legal_text_fiscal" if fiscal_legal else "primary_legal_text",
+    )
+    preparatory = TierDecision(EvidenceTier.TIER_3, "eu_preparatory_document")
+    celex = extract_eurlex_celex_id(url)
+    if celex is None and folded_venue:
+        match = _CELEX_IN_TEXT_RE.search(folded_venue)
+        if match:
+            celex = match.group(1).upper()
+    if celex is not None:
+        return legal if celex[0] in _CELEX_LEGAL_ACT_SECTORS else preparatory
+    if url and "legissum" in url.lower():
+        return TierDecision(EvidenceTier.TIER_3, "secondary_summary")
+    if host == "publications.europa.eu" or host.endswith(".publications.europa.eu"):
+        if _any_pattern(_EU_PREPARATORY_VENUE_PATTERNS, folded_venue):
+            return preparatory
+        if _any_pattern(_EU_LEGAL_ACT_VENUE_PATTERNS, folded_venue):
+            return legal
+    return TierDecision(EvidenceTier.TIER_2, "eu_official_text_repository")
+
+
+def _court_decision(fiscal_legal: bool) -> TierDecision:
+    """Return the decision for the full text of a court decision."""
+    if fiscal_legal:
+        return TierDecision(EvidenceTier.TIER_1, "court_decision_fiscal")
+    return TierDecision(EvidenceTier.TIER_2, "court_decision")
+
+
+def _named_body_decision(folded_venue: str, fiscal_legal: bool) -> TierDecision:
+    """Classify a verbatim copy of a report by the body that wrote it (the venue)."""
+    if fiscal_legal and _any_pattern(_AUDITED_ACCOUNTS_VENUE_PATTERNS, folded_venue):
+        return TierDecision(EvidenceTier.TIER_1, "hosted_copy_audited_accounts_fiscal")
+    if _any_pattern(_WORKING_PAPER_VENUE_PATTERNS, folded_venue):
+        return TierDecision(EvidenceTier.TIER_3, "hosted_copy_working_paper")
+    if _any_pattern(_TIER_2_VENUE_PATTERNS, folded_venue) or _any_pattern(
+        _SSM_VENUE_PATTERNS, folded_venue
+    ):
+        return TierDecision(EvidenceTier.TIER_2, "hosted_copy_independent_body")
+    return TierDecision(EvidenceTier.TIER_3, "hosted_copy_official_body")
+
+
+def explain_evidence_tier(
+    url: str | None = None,
+    doi: str | None = None,
+    venue_or_institution: str | None = None,
+    is_meta_analysis: bool = False,
+    is_peer_reviewed: bool = False,
+    claim_type: str | None = None,
+    *,
+    work_type: str | None = None,
+) -> TierDecision:
+    """Classify a citation on the 4-Tier Evidence Pyramid and name the rule (D09, P1-3).
+
+    The rules run in this order. The first rule that matches gives the tier.
+
+    1. Tier 1 assessment hosts and review DOI prefixes (IPCC, IPBES, Cochrane, Campbell).
+    2. Tier 4 think-tank registry (host or venue). A think tank is never promoted.
+    3. Tier 4 press hosts. The venue never promotes a press host.
+    4. Tier 3 working papers: DOI prefixes (NBER, SSRN, IMF, FEDS, OECD, World Bank),
+       Crossref types that are not journal articles (book chapter, report, posted
+       content), and working-paper hosts and paths. These rules run before the
+       peer-review check. Exception: a working-paper host with a journal DOI that has
+       peer-review metadata is an access copy, so the DOI decides. SSM DOI prefixes
+       (DEPP) and RePEc journal-article pages give Tier 2.
+    5. Tier 1 meta-analyses and systematic reviews that have a DOI.
+    6. Primary legal texts and court decisions: Tier 2, or Tier 1 when `claim_type` is
+       `fiscal_legal_feasibility` (P3-13). Audited accounts follow the same split.
+    7. Verbatim copies of reports on repository hosts: the tier of the author body.
+    8. Tier 2 independent statistics, audit, regulatory and scientific bodies, and the
+       ministry statistics services (SSM) by host, path or SSM venue on a ministry host.
+       A working-paper venue lowers these to Tier 3.
+    9. Tier 2 peer-reviewed journal articles (metadata or journal publisher host).
+    10. Tier 3 parliaments and secondary summaries (Senate, National Assembly,
+        vie-publique.fr, service-public.gouv.fr).
+    11. Tier 3 macro-model institutions (OECD, IMF, ECB, OFCE, Banque de France).
+    12. Tier 4 executive political communication (government communication hosts,
+        `presse.*.gouv.fr`, press-release paths on official hosts).
+    13. Tier 3 official bodies that are not independent (ministries, agencies, the
+        European Commission, intergovernmental bodies).
+    14. Venue patterns. They apply only when there is no URL host or the host has no rule.
+    15. Fallback: Tier 3 for other `gouv.fr` and `europa.eu` hosts, Tier 4 for all else.
+
+    Args:
+        url: Source URL string (optional). Wayback Machine URLs are unwrapped.
+        doi: Raw or normalized DOI string (optional). A doi.org URL also gives the DOI.
+        venue_or_institution: Journal, repository, public body, or think tank name.
+        is_meta_analysis: Whether metadata identifies a meta-analysis or systematic review.
+        is_peer_reviewed: Whether metadata confirms a peer-reviewed journal article.
+        claim_type: Optional claim type. `fiscal_legal_feasibility` raises primary legal
+            texts and audited accounts to Tier 1.
+        work_type: Optional Crossref work type (for example `journal-article`, `report`).
+
+    Returns:
+        `TierDecision` with the deterministic tier and the short rule name.
+    """
+    host, path = _extract_host_and_path(url)
+    norm_doi = normalize_doi(doi) or _doi_from_url(url)
+    if host in _DOI_RESOLVER_HOSTS:
+        host = None
+    folded_venue = _fold_text(venue_or_institution) if venue_or_institution else ""
+    fiscal_legal = str(claim_type or "") == "fiscal_legal_feasibility"
+    normalized_type = work_type.strip().lower() if work_type else None
+    t1, t2, t3, t4 = (
+        EvidenceTier.TIER_1,
+        EvidenceTier.TIER_2,
+        EvidenceTier.TIER_3,
+        EvidenceTier.TIER_4,
+    )
+
+    # 1. Tier 1 assessment hosts and review DOI prefixes.
+    if _host_matches(host, TIER_1_DOMAINS):
+        return TierDecision(t1, "tier1_assessment_host")
+    if norm_doi and norm_doi.startswith(TIER_1_DOI_PREFIXES):
+        return TierDecision(t1, "tier1_review_doi_prefix")
+
+    # 2. Tier 4 think-tank registry (never promoted to Tiers 1-3).
+    tier4_url = url if host else None
+    if _match_tier_4_registry_key(url=tier4_url, venue_or_institution=venue_or_institution):
+        return TierDecision(t4, "tier4_think_tank")
+
+    # 3. Press hosts.
+    if _host_matches(host, PRESS_DOMAINS):
+        return TierDecision(t4, "press_host")
+
+    # 4. Working papers and other works that are not journal articles.
+    if norm_doi and norm_doi.startswith(TIER_3_DOI_PREFIXES):
+        return TierDecision(t3, "tier3_doi_prefix")
+    if normalized_type in NON_JOURNAL_WORK_TYPES:
+        return TierDecision(t3, "non_journal_work_type")
+    if norm_doi and norm_doi.startswith(TIER_2_SSM_DOI_PREFIXES):
+        return TierDecision(t2, "ssm_doi_prefix")
+    if _host_path_matches(host, path, JOURNAL_ARTICLE_INDEX_PATH_PREFIXES):
+        return TierDecision(t2, "journal_article_index_page")
+    # A working-paper host is only an access copy when a journal DOI (not a working-paper
+    # prefix, checked above) has peer-review metadata. Then the DOI decides (step 9).
+    journal_doi_confirmed = bool(norm_doi) and is_peer_reviewed
+    if not journal_doi_confirmed and (
+        _host_matches(host, TIER_3_WORKING_PAPER_DOMAINS)
+        or _host_path_matches(host, path, TIER_3_WORKING_PAPER_PATH_PREFIXES)
+    ):
+        return TierDecision(t3, "working_paper_host")
+
+    # 5. Meta-analyses and systematic reviews with a DOI.
+    venue_allowed = host is None
+    if norm_doi and is_meta_analysis:
+        return TierDecision(t1, "meta_analysis_doi")
+    if norm_doi and venue_allowed and _any_pattern(_TIER_1_VENUE_PATTERNS, folded_venue):
+        return TierDecision(t1, "meta_analysis_venue")
+
+    if host is not None:
+        # 6. Primary legal texts, court decisions and audited accounts (P3-13).
+        if _host_matches(host, PRIMARY_LEGAL_TEXT_DOMAINS) or _host_path_matches(
+            host, path, PRIMARY_LEGAL_TEXT_PATH_PREFIXES
+        ):
+            if fiscal_legal:
+                return TierDecision(t1, "primary_legal_text_fiscal")
+            return TierDecision(t2, "primary_legal_text")
+        if _host_matches(host, EU_LEGAL_TEXT_REPOSITORY_DOMAINS):
+            return _eu_repository_decision(host, url, folded_venue, fiscal_legal)
+        if _host_matches(host, COURT_DECISION_DATABASE_DOMAINS):
+            if host.endswith("juricaf.org") and not path.startswith("/arret/"):
+                return TierDecision(t3, "legal_database_page")
+            return _court_decision(fiscal_legal)
+        if _host_matches(host, COURT_DOMAINS):
+            if any(marker in path for marker in _COURT_DECISION_PATH_MARKERS):
+                return _court_decision(fiscal_legal)
+            return TierDecision(t2, "court_or_judicial_body")
+        if _host_matches(host, AUDITED_ACCOUNTS_DOMAINS) or (
+            _host_matches(host, _COUR_DES_COMPTES_DOMAINS)
+            and any(marker in path for marker in _AUDITED_ACCOUNTS_PATH_MARKERS)
+        ):
+            if fiscal_legal:
+                return TierDecision(t1, "audited_accounts_fiscal")
+            return TierDecision(t2, "audited_accounts")
+
+        # 7. Verbatim copies of reports: tier of the author body.
+        if _host_path_matches(host, path, HOSTED_REPORT_COPY_PATH_PREFIXES):
+            return _named_body_decision(folded_venue, fiscal_legal)
+
+        # 8. Independent bodies and ministry statistics services (SSM).
+        independent_rule: str | None = None
+        if _host_matches(host, TIER_2_DOMAINS):
+            independent_rule = "independent_public_body"
+        elif _host_path_matches(host, path, TIER_2_PATH_PREFIXES):
+            independent_rule = "independent_public_body_path"
+        else:
+            for ssm_host, markers in SSM_HOST_PATH_MARKERS.items():
+                if not _host_matches(host, {ssm_host}):
+                    continue
+                if any(marker in path for marker in markers):
+                    independent_rule = "ssm_path"
+                elif _any_pattern(_SSM_VENUE_PATTERNS, folded_venue):
+                    independent_rule = "ssm_venue_on_ministry_host"
+                break
+        if independent_rule is not None:
+            if _any_pattern(_WORKING_PAPER_VENUE_PATTERNS, folded_venue):
+                return TierDecision(t3, "working_paper_venue")
+            return TierDecision(t2, independent_rule)
+
+    # 9. Peer-reviewed journal articles.
+    if is_peer_reviewed:
+        return TierDecision(t2, "peer_reviewed_journal")
+    if _host_matches(host, TIER_2_JOURNAL_DOMAINS):
+        return TierDecision(t2, "journal_publisher_host")
+
+    if host is not None:
+        # 10. Parliaments and secondary summaries.
+        if _host_matches(host, PARLIAMENT_DOMAINS):
+            return TierDecision(t3, "parliament")
+        if _host_matches(host, SECONDARY_SUMMARY_DOMAINS):
+            return TierDecision(t3, "secondary_summary")
+
+        # 11. Macro-model institutions.
+        if _host_matches(host, TIER_3_MACRO_MODEL_DOMAINS) or _host_path_matches(
+            host, path, TIER_3_PATH_PREFIXES
+        ):
+            return TierDecision(t3, "macro_model_institution")
+
+        # 12. Executive political communication.
+        if is_executive_communication(url) or _executive_press_path(host, path):
+            return TierDecision(t4, "executive_communication")
+
+        # 13. Official bodies that are not independent.
+        if _host_matches(host, TIER_3_PUBLIC_AGENCY_DOMAINS):
+            return TierDecision(t3, "official_not_independent")
+
+        # 13b. Scholarly platform without a confirmed journal DOI.
+        if _host_matches(host, SCHOLARLY_PLATFORM_DOMAINS):
+            return TierDecision(t3, "scholarly_platform")
+
+        # 15a. Unlisted official host: official, but not an independent body.
+        if _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES):
+            return TierDecision(t3, "official_host_unlisted")
+
+    # 14. Venue patterns: only for a citation with no URL host or a host with no rule.
+    if _any_pattern(_WORKING_PAPER_VENUE_PATTERNS, folded_venue):
+        return TierDecision(t3, "venue_working_paper")
+    if _any_pattern(_TIER_1_BODY_VENUE_PATTERNS, folded_venue):
+        return TierDecision(t1, "venue_assessment_body")
+    if _any_pattern(_TIER_2_VENUE_PATTERNS, folded_venue):
+        return TierDecision(t2, "venue_independent_body")
+    if _any_pattern(_TIER_3_VENUE_PATTERNS, folded_venue):
+        return TierDecision(t3, "venue_working_paper_or_model")
+
+    # 15b. Conservative fallback for commentary and unclassified sources.
+    return TierDecision(t4, "unclassified_fallback")
+
+
 def classify_evidence_tier(
     url: str | None = None,
     doi: str | None = None,
     venue_or_institution: str | None = None,
     is_meta_analysis: bool = False,
     is_peer_reviewed: bool = False,
+    claim_type: str | None = None,
+    *,
+    work_type: str | None = None,
 ) -> EvidenceTier:
     """Deterministically classify a citation on the 4-Tier Evidence Pyramid (D09).
 
-    Classification hierarchy:
-    - **Tier 1:** Peer-reviewed meta-analyses, systematic reviews, Cochrane/Campbell,
-      IPCC/GIEC, IPBES.
-    - **Tier 2:** Peer-reviewed journal articles and independent French/EU public
-      statistical, scientific, judicial, and audit institutions (INSEE, Eurostat, Cour
-      des comptes, IPP, CAE, RTE, Haut Conseil pour le Climat, Conseil d'État, Conseil
-      constitutionnel, Vie-publique, DREES, DARES, COR).
-    - **Tier 3:** Academic working-paper repositories (NBER, CEPR, HAL, IZA, SSRN),
-      major intergovernmental/institutional macro models (OECD, IMF, World Bank, ECB,
-      OFCE, ADEME, Banque de France), and official public agencies or local authorities
-      that are not independent bodies (`TIER_3_PUBLIC_AGENCY_DOMAINS`: ANIL, APUR,
-      City of Paris).
-    - **Tier 2 (structural rule):** Any other host under an official public suffix
-      (`OFFICIAL_PUBLIC_HOST_SUFFIXES`: `gouv.fr` for French State services, `europa.eu`
-      for EU institutions, bodies and agencies), including ministry press releases, except
-      the executive's political communication hosts (`OFFICIAL_SUFFIX_POLITICAL_HOSTS`).
-      This rule runs after the Tier 4 registry and all explicit Tier 1-3 rules, so it
-      never promotes a listed think tank and never overrides an explicit entry. It only
-      replaces the Tier 4 fallback for official hosts.
-    - **Tier 4:** Think tanks & expert commentary (Institut Montaigne, Terra Nova,
-      iFRAP, Institut Rousseau, CEPII, Fondapol, etc.) and conservative fallback for
-      all other unclassified sources (press, law firms, blogs, advocacy sites).
+    This function returns only the tier. See `explain_evidence_tier` for the rule
+    order and for the name of the rule that gives the tier.
 
     Args:
         url: Source URL string (optional).
         doi: Raw or normalized DOI string (optional).
         venue_or_institution: Journal, repository, public body, or think tank name.
         is_meta_analysis: Whether metadata identifies a meta-analysis or systematic review.
-        is_peer_reviewed: Whether metadata confirms peer-reviewed journal publication.
+        is_peer_reviewed: Whether metadata confirms a peer-reviewed journal article.
+        claim_type: Optional claim type (`fiscal_legal_feasibility` changes legal tiers).
+        work_type: Optional Crossref work type.
 
     Returns:
         Deterministic `EvidenceTier` (`TIER_1` through `TIER_4`).
     """
-    host, path = _extract_host_and_path(url)
-    norm_doi = normalize_doi(doi)
-    folded_venue = _fold_text(venue_or_institution) if venue_or_institution else ""
-
-    # --- Tier 1: Authoritative meta-analysis / climate assessment domains & DOIs ---
-    if _host_matches(host, TIER_1_DOMAINS):
-        return EvidenceTier.TIER_1
-    if norm_doi and any(norm_doi.startswith(prefix) for prefix in TIER_1_DOI_PREFIXES):
-        return EvidenceTier.TIER_1
-
-    # --- Explicit Tier 4 think tank check (never promoted to Tiers 1-3) ---
-    if _match_tier_4_registry_key(url=url, venue_or_institution=venue_or_institution) is not None:
-        return EvidenceTier.TIER_4
-
-    # --- Tier 1: Peer-reviewed meta-analyses, systematic reviews, Cochrane/IPCC venues ---
-    if is_meta_analysis:
-        return EvidenceTier.TIER_1
-    if folded_venue and any(pat.search(folded_venue) for pat in _TIER_1_VENUE_PATTERNS):
-        return EvidenceTier.TIER_1
-
-    # --- Tier 2: Independent French/EU statistical & audit bodies ---
-    if _host_matches(host, TIER_2_DOMAINS):
-        return EvidenceTier.TIER_2
-    if host and any(
-        (host == domain or host.endswith(f".{domain}")) and path.startswith(prefix)
-        for domain, prefix in TIER_2_PATH_PREFIXES
-    ):
-        return EvidenceTier.TIER_2
-    if folded_venue and any(pat.search(folded_venue) for pat in _TIER_2_VENUE_PATTERNS):
-        return EvidenceTier.TIER_2
-
-    # --- Tier 2: Peer-reviewed journals ---
-    if is_peer_reviewed:
-        return EvidenceTier.TIER_2
-    if _host_matches(host, TIER_2_JOURNAL_DOMAINS):
-        return EvidenceTier.TIER_2
-
-    # --- Tier 3: Academic working papers & institutional macro models ---
-    if (
-        _host_matches(host, TIER_3_WORKING_PAPER_DOMAINS)
-        or _host_matches(host, TIER_3_MACRO_MODEL_DOMAINS)
-        or _host_matches(host, TIER_3_PUBLIC_AGENCY_DOMAINS)
-    ):
-        return EvidenceTier.TIER_3
-    if host and any(
-        (host == domain or host.endswith(f".{domain}")) and path.startswith(prefix)
-        for domain, prefix in TIER_3_PATH_PREFIXES
-    ):
-        return EvidenceTier.TIER_3
-    if norm_doi and any(norm_doi.startswith(prefix) for prefix in TIER_3_DOI_PREFIXES):
-        return EvidenceTier.TIER_3
-    if folded_venue and any(pat.search(folded_venue) for pat in _TIER_3_VENUE_PATTERNS):
-        return EvidenceTier.TIER_3
-
-    # --- Tier 2: Structural rule for official public hosts (gouv.fr, europa.eu) ---
-    # Runs after the Tier 4 registry and all explicit lists: it only replaces the fallback.
-    if _host_matches(host, OFFICIAL_PUBLIC_HOST_SUFFIXES) and not _host_matches(
-        host, OFFICIAL_SUFFIX_POLITICAL_HOSTS
-    ):
-        return EvidenceTier.TIER_2
-
-    # --- Tier 4: Conservative fallback for commentary / unclassified sources ---
-    return EvidenceTier.TIER_4
+    return explain_evidence_tier(
+        url=url,
+        doi=doi,
+        venue_or_institution=venue_or_institution,
+        is_meta_analysis=is_meta_analysis,
+        is_peer_reviewed=is_peer_reviewed,
+        claim_type=claim_type,
+        work_type=work_type,
+    ).tier
 
 
 def reconstruct_openalex_abstract(
@@ -1180,6 +1854,86 @@ def compute_passage_overlap(
     shared = excerpt_tokens & ref_tokens
     denom = min(len(excerpt_tokens), len(ref_tokens))
     return round(len(shared) / denom, 4), len(shared)
+
+
+def _verbatim_words(text: str) -> list[str]:
+    """Return the accent-folded alphanumeric words of a text, in order."""
+    return _TOKEN_RE.findall(_fold_text(text))
+
+
+def compute_verbatim_match(
+    quote: str,
+    reference_texts: Sequence[str | None],
+    *,
+    shingle_size: int = VERBATIM_SHINGLE_SIZE,
+) -> tuple[float, int]:
+    """Measure how much of a verbatim quote occurs word for word in the source text.
+
+    The texts are normalised first: lowercase, no accents, words only (punctuation and
+    spaces do not count). Stopwords stay, because a verbatim quote keeps them.
+
+    Args:
+        quote: Text that the citation says is an exact quote of the source.
+        reference_texts: Source texts (page text, PDF text, title, abstract).
+        shingle_size: Number of words in each shingle (default 3).
+
+    Returns:
+        Tuple `(containment, longest_run)`. `containment` is the share of the quote
+        shingles found in the source, in `[0, 1]`. `longest_run` is the longest run of
+        quote words that occurs contiguously in the source.
+    """
+    quote_words = _verbatim_words(quote)
+    ref_words = _verbatim_words(" ".join(t for t in reference_texts if t and t.strip()))
+    if not quote_words or not ref_words:
+        return 0.0, 0
+
+    size = max(1, min(shingle_size, len(quote_words)))
+    ref_shingles = {
+        tuple(ref_words[i : i + size]) for i in range(len(ref_words) - size + 1)
+    }
+    quote_shingles = [
+        tuple(quote_words[i : i + size]) for i in range(len(quote_words) - size + 1)
+    ]
+    found = sum(1 for sh in quote_shingles if sh in ref_shingles)
+    containment = round(found / len(quote_shingles), 4) if quote_shingles else 0.0
+
+    positions: dict[str, list[int]] = {}
+    for idx, word in enumerate(ref_words):
+        positions.setdefault(word, []).append(idx)
+    longest = 0
+    for i, word in enumerate(quote_words):
+        if len(quote_words) - i <= longest:
+            break
+        for j in positions.get(word, ()):
+            run = 0
+            while (
+                i + run < len(quote_words)
+                and j + run < len(ref_words)
+                and quote_words[i + run] == ref_words[j + run]
+            ):
+                run += 1
+            longest = max(longest, run)
+    return containment, longest
+
+
+def _extract_pdf_text(data: bytes) -> str | None:
+    """Extract plain text from PDF bytes with pypdf. Return `None` if no text comes out."""
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(io.BytesIO(data))
+        parts: list[str] = []
+        total = 0
+        for page_index, page in enumerate(reader.pages):
+            if page_index >= MAX_PDF_PAGES or total >= MAX_PDF_TEXT_CHARS:
+                break
+            page_text = page.extract_text() or ""
+            parts.append(page_text)
+            total += len(page_text)
+    except Exception:  # noqa: BLE001 - pypdf raises many error types on bad files.
+        return None
+    cleaned = " ".join(" ".join(parts).split())
+    return cleaned[:MAX_PDF_TEXT_CHARS] or None
 
 
 def _strip_markup(text: str | None) -> str | None:
@@ -1307,6 +2061,8 @@ class UrlResolutionResult:
     cellar_http_status: int | None = None
     direct_http_status: int | None = None
     fallback_note: str | None = None
+    is_pdf: bool = False
+    pdf_text_extracted: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1420,7 +2176,9 @@ def _parse_crossref_work(
         str(message["abstract"]) if isinstance(message.get("abstract"), str) else None
     )
 
-    is_peer_reviewed = work_type in {"journal-article", "proceedings-article", "book-chapter"}
+    # P1-3 (fix the tier rules): only a journal article is peer reviewed. Book chapters,
+    # reports and posted content are Tier 3 (see NON_JOURNAL_WORK_TYPES).
+    is_peer_reviewed = work_type == "journal-article"
     is_meta = _detect_meta_analysis_text(title, venue)
 
     return AcademicWorkRecord(
@@ -1608,9 +2366,12 @@ class CitationGate:
         user_agent: str | None = None,
         mailto: str | None = None,
         openalex_api_key: str | None = None,
-        min_passage_overlap: float = 0.25,
+        min_passage_overlap: float = DEFAULT_MIN_PASSAGE_OVERLAP,
         auto_attach_tier4_disclosure: bool = True,
         enable_cellar_fallback: bool = True,
+        min_passage_shared_tokens: int = DEFAULT_MIN_PASSAGE_SHARED_TOKENS,
+        min_verbatim_containment: float = DEFAULT_MIN_VERBATIM_CONTAINMENT,
+        min_verbatim_run_words: int = DEFAULT_MIN_VERBATIM_RUN_WORDS,
     ) -> None:
         """Initialize the CitationGate HTTP configuration and verification thresholds.
 
@@ -1623,7 +2384,8 @@ class CitationGate:
             mailto: Optional contact email sent to Crossref/OpenAlex polite pools.
             openalex_api_key: Optional free OpenAlex API key for dedicated daily budget.
             min_passage_overlap: Minimum overlap score in `[0, 1]` required when an
-                excerpt is checked against externally resolved text.
+                excerpt is checked against externally resolved text. P1-7 (passage
+                check) raises the default from 0.25 to 0.6.
             auto_attach_tier4_disclosure: When `True`, known Tier 4 think tanks missing
                 an explicit `orientation_disclosure` receive the canonical bilingual
                 disclosure from `TIER_4_ORIENTATION_DISCLOSURES`. Unknown Tier 4 sources
@@ -1633,6 +2395,12 @@ class CitationGate:
                 (`202`, `403`, `429`, `5xx`, or WAF challenge HTML) fall back to the
                 official EU Publications Office CELLAR REST/RDF API
                 (`https://publications.europa.eu/resource/celex/<CELEX_ID>`).
+            min_passage_shared_tokens: Minimum number of content tokens that an excerpt
+                must share with the source text (default 5).
+            min_verbatim_containment: Minimum share of the 3-word shingles of a
+                `verbatim_quote` that must occur in the source text (default 0.65).
+            min_verbatim_run_words: Minimum run of contiguous quote words that must
+                occur in the source text (default 5).
         """
         if timeout <= 0:
             raise ValueError(f"timeout must be > 0, got {timeout}")
@@ -1642,6 +2410,13 @@ class CitationGate:
             raise ValueError(
                 f"min_passage_overlap must be within [0, 1], got {min_passage_overlap}"
             )
+
+        if not (0.0 <= min_verbatim_containment <= 1.0):
+            raise ValueError(
+                f"min_verbatim_containment must be within [0, 1], got {min_verbatim_containment}"
+            )
+        if min_passage_shared_tokens < 1 or min_verbatim_run_words < 1:
+            raise ValueError("min_passage_shared_tokens and min_verbatim_run_words must be >= 1")
 
         self._external_client = client
         self._managed_client: httpx.AsyncClient | None = None
@@ -1657,6 +2432,9 @@ class CitationGate:
         else:
             self.user_agent = DEFAULT_USER_AGENT
         self.min_passage_overlap = min_passage_overlap
+        self.min_passage_shared_tokens = min_passage_shared_tokens
+        self.min_verbatim_containment = min_verbatim_containment
+        self.min_verbatim_run_words = min_verbatim_run_words
         self.auto_attach_tier4_disclosure = auto_attach_tier4_disclosure
         self.enable_cellar_fallback = enable_cellar_fallback
 
@@ -2096,7 +2874,7 @@ class CitationGate:
         title: str | None = None
         text_snippet: str | None = None
         if is_pdf:
-            pass
+            text_snippet = _extract_pdf_text(raw_bytes)
         elif "rdf" in lower_ct or "<rdf:rdf" in stripped_text[:1024].lower():
             title, text_snippet = _extract_xml_or_rdf_metadata(stripped_text)
         elif "html" in lower_ct or "<html" in stripped_text[:1024].lower():
@@ -2173,6 +2951,8 @@ class CitationGate:
             cellar_http_status=response.status_code,
             direct_http_status=direct_http_status,
             fallback_note=fallback_note,
+            is_pdf=is_pdf,
+            pdf_text_extracted=(text_snippet is not None) if is_pdf else None,
         )
 
     async def resolve_url(
@@ -2259,7 +3039,13 @@ class CitationGate:
 
         title: str | None = None
         text_snippet: str | None = None
-        if "html" in lower_ct or "xml" in lower_ct or (
+        is_pdf = "application/pdf" in lower_ct or response.content[:5] == b"%PDF-"
+        pdf_text_extracted: bool | None = None
+        if is_pdf:
+            # P1-7: parse the PDF text so that the passage check can run on it.
+            text_snippet = _extract_pdf_text(response.content)
+            pdf_text_extracted = text_snippet is not None
+        elif "html" in lower_ct or "xml" in lower_ct or (
             not lower_ct and "<html" in response.text[:512].lower()
         ):
             parser = _HtmlMetadataExtractor()
@@ -2281,6 +3067,8 @@ class CitationGate:
             text_snippet=text_snippet,
             verification_source="http",
             direct_http_status=status_code,
+            is_pdf=is_pdf,
+            pdf_text_extracted=pdf_text_extracted,
         )
 
     async def check_wayback_snapshot(self, url: str) -> WaybackSnapshot:
@@ -2345,6 +3133,7 @@ class CitationGate:
         *,
         check_archive: bool = False,
         enable_cellar_fallback: bool | None = None,
+        claim_type: str | None = None,
     ) -> CitationVerificationResult:
         """Verify a single `Citation` against live bibliographic/institutional sources.
 
@@ -2355,8 +3144,11 @@ class CitationGate:
            (plus optional EU Publications Office CELLAR API fallback for EUR-Lex CELEX
            URLs encountering WAF/bot-challenge responses).
         3. Classifies the citation deterministically on the 4-Tier Evidence Pyramid.
-        4. When `citation.excerpt` is provided and remote text/title is available,
-           enforces passage/title token overlap to catch hallucinated quotes or spoofed DOIs.
+           The optional `claim_type` changes the tier of legal texts (P3-13).
+        4. P1-7 (passage check): a `verbatim_quote` must occur in the source text
+           (shingle containment and a contiguous run of words). An `excerpt` must share
+           enough content tokens with the source text. A PDF with no extractable text
+           is rejected, because no passage or title check can run on it.
         5. Enforces mandatory bilingual `orientation_disclosure` for Tier 4 sources
            (attaching registered defaults when `auto_attach_tier4_disclosure=True`, and
            rejecting unlabeled unknown Tier 4 sources).
@@ -2366,6 +3158,7 @@ class CitationGate:
             citation: Candidate `Citation` model to verify.
             check_archive: If `True`, queries `archive.org` when `archive_url` is unset.
             enable_cellar_fallback: Optional per-call override for EUR-Lex CELLAR fallback.
+            claim_type: Optional claim type of the claim that cites the source.
 
         Returns:
             `CitationVerificationResult` containing verification status, reasons,
@@ -2389,6 +3182,7 @@ class CitationGate:
                     url=raw_url,
                     doi=None,
                     venue_or_institution=citation.venue_or_institution,
+                    claim_type=claim_type,
                 )
                 return CitationVerificationResult(
                     citation_id=citation.id,
@@ -2409,7 +3203,10 @@ class CitationGate:
         effective_venue = citation.venue_or_institution
         is_peer_reviewed = False
         is_meta_analysis = False
+        work_type: str | None = None
         crossref_missing_abstract = False
+        full_text_available = False
+        pdf_without_text = False
 
         # --- Step 1: External DOI or URL resolution ---
         if norm_doi is not None:
@@ -2422,6 +3219,7 @@ class CitationGate:
                     url=raw_url,
                     doi=norm_doi,
                     venue_or_institution=citation.venue_or_institution,
+                    claim_type=claim_type,
                 )
                 return CitationVerificationResult(
                     citation_id=citation.id,
@@ -2443,6 +3241,7 @@ class CitationGate:
             if work.venue:
                 effective_venue = work.venue
             is_peer_reviewed = work.is_peer_reviewed
+            work_type = work.work_type
             is_meta_analysis = work.is_peer_reviewed and (
                 work.is_meta_analysis
                 or _detect_meta_analysis_text(citation.title, work.title, work.venue)
@@ -2472,6 +3271,7 @@ class CitationGate:
                     url=resolved_url,
                     doi=None,
                     venue_or_institution=citation.venue_or_institution,
+                    claim_type=claim_type,
                 )
                 return CitationVerificationResult(
                     citation_id=citation.id,
@@ -2493,17 +3293,9 @@ class CitationGate:
             verification_source = url_res.verification_source
             if url_res.fallback_note:
                 notes.append(url_res.fallback_note)
-            # Only infer Tier 1 from page title on non-Tier-4 institutional/academic hosts;
-            # think-tank commentary or arbitrary blogs titled "meta-analysis" stay Tier 4.
-            base_tier = classify_evidence_tier(
-                url=resolved_url,
-                doi=None,
-                venue_or_institution=effective_venue,
-            )
-            is_meta_analysis = (
-                base_tier <= EvidenceTier.TIER_2
-                and _detect_meta_analysis_text(url_res.title, citation.title)
-            )
+            # P1-3: a page title never gives Tier 1. A meta-analysis needs a DOI.
+            pdf_without_text = url_res.is_pdf and not url_res.pdf_text_extracted
+            full_text_available = bool(url_res.text_snippet)
             if url_res.title:
                 remote_texts.append(url_res.title)
             if url_res.text_snippet:
@@ -2516,6 +3308,8 @@ class CitationGate:
             venue_or_institution=effective_venue,
             is_meta_analysis=is_meta_analysis,
             is_peer_reviewed=is_peer_reviewed,
+            claim_type=claim_type,
+            work_type=work_type,
         )
         # Also honor input URL domain if DOI resolved to a generic doi.org redirect URL.
         if classified_tier == EvidenceTier.TIER_4 and raw_url != resolved_url:
@@ -2525,6 +3319,8 @@ class CitationGate:
                 venue_or_institution=citation.venue_or_institution,
                 is_meta_analysis=is_meta_analysis,
                 is_peer_reviewed=is_peer_reviewed,
+                claim_type=claim_type,
+                work_type=work_type,
             )
             if alt_tier < classified_tier:
                 classified_tier = alt_tier
@@ -2536,23 +3332,47 @@ class CitationGate:
                 f"Tier {int(citation.tier)} to Tier {int(classified_tier)}"
             )
 
-        # --- Step 3: Passage / title token overlap verification ---
+        # --- Step 3: Passage / title verification (P1-7, passage check) ---
         passage_overlap_score: float | None = None
         passage_verified: bool | None = None
-        if citation.excerpt is not None:
+        if pdf_without_text:
+            rejection_reasons.append(
+                "PDF has no extractable text: the passage and title cannot be checked, "
+                "so the citation is not verified (supply an HTML page or a text PDF)"
+            )
+        elif citation.verbatim_quote is not None:
+            containment, longest_run = compute_verbatim_match(
+                citation.verbatim_quote, remote_texts
+            )
+            passage_overlap_score = containment
+            matched = (
+                containment >= self.min_verbatim_containment
+                and longest_run >= self.min_verbatim_run_words
+            )
+            if matched:
+                passage_verified = True
+            elif full_text_available:
+                passage_verified = False
+                rejection_reasons.append(
+                    f"Verbatim quote not found in the source text "
+                    f"(containment={containment:.2f}, longest_run={longest_run} words, "
+                    f"thresholds={self.min_verbatim_containment:.2f} and "
+                    f"{self.min_verbatim_run_words} words)"
+                )
+            else:
+                warnings.append(
+                    "Verbatim quote not checked: only DOI metadata (title, abstract) is "
+                    "available, not the full text"
+                )
+        elif citation.excerpt is not None:
             if remote_texts:
                 overlap_score, shared_count = compute_passage_overlap(
                     citation.excerpt, remote_texts
                 )
-                excerpt_token_count = len(_tokenize_content(citation.excerpt))
-                ref_token_count = len(_tokenize_content(" ".join(remote_texts)))
-                min_tokens = min(excerpt_token_count, ref_token_count)
-                min_shared_required = 2 if min_tokens >= 2 else 1
-
                 passage_overlap_score = overlap_score
                 passage_verified = (
                     overlap_score >= self.min_passage_overlap
-                    and shared_count >= min_shared_required
+                    and shared_count >= self.min_passage_shared_tokens
                 )
                 if not passage_verified and crossref_missing_abstract and norm_doi is not None:
                     oa_work = await self.resolve_doi_openalex(norm_doi)
@@ -2568,13 +3388,10 @@ class CitationGate:
                             overlap_score, shared_count = compute_passage_overlap(
                                 citation.excerpt, remote_texts
                             )
-                            ref_token_count = len(_tokenize_content(" ".join(remote_texts)))
-                            min_tokens = min(excerpt_token_count, ref_token_count)
-                            min_shared_required = 2 if min_tokens >= 2 else 1
                             passage_overlap_score = overlap_score
                             passage_verified = (
                                 overlap_score >= self.min_passage_overlap
-                                and shared_count >= min_shared_required
+                                and shared_count >= self.min_passage_shared_tokens
                             )
                             if passage_verified:
                                 verification_source = "crossref+openalex"
@@ -2582,7 +3399,8 @@ class CitationGate:
                     rejection_reasons.append(
                         f"Excerpt failed passage/title overlap verification "
                         f"(score={overlap_score:.2f}, shared_tokens={shared_count}, "
-                        f"threshold={self.min_passage_overlap:.2f})"
+                        f"threshold={self.min_passage_overlap:.2f} and "
+                        f"{self.min_passage_shared_tokens} shared tokens)"
                     )
             else:
                 warnings.append(
@@ -2602,10 +3420,10 @@ class CitationGate:
         effective_disclosure = citation.orientation_disclosure
         orientation_disclosure_attached = False
         if classified_tier == EvidenceTier.TIER_4 and effective_disclosure is None:
-            registered_disclosure = get_tier_4_orientation_disclosure(
+            registered_disclosure = get_default_tier_4_disclosure(
                 url=resolved_url,
                 venue_or_institution=effective_venue,
-            ) or get_tier_4_orientation_disclosure(
+            ) or get_default_tier_4_disclosure(
                 url=raw_url,
                 venue_or_institution=citation.venue_or_institution,
             )
@@ -2679,6 +3497,7 @@ class CitationGate:
         *,
         check_archive: bool = False,
         enable_cellar_fallback: bool | None = None,
+        claim_type: str | None = None,
     ) -> tuple[list[Citation], list[CitationVerificationResult], ConsensusStrength]:
         """Verify all citations for a claim and enforce epistemic consensus gating rules.
 
@@ -2701,6 +3520,8 @@ class CitationGate:
             citations: Candidate citations attached to a claim evaluation.
             proposed_consensus: Consensus strength proposed prior to citation gating.
             check_archive: If `True`, queries Wayback Machine for unarchived URLs.
+            enable_cellar_fallback: Optional per-call override for EUR-Lex CELLAR fallback.
+            claim_type: Optional claim type, passed to the tier classifier (P3-13).
 
         Returns:
             Tuple `(verified_citations, verification_results, gated_consensus)`.
@@ -2713,6 +3534,7 @@ class CitationGate:
                 citation,
                 check_archive=check_archive,
                 enable_cellar_fallback=enable_cellar_fallback,
+                claim_type=claim_type,
             )
             results.append(result)
             if result.verified and result.verified_citation is not None:
@@ -2815,6 +3637,7 @@ class CitationGate:
         *,
         check_archive: bool = False,
         enable_cellar_fallback: bool | None = None,
+        claim_type: str | None = None,
     ) -> CitationVerificationResult:
         """Synchronous wrapper for `verify_citation`."""
         return self._run_sync(
@@ -2822,6 +3645,7 @@ class CitationGate:
                 citation,
                 check_archive=check_archive,
                 enable_cellar_fallback=enable_cellar_fallback,
+                claim_type=claim_type,
             )
         )
 
@@ -2832,6 +3656,7 @@ class CitationGate:
         *,
         check_archive: bool = False,
         enable_cellar_fallback: bool | None = None,
+        claim_type: str | None = None,
     ) -> tuple[list[Citation], list[CitationVerificationResult], ConsensusStrength]:
         """Synchronous wrapper for `gate_claim_citations`."""
         return self._run_sync(
@@ -2840,6 +3665,7 @@ class CitationGate:
                 proposed_consensus,
                 check_archive=check_archive,
                 enable_cellar_fallback=enable_cellar_fallback,
+                claim_type=claim_type,
             )
         )
 
@@ -2868,12 +3694,19 @@ __all__ = [
     "TIER_3_WORKING_PAPER_DOMAINS",
     "TIER_4_ORIENTATION_DISCLOSURES",
     "TIER_4_THINK_TANK_DOMAINS",
+    "TierDecision",
     "UrlResolutionResult",
     "WAYBACK_AVAILABILITY_API",
     "WaybackSnapshot",
     "build_cellar_celex_url",
     "classify_evidence_tier",
     "compute_passage_overlap",
+    "compute_verbatim_match",
+    "explain_evidence_tier",
+    "get_default_tier_4_disclosure",
+    "SCHOLARLY_PLATFORM_DOMAINS",
+    "is_executive_communication",
+    "is_press_host",
     "extract_domain",
     "extract_eurlex_celex_id",
     "get_tier_4_orientation_disclosure",

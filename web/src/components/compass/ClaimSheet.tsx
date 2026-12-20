@@ -3,10 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { isPilotVeracitySample } from "@/lib/coverage";
+import {
+  formatPilotVeracityLabel,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
 import type { HydratedClaim } from "@/lib/data";
 import { mineralSpectrum } from "@/lib/math";
 import type { PolicyDomain } from "@/lib/schemas";
+import { formatClaimScorePercent, formatModelScore } from "@/lib/veracity-uncertainty";
+import { isUnscoredNormative, normativeClaimText } from "@/lib/claim-status";
 import {
   formatCoord,
   formatEditorialDate,
@@ -16,6 +21,7 @@ import {
   pickLocaleText,
 } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
+import { VeracityUncertainty } from "@/components/veracity/VeracityUncertainty";
 import type { CompassCopy } from "./copy";
 import { parseYouTubeSource, type TimelineSnapshot } from "./timeline";
 import type { PlottedCandidateNode } from "./types";
@@ -144,7 +150,7 @@ function ExhibitItem({
               </div>
               <div className="tabular font-serif text-[1.28rem] font-medium text-[var(--ink)]">
                 {evaluation.empirical_support_score != null
-                  ? formatPercent(evaluation.empirical_support_score, locale, 0)
+                  ? formatClaimScorePercent(evaluation.empirical_support_score, locale)
                   : "–"}
               </div>
               {evaluation.support_tier && (
@@ -165,17 +171,9 @@ function ExhibitItem({
                 <div className="tabular mt-0.5 text-[0.73rem] text-[var(--ink-faint)]">
                   {copy.sheet.crossModelLabel}
                   {locale === "fr" ? "\u202F: " : ": "}
-                  {formatNumber(
-                    evaluation.cross_model_scores.gemini_score,
-                    locale,
-                    0,
-                  )}{" "}
+                  {formatModelScore(evaluation.cross_model_scores.gemini_score, locale)}{" "}
                   /{" "}
-                  {formatNumber(
-                    evaluation.cross_model_scores.claude_score,
-                    locale,
-                    0,
-                  )}
+                  {formatModelScore(evaluation.cross_model_scores.claude_score, locale)}
                   {evaluation.cross_model_scores.reconciliation_triggered && (
                     <span className="mt-0.5 block text-[0.7rem] font-medium text-[var(--ochre)]">
                       {copy.sheet.reconciliationEscalatedBadge}
@@ -315,7 +313,9 @@ function ExhibitItem({
         </div>
       ) : (
         <p className="m-0 border-l border-[var(--ochre)] pl-2.5 font-serif text-[0.82rem] italic text-[var(--ink-faint)]">
-          {copy.sheet.auditInProgressExhibit}
+          {isUnscoredNormative(claim)
+            ? normativeClaimText(locale).body
+            : copy.sheet.auditInProgressExhibit}
         </p>
       )}
     </article>
@@ -515,11 +515,18 @@ export function ClaimSheet({
                   </div>
                   {isPilotVeracity && (
                     <div className="tabular mt-0.5 text-[0.7rem] italic text-[var(--ink-faint)]">
-                      {copy.tooltip.pilotVeracitySample(
+                      {formatPilotVeracityLabel(
                         veracity.scored_claim_count,
+                        locale,
                       )}
                     </div>
                   )}
+                  <VeracityUncertainty
+                    uncertainty={cand.veracityUncertainty}
+                    veracity={veracity}
+                    locale={locale}
+                    variant="compact"
+                  />
                 </>
               ) : (
                 <div className="mt-0.5 font-serif text-[0.9rem] italic leading-[1.3] text-[var(--ink-muted)]">

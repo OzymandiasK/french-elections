@@ -28,6 +28,7 @@ import {
   PortraitSourcesFileSchema,
   QuizItemsSeedFileSchema,
   TopicBriefsSeedFileSchema,
+  VeracitySummaryFileSchema,
   type AuditReport,
   type BilingualText,
   type CalibrationClaim,
@@ -46,7 +47,12 @@ import {
   type PortraitManifestCredit,
   type QuizItem,
   type TopicBriefSeed,
+  type VeracitySummaryFile,
 } from "./schemas";
+import {
+  toCandidateUncertainty,
+  type CandidateVeracityUncertainty,
+} from "./veracity-uncertainty";
 
 /**
  * Server-side build-time corpus loader reading real validated JSON directly from
@@ -77,7 +83,7 @@ export interface HydratedClaim {
   evaluation: Claim["evaluation"] | null;
   citations: Claim["citations"];
   revisions: Claim["revisions"];
-  auditStatus: "evaluated" | "blind_audit_in_progress";
+  auditStatus: "evaluated" | "normative_not_scored" | "blind_audit_in_progress";
 }
 
 export interface HydratedQuizItem extends QuizItem {
@@ -113,6 +119,8 @@ export interface HydratedCandidate {
   parliamentary: ParliamentaryRecord | null;
   parliamentaryConsistency: CandidateParliamentaryConsistency | null;
   veracity: CandidateVeracitySummary;
+  /** 95 % interval, balanced score and band flags from veracity_summary.json. */
+  veracityUncertainty: CandidateVeracityUncertainty | null;
   extractedClaimsCount: number;
   claims: HydratedClaim[];
 }
@@ -150,6 +158,8 @@ export interface CorpusData {
   claims: HydratedClaim[];
   portraitCredits: PortraitManifestCredit[];
   auditReport: AuditReport | null;
+  /** Content of data/processed/veracity_summary.json (interval, sensitivity, separability). */
+  veracitySummary: VeracitySummaryFile;
   summary: CorpusSummary;
 }
 
@@ -251,6 +261,22 @@ function stripEmDashesDeep<T>(value: T): T {
     return out as T;
   }
   return value;
+}
+
+/**
+ * Normalize citation text for display. Em dashes go (decision D43, no em dash)
+ * and AI model names are neutralized. URLs, hashes and paths stay as they are.
+ */
+function sanitizeCitations(citations: Claim["citations"]): Claim["citations"] {
+  return stripEmDashesDeep(citations).map((citation) => ({
+    ...citation,
+    excerpt: citation.excerpt
+      ? neutralizeAiModelNames(citation.excerpt, "fr")
+      : citation.excerpt,
+    verbatim_quote: citation.verbatim_quote
+      ? neutralizeAiModelNames(citation.verbatim_quote, "fr")
+      : citation.verbatim_quote,
+  }));
 }
 
 function sanitizeClaimEvaluation(
@@ -362,6 +388,14 @@ function loadCorpusUncached(): CorpusData {
     "processed/parliamentary_consistency.json",
     ParliamentaryConsistencyFileSchema,
   );
+  // The interval, balanced score and sensitivity table come only from this file.
+  const veracitySummary = readJsonFile(
+    "processed/veracity_summary.json",
+    VeracitySummaryFileSchema,
+  );
+  const veracitySummaryById = new Map(
+    veracitySummary.candidates.map((entry) => [entry.candidate_id, entry]),
+  );
 
   // Merge quiz items with verified candidate stances from candidate_stances_seed.json
   const quizItems: HydratedQuizItem[] = quizItemsFile.quiz_items.map((item) => {
@@ -429,11 +463,13 @@ function loadCorpusUncached(): CorpusData {
       statementDate: evaluated.statement_date,
       neutralProposition: stripEmDashesBilingual(evaluated.neutral_proposition),
       evaluation: sanitizeClaimEvaluation(evaluated.evaluation),
-      citations: stripEmDashesDeep(evaluated.citations),
+      citations: sanitizeCitations(evaluated.citations),
       revisions: stripEmDashesDeep(evaluated.revisions),
       auditStatus: evaluated.evaluation
         ? "evaluated"
-        : "blind_audit_in_progress",
+        : evaluated.claim_type === "normative_value"
+          ? "normative_not_scored"
+          : "blind_audit_in_progress",
     });
   }
 
@@ -537,6 +573,11 @@ function loadCorpusUncached(): CorpusData {
         })),
       );
 
+      const veracitySummaryEntry = veracitySummaryById.get(entry.candidate_id);
+      const veracityUncertainty = veracitySummaryEntry
+        ? toCandidateUncertainty(veracitySummaryEntry)
+        : null;
+
       const maskedLetter = BLIND_LETTERS[idx % BLIND_LETTERS.length] ?? "A";
       const name = seed?.name ?? parl?.name ?? entry.candidate_id;
       const party = stripEmDashes(seed?.party ?? parl?.party ?? "", "fr");
@@ -574,6 +615,7 @@ function loadCorpusUncached(): CorpusData {
           ? stripEmDashesDeep(rawParlConsistency)
           : null,
         veracity,
+        veracityUncertainty,
         extractedClaimsCount: candidateClaims.length,
         claims: candidateClaims,
       };
@@ -608,6 +650,7 @@ function loadCorpusUncached(): CorpusData {
     claims,
     portraitCredits: portraitManifest?.credits ?? [],
     auditReport,
+    veracitySummary: stripEmDashesDeep(veracitySummary),
     summary: {
       asOfDate: pollingFile.as_of_date,
       totalCandidates: candidates.length,

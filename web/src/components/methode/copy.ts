@@ -292,6 +292,7 @@ const FR_COPY: MethodologyCopy = {
   tocAriaLabel: "Sommaire de la page méthode",
   tocItems: [
     { id: "protocole", label: "Protocole scientifique" },
+    { id: "incertitude", label: "Incertitude des scores" },
     { id: "auto-audit", label: "Auto-audit et symétrie" },
     { id: "etalonnage", label: "Étalonnage (28 faits)" },
     { id: "donnees-ouvertes", label: "Données ouvertes" },
@@ -771,6 +772,7 @@ const EN_COPY: MethodologyCopy = {
   tocAriaLabel: "Methodology page sections",
   tocItems: [
     { id: "protocole", label: "Scientific protocol" },
+    { id: "incertitude", label: "Score uncertainty" },
     { id: "auto-audit", label: "Self-audit & symmetry" },
     { id: "etalonnage", label: "Calibration (28 facts)" },
     { id: "donnees-ouvertes", label: "Open data" },

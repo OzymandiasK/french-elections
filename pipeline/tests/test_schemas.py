@@ -646,6 +646,61 @@ class TestClaimsAndCitations:
                 score_delta=1.0,
             )
 
+    def test_cross_model_scores_keep_null_pairs(self) -> None:
+        # P1-6: a pair with a null score stays in the record (no numeric delta).
+        both_null = CrossModelScores(
+            gemini_score=None,
+            claude_score=None,
+            gemini_consensus=ConsensusStrength.INSUFFICIENT_DATA,
+            claude_consensus=ConsensusStrength.INSUFFICIENT_DATA,
+        )
+        assert both_null.score_delta is None
+        with pytest.raises(ValidationError, match="reconciliation_triggered"):
+            CrossModelScores(
+                gemini_score=None,
+                claude_score=40.0,
+                gemini_consensus=ConsensusStrength.INSUFFICIENT_DATA,
+                claude_consensus=ConsensusStrength.MODERATE,
+            )
+        one_null = CrossModelScores(
+            gemini_score=None,
+            claude_score=40.0,
+            gemini_consensus=ConsensusStrength.MODERATE,
+            claude_consensus=ConsensusStrength.MODERATE,
+            reconciliation_triggered=True,
+        )
+        assert one_null.score_delta is None
+        with pytest.raises(ValidationError, match="score_delta must be None"):
+            CrossModelScores(
+                gemini_score=None,
+                claude_score=40.0,
+                gemini_consensus=ConsensusStrength.MODERATE,
+                claude_consensus=ConsensusStrength.MODERATE,
+                reconciliation_triggered=True,
+                score_delta=40.0,
+            )
+
+    def test_citation_archive_fields(self) -> None:
+        # P1-7 and P1-8: verbatim quote, archive hash and local copy path.
+        base = {
+            "id": "cit-x",
+            "title": "Rapport",
+            "venue_or_institution": "INSEE",
+            "tier": EvidenceTier.TIER_2,
+            "url": "https://www.insee.fr/fr/statistiques/1",
+            "verified_at": datetime(2026, 12, 20, tzinfo=UTC),
+        }
+        ok = Citation(
+            **base,
+            archive_sha256="a" * 64,
+            archive_local_path="data/archive/citations/aa.html.gz",
+            verbatim_quote="Le taux est de 7,4 %.",
+            published_on=date(2026, 3, 1),
+        )
+        assert ok.archive_sha256 == "a" * 64
+        with pytest.raises(ValidationError, match="archive_sha256"):
+            Citation(**base, archive_sha256="xyz")
+
     def test_normative_claim_forbids_evaluation(self) -> None:
         base_kwargs = {
             "id": "claim-norm-1",

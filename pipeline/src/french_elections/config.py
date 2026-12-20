@@ -15,7 +15,8 @@ from typing import Final
 # ---------------------------------------------------------------------------
 PROJECT_NAME: Final[str] = "France 2027 — Bas les masques"
 PROJECT_SLUG: Final[str] = "french-elections"
-SCHEMA_VERSION: Final[str] = "0.1.0"
+# Corpus schema version of the current release (P3-14: keep in step with docs/changelog.md).
+SCHEMA_VERSION: Final[str] = "0.3.3"
 SUPPORTED_LOCALES: Final[tuple[str, ...]] = ("fr", "en")
 
 # ---------------------------------------------------------------------------
@@ -106,7 +107,10 @@ MATCH_POINTS_ONE_NEUTRAL: Final[float] = 0.25
 MATCH_POINTS_OPPOSED: Final[float] = 0.0
 MIN_MATCH_COVERAGE: Final[float] = 0.5
 
-# Curated balanced YouTube broadcast/interview channel roster (D37)
+# Legacy YouTube roster of the v0.2 pipeline (D37, the curated balanced channel list).
+# `ingestion/youtube.py` and `data/raw/youtube_channel_roster.json` use these 9 channels.
+# The retrieval-v1 run (v0.3.x claims and stances) does not use this list. It uses the
+# 21 channels in 5 groups of `docs/protocol/retrieval-v1-frame.json` (protocol section 1.1).
 YOUTUBE_CURATED_CHANNELS: Final[tuple[str, ...]] = (
     "France 2",
     "TF1",

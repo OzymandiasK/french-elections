@@ -300,6 +300,34 @@ def _build_scoring_instruction(
     )
 
 
+def _build_frozen_scoring_instruction(
+    batch_id: str, schema_version: str, instructions_version: str
+) -> str:
+    """Build the scoring instruction of the frozen-packet round (P2-9, one fixed packet).
+
+    The text is the same for both families. It forbids web search and new sources: the
+    scorer cites only ids of the frozen packet.
+    """
+    base = _build_scoring_instruction(batch_id, schema_version, instructions_version)
+    head, _, tail = base.partition("2. Grounding gate and proposed citations:\n")
+    rule_3 = tail[tail.index("3. Orthogonal 2D Rubric") :]
+    rule_2 = (
+        "2. Frozen evidence packet (the same packet for both model families):\n"
+        "   - Read `propositions.json` and `packet.json` in this folder.\n"
+        "   - Use ONLY the citations of the packet (`grounded_citations`, `packet.json`).\n"
+        "   - Do NOT search the web. Do NOT add a source. Do NOT write `proposed_citations`.\n"
+        "   - List the packet ids that you use in `cited_ids`. An id that is not in the\n"
+        "     packet makes the line invalid.\n"
+        "   - When the packet does not let you decide, set `consensus_strength` to\n"
+        "     `insufficient_data` and the score to `null`.\n"
+    )
+    body = head + rule_2 + rule_3
+    fmt_start = body.index("Each entry in `proposed_citations` must include")
+    fmt_end = body.index("```jsonl\n", fmt_start)
+    body = body[:fmt_start] + "\n" + body[fmt_end:]
+    return re.sub(r', "proposed_citations": \[.*\]\}\n', "}\n", body)
+
+
 def score_folders(
     envelope_path: Path,
     out_dir: Path,
@@ -308,8 +336,14 @@ def score_folders(
     seed: str | None = None,
     run_dir: Path | None = None,
     batch_size: int = SCORE_BATCH_SIZE,
+    frozen_packets: bool = False,
 ) -> list[dict[str, Any]]:
-    """Write blind scoring folders of at most 12 propositions for one scorer."""
+    """Write blind scoring folders of at most 12 propositions for one scorer.
+
+    With ``frozen_packets`` (P2-9, one fixed evidence packet, future batches only), the
+    envelope must match the locked ``packets.json`` of ``run_dir``. Each folder then gets
+    ``packet.json`` and the frozen-packet instruction (no web search, no new source).
+    """
     clean_scorer = _validate_scorer(scorer)
     resolved_seed = _resolve_seed(seed, run_dir)
     if batch_size < 1 or batch_size > SCORE_BATCH_SIZE:
@@ -319,11 +353,23 @@ def score_folders(
     by_id = {str(prop.blind_id): prop for prop in envelope.propositions}
     ordered_ids = core.seeded_order(f"{resolved_seed}:{clean_scorer}", by_id.keys())
 
-    instruction = _build_scoring_instruction(
-        envelope.batch_id,
-        envelope.schema_version,
-        envelope.instructions_version,
-    )
+    frozen: dict[str, dict[str, Any]] | None = None
+    if frozen_packets:
+        from french_elections.claims_v1 import packets as packets_mod
+
+        if run_dir is None:
+            raise ValueError("frozen_packets needs run_dir (the folder of packets.json)")
+        frozen = packets_mod.load_packets(run_dir)
+        packets_mod.check_envelope_matches_packets(envelope, frozen)
+        instruction = _build_frozen_scoring_instruction(
+            envelope.batch_id, envelope.schema_version, envelope.instructions_version
+        )
+    else:
+        instruction = _build_scoring_instruction(
+            envelope.batch_id,
+            envelope.schema_version,
+            envelope.instructions_version,
+        )
     _assert_clean_blind_text(instruction, "instruction")
 
     manifest: list[dict[str, Any]] = []
@@ -341,6 +387,12 @@ def score_folders(
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "INSTRUCTION.md").write_text(instruction, encoding="utf-8")
         core.write_json(folder / "propositions.json", payload)
+        if frozen is not None:
+            from french_elections.claims_v1 import packets as packets_mod
+
+            rows = packets_mod.packet_rows(frozen, chunk_ids)
+            _assert_clean_blind_text(json.dumps(rows, ensure_ascii=False), folder_name)
+            core.write_json(folder / packets_mod.PACKET_FILE, rows)
         manifest.append(
             {
                 "batch": folder_name,
@@ -571,11 +623,18 @@ def _validate_citations_and_ids(
     raw: Mapping[str, Any],
     schools: Sequence[Mapping[str, Any]],
     grounded_ids: set[str],
+    frozen: bool = False,
 ) -> tuple[list[dict[str, Any]] | None, list[str] | None, str | None]:
-    """Validate ``proposed_citations`` and ``cited_ids`` for one proposition."""
+    """Validate ``proposed_citations`` and ``cited_ids`` for one proposition.
+
+    With ``frozen`` (P2-9), ``proposed_citations`` must be absent or empty, and each cited
+    id must be in the frozen packet (``grounded_ids``).
+    """
     raw_proposed = raw.get("proposed_citations", [])
     if not isinstance(raw_proposed, list):
         return None, None, "invalid_proposed_citations"
+    if frozen and raw_proposed:
+        return None, None, "proposed_citations_forbidden"
 
     proposed: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -597,7 +656,7 @@ def _validate_citations_and_ids(
 
     known_ids = seen_ids | grounded_ids
     if any(cid not in known_ids for cid in cited_ids):
-        return None, None, "unknown_cited_id"
+        return None, None, "cited_id_not_in_packet" if frozen else "unknown_cited_id"
     for school in schools:
         if any(cid not in known_ids for cid in school["citation_ids"]):
             return None, None, "school_unknown_citation_id"
@@ -610,6 +669,7 @@ def _validate_score_line(
     raw: Any,
     envelope_meta: Mapping[str, Mapping[str, Any]] | None,
     grounded_map: Mapping[str, set[str]],
+    frozen: bool = False,
 ) -> tuple[dict[str, Any] | None, str | None]:
     """Validate one scored proposition line against ``ClaimEvaluation`` rules."""
     if not isinstance(raw, Mapping):
@@ -655,7 +715,7 @@ def _validate_score_line(
         return None, err or "invalid_schools_of_thought"
 
     grounded_ids = set(grounded_map.get(bid, set()))
-    proposed, cited_ids, err = _validate_citations_and_ids(raw, schools, grounded_ids)
+    proposed, cited_ids, err = _validate_citations_and_ids(raw, schools, grounded_ids, frozen)
     if err is not None or proposed is None or cited_ids is None:
         return None, err or "invalid_citations"
 
@@ -680,19 +740,36 @@ def check_scores(
     model_id: str,
     *,
     envelope_path: Path | None = None,
+    frozen_packets: bool = False,
 ) -> dict[str, Any]:
-    """Validate scorer answers, write and lock score and citation JSON files."""
+    """Validate scorer answers, write and lock score and citation JSON files.
+
+    With ``frozen_packets`` (P2-9), the envelope must match the locked ``packets.json``.
+    A line with ``proposed_citations`` or with a cited id outside the packet is rejected.
+    """
     clean_scorer = _validate_scorer(scorer)
     clean_model_id = model_id.strip()
     if not clean_model_id:
         raise ValueError("model_id must be non-empty")
 
     envelope_meta, grounded_map = _load_envelope_index(envelope_path)
+    if frozen_packets:
+        from french_elections.claims_v1 import packets as packets_mod
+
+        if envelope_path is None:
+            raise ValueError("frozen_packets needs the packet envelope")
+        frozen = packets_mod.load_packets(run_dir)
+        packets_mod.check_envelope_matches_packets(
+            BlindBatchEnvelope.model_validate(core.load_json(envelope_path)), frozen
+        )
+        grounded_map = {
+            bid: {str(c["id"]) for c in packet["citations"]} for bid, packet in frozen.items()
+        }
     raw_items, rejects = _extract_answer_items(answers_path)
 
     kept: dict[str, dict[str, Any]] = {}
     for item in raw_items:
-        validated, err = _validate_score_line(item, envelope_meta, grounded_map)
+        validated, err = _validate_score_line(item, envelope_meta, grounded_map, frozen_packets)
         if err is not None or validated is None:
             rejects.append({"reason": err or "bad_line", "line": item})
             continue
@@ -808,7 +885,7 @@ def _apply_citation_audit(
         if updated["tier"] == EvidenceTier.TIER_4.value and not updated.get(
             "orientation_disclosure"
         ):
-            disclosure = citations.get_tier_4_orientation_disclosure(
+            disclosure = citations.get_default_tier_4_disclosure(
                 url=updated.get("url"),
                 venue_or_institution=updated.get("venue_or_institution"),
             )
@@ -940,26 +1017,104 @@ def _pick_agreed_narrative(
     return gemini_eval
 
 
+def _null_pair_scores(
+    g_score: float | None,
+    c_score: float | None,
+    g_cons: str,
+    c_cons: str,
+    gemini_model_id: str,
+    claude_model_id: str,
+) -> CrossModelScores:
+    """Return the cross-model record of a pair with one or two null scores (P1-6).
+
+    P1-6 (keep null pairs in the agreement statistics). Two null scores agree, and the
+    pair is not escalated. One null score and one number is a disagreement: it triggers
+    Stage 4, as a large score delta does.
+    """
+    one_null = (g_score is None) != (c_score is None)
+    triggered = one_null or g_cons != c_cons
+    notes: BilingualText | None = None
+    if one_null:
+        notes = BilingualText(
+            fr="Un score nul et un score numérique\u202f: réconciliation de l’étape 4.",
+            en="One null score and one numeric score: Stage 4 reconciliation.",
+        )
+    return CrossModelScores(
+        gemini_score=g_score,
+        claude_score=c_score,
+        gemini_consensus=ConsensusStrength(g_cons),
+        claude_consensus=ConsensusStrength(c_cons),
+        score_delta=None,
+        reconciliation_triggered=triggered,
+        reconciliation_notes=notes,
+        gemini_model_id=gemini_model_id,
+        claude_model_id=claude_model_id,
+    )
+
+
+def _frozen_packet_inputs(
+    run_dir: Path, evaluations: Sequence[Mapping[str, Any]]
+) -> tuple[dict[str, dict[str, Any]], dict[tuple[str, str], dict[str, Any]]]:
+    """Return evaluations with packet citations and an audit index for the frozen round.
+
+    P2-9 (one fixed evidence packet): the CitationGate ran when the packet was frozen.
+    Each evaluation gets the unmasked packet citations that it cites (``cited_ids`` and
+    school ids). The audit index marks them verified with the frozen tier.
+    """
+    from french_elections.claims_v1 import packets as packets_mod
+
+    packets_mod.load_packets(run_dir)
+    core.check_lock(run_dir, packets_mod.PACKETS_UNMASKED)
+    unmasked = core.load_json(run_dir / packets_mod.PACKETS_UNMASKED)
+    by_id: dict[str, dict[str, Any]] = {}
+    index: dict[tuple[str, str], dict[str, Any]] = {}
+    for ev in evaluations:
+        bid = str(ev["blind_id"])
+        used = set(ev.get("cited_ids", []))
+        for school in ev.get("schools_of_thought", []):
+            used.update(school.get("citation_ids", []))
+        packet = {str(c["id"]): c for c in unmasked.get(bid, [])}
+        unknown = sorted(used - set(packet))
+        if unknown:
+            raise ValueError(f"{bid} cites ids outside its frozen packet: {unknown}")
+        cits = [dict(packet[cid]) for cid in sorted(used)]
+        by_id[bid] = {**ev, "proposed_citations": cits}
+        for cit in cits:
+            index[(bid, str(cit["id"]))] = {"verified": True, "classified_tier": cit["tier"]}
+    return by_id, index
+
+
 def reconcile(
     run_dir: Path,
-    gemini_audit_path: Path,
-    claude_audit_path: Path,
+    gemini_audit_path: Path | None,
+    claude_audit_path: Path | None,
     *,
     envelope_path: Path | None = None,
     threshold: float | None = None,
+    frozen_packets: bool = False,
 ) -> dict[str, Any]:
-    """Apply live citation audits and cross-model reconciliation rules."""
+    """Apply live citation audits and cross-model reconciliation rules.
+
+    With ``frozen_packets`` (P2-9), no audit file is needed: the verified citations are
+    the frozen packet citations that each scorer cites.
+    """
     core.check_lock(run_dir, "scores_gemini.json")
     core.check_lock(run_dir, "scores_claude.json")
 
     gemini_data = core.load_json(run_dir / "scores_gemini.json")
     claude_data = core.load_json(run_dir / "scores_claude.json")
-    gemini_audit = _index_audit_results(gemini_audit_path, "citations_gemini.json")
-    claude_audit = _index_audit_results(claude_audit_path, "citations_claude.json")
     envelope_meta, _ = _load_envelope_index(envelope_path)
 
-    gemini_by_id = {ev["blind_id"]: ev for ev in gemini_data["evaluations"]}
-    claude_by_id = {ev["blind_id"]: ev for ev in claude_data["evaluations"]}
+    if frozen_packets:
+        gemini_by_id, gemini_audit = _frozen_packet_inputs(run_dir, gemini_data["evaluations"])
+        claude_by_id, claude_audit = _frozen_packet_inputs(run_dir, claude_data["evaluations"])
+    else:
+        if gemini_audit_path is None or claude_audit_path is None:
+            raise ValueError("reconcile needs both live citation audits")
+        gemini_audit = _index_audit_results(gemini_audit_path, "citations_gemini.json")
+        claude_audit = _index_audit_results(claude_audit_path, "citations_claude.json")
+        gemini_by_id = {ev["blind_id"]: ev for ev in gemini_data["evaluations"]}
+        claude_by_id = {ev["blind_id"]: ev for ev in claude_data["evaluations"]}
     if set(gemini_by_id) != set(claude_by_id):
         raise ValueError("Gemini and Claude score files do not cover the same blind_ids")
 
@@ -993,6 +1148,16 @@ def reconcile(
                 f"reconcile:{bid}",
             )
 
+        if g_score is None or c_score is None:
+            # P1-6 (keep null pairs): the pair stays in cross_model_scores with null scores.
+            null_pair = _null_pair_scores(
+                g_score,
+                c_score,
+                g_cons,
+                c_cons,
+                gemini_data["model_id"],
+                claude_data["model_id"],
+            )
         if g_score is None and c_score is None:
             primary = _pick_agreed_narrative(g_gated, c_gated, g_cits, c_cits)
             agreed.append(
@@ -1005,7 +1170,7 @@ def reconcile(
                     "steelman": primary["steelman"],
                     "counter_evidence": primary["counter_evidence"],
                     "schools_of_thought": primary["schools_of_thought"],
-                    "cross_model_scores": None,
+                    "cross_model_scores": null_pair.model_dump(mode="json"),
                     "verified_citations": verified_citations,
                     "citation_gate_notes": all_gate_notes,
                     **extra_meta,
@@ -1019,7 +1184,7 @@ def reconcile(
                     "blind_id": bid,
                     "gemini_result": {**g_gated, "model_id": gemini_data["model_id"]},
                     "claude_result": {**c_gated, "model_id": claude_data["model_id"]},
-                    "cross_model_scores": None,
+                    "cross_model_scores": null_pair.model_dump(mode="json"),
                     "escalation_reason": f"consensus mismatch ({g_cons} vs {c_cons})",
                     "verified_citations": verified_citations,
                     "citation_gate_notes": all_gate_notes,

@@ -530,6 +530,122 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Checks:** `validate-all` 10 passed, 1 warning; pipeline 960 passed (1 known path failure deselected); web 141 of 141, typecheck, lint and build pass. The web test of the audit now checks the v0.3.2 values and the D17 rule (symmetry at least 0.70) instead of the v0.2.0 value 0.85.
 - **Why the symmetry index fell:** Batch 004 added claims for 10 candidates and none for Lisnard and Riner, so the largest count grew from 10 to 17 while the smallest stayed 4.
 
+### Veracity review fixes v0.3.3: data steps 1 to 7 (deviations 36 to 39, 2026-12-20)
+
+Owner order: implement P1 to P3 of the veracity review of 2026-12-20 (tandem run, branch `claude/veracity-p1-p3-929aa2`). Script `pipeline/scripts/veracity_v033_apply.py` (steps 1 to 5 and 7) and `fe-pipeline retier run` (step 6). Each step reads the file of the step before it. Every record is validated with `Claim` before a write. Change file: `data/processed/claims_changes_v0.3.3.json` (`0f54d3726f92`). Commit `3fe6142`.
+
+| Step | Input (SHA-256, 12 characters) | Action | Result |
+|---|---|---|---|
+| 0 | `data/processed/claims.json` of v0.3.2 (`b4d71c304d0f`) | — | 154 claims, 1,157 citations, 145 scored |
+| 1 dedup-claims | `b4d71c304d0f` | Remove 3 `batch_004b` duplicates (deviation 37) | 151 claims (`5d0afca73344`) |
+| 2 normative | `5d0afca73344` | 13 "should" claims become `normative_value`, evaluation removed | `c80c1aa9e5e3` |
+| 3 backfill-pairs | `c80c1aa9e5e3`, `data/processed/cross_model_backfill_v0.3.3.json` | 13 one-sided cross-model pairs filled (deviation 38) | `f87e08328d36` |
+| 4 corrections | `f87e08328d36`, `data/processed/corrections_v0.3.3.json` (`2a9df2ef3d51`) | 106 checked patches of package F over 25 claims; French text gets the project typography | `b7ebd90284c9` |
+| 5 dedup-citations | `b7ebd90284c9` | 10 merges inside a claim by DOI, URL or work key | 1,127 citations (`b3b2ab0286c6`) |
+| 6 retier | `b3b2ab0286c6`, `data/processed/doi_metadata.json` (`0e11a37a7695`) | New tier rules (deviation 36); report `data/processed/retier_report_v0.3.3.json` | 447 of 1,127 tiers change (`6651091ad9c8`) |
+| 7 cap | `6651091ad9c8` | Consensus cap (deviation 39) | 2 claims high to moderate; final `claims.json` (`55577f94dda6` after the header time `exported_at` 2026-12-20T18:00:00Z) |
+
+**Package F (corrections).** Sonnet 5.5 high Claude Code subagent, 287,103 tokens. It opened each source and compared every `old` value with the file (0 mismatches). Not applied: 20 search-only patches that swap Conseil constitutionnel mirror links for the official site (no official page opened for the worker). The review was wrong on 4 points (Public Sénat "2045", the €41B Bpifrance figure, the year of `clm-2026-melenchon-b2-03`, the authors of `cheong_2025`). Not patched: `clm-2026-glucksmann-b2-01` (no verbatim quote found), `batch_004b-c-1551887f2292` (needs two new citations), the id of `cit-halter-2011-hscc`. The patch changes no score. Two scores may move at a re-score: `clm-2026-philippe-03` (DREES 2026 gives 9.7 to 9.8 %) and `clm-2026-zemmour-b2-04` (the 1945 text names "crédit public").
+
+**Step 6 (re-tier).** First run: 3 citations went to Tier 4 without a disclosure, because the patch had put new journal DOIs (PLOS ONE, Journal of Public Economics) that were not in the Crossref cache. Fix: `fe-pipeline retier fetch-doi` on the step-5 file (Crossref public pool, no contact e-mail; 240 DOIs, 238 found, 2 DEPP DOIs 404). Second run: 0 missing disclosures; 2 consensus violations, which step 7 removes. Tier counts on the 1,127 citations: before T1 28, T2 950, T3 102, T4 47; after T1 85, T2 531, T3 476, T4 35. Transitions: 2→1 57, 2→3 360, 2→4 6, 3→2 4, 3→4 1, 4→3 19. Disclosures: 5 added, 19 removed (parliament items that left Tier 4). On all 1,157 citations of v0.3.2 (package A report): T1 28→91, T2 980→542, T3 102→488, T4 47→36.
+
+**Result.** Claims 154 → 151; evaluated 154 → 138; scored 145 → 129; consensus high 46 → 42, moderate 83 → 76, contested 16 → 11, insufficient 9 → 9; normative 0 → 13. Cross-model pairs: 141 doubly numeric before; now every evaluated claim has a pair (138), with null scores kept. `data/processed/veracity_summary.json` (`08c04fb11abf`, `fe-pipeline veracity summary`): 17 of 66 candidate pairs are separable at 95 % (v0.3.2: 14).
+
+| Candidate | v0.3.2 score [95 % CI] n | v0.3.3 score [95 % CI] n |
+|---|---|---|
+| attal | 58.87 [46.29, 70.06] 15 | 60.43 [45.60, 73.21] 12 |
+| dupont-aignan | 33.96 [21.72, 48.79] 17 | 37.40 [23.49, 54.75] 14 |
+| glucksmann | 60.03 [48.91, 70.25] 13 | 60.71 [48.64, 71.77] 11 |
+| lepen | 36.24 [23.18, 51.76] 13 | 34.91 [21.78, 52.00] 11 |
+| lisnard | 44.30 [29.26, 60.99] 9 | 44.30 [29.02, 60.93] 9 |
+| melenchon | 38.89 [29.79, 49.24] 16 | 39.82 [30.00, 51.29] 14 |
+| philippe | 44.64 [28.11, 63.40] 8 | 44.64 [28.69, 63.58] 8 |
+| retailleau | 43.78 [30.90, 57.22] 15 | 43.60 [30.78, 57.61] 14 |
+| riner | 47.62 [44.40, 51.61] 4 | 47.62 [44.40, 51.61] 4 (few claims) |
+| roussel | 37.43 [24.72, 53.32] 14 | 35.35 [23.28, 49.82] 13 |
+| villepin | 59.88 [40.97, 75.82] 10 | 63.09 [44.28, 78.58] 9 |
+| zemmour | 25.49 [14.15, 40.48] 11 | 28.24 [16.08, 44.35] 10 |
+
+Scores near a band edge (less than 1 point): attal, glucksmann, melenchon. The v0.3.2 column is the replay of the review (test `test_bootstrap_replays_the_review_numbers`, frozen bundle `data/exports/v0.3.2/claims.json` in its corpus order, fixture `pipeline/tests/fixtures/claims_v032_order.json`). Cost: Claude Code subagents and Antigravity only; API USD 0.
+
+### Veracity review fixes v0.3.3: archive, verbatim quotes, excerpts and audit-v0.3.3 (deviations 40 to 42, 2026-12-20)
+
+**Step 8 — archive (P1-8, deviation 40).** Commit `27e2c9b`.
+
+1. Ran `fe-pipeline archive run` on the 971 unique cited URLs. The first run (1 process) reached about 4 URLs each minute, so it was stopped at 108 rows.
+2. Ran 3 shards by host hash, each with a 15 s Save Page Now gap. The total rate stays at most 1 Save Page Now request each 5 s (owner limit).
+3. A driver bug wrote the shard copies to `data/data/cache/`, which Git does not ignore. The files were moved to `data/cache/`, 35 `local_path` values were rewritten, and `data/data/` was removed. Nothing from that path was committed.
+4. Merged the ledgers into `data/archive/citations-ledger.jsonl` (971 rows, SHA-256 `3331edc3f157`).
+5. Ran `fe-pipeline archive apply`: 883 of 1,127 citations got `archive_url`, 872 `archive_sha256`, 45 `archive_local_path` (before: 0).
+
+Ledger: 752 URLs opened directly and 219 did not (wall, robots.txt or error). 765 URLs have a Wayback copy: 616 from the availability API, 149 new captures. 37 captures failed; 206 URLs have no copy.
+
+**Step 9 — recheck of the 34 "could not open" citations (P1-3).** `fe-pipeline archive recheck` on `data/archive/recheck-34-pairs.txt`: 32 open now, 32 have a Wayback copy, 31 have page text, 2 do not open. Report `data/archive/recheck-34-report.json` (`2f924546b86b`).
+
+**Step 10 — verbatim quotes (P1-7, deviation 42).** `fe-pipeline archive verbatim` matched each excerpt on the cached page text: exact 282, partial 33, not found 436, no page text 155, no excerpt 181, title only 38, too short 2. Report `data/archive/verbatim-report-v0.3.3.json` (`1b99e389c18d`).
+
+**Step 11 — excerpts (P2-11).** Script `pipeline/scripts/veracity_v033_excerpts.py`.
+
+1. `candidates`: for each empty or title-only excerpt with page text, it took the 5 best passages by word overlap. Result: 84 with candidates, 127 without page text, 8 without a passage.
+2. A Sonnet subagent chose one passage or null for each of the 84 (93,512 tokens). It chose 51.
+3. The orchestrator read the 4 picks that the subagent flagged as weak. It rejected 1 (`clm-2026-glucksmann-yt-01` / `cit-b2-s1-i4-cae-exo`: exemptions in general, not the CSG proposition) and kept 3.
+4. `apply` wrote a passage only if its normalised text is in the page text. Result: 50 excerpts filled, also as `verbatim_quote`. Choices: `data/processed/excerpt_choices_v0.3.3.json` (`e428f7d064e7`).
+
+After steps 8 to 11: 366 citations have a `verbatim_quote`, 140 excerpts are empty and 28 hold only the title. No score changed. `data/processed/claims.json` `55577f94dda6` → `c7d36ad30144`; `veracity_summary.json` rebuilt (`bca60394aefa`).
+
+**Step 12 — audit-v0.3.3 and bundle (P1-6, deviation 41).** Commit `02e4481`.
+
+1. `fe-pipeline release-exports candidates --base data/exports/v0.3.2/candidates.json --updated-at 2026-12-20T18:00:00Z --schema-version 0.3.3`.
+2. `fe-pipeline audit run` with the re-scored calibration inputs (`data/blind/calibration_v3/`, Git-ignored: observed `a6f03589970f`, framing `1bfa88690b36`, documented domains `8c8bbd2b6e17`), report id `audit-v0.3.3`, corpus 0.3.3.
+3. `fe-pipeline release-exports audit-notes` with the new options `--benchmark --observed --framing --calibration v3`. The subset numbers now come from the inputs. A replay with the v0.2.0 inputs gives the old constants (test `test_calibration_detail_replays_the_v020_constants`).
+4. `fe-pipeline export bundle --schema-version 0.3.3 --out-dir data/exports/v0.3.3`: 15 files, 0 SHA-256 mismatches (manifest `67a85603eaa0`, audit `f55b7c99706c`, candidates `088eb1a0c789`). `latest/audit_report.json` mirrors it; `cd.yml` default is v0.3.3.
+
+| Gate | audit-v0.3.2 | audit-v0.3.3 |
+|---|---|---|
+| Coverage symmetry | pass, index 0.795 | pass, index 0.795 (151 claims) |
+| Calibration benchmark | fail, MAE 8.39, tier accuracy 0.393 | fail, MAE 8.25, tier accuracy 0.536, max drift 100 |
+| Counterfactual framing | fail, mean shift 9.64 | fail, mean shift 7.12, max 100 |
+| Krippendorff alpha | pass, 141 numeric pairs | pass, alpha 0.909 on 125 numeric pairs; 12 one-sided and 1 null-null pairs kept; abstention agreement 0.913; support-band alpha 0.383 |
+| Quiz psychometrics | pass | pass |
+| French typography | pass, 0 issues | pass, 0 issues |
+| Overall | failed | failed |
+
+The two failures come from abstentions: `cal-12` (one wording abstains, delta 100) and `cal-25` (both abstain). Without them, 27 framing pairs have a mean shift of 3.69 and alpha 0.986. Cost: Claude Code subagents and Antigravity only; API USD 0.
+
+### Veracity review fixes v0.3.3: fixes after the final review (deviation 44, 2026-12-20)
+
+A fresh Opus 5.5 review subagent read the code diff `2ff6d10..HEAD` (212,275 tokens). The orchestrator tested each finding before a change.
+
+| Finding | Test | Action |
+|---|---|---|
+| `cairn.info`, `persee.fr`, Urssaf, Unédic, France Travail and Our World in Data fall to Tier 4 with no default disclosure | `explain_evidence_tier` gave rule `unclassified_fallback`; 0 cases in the corpus | New host rules: scholarly platforms and social protection bodies are Tier 3, Our World in Data is a Tier 3 summary |
+| `data.europa.eu/eli/reg/2026/2280/oj` (an EU regulation) is Tier 3 | Rule `official_host_unlisted` | ELI addresses are primary legal texts: Tier 1 for a fiscal or legal claim, else Tier 2 |
+| The citation merge of step 5 keeps the first stance | 2 of 10 merges joined copies with different stances (contextual/contradicting on `batch_004b-c-25f093832088`; supporting/contradicting on `batch_004b-c-2acb15e4acf5`) | Merge only citations with the same stance; record the others as `dedup_citations_kept_apart` |
+| The citation gate uses only the think-tank list for a default Tier 4 disclosure | Code read | The gate, the packet builder and the scorer use `get_default_tier_4_disclosure` (think tank, press, executive), as the re-tier does |
+| Constitution page and Banque de France statistics paths | No case in the corpus | Path rules added |
+
+Not changed: a generic "not classified" disclosure for the fallback. Two existing tests protect the rule that a person writes the orientation of an unknown Tier 4 source. Not changed: `archive_sha256` is the hash of the direct copy, not of the Wayback snapshot; `methodology.md` says so, and a schema comment now says so too. Not changed: the web rounds half up and Python half to even; no current score is at a .xx5 boundary.
+
+Replay. The orchestrator replayed the chain from step 3 (`f87e08328d36`) with the fixed script. Step 4 gave `4f86fc596126` again, not the `b7ebd90284c9` that the step table records: the table hashes for steps 4 to 6 came from an earlier run. The replay of steps 4 to 7 with the old merge rule gave the committed records exactly (only `exported_at` and the EU tier differed). With the new rule: step 5 `ce1945bc3a8c` (1,129 citations, 8 merges, 2 kept apart), step 6 `5a867b3b0a19`, step 7 `37c53e1f3aa8`. Then `archive apply` (884 `archive_url`, 873 SHA-256, 45 local paths), `archive verbatim` (exact 283, partial 33, not found 436, no text 156) and the excerpt step (50 filled) ran again.
+
+The replay also corrected an orchestrator error: the rejected excerpt of `clm-2026-glucksmann-yt-01` / `cit-b2-s1-i4-cae-exo` had been set to empty by hand; its value before step 11 was the title, and the replay keeps the title.
+
+Result: 1,129 citations; tiers T1 86, T2 533, T3 475, T4 35; a second re-tier changes 0 citations. No score, consensus or interval changes; 17 of 66 pairs stay separable. `claims.json` `36bba4369594`, summary `ed5acf36abc4`, change file `99fd76514591`, re-tier report `d84a82a42506`. Bundle `data/exports/v0.3.3/` built again: 15 files, 0 SHA-256 mismatches (manifest `786bb651523b`, audit `9c35015b42cd`, candidates `e6757bb10eb9`). The audit gates do not change (total citations 1,129).
+
+### Veracity review fixes v0.3.3: fixes after the Carbon review (deviation 44, 2026-12-20)
+
+Gemini 4 Carbon (High) read the same diff in conversation `93b14cb8-ba59-47aa-80f9-2c536dbe3237` (1,613,326 Gemini tokens, 12,077 s). It worked on the copy from before the Opus fixes. The orchestrator tested each finding.
+
+| Carbon finding | Test | Action |
+|---|---|---|
+| First fault: the compass cuts claims at the polling date (2026-12-15) even at the latest stop | 13 scored claims have a later date; the home page showed Attal at 59.3 % (candidate page 60.4 %) and Riner with 3 claims, and hid the interval | `CompassStage.tsx` (claim filter only, not the annotation layer): no date cut at the latest stop. Browser: Attal 60 % (12 claims), 95 % CI 46–73; Riner N = 4 |
+| The gate, packets and scorer use only the think-tank disclosure list | Already found by the Opus review | Fixed in `a5816f3` |
+| The web schemas reject `as_of` summaries and the bundle interval | `VeracitySummaryFileSchema` and `CandidateVeracitySummarySchema` are strict without these fields | Optional fields added; 2 web tests |
+| The pool keeps a "should" extract and loses the slot of its group | A new test with ids that sort the normative extracts first fails on the old code | The pool takes the first passing extract without normative wording; a normative extract stays only as the fallback, flagged |
+| `citations verify` drops the claim type, so P3-13 legal and fiscal Tier 1 rules do not run | Offline verify of `claims.json`: 71 tier differences without the claim type, 19 with it (the rest need DOI metadata) | Claim type read from each record, or from a new `--envelope` option for blind files |
+
+Not done: the home directory table shows the score and "Pilot sample · N" but no interval; its text is in `web/src/components/compass/copy.ts`, which is out of scope. The pool change applies to future batches; a replay of the Batch 004 pool can now check more statements. Checks: pytest 1,205 passed (1 known worktree failure), ruff clean, validate-all at baseline, web 166 of 166, lint, typecheck and build pass.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -571,3 +687,7 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).
 - 2026-12-20 00:48 UTC: review of the release code (deviation 34) and fixes; consistency rebuilt.
 - 2026-12-20 10:35 UTC: open-data bundle v0.3.2 and audit-v0.3.2 (deviation 35).
+- 2026-12-20 16:50 UTC (approximate): veracity review fixes v0.3.3, data steps 1 to 7 (deviations 36 to 39).
+- 2026-12-20 18:38 UTC: veracity review fixes v0.3.3, steps 8 to 12 (archive, recheck of 34, verbatim quotes, excerpts, audit-v0.3.3 and bundle; deviations 40 to 42).
+- 2026-12-20 18:51 UTC: fixes after the final review (deviation 44); replay of steps 4 to 11; bundle built again.
+- 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).

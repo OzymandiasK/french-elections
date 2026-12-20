@@ -1,7 +1,7 @@
 # Scientific Methodology & Epistemic Specification
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
-**Version:** 0.7.0 (Updated 2026-12-15)
+**Version:** 0.8.0 (Updated 2026-12-20, veracity review P1 to P3, data v0.3.3)
 
 ---
 
@@ -42,6 +42,8 @@ Every extracted statement from a manifesto, public interview, or parliamentary r
 | 4 | `60–79` | Mostly Supported | Plutôt étayé |
 | 5 | `80–100` | Supported | Étayé par la recherche |
 
+**Band rule (P2-12, the rule for a score on a band edge).** The bands are half-open intervals on the real line: `[0, 20)`, `[20, 40)`, `[40, 60)`, `[60, 80)` and `[80, 100]`. A score of 19.5 is in band 1 and a score of 39.5 is in band 2, because a reconciled score is the mean of two scores and can end in .5. The integer labels in the table above are short names for these intervals. The site shows a score that is not an integer with one decimal. A score less than 1 point from an edge (20, 40, 60 or 80) gets the mark "near a band edge".
+
 #### Dimension B — Evidence & Consensus Strength ($C$)
 | Level | Weight ($w_c$) | Definition |
 |---|---|---|
@@ -57,16 +59,36 @@ $$\text{Veracity}_k(F) = \frac{\sum_{i \in F_k} w_{c_i} \cdot S_i}{\sum_{i \in F
 
 Always displayed alongside claim count $N = |F_k|$ and broken down by claim type and consensus tier in the candidate dossier.
 
+**Uncertainty (P1-5, show the interval and not a strict order).** The pipeline writes `data/processed/veracity_summary.json` (command `fe-pipeline veracity summary`). For each candidate it gives a 95 % interval: a percentile bootstrap with 10,000 resamples of the candidate's scored claims (with replacement, weights kept), seed 20261220. The site shows the score with this interval, the claim count $N$ and the support band. The site never sorts or numbers candidates by veracity. A candidate with fewer than 8 scored claims gets the mark "few claims", and the site says that the interval is not reliable. The interval is for the headline score only: a filtered view (domain, source type, date) shows no interval. The file also counts the candidate pairs whose bootstrap difference excludes 0.
+
+**Balanced view (P2-10).** Beside the headline score, the site shows a balanced score: each (domain × claim type) cell with at least one scored claim gets the same total weight. A candidate with many claims of one type (for example `fiscal_legal_feasibility`, which has a lower mean score) then does not dominate the result.
+
+**Weight sensitivity (P2-12).** The weights `1.00 / 0.60 / 0.25` are a convention, not a calibration. The summary file and the method page give the scores and ranks under other weights (equal, strict, steep, mild, high only) and the Spearman correlation with the base ranking.
+
+**Normative wording (P1-2).** A neutral proposition that says what "should" or "must" be done is a `normative_value` claim, also when the candidate's quote is a promise. It gets no score. The claim step refuses such wording in a proposition of types 1 to 3.
+
+**Duplicates (P1-1).** Before scoring, the claim step compares each new proposition with the existing claims by meaning (content words and numbers), not only by text similarity. A duplicate does not enter the corpus.
+
 ---
 
 ## 3. Four-Tier Evidence Pyramid & Citation Gate
 
-Every supporting or contradicting citation must pass deterministic programmatic validation (DOI resolution via Crossref/OpenAlex or live institutional URL + archived snapshot + exact passage check) and is tagged with one of four evidence tiers:
+Every supporting or contradicting citation must pass deterministic programmatic validation (DOI resolution via Crossref/OpenAlex or live institutional URL + archived snapshot + passage check) and is tagged with one of four evidence tiers:
 
 1. **Tier 1 (Highest):** Peer-reviewed meta-analyses, systematic reviews, Cochrane/Campbell reviews, IPCC / IPBES assessment reports.
-2. **Tier 2:** Individual peer-reviewed journal articles (especially top disciplinary venues) & independent public statistical/audit institutions (**INSEE, Eurostat, Cour des comptes, IPP, CAE, RTE, Haut Conseil pour le Climat, Conseil d'État / Conseil constitutionnel**).
-3. **Tier 3:** Academic working papers (**NBER, CEPR, HAL, IZA**) & major intergovernmental/macro models (**OECD, IMF, World Bank, ECB, OFCE, ADEME**).
-4. **Tier 4:** Think tanks & individual expert commentary (**Institut Montaigne, Terra Nova, IFRAP, Institut Rousseau, CEPII**, etc.). Always tagged with explicit funding/orientation disclosure and **never permitted alone to override Tiers 1–2**.
+2. **Tier 2:** Individual peer-reviewed journal articles & independent public statistical, audit, judicial and scientific institutions (**INSEE, the ministry statistics services (DREES, DARES, DEPP, SSM), Eurostat, Cour des comptes, HCFP, IPP, CAE, RTE, CRE, COR, Haut Conseil pour le Climat, Conseil d'État / Conseil constitutionnel decisions**) and primary legal texts (Legifrance, EUR-Lex).
+3. **Tier 3:** Academic working papers (**NBER, CEPR, HAL, IZA, SSRN, IMF and Federal Reserve FEDS working papers, Insee working papers**), book chapters, major intergovernmental/macro models (**OECD, IMF, World Bank, ECB, OFCE, ADEME**), and official bodies that are not independent: ministry pages and data, parliament reports, written questions and bills (Assemblée nationale, Sénat), and official summaries (vie-publique.fr).
+4. **Tier 4:** Think tanks, press and individual expert commentary (**Institut Montaigne, Terra Nova, IFRAP, Institut Rousseau, CEPII**, press sites such as Public Sénat or Euronews), and executive political communication (ministry press releases). Always tagged with explicit funding/orientation disclosure and **never permitted alone to override Tiers 1–2**.
+
+**Rules of the classifier (P1-4, deviation 36).** The classifier uses explicit host, path and DOI rules. There is no general rule for all `*.gouv.fr` or `*.europa.eu` hosts: an official host with no rule is Tier 3. A press host is Tier 4, and the venue text (for example "rapport de la Cour des comptes") never promotes a press URL. Working-paper rules apply before the peer-review flag, so a working paper with a DOI stays Tier 3. One URL or DOI gets the same tier in every claim. The Crossref metadata of each DOI is kept in `data/processed/doi_metadata.json`, so a re-tier needs no network (command `fe-pipeline retier run`).
+
+**Question-specific tiers (P3-13).** For a `fiscal_legal_feasibility` claim, the best evidence is the law and the audited accounts. For these claims, primary legal texts (Legifrance, EUR-Lex legal acts, Conseil constitutionnel and Conseil d'État decisions) and audited accounts (Cour des comptes certification and budget execution reports, HCFP opinions) are Tier 1.
+
+**Consensus cap.** A `high` consensus level needs at least one Tier 1–2 citation, and a `moderate` level needs at least one Tier 1–3 citation. When a re-tier removes this support, the level goes down (high to moderate, or to `insufficient_data` when only Tier 4 sources remain). Each change is a claim revision.
+
+**Excerpt and verbatim quote (P1-7).** The field `excerpt` is the coder's summary of the passage. It can be a paraphrase. The field `verbatim_quote` holds exact text of the source only: the pipeline fills it by a machine match on the fetched page text and never writes words that are not on the page. The passage check of the citation gate has two parts. An `excerpt` must have an overlap of at least 0.60 with the source text (before v0.3.3: 0.25) and share at least 5 content words with it. A `verbatim_quote` must have at least 0.65 of its 3-word groups in the source text and a contiguous run of at least 5 words. A PDF with no extractable text does not pass.
+
+**Archive (P1-8).** Each cited page has a Wayback Machine copy (`archive_url`) when the Wayback Machine accepts it, and the SHA-256 of the fetched page (`archive_sha256`). When the Wayback Machine refuses the page, the owner keeps a local copy (`archive_local_path`); this copy is not published, for copyright reasons, but its hash is.
 
 ---
 
@@ -74,21 +96,22 @@ Every supporting or contradicting citation must pass deterministic programmatic 
 
 To eliminate both partisan brand bias and single-model blind spots:
 
-1. **Ingestion & Neutralization (Stage 1):** Extract verbatim French quote + source archive URL + date. For **YouTube TV debates & interviews** (curated balanced roster of French broadcast and long-form channels), run **Gemini native multimodal YouTube analysis** (capturing speech, speaker attribution, on-screen figures, and timestamps) followed by deterministic **`yt-dlp` transcript verification** to guarantee verbatim accuracy and exact `?t=...` timestamp links. Rewrite each claim into a **candidate-masked, slogan-neutral empirical proposition** (stripping candidate names, party names, and trademark campaign phrasing) stored with an opaque UUID (`claim_blind_id`).
-2. **Programmatic Evidence Retrieval (Stage 2):** Query OpenAlex, Semantic Scholar, Crossref, HAL, INSEE, Eurostat, and official French public repositories to assemble a grounded candidate-citation packet. Reject unresolvable DOIs/URLs.
+1. **Ingestion & Neutralization (Stage 1):** Extract verbatim French quote + source archive URL + date. For **YouTube TV debates & interviews** (v0.2 pipeline: the 9 channels of D37, the curated balanced roster in `config.YOUTUBE_CURATED_CHANNELS`; retrieval-v1 run of the v0.3.x data: the 21 channels in 5 groups of `docs/protocol/retrieval-v1-frame.json`), run **Gemini native multimodal YouTube analysis** (capturing speech, speaker attribution, on-screen figures, and timestamps) followed by deterministic **`yt-dlp` transcript verification** to guarantee verbatim accuracy and exact `?t=...` timestamp links. Rewrite each claim into a **candidate-masked, slogan-neutral empirical proposition** (stripping candidate names, party names, and trademark campaign phrasing) stored with an opaque UUID (`claim_blind_id`).
+2. **Evidence Retrieval (Stage 2):** A retriever (a model session that proposes sources and gives no score) and the citation gate (Crossref, OpenAlex, HAL, and live HTTP checks of official pages) assemble the evidence packet. Unresolvable DOIs and URLs are rejected. The packet is deduplicated by URL and DOI, masked (no candidate or party names in titles, authors or links), frozen with a SHA-256 and given to both scorers (P2-9, for batches after v0.3.3). Batches 001 to 004 used an older method: each scorer added its own sources in Stage 3.
 3. **Adversarial Blinded Evaluation (Stage 3 — Gemini × Claude):**
    - **Pass A (Steelman):** Construct the strongest charitable empirical interpretation and best supporting evidence from the grounded packet.
    - **Pass B (Critique):** Construct the strongest empirical counter-evidence, methodological caveats, and range bounds from the grounded packet.
    - **Cross-Model Scoring:** Run independent blinded scoring passes across **Gemini** and **Claude** on the exact same neutral proposition + grounded evidence packet.
 4. **Disagreement & Consensus Reconciliation (Stage 4):**
-   - Compute cross-model score delta $|\Delta S|$. If $|\Delta S| > 15$ points or consensus tier differs, automatically trigger an escalated reconciliation pass and widen uncertainty / flag for post-generation inspection.
+   - Compute cross-model score delta $|\Delta S|$. If $|\Delta S| > 15$ points or consensus tier differs, automatically trigger an escalated reconciliation pass and widen uncertainty / flag for post-generation inspection. A pair where one scorer abstains (`insufficient_data`, null score) and the other gives a number is also escalated. The pair stays in the record and in the agreement statistics.
 5. **Identity Re-Linking & Bilingual Output (Stage 5):** Re-attach the locked dossier to the original candidate & verbatim French quote, validate FR/EN parity via Pydantic schemas, and write immutable versioned JSON artifacts.
 
 ### Self-Audit Suite (Published on Methodology Tab)
-- **Coverage Symmetry Index:** Tracks claim counts per candidate × 8 core policy domains to prevent uneven scrutiny.
+- **Coverage Symmetry Index:** Tracks claim counts per candidate × 8 core policy domains to prevent uneven scrutiny. Data v0.3.3: 11 candidates have claims in 8 of 8 domains. Riner has claims in 4 of 8 domains (budget and debt, economy and tax, education, Europe and foreign policy); the program is partial, and the site marks the score with "few claims" (4 scored claims, rule: fewer than 8).
 - **Gold-Standard Calibration Benchmark:** Fixed suite of ~25–30 canonical facts across macroeconomics, energy, demographics, and law run whenever prompts change to detect drift.
 - **Counterfactual Framing Test:** Re-runs a stratified sample with synthetically left-coded vs. right-coded framing to measure and report framing sensitivity ($\Delta S_{\text{framing}}$).
-- **Inter-Rater Reliability:** Publishes Krippendorff's $\alpha$ between Gemini and Claude blinded scores.
+- **Inter-Rater Reliability:** Publishes Krippendorff's $\alpha$ between Gemini and Claude blinded scores on the pairs with two numbers, and also the count of pairs with one or two null scores, the abstention agreement, and an ordinal $\alpha$ on bands with "insufficient" as a category (P1-6).
+- **Human gold standard (P3-15, prepared, not run):** two blinded French policy experts code a seeded sample of 40 claims (`docs/gold-standard-protocol.md`).
 
 ---
 

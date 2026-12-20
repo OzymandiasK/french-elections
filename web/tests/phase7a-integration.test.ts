@@ -410,11 +410,11 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates 154 claims (108 of v0.2.0, 46 of Batch 004) with Wayback archives, source outlets, 17 YouTube timestamps, and preserved Batch 001 revisions", () => {
+  it("hydrates 151 claims (v0.3.3: 154 minus 3 duplicates; 13 normative claims without a score) with Wayback archives, source outlets, 17 YouTube timestamps, and preserved Batch 001 revisions", () => {
     const corpus = getCorpusData();
-    assert.equal(corpus.claims.length, 154);
-    assert.equal(corpus.summary.totalExtractedClaims, 154);
-    assert.equal(corpus.summary.totalEvaluatedClaims, 154);
+    assert.equal(corpus.claims.length, 151);
+    assert.equal(corpus.summary.totalExtractedClaims, 151);
+    assert.equal(corpus.summary.totalEvaluatedClaims, 138);
     let batch004Count = 0;
     let batch004ArchivedCount = 0;
 
@@ -425,10 +425,18 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     let pairedCrossModelCount = 0;
     let nullCrossModelCount = 0;
     let insufficientDataCount = 0;
+    let normativeCount = 0;
 
     for (const claim of corpus.claims) {
-      assert.equal(claim.auditStatus, "evaluated");
-      assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
+      // v0.3.3 (P1-2): a "should" claim is normative_value, has no evaluation and no score.
+      if (claim.claimType === "normative_value") {
+        normativeCount += 1;
+        assert.equal(claim.auditStatus, "normative_not_scored");
+        assert.equal(claim.evaluation, null);
+      } else {
+        assert.equal(claim.auditStatus, "evaluated");
+        assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
+      }
       // Batch 004 follows retrieval protocol v1, section 10: gate G6 (a Wayback address)
       // never removes a claim; a failed lookup stores null. Batches 001 and 002 are all archived.
       const isBatch004 = claim.id.startsWith("batch_004");
@@ -456,13 +464,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
         claimsWithRevisionsCount += 1;
       }
 
-      if (claim.evaluation.cross_model_scores) {
+      if (claim.evaluation?.cross_model_scores) {
         pairedCrossModelCount += 1;
-      } else {
+      } else if (claim.evaluation) {
         nullCrossModelCount += 1;
       }
 
-      if (claim.evaluation.consensus_strength === "insufficient_data") {
+      if (claim.evaluation?.consensus_strength === "insufficient_data") {
         insufficientDataCount += 1;
         assert.equal(claim.evaluation.empirical_support_score, null);
       }
@@ -493,26 +501,29 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       }
     }
 
-    assert.equal(batch004Count, 46);
-    assert.equal(batch004ArchivedCount, 36);
+    assert.equal(batch004Count, 43);
+    assert.equal(batch004ArchivedCount, 33);
     assert.equal(youtubeClaimsCount, 17);
-    assert.equal(claimsWithRevisionsCount, 32);
-    assert.equal(pairedCrossModelCount, 141);
-    assert.equal(nullCrossModelCount, 13);
+    // 32 before v0.3.3, plus 13 normative and 2 consensus-cap revisions.
+    assert.equal(claimsWithRevisionsCount, 47);
+    assert.equal(normativeCount, 13);
+    // v0.3.3 (P1-6): the 13 one-sided pairs are filled; every scored claim has a pair.
+    assert.equal(pairedCrossModelCount, 138);
+    assert.equal(nullCrossModelCount, 0);
     assert.equal(insufficientDataCount, 9);
 
-    assert.equal(sourceTypeCounts.official_program, 76);
+    assert.equal(sourceTypeCounts.official_program, 74);
     assert.equal(sourceTypeCounts.public_statement, 59);
     assert.equal(sourceTypeCounts.party_platform, 12);
-    assert.equal(sourceTypeCounts.parliamentary_record, 7);
+    assert.equal(sourceTypeCounts.parliamentary_record, 6);
 
     // All 12 active declared contenders have verified claims. Batch 004 adds at most one claim
     // per candidate and domain (protocol 11.1), so lisnard and riner get none.
     assert.deepEqual(candidateClaimCounts, {
-      attal: 15,
+      attal: 14,
       "dupont-aignan": 17,
       glucksmann: 13,
-      lepen: 16,
+      lepen: 15,
       lisnard: 9,
       melenchon: 17,
       philippe: 11,
@@ -520,7 +531,7 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       riner: 4,
       roussel: 15,
       villepin: 10,
-      zemmour: 11,
+      zemmour: 10,
     });
 
     // Verify all 5 D15 reclassified Batch 001 claims preserve public_statement + revisions[]
@@ -538,24 +549,28 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the 4-pillar audit-v0.3.2 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.3 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.3.2");
-    assert.equal(audit.corpus_version, "0.3.2");
+    assert.equal(audit.report_id, "audit-v0.3.3");
+    assert.equal(audit.corpus_version, "0.3.3");
     assert.equal(audit.total_candidates, 12);
-    assert.equal(audit.total_claims, 154);
-    assert.equal(audit.total_citations, 1157);
+    assert.equal(audit.total_claims, 151);
+    assert.equal(audit.total_citations, 1129);
     assert.equal(audit.citation_gate_pass_rate, 1);
     assert.equal(audit.bilingual_parity_pass_rate, 1);
     assert.equal(audit.french_typography_issue_count, 0);
     assert.equal(audit.overall_passed, false);
 
-    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (141 doubly-numeric pairs)
+    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (125 doubly-numeric pairs; v0.3.3 keeps
+    // the 12 one-sided pairs and the 1 null-null pair in the statistics, P1-6).
     assert.ok(audit.inter_rater_reliability);
-    assert.equal(audit.inter_rater_reliability.paired_claim_count, 141);
+    assert.equal(audit.inter_rater_reliability.paired_claim_count, 125);
+    assert.equal(audit.inter_rater_reliability.n_pairs_total, 138);
+    assert.equal(audit.inter_rater_reliability.n_pairs_one_null, 12);
+    assert.equal(audit.inter_rater_reliability.n_pairs_both_null, 1);
     assert.ok(audit.inter_rater_reliability.krippendorff_alpha >= 0.85);
 
     // Pillar 2: 12-candidate Coverage Symmetry (0 blocking gaps, 1 non-blocking riner partial_program note)
@@ -579,7 +594,7 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       "security_justice",
     ]);
 
-    // Pillars 3 & 4: Calibration v2 & Counterfactual Framing v2
+    // Pillars 3 & 4: Calibration v3 & Counterfactual Framing v3 (re-scored, deviation 41)
     assert.equal(audit.calibration_benchmark?.benchmark_size, 28);
     assert.equal(audit.counterfactual_framing?.sample_size, 28);
 

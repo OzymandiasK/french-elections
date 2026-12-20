@@ -17,7 +17,9 @@ from french_elections.audits import (
     evaluate_counterfactual_framing,
     evaluate_counterfactual_framing_detailed,
     evaluate_inter_rater_reliability,
+    evaluate_inter_rater_reliability_detailed,
     krippendorff_alpha,
+    support_band,
 )
 from french_elections.compass_math import (
     bin_coordinates_to_grid,
@@ -55,6 +57,7 @@ from french_elections.schemas import (
     ConsensusStrength,
     CrossModelScores,
     EvidenceTier,
+    InterRaterReliabilityResult,
     PolicyDomain,
     QuizItem,
     QuizTier,
@@ -930,7 +933,14 @@ class TestKrippendorffAlpha:
         with pytest.raises(ValueError, match="identical length"):
             krippendorff_alpha([1.0, 2.0], [1.0])
         with pytest.raises(ValueError, match="Unsupported measurement level"):
-            krippendorff_alpha([1.0, 2.0], [1.0, 2.0], level="nominal")  # type: ignore[arg-type]
+            krippendorff_alpha([1.0, 2.0], [1.0, 2.0], level="ratio")  # type: ignore[arg-type]
+
+    def test_nominal_level(self) -> None:
+        # P1-6: categories only. Same category = 0 distance, different = 1.
+        assert krippendorff_alpha([0.0, 1.0, 2.0], [0.0, 1.0, 2.0], level="nominal") == 1.0
+        far = krippendorff_alpha([0.0, 1.0, 0.0, 1.0], [0.0, 1.0, 1.0, 0.0], level="nominal")
+        near = krippendorff_alpha([0.0, 1.0, 0.0, 1.0], [0.0, 1.0, 0.0, 0.0], level="nominal")
+        assert far < near < 1.0
         with pytest.raises(ValueError, match="At least one unit"):
             krippendorff_alpha([None, 1.0], [2.0, None])
         with pytest.raises(ValueError, match="finite"):
@@ -966,6 +976,74 @@ class TestKrippendorffAlpha:
         assert irr.escalation_rate == pytest.approx(1.0 / 3.0, abs=1e-12)
         assert -1.0 <= irr.krippendorff_alpha <= 1.0
         assert irr.krippendorff_alpha > 0.7
+
+    @staticmethod
+    def _pair(g: float | None, c: float | None) -> CrossModelScores:
+        """Make a pair. A null score has the consensus `insufficient_data`."""
+        g_cons = ConsensusStrength.INSUFFICIENT_DATA if g is None else ConsensusStrength.HIGH
+        c_cons = ConsensusStrength.INSUFFICIENT_DATA if c is None else ConsensusStrength.HIGH
+        return CrossModelScores(
+            gemini_score=g,
+            claude_score=c,
+            gemini_consensus=g_cons,
+            claude_consensus=c_cons,
+            reconciliation_triggered=(g is None) != (c is None)
+            or (g is not None and c is not None and abs(g - c) > 15.0),
+        )
+
+    def test_inter_rater_reliability_keeps_null_pairs(self) -> None:
+        """P1-6 (keep null pairs): count them, alpha stays on the numeric pairs."""
+        numeric = [self._pair(80.0, 84.0), self._pair(20.0, 24.0), self._pair(40.0, 60.0)]
+        scores = [*numeric, self._pair(None, None), self._pair(None, 30.0)]
+        details = evaluate_inter_rater_reliability_detailed(scores)
+        base = evaluate_inter_rater_reliability(numeric)
+
+        assert details.n_pairs_total == 5
+        assert details.n_pairs_numeric == 3
+        assert details.n_pairs_one_null == 1
+        assert details.n_pairs_both_null == 1
+        assert details.abstention_agreement == pytest.approx(4 / 5)
+        # Alpha and mean |delta S| use the numeric pairs, as before.
+        assert details.result.paired_claim_count == 3
+        assert details.result.krippendorff_alpha == pytest.approx(base.krippendorff_alpha)
+        assert details.result.mean_abs_delta == pytest.approx(base.mean_abs_delta)
+        # The escalation rate uses all pairs: (40 vs 60) and (null vs 30).
+        assert details.result.escalation_rate == pytest.approx(2 / 5)
+        assert details.null_pair_fields()["n_pairs_one_null"] == 1
+
+    def test_support_band_alpha_treats_null_as_a_category(self) -> None:
+        assert support_band(None) == "insufficient"
+        assert support_band(19.5) == "contradicted"
+        assert support_band(80.0) == "supported"
+        # Same bands and same abstentions: perfect agreement.
+        same = [self._pair(85.0, 90.0), self._pair(10.0, 15.0), self._pair(None, None)]
+        assert evaluate_inter_rater_reliability_detailed(same).support_band_alpha == 1.0
+        # A null against a high score lowers the band alpha.
+        mixed = [*same, self._pair(None, 95.0), self._pair(50.0, 55.0)]
+        band_alpha = evaluate_inter_rater_reliability_detailed(mixed).support_band_alpha
+        assert band_alpha is not None and band_alpha < 1.0
+
+    def test_inter_rater_reliability_with_only_null_pairs(self) -> None:
+        details = evaluate_inter_rater_reliability_detailed(
+            [self._pair(None, None), self._pair(None, 40.0)]
+        )
+        assert details.result.paired_claim_count == 0
+        assert details.result.krippendorff_alpha == 0.0
+        assert details.result.mean_abs_delta == 0.0
+        assert details.abstention_agreement == pytest.approx(0.5)
+        empty = evaluate_inter_rater_reliability_detailed([])
+        assert empty.n_pairs_total == 0 and empty.support_band_alpha is None
+        assert empty.abstention_agreement == 0.0
+
+    def test_older_irr_reports_still_load(self) -> None:
+        """A report with only the four base fields stays valid."""
+        old = {
+            "paired_claim_count": 141,
+            "krippendorff_alpha": 0.904,
+            "mean_abs_delta": 8.08,
+            "escalation_rate": 0.404,
+        }
+        assert InterRaterReliabilityResult.model_validate(old).paired_claim_count == 141
 
 
 # ---------------------------------------------------------------------------

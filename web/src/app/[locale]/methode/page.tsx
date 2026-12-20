@@ -136,6 +136,7 @@ export default async function MethodePage({
       claims={corpus.claims}
       portraitCredits={corpus.portraitCredits}
       auditReport={corpus.auditReport}
+      veracitySummary={corpus.veracitySummary}
       batchMeta={batchMeta}
     />
   );

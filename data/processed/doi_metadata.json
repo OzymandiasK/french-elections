@@ -1,0 +1,3517 @@
+{
+  "schema_version": "doi-metadata-v1",
+  "source": "https://api.crossref.org/works/{doi}",
+  "user_agent": "french-elections/0.3.3 (France 2027 - Bas les masques; anti-hallucination-citation-gate)",
+  "generated_at": "2026-12-20T16:33:21Z",
+  "claims_sha256": "b3b2ab0286c60a31355dbcb3bde6102d9c4ba354f6e355e8ab50bf6d32778a28",
+  "doi_count": 240,
+  "status_counts": {
+    "200": 238,
+    "404": 2
+  },
+  "records": {
+    "10.1002/14651858.cd001271.pub3": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Nurses as substitutes for doctors in primary care",
+      "container_title": "Cochrane Database of Systematic Reviews",
+      "publisher": "Wiley",
+      "issued": "2018-07-16",
+      "authors": [
+        "Miranda Laurant",
+        "Mieke van der Biezen",
+        "Nancy Wijers",
+        "Kanokwaroon Watananirun",
+        "Evangelos Kontopantelis",
+        "Anneke JAH van Vught"
+      ],
+      "fetched_at": "2026-12-20T16:04:13Z"
+    },
+    "10.1002/14651858.cd005314.pub3": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Interventions for increasing the proportion of health professionals practising in rural and other underserved areas",
+      "container_title": "Cochrane Database of Systematic Reviews",
+      "publisher": "Wiley",
+      "issued": "2015-06-30",
+      "authors": [
+        "Liesl Grobler",
+        "Ben J Marais",
+        "Sikhumbuzo Mabunda"
+      ],
+      "fetched_at": "2026-12-20T16:04:14Z"
+    },
+    "10.1002/14651858.cd011227.pub2": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Non-medical prescribing versus medical prescribing for acute and chronic disease management in primary and secondary care",
+      "container_title": "Cochrane Database of Systematic Reviews",
+      "publisher": "Wiley",
+      "issued": "2016-11-22",
+      "authors": [
+        "Greg Weeks",
+        "Johnson George",
+        "Katie Maclure",
+        "Derek Stewart"
+      ],
+      "fetched_at": "2026-12-20T16:04:15Z"
+    },
+    "10.1002/hec.1387": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Medical demography and intergenerational inequalities in general practitioners' earnings",
+      "container_title": "Health Economics",
+      "publisher": "Wiley",
+      "issued": "2008-08-13",
+      "authors": [
+        "B. Dormont",
+        "A.‐L. Samson"
+      ],
+      "fetched_at": "2026-12-20T16:04:16Z"
+    },
+    "10.1002/hec.879": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Access to physician services: does supplemental insurance matter? Evidence from France",
+      "container_title": "Health Economics",
+      "publisher": "Wiley",
+      "issued": "2004-02-24",
+      "authors": [
+        "Thomas C. Buchmueller",
+        "Agnès Couffinhal",
+        "Michel Grignon",
+        "Marc Perronnin"
+      ],
+      "fetched_at": "2026-12-20T16:04:17Z"
+    },
+    "10.1007/978-3-030-92377-8_3": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Migration Drivers: Why Do People Migrate?",
+      "container_title": "IMISCOE Research Series",
+      "publisher": "Springer International Publishing",
+      "issued": "2022",
+      "authors": [
+        "Mathias Czaika",
+        "Constantin Reinprecht"
+      ],
+      "fetched_at": "2026-12-20T16:04:18Z"
+    },
+    "10.1007/978-3-031-86315-8_1": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Framework of Market Coupling",
+      "container_title": "European Electricity Market Coupling",
+      "publisher": "Springer Nature Switzerland",
+      "issued": "2025",
+      "authors": [
+        "Ksenia Tolstrup"
+      ],
+      "fetched_at": "2026-12-20T16:04:19Z"
+    },
+    "10.1007/978-94-6265-419-8_2": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Understanding Deterrence",
+      "container_title": "NL ARMS",
+      "publisher": "T.M.C. Asser Press",
+      "issued": "2020-12-04",
+      "authors": [
+        "Michael J. Mazarr"
+      ],
+      "fetched_at": "2026-12-20T16:04:20Z"
+    },
+    "10.1007/s10198-022-01436-y": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Should administrative costs in health insurance be included in the risk-equalization? An analysis of five countries",
+      "container_title": "The European Journal of Health Economics",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2022-02-07",
+      "authors": [
+        "Rudy Douven",
+        "Lukas Kauer",
+        "Sylvia Demme",
+        "Francesco Paolucci",
+        "Wynand van de Ven",
+        "Jürgen Wasem",
+        "Xiaoxi Zhao"
+      ],
+      "fetched_at": "2026-12-20T16:04:21Z"
+    },
+    "10.1007/s10734-021-00794-5": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Alternative pathways and social disparities in access to elite higher education institutions",
+      "container_title": "Higher Education",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2022-01-14",
+      "authors": [
+        "Estelle Herbaut"
+      ],
+      "fetched_at": "2026-12-20T16:04:22Z"
+    },
+    "10.1007/s10964-019-00982-8": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effects of Youth Mentoring Programs: A Meta-analysis of Outcome Studies",
+      "container_title": "Journal of Youth and Adolescence",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2019-01-19",
+      "authors": [
+        "Elizabeth B. Raposa",
+        "Jean Rhodes",
+        "Geert Jan J. M. Stams",
+        "Noel Card",
+        "Samantha Burton",
+        "Sarah Schwartz",
+        "Laura A. Yoviene Sykes",
+        "Stella Kanchewa",
+        "Janis Kupersmidt",
+        "Saida Hussain"
+      ],
+      "fetched_at": "2026-12-20T16:04:23Z"
+    },
+    "10.1007/s11292-021-09472-z": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The 40-year debate: a meta-review on what works for juvenile offenders",
+      "container_title": "Journal of Experimental Criminology",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2021-06-12",
+      "authors": [
+        "Laceé N. Pappas",
+        "Amy L. Dent"
+      ],
+      "fetched_at": "2026-12-20T16:04:24Z"
+    },
+    "10.1007/s11524-024-00940-1": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Less-Lethal Weapons and Civilian Injury in Police Use of Force Encounters: A Multi-agency Analysis",
+      "container_title": "Journal of Urban Health",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2024-11-11",
+      "authors": [
+        "Kevin Petersen",
+        "Christopher S. Koper",
+        "Bruce G. Taylor",
+        "Weiwei Liu",
+        "Jackie Sheridan-Johnson"
+      ],
+      "fetched_at": "2026-12-20T16:04:25Z"
+    },
+    "10.1007/s40802-023-00231-7": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Confiscating Russia’s Frozen Central Bank Assets: A Permissible Third-Party Countermeasure?",
+      "container_title": "Netherlands International Law Review",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2023-04-18",
+      "authors": [
+        "Menno T. Kamminga"
+      ],
+      "fetched_at": "2026-12-20T16:04:26Z"
+    },
+    "10.1016/j.amepre.2006.12.003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Effects on Violence of Laws and Policies Facilitating the Transfer of Juveniles from the Juvenile Justice System to the Adult Justice System",
+      "container_title": "American Journal of Preventive Medicine",
+      "publisher": "Elsevier BV",
+      "issued": "2007-04",
+      "authors": [
+        "Angela McGowan",
+        "Robert Hahn",
+        "Akiva Liberman",
+        "Alex Crosby",
+        "Mindy Fullilove",
+        "Robert Johnson",
+        "Eve Moscicki",
+        "LeShawndra Price",
+        "Susan Snyder",
+        "Farris Tuma",
+        "Jessica Lowy",
+        "Peter Briss",
+        "Stella Cory",
+        "Glenda Stone"
+      ],
+      "fetched_at": "2026-12-20T16:04:27Z"
+    },
+    "10.1016/j.apenergy.2016.03.094": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Feasible path toward 40–100% renewable energy shares for power supply in France by 2050: A prospective analysis",
+      "container_title": "Applied Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2016-06",
+      "authors": [
+        "Vincent Krakowski",
+        "Edi Assoumou",
+        "Vincent Mazauric",
+        "Nadia Maïzi"
+      ],
+      "fetched_at": "2026-12-20T16:04:28Z"
+    },
+    "10.1016/j.apenergy.2018.08.109": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Is a 100% renewable European power system feasible by 2050?",
+      "container_title": "Applied Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2019-01",
+      "authors": [
+        "William Zappa",
+        "Martin Junginger",
+        "Machteld van den Broek"
+      ],
+      "fetched_at": "2026-12-20T16:04:29Z"
+    },
+    "10.1016/j.apenergy.2021.117748": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Wind energy is not sustainable when balanced by fossil energy",
+      "container_title": "Applied Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2022-01",
+      "authors": [
+        "Jan Emblemsvåg"
+      ],
+      "fetched_at": "2026-12-20T16:04:30Z"
+    },
+    "10.1016/j.cstp.2024.101340": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "A systematic review of the pollution and health impacts of low emission zones",
+      "container_title": "Case Studies on Transport Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2025-03",
+      "authors": [
+        "Stan Broster",
+        "Kathryn Terzano"
+      ],
+      "fetched_at": "2026-12-20T16:04:31Z"
+    },
+    "10.1016/j.ecolecon.2021.107305": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Building back better: How big are green spending multipliers?",
+      "container_title": "Ecological Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2022-03",
+      "authors": [
+        "Nicoletta Batini",
+        "Mario Di Serio",
+        "Matteo Fragetta",
+        "Giovanni Melina",
+        "Anthony Waldron"
+      ],
+      "fetched_at": "2026-12-20T16:04:32Z"
+    },
+    "10.1016/j.eneco.2010.07.011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Distributional effects of a carbon tax on car fuels in France",
+      "container_title": "Energy Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2011-01",
+      "authors": [
+        "Benjamin Bureau"
+      ],
+      "fetched_at": "2026-12-20T16:04:33Z"
+    },
+    "10.1016/j.eneco.2020.105004": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Low-carbon options for the French power sector: What role for renewables, nuclear energy and carbon capture and storage?",
+      "container_title": "Energy Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2021-03",
+      "authors": [
+        "Behrang Shirizadeh",
+        "Philippe Quirion"
+      ],
+      "fetched_at": "2026-12-20T16:04:34Z"
+    },
+    "10.1016/j.eneco.2023.106948": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Estimating pass-through rates for the 2022 tax reduction on fuel prices in Germany",
+      "container_title": "Energy Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2023-10",
+      "authors": [
+        "Jonas Dovern",
+        "Johannes Frank",
+        "Alexander Glas",
+        "Lena Sophia Müller",
+        "Daniel Perico Ortiz"
+      ],
+      "fetched_at": "2026-12-20T16:04:35Z"
+    },
+    "10.1016/j.eneco.2023.106963": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Reforming European electricity markets: Lessons from the energy crisis",
+      "container_title": "Energy Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2023-10",
+      "authors": [
+        "Natalia Fabra"
+      ],
+      "fetched_at": "2026-12-20T16:04:36Z"
+    },
+    "10.1016/j.eneco.2024.107843": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Was the German fuel discount passed on to consumers?",
+      "container_title": "Energy Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2024-10",
+      "authors": [
+        "Mats Petter Kahl"
+      ],
+      "fetched_at": "2026-12-20T16:04:37Z"
+    },
+    "10.1016/j.energy.2013.10.072": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "System LCOE: What are the costs of variable renewables?",
+      "container_title": "Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2013-12",
+      "authors": [
+        "Falko Ueckerdt",
+        "Lion Hirth",
+        "Gunnar Luderer",
+        "Ottmar Edenhofer"
+      ],
+      "fetched_at": "2026-12-20T16:04:38Z"
+    },
+    "10.1016/j.enpol.2016.01.011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Historical construction costs of global nuclear power reactors",
+      "container_title": "Energy Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2016-04",
+      "authors": [
+        "Jessica R. Lovering",
+        "Arthur Yip",
+        "Ted Nordhaus"
+      ],
+      "fetched_at": "2026-12-20T16:04:39Z"
+    },
+    "10.1016/j.enpol.2016.03.047": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The benefits of integrating European electricity markets",
+      "container_title": "Energy Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2016-07",
+      "authors": [
+        "David Newbery",
+        "Goran Strbac",
+        "Ivan Viehoff"
+      ],
+      "fetched_at": "2026-12-20T16:04:40Z"
+    },
+    "10.1016/j.enpol.2016.04.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Cost overruns and financial risk in the construction of nuclear power reactors: A critical appraisal",
+      "container_title": "Energy Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2017-03",
+      "authors": [
+        "Alexander Gilbert",
+        "Benjamin K. Sovacool",
+        "Phil Johnstone",
+        "Andy Stirling"
+      ],
+      "fetched_at": "2026-12-20T16:04:41Z"
+    },
+    "10.1016/j.enpol.2016.11.012": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Marginal greenhouse gas emissions displacement of wind power in Great Britain",
+      "container_title": "Energy Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2017-02",
+      "authors": [
+        "R. Camilla Thomson",
+        "Gareth P. Harrison",
+        "John P. Chick"
+      ],
+      "fetched_at": "2026-12-20T16:04:42Z"
+    },
+    "10.1016/j.enpol.2026.115350": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The impact of the EU-ETS2 on prices and welfare in the European Union",
+      "container_title": "Energy Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2026-08",
+      "authors": [
+        "Maria Markaki",
+        "Theocharis Marinos",
+        "Yannis Sarafidis",
+        "Elena Georgopoulou",
+        "Sevastianos Mirasgedis"
+      ],
+      "fetched_at": "2026-12-20T16:04:43Z"
+    },
+    "10.1016/j.healthpol.2008.11.013": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Association between physician density and health care consumption: A systematic review of the evidence",
+      "container_title": "Health Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2009-07",
+      "authors": [
+        "Christian Léonard",
+        "Sabine Stordeur",
+        "Dominique Roberfroid"
+      ],
+      "fetched_at": "2026-12-20T16:04:44Z"
+    },
+    "10.1016/j.healthpol.2013.01.005": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Statutory health insurance competition in Europe: A four-country comparison",
+      "container_title": "Health Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2013-03",
+      "authors": [
+        "Sarah Thomson",
+        "Reinhard Busse",
+        "Luca Crivelli",
+        "Wynand van de Ven",
+        "Carine Van de Voorde"
+      ],
+      "fetched_at": "2026-12-20T16:04:45Z"
+    },
+    "10.1016/j.healthpol.2016.12.004": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The likely effects of employer-mandated complementary health insurance on health coverage in France",
+      "container_title": "Health Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2017-03",
+      "authors": [
+        "Aurélie Pierre",
+        "Florence Jusot"
+      ],
+      "fetched_at": "2026-12-20T16:04:46Z"
+    },
+    "10.1016/j.jhe.2024.101983": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Rent control effects through the lens of empirical research: An almost complete review of the literature",
+      "container_title": "Journal of Housing Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2024-03",
+      "authors": [
+        "Konstantin A. Kholodilin"
+      ],
+      "fetched_at": "2026-12-20T16:04:47Z"
+    },
+    "10.1016/j.jinteco.2014.11.003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The output effect of fiscal consolidation plans",
+      "container_title": "Journal of International Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2015-07",
+      "authors": [
+        "Alberto Alesina",
+        "Carlo Favero",
+        "Francesco Giavazzi"
+      ],
+      "fetched_at": "2026-12-20T16:04:48Z"
+    },
+    "10.1016/j.jinteco.2017.11.007": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The permanent effects of fiscal consolidations",
+      "container_title": "Journal of International Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2018-05",
+      "authors": [
+        "Antonio Fatás",
+        "Lawrence H. Summers"
+      ],
+      "fetched_at": "2026-12-20T16:04:49Z"
+    },
+    "10.1016/j.jinteco.2023.103822": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Gold as international reserves: A barbarous relic no more?",
+      "container_title": "Journal of International Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2023-11",
+      "authors": [
+        "Serkan Arslanalp",
+        "Barry Eichengreen",
+        "Chima Simpson-Bell"
+      ],
+      "fetched_at": "2026-12-20T16:04:50Z"
+    },
+    "10.1016/j.jinteco.2025.104207": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Seizing central bank assets?",
+      "container_title": "Journal of International Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2026-10",
+      "authors": [
+        "Massimo Ferrari Minesso",
+        "Tobias Krahnke",
+        "Arnaud Mehl",
+        "Isabel Vansteenkiste"
+      ],
+      "fetched_at": "2026-12-20T16:04:51Z"
+    },
+    "10.1016/j.jjie.2019.02.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Trade Diversion and Trade Deficits: The Case of the Korea-U.S. Free Trade Agreement",
+      "container_title": "Journal of the Japanese and International Economies",
+      "publisher": "Elsevier BV",
+      "issued": "2019-06",
+      "authors": [
+        "Katheryn N. Russ",
+        "Deborah L. Swenson"
+      ],
+      "fetched_at": "2026-12-20T16:04:52Z"
+    },
+    "10.1016/j.jmacro.2016.07.005": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The macroeconomic effects of public investment: Evidence from advanced economies",
+      "container_title": "Journal of Macroeconomics",
+      "publisher": "Elsevier BV",
+      "issued": "2016-12",
+      "authors": [
+        "Abdul Abiad (ADB)",
+        "Davide Furceri (IMF and University of Palermo)",
+        "Petia Topalova (IMF)"
+      ],
+      "fetched_at": "2026-12-20T16:04:53Z"
+    },
+    "10.1016/j.jmoneco.2012.10.011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "How big (small?) are fiscal multipliers?",
+      "container_title": "Journal of Monetary Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2013-03",
+      "authors": [
+        "Ethan Ilzetzki",
+        "Enrique G. Mendoza",
+        "Carlos A. Végh"
+      ],
+      "fetched_at": "2026-12-20T16:04:54Z"
+    },
+    "10.1016/j.jmoneco.2019.08.002": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The effects of a money-financed fiscal stimulus",
+      "container_title": "Journal of Monetary Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2020-11",
+      "authors": [
+        "Jordi Galí"
+      ],
+      "fetched_at": "2026-12-20T16:04:55Z"
+    },
+    "10.1016/j.joule.2018.08.006": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Role of Firm Low-Carbon Electricity Resources in Deep Decarbonization of Power Generation",
+      "container_title": "Joule",
+      "publisher": "Elsevier BV",
+      "issued": "2018-11",
+      "authors": [
+        "Nestor A. Sepulveda",
+        "Jesse D. Jenkins",
+        "Fernando J. de Sisternes",
+        "Richard K. Lester"
+      ],
+      "fetched_at": "2026-12-20T16:04:56Z"
+    },
+    "10.1016/j.jpubeco.2005.11.002": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The effects of generalized school choice on achievement and stratification: Evidence from Chile's voucher program",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2006-09",
+      "authors": [
+        "Chang-Tai Hsieh",
+        "Miguel Urquiola"
+      ],
+      "fetched_at": "2026-12-20T16:04:57Z"
+    },
+    "10.1016/j.jpubeco.2009.10.009": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "When do better schools raise housing prices? Evidence from Paris public and private schools",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2010-02",
+      "authors": [
+        "Gabrielle Fack",
+        "Julien Grenet"
+      ],
+      "fetched_at": "2026-12-20T16:04:58Z"
+    },
+    "10.1016/j.jpubeco.2010.10.006": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The effect of capital gains taxation on home sales: Evidence from the Taxpayer Relief Act of 1997",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2011-02",
+      "authors": [
+        "Hui Shan"
+      ],
+      "fetched_at": "2026-12-20T16:33:19Z"
+    },
+    "10.1016/j.jpubeco.2011.04.003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Fuel tax incidence and supply conditions",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2011-10",
+      "authors": [
+        "Justin Marion",
+        "Erich Muehlegger"
+      ],
+      "fetched_at": "2026-12-20T16:04:59Z"
+    },
+    "10.1016/j.jpubeco.2013.09.003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Does raising the early retirement age increase employment of older workers?",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2013-12",
+      "authors": [
+        "Stefan Staubli",
+        "Josef Zweimüller"
+      ],
+      "fetched_at": "2026-12-20T16:05:00Z"
+    },
+    "10.1016/j.jpubeco.2015.12.004": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Teacher pay and school productivity: Exploiting wage regulation",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2016-01",
+      "authors": [
+        "Jack Britton",
+        "Carol Propper"
+      ],
+      "fetched_at": "2026-12-20T16:05:01Z"
+    },
+    "10.1016/j.jpubeco.2020.104206": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The long-run effects of reducing early school tracking",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2020-07",
+      "authors": [
+        "Serena Canaan"
+      ],
+      "fetched_at": "2026-12-20T16:33:20Z"
+    },
+    "10.1016/j.jpubeco.2023.104986": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Using payroll taxes as a redistribution tool",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2023-10",
+      "authors": [
+        "Antoine Bozio",
+        "Thomas Breda",
+        "Malka Guillot"
+      ],
+      "fetched_at": "2026-12-20T16:05:02Z"
+    },
+    "10.1016/j.jpubeco.2023.105051": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The effects of electronic monitoring on offenders and their families",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2024-02",
+      "authors": [
+        "Julien Grenet",
+        "Hans Grönqvist",
+        "Susan Niknami"
+      ],
+      "fetched_at": "2026-12-20T16:05:03Z"
+    },
+    "10.1016/j.labeco.2016.04.004": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Ill Communication: Technology, distraction &amp; student performance",
+      "container_title": "Labour Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2016-08",
+      "authors": [
+        "Louis-Philippe Beland",
+        "Richard Murphy"
+      ],
+      "fetched_at": "2026-12-20T16:05:04Z"
+    },
+    "10.1016/j.lanepe.2025.101211": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "School phone policies and their association with mental wellbeing, phone use, and social media use (SMART Schools): a cross-sectional observational study",
+      "container_title": "The Lancet Regional Health - Europe",
+      "publisher": "Elsevier BV",
+      "issued": "2025-04",
+      "authors": [
+        "Victoria A. Goodyear",
+        "Amie Randhawa",
+        "Péymane Adab",
+        "Hareth Al-Janabi",
+        "Sally Fenton",
+        "Kirsty Jones",
+        "Maria Michail",
+        "Breanna Morrison",
+        "Paul Patterson",
+        "Jonathan Quinlan",
+        "Alice Sitch",
+        "Rebecca Twardochleb",
+        "Matthew Wade",
+        "Miranda Pallan"
+      ],
+      "fetched_at": "2026-12-20T16:05:05Z"
+    },
+    "10.1016/j.pnucene.2018.08.011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Load-following with nuclear power: Market effects and welfare implications",
+      "container_title": "Progress in Nuclear Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2018-11",
+      "authors": [
+        "Rodica Loisel",
+        "Victoria Alexeeva",
+        "Andreas Zucker",
+        "David Shropshire"
+      ],
+      "fetched_at": "2026-12-20T16:05:06Z"
+    },
+    "10.1016/j.red.2015.07.005": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The labor market effects of reducing the number of illegal immigrants",
+      "container_title": "Review of Economic Dynamics",
+      "publisher": "Elsevier BV",
+      "issued": "2015-10",
+      "authors": [
+        "Andri Chassamboulli",
+        "Giovanni Peri"
+      ],
+      "fetched_at": "2026-12-20T16:05:07Z"
+    },
+    "10.1016/j.renene.2014.08.065": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Integration costs revisited – An economic framework for wind and solar variability",
+      "container_title": "Renewable Energy",
+      "publisher": "Elsevier BV",
+      "issued": "2015-02",
+      "authors": [
+        "Lion Hirth",
+        "Falko Ueckerdt",
+        "Ottmar Edenhofer"
+      ],
+      "fetched_at": "2026-12-20T16:05:08Z"
+    },
+    "10.1016/j.respol.2024.105009": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Does “Made in China 2025” work for China? Evidence from Chinese listed firms",
+      "container_title": "Research Policy",
+      "publisher": "Elsevier BV",
+      "issued": "2024-07",
+      "authors": [
+        "Guangwei Li",
+        "Lee G. Branstetter"
+      ],
+      "fetched_at": "2026-12-20T16:05:09Z"
+    },
+    "10.1016/s0047-2727(00)00137-7": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The impact of differential payroll tax subsidies on minimum wage employment",
+      "container_title": "Journal of Public Economics",
+      "publisher": "Elsevier BV",
+      "issued": "2001-10",
+      "authors": [
+        "Francis Kramarz",
+        "Thomas Philippon"
+      ],
+      "fetched_at": "2026-12-20T16:05:10Z"
+    },
+    "10.1016/s2468-2667(23)00120-2": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Health effects of low emission and congestion charging zones: a systematic review",
+      "container_title": "The Lancet Public Health",
+      "publisher": "Elsevier BV",
+      "issued": "2023-07",
+      "authors": [
+        "Rosemary C Chamberlain",
+        "Daniela Fecht",
+        "Bethan Davies",
+        "Anthony A Laverty"
+      ],
+      "fetched_at": "2026-12-20T16:05:11Z"
+    },
+    "10.1017/9781009157926": {
+      "status": 200,
+      "error": null,
+      "type": "edited-book",
+      "title": "Climate Change 2022 - Mitigation of Climate Change",
+      "container_title": null,
+      "publisher": "Cambridge University Press",
+      "issued": "2023-07-21",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:05:12Z"
+    },
+    "10.1017/glj.2024.67": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Pre-Removal Detention of Immigrants: A Return to Ordinary Meaning",
+      "container_title": "German Law Journal",
+      "publisher": "Cambridge University Press (CUP)",
+      "issued": "2025-01-02",
+      "authors": [
+        "Bas Schotel",
+        "Ingo Venzke"
+      ],
+      "fetched_at": "2026-12-20T16:05:13Z"
+    },
+    "10.1017/s0043887114000112": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Defying the Law of Gravity: The Political Economy of International Migration",
+      "container_title": "World Politics",
+      "publisher": "Project MUSE",
+      "issued": "2014-07",
+      "authors": [
+        "Jennifer Fitzgerald",
+        "David Leblang",
+        "Jessica C. Teets"
+      ],
+      "fetched_at": "2026-12-20T16:05:14Z"
+    },
+    "10.1017/s1474747218000392": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Employment and substitution effects of raising the statutory retirement age in France",
+      "container_title": "Journal of Pension Economics and Finance",
+      "publisher": "Cambridge University Press (CUP)",
+      "issued": "2019-01-31",
+      "authors": [
+        "Simon Rabaté",
+        "Julie Rochut"
+      ],
+      "fetched_at": "2026-12-20T16:05:15Z"
+    },
+    "10.1017/s1744133110000381": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Effects of purchaser competition in the Dutch health system: is the glass half full or half empty?",
+      "container_title": "Health Economics, Policy and Law",
+      "publisher": "Cambridge University Press (CUP)",
+      "issued": "2011-01-26",
+      "authors": [
+        "Frederik T. Schut",
+        "Wynand P. M. M. van de Ven"
+      ],
+      "fetched_at": "2026-12-20T16:05:16Z"
+    },
+    "10.1038/s41746-022-00667-w": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The diagnostic and triage accuracy of digital and online symptom checker tools: a systematic review",
+      "container_title": "npj Digital Medicine",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2022-08-17",
+      "authors": [
+        "William Wallace",
+        "Calvin Chan",
+        "Swathikan Chidambaram",
+        "Lydia Hanna",
+        "Fahad Mujtaba Iqbal",
+        "Amish Acharya",
+        "Pasha Normahani",
+        "Hutan Ashrafian",
+        "Sheraz R. Markar",
+        "Viknesh Sounderajah",
+        "Ara Darzi"
+      ],
+      "fetched_at": "2026-12-20T16:05:17Z"
+    },
+    "10.1080/01495933.2026.2775525": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Shell hunger: Reading artillery ammunition production figures after Ukraine",
+      "container_title": "Comparative Strategy",
+      "publisher": "Informa UK Limited",
+      "issued": "2026-12-14",
+      "authors": [
+        "Slaven Knežević"
+      ],
+      "fetched_at": "2026-12-20T16:05:18Z"
+    },
+    "10.1080/03050620903554069": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "General Deterrence and International Conflict: Testing Perfect Deterrence Theory",
+      "container_title": "International Interactions",
+      "publisher": "Informa UK Limited",
+      "issued": "2010-02-26",
+      "authors": [
+        "Stephen L. Quackenbush"
+      ],
+      "fetched_at": "2026-12-20T16:05:19Z"
+    },
+    "10.1080/09243453.2021.1906283": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The participant effects of private school vouchers around the globe: a meta-analytic and systematic review",
+      "container_title": "School Effectiveness and School Improvement",
+      "publisher": "Informa UK Limited",
+      "issued": "2021-04-05",
+      "authors": [
+        "M. Danish Shakeel",
+        "Kaitlin P. Anderson",
+        "Patrick J. Wolf"
+      ],
+      "fetched_at": "2026-12-20T16:05:20Z"
+    },
+    "10.1080/09662839.2026.2774116": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Moving the goalposts: NATO burden-sharing and the politics of the GDP-based spending target",
+      "container_title": "European Security",
+      "publisher": "Informa UK Limited",
+      "issued": "2026-12-13",
+      "authors": [
+        "Szabolcs Lóránt"
+      ],
+      "fetched_at": "2026-12-20T16:05:21Z"
+    },
+    "10.1080/13501763.2021.1921831": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Postfunctional differentiation, functional reintegration: the Danish case in Justice and Home Affairs",
+      "container_title": "Journal of European Public Policy",
+      "publisher": "Informa UK Limited",
+      "issued": "2021-05-17",
+      "authors": [
+        "Marta Migliorati"
+      ],
+      "fetched_at": "2026-12-20T16:05:22Z"
+    },
+    "10.1080/1369183x.2025.2534416": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Unpacking ‘birth tourism’: incidental citizenship and the diverse migration and reproduction trajectories of nonresident mothers in Canada",
+      "container_title": "Journal of Ethnic and Migration Studies",
+      "publisher": "Informa UK Limited",
+      "issued": "2025-07-24",
+      "authors": [
+        "Amanda R. Cheong",
+        "Megan Gaucher",
+        "Jing Li",
+        "Stephanie Nedoshytko",
+        "Jamie Chai Yun Liew",
+        "Angela M. Contreras-Chavez",
+        "Hilal Kina",
+        "Nikita McDavid",
+        "David Brush"
+      ],
+      "fetched_at": "2026-12-20T16:05:23Z"
+    },
+    "10.1080/14693062.2025.2485196": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Carbon prices on the rise? Shedding light on the emerging second EU Emissions Trading System (EU ETS 2)",
+      "container_title": "Climate Policy",
+      "publisher": "Informa UK Limited",
+      "issued": "2025-04-16",
+      "authors": [
+        "Claudia Günther",
+        "Michael Pahle",
+        "Kristina Govorukha",
+        "Sebastian Osorio",
+        "Theofano Fotiou"
+      ],
+      "fetched_at": "2026-12-20T16:05:24Z"
+    },
+    "10.1086/250043": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Juvenile Crime and Punishment",
+      "container_title": "Journal of Political Economy",
+      "publisher": "University of Chicago Press",
+      "issued": "1998-12",
+      "authors": [
+        "Steven D. Levitt"
+      ],
+      "fetched_at": "2026-12-20T16:05:25Z"
+    },
+    "10.1086/675536": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Housing Market Spillovers: Evidence from the End of Rent Control in Cambridge, Massachusetts",
+      "container_title": "Journal of Political Economy",
+      "publisher": "University of Chicago Press",
+      "issued": "2014-06",
+      "authors": [
+        "David H. Autor",
+        "Christopher J. Palmer",
+        "Parag A. Pathak"
+      ],
+      "fetched_at": "2026-12-20T16:05:26Z"
+    },
+    "10.1086/690005": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Better at Home than in Prison? The Effects of Electronic Monitoring on Recidivism in France",
+      "container_title": "The Journal of Law and Economics",
+      "publisher": "University of Chicago Press",
+      "issued": "2016-08",
+      "authors": [
+        "Anaïs Henneguelle",
+        "Benjamin Monnery",
+        "Annie Kensey"
+      ],
+      "fetched_at": "2026-12-20T16:05:27Z"
+    },
+    "10.1086/705330": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Incarceration, Recidivism, and Employment",
+      "container_title": "Journal of Political Economy",
+      "publisher": "University of Chicago Press",
+      "issued": "2020-04",
+      "authors": [
+        "Manudeep Bhuller",
+        "Gordon B. Dahl",
+        "Katrine V. Løken",
+        "Magne Mogstad"
+      ],
+      "fetched_at": "2026-12-20T16:05:28Z"
+    },
+    "10.1086/710558": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "What Goes Up May Not Come Down: Asymmetric Incidence of Value-Added Taxes",
+      "container_title": "Journal of Political Economy",
+      "publisher": "University of Chicago Press",
+      "issued": "2020-12-01",
+      "authors": [
+        "Youssef Benzarti",
+        "Dorian Carloni",
+        "Jarkko Harju",
+        "Tuomas Kosonen"
+      ],
+      "fetched_at": "2026-12-20T16:05:29Z"
+    },
+    "10.1086/715100": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Custodial Sanctions and Reoffending: A Meta-Analytic Review",
+      "container_title": "Crime and Justice",
+      "publisher": "University of Chicago Press",
+      "issued": "2021-12-01",
+      "authors": [
+        "Damon M. Petrich",
+        "Travis C. Pratt",
+        "Cheryl Lero Jonson",
+        "Francis T. Cullen"
+      ],
+      "fetched_at": "2026-12-20T16:05:30Z"
+    },
+    "10.1086/718983": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Preference Discovery in University Admissions: The Case for Dynamic Multioffer Mechanisms",
+      "container_title": "Journal of Political Economy",
+      "publisher": "University of Chicago Press",
+      "issued": "2022-06-01",
+      "authors": [
+        "Julien Grenet",
+        "YingHua He",
+        "Dorothea Kübler"
+      ],
+      "fetched_at": "2026-12-20T16:05:32Z"
+    },
+    "10.1086/721152": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Labor Market Effects of Immigration Enforcement",
+      "container_title": "Journal of Labor Economics",
+      "publisher": "University of Chicago Press",
+      "issued": "2023-10-02",
+      "authors": [
+        "Chloe N. East",
+        "Annie L. Hines",
+        "Philip Luck",
+        "Hani Mansour",
+        "Andrea Velásquez"
+      ],
+      "fetched_at": "2026-12-20T16:05:32Z"
+    },
+    "10.1086/730122": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Understanding the Effects of Granting Work Permits to Undocumented Immigrants",
+      "container_title": "Journal of Labor Economics",
+      "publisher": "University of Chicago Press",
+      "issued": "2025-07-01",
+      "authors": [
+        "Ferran Elias",
+        "Joan Monras",
+        "Javier Vázquez-Grenno"
+      ],
+      "fetched_at": "2026-12-20T16:05:33Z"
+    },
+    "10.1093/aler/ahn016": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Crime and Expected Punishment: Changes in Perceptions at the Age of Criminal Majority",
+      "container_title": "American Law and Economics Review",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2008-12-26",
+      "authors": [
+        "R. Hjalmarsson"
+      ],
+      "fetched_at": "2026-12-20T16:05:34Z"
+    },
+    "10.1093/aler/ahq024": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Prison Conditions and Recidivism",
+      "container_title": "American Law and Economics Review",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2011-02-01",
+      "authors": [
+        "F. Drago",
+        "R. Galbiati",
+        "P. Vertova"
+      ],
+      "fetched_at": "2026-12-20T16:05:35Z"
+    },
+    "10.1093/bjc/azr076": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "'Keeping the Peace': Social Identity, Procedural Justice and the Policing of Football Crowds",
+      "container_title": "British Journal of Criminology",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2011-09-20",
+      "authors": [
+        "C. Stott",
+        "J. Hoggett",
+        "G. Pearson"
+      ],
+      "fetched_at": "2026-12-20T16:05:36Z"
+    },
+    "10.1093/ejil/chad050": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Legal: The Freezing of the Russian Central Bank’s Assets",
+      "container_title": "European Journal of International Law",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2023-10-31",
+      "authors": [
+        "Anton Moiseienko"
+      ],
+      "fetched_at": "2026-12-20T16:05:38Z"
+    },
+    "10.1093/eurpub/ckag093": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Variation in presenteeism by generosity of statutory sick pay: a multilevel analysis in 35 European countries",
+      "container_title": "European Journal of Public Health",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2026-06-10",
+      "authors": [
+        "Marvin Reuter",
+        "Tabea Gau",
+        "Sophie-Charlotte Meyer",
+        "Sascha A Ruhle"
+      ],
+      "fetched_at": "2026-12-20T16:10:38Z"
+    },
+    "10.1093/oep/gpaa037": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Does employment protection affect unemployment? A meta-analysis",
+      "container_title": "Oxford Economic Papers",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2020-01-27",
+      "authors": [
+        "Philipp Heimberger"
+      ],
+      "fetched_at": "2026-12-20T16:06:57Z"
+    },
+    "10.1093/oep/gpv027": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "What fiscal policy is most effective? A meta-regression analysis",
+      "container_title": "Oxford Economic Papers",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2015-03-31",
+      "authors": [
+        "Sebastian Gechert"
+      ],
+      "fetched_at": "2026-12-20T16:06:57Z"
+    },
+    "10.1093/oso/9780198787433.003.0022": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "The Union Budget",
+      "container_title": "Specialized Administrative Law of the European Union",
+      "publisher": "Oxford University Press",
+      "issued": "2018-12-06",
+      "authors": [
+        "Richard Crowe"
+      ],
+      "fetched_at": "2026-12-20T16:06:58Z"
+    },
+    "10.1093/qje/qjr041": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "How Does Your Kindergarten Classroom Affect Your Earnings? Evidence from Project Star",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2011-11-01",
+      "authors": [
+        "R. Chetty",
+        "J. N. Friedman",
+        "N. Hilger",
+        "E. Saez",
+        "D. W. Schanzenbach",
+        "D. Yagan"
+      ],
+      "fetched_at": "2026-12-20T16:06:59Z"
+    },
+    "10.1093/qje/qjs048": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Long-Term Effects of Class Size *",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2012-11-18",
+      "authors": [
+        "Peter Fredriksson",
+        "Björn Öckert",
+        "Hessel Oosterbeek"
+      ],
+      "fetched_at": "2026-12-20T16:07:00Z"
+    },
+    "10.1093/qje/qjv003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Juvenile Incarceration, Human Capital, and Future Crime: Evidence from Randomly Assigned Judges *",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2015-02-02",
+      "authors": [
+        "Anna Aizer",
+        "Joseph J. Doyle"
+      ],
+      "fetched_at": "2026-12-20T16:07:01Z"
+    },
+    "10.1093/qje/qjx013": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "What does a Deductible Do? The Impact of Cost-Sharing on Health Care Prices, Quantities, and Spending Dynamics*",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2017-04-27",
+      "authors": [
+        "Zarek C. Brot-Goldberg",
+        "Amitabh Chandra",
+        "Benjamin R. Handel",
+        "Jonathan T. Kolstad"
+      ],
+      "fetched_at": "2026-12-20T16:07:02Z"
+    },
+    "10.1093/qje/qjz014": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effect of Minimum Wages on Low-Wage Jobs*",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2019-05-02",
+      "authors": [
+        "Doruk Cengiz",
+        "Arindrajit Dube",
+        "Attila Lindner",
+        "Ben Zipperer"
+      ],
+      "fetched_at": "2026-12-20T16:07:03Z"
+    },
+    "10.1093/qje/qjz036": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Return to Protectionism*",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2019-11-28",
+      "authors": [
+        "Pablo D Fajgelbaum",
+        "Pinelopi K Goldberg",
+        "Patrick J Kennedy",
+        "Amit K Khandelwal"
+      ],
+      "fetched_at": "2026-12-20T16:07:05Z"
+    },
+    "10.1093/restud/rdaf011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Industrial Policy Implementation: Empirical Evidence from China’s Shipbuilding Industry",
+      "container_title": "Review of Economic Studies",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2025-03-28",
+      "authors": [
+        "Panle Jia Barwick",
+        "Myrto Kalouptsidi",
+        "Nahim Bin Zahur"
+      ],
+      "fetched_at": "2026-12-20T16:07:13Z"
+    },
+    "10.1093/restud/rdaf059": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Does Tax-Benefit Linkage Matter for the Incidence of Payroll Taxes?",
+      "container_title": "Review of Economic Studies",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2025-07-23",
+      "authors": [
+        "Antoine Bozio",
+        "Thomas Breda",
+        "Julien Grenet",
+        "Arthur Guillouzouic"
+      ],
+      "fetched_at": "2026-12-20T16:07:17Z"
+    },
+    "10.1093/restud/rdy011": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effectiveness of Hiring Credits",
+      "container_title": "The Review of Economic Studies",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2018-01-30",
+      "authors": [
+        "Pierre Cahuc",
+        "Stéphane Carcillo",
+        "Thomas Le Barbanchon"
+      ],
+      "fetched_at": "2026-12-20T16:07:30Z"
+    },
+    "10.1093/rfs/hhz015": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Sex, Drugs, and Bitcoin: How Much Illegal Activity Is Financed through Cryptocurrencies?",
+      "container_title": "The Review of Financial Studies",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2019-04-04",
+      "authors": [
+        "Sean Foley",
+        "Jonathan R Karlsen",
+        "Tālis J Putniņš"
+      ],
+      "fetched_at": "2026-12-20T16:07:52Z"
+    },
+    "10.1108/aea-05-2021-0112": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Banning mobile phones in schools: evidence from regional-level policies in Spain",
+      "container_title": "Applied Economic Analysis",
+      "publisher": "Emerald",
+      "issued": "2022-01-25",
+      "authors": [
+        "Pilar Beneito",
+        "Óscar Vicente-Chirivella"
+      ],
+      "fetched_at": "2026-12-20T16:07:53Z"
+    },
+    "10.1108/jitlp-07-2024-0041": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "When finance becomes a weapon: the challenge of central bank sanctions under international law",
+      "container_title": "Journal of International Trade Law and Policy",
+      "publisher": "Emerald",
+      "issued": "2025-01-10",
+      "authors": [
+        "Daniel Franchini"
+      ],
+      "fetched_at": "2026-12-20T16:07:54Z"
+    },
+    "10.1108/s0731-905320170000038005": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "The Deterrence Effect of Prison: Dynamic Theory and Evidence",
+      "container_title": "Regression Discontinuity Designs",
+      "publisher": "Emerald Publishing Limited",
+      "issued": "2017-05-11",
+      "authors": [
+        "David S. Lee",
+        "Justin McCrary"
+      ],
+      "fetched_at": "2026-12-20T16:07:55Z"
+    },
+    "10.1111/1468-0297.00099": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Failure of Input‐based Schooling Policies",
+      "container_title": "The Economic Journal",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2003-02-01",
+      "authors": [
+        "Eric A. Hanushek"
+      ],
+      "fetched_at": "2026-12-20T16:07:56Z"
+    },
+    "10.1111/1468-246x.00122": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Reforming pensions: Myths, truths, and policy choices",
+      "container_title": "International Social Security Review",
+      "publisher": "Wiley",
+      "issued": "2002-01",
+      "authors": [
+        "Nicholas Barr"
+      ],
+      "fetched_at": "2026-12-20T16:07:57Z"
+    },
+    "10.1111/1475-5890.12314": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Projecting the fiscal impact of immigration in the European Union",
+      "container_title": "Fiscal Studies",
+      "publisher": "Wiley",
+      "issued": "2022-12",
+      "authors": [
+        "Michael Christl",
+        "Alain Bélanger",
+        "Alessandra Conte",
+        "Jacopo Mazza",
+        "Edlira Narazani"
+      ],
+      "fetched_at": "2026-12-20T16:07:58Z"
+    },
+    "10.1111/coep.12043": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "EMPLOYMENT VERIFICATION MANDATES AND THE LABOR MARKET OUTCOMES OF LIKELY UNAUTHORIZED AND NATIVE WORKERS",
+      "container_title": "Contemporary Economic Policy",
+      "publisher": "Wiley",
+      "issued": "2014-03-13",
+      "authors": [
+        "CATALINA AMUEDO‐DORANTES",
+        "CYNTHIA BANSAK"
+      ],
+      "fetched_at": "2026-12-20T16:07:59Z"
+    },
+    "10.1111/irel.12306": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Myth or measurement: What does the new minimum wage research say about minimum wages and job loss in the United States?",
+      "container_title": "Industrial Relations: A Journal of Economy and Society",
+      "publisher": "Wiley",
+      "issued": "2022-04-25",
+      "authors": [
+        "David Neumark",
+        "Peter Shirley"
+      ],
+      "fetched_at": "2026-12-20T16:08:00Z"
+    },
+    "10.1111/j.1365-2524.2011.01021.x": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The contributions of physician assistants in primary care systems",
+      "container_title": "Health &amp; Social Care in the Community",
+      "publisher": "Hindawi Limited",
+      "issued": "2011-08-18",
+      "authors": [
+        "Roderick S. Hooker",
+        "Christine M. Everett"
+      ],
+      "fetched_at": "2026-12-20T16:08:01Z"
+    },
+    "10.1111/j.1468-0297.2006.01076.x": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Does Educational Tracking Affect Performance and Inequality? Differences‐ in‐Differences Evidence Across Countries",
+      "container_title": "The Economic Journal",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2006-02-28",
+      "authors": [
+        "Eric A. Hanushek",
+        "Ludger W ößmann"
+      ],
+      "fetched_at": "2026-12-20T16:08:02Z"
+    },
+    "10.1111/j.1468-0297.2008.02247.x": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Teachers’ Training, Class Size and Students’ Outcomes: Learning from Administrative Forecasting Mistakes",
+      "container_title": "The Economic Journal",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2009-02-18",
+      "authors": [
+        "Pascal Bressoux",
+        "Francis Kramarz",
+        "Corinne Prost"
+      ],
+      "fetched_at": "2026-12-20T16:08:03Z"
+    },
+    "10.1111/j.1468-0327.2010.00257.x": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "If you pay peanuts do you get monkeys? A cross-country analysis of teacher pay and pupil performance",
+      "container_title": "Economic Policy",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "2011-01",
+      "authors": [
+        "Peter Dolton",
+        "Oscar D. Marcenaro-Gutierrez"
+      ],
+      "fetched_at": "2026-12-20T16:08:04Z"
+    },
+    "10.1111/joes.12241": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "WHICH FISCAL MULTIPLIERS ARE REGIME‐DEPENDENT? A META‐REGRESSION ANALYSIS",
+      "container_title": "Journal of Economic Surveys",
+      "publisher": "Wiley",
+      "issued": "2018-03-12",
+      "authors": [
+        "Sebastian Gechert",
+        "Ansgar Rannenberg"
+      ],
+      "fetched_at": "2026-12-20T16:08:05Z"
+    },
+    "10.1111/labr.12219": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Mentoring as a dose treatment: Frequency matters—Evidence from a French mentoring programme",
+      "container_title": "LABOUR",
+      "publisher": "Wiley",
+      "issued": "2022-03-09",
+      "authors": [
+        "Vera Chiodi",
+        "Gabriel Montes‐Rojas"
+      ],
+      "fetched_at": "2026-12-20T16:08:06Z"
+    },
+    "10.1111/spol.12941": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Whatever happened to the <scp>Child Trust Fund</scp> ? The abandonment of universal savings for <scp>UK</scp> children",
+      "container_title": "Social Policy &amp; Administration",
+      "publisher": "Wiley",
+      "issued": "2023-06-21",
+      "authors": [
+        "S. McKay",
+        "L. Tian",
+        "A. Lymer"
+      ],
+      "fetched_at": "2026-12-20T16:08:07Z"
+    },
+    "10.1111/spsr.12471": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Wilful Non‐Compliance and the Threat of Disintegration in the EU’s Legal Order",
+      "container_title": "Swiss Political Science Review",
+      "publisher": "Wiley",
+      "issued": "2021-09",
+      "authors": [
+        "Nicole Scicluna"
+      ],
+      "fetched_at": "2026-12-20T16:08:08Z"
+    },
+    "10.1111/twec.12057": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Fiscal Impact of Immigration in <scp>F</scp>rance: A Generational Accounting Approach",
+      "container_title": "The World Economy",
+      "publisher": "Wiley",
+      "issued": "2013-02-20",
+      "authors": [
+        "Xavier Chojnicki"
+      ],
+      "fetched_at": "2026-12-20T16:08:09Z"
+    },
+    "10.1126/sciadv.aaq0883": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Macroeconomic evidence suggests that asylum seekers are not a “burden” for Western European countries",
+      "container_title": "Science Advances",
+      "publisher": "American Association for the Advancement of Science (AAAS)",
+      "issued": "2018-06",
+      "authors": [
+        "Hippolyte d’Albis",
+        "Ekrame Boubtane",
+        "Dramane Coulibaly"
+      ],
+      "fetched_at": "2026-12-20T16:08:10Z"
+    },
+    "10.1136/bmjopen-2017-018154": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Death, injury and disability from kinetic impact projectiles in crowd-control settings: a systematic review",
+      "container_title": "BMJ Open",
+      "publisher": "BMJ",
+      "issued": "2017-12",
+      "authors": [
+        "Rohini J Haar",
+        "Vincent Iacopino",
+        "Nikhil Ranadive",
+        "Madhavi Dandu",
+        "Sheri D Weiser"
+      ],
+      "fetched_at": "2026-12-20T16:08:11Z"
+    },
+    "10.1136/oemed-2019-105849": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Prevalence of workplace violence against healthcare workers: a systematic review and meta-analysis",
+      "container_title": "Occupational and Environmental Medicine",
+      "publisher": "BMJ",
+      "issued": "2019-10-13",
+      "authors": [
+        "Jianxin Liu",
+        "Yong Gan",
+        "Heng Jiang",
+        "Liqing Li",
+        "Robyn Dwyer",
+        "Kai Lu",
+        "Shijiao Yan",
+        "Opoku Sampson",
+        "Hongbin Xu",
+        "Chao Wang",
+        "Yi Zhu",
+        "Yuanyuan Chang",
+        "Yudi Yang",
+        "Tingting Yang",
+        "Yawen Chen",
+        "Fujian Song",
+        "Zuxun Lu"
+      ],
+      "fetched_at": "2026-12-20T16:08:12Z"
+    },
+    "10.1146/annurev-criminol-030920-112506": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Impact of Incarceration on Recidivism",
+      "container_title": "Annual Review of Criminology",
+      "publisher": "Annual Reviews",
+      "issued": "2022-01-13",
+      "authors": [
+        "Charles E. Loeffler",
+        "Daniel S. Nagin"
+      ],
+      "fetched_at": "2026-12-20T16:08:13Z"
+    },
+    "10.1146/annurev-economics-072412-131310": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Deterrence: A Review of the Evidence by a Criminologist for Economists",
+      "container_title": "Annual Review of Economics",
+      "publisher": "Annual Reviews",
+      "issued": "2013-08-02",
+      "authors": [
+        "Daniel S. Nagin"
+      ],
+      "fetched_at": "2026-12-20T16:08:14Z"
+    },
+    "10.1146/annurev-economics-081023-024638": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The New Economics of Industrial Policy",
+      "container_title": "Annual Review of Economics",
+      "publisher": "Annual Reviews",
+      "issued": "2024-08-22",
+      "authors": [
+        "Réka Juhász",
+        "Nathan Lane",
+        "Dani Rodrik"
+      ],
+      "fetched_at": "2026-12-20T16:08:15Z"
+    },
+    "10.1162/003355399556052": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Experimental Estimates of Education Production Functions",
+      "container_title": "The Quarterly Journal of Economics",
+      "publisher": "Oxford University Press (OUP)",
+      "issued": "1999-05-01",
+      "authors": [
+        "A. B. Krueger"
+      ],
+      "fetched_at": "2026-12-20T16:08:16Z"
+    },
+    "10.1162/rest_a_00694": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Are U.S. Cities Underpoliced? Theory and Evidence",
+      "container_title": "Review of Economics and Statistics",
+      "publisher": "MIT Press",
+      "issued": "2018-03-01",
+      "authors": [
+        "Aaron Chalfin",
+        "Justin McCrary"
+      ],
+      "fetched_at": "2026-12-20T16:08:17Z"
+    },
+    "10.1162/rest_a_00954": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Can Electronic Monitoring Reduce Reoffending?",
+      "container_title": "Review of Economics and Statistics",
+      "publisher": "MIT Press",
+      "issued": "2022-03-01",
+      "authors": [
+        "Jenny Williams",
+        "Don Weatherburn"
+      ],
+      "fetched_at": "2026-12-20T16:08:18Z"
+    },
+    "10.1162/rest_a_01498": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Disentangling the Effects of the 2018–2019 Tariffs on a Globally Connected U.S. Manufacturing Sector",
+      "container_title": "Review of Economics and Statistics",
+      "publisher": "MIT Press",
+      "issued": "2026-09",
+      "authors": [
+        "Aaron Flaaen",
+        "Justin Pierce"
+      ],
+      "fetched_at": "2026-12-20T16:08:19Z"
+    },
+    "10.1163/15718166-12340096": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Legislating without Evidence: The Recast of the EU Return Directive",
+      "container_title": "European Journal of Migration and Law",
+      "publisher": "Walter de Gruyter GmbH",
+      "issued": "2021-05-31",
+      "authors": [
+        "Izabella Majcher",
+        "Tineke Strik"
+      ],
+      "fetched_at": "2026-12-20T16:08:20Z"
+    },
+    "10.1163/18719732-12341496": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Freezing, Confiscation and Management of the Assets of the Russian Central Bank and the Oligarchs",
+      "container_title": "International Community Law Review",
+      "publisher": "Walter de Gruyter GmbH",
+      "issued": "2024-04-01",
+      "authors": [
+        "Kazuhiro Nakatani"
+      ],
+      "fetched_at": "2026-12-20T16:08:21Z"
+    },
+    "10.1163/9789004705708_009": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Economic Sanctions and Central Bank Immunity",
+      "container_title": "International Sanctions: Monetary and Financial Law Perspectives",
+      "publisher": "Brill | Nijhoff",
+      "issued": "2024-07-19",
+      "authors": [
+        "Ingrid Brunk"
+      ],
+      "fetched_at": "2026-12-20T16:08:22Z"
+    },
+    "10.1177/0010414015626443": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Dual Citizenship Allowance and Migration Flow",
+      "container_title": "Comparative Political Studies",
+      "publisher": "SAGE Publications",
+      "issued": "2016-07-10",
+      "authors": [
+        "Hannah M. Alarian",
+        "Sara Wallace Goodman"
+      ],
+      "fetched_at": "2026-12-20T16:08:23Z"
+    },
+    "10.1177/10775587231222584": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Scope and Incentives for Risk Selection in Health Insurance Markets With Regulated Competition: A Conceptual Framework and International Comparison",
+      "container_title": "Medical Care Research and Review",
+      "publisher": "SAGE Publications",
+      "issued": "2024-01-29",
+      "authors": [
+        "Richard C. van Kleef",
+        "Mieke Reuser",
+        "Thomas G. McGuire",
+        "John Armstrong",
+        "Konstantin Beck",
+        "Shuli Brammli-Greenberg",
+        "Randall P. Ellis",
+        "Francesco Paolucci",
+        "Erik Schokkaert",
+        "Juergen Wasem"
+      ],
+      "fetched_at": "2026-12-20T16:08:24Z"
+    },
+    "10.1177/1098611110373994": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Injuries to Officers and Suspects in Police Use-of-Force Cases: A Quasi-Experimental Evaluation",
+      "container_title": "Police Quarterly",
+      "publisher": "SAGE Publications",
+      "issued": "2010-07-21",
+      "authors": [
+        "Bruce Taylor",
+        "Daniel J. Woods"
+      ],
+      "fetched_at": "2026-12-20T16:08:25Z"
+    },
+    "10.1177/1529100611414806": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "How Effective Are Mentoring Programs for Youth? A Systematic Assessment of the Evidence",
+      "container_title": "Psychological Science in the Public Interest",
+      "publisher": "SAGE Publications",
+      "issued": "2011-08",
+      "authors": [
+        "David L. DuBois",
+        "Nelson Portillo",
+        "Jean E. Rhodes",
+        "Naida Silverthorn",
+        "Jeffrey C. Valentine"
+      ],
+      "fetched_at": "2026-12-20T16:08:26Z"
+    },
+    "10.1186/2193-9012-2-18": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Youth unemployment in old Europe: the polar cases of France and Germany",
+      "container_title": "IZA Journal of European Labor Studies",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2013-11-25",
+      "authors": [
+        "Pierre Cahuc",
+        "Stéphane Carcillo",
+        "Ulf Rinne",
+        "Klaus F Zimmermann"
+      ],
+      "fetched_at": "2026-12-20T16:08:27Z"
+    },
+    "10.1186/s12875-026-03186-9": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Systematic review of direct access physiotherapy for musculoskeletal conditions in primary care: consequences for general practitioner workload, resource use, and organisation of care",
+      "container_title": "BMC Primary Care",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2026-01-30",
+      "authors": [
+        "Matthieu Fischer",
+        "Emilie Bui",
+        "Laure Besombes",
+        "Mathilde François"
+      ],
+      "fetched_at": "2026-12-20T16:08:28Z"
+    },
+    "10.1186/s12960-023-00842-4": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The layered crisis of the primary care medical workforce in the European region: what evidence do we need to identify causes and solutions?",
+      "container_title": "Human Resources for Health",
+      "publisher": "Springer Science and Business Media LLC",
+      "issued": "2023-07-14",
+      "authors": [
+        "Giuliano Russo",
+        "Julian Perelman",
+        "Tomas Zapata",
+        "Milena Šantrić-Milićević"
+      ],
+      "fetched_at": "2026-12-20T16:08:29Z"
+    },
+    "10.1257/aer.100.1.193": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Patient Cost-Sharing and Hospitalization Offsets in the Elderly",
+      "container_title": "American Economic Review",
+      "publisher": "American Economic Association",
+      "issued": "2010-03-01",
+      "authors": [
+        "Amitabh Chandra",
+        "Jonathan Gruber",
+        "Robin McKnight"
+      ],
+      "fetched_at": "2026-12-20T16:08:30Z"
+    },
+    "10.1257/aer.103.3.117": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Growth Forecast Errors and Fiscal Multipliers",
+      "container_title": "American Economic Review",
+      "publisher": "American Economic Association",
+      "issued": "2013-05-01",
+      "authors": [
+        "Olivier J Blanchard",
+        "Daniel Leigh"
+      ],
+      "fetched_at": "2026-12-20T16:08:31Z"
+    },
+    "10.1257/aer.20171445": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Who Pays for the Minimum Wage?",
+      "container_title": "American Economic Review",
+      "publisher": "American Economic Association",
+      "issued": "2019-08-01",
+      "authors": [
+        "Peter Harasztosi",
+        "Attila Lindner"
+      ],
+      "fetched_at": "2026-12-20T16:08:32Z"
+    },
+    "10.1257/aer.20181289": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco",
+      "container_title": "American Economic Review",
+      "publisher": "American Economic Association",
+      "issued": "2019-09-01",
+      "authors": [
+        "Rebecca Diamond",
+        "Tim McQuade",
+        "Franklin Qian"
+      ],
+      "fetched_at": "2026-12-20T16:08:33Z"
+    },
+    "10.1257/aeri.20180120": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Maimonides Rule Redux",
+      "container_title": "American Economic Review: Insights",
+      "publisher": "American Economic Association",
+      "issued": "2019-12-01",
+      "authors": [
+        "Joshua D. Angrist",
+        "Victor Lavy",
+        "Jetson Leder-Luis",
+        "Adi Shany"
+      ],
+      "fetched_at": "2026-12-20T16:08:34Z"
+    },
+    "10.1257/jel.20150679": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "School Vouchers: A Survey of the Economics Literature",
+      "container_title": "Journal of Economic Literature",
+      "publisher": "American Economic Association",
+      "issued": "2017-06-01",
+      "authors": [
+        "Dennis Epple",
+        "Richard E. Romano",
+        "Miguel Urquiola"
+      ],
+      "fetched_at": "2026-12-20T16:08:35Z"
+    },
+    "10.1257/jep.27.1.197": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The RAND Health Insurance Experiment, Three Decades Later",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2013-02-01",
+      "authors": [
+        "Aviva Aron-Dine",
+        "Liran Einav",
+        "Amy Finkelstein"
+      ],
+      "fetched_at": "2026-12-20T16:08:36Z"
+    },
+    "10.1257/jep.28.1.167": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "From Sick Man of Europe to Economic Superstar: Germany's Resurgent Economy",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2014-02-01",
+      "authors": [
+        "Christian Dustmann",
+        "Bernd Fitzenberger",
+        "Uta Schönberg",
+        "Alexandra Spitz-Oener"
+      ],
+      "fetched_at": "2026-12-20T16:08:37Z"
+    },
+    "10.1257/jep.30.3.3": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Importance of School Systems: Evidence from International Differences in Student Achievement",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2016-08-01",
+      "authors": [
+        "Ludger Woessmann"
+      ],
+      "fetched_at": "2026-12-20T16:08:38Z"
+    },
+    "10.1257/jep.33.2.141": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Effects of Austerity: Expenditure- and Tax-based Approaches",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2019-05-01",
+      "authors": [
+        "Alberto Alesina",
+        "Carlo Favero",
+        "Francesco Giavazzi"
+      ],
+      "fetched_at": "2026-12-20T16:08:39Z"
+    },
+    "10.1257/jep.33.2.89": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Ten Years After the Financial Crisis: What Have We Learned from the Renaissance in Fiscal Research?",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2019-05-01",
+      "authors": [
+        "Valerie A. Ramey"
+      ],
+      "fetched_at": "2026-12-20T16:08:40Z"
+    },
+    "10.1257/jep.35.1.3": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Elusive Employment Effect of the Minimum Wage",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "2021-02-01",
+      "authors": [
+        "Alan Manning"
+      ],
+      "fetched_at": "2026-12-20T16:08:41Z"
+    },
+    "10.1257/jep.9.1.99": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Time for Revisionism on Rent Control?",
+      "container_title": "Journal of Economic Perspectives",
+      "publisher": "American Economic Association",
+      "issued": "1995-02-01",
+      "authors": [
+        "Richard Arnott"
+      ],
+      "fetched_at": "2026-12-20T16:08:42Z"
+    },
+    "10.1257/pandp.20221025": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Birthright Granted and Revoked: The Effects of Irish Citizenship Policy on Migrant Fertility",
+      "container_title": "AEA Papers and Proceedings",
+      "publisher": "American Economic Association",
+      "issued": "2022-05-01",
+      "authors": [
+        "Hisham Foad"
+      ],
+      "fetched_at": "2026-12-20T16:08:43Z"
+    },
+    "10.1257/pol.20150321": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Fall of Coal: Joint Impacts of Fuel Prices and Renewables on Generation and Emissions",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2018-05-01",
+      "authors": [
+        "Harrison Fell",
+        "Daniel T. Kaffine"
+      ],
+      "fetched_at": "2026-12-20T16:08:44Z"
+    },
+    "10.1257/pol.20170504": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Who Really Benefits from Consumption Tax Cuts? Evidence from a Large VAT Reform in France",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2019-02-01",
+      "authors": [
+        "Youssef Benzarti",
+        "Dorian Carloni"
+      ],
+      "fetched_at": "2026-12-20T16:08:45Z"
+    },
+    "10.1257/pol.20200092": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Yellow Vests, Pessimistic Beliefs, and Carbon Tax Aversion",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2022-02-01",
+      "authors": [
+        "Thomas Douenne",
+        "Adrien Fabre"
+      ],
+      "fetched_at": "2026-12-20T16:08:46Z"
+    },
+    "10.1257/pol.20210530": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Juvenile Crime and Anticipated Punishment",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2023-11-01",
+      "authors": [
+        "Ashna Arora"
+      ],
+      "fetched_at": "2026-12-20T16:08:47Z"
+    },
+    "10.1257/pol.4.2.1": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Measuring the Output Responses to Fiscal Policy",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2012-05-01",
+      "authors": [
+        "Alan J Auerbach",
+        "Yuriy Gorodnichenko"
+      ],
+      "fetched_at": "2026-12-20T16:08:48Z"
+    },
+    "10.1257/pol.5.4.107": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Measuring the Environmental Benefits of Wind-Generated Electricity",
+      "container_title": "American Economic Journal: Economic Policy",
+      "publisher": "American Economic Association",
+      "issued": "2013-11-01",
+      "authors": [
+        "Joseph Cullen"
+      ],
+      "fetched_at": "2026-12-20T16:08:49Z"
+    },
+    "10.1287/mnsc.2023.4775": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Forward to the Past: Short-Term Effects of the Rent Freeze in Berlin",
+      "container_title": "Management Science",
+      "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+      "issued": "2024-03",
+      "authors": [
+        "Anja M. Hahn",
+        "Konstantin A. Kholodilin",
+        "Sofie R. Waltl",
+        "Marco Fongoni"
+      ],
+      "fetched_at": "2026-12-20T16:08:50Z"
+    },
+    "10.1371/journal.pone.0131483": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Effect of Restricting Access to Health Care on Health Expenditures among Asylum-Seekers and Refugees: A Quasi-Experimental Study in Germany, 1994–2013",
+      "container_title": "PLOS ONE",
+      "publisher": "Public Library of Science (PLoS)",
+      "issued": "2015-07-22",
+      "authors": [
+        "Kayvan Bozorgmehr",
+        "Oliver Razum"
+      ],
+      "fetched_at": "2026-12-20T16:08:51Z"
+    },
+    "10.1371/journal.pone.0254088": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Accuracy of online symptom checkers and the potential impact on service utilisation",
+      "container_title": "PLOS ONE",
+      "publisher": "Public Library of Science (PLoS)",
+      "issued": "2021-07-15",
+      "authors": [
+        "Adam Ceney",
+        "Stephanie Tolond",
+        "Andrzej Glowinski",
+        "Ben Marks",
+        "Simon Swift",
+        "Tom Palser"
+      ],
+      "fetched_at": "2026-12-20T16:33:21Z"
+    },
+    "10.1596/1813-9450-10881": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "“Crowding In” Effect of Public Investment on Private Investment Revisited",
+      "container_title": null,
+      "publisher": "Washington, DC: World Bank",
+      "issued": "2024-08-27",
+      "authors": [
+        "John Nana Francois",
+        "Maty Konte",
+        "Franz U Ruch"
+      ],
+      "fetched_at": "2026-12-20T16:08:53Z"
+    },
+    "10.17016/feds.2019.086": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Disentangling the Effects of the 2018-2019 Tariffs on a Globally Connected U.S. Manufacturing Sector",
+      "container_title": "Finance and Economics Discussion Series",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "issued": "2019-12",
+      "authors": [
+        "Aaron Flaaen",
+        "Justin Pierce"
+      ],
+      "fetched_at": "2026-12-20T16:08:54Z"
+    },
+    "10.17645/pag.v9i2.3891": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Avoiding the Inappropriate: The European Commission and Sanctions under the Stability and Growth Pact",
+      "container_title": "Politics and Governance",
+      "publisher": "Cogitatio",
+      "issued": "2021-05-27",
+      "authors": [
+        "Martin Sacher"
+      ],
+      "fetched_at": "2026-12-20T16:08:55Z"
+    },
+    "10.1787/0002217c-en": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "An industrial policy framework for OECD countries",
+      "container_title": "OECD Science, Technology and Industry Policy Papers",
+      "publisher": "Organisation for Economic Co-Operation and Development (OECD)",
+      "issued": "2022-05-03",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:08:57Z"
+    },
+    "10.1787/1c0d9c79-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Education at a Glance 2025",
+      "container_title": "Education at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2025-09-09",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:08:58Z"
+    },
+    "10.1787/3a5169ef-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Taxing Wages 2026",
+      "container_title": "Taxing Wages",
+      "publisher": "OECD Publishing",
+      "issued": "2026-04-22",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:08:59Z"
+    },
+    "10.1787/53f23881-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "PISA 2022 Results (Volume I)",
+      "container_title": "PISA",
+      "publisher": "OECD Publishing",
+      "issued": "2023-12-05",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:00Z"
+    },
+    "10.1787/57b3dae2-en": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Are industrial policy instruments effective?",
+      "container_title": "OECD Science, Technology and Industry Policy Papers",
+      "publisher": "Organisation for Economic Co-Operation and Development (OECD)",
+      "issued": "2022-05-03",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:09:01Z"
+    },
+    "10.1787/5f07c754-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "PISA 2018 Results (Volume I)",
+      "container_title": "PISA",
+      "publisher": "OECD Publishing",
+      "issued": "2019-12-03",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:02Z"
+    },
+    "10.1787/678055dd-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Pensions at a Glance 2023",
+      "container_title": "OECD Pensions at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2023-12-13",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:03Z"
+    },
+    "10.1787/6be9f3ac-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Conditions and Requirements for the Technical Feasibility of a Power System with a High Share of Renewables in France Towards 2050",
+      "container_title": null,
+      "publisher": "OECD",
+      "issued": "2021-03-16",
+      "authors": [
+        "International Energy Agency",
+        "Réseau de Transport d’Electricité"
+      ],
+      "fetched_at": "2026-12-20T16:09:04Z"
+    },
+    "10.1787/73451bc5-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "PISA 2025 Results (Volume I)",
+      "container_title": "PISA",
+      "publisher": "OECD Publishing",
+      "issued": "2026-09-08",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:05Z"
+    },
+    "10.1787/7a7afb35-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Health at a Glance 2023",
+      "container_title": "Health at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2023-11-07",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:06Z"
+    },
+    "10.1787/8f9e3f98-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Health at a Glance 2025",
+      "container_title": "Health at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2025-11-13",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:07Z"
+    },
+    "10.1787/a28ed097-en": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "How much do 15-year-olds learn over one year of schooling? An international comparison based on PISA",
+      "container_title": "OECD Education Working Papers",
+      "publisher": "Organisation for Economic Co-Operation and Development (OECD)",
+      "issued": "2021-10-20",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:09:08Z"
+    },
+    "10.1787/a6002f3b-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Projected Costs of Generating Electricity 2020",
+      "container_title": "Projected Costs of Generating Electricity",
+      "publisher": "OECD Publishing",
+      "issued": "2020-12-09",
+      "authors": [
+        "Nuclear Energy Agency",
+        "International Energy Agency"
+      ],
+      "fetched_at": "2026-12-20T16:09:09Z"
+    },
+    "10.1787/b3a95829-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Taxing Wages 2025",
+      "container_title": "Taxing Wages",
+      "publisher": "OECD Publishing",
+      "issued": "2025-04-30",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:10Z"
+    },
+    "10.1787/c00cad36-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Education at a Glance 2024",
+      "container_title": "Education at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2024-09-10",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:11Z"
+    },
+    "10.1787/dbcbac85-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Taxing Wages 2024",
+      "container_title": "Taxing Wages",
+      "publisher": "OECD Publishing",
+      "issued": "2024-04-25",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:12Z"
+    },
+    "10.1787/e40274c1-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Pensions at a Glance 2025",
+      "container_title": "OECD Pensions at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2025-11-27",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:13Z"
+    },
+    "10.1787/e88a1716-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "OECD Economic Surveys: France 2026",
+      "container_title": "OECD Economic Surveys: France",
+      "publisher": "OECD Publishing",
+      "issued": "2026-06-30",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:14Z"
+    },
+    "10.1787/eag-2018-en": {
+      "status": 200,
+      "error": null,
+      "type": "book",
+      "title": "Education at a Glance 2018",
+      "container_title": "Education at a Glance",
+      "publisher": "OECD Publishing",
+      "issued": "2018-09-11",
+      "authors": [
+        "OECD"
+      ],
+      "fetched_at": "2026-12-20T16:09:15Z"
+    },
+    "10.2105/ajph.2009.159616": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effect of Less-Lethal Weapons on Injuries in Police Use-of-Force Events",
+      "container_title": "American Journal of Public Health",
+      "publisher": "American Public Health Association",
+      "issued": "2009-12",
+      "authors": [
+        "John M. MacDonald",
+        "Robert J. Kaminski",
+        "Michael R. Smith"
+      ],
+      "fetched_at": "2026-12-20T16:09:16Z"
+    },
+    "10.2139/ssrn.6269935": {
+      "status": 200,
+      "error": null,
+      "type": "posted-content",
+      "title": "Payroll Tax Reductions on Low Wages and Minimum Wage in France",
+      "container_title": null,
+      "publisher": "Elsevier BV",
+      "issued": "2026",
+      "authors": [
+        "Anthony Terriau",
+        "Julien Albertini",
+        "Arthur Poirier"
+      ],
+      "fetched_at": "2026-12-20T16:09:18Z"
+    },
+    "10.2139/ssrn.7262678": {
+      "status": 200,
+      "error": null,
+      "type": "posted-content",
+      "title": "Prohibition of monetary financing: an economic perspective",
+      "container_title": null,
+      "publisher": "Elsevier BV",
+      "issued": "2026",
+      "authors": [
+        "Guido Wolswijk"
+      ],
+      "fetched_at": "2026-12-20T16:09:19Z"
+    },
+    "10.2196/43803": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Triage and Diagnostic Accuracy of Online Symptom Checkers: Systematic Review",
+      "container_title": "Journal of Medical Internet Research",
+      "publisher": "JMIR Publications Inc.",
+      "issued": "2023-06-02",
+      "authors": [
+        "Eva Riboli-Sasco",
+        "Austen El-Osta",
+        "Aos Alaa",
+        "Iman Webber",
+        "Manisha Karki",
+        "Marie Line El Asmar",
+        "Katie Purohit",
+        "Annabelle Painter",
+        "Benedict Hayhoe"
+      ],
+      "fetched_at": "2026-12-20T16:09:20Z"
+    },
+    "10.2307/2009958": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Cooperation under the Security Dilemma",
+      "container_title": "World Politics",
+      "publisher": "Project MUSE",
+      "issued": "1978-01",
+      "authors": [
+        "Robert Jervis"
+      ],
+      "fetched_at": "2026-12-20T16:09:21Z"
+    },
+    "10.2307/3322163": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Le recrutement social de l'élite scolaire en France: Evolution des inégalités de 1950 à 1990",
+      "container_title": "Revue Française de Sociologie",
+      "publisher": "JSTOR",
+      "issued": "1995-07",
+      "authors": [
+        "Michel Euriat",
+        "Claude Thélot",
+        "Claude Thelot"
+      ],
+      "fetched_at": "2026-12-20T16:09:22Z"
+    },
+    "10.2478/izajole-2021-0003": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The unequal impact of raising the retirement age: Employment response and program substitution",
+      "container_title": "IZA Journal of Labor Economics",
+      "publisher": "Walter de Gruyter GmbH",
+      "issued": "2021-01-01",
+      "authors": [
+        "Chiara Ardito"
+      ],
+      "fetched_at": "2026-12-20T16:09:23Z"
+    },
+    "10.3102/00346543221100850": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effect of School Tracking on Student Achievement and Inequality: A Meta-Analysis",
+      "container_title": "Review of Educational Research",
+      "publisher": "American Educational Research Association (AERA)",
+      "issued": "2022-06-21",
+      "authors": [
+        "Éder Terrin",
+        "Moris Triventi"
+      ],
+      "fetched_at": "2026-12-20T16:09:24Z"
+    },
+    "10.31743/sp.12894": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Role of the CJEU in the Strengthening of the Participation of Third-Country Nationals in the Academic Life in the EU – Analysis of the Ruling of the CJEU in Case M.A. v Consul of the Republic of Poland in N",
+      "container_title": "Studia Prawnicze KUL",
+      "publisher": "Katolicki Uniwersytet Lubelski Jana Pawla II",
+      "issued": "2021-12-16",
+      "authors": [
+        "Anna Magdalena Kosińska"
+      ],
+      "fetched_at": "2026-12-20T16:09:25Z"
+    },
+    "10.3368/jhr.44.1.223": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Class Size Reduction and Student Achievement",
+      "container_title": "Journal of Human Resources",
+      "publisher": "University of Wisconsin Press",
+      "issued": "2009",
+      "authors": [
+        "Christopher Jepsen",
+        "Steven Rivkin"
+      ],
+      "fetched_at": "2026-12-20T16:09:26Z"
+    },
+    "10.3368/jhr.47.3.684": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effect of Tracking Students by Ability into Different Schools",
+      "container_title": "Journal of Human Resources",
+      "publisher": "University of Wisconsin Press",
+      "issued": "2012",
+      "authors": [
+        "Nina Guyon",
+        "Eric Maurin",
+        "Sandra McNally"
+      ],
+      "fetched_at": "2026-12-20T16:09:27Z"
+    },
+    "10.3386/w24202": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "The Introduction of Tasers and Police Use of Force: Evidence from the Chicago Police Department",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2018-01",
+      "authors": [
+        "Bocar Ba",
+        "Jeffrey Grogger"
+      ],
+      "fetched_at": "2026-12-20T16:09:28Z"
+    },
+    "10.3386/w31457": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Monopsony, Efficiency, and the Regularization of Undocumented Immigrants",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2023-07",
+      "authors": [
+        "George Borjas",
+        "Anthony Edo"
+      ],
+      "fetched_at": "2026-12-20T16:09:29Z"
+    },
+    "10.3386/w32082": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Help for the Heartland? The Employment and Electoral Effects of the Trump Tariffs in the United States",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2024-01",
+      "authors": [
+        "David Autor",
+        "Anne Beck",
+        "David Dorn",
+        "Gordon Hanson"
+      ],
+      "fetched_at": "2026-12-20T16:09:30Z"
+    },
+    "10.3386/w32925": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Own-Wage Elasticity: Quantifying the Impact of Minimum Wages on Employment",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2024-09",
+      "authors": [
+        "Arindrajit Dube",
+        "Ben Zipperer"
+      ],
+      "fetched_at": "2026-12-20T16:09:31Z"
+    },
+    "10.3386/w34177": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Reserves, Sanctions and Tariffs in a Time of Uncertainty",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2025-08",
+      "authors": [
+        "Menzie Chinn",
+        "Jeffrey Frankel",
+        "Hiro Ito"
+      ],
+      "fetched_at": "2026-12-20T16:09:32Z"
+    },
+    "10.3386/w34662": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "Nuclear Operations with a High Penetration of Renewables: The Case of France",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2026-01",
+      "authors": [
+        "Nicolas Astier",
+        "Frank Wolak"
+      ],
+      "fetched_at": "2026-12-20T16:09:33Z"
+    },
+    "10.3386/w35132": {
+      "status": 200,
+      "error": null,
+      "type": "report",
+      "title": "The Effects of School Phone Bans: National Evidence from Lockable Pouches",
+      "container_title": null,
+      "publisher": "National Bureau of Economic Research",
+      "issued": "2026-04",
+      "authors": [
+        "Hunt Allcott",
+        "E. Jason Baron",
+        "Thomas Dee",
+        "Angela Duckworth",
+        "Matthew Gentzkow",
+        "Brian Jacob"
+      ],
+      "fetched_at": "2026-12-20T16:09:34Z"
+    },
+    "10.3389/fpubh.2022.934050": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Burden of infectious diseases among undocumented migrants in France: Results of the Premiers Pas survey",
+      "container_title": "Frontiers in Public Health",
+      "publisher": "Frontiers Media SA",
+      "issued": "2022-08-04",
+      "authors": [
+        "Nicolas Vignier",
+        "Sohela Moussaoui",
+        "Antoine Marsaudon",
+        "Jérome Wittwer",
+        "Florence Jusot",
+        "Paul Dourgnon"
+      ],
+      "fetched_at": "2026-12-20T16:09:35Z"
+    },
+    "10.3390/fire9010002": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Investigating the Impact of Aerial Firefighting on Rate of Wildfire Spread",
+      "container_title": "Fire",
+      "publisher": "MDPI AG",
+      "issued": "2025-12-19",
+      "authors": [
+        "Lindsay Wiard-Greene",
+        "Jesse Johnson",
+        "John Hogland",
+        "Fredrick Bunt",
+        "Jake Bova"
+      ],
+      "fetched_at": "2026-12-20T16:09:36Z"
+    },
+    "10.3390/jcm12185832": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Effectiveness and Consequences of Direct Access in Physiotherapy: A Systematic Review",
+      "container_title": "Journal of Clinical Medicine",
+      "publisher": "MDPI AG",
+      "issued": "2023-09-07",
+      "authors": [
+        "Marco Gallotti",
+        "Benedetta Campagnola",
+        "Antonello Cocchieri",
+        "Firas Mourad",
+        "John D. Heick",
+        "Filippo Maselli"
+      ],
+      "fetched_at": "2026-12-20T16:09:37Z"
+    },
+    "10.3390/su14105818": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Energy Transition in France",
+      "container_title": "Sustainability",
+      "publisher": "MDPI AG",
+      "issued": "2022-05-11",
+      "authors": [
+        "Badr Eddine Lebrouhi",
+        "Eric Schall",
+        "Bilal Lamrani",
+        "Yassine Chaibi",
+        "Tarik Kousksou"
+      ],
+      "fetched_at": "2026-12-20T16:09:38Z"
+    },
+    "10.3390/systems14091101": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Recalibrating the External-Cost Benefits of Road-to-Rail Freight Modal Shift: Evidence from South Korea",
+      "container_title": "Systems",
+      "publisher": "MDPI AG",
+      "issued": "2026-09-05",
+      "authors": [
+        "Daejin Kim",
+        "Gwanyong Oh",
+        "Hyunseung Kim",
+        "Yujin Park"
+      ],
+      "fetched_at": "2026-12-20T16:09:39Z"
+    },
+    "10.3406/estat.2003.7351": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Les inégalités sociales d'accès aux grandes écoles suivi d'un commentaire de Louis-André Vallet",
+      "container_title": "Economie et statistique",
+      "publisher": "PERSEE Program",
+      "issued": "2003",
+      "authors": [
+        "Valérie Albouy",
+        "Thomas Wanecq"
+      ],
+      "fetched_at": "2026-12-20T16:09:40Z"
+    },
+    "10.3406/estat.2014.10511": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Durée passée en carrière et durée de vie en retraite : quel partage des gains d’espérance de vie ?",
+      "container_title": "Economie et statistique",
+      "publisher": "PERSEE Program",
+      "issued": "2014",
+      "authors": [
+        "Patrick Aubert",
+        "Simon Rabaté"
+      ],
+      "fetched_at": "2026-12-20T16:09:41Z"
+    },
+    "10.3406/juro.1985.1330": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "ETRANGERS - POLICE DES ETRANGERS - EXPULSION",
+      "container_title": "Revue Judiciaire de l'Ouest",
+      "publisher": "PERSEE Program",
+      "issued": "1985",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:09:42Z"
+    },
+    "10.37566/2707-6849-2024-3(48)-2": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Statistical and comparative characteristics of the efficiency of the judicial systems of european countries (based on materials of the European Commission for the efficiency of justice – CEPEJ)",
+      "container_title": "Slovo of the National School of Judges of Ukraine",
+      "publisher": "The National School of Judges of Ukraine",
+      "issued": "2024-12-18",
+      "authors": [
+        "Oleksandra Yanovska"
+      ],
+      "fetched_at": "2026-12-20T16:09:43Z"
+    },
+    "10.3917/popsoc.643.0001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Cinquante ans de regroupement familial : une voie d’entrée sur le territoire désormais plus rare",
+      "container_title": "Population &amp; Sociétés",
+      "publisher": "CAIRN.INFO",
+      "issued": "2026-04-24",
+      "authors": [
+        "Julia Descamps"
+      ],
+      "fetched_at": "2026-12-20T16:09:44Z"
+    },
+    "10.3917/popu.204.0633": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Démocratisation ou accroissement des inégalités scolaires?",
+      "container_title": "Population",
+      "publisher": "CAIRN",
+      "issued": "2002-08-01",
+      "authors": [
+        "Pierre Merle"
+      ],
+      "fetched_at": "2026-12-20T16:09:45Z"
+    },
+    "10.3917/reco.734.0529": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Fiscal Impact of 30 Years of Immigration in France: An Accounting Approach",
+      "container_title": "Revue économique",
+      "publisher": "CAIRN.INFO",
+      "issued": "2022-08-30",
+      "authors": [
+        "Xavier Chojnicki",
+        "Lionel Ragot",
+        "Ndeye-Penda Sokhna"
+      ],
+      "fetched_at": "2026-12-20T16:09:46Z"
+    },
+    "10.3917/regar.064.0155": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "L’Aide Médicale de l’État : un dispositif humaniste et efficient",
+      "container_title": "Regards",
+      "publisher": "CAIRN.INFO",
+      "issued": "2024-12-23",
+      "authors": [
+        "Florence Jusot",
+        "Antoine Marsaudon",
+        "Paul Dourgnon",
+        "Jérôme Wittwer"
+      ],
+      "fetched_at": "2026-12-20T16:09:47Z"
+    },
+    "10.3917/reof.139.0089": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Fiscalité des entreprises en France",
+      "container_title": "Revue de l'OFCE",
+      "publisher": "CAIRN",
+      "issued": "2015-07-03",
+      "authors": [
+        "Éric Heyer"
+      ],
+      "fetched_at": "2026-12-20T16:09:48Z"
+    },
+    "10.3917/rfdc.106.0391": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Pour une analyse épistémologique de la querelle autour de l’article 11 : de la dénonciation à la réhabilitation d’une violation de la Constitution",
+      "container_title": "Revue française de droit constitutionnel",
+      "publisher": "CAIRN.INFO",
+      "issued": "2016-05-31",
+      "authors": [
+        "Johanna Noël"
+      ],
+      "fetched_at": "2026-12-20T16:09:49Z"
+    },
+    "10.3917/rfs.582.0207": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Increased Impact of Social Background on Educational Performance in France: Where Has This Come From?",
+      "container_title": "Revue française de sociologie",
+      "publisher": "CAIRN.INFO",
+      "issued": "2017-06-22",
+      "authors": [
+        "Marielle Le Mener",
+        "Denis Meuret",
+        "Sophie Morlaix",
+        "Lucy Garnier"
+      ],
+      "fetched_at": "2026-12-20T16:09:50Z"
+    },
+    "10.3917/seve1.065.0095": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Une assurance maladie à 100 % : faut-il vraiment se passer des complémentaires santé ?",
+      "container_title": "Les Tribunes de la santé",
+      "publisher": "CAIRN.INFO",
+      "issued": "2020-10-02",
+      "authors": [
+        "Thierry Beaudet"
+      ],
+      "fetched_at": "2026-12-20T16:09:51Z"
+    },
+    "10.3917/unip.danti.2015.01.0011": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "L'ineffectivité des peines",
+      "container_title": "L'ineffectivité des peines",
+      "publisher": "Presses universitaires juridiques de Poitiers",
+      "issued": "2015-05-05",
+      "authors": [
+        "Laurent Desessard"
+      ],
+      "fetched_at": "2026-12-20T16:09:52Z"
+    },
+    "10.3982/ecta10712": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "A Theory of Optimal Inheritance Taxation",
+      "container_title": "Econometrica",
+      "publisher": "The Econometric Society",
+      "issued": "2013",
+      "authors": [],
+      "fetched_at": "2026-12-20T16:09:53Z"
+    },
+    "10.4000/osp.15873": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "La gestion émotionnelle de Parcoursup. Une épreuve entre inégalités de ressources et d’incertitudes",
+      "container_title": "L’Orientation scolaire et professionnelle",
+      "publisher": "OpenEdition",
+      "issued": "2022",
+      "authors": [
+        "Alban Mizzi"
+      ],
+      "fetched_at": "2026-12-20T16:09:54Z"
+    },
+    "10.4073/csr.2006.13": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effects of Custodial vs. Non-Custodial Sentences on Re-Offending: A Systematic Review of the State of Knowledge",
+      "container_title": "Campbell Systematic Reviews: Better Evidence for a Better World",
+      "publisher": "SAGE Publications",
+      "issued": "2006-06",
+      "authors": [
+        "Patrice Villettaz",
+        "Martin Killias",
+        "Isabel Zoder"
+      ],
+      "fetched_at": "2026-12-20T16:09:55Z"
+    },
+    "10.4073/csr.2010.1": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Formal System Processing of Juveniles: Effects on Delinquency",
+      "container_title": "Campbell Systematic Reviews: Better Evidence for a Better World",
+      "publisher": "SAGE Publications",
+      "issued": "2010-03-10",
+      "authors": [
+        "Anthony Petrosino",
+        "Carolyn Turpin-Petrosino",
+        "Sarah Guckenburg"
+      ],
+      "fetched_at": "2026-12-20T16:09:56Z"
+    },
+    "10.4073/csr.2015.1": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Effects on Re-offending of Custodial vs. Non-custodial Sanctions: An Updated Systematic Review of the State of Knowledge",
+      "container_title": "Campbell Systematic Reviews: Better Evidence for a Better World",
+      "publisher": "SAGE Publications",
+      "issued": "2015-01-02",
+      "authors": [
+        "Patrice Villettaz",
+        "Gwladys Gillieron",
+        "Martin Killias"
+      ],
+      "fetched_at": "2026-12-20T16:09:57Z"
+    },
+    "10.4073/csr.2018.10": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Small class sizes for improving student achievement in primary and secondary schools: a systematic review",
+      "container_title": "Campbell Systematic Reviews: Better Evidence for a Better World",
+      "publisher": "SAGE Publications",
+      "issued": "2018-06",
+      "authors": [
+        "Trine Filges",
+        "Christoffer Scavenius Sonne-Schmidt",
+        "Bjørn Christian Viinholt Nielsen"
+      ],
+      "fetched_at": "2026-12-20T16:09:58Z"
+    },
+    "10.4337/9781785368066.00014": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Global advocacy: civil society engagement of government on alternatives to immigration detention",
+      "container_title": "Challenging Immigration Detention",
+      "publisher": "Edward Elgar Publishing",
+      "issued": "2017-09-29",
+      "authors": [
+        "Grant Mitchell"
+      ],
+      "fetched_at": "2026-12-20T16:09:59Z"
+    },
+    "10.48464/ef-102-10": {
+      "status": 404,
+      "error": null,
+      "fetched_at": "2026-12-20T16:10:00Z"
+    },
+    "10.48464/ni-26-40": {
+      "status": 404,
+      "error": null,
+      "fetched_at": "2026-12-20T16:10:01Z"
+    },
+    "10.5089/9781475504071.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Public Investment, Growth, and Debt Sustainability",
+      "container_title": "IMF Working Papers",
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": "2012-06",
+      "authors": [
+        "Andrew Berg",
+        "Rafael Portillo",
+        "Edward Buffie",
+        "Catherine Pattillo",
+        "Luis-Felipe Zanna"
+      ],
+      "fetched_at": "2026-12-20T16:10:02Z"
+    },
+    "10.5089/9781475576443.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Growth Forecast Errors and Fiscal Multipliers",
+      "container_title": "IMF Working Papers",
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": "2013-01",
+      "authors": [
+        "Olivier Blanchard",
+        "Daniel Leigh"
+      ],
+      "fetched_at": "2026-12-20T16:10:03Z"
+    },
+    "10.5089/9798229016780.002.a001": {
+      "status": 200,
+      "error": null,
+      "type": "component",
+      "title": "France: 2025 Article IV Consultation-Press Release; Staff Report; and Statement by the Executive Director for France",
+      "container_title": null,
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": null,
+      "authors": [
+        "International Monetary Fund. European Dept."
+      ],
+      "fetched_at": "2026-12-20T16:10:04Z"
+    },
+    "10.5089/9798229037389.022.a008": {
+      "status": 200,
+      "error": null,
+      "type": "component",
+      "title": "Central Banking: Fiscal Dominance Redux",
+      "container_title": null,
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": null,
+      "authors": [
+        "International Monetary Fund. Communications Department"
+      ],
+      "fetched_at": "2026-12-20T16:10:05Z"
+    },
+    "10.5089/9798400260964.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Return of Industrial Policy in Data",
+      "container_title": "IMF Working Papers",
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": "2024-01",
+      "authors": [
+        "Simon Evenett",
+        "Adam Jakubik",
+        "Fernando Martín",
+        "Michele Ruta"
+      ],
+      "fetched_at": "2026-12-20T16:10:06Z"
+    },
+    "10.5089/9798400291371.001": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Europe’s Shift to EVs Amid Intensifying Global Competition",
+      "container_title": "IMF Working Papers",
+      "publisher": "International Monetary Fund (IMF)",
+      "issued": "2024-10",
+      "authors": [
+        "Philippe Wingender",
+        "Jiaxiong Yao",
+        "Robert Zymek",
+        "Benjamin Carton",
+        "Diego Cerdeiro",
+        "Anke Weber"
+      ],
+      "fetched_at": "2026-12-20T16:10:07Z"
+    },
+    "10.51926/iste.9095.ch2": {
+      "status": 200,
+      "error": null,
+      "type": "book-chapter",
+      "title": "Le nucléaire dans le marché européen de l’électricité",
+      "container_title": "Économie de l’énergie nucléaire 2",
+      "publisher": "ISTE Group",
+      "issued": "2022-11",
+      "authors": [
+        "Jacques PERCEBOIS",
+        "Boris SOLIER"
+      ],
+      "fetched_at": "2026-12-20T16:10:08Z"
+    },
+    "10.5325/naturesopolirese.10.2.0123": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Are Federal Firefighting Costs Worth It? A Benefit–Cost Analysis of Wildfire Suppression Efforts on Public Lands",
+      "container_title": "Journal of Natural Resources Policy Research",
+      "publisher": "The Pennsylvania State University Press",
+      "issued": "2025-09",
+      "authors": [
+        "Christian Crowley",
+        "Leslie Richardson"
+      ],
+      "fetched_at": "2026-12-20T16:10:09Z"
+    },
+    "10.54648/cola2022010": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "B. National Courts National security as an exception to EU data protection standards: The judgment of the Conseil d’État in <i>French Data Network and others</i>",
+      "container_title": "Common Market Law Review",
+      "publisher": "Kluwer Law International BV",
+      "issued": "2022-02-01",
+      "authors": [
+        "Araceli Turmo"
+      ],
+      "fetched_at": "2026-12-20T16:10:10Z"
+    },
+    "10.54695/jges.232.0132": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Les déterminants du renoncement aux soins pour raisons financières en France : une revue systématique",
+      "container_title": "Journal de gestion et d'économie de la santé",
+      "publisher": "Eksa Editions",
+      "issued": "2024-02-02",
+      "authors": [
+        "Iñaki Blanco-Cazeaux"
+      ],
+      "fetched_at": "2026-12-20T16:10:11Z"
+    },
+    "10.5547/01956574.41.3.tdou": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "The Vertical and Horizontal Distributive Effects of Energy Taxes: A Case Study of a French Policy",
+      "container_title": "The Energy Journal",
+      "publisher": "SAGE Publications",
+      "issued": "2020-05",
+      "authors": [
+        "Thomas Douenne"
+      ],
+      "fetched_at": "2026-12-20T16:10:12Z"
+    },
+    "10.58567/jea03020010": {
+      "status": 200,
+      "error": null,
+      "type": "journal-article",
+      "title": "Dilemma for fiscal policies: supporting economic activity, or ensuring public debt sustainability?",
+      "container_title": "Journal of Economic Analysis",
+      "publisher": "Anser Press Pte. Ltd.",
+      "issued": "2023-09-13",
+      "authors": [
+        "Séverine Menguy"
+      ],
+      "fetched_at": "2026-12-20T16:10:13Z"
+    }
+  }
+}

@@ -29,6 +29,7 @@ import { isEvidenceUnderReview } from "@/lib/evidence";
 import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { VeracityUncertainty } from "@/components/veracity/VeracityUncertainty";
 import {
   formatHostLabel,
   formatParliamentaryStatus,
@@ -740,6 +741,12 @@ export function ComparatorView({
                                   {tTiers(cand.veracity.support_tier)}
                                 </div>
                               )}
+                              <VeracityUncertainty
+                                uncertainty={cand.veracityUncertainty}
+                                veracity={cand.veracity}
+                                locale={locale}
+                                variant="compact"
+                              />
                               {evaluatedTotal > 0 && (
                                 <div
                                   className="mt-1.5 flex h-[4px] w-full max-w-[132px] overflow-hidden bg-[var(--chart-rail)]"
