@@ -496,9 +496,10 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Annotator c:** Neon Medium, Antigravity, 113 s, 60,458 tokens; output `af07ff4b50e5`. The majority of three decided all 20 votes.
 - **Final codes** (`$R/PC/codes_resolved.jsonl`, `4595e849efd1`): 12 votes "none".
 - **Validity check:** the item polarity agrees with the v0.2.0 curation on 166 of 171 comparable entries (97.1 %).
-- **Rebuild** (`consistency-release rebuild --as-of 2026-12-19`): `data/processed/parliamentary_consistency.json` (`0c04d515dc58`, commit `71926f3`). Status: aligned 46 → 44, nuanced 18 → 14, contradicted 0 → 6. Changed checks: 19 of 64.
+- **Rebuild** (`consistency-release rebuild --as-of 2026-12-19`): `data/processed/parliamentary_consistency.json` (first `0c04d515dc58`, commit `71926f3`; after the review fixes of deviation 34, `67815b8c4816`, commit `c99fef2`, same statuses, summaries of 31 checks corrected). Status: aligned 46 → 44, nuanced 18 → 14, contradicted 0 → 6. Changed checks: 19 of 64.
 - **Contradicted checks** (signals for the owner, no value changed): retailleau security_justice (q-core-13 and q-core-14, both `support_part`), retailleau health (q-core-05, supplement value), glucksmann budget_debt (q-core-03 +0.5 from "supprimer les dépenses inefficaces"), roussel energy_climate (q-core-09; nuclear votes coded "away from" the item), dupont-aignan education (q-core-15), philippe health (q-core-05, conditional support). All 6 rest on `support_part` codes of compound items.
-- **Checks:** `validate-all` 10 passed, 1 warning (q-deep-16); pipeline 951 passed (1 known path failure deselected); web 141 of 141.
+- **Review** (deviation 34): Opus 5.5 high, 128,709 tokens, 5 findings, all fixed.
+- **Checks after the fixes:** `validate-all` 10 passed, 1 warning (q-deep-16); pipeline 956 passed (1 known path failure deselected); web 141 of 141, typecheck, lint and build pass; French typography of the 64 summaries: 0 issues.
 
 ### Supplement quotes: gates G5 and G6 (deviation 33, 2026-12-20)
 
@@ -546,3 +547,4 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 16:56 UTC: Q6 review of part B; fixes committed (deviation 30).
 - 2026-12-20 00:20 UTC: part B relink and integration (deviation 31); removed a literal `\n` in the change log.
 - 2026-12-20 00:40 UTC: parliamentary consistency for v0.3.1 (deviation 32 result); supplement G5 and G6 (deviation 33).
+- 2026-12-20 00:48 UTC: review of the release code (deviation 34) and fixes; consistency rebuilt.
