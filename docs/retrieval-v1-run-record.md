@@ -475,12 +475,23 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - **Data checks after the fixes:** no identity word in any blind input of 004a or 004b under the full lexicon, except one false positive ("Eric A. Hanushek") in the 004b Stage 4 input; audits live; shared citation ids name the same work; replay of reconcile gives the locked bytes for both batches.
 - **Tests:** 933 passed, 1 known failure (`test_repo_and_data_paths`).
 
+### Part B — relink and integration (deviation 31, 2026-12-20)
+
+- **Relink:** `fe-pipeline blind relink` for each batch with its vault (`$R/PB/blind/vault_004a`, `vault_004b`; no agent opened a vault). Output `relink/claims_004a.json` (12 claims, `da0152f0c2d6`) and `relink/claims_004b.json` (34 claims, `2148b8ba6bbc`). Candidates: Dupont-Aignan 8, Mélenchon 7, Attal 6, Le Pen 6, Retailleau 6, Roussel 5, Glucksmann 3, Philippe 2, Zemmour 2, Villepin 1; Lisnard and Riner 0.
+- **G6 and G5** (`fe-pipeline claims release-archives --today 2026-12-20`): `relink/archives_004.jsonl` (locked, `7ccc361de262`). 36 of 46 have a Wayback address (part A G6 for the same page, or a new lookup on 2026-12-20); 10 have `null` ("no archive copy"). G5 passes for 46. A first run with a scratch script gave the same 46 rows.
+- **G11** for the one YouTube claim (`batch_004a-c-646ec34af1c8`, Attal, clip `2bnV6qfESY0-1000-1034`): `partb_video/video_tasks.jsonl` (`57dbc83d503b`), `gemini-3.8-flash` on Vertex AI, verdict verified (speaker "Gabriel Attal", words agree), 0.0192 USD; `video_checks.jsonl` `a3a0f4941f93`.
+- **Merge** (`release-merge --exported-at 2026-12-20T00:12:52Z`): `data/processed/claims.json` 108 → 154 records (`b4d71c304d0f`); `batches_merged` adds `batch_004a` and `batch_004b`. Checks in the merge: G5 pass, verified G11 for YouTube claims, no duplicate `id` or `blind_id`, `Claim` model. Changes beyond the relinked text: `https` Wayback links and the project typography of French fields (one quote "20%" became "20 %"; no word change).
+- **Raw seed** (`release-seed --as-of 2026-12-20`): `data/raw/claims_batch_004_seed.json` (46 claims, `54f26f999667`), Batch 002 format, outlet labels by fixed rules; the web data layer reads it for outlet names.
+- **Results of the 46 claims:** moderate 32, high 6, contested 5, insufficient_data 3 (unchanged by the relink).
+- **Checks:** `validate-all` 10 passed, 1 warning (q-deep-16 owner exception); claims=154 (144 archived). Pipeline 944 passed, 1 known failure; web 141 tests, typecheck, lint and build pass. Fixed counts updated in `test_cli.py` and `phase7a-integration.test.ts`; the model-name test now keeps human names such as "Claude Raynal" (senator cited in one synthesis), with the rule of `neutralizeAiModelNames`.
+- **Not included:** Batch 003 (owner agreement needed, protocol section 12).
+
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
 | Anthropic API (batches) | 58.44 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286) |
-| Vertex AI (gate G11) | about 0.51 USD (test 3 clips about 0.11; P6 22 clips 0.3997) |
+| Vertex AI (gate G11) | about 0.53 USD (test 3 clips about 0.11; P6 22 clips 0.3997; part B clip 0.0192) |
 | Gemini plan (Antigravity) | Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639 |
 
 ## 4. Change log of this file
@@ -510,5 +521,6 @@ Most changes of code between the first screener (Sonnet) and Hydrogen Medium: `O
 - 2026-12-19 14:06 UTC: part B pool (46 claims), Q1, Q2, batch 004a envelope; Q3 and Q4 scoring started.
 - 2026-12-19 14:52 UTC: batch 004a scored (Q3, Q4), citation audit, reconciliation, Stage 4 (Q5); cost measured; part B waits for the owner before batch 004b.
 - 2026-12-19 15:20 UTC: Tier 4 classifier fix (deviation 27); batch 004a audited, reconciled and adjudicated again.
-- 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).\n
+- 2026-12-19 16:45 UTC: batch 004b scored, audited, reconciled and adjudicated (deviations 28 and 29).
 - 2026-12-19 16:56 UTC: Q6 review of part B; fixes committed (deviation 30).
+- 2026-12-20 00:20 UTC: part B relink and integration (deviation 31); removed a literal `\n` in the change log.
