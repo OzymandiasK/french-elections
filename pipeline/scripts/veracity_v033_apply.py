@@ -328,11 +328,12 @@ def cap(data: dict[str, Any]) -> dict[str, Any]:
             *record.get("revisions", []),
             _revision(
                 "v0.3.3-consensus-cap",
-                f"Niveau de consensus abaissé de « {level} » à « {new} » : après la révision des "
-                "paliers de preuve, les sources ne permettent plus ce niveau (règle de la méthodologie, "
-                "section 2.2).",
-                f'Consensus level lowered from "{level}" to "{new}": after the evidence tier '
-                "revision, the sources no longer permit this level (methodology rule, section 2.2).",
+                f"Niveau de consensus abaissé de « {level} » à « {new} » : après la "
+                "révision des paliers de preuve, les sources ne permettent plus ce "
+                "niveau (règle de la méthodologie, section 2.2).",
+                f'Consensus level lowered from "{level}" to "{new}": after the evidence '
+                "tier revision, the sources no longer permit this level "
+                "(methodology rule, section 2.2).",
                 before,
                 evaluation.get("empirical_support_score"),
                 new,

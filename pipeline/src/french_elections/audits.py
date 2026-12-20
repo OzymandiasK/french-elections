@@ -13,7 +13,7 @@ and `docs/decisions.md` (`D17`):
    `evaluate_inter_rater_reliability`)**: Exact NumPy Krippendorff's alpha (`1 - D_o / D_e`)
    supporting both interval and ordinal metrics with missing ratings.
    P1-6 (keep null pairs in the agreement statistics): the audit counts the pairs with a
-   null score and gives an abstention agreement and an ordinal alpha on support bands.
+   null score and gives an abstention agreement and a nominal alpha on support bands.
 
 All aggregate results strictly conform to the frozen Pydantic v2 audit models in
 `french_elections.schemas` and assemble into `AuditReport` via `build_audit_report`.
@@ -59,8 +59,9 @@ DEFAULT_FRAMING_MAX_DIRECTIONAL_BIAS: float = 3.0
 DEFAULT_MIN_KRIPPENDORFF_ALPHA: float = 0.67
 NULL_VS_NUMERIC_PENALTY: float = 100.0
 
-# P1-6 (keep null pairs): the support bands for the ordinal alpha, from low to high.
-# A null score is its own category, "insufficient". It is at the low end of the order.
+# P1-6 (keep null pairs): the categories of the nominal alpha on support bands.
+# A null score (abstention) is its own category, "insufficient". The alpha is nominal,
+# because an abstention is not a low score.
 INSUFFICIENT_BAND: str = "insufficient"
 SUPPORT_BAND_ORDER: tuple[str, ...] = (
     INSUFFICIENT_BAND,
@@ -133,7 +134,7 @@ class InterRaterReliabilityDetails:
         n_pairs_both_null: Pairs with two null scores.
         abstention_agreement: (both null + both numeric) / all pairs. The share of pairs
             in which the two raters agree to score or to abstain.
-        support_band_alpha: Ordinal Krippendorff alpha on the support bands of all pairs.
+        support_band_alpha: Nominal Krippendorff alpha on the support bands of all pairs.
             A null score is the category "insufficient". None when there is no pair.
     """
 
@@ -922,7 +923,7 @@ def evaluate_counterfactual_framing(
 def krippendorff_alpha(
     ratings_a: Sequence[float | None],
     ratings_b: Sequence[float | None],
-    level: Literal["interval", "ordinal"] = "interval",
+    level: Literal["interval", "ordinal", "nominal"] = "interval",
 ) -> float:
     """Compute exact two-rater Krippendorff's alpha (`1 - D_o / D_e`) using NumPy.
 
@@ -955,8 +956,10 @@ def krippendorff_alpha(
             f"ratings_a (len={len(ratings_a)}) and ratings_b (len={len(ratings_b)}) "
             "must have identical length"
         )
-    if level not in ("interval", "ordinal"):
-        raise ValueError(f"Unsupported measurement level {level!r}; use 'interval' or 'ordinal'")
+    if level not in ("interval", "ordinal", "nominal"):
+        raise ValueError(
+            f"Unsupported measurement level {level!r}; use 'interval', 'ordinal' or 'nominal'"
+        )
 
     paired_rows: list[tuple[float, float]] = []
     for idx, (val_a, val_b) in enumerate(zip(ratings_a, ratings_b, strict=True)):
@@ -997,6 +1000,9 @@ def krippendorff_alpha(
         coords = cumulative_before + 0.5 * marginals
 
     delta_sq = (coords[:, None] - coords[None, :]) ** 2
+    if level == "nominal":
+        # Nominal scale: distance 1 between different categories, 0 for the same one.
+        delta_sq = (unique_values[:, None] != unique_values[None, :]).astype(np.float64)
     observed_num = float(np.sum(coincidence * delta_sq))
     expected_num = float(np.sum(np.outer(marginals, marginals) * delta_sq))
 
@@ -1065,7 +1071,7 @@ def evaluate_inter_rater_reliability_detailed(
         band_alpha = krippendorff_alpha(
             [codes[support_band(entry.gemini_score)] for entry in cross_model_scores],
             [codes[support_band(entry.claude_score)] for entry in cross_model_scores],
-            level="ordinal",
+            level="nominal",
         )
 
     details_fields: dict[str, int | float | None] = {

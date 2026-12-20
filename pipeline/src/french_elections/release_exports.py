@@ -132,7 +132,12 @@ def rebuild_candidates(
             "veracity_summary": summary,
             "updated_at": updated_at.isoformat().replace("+00:00", "Z"),
         }
-        out.append(Candidate.model_validate(new).model_dump(mode="json"))
+        dumped = Candidate.model_validate(new).model_dump(mode="json")
+        if not intervals:
+            # Before schema 0.3.3 the record has no interval keys: keep the old bytes.
+            for key in ("ci_low", "ci_high"):
+                dumped["veracity_summary"].pop(key, None)
+        out.append(dumped)
     return out
 
 

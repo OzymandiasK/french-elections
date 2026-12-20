@@ -933,7 +933,14 @@ class TestKrippendorffAlpha:
         with pytest.raises(ValueError, match="identical length"):
             krippendorff_alpha([1.0, 2.0], [1.0])
         with pytest.raises(ValueError, match="Unsupported measurement level"):
-            krippendorff_alpha([1.0, 2.0], [1.0, 2.0], level="nominal")  # type: ignore[arg-type]
+            krippendorff_alpha([1.0, 2.0], [1.0, 2.0], level="ratio")  # type: ignore[arg-type]
+
+    def test_nominal_level(self) -> None:
+        # P1-6: categories only. Same category = 0 distance, different = 1.
+        assert krippendorff_alpha([0.0, 1.0, 2.0], [0.0, 1.0, 2.0], level="nominal") == 1.0
+        far = krippendorff_alpha([0.0, 1.0, 0.0, 1.0], [0.0, 1.0, 1.0, 0.0], level="nominal")
+        near = krippendorff_alpha([0.0, 1.0, 0.0, 1.0], [0.0, 1.0, 0.0, 0.0], level="nominal")
+        assert far < near < 1.0
         with pytest.raises(ValueError, match="At least one unit"):
             krippendorff_alpha([None, 1.0], [2.0, None])
         with pytest.raises(ValueError, match="finite"):
