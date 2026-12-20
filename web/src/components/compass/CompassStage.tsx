@@ -117,23 +117,6 @@ function splitTwoLines(label: string): string[] {
   return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 }
 
-function wrapLines(str: string, maxChars: number): string[] {
-  const words = str.split(" ");
-  const lines: string[] = [];
-  let cur = "";
-  for (const word of words) {
-    const next = cur ? `${cur} ${word}` : word;
-    if (cur && next.length > maxChars) {
-      lines.push(cur);
-      cur = word;
-    } else {
-      cur = next;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
-
 function toAnchorRect(rect: DOMRect): TooltipAnchorRect {
   return {
     left: rect.left,
@@ -705,15 +688,6 @@ export function CompassStage({
         : null,
     [plotted, selectedId],
   );
-
-  const showAnnotations =
-    !isCompactLayout &&
-    !masked &&
-    selectedDomain === "all" &&
-    selectedSource === "all" &&
-    selectedClaimType === "all" &&
-    isLatestSnapshot &&
-    !showArchived;
 
   const hasPartialCoverageNode = useMemo(
     () => plotted.some((node) => node.isPartialCoverage),
@@ -1348,54 +1322,6 @@ export function CompassStage({
                 </>
               )}
             </g>
-
-            {/* Layer 3: 3 Calm NYT Direct On-Canvas Editorial Callouts (default desktop view only) */}
-            {showAnnotations && (
-              <g className={styles.annotationsLayer} aria-hidden="true">
-                {copy.annotations.map((annot) => {
-                  const ax = xScale(annot.anchorDataX);
-                  const ay = yScale(annot.anchorDataY);
-                  const lx = annot.labelX;
-                  const ly = annot.labelY;
-                  const ctrlX = (ax + lx) * 0.5;
-                  const ctrlY = ly;
-                  const pathD = `M ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${lx.toFixed(1)} ${(ly - 4).toFixed(1)}`;
-                  const textX = annot.textAnchor === "end" ? lx - 6 : lx + 6;
-                  const subLines = wrapLines(annot.subtext, annot.maxChars);
-
-                  return (
-                    <g key={annot.id}>
-                      <path className={styles.annotLeader} d={pathD} />
-                      <circle
-                        className={styles.annotDot}
-                        cx={ax}
-                        cy={ay}
-                        r={2.1}
-                      />
-                      <text
-                        className={styles.annotTitle}
-                        x={textX}
-                        y={ly - 2}
-                        textAnchor={annot.textAnchor}
-                      >
-                        {annot.title}
-                      </text>
-                      {subLines.map((line, idx) => (
-                        <text
-                          key={`${annot.id}-sub-${idx}`}
-                          className={styles.annotSub}
-                          x={textX}
-                          y={ly + 12 + idx * 13}
-                          textAnchor={annot.textAnchor}
-                        >
-                          {line}
-                        </text>
-                      ))}
-                    </g>
-                  );
-                })}
-              </g>
-            )}
 
             {/* Layer 4: Open-Paper Exact-Coordinate Anchor Pins & Hairline Tethers */}
             <g aria-hidden="true">

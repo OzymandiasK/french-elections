@@ -28,18 +28,6 @@ export type ClaimTypeFilterKey =
 export type AxisPoleKey = "xLeft" | "xRight" | "yTop" | "yBottom";
 export type PopoverKind = "domain" | "source" | "claimType" | "timeline";
 
-export interface EditorialAnnotationSpec {
-  id: string;
-  anchorDataX: number;
-  anchorDataY: number;
-  labelX: number;
-  labelY: number;
-  textAnchor: "start" | "end";
-  maxChars: number;
-  title: string;
-  subtext: string;
-}
-
 export interface CompassCopy {
   lensPrefix: string;
   lensNavAriaLabel: string;
@@ -63,7 +51,6 @@ export interface CompassCopy {
     AxisPoleKey,
     { pole: string; axisTitle: string; body: string }
   >;
-  annotations: readonly EditorialAnnotationSpec[];
   tooltip: {
     veracityLabel: string;
     pollingLabel: string;
@@ -211,41 +198,6 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         body: "Priorité à l’ordre régalien, à la souveraineté nationale, au contrôle strict des frontières et aux repères traditionnels. Les quadrants restent dépourvus d’étiquette idéologique.",
       },
     },
-    annotations: [
-      {
-        id: "left-economic-gap",
-        anchorDataX: -0.77,
-        anchorDataY: 0.66,
-        labelX: 286,
-        labelY: 214,
-        textAnchor: "start",
-        maxChars: 34,
-        title: "Des gauches économiquement écartées",
-        subtext: "Proches sur l’axe culturel, distinctes sur le rôle de l’État",
-      },
-      {
-        id: "sovereignist-pole",
-        anchorDataX: -0.02,
-        anchorDataY: -0.82,
-        labelX: 548,
-        labelY: 360,
-        textAnchor: "end",
-        maxChars: 33,
-        title: "Pôle souverainiste au bas de l’axe culturel",
-        subtext: "Position médiane sur l’économie, ancrage régalien marqué",
-      },
-      {
-        id: "market-right-cluster",
-        anchorDataX: 0.54,
-        anchorDataY: -0.39,
-        labelX: 822,
-        labelY: 336,
-        textAnchor: "end",
-        maxChars: 30,
-        title: "Concentration libérale à droite",
-        subtext: "Cinq candidatures regroupées vers l’économie de marché",
-      },
-    ],
     tooltip: {
       veracityLabel: "Véracité pondérée",
       pollingLabel: "Sondages",
@@ -461,41 +413,6 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         body: "Priority to law-and-order authority, national sovereignty, strict border control, and traditional norms. Quadrants remain strictly free of loaded ideological labels.",
       },
     },
-    annotations: [
-      {
-        id: "left-economic-gap",
-        anchorDataX: -0.77,
-        anchorDataY: 0.66,
-        labelX: 286,
-        labelY: 214,
-        textAnchor: "start",
-        maxChars: 34,
-        title: "An economically split left",
-        subtext: "Close on cultural autonomy, apart on state intervention",
-      },
-      {
-        id: "sovereignist-pole",
-        anchorDataX: -0.02,
-        anchorDataY: -0.82,
-        labelX: 548,
-        labelY: 360,
-        textAnchor: "end",
-        maxChars: 32,
-        title: "Sovereignist pole on the cultural axis",
-        subtext: "Near-median on economics, anchored at traditional authority",
-      },
-      {
-        id: "market-right-cluster",
-        anchorDataX: 0.54,
-        anchorDataY: -0.39,
-        labelX: 822,
-        labelY: 336,
-        textAnchor: "end",
-        maxChars: 30,
-        title: "Crowded pro-market right",
-        subtext: "Five contenders clustered toward market liberalisation",
-      },
-    ],
     tooltip: {
       veracityLabel: "Weighted veracity",
       pollingLabel: "Polling",
