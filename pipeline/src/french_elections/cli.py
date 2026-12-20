@@ -40,7 +40,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from french_elections import consistency_release, stance_release
+from french_elections import consistency_release, release_exports, stance_release
 from french_elections.audits import (
     DEFAULT_MIN_KRIPPENDORFF_ALPHA,
     DEFAULT_MIN_SYMMETRY_INDEX,
@@ -199,6 +199,7 @@ app.add_typer(portraits_app, name="portraits")
 app.add_typer(retrieval_cli.app, name="retrieval")
 app.add_typer(claims_v1_cli.app, name="claims")
 app.add_typer(consistency_release.app, name="consistency-release")
+app.add_typer(release_exports.app, name="release-exports")
 app.add_typer(stance_release.app, name="stance-release")
 
 
