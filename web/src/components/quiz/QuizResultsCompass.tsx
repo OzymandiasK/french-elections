@@ -18,6 +18,10 @@ import {
   type RankedMatchResult,
 } from "@/lib/math";
 import { formatCoord, formatNumber, formatPercent } from "@/lib/typography";
+import {
+  formatIntervalLabel,
+  intervalAppliesToScore,
+} from "@/lib/veracity-uncertainty";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
 import { getQuizCopy } from "./copy";
@@ -855,6 +859,20 @@ export function QuizResultsCompass({
                         locale,
                         0,
                       )}${
+                        intervalAppliesToScore(
+                          hoveredEntry.cand.veracityUncertainty,
+                          hoveredEntry.cand.veracity.weighted_score,
+                          hoveredEntry.cand.veracity.scored_claim_count,
+                        ) && hoveredEntry.cand.veracityUncertainty
+                          ? ` (${formatIntervalLabel(
+                              hoveredEntry.cand.veracityUncertainty
+                                .ciLow as number,
+                              hoveredEntry.cand.veracityUncertainty
+                                .ciHigh as number,
+                              locale,
+                            )}, ${hoveredEntry.cand.veracity.scored_claim_count} ${locale === "fr" ? "aff." : "claims"})`
+                          : ""
+                      }${
                         isPilotVeracitySample(
                           hoveredEntry.cand.veracity.scored_claim_count,
                         )

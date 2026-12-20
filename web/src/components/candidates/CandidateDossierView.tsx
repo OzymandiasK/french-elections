@@ -25,6 +25,10 @@ import {
   pickLocaleText,
 } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
+import {
+  BalancedScoreLine,
+  VeracityUncertainty,
+} from "@/components/veracity/VeracityUncertainty";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
 import {
@@ -488,6 +492,13 @@ export function CandidateDossierView({
                   {tTiers(candidate.veracity.support_tier)}
                 </span>
               </div>
+              <VeracityUncertainty
+                uncertainty={candidate.veracityUncertainty}
+                veracity={candidate.veracity}
+                locale={locale}
+                variant="full"
+                showFewClaimsNote={false}
+              />
               <p className="tabular mb-0 mt-1.5 text-[0.78rem] text-[var(--ink-muted)]">
                 {candidate.veracity.scored_claim_count}{" "}
                 {copy.veracityScoredCount}
@@ -507,6 +518,11 @@ export function CandidateDossierView({
                   {copy.veracityPilotNote}
                 </p>
               )}
+
+              <BalancedScoreLine
+                uncertainty={candidate.veracityUncertainty}
+                locale={locale}
+              />
 
               {/* 2D Consensus Strength Stacked Hairline Bar */}
               {totalConsensusCounts > 0 && (

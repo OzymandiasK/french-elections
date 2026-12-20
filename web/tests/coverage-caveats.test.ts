@@ -144,11 +144,11 @@ describe("coverage & pilot-veracity methodological caveats", () => {
       assert.equal(/riner/i.test(en), false);
     });
 
-    it("formats pilot-sample veracity labels with U+202F thin no-break spaces in FR", () => {
+    it("formats the single few-claims mark in FR and EN", () => {
       const fr = formatPilotVeracityLabel(4, "fr");
       const en = formatPilotVeracityLabel(4, "en");
-      assert.equal(fr, "Échantillon pilote · N\u202F=\u202F4");
-      assert.equal(en, "Pilot sample · N = 4");
+      assert.equal(fr, "Peu d’affirmations (4)");
+      assert.equal(en, "Few claims (4)");
     });
   });
 

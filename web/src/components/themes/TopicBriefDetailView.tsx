@@ -9,10 +9,10 @@ import type { EvidenceTier, TopicBriefSeed } from "@/lib/schemas";
 import {
   formatEditorialDate,
   formatLocalizedUnit,
-  formatPercent,
   formatQuote,
   pickLocaleText,
 } from "@/lib/typography";
+import { formatClaimScorePercent } from "@/lib/veracity-uncertainty";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import {
@@ -417,7 +417,7 @@ export function TopicBriefDetailView({
                           {evalScore != null && evalTier ? (
                             <span className="font-serif italic text-[var(--accent)]">
                               {copy.claimEvaluatedScore(
-                                formatPercent(evalScore, locale, 0),
+                                formatClaimScorePercent(evalScore, locale),
                               )}{" "}
                               · {tSupportTiers(evalTier)}
                             </span>

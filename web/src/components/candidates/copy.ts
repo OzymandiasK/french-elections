@@ -295,7 +295,8 @@ export const CANDIDATE_COPY = {
       "la position sur la boussole repose sur un nombre limité de prises de position publiques vérifiées et pourra évoluer à mesure que le programme se précise.",
     veracityScoredCount: "affirmations évaluées",
     veracityNormativeExcluded: "valeurs normatives hors score",
-    veracityPilotNote: "score indicatif sous le seuil de 8 affirmations évaluées.",
+    veracityPilotNote:
+      "score indicatif sous le seuil de 8 affirmations évaluées\u202F; l’intervalle n’est pas fiable.",
     veracityPendingDetail:
       "Aucune note n’est affichée avant la fin de l’arbitrage croisé indépendant à l’aveugle.",
     veracityExtractedSingular: "affirmation primaire extraite",
@@ -374,6 +375,14 @@ export const CANDIDATE_COPY = {
     claimBlindToken: "Jeton d’évaluation",
     claimPrimarySource: "Source primaire",
     claimArchiveSnapshot: "Archive horodatée",
+    claimArchiveLocalCopy: "copie locale",
+    claimCitationQuoteLabel: "Citation exacte de la source",
+    claimCitationExcerptLabel: "Résumé de la source",
+    claimCitationExcerptNote:
+      "Résumé rédigé par l’équipe, parfois une paraphrase\u202F: il ne remplace pas la citation exacte.",
+    claimCitationMasked:
+      "Citation exacte et résumé de la source sont voilés en Mode Masqué.",
+    claimCitationPublishedOn: "publié le",
     claimSteelmanHeading: "Défense charitable (Steelman)",
     claimCounterHeading: "Contre-expertise critique",
     claimSynthesisHeading: "Synthèse empirique",
@@ -522,7 +531,8 @@ export const CANDIDATE_COPY = {
       "compass placement rests on a limited set of verified public stances and may shift as fuller manifesto positions are documented.",
     veracityScoredCount: "evaluated claims",
     veracityNormativeExcluded: "normative values excluded",
-    veracityPilotNote: "indicative score below the 8-claim reliability threshold.",
+    veracityPilotNote:
+      "indicative score below the 8-claim reliability threshold; the interval is not reliable.",
     veracityPendingDetail:
       "No score displays prior to independent blinded cross-model reconciliation.",
     veracityExtractedSingular: "primary claim extracted",
@@ -601,6 +611,14 @@ export const CANDIDATE_COPY = {
     claimBlindToken: "Audit token",
     claimPrimarySource: "Primary source",
     claimArchiveSnapshot: "Archived snapshot",
+    claimArchiveLocalCopy: "local copy",
+    claimCitationQuoteLabel: "Exact quote from the source",
+    claimCitationExcerptLabel: "Source summary",
+    claimCitationExcerptNote:
+      "A summary written by the team. It can be a paraphrase and does not replace the exact quote.",
+    claimCitationMasked:
+      "The exact quote and the source summary are veiled in Masked Mode.",
+    claimCitationPublishedOn: "published on",
     claimSteelmanHeading: "Charitable case (Steelman)",
     claimCounterHeading: "Critical counter-evidence",
     claimSynthesisHeading: "Empirical synthesis",
