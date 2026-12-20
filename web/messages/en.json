@@ -222,13 +222,6 @@
     "resetQuiz": "Start over",
     "resultsHeading": "Your placement on the 2027 compass",
     "matchesHeading": "Candidate agreement (weighted average)",
-    "likert": {
-      "-1": "Strongly disagree",
-      "-0.5": "Somewhat disagree",
-      "0": "Neutral / Mixed",
-      "0.5": "Somewhat agree",
-      "1": "Strongly agree"
-    },
     "scienceAccordionTitle": "What does scientific literature say about these topics?",
     "optInSampleNotice": "CNIL compliance: aggregate respondent distributions display only once 25 responses are reached and reflect an opt-in web sample rather than a representative poll."
   },

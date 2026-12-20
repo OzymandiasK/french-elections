@@ -222,13 +222,6 @@
     "resetQuiz": "Recommencer",
     "resultsHeading": "Votre position sur la boussole 2027",
     "matchesHeading": "Proximité par candidat (accord pondéré)",
-    "likert": {
-      "-1": "Pas du tout d’accord",
-      "-0.5": "Plutôt pas d’accord",
-      "0": "Neutre / Mitigé",
-      "0.5": "Plutôt d’accord",
-      "1": "Tout à fait d’accord"
-    },
     "scienceAccordionTitle": "Que dit la littérature scientifique sur ces sujets\u202f?",
     "optInSampleNotice": "Conformité CNIL\u202f: les distributions agrégées de répondants ne sont affichées qu’à partir de 25 participations et reflètent un échantillon web volontaire, non un sondage représentatif."
   },
