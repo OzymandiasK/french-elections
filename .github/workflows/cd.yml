@@ -38,7 +38,7 @@ on:
         description: "Export bundle version under data/exports/<version>/"
         type: string
         required: false
-        default: "v0.2.0"
+        default: "v0.3.2"
       update_latest_exports:
         description: "Also mirror published exports to gs://${EXPORT_BUCKET}/latest/ (--update-latest)"
         type: boolean
@@ -748,7 +748,7 @@ jobs:
           | **Image Tag** | \`${IMAGE_TAG}\` (skip-build: \`${SKIP_BUILD}\`) |
           | **Active Revision** | \`${REVISION}\` |
           | **Production URL** | ${PROD_URL} |
-          | **Exports Published** | \`${PUBLISH_EXPORTS:-false}\` (version: \`${EXPORT_VERSION:-v0.2.0}\`) |
+          | **Exports Published** | \`${PUBLISH_EXPORTS:-false}\` (version: \`${EXPORT_VERSION:-v0.3.2}\`) |
           | **Verification** | \`infra/04-verify-production.sh\` (strictly read-only, zero \`--smoke-write\`, CNIL zero-cookie + CSP/HSTS passed) |
 
           ### Instant Rollback Command

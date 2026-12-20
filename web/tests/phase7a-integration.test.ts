@@ -538,30 +538,31 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the published 4-pillar audit-v0.2.0 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.2 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.2.0");
-    assert.equal(audit.corpus_version, "0.2.0");
+    assert.equal(audit.report_id, "audit-v0.3.2");
+    assert.equal(audit.corpus_version, "0.3.2");
     assert.equal(audit.total_candidates, 12);
-    assert.equal(audit.total_claims, 108);
-    assert.equal(audit.total_citations, 802);
+    assert.equal(audit.total_claims, 154);
+    assert.equal(audit.total_citations, 1157);
     assert.equal(audit.citation_gate_pass_rate, 1);
     assert.equal(audit.bilingual_parity_pass_rate, 1);
     assert.equal(audit.french_typography_issue_count, 0);
     assert.equal(audit.overall_passed, false);
 
-    // Pillar 1: Combined Batch 001 + Batch 002 IRR (99 doubly-numeric pairs)
+    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (141 doubly-numeric pairs)
     assert.ok(audit.inter_rater_reliability);
-    assert.equal(audit.inter_rater_reliability.paired_claim_count, 99);
+    assert.equal(audit.inter_rater_reliability.paired_claim_count, 141);
     assert.ok(audit.inter_rater_reliability.krippendorff_alpha >= 0.85);
 
     // Pillar 2: 12-candidate Coverage Symmetry (0 blocking gaps, 1 non-blocking riner partial_program note)
     assert.equal(audit.coverage_symmetry.min_claims_per_candidate, 4);
-    assert.equal(audit.coverage_symmetry.max_claims_per_candidate, 10);
-    assert.ok(audit.coverage_symmetry.symmetry_index >= 0.85);
+    assert.equal(audit.coverage_symmetry.max_claims_per_candidate, 17);
+    // D17 acceptance rule: symmetry index of at least 0.70 (DEFAULT_MIN_SYMMETRY_INDEX).
+    assert.ok(audit.coverage_symmetry.symmetry_index >= 0.7);
 
     const { blockingGaps, partialProgramNotes } = partitionSymmetryGaps(
       audit.coverage_symmetry.gaps,
