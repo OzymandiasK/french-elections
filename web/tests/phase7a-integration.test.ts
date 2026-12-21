@@ -83,7 +83,7 @@ describe("Phase 7A — Quiz tier schema contracts", () => {
 // ---------------------------------------------------------------------------
 
 describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
-  it("hydrates all 40/40 quiz items with 12 declared candidates each (394 non-null, 86 null)", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (390 non-null, 90 null)", () => {
     const seedPath = path.resolve(
       process.cwd(),
       "..",
@@ -135,8 +135,8 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
 
     assert.equal(totalSlots, 480);
-    assert.equal(nonNullSlots, 394);
-    assert.equal(nullSlots, 86);
+    assert.equal(nonNullSlots, 390);
+    assert.equal(nullSlots, 90);
   });
 
   it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {
@@ -549,13 +549,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the 4-pillar audit-v0.3.3 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.4 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.3.3");
-    assert.equal(audit.corpus_version, "0.3.3");
+    assert.equal(audit.report_id, "audit-v0.3.4");
+    assert.equal(audit.corpus_version, "0.3.4");
     assert.equal(audit.total_candidates, 12);
     assert.equal(audit.total_claims, 151);
     assert.equal(audit.total_citations, 1129);

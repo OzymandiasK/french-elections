@@ -4,25 +4,29 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
-## [v0.3.4] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+## [v0.3.4] — release candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
 
-Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recovery-v0.3.4-plan.md`](plans/coverage-recovery-v0.3.4-plan.md); deviations 45 to 48 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); run record section "Coverage recovery v0.3.4"). Claims and veracity scores do not change.
+Owner decision 2026-12-21: v0.3.3 and v0.3.4 go out together as v0.3.4. The live site is on v0.3.0, so this release also brings v0.3.1 and v0.3.2.
 
-### Changed — positions (deviations 45 to 48)
-- 33 of the 119 empty cells get a value: 394 values, 86 `null` (before 361 and 119). No existing value changes. 23 come from old quotes and a new search (deviations 45 and 46), 10 from video captions (deviations 47 and 48).
-- By candidate: Philippe 26 → 38 of 40, Attal 34 → 37, Roussel 30 → 34, Villepin 27 → 31, Zemmour 27 → 31, Le Pen 30 → 33, Riner 6 → 9 (Riner stays below the 50 % coverage rule and has no rank).
+Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recovery-v0.3.4-plan.md`](plans/coverage-recovery-v0.3.4-plan.md); deviations 45 to 49 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); run record section "Coverage recovery v0.3.4"). Claims and veracity scores do not change.
+
+### Changed — positions (deviations 45 to 49)
+- 29 of the 119 empty cells get a value: 390 values, 90 `null` (before 361 and 119). No existing value changes. 23 come from old quotes and a new search (deviations 45 and 46), 6 from video captions (deviations 47 to 49).
+- By candidate: Philippe 26 → 37 of 40, Attal 34 → 37, Roussel 30 → 33, Villepin 27 → 30, Zemmour 27 → 31, Le Pen 30 → 32, Riner 6 → 9 (Riner stays below the 50 % coverage rule and has no rank).
 - Sources of the 23 values: 20 old v0.3.0 quotes checked again (R2) and a new Helium High search of 99 cells (R4). R1 (glued page text) gave 0 cells; R3 (YouTube captions) was blocked by HTTP 429 at first; see the caption round.
 - The first coding round failed the agreement gate (kappa 0.554 < 0.67; alpha 0.955). Deviation 46, set after the gate result: only the 24 cells that both coders valued are kept; the 26 other cells stay empty. After an independent review, the owner also dropped the one cell whose final value matched neither coder (philippe q-core-14), so 23 values remain. Each new rationale names this rule.
 - All 23 quotes pass G5 (the page answers) and G6 (a Wayback copy; 6 saved with Save Page Now). The date of attal q-deep-03 comes from the official Assemblée page (19 July 2023), not the T0 fallback.
-- Caption round (R3): Gemini Helium High searched the captions of 312 videos for the 96 cells that were still empty. The rules were fixed before any model call (deviation 47). 24 quotes in 13 cells; the agreement gate passed (kappa 1.0, alpha 0.970, small sample). 11 values passed the keep rule. The owner left out philippe q-deep-06 after the hand check, because its value misleads (deviation 48, post hoc). All 10 quotes pass G5 and G6. The quotes keep the transcription errors of the captions, and each rationale says so.
-- CHES check: mean distance 0.206 → 0.200, GAL-TAN error 0.116 → 0.104, economic rank correlation 0.88 → 0.83.
+- Caption round (R3): Gemini Helium High searched the captions of 312 videos for the 96 cells that were still empty. The rules were fixed before any model call (deviation 47). 24 quotes in 13 cells; the agreement gate passed (kappa 1.0, alpha 0.970, small sample). 11 values passed the keep rule. The owner left out philippe q-deep-06 after the hand check, because its value misleads (deviation 48, post hoc). Gate G11 (Gemini on Vertex AI confirms the words and the speaker of each video quote, 0.38 USD) then removed 4 of the 10 other values: 3 quotes have a caption error in a name or a key word, and 1 has an unknown second speaker (deviation 49; deviation 47 had left G11 out by mistake). The 6 remaining quotes pass G5, G6 and G11. They keep small caption errors, and each rationale says so.
+- CHES check: mean distance 0.206 → 0.199, GAL-TAN error 0.116 → 0.103, economic rank correlation 0.88 → 0.87.
 
 ### Added — data and tools
 - `stance-release write` accepts more than one `--supplement` and `--supplement-gates`; `stance_evidence.json` lists the later hashes in `supplement_sha256_more`.
-- Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/` and the deploy default stay on v0.3.3 until the owner decides the release.
-- Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Anthropic API cost 0.20 USD (coder A batch).
+- `stance-release write` refuses a supplement quote from YouTube without a `verified` G11 result.
+- The method page and `methodology.md` describe both supplement searches.
+- Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.4. Not published.
+- Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Cost: 0.27 USD Anthropic API (coder A, 2 batches) and 0.38 USD Vertex AI (G11).
 
-## [v0.3.3] — not released (branch `claude/veracity-p1-p3-929aa2`, waits for the owner)
+## [v0.3.3] — no separate release, part of v0.3.4
 
 Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
 

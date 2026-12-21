@@ -78,9 +78,9 @@ def test_ches_reference_is_none_without_ches() -> None:
     assert rx.ches_reference(seed, "b") == (0.5, -0.25)
 
 
-def test_latest_audit_mirrors_the_v033_bundle() -> None:
+def test_latest_audit_mirrors_the_v034_bundle() -> None:
     latest = (EXPORTS / "latest" / "audit_report.json").read_bytes()
-    assert latest == (EXPORTS / "v0.3.3" / "audit_report.json").read_bytes()
+    assert latest == (EXPORTS / "v0.3.4" / "audit_report.json").read_bytes()
 
 
 def test_committed_v033_candidates_come_from_the_live_claims() -> None:
@@ -103,7 +103,7 @@ def test_committed_v033_candidates_come_from_the_live_claims() -> None:
 
 
 def test_committed_v034_candidates_come_from_the_live_seed() -> None:
-    """v0.3.4 changes only the stances (deviations 45 to 48): 33 new values."""
+    """v0.3.4 changes only the stances (deviations 45 to 49): 29 new values."""
     claims = [
         Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
     ]

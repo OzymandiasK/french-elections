@@ -1,6 +1,6 @@
 # Coverage recovery plan (v0.3.4)
 
-Status: approved 2026-12-20; steps R1 to R5 done on 2026-12-21. Result: 33 new values, 394 of 480 cells. R2 and R4 gave 23 values (deviation 46, post hoc, after the agreement gate failed; one cell dropped after the review). R3 gave 10 values from the captions of 312 videos (deviation 47, agreement gate passed; deviation 48, post hoc, leaves out philippe q-deep-06). Not released. Deviation 45 holds the fixed rules. First written 2026-12-20 16:05 UTC as "v0.3.3". Updated 2026-12-20 19:30 UTC as v0.3.4, after the merge of the veracity fixes.
+Status: approved 2026-12-20; steps R1 to R5 done on 2026-12-21. Result: 29 new values, 390 of 480 cells. R2 and R4 gave 23 values (deviation 46, post hoc, after the agreement gate failed; one cell dropped after the review). R3 gave 6 values from the captions of 312 videos (deviation 47, agreement gate passed; deviation 48, post hoc, leaves out philippe q-deep-06; deviation 49, gate G11 removes 4 values). Not released. Deviation 45 holds the fixed rules. First written 2026-12-20 16:05 UTC as "v0.3.3". Updated 2026-12-20 19:30 UTC as v0.3.4, after the merge of the veracity fixes.
 
 Branch `claude/retrieval-part-a-be9d48` at `2ed7605`. This commit merges the veracity P1 to P3 branch (`claude/veracity-p1-p3-929aa2`, v0.3.3 claims data, deviations 36 to 44) into the v0.3.2 branch.
 
@@ -137,9 +137,9 @@ G1 is the check that the quote is an exact copy of the stored page text.
 ## 6. Release order
 
 - v0.3.3 (veracity fixes) and v0.3.4 (positions) are on the same branch.
-- Two options for the owner:
-  - Release v0.3.3 first, then v0.3.4 when this plan ends.
-  - Release both together as v0.3.4. The changelog then keeps the two entries.
+- Owner decision 2026-12-21: release both together as v0.3.4. The changelog keeps the two entries.
+- The release is prepared on the branch: `latest/audit_report.json` and the default in `cd.yml` are v0.3.4.
+- No push, tag, merge or deploy before the owner reviews the local app. A push of a `v*` tag starts the deploy workflow.
 
 ## 7. What this plan does not solve
 
@@ -150,4 +150,4 @@ G1 is the check that the quote is an exact copy of the stored page text.
 ## 8. Decision needed
 
 - Approved by the owner on 2026-12-20, with coder A through the API and no R0.
-- Still open: the release order (section 6).
+- Release order decided on 2026-12-21 (section 6). Still open: the owner's local review, then the release.

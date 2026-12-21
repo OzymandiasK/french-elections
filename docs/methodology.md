@@ -1,7 +1,7 @@
 # Scientific Methodology & Epistemic Specification
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
-**Version:** 0.8.0 (Updated 2026-12-20, veracity review P1 to P3, data v0.3.3)
+**Version:** 0.8.0 (Updated 2026-12-21, claims data v0.3.3, positions data v0.3.4)
 
 ---
 
@@ -232,6 +232,15 @@ Each stream has the same limit for each candidate and for each outlet group. A f
 
 A position without a checked quote shows the label "evidence under review". The site does not hide the position. The label tells the reader that no published quote supports it yet.
 
-### 7.5 Replay
+### 7.5 Supplement searches
+
+Two later searches filled cells that the main run left `null`. They use statements since 2022-01-01. A cell that already has a value never changes.
+
+- **First search (v0.3.1, deviation 22):** at most 10 empty cells for each candidate, drawn at random with a fixed seed.
+- **Second search (v0.3.4, deviations 45 to 49):** every cell that was still empty.
+  - One part used old quotes and open pages. Its agreement check failed (kappa 0.554, limit 0.67). Only cells that both coders valued were kept. This rule came after the result, and each rationale says so.
+  - One part used the captions of videos. Its agreement check passed. Each quote also needs G11.
+
+### 7.6 Replay
 
 The scripts and the frozen files give the same values again. The stored requests and answers of the video check make the replay possible. Model reading is not fully deterministic. The report publishes the measured difference between runs.

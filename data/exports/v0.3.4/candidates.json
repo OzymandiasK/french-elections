@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-21T14:03:54.240580Z",
+  "exported_at": "2026-12-21T14:25:27.352431Z",
   "filters_applied": {},
   "record_count": 12,
   "records": [
@@ -1812,10 +1812,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.058 (ΔX = -0.057, ΔY = -0.012).",
-          "fr": "Écart CHES : d = 0,058 (ΔX = -0,057, ΔY = -0,012)."
+          "en": "CHES delta: d = 0.057 (ΔX = -0.057, ΔY = +0.006).",
+          "fr": "Écart CHES : d = 0,057 (ΔX = -0,057, ΔY = +0,006)."
         },
-        "ches_delta": 0.05829063679970794,
+        "ches_delta": 0.057460484104818445,
         "ches_reference_x": 0.2,
         "ches_reference_y": -0.6727,
         "domain_breakdowns": {
@@ -1835,9 +1835,9 @@
             "y": -0.5
           },
           "energy_climate": {
-            "item_count": 4,
+            "item_count": 3,
             "x": 0.5,
-            "y": -0.6428571428571429
+            "y": -0.5
           },
           "europe_foreign": {
             "item_count": 5,
@@ -1864,7 +1864,7 @@
         "marpor_reference_x": null,
         "marpor_reference_y": null,
         "x": 0.14285714285714285,
-        "y": -0.6842105263157895
+        "y": -0.6666666666666666
       },
       "fiscal_summary": null,
       "id": "lepen",
@@ -3650,10 +3650,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.319 (ΔX = +0.021, ΔY = -0.318).",
-          "fr": "Écart CHES : d = 0,319 (ΔX = +0,021, ΔY = -0,318)."
+          "en": "CHES delta: d = 0.318 (ΔX = -0.010, ΔY = -0.318).",
+          "fr": "Écart CHES : d = 0,318 (ΔX = -0,010, ΔY = -0,318)."
         },
-        "ches_delta": 0.31873818258463105,
+        "ches_delta": 0.31820595024257464,
         "ches_reference_x": 0.36,
         "ches_reference_y": -0.06,
         "domain_breakdowns": {
@@ -3663,8 +3663,8 @@
             "y": 0.0
           },
           "economy_tax": {
-            "item_count": 5,
-            "x": 0.7,
+            "item_count": 4,
+            "x": 0.625,
             "y": 0.0
           },
           "education": {
@@ -3701,7 +3701,7 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.38095238095238093,
+        "x": 0.35,
         "y": -0.3780487804878049
       },
       "fiscal_summary": null,
@@ -5103,10 +5103,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.189 (ΔX = +0.150, ΔY = -0.114).",
-          "fr": "Écart CHES : d = 0,189 (ΔX = +0,150, ΔY = -0,114)."
+          "en": "CHES delta: d = 0.185 (ΔX = +0.146, ΔY = -0.114).",
+          "fr": "Écart CHES : d = 0,185 (ΔX = +0,146, ΔY = -0,114)."
         },
-        "ches_delta": 0.18887225921106668,
+        "ches_delta": 0.1851062945359142,
         "ches_reference_x": -0.7455,
         "ches_reference_y": 0.2909,
         "domain_breakdowns": {
@@ -5121,7 +5121,7 @@
             "y": 0.0
           },
           "education": {
-            "item_count": 3,
+            "item_count": 2,
             "x": -0.5,
             "y": 0.0
           },
@@ -5154,7 +5154,7 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.5952380952380952,
+        "x": -0.6,
         "y": 0.17647058823529413
       },
       "fiscal_summary": null,
@@ -5853,9 +5853,9 @@
             "y": 0.21428571428571427
           },
           "europe_foreign": {
-            "item_count": 5,
-            "x": 0.2,
-            "y": 0.25
+            "item_count": 4,
+            "x": 0.0,
+            "y": 0.21428571428571427
           },
           "health": {
             "item_count": 2,
@@ -5876,8 +5876,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.05,
-        "y": 0.26666666666666666
+        "x": -0.07894736842105263,
+        "y": 0.25862068965517243
       },
       "fiscal_summary": null,
       "id": "villepin",

@@ -25,11 +25,13 @@ from french_elections import compass_math
 from french_elections.config import DATA_DIR
 from french_elections.retrieval import core
 from french_elections.retrieval.core import RUN_DIR
+from french_elections.retrieval.freeze import on_host
 from french_elections.schemas import QuizItem
 from french_elections.typography import check_french_typography, format_french_typography
 
 NNBSP: Final[str] = " "
 PROTOCOL_REF: Final[str] = "D49"
+VIDEO_HOSTS: Final[tuple[str, ...]] = ("youtube.com", "m.youtube.com", "youtu.be")
 
 REASON_FR: Final[dict[str, str]] = {
     "support_all": "les déclarations retenues soutiennent toutes les clauses centrales de l’item",
@@ -346,6 +348,8 @@ def apply_supplement_gates(
     G5 (the page answers today, or a working archive copy exists) must pass for each
     supplement quote. G6 (a Wayback copy) never removes a quote (protocol section 10): a
     pass writes the archive address, a failure keeps ``null`` and stores the reason.
+    G11 (Gemini confirms the words and the speaker of a video) must be ``verified`` for
+    each supplement quote from YouTube (D37, deviation 49).
     """
     rows = {r["cell"]: r for r in gate_rows}
     cells = []
@@ -359,6 +363,9 @@ def apply_supplement_gates(
             raise ValueError(f"supplement cell {cell['cell']} has no G5/G6 row")
         if row["url"] != quote["url"]:
             raise ValueError(f"supplement cell {cell['cell']}: gate URL is not the quote URL")
+        is_video = any(on_host(str(quote["url"]), h) for h in VIDEO_HOSTS)
+        if is_video and quote.get("g11") != "verified":
+            raise ValueError(f"supplement cell {cell['cell']}: video quote without gate G11")
         if not row["g5_pass"]:
             raise ValueError(f"supplement cell {cell['cell']} fails gate G5: {row['g5_detail']}")
         new_quote = dict(quote)

@@ -241,6 +241,17 @@ def test_supplement_gates_refuse_g5_failure_and_missing_rows() -> None:
         sr.apply_supplement_gates(ev, [_gate("a|q-2", "https://b.fr/p", True, True)])
 
 
+def test_supplement_gates_refuse_a_video_quote_without_g11() -> None:
+    url = "https://www.youtube.com/watch?v=abc"
+    quote = {"url": url, "archive_url": None, "text": "t"}
+    ev = {"cells": [{**_sup_cell("a|q-2", 0.5, ["supplement"]), "quote": quote}]}
+    with pytest.raises(ValueError, match="without gate G11"):
+        sr.apply_supplement_gates(ev, [_gate("a|q-2", url, True, True)])
+    ev["cells"][0]["quote"] = {**quote, "g11": "verified"}
+    out = sr.apply_supplement_gates(ev, [_gate("a|q-2", url, True, True)])
+    assert out["cells"][0]["quote"]["archive_url"]
+
+
 def test_supplement_gates_keep_an_existing_archive() -> None:
     quote = {"url": "https://a.fr/p", "archive_url": "https://web.archive.org/web/1/x", "text": "t"}
     ev = {"cells": [{**_sup_cell("a|q-2", 0.5, ["supplement"]), "quote": quote}]}

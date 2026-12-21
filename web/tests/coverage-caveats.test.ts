@@ -84,19 +84,19 @@ describe("coverage & pilot-veracity methodological caveats", () => {
     it("does not trigger partial coverage for high-coverage active contenders across all 40 items", () => {
       const corpus = getCorpusData();
       // v0.3.4 values (retrieval protocol v1, supplement search of deviation 22 and coverage
-      // rounds of deviations 45 to 48).
+      // rounds of deviations 45 to 49).
       const expectedCounts: Record<string, number> = {
         melenchon: 40,
         lisnard: 40,
         retailleau: 39,
         attal: 37,
         "dupont-aignan": 34,
-        villepin: 31,
-        lepen: 33,
-        roussel: 34,
+        villepin: 30,
+        lepen: 32,
+        roussel: 33,
         glucksmann: 28,
         zemmour: 31,
-        philippe: 38,
+        philippe: 37,
       };
       for (const [id, expected] of Object.entries(expectedCounts)) {
         const cand = corpus.candidates.find((c) => c.id === id);

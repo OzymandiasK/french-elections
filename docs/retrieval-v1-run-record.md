@@ -706,6 +706,15 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
   - Bundle `data/exports/v0.3.4/` rebuilt: 15 files, 0 SHA-256 mismatches; manifest `6444d590518d`, audit `cbfced286eeb`, candidates `86d45bfac5cd`. The audit differs from the earlier v0.3.4 audit only in `generated_at`.
   - A web test failed: with its fixed synthetic answers, roussel goes from 21.25/42 to 21.5/43 = 50 % and ties with glucksmann (18.5/37), so rule D48 (no first place in the statistics for a tie) gives `null`. This is correct. The test now checks the rule. Tie rate for 4,000 random 40-answer sets: 0.80 % before, 0.68 % after.
   - Checks: pipeline 1,208 passed, 2 skipped, 1 known worktree failure (`test_schemas::test_repo_and_data_paths`); ruff clean; validate-all 10 passed, 1 warning (q-deep-16). Web 166 of 166; tsc and lint pass.
+- **Caption round, gate G11 (deviation 49; this replaces the results of the integration above, commit `674fa0b`):**
+  - Fault: deviation 47 left out G11 (`D37`), which the plan and the method page require. Found during the release preparation. Rules committed before any call (`cdc4199`).
+  - `coverage_v034/r3_g11.py`: 15 statements, 15 clips, `gemini-3.8-flash` on Vertex AI, project `french-elections-video`; 15 of 15 answers (HTTP 200), 0.3804 USD. Locks: `r3_video/video_tasks.jsonl` `0b3a84c9509f`, `video_checks.jsonl` `78dc565f8f52`.
+  - Result: 9 verified, 6 not verified (5 `misquote`, 1 `speaker`). Public quotes that fail: lepen q-deep-09 ("Van Derleyen" for von der Leyen), philippe q-deep-03 (Gemini hears one more "de 30 %"), villepin q-deep-23 ("Dragiy" for Draghi, "l'État" for Letta), roussel q-deep-18 (an unknown speaker inside the span). In these 4 cells Gemini heard nearly the same words; the strict judge of the main run refuses them.
+  - `r3_apply_g11.py`: 6 cells stay, 4 go back to `null`. lepen q-deep-02 lost 1 of 3 statements; the script gives +0.5 again from the 2 verified ones. Locks: `r3_supplement_cells.g11.json` `c9828494b134`, `r3_g5g6.g11.jsonl` `6a71f6565cf1`.
+  - New guard: `apply_supplement_gates` refuses a YouTube quote without `g11: verified`. It refuses the earlier 10-cell file.
+  - Seeds: 390 values, 90 `null`; 6 cells differ from commit `88edc47`, all `null` before. `candidate_stances_seed.json` `54184dcdbb96`, `stance_evidence.json` `88706e8d3f0c`. Coverage: lepen 32, philippe 37, roussel 33, villepin 30, zemmour 31. CHES: mean distance 0.1992, X MAE 0.1349, Y MAE 0.1031, X Spearman 0.867, Y Spearman 0.983.
+  - Bundle `data/exports/v0.3.4/` rebuilt: 15 files, 0 SHA-256 mismatches; manifest `6d799401fce6`, audit `f3adffcba353`, candidates `d98700061178`.
+- **Release preparation (owner, 2026-12-21: commit and one release for v0.3.3 and v0.3.4, no deploy before a local review):** `latest/audit_report.json` = `audit-v0.3.4`; `cd.yml` export default v0.3.4. No push, tag or deploy.
 - **R3 state at 22:30 UTC:** 3 retries after a wait of 1 hour (20:35 and 21:35 UTC) each got HTTP 429 on the first request. `R3/text` holds captions of 12 videos (a `.json` and a `.txt` for each): the 5 test videos and 7 more (fetch log: 7 OK, 3 WALL).
 
 ## 3. Cost so far
@@ -713,7 +722,7 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 | Account | Spent |
 |---|---|
 | Anthropic API (batches) | 58.71 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286, coverage v0.3.4 coder A 0.1978, caption round coder A 0.0677) |
-| Vertex AI (gate G11) | about 0.53 USD (test 3 clips about 0.11; P6 22 clips 0.3997; part B clip 0.0192) |
+| Vertex AI (gate G11) | about 0.91 USD (test 3 clips about 0.11; P6 22 clips 0.3997; part B clip 0.0192; caption round 15 clips 0.3804) |
 | Gemini plan (Antigravity) | consistency annotators b 124,380 and c 60,458; Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639; coverage v0.3.4: R4 search 6,344,479, speakers (Hydrogen Medium) 73,135, coder B 117,035, adjudication 89,130; caption round: search 4,316,196, speakers 73,048, coder B 75,977, adjudication 41,373 |
 
 ## 4. Change log of this file
