@@ -260,6 +260,17 @@ def test_coverage_v034_rationale_names_the_post_hoc_rule() -> None:
     assert not check_french_typography(text["fr"])
 
 
+def test_caption_round_rationale_names_the_captions() -> None:
+    cell = _sup_cell("a|q-1", 0.5, ["supplement", "coverage_v034_captions"])
+    cell["quote"] = {"date": "2026-11-13", "level": "S1"}
+    text = sr.rationale(cell)
+    assert "21 décembre 2026 dans les sous-titres de vidéos" in text["fr"]
+    assert "erreurs de transcription possibles" in text["fr"]
+    assert "in video captions" in text["en"]
+    assert "agreement check" not in text["en"]
+    assert not check_french_typography(text["fr"])
+
+
 def test_second_round_cannot_write_a_cell_of_the_first_round() -> None:
     ev = {"cells": [_sup_cell("a|q-1", None), _sup_cell("a|q-2", None)]}
     first = sr.merge_supplement(ev, [_sup_cell("a|q-1", 0.5, ["supplement"])])

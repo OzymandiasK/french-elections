@@ -151,7 +151,17 @@ def date_en(day: str) -> str:
 def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
     """Return the fixed bilingual rationale of one cell (no free text by a model)."""
     key = _key(cell)
-    if "coverage_v034" in cell.get("flags", []):
+    if "coverage_v034_captions" in cell.get("flags", []):
+        fr = (
+            "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres "
+            "de vidéos (déclarations depuis 2022, erreurs de transcription possibles)"
+            f"{NNBSP}: {REASON_FR[key]}."
+        )
+        en = (
+            "Retrieval protocol v1, search of 21 December 2026 in video captions "
+            f"(statements since 2022, transcription errors possible): {REASON_EN[key]}."
+        )
+    elif "coverage_v034" in cell.get("flags", []):
         fr = (
             "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 "
             f"(déclarations depuis 2022, règle fixée après le contrôle d’accord){NNBSP}: "

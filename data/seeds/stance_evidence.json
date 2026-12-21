@@ -6,7 +6,8 @@
   "evidence_sha256": "b80926602347052c5c52802ad57a0b301ff72274bc79dfec83c968bf5b81c20d",
   "supplement_sha256": "596d5349c1ebea161ac1647bc7c1a5f2b9046acc1ed0da4fae7481ffdb9ed166",
   "supplement_sha256_more": [
-    "72d841537b170482515754957495d0dd7b25b6a9643f7b96b648f2db9a057031"
+    "72d841537b170482515754957495d0dd7b25b6a9643f7b96b648f2db9a057031",
+    "b6b8c352e96a04b3e456d3eb3b72f6309a74ae688b41e8f464ebf44912a9165a"
   ],
   "protocol": "docs/retrieval-protocol-v1.md",
   "cells": [
@@ -7326,10 +7327,17 @@
       "cell": "lepen|q-deep-02",
       "candidate_id": "lepen",
       "item_id": "q-deep-02",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "changed",
+        "contradiction",
+        "coverage_v034_captions",
+        "supplement",
+        "weaker_later"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -7337,26 +7345,49 @@
           "final": null
         },
         "B": {
-          "a": "support",
-          "b": "support",
-          "final": "support"
-        },
-        "C": {
           "a": null,
           "b": null,
           "final": null
+        },
+        "C": {
+          "a": "support",
+          "b": "balance",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20250919205209/https://www.youtube.com/watch?v=N-qKGGrsUYE",
+        "date": "2025-09-16",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Donc je pense que les Français doivent rester propriétaires de leur patrimoine et donc taxer l'immobilier mais ne pas taxer la fortune financière m'apparaît pour le coup être une sautise",
+        "url": "https://www.youtube.com/watch?v=N-qKGGrsUYE",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
-      "history": [],
+      "history": [
+        {
+          "codes": {
+            "C": {
+              "a": null,
+              "b": "balance"
+            }
+          },
+          "date": "2025-09-16",
+          "reason": "other_direction",
+          "statement_id": "sup-bac5069225624c37",
+          "url": "https://www.youtube.com/watch?v=N-qKGGrsUYE"
+        }
+      ],
       "not_verified": [],
       "n": {
         "documents": 186,
         "passages": 14,
         "screened": 11,
-        "statements": 4
+        "statements": 4,
+        "supplement_statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -7640,23 +7671,35 @@
       "cell": "lepen|q-deep-09",
       "candidate_id": "lepen",
       "item_id": "q-deep-09",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20251009023720/https://www.youtube.com/watch?v=dKePwto54AA",
+        "date": "2025-09-25",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Deuxièmement, je vais voir madame Van Derleyen en lui disant que il faut qu'elle arrête de défendre les intérêts allemands, hein, parce que ça a quand même plus échapper à personne maintenant et que nous opposerons clairement à l'arrêt de vente des voitures thermiques en 2035",
+        "url": "https://www.youtube.com/watch?v=dKePwto54AA",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -7664,8 +7707,10 @@
         "documents": 186,
         "passages": 9,
         "screened": 8,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -8066,10 +8111,14 @@
       "cell": "lepen|q-deep-20",
       "candidate_id": "lepen",
       "item_id": "q-deep-20",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -8082,12 +8131,20 @@
           "final": null
         },
         "C": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20250918205309/https://www.youtube.com/watch?v=tl0na9xfDz0",
+        "date": "2025-09-11",
+        "doc_id": null,
+        "level": "S1",
+        "text": "S'il s'agit de doubler les franchises comme il s'apprête à le faire pour l'ensemble des Français et en revanche retirer les minimes restrictions à l'aide médicale d'État dont bénéficient les clandestins, ce sera non pour nous.",
+        "url": "https://www.youtube.com/watch?v=tl0na9xfDz0",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -8095,8 +8152,10 @@
         "documents": 186,
         "passages": 17,
         "screened": 12,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13002,10 +13061,13 @@
       "cell": "philippe|q-core-14",
       "candidate_id": "philippe",
       "item_id": "q-core-14",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -13013,9 +13075,9 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "C": {
           "a": null,
@@ -13023,7 +13085,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20260909072043/https://www.youtube.com/watch?v=ql3NGfbpACQ",
+        "date": "2026-09-08",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Et l'état d'urgence localisé sur l'agglomération d'Alès par exemple, pendant un temps donné, permettrait, me semble-t-il, avec l'utilisation du de la reconnaissance faciale, de dénier l'accès à la zone d'un certain nombre de trafiquants.",
+        "url": "https://www.youtube.com/watch?v=ql3NGfbpACQ",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13031,8 +13101,10 @@
         "documents": 344,
         "passages": 9,
         "screened": 9,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13180,18 +13252,29 @@
       "cell": "philippe|q-deep-03",
       "candidate_id": "philippe",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261119153427/https://www.youtube.com/watch?v=S4UemRpjF6M",
+        "date": "2026-11-19",
+        "doc_id": null,
+        "level": "S1",
+        "text": "La première, c'est d'installer au même niveau que la flat tax qui pèse sur le capital, une flat tax sur les revenus de l'immobilier. Ça n'est ça c'est 30 %, c'est même monté un petit peu récemment. Ça n'est ni plus ni moins que considérer que la détention d'un patrimoine immobilier et la détention d'un actif et de ne pas faire différent de différence entre la classe des actifs que l'on détient.",
+        "url": "https://www.youtube.com/watch?v=S4UemRpjF6M",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13199,8 +13282,10 @@
         "documents": 344,
         "passages": 4,
         "screened": 4,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -18967,18 +19052,29 @@
       "cell": "roussel|q-deep-18",
       "candidate_id": "roussel",
       "item_id": "q-deep-18",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261112204025/https://www.youtube.com/watch?is=QiTGXQU46GLmtbdw&v=OhDnmJpFZvA&feature=youtu.be",
+        "date": "2026-11-12",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Pas forcément, en revanche je demanderai à l'école privée de respecter les mêmes règles que l'enseignement public en matière d'accueil et d'avoir une forme de parité sociale de de de de mixité sociale, excusez-moi, comme c'est le cas dans dans l'enseignement public. Et et aujourd'hui le propre de l'enseignement privé, c'est que ils prennent ceux qui ceux qu'ils veulent et ceux qui payent. Je pense que il faut leur demander de respecter une forme de mixité sociale.",
+        "url": "https://www.youtube.com/watch?v=OhDnmJpFZvA",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -18986,8 +19082,10 @@
         "documents": 400,
         "passages": 3,
         "screened": 3,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -20932,15 +21030,19 @@
       "cell": "villepin|q-deep-23",
       "candidate_id": "villepin",
       "item_id": "q-deep-23",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -20948,7 +21050,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20250515213537/https://www.youtube.com/watch?v=8ArcVHnizEc",
+        "date": "2025-05-16",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Le rapport l'État comme le rapport Dragiy nous fixe un certain nombre d'objectifs. Avoir une union des capitaux, avoir une union de l'épargne et de l'investissement, ce sont des outils indispensables. Quand vous voyez qu'il y a 300 milliards d'euros qui tous les ans quittent l'Europe pour s'investir aux États-Unis, moi j'adore les Américains mais je préférais que les 300 milliards d'euros s'investissent en Europe.",
+        "url": "https://www.youtube.com/watch?v=8ArcVHnizEc",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -20956,28 +21066,33 @@
         "documents": 195,
         "passages": 13,
         "screened": 12,
-        "statements": 4
+        "statements": 4,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
       "cell": "villepin|q-deep-24",
       "candidate_id": "villepin",
       "item_id": "q-deep-24",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose",
+          "final": "oppose_partial"
         },
         "C": {
           "a": null,
@@ -20985,7 +21100,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261221140313/https://www.youtube.com/watch?v=jBycSXT-UC0",
+        "date": "2026-12-14",
+        "doc_id": null,
+        "level": "S1",
+        "text": "C'est pour ça que quand j'entends tous ces candidats, y compris monsieur Lisnard, qui remettent en cause les contre-pouvoirs, remettent en cause le rôle de la justice, remettent en cause les traités et les conventions, la hiérarchie des normes, l'État de droit, c'est deux choses. C'est pas seulement le respect de la Constitution, c'est aussi le respect de la hiérarchie des normes.",
+        "url": "https://www.youtube.com/watch?v=jBycSXT-UC0",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -20993,8 +21116,10 @@
         "documents": 195,
         "passages": 26,
         "screened": 26,
-        "statements": 1
+        "statements": 1,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -21737,10 +21862,13 @@
       "cell": "zemmour|q-deep-02",
       "candidate_id": "zemmour",
       "item_id": "q-deep-02",
-      "value": null,
-      "value_reason": "secondary_clause_only",
-      "null_type": "null_off_clause",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -21748,17 +21876,25 @@
           "final": null
         },
         "B": {
-          "a": "support_partial",
-          "b": "support_partial",
-          "final": "support_partial"
-        },
-        "C": {
           "a": null,
           "b": null,
           "final": null
+        },
+        "C": {
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261207165840/https://www.youtube.com/watch?v=Wa7lxaOF5Wg",
+        "date": "2026-11-29",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Et je propose la suppression de l'IFI qui coûte 2 milliards, qui a plombé complètement euh le l'immobilier et qui ne rapporte rien.",
+        "url": "https://www.youtube.com/watch?v=Wa7lxaOF5Wg",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -21766,8 +21902,10 @@
         "documents": 123,
         "passages": 9,
         "screened": 9,
-        "statements": 1
+        "statements": 1,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_off_clause",
       "owner_review_open": false
     },
     {
@@ -22065,18 +22203,29 @@
       "cell": "zemmour|q-deep-11",
       "candidate_id": "zemmour",
       "item_id": "q-deep-11",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "coverage_v034_captions",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261207165840/https://www.youtube.com/watch?v=Wa7lxaOF5Wg",
+        "date": "2026-11-29",
+        "doc_id": null,
+        "level": "S1",
+        "text": "il ne supprime pas le droit du sol. Il veut le rendre pas automatique mais il n'est pas automatique aujourd'hui. Voyez, il faut attendre 18 ans. Donc moi, je le supprime.",
+        "url": "https://www.youtube.com/watch?v=Wa7lxaOF5Wg",
+        "gates_checked_on": "2026-12-21"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -22084,8 +22233,10 @@
         "documents": 123,
         "passages": 7,
         "screened": 7,
-        "statements": 1
+        "statements": 1,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {

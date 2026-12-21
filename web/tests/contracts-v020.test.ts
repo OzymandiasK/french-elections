@@ -558,7 +558,7 @@ describe("getCorpusData() — HydratedCandidate v0.2.0 fields", () => {
 
     const lepen = corpus.candidates.find((c) => c.id === "lepen");
     assert.ok(lepen, "Expected lepen candidate in hydrated corpus");
-    assert.equal(lepen.codedStanceCount, 30);
+    assert.equal(lepen.codedStanceCount, 33);
     assert.equal(lepen.stanceItemsTotal, 40);
     assert.equal(lepen.coreCodedStanceCount, 12);
     assert.equal(lepen.coreItemsTotal, 15);

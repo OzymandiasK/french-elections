@@ -30,24 +30,24 @@
     "core_item_count": 15,
     "deepen_item_count": 25,
     "total_stance_slots": 480,
-    "non_null_stance_count": 384,
-    "null_stance_count": 96,
-    "unique_verified_urls": 225,
-    "live_http_200_verified_urls": 225,
+    "non_null_stance_count": 394,
+    "null_stance_count": 86,
+    "unique_verified_urls": 234,
+    "live_http_200_verified_urls": 234,
     "ches_benchmark_candidates_count": 9,
     "ches_citation": "Rovny, J., Polk, J., Bakker, R., Hooghe, L., Jolly, S., Marks, G., Steenbergen, M., & Vachudova, M. A. (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe. Electoral Studies, 97, 102981. https://doi.org/10.1016/j.electstud.2025.102981",
     "ches_all_40_summary": {
       "benchmarked_candidate_count": 9,
-      "economic_x_pearson_r": 0.9467,
-      "economic_x_spearman_rho": 0.75,
-      "economic_x_mae": 0.1338,
+      "economic_x_pearson_r": 0.9459,
+      "economic_x_spearman_rho": 0.8333,
+      "economic_x_mae": 0.1366,
       "economic_x_median_ae": 0.0755,
-      "galtan_y_pearson_r": 0.9809,
+      "galtan_y_pearson_r": 0.9814,
       "galtan_y_spearman_rho": 0.9833,
-      "galtan_y_mae": 0.1038,
+      "galtan_y_mae": 0.1037,
       "galtan_y_median_ae": 0.0863,
-      "mean_euclidean_delta": 0.1976,
-      "median_euclidean_delta": 0.1851,
+      "mean_euclidean_delta": 0.1998,
+      "median_euclidean_delta": 0.1889,
       "min_euclidean_delta": 0.0161,
       "max_euclidean_delta": 0.4172
     },
@@ -65,32 +65,32 @@
       "q-core-11": 0.595,
       "q-core-12": 0.4125,
       "q-core-13": 0.2222,
-      "q-core-14": 0.2755,
+      "q-core-14": 0.3086,
       "q-core-15": 0.1094,
       "q-deep-01": 0.2934,
-      "q-deep-02": 0.2222,
-      "q-deep-03": 0.8125,
+      "q-deep-02": 0.1983,
+      "q-deep-03": 0.7653,
       "q-deep-04": 0.5191,
       "q-deep-05": 0.5273,
       "q-deep-06": 0.4,
       "q-deep-07": 0.2727,
       "q-deep-08": 0.4961,
-      "q-deep-09": 0.2222,
+      "q-deep-09": 0.2449,
       "q-deep-10": 0.44,
-      "q-deep-11": 0.9877,
+      "q-deep-11": 0.96,
       "q-deep-12": 0.3678,
       "q-deep-13": 0.3398,
       "q-deep-14": 0.5833,
       "q-deep-15": 0.4444,
       "q-deep-16": 0.0347,
       "q-deep-17": 0.24,
-      "q-deep-18": 0.4592,
+      "q-deep-18": 0.4375,
       "q-deep-19": 0.4722,
-      "q-deep-20": 0.2225,
+      "q-deep-20": 0.219,
       "q-deep-21": 0.6836,
       "q-deep-22": 0.6111,
-      "q-deep-23": 0.2525,
-      "q-deep-24": 0.3395,
+      "q-deep-23": 0.2893,
+      "q-deep-24": 0.3525,
       "q-deep-25": 0.3264
     },
     "stance_evidence_file": "data/seeds/stance_evidence.json",
@@ -2373,13 +2373,15 @@
       },
       {
         "candidate_id": "philippe",
-        "stance": null,
+        "stance": -0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration retenue, et plus de la moitié des documents d’une source du candidat n’a pas pu être lue (accès technique).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified, and more than half of the documents of one source of the candidate could not be read (technical access)."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues rejettent l’item en partie. Citation datée du 8 septembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements reject the item in part. Quote dated 8 September 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=ql3NGfbpACQ"
+        ],
+        "verbatim_quote_fr": "Et l'état d'urgence localisé sur l'agglomération d'Alès par exemple, pendant un temps donné, permettrait, me semble-t-il, avec l'utilisation du de la reconnaissance faciale, de dénier l'accès à la zone d'un certain nombre de trafiquants.",
         "linked_claim_ids": []
       },
       {
@@ -2777,13 +2779,15 @@
     "q-deep-02": [
       {
         "candidate_id": "lepen",
-        "stance": null,
+        "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration retenue, et plus de la moitié des documents d’une source du candidat n’a pas pu être lue (accès technique).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified, and more than half of the documents of one source of the candidate could not be read (technical access)."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues soutiennent l’item en partie. Citation datée du 16 septembre 2025 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements support the item in part. Quote dated 16 September 2025 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=N-qKGGrsUYE"
+        ],
+        "verbatim_quote_fr": "Donc je pense que les Français doivent rester propriétaires de leur patrimoine et donc taxer l'immobilier mais ne pas taxer la fortune financière m'apparaît pour le coup être une sautise",
         "linked_claim_ids": []
       },
       {
@@ -2866,13 +2870,15 @@
       },
       {
         "candidate_id": "zemmour",
-        "stance": null,
+        "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : des déclarations existent, mais aucune ne porte sur une clause centrale de l’item.",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: statements exist, but none speaks about a core clause of the item."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues soutiennent l’item en partie. Citation datée du 29 novembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements support the item in part. Quote dated 29 November 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=Wa7lxaOF5Wg"
+        ],
+        "verbatim_quote_fr": "Et je propose la suppression de l'IFI qui coûte 2 milliards, qui a plombé complètement euh le l'immobilier et qui ne rapporte rien.",
         "linked_claim_ids": []
       },
       {
@@ -2979,13 +2985,15 @@
       },
       {
         "candidate_id": "philippe",
-        "stance": null,
+        "stance": -1.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration retenue, et plus de la moitié des documents d’une source du candidat n’a pas pu être lue (accès technique).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified, and more than half of the documents of one source of the candidate could not be read (technical access)."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues rejettent toutes les clauses centrales de l’item. Citation datée du 19 novembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements reject all core clauses of the item. Quote dated 19 November 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=S4UemRpjF6M"
+        ],
+        "verbatim_quote_fr": "La première, c'est d'installer au même niveau que la flat tax qui pèse sur le capital, une flat tax sur les revenus de l'immobilier. Ça n'est ça c'est 30 %, c'est même monté un petit peu récemment. Ça n'est ni plus ni moins que considérer que la détention d'un patrimoine immobilier et la détention d'un actif et de ne pas faire différent de différence entre la classe des actifs que l'on détient.",
         "linked_claim_ids": []
       },
       {
@@ -3851,13 +3859,15 @@
     "q-deep-09": [
       {
         "candidate_id": "lepen",
-        "stance": null,
+        "stance": -1.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration retenue, et plus de la moitié des documents d’une source du candidat n’a pas pu être lue (accès technique).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified, and more than half of the documents of one source of the candidate could not be read (technical access)."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues rejettent toutes les clauses centrales de l’item. Citation datée du 25 septembre 2025 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements reject all core clauses of the item. Quote dated 25 September 2025 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=dKePwto54AA"
+        ],
+        "verbatim_quote_fr": "Deuxièmement, je vais voir madame Van Derleyen en lui disant que il faut qu'elle arrête de défendre les intérêts allemands, hein, parce que ça a quand même plus échapper à personne maintenant et que nous opposerons clairement à l'arrêt de vente des voitures thermiques en 2035",
         "linked_claim_ids": []
       },
       {
@@ -4240,13 +4250,15 @@
       },
       {
         "candidate_id": "zemmour",
-        "stance": null,
+        "stance": 1.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration n’a été retenue après la procédure complète.",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified after the complete procedure."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues soutiennent toutes les clauses centrales de l’item. Citation datée du 29 novembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements support all core clauses of the item. Quote dated 29 November 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=Wa7lxaOF5Wg"
+        ],
+        "verbatim_quote_fr": "il ne supprime pas le droit du sol. Il veut le rendre pas automatique mais il n'est pas automatique aujourd'hui. Voyez, il faut attendre 18 ans. Donc moi, je le supprime.",
         "linked_claim_ids": []
       },
       {
@@ -5346,13 +5358,15 @@
       },
       {
         "candidate_id": "roussel",
-        "stance": null,
+        "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration n’a été retenue après la procédure complète.",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified after the complete procedure."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues soutiennent l’item en partie. Citation datée du 12 novembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements support the item in part. Quote dated 12 November 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=OhDnmJpFZvA"
+        ],
+        "verbatim_quote_fr": "Pas forcément, en revanche je demanderai à l'école privée de respecter les mêmes règles que l'enseignement public en matière d'accueil et d'avoir une forme de parité sociale de de de de mixité sociale, excusez-moi, comme c'est le cas dans dans l'enseignement public. Et et aujourd'hui le propre de l'enseignement privé, c'est que ils prennent ceux qui ceux qu'ils veulent et ceux qui payent. Je pense que il faut leur demander de respecter une forme de mixité sociale.",
         "linked_claim_ids": []
       },
       {
@@ -5527,13 +5541,15 @@
     "q-deep-20": [
       {
         "candidate_id": "lepen",
-        "stance": null,
+        "stance": -0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration retenue, et plus de la moitié des documents d’une source du candidat n’a pas pu être lue (accès technique).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified, and more than half of the documents of one source of the candidate could not be read (technical access)."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues rejettent l’item en partie. Citation datée du 11 septembre 2025 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements reject the item in part. Quote dated 11 September 2025 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=tl0na9xfDz0"
+        ],
+        "verbatim_quote_fr": "S'il s'agit de doubler les franchises comme il s'apprête à le faire pour l'ensemble des Français et en revanche retirer les minimes restrictions à l'aide médicale d'État dont bénéficient les clandestins, ce sera non pour nous.",
         "linked_claim_ids": []
       },
       {
@@ -6095,13 +6111,15 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": null,
+        "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration n’a été retenue après la procédure complète.",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified after the complete procedure."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues soutiennent l’item en partie. Citation datée du 16 mai 2025 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements support the item in part. Quote dated 16 May 2025 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=8ArcVHnizEc"
+        ],
+        "verbatim_quote_fr": "Le rapport l'État comme le rapport Dragiy nous fixe un certain nombre d'objectifs. Avoir une union des capitaux, avoir une union de l'épargne et de l'investissement, ce sont des outils indispensables. Quand vous voyez qu'il y a 300 milliards d'euros qui tous les ans quittent l'Europe pour s'investir aux États-Unis, moi j'adore les Américains mais je préférais que les 300 milliards d'euros s'investissent en Europe.",
         "linked_claim_ids": []
       },
       {
@@ -6254,13 +6272,15 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": null,
+        "stance": -0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : aucune déclaration n’a été retenue après la procédure complète.",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: no statement qualified after the complete procedure."
+          "fr": "Protocole de recherche v1, recherche du 21 décembre 2026 dans les sous-titres de vidéos (déclarations depuis 2022, erreurs de transcription possibles) : les déclarations retenues rejettent l’item en partie. Citation datée du 14 décembre 2026 (propos du candidat).",
+          "en": "Retrieval protocol v1, search of 21 December 2026 in video captions (statements since 2022, transcription errors possible): the selected statements reject the item in part. Quote dated 14 December 2026 (the candidate's own words)."
         },
-        "source_urls": [],
-        "verbatim_quote_fr": null,
+        "source_urls": [
+          "https://www.youtube.com/watch?v=jBycSXT-UC0"
+        ],
+        "verbatim_quote_fr": "C'est pour ça que quand j'entends tous ces candidats, y compris monsieur Lisnard, qui remettent en cause les contre-pouvoirs, remettent en cause le rôle de la justice, remettent en cause les traités et les conventions, la hiérarchie des normes, l'État de droit, c'est deux choses. C'est pas seulement le respect de la Constitution, c'est aussi le respect de la hiérarchie des normes.",
         "linked_claim_ids": []
       },
       {
@@ -6462,16 +6482,16 @@
   },
   "computed_coordinates_preview": {
     "lepen": {
-      "x": 0.1613,
-      "y": -0.6667,
-      "coded_item_count": 30,
-      "null_item_count": 10,
-      "coverage_pct": 75.0,
+      "x": 0.1429,
+      "y": -0.6842,
+      "coded_item_count": 33,
+      "null_item_count": 7,
+      "coverage_pct": 82.5,
       "domain_breakdowns": {
         "economy_tax": {
-          "x": 0.25,
+          "x": 0.3,
           "y": 0.0,
-          "item_count": 4
+          "item_count": 5
         },
         "budget_debt": {
           "x": 0.4,
@@ -6479,9 +6499,9 @@
           "item_count": 5
         },
         "health": {
-          "x": 0.0,
+          "x": -0.5,
           "y": -1.0,
-          "item_count": 2
+          "item_count": 3
         },
         "education": {
           "x": 0.0,
@@ -6490,8 +6510,8 @@
         },
         "energy_climate": {
           "x": 0.5,
-          "y": -0.5,
-          "item_count": 3
+          "y": -0.6429,
+          "item_count": 4
         },
         "europe_foreign": {
           "x": -0.6,
@@ -6511,12 +6531,12 @@
       },
       "ches_reference_x": 0.2,
       "ches_reference_y": -0.6727,
-      "ches_dx": -0.0387,
-      "ches_dy": 0.006,
-      "ches_delta": 0.0392,
+      "ches_dx": -0.0571,
+      "ches_dy": -0.0115,
+      "ches_delta": 0.0583,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,039 (ΔX = -0,039, ΔY = +0,006).",
-        "en": "CHES delta: d = 0.039 (ΔX = -0.039, ΔY = +0.006)."
+        "fr": "Écart CHES : d = 0,058 (ΔX = -0,057, ΔY = -0,012).",
+        "en": "CHES delta: d = 0.058 (ΔX = -0.057, ΔY = -0.012)."
       }
     },
     "melenchon": {
@@ -6691,16 +6711,16 @@
       }
     },
     "philippe": {
-      "x": 0.35,
-      "y": -0.3718,
-      "coded_item_count": 36,
-      "null_item_count": 4,
-      "coverage_pct": 90.0,
+      "x": 0.381,
+      "y": -0.378,
+      "coded_item_count": 38,
+      "null_item_count": 2,
+      "coverage_pct": 95.0,
       "domain_breakdowns": {
         "economy_tax": {
-          "x": 0.625,
+          "x": 0.7,
           "y": 0.0,
-          "item_count": 4
+          "item_count": 5
         },
         "budget_debt": {
           "x": 1.0,
@@ -6734,18 +6754,18 @@
         },
         "security_justice": {
           "x": 0.0,
-          "y": -0.625,
-          "item_count": 4
+          "y": -0.6,
+          "item_count": 5
         }
       },
       "ches_reference_x": 0.36,
       "ches_reference_y": -0.06,
-      "ches_dx": -0.01,
-      "ches_dy": -0.3118,
-      "ches_delta": 0.312,
+      "ches_dx": 0.021,
+      "ches_dy": -0.318,
+      "ches_delta": 0.3187,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,312 (ΔX = -0,010, ΔY = -0,312).",
-        "en": "CHES delta: d = 0.312 (ΔX = -0.010, ΔY = -0.312)."
+        "fr": "Écart CHES : d = 0,319 (ΔX = +0,021, ΔY = -0,318).",
+        "en": "CHES delta: d = 0.319 (ΔX = +0.021, ΔY = -0.318)."
       }
     },
     "retailleau": {
@@ -6865,16 +6885,16 @@
       }
     },
     "zemmour": {
-      "x": 0.3485,
-      "y": -0.7812,
-      "coded_item_count": 29,
-      "null_item_count": 11,
-      "coverage_pct": 72.5,
+      "x": 0.3571,
+      "y": -0.7941,
+      "coded_item_count": 31,
+      "null_item_count": 9,
+      "coverage_pct": 77.5,
       "domain_breakdowns": {
         "economy_tax": {
-          "x": 0.6667,
+          "x": 0.625,
           "y": 0.0,
-          "item_count": 3
+          "item_count": 4
         },
         "budget_debt": {
           "x": 0.875,
@@ -6903,8 +6923,8 @@
         },
         "immigration": {
           "x": 1.0,
-          "y": -0.875,
-          "item_count": 4
+          "y": -0.9,
+          "item_count": 5
         },
         "security_justice": {
           "x": 0.0,
@@ -6914,12 +6934,12 @@
       },
       "ches_reference_x": 0.6667,
       "ches_reference_y": -0.82,
-      "ches_dx": -0.3182,
-      "ches_dy": 0.0387,
-      "ches_delta": 0.3206,
+      "ches_dx": -0.3096,
+      "ches_dy": 0.0259,
+      "ches_delta": 0.3106,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,321 (ΔX = -0,318, ΔY = +0,039).",
-        "en": "CHES delta: d = 0.321 (ΔX = -0.318, ΔY = +0.039)."
+        "fr": "Écart CHES : d = 0,311 (ΔX = -0,310, ΔY = +0,026).",
+        "en": "CHES delta: d = 0.311 (ΔX = -0.310, ΔY = +0.026)."
       }
     },
     "riner": {
@@ -6973,11 +6993,11 @@
       "calibration_notes": null
     },
     "villepin": {
-      "x": -0.0789,
-      "y": 0.2407,
-      "coded_item_count": 29,
-      "null_item_count": 11,
-      "coverage_pct": 72.5,
+      "x": -0.05,
+      "y": 0.2667,
+      "coded_item_count": 31,
+      "null_item_count": 9,
+      "coverage_pct": 77.5,
       "domain_breakdowns": {
         "economy_tax": {
           "x": -0.25,
@@ -7005,9 +7025,9 @@
           "item_count": 4
         },
         "europe_foreign": {
-          "x": 0.0,
-          "y": 0.1,
-          "item_count": 3
+          "x": 0.2,
+          "y": 0.25,
+          "item_count": 5
         },
         "immigration": {
           "x": -1.0,
@@ -7086,11 +7106,11 @@
       }
     },
     "roussel": {
-      "x": -0.6,
+      "x": -0.5952,
       "y": 0.1765,
-      "coded_item_count": 33,
-      "null_item_count": 7,
-      "coverage_pct": 82.5,
+      "coded_item_count": 34,
+      "null_item_count": 6,
+      "coverage_pct": 85.0,
       "domain_breakdowns": {
         "economy_tax": {
           "x": -0.6,
@@ -7110,7 +7130,7 @@
         "education": {
           "x": -0.5,
           "y": 0.0,
-          "item_count": 2
+          "item_count": 3
         },
         "energy_climate": {
           "x": -0.5,
@@ -7135,12 +7155,12 @@
       },
       "ches_reference_x": -0.7455,
       "ches_reference_y": 0.2909,
-      "ches_dx": 0.1455,
+      "ches_dx": 0.1503,
       "ches_dy": -0.1144,
-      "ches_delta": 0.1851,
+      "ches_delta": 0.1889,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,185 (ΔX = +0,146, ΔY = -0,114).",
-        "en": "CHES delta: d = 0.185 (ΔX = +0.146, ΔY = -0.114)."
+        "fr": "Écart CHES : d = 0,189 (ΔX = +0,150, ΔY = -0,114).",
+        "en": "CHES delta: d = 0.189 (ΔX = +0.150, ΔY = -0.114)."
       }
     }
   }

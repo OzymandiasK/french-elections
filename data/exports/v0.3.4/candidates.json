@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-21T00:13:42.634139Z",
+  "exported_at": "2026-12-21T14:03:54.240580Z",
   "filters_applied": {},
   "record_count": 12,
   "records": [
@@ -1812,10 +1812,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.039 (ΔX = -0.039, ΔY = +0.006).",
-          "fr": "Écart CHES : d = 0,039 (ΔX = -0,039, ΔY = +0,006)."
+          "en": "CHES delta: d = 0.058 (ΔX = -0.057, ΔY = -0.012).",
+          "fr": "Écart CHES : d = 0,058 (ΔX = -0,057, ΔY = -0,012)."
         },
-        "ches_delta": 0.03917703711387095,
+        "ches_delta": 0.05829063679970794,
         "ches_reference_x": 0.2,
         "ches_reference_y": -0.6727,
         "domain_breakdowns": {
@@ -1825,8 +1825,8 @@
             "y": 0.5
           },
           "economy_tax": {
-            "item_count": 4,
-            "x": 0.25,
+            "item_count": 5,
+            "x": 0.3,
             "y": 0.0
           },
           "education": {
@@ -1835,9 +1835,9 @@
             "y": -0.5
           },
           "energy_climate": {
-            "item_count": 3,
+            "item_count": 4,
             "x": 0.5,
-            "y": -0.5
+            "y": -0.6428571428571429
           },
           "europe_foreign": {
             "item_count": 5,
@@ -1845,8 +1845,8 @@
             "y": -0.75
           },
           "health": {
-            "item_count": 2,
-            "x": 0.0,
+            "item_count": 3,
+            "x": -0.5,
             "y": -1.0
           },
           "immigration": {
@@ -1863,8 +1863,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.16129032258064516,
-        "y": -0.6666666666666666
+        "x": 0.14285714285714285,
+        "y": -0.6842105263157895
       },
       "fiscal_summary": null,
       "id": "lepen",
@@ -3650,10 +3650,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.312 (ΔX = -0.010, ΔY = -0.312).",
-          "fr": "Écart CHES : d = 0,312 (ΔX = -0,010, ΔY = -0,312)."
+          "en": "CHES delta: d = 0.319 (ΔX = +0.021, ΔY = -0.318).",
+          "fr": "Écart CHES : d = 0,319 (ΔX = +0,021, ΔY = -0,318)."
         },
-        "ches_delta": 0.31195519241964953,
+        "ches_delta": 0.31873818258463105,
         "ches_reference_x": 0.36,
         "ches_reference_y": -0.06,
         "domain_breakdowns": {
@@ -3663,8 +3663,8 @@
             "y": 0.0
           },
           "economy_tax": {
-            "item_count": 4,
-            "x": 0.625,
+            "item_count": 5,
+            "x": 0.7,
             "y": 0.0
           },
           "education": {
@@ -3693,16 +3693,16 @@
             "y": -0.5
           },
           "security_justice": {
-            "item_count": 4,
+            "item_count": 5,
             "x": 0.0,
-            "y": -0.625
+            "y": -0.6
           }
         },
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.35,
-        "y": -0.3717948717948718
+        "x": 0.38095238095238093,
+        "y": -0.3780487804878049
       },
       "fiscal_summary": null,
       "id": "philippe",
@@ -5103,10 +5103,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.185 (ΔX = +0.146, ΔY = -0.114).",
-          "fr": "Écart CHES : d = 0,185 (ΔX = +0,146, ΔY = -0,114)."
+          "en": "CHES delta: d = 0.189 (ΔX = +0.150, ΔY = -0.114).",
+          "fr": "Écart CHES : d = 0,189 (ΔX = +0,150, ΔY = -0,114)."
         },
-        "ches_delta": 0.1851062945359142,
+        "ches_delta": 0.18887225921106668,
         "ches_reference_x": -0.7455,
         "ches_reference_y": 0.2909,
         "domain_breakdowns": {
@@ -5121,7 +5121,7 @@
             "y": 0.0
           },
           "education": {
-            "item_count": 2,
+            "item_count": 3,
             "x": -0.5,
             "y": 0.0
           },
@@ -5154,7 +5154,7 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.6,
+        "x": -0.5952380952380952,
         "y": 0.17647058823529413
       },
       "fiscal_summary": null,
@@ -5853,9 +5853,9 @@
             "y": 0.21428571428571427
           },
           "europe_foreign": {
-            "item_count": 3,
-            "x": 0.0,
-            "y": 0.1
+            "item_count": 5,
+            "x": 0.2,
+            "y": 0.25
           },
           "health": {
             "item_count": 2,
@@ -5876,8 +5876,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.07894736842105263,
-        "y": 0.24074074074074073
+        "x": -0.05,
+        "y": 0.26666666666666666
       },
       "fiscal_summary": null,
       "id": "villepin",
@@ -6207,10 +6207,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.321 (ΔX = -0.318, ΔY = +0.039).",
-          "fr": "Écart CHES : d = 0,321 (ΔX = -0,318, ΔY = +0,039)."
+          "en": "CHES delta: d = 0.311 (ΔX = -0.310, ΔY = +0.026).",
+          "fr": "Écart CHES : d = 0,311 (ΔX = -0,310, ΔY = +0,026)."
         },
-        "ches_delta": 0.3205658203143479,
+        "ches_delta": 0.31063728187010836,
         "ches_reference_x": 0.6667,
         "ches_reference_y": -0.82,
         "domain_breakdowns": {
@@ -6220,8 +6220,8 @@
             "y": -0.5
           },
           "economy_tax": {
-            "item_count": 3,
-            "x": 0.6666666666666666,
+            "item_count": 4,
+            "x": 0.625,
             "y": 0.0
           },
           "education": {
@@ -6245,9 +6245,9 @@
             "y": -1.0
           },
           "immigration": {
-            "item_count": 4,
+            "item_count": 5,
             "x": 1.0,
-            "y": -0.875
+            "y": -0.9
           },
           "security_justice": {
             "item_count": 3,
@@ -6258,8 +6258,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.3484848484848485,
-        "y": -0.78125
+        "x": 0.35714285714285715,
+        "y": -0.7941176470588235
       },
       "fiscal_summary": null,
       "id": "zemmour",

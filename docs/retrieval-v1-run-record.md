@@ -684,16 +684,37 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
   - Audit and bundle: replays of `audit-v0.3.3` and of the v0.3.3 bundle with the same inputs gave identical content (only time stamps differ). `audit-v0.3.4`: same numbers as v0.3.3 (the audit does not read positions). `export bundle --schema-version 0.3.4 --out-dir data/exports/v0.3.4`: 15 files, 0 SHA-256 mismatches. `latest/` and `cd.yml` stay on v0.3.3 (release order is the owner's decision).
 - **R3 end (checked 2026-12-21 09:20 UTC):** YouTube answered again from the 22:35 UTC retry. That run fetched until the next HTTP 429 at 09:10:09 UTC. Fetch log (`R3/fetch_log.jsonl`, 323 rows): 317 OK, 4 WALL, 2 FAIL (private videos). OK by candidate: lepen 74, retailleau 55, glucksmann 52, philippe 39, attal 32, roussel 20, riner 17, zemmour 12, villepin 10, dupont-aignan 6.
   - **Fault:** `r3_loop.sh` checks the 06:00 UTC deadline only before each run, so a run that started before it went on. 6 requests came after 06:00 UTC (5 OK, 1 WALL). The 5 videos fetched after the deadline must not be used. I stopped the loop by hand at 09:20 UTC.
-  - The captions are not used in v0.3.4 (commit `88edc47`). Statement search and coding on them need an owner decision.
+  - The captions are not in commit `88edc47`. The caption round below uses them.
+- **Caption round (deviation 47, 2026-12-21; owner: "Run caption round"):**
+  - Search: 21 folders, 312 videos, 1,956,496 caption words, 96 `null` cells; `gemini-helium-high`, agy without web, 09:42:54 to 10:04:07 UTC, 21 of 21 in the first pass, 4,316,196 tokens. Input tokens for each folder agree with a complete read (about 1.35 tokens for each word and 50,000 fixed).
+  - Result: 27 quotes. Script checks: 24 kept in 13 cells (philippe 3 cells, lepen 3, roussel 2, villepin 2, zemmour 2, glucksmann 1), 3 rejected (more than 3 for a cell), 0 G1 failures. No quote for riner (31 cells), dupont-aignan, attal and retailleau.
+  - Speaker check: `gemini-4-hydrogen-medium`, 73,048 tokens; 24 of 24 `S1`, each proof is an exact copy.
+  - Packets: 13 cells, 24 statements, seed `fe-retrieval-v1-2026-12-19|v0.3.4-r3`, `packets.json` `46e14194bd108ebe`, no mask key of round 1 reused. The upload date counts as exact, so the coders see no `date_estimated` flag.
+  - Coder A: `claude-opus-5-5` medium, Batch API, 1 request `3651dbf71366f6df`, 8,567 input tokens, batch `msgbatch_01CbvyD6hhJHY8h4qvMqCayC`, sent 10:06:57 UTC. Coder B: `gemini-helium-high`.
+  - Coder A result: 1 of 1 request succeeded, 8,567 input and 5,060 output tokens, **0.0677 USD**; `A.ans.jsonl` `ef776c32ae99c427`; lock `coding_a.jsonl` `67264f19e368`. Coder B: 75,977 tokens; lock `coding_b.jsonl` `22f2948b2035`.
+  - **Agreement gate: GO.** kappa 1.0, alpha 0.970, raw agreement 1.0, 0 opposite signs (`agreement.json` `34fd43f62c32938c`). Both value 11 cells, both `null` 2 (glucksmann q-core-02, roussel q-deep-15). The sample is small (13 cells).
+  - Adjudicator `gemini-4-neon-medium`: 5 of 5 cases decided (oppose_partial 3, support_partial 2), 41,373 tokens, lock `b86b0839ce21`.
+  - Keep rule (deviation 47, point 6): 11 of 11 values equal coder A or coder B. `supplement_cells.json` lock `d0d1f715b90b`. Values: lepen q-deep-02 +0.5, q-deep-09 -1, q-deep-20 -0.5; philippe q-core-14 -0.5, q-deep-03 -1, q-deep-06 +0.5; roussel q-deep-18 +0.5; villepin q-deep-23 +0.5, q-deep-24 -0.5; zemmour q-deep-02 +0.5, q-deep-11 +1.
+  - Hand check of all 11 values against the quotes. **philippe q-deep-06 is misleading:** +0.5 rests on a fund of 2 billion euros a year that regroups existing funds (clause A, support_partial). He opposes the concession X (delay the return below 3 %) in his own words. The codebook lets a concession lower a support value but never change the side. Weak but defensible: lepen q-deep-20 (one conditional sentence), lepen q-deep-02 (coder B gave 0), philippe q-deep-03 (support for the flat tax is implied).
+  - The caption quotes have transcription errors ("sautise", "Van Derleyen", "Dragiy"). They stay as they are, because G1 needs the exact text.
+  - Copies: `data/runs/retrieval-v1/coverage_v034/r3_*` and `r3_coding/`. Owner decision (2026-12-21): "Add 10, skip Philippe".
+- **Caption round, integration (deviation 48, post hoc: philippe q-deep-06 left out):**
+  - `coverage_v034/r3_integrate.py`: 10 cells with the flag `coverage_v034_captions` added, lock `r3_supplement_cells.json` `b6b8c352e96a`. G5 10 of 10, G6 10 of 10 (9 found, 1 saved with Save Page Now: villepin q-deep-24), lock `r3_g5g6.jsonl` `e89a6ba79053`.
+  - Extra check, not a gate (a removed video can still answer HTTP 200): the YouTube oEmbed address gives 200 for 8 of 9 videos. `dKePwto54AA` (lepen q-deep-09) gives 401, because embedding is off; its page says `status: OK`, not private, not unlisted.
+  - Command: `stance-release write` with the two earlier supplement files and `r3_supplement_cells.json` as the third, the three gate files in the same order, and `--variance-exception q-deep-16`. Result: 394 values, 86 `null`; 10 entries changed, all `null` before. `candidate_stances_seed.json` `e04de2a2ee8f`, `stance_evidence.json` `104b22e25b32`.
+  - Coverage: lepen 30 → 33, philippe 36 → 38, roussel 33 → 34, villepin 29 → 31, zemmour 29 → 31. CHES (9 candidates): mean distance 0.1976 → 0.1998; X MAE 0.1338 → 0.1366; Y MAE 0.1038 → 0.1037; X Spearman 0.750 → 0.833; Y Spearman 0.983 → 0.983.
+  - Bundle `data/exports/v0.3.4/` rebuilt: 15 files, 0 SHA-256 mismatches; manifest `6444d590518d`, audit `cbfced286eeb`, candidates `86d45bfac5cd`. The audit differs from the earlier v0.3.4 audit only in `generated_at`.
+  - A web test failed: with its fixed synthetic answers, roussel goes from 21.25/42 to 21.5/43 = 50 % and ties with glucksmann (18.5/37), so rule D48 (no first place in the statistics for a tie) gives `null`. This is correct. The test now checks the rule. Tie rate for 4,000 random 40-answer sets: 0.80 % before, 0.68 % after.
+  - Checks: pipeline 1,208 passed, 2 skipped, 1 known worktree failure (`test_schemas::test_repo_and_data_paths`); ruff clean; validate-all 10 passed, 1 warning (q-deep-16). Web 166 of 166; tsc and lint pass.
 - **R3 state at 22:30 UTC:** 3 retries after a wait of 1 hour (20:35 and 21:35 UTC) each got HTTP 429 on the first request. `R3/text` holds captions of 12 videos (a `.json` and a `.txt` for each): the 5 test videos and 7 more (fetch log: 7 OK, 3 WALL).
 
 ## 3. Cost so far
 
 | Account | Spent |
 |---|---|
-| Anthropic API (batches) | 58.64 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286, coverage v0.3.4 coder A 0.1978) |
+| Anthropic API (batches) | 58.71 USD (P7 coder A 2.2054, P2 0.1114, P3 11.7676, P3t 1.0251, P4s 0.8884, screening round 1 14.8021, screening round 2 12.4340, P5 live search 14.1932, P5 pilot 0.0518, supplement coder A round 1 0.3233, round 2 0.3083, round 3 0.3286, coverage v0.3.4 coder A 0.1978, caption round coder A 0.0677) |
 | Vertex AI (gate G11) | about 0.53 USD (test 3 clips about 0.11; P6 22 clips 0.3997; part B clip 0.0192) |
-| Gemini plan (Antigravity) | consistency annotators b 124,380 and c 60,458; Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639; coverage v0.3.4: R4 search 6,344,479, speakers (Hydrogen Medium) 73,135, coder B 117,035, adjudication 89,130 |
+| Gemini plan (Antigravity) | consistency annotators b 124,380 and c 60,458; Hydrogen test 690,400 tokens; Neon challenge 398,383; diagrams 172,867; read 3, full second screening and tie-break (see their sections); Helium smoke test 16,178; supplement search 5,897,808; supplement speakers 156,430; supplement coder B 190,702 + 141,659 + 139,886; supplement adjudication 95,729 + 117,892; P10 Neon review 365,639; coverage v0.3.4: R4 search 6,344,479, speakers (Hydrogen Medium) 73,135, coder B 117,035, adjudication 89,130; caption round: search 4,316,196, speakers 73,048, coder B 75,977, adjudication 41,373 |
 
 ## 4. Change log of this file
 
@@ -732,3 +753,4 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - 2026-12-20 18:38 UTC: veracity review fixes v0.3.3, steps 8 to 12 (archive, recheck of 34, verbatim quotes, excerpts, audit-v0.3.3 and bundle; deviations 40 to 42).
 - 2026-12-20 18:51 UTC: fixes after the final review (deviation 44); replay of steps 4 to 11; bundle built again.
 - 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).
+- 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.

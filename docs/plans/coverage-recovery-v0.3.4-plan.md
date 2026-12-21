@@ -1,6 +1,6 @@
 # Coverage recovery plan (v0.3.4)
 
-Status: approved 2026-12-20; steps R1, R2, R4 and R5 done on 2026-12-21 (23 new values: deviation 46 post hoc after the agreement gate failed, then one cell dropped after the review); R3 blocked by YouTube HTTP 429; not committed, not released. Deviation 45 holds the fixed rules. First written 2026-12-20 16:05 UTC as "v0.3.3". Updated 2026-12-20 19:30 UTC as v0.3.4, after the merge of the veracity fixes.
+Status: approved 2026-12-20; steps R1 to R5 done on 2026-12-21. Result: 33 new values, 394 of 480 cells. R2 and R4 gave 23 values (deviation 46, post hoc, after the agreement gate failed; one cell dropped after the review). R3 gave 10 values from the captions of 312 videos (deviation 47, agreement gate passed; deviation 48, post hoc, leaves out philippe q-deep-06). Not released. Deviation 45 holds the fixed rules. First written 2026-12-20 16:05 UTC as "v0.3.3". Updated 2026-12-20 19:30 UTC as v0.3.4, after the merge of the veracity fixes.
 
 Branch `claude/retrieval-part-a-be9d48` at `2ed7605`. This commit merges the veracity P1 to P3 branch (`claude/veracity-p1-p3-929aa2`, v0.3.3 claims data, deviations 36 to 44) into the v0.3.2 branch.
 
@@ -144,7 +144,7 @@ G1 is the check that the quote is an exact copy of the stored page text.
 ## 7. What this plan does not solve
 
 - Some candidates may have no public position on some questions. Then the cell stays empty, and this is correct.
-- Riner has very few public statements. He stays below the ranking rule (20 of 40) unless R3 and R4 find much more.
+- Riner has very few public statements. After R3 and R4 this candidate has 9 of 40 cells, below the ranking rule (20 of 40).
 - The quiz has only 40 questions. More questions is a quiz design change for a later version, not part of this round.
 
 ## 8. Decision needed
