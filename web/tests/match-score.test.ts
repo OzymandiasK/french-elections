@@ -169,14 +169,14 @@ describe("low-coverage candidates", () => {
     const riner = matches.find((m) => m.candidateId === "riner");
     assert.ok(riner);
     assert.equal(riner.matchPct, 100);
-    assert.equal(riner.comparedItemCount, 4);
+    assert.equal(riner.comparedItemCount, 6);
     assert.equal(riner.answeredItemCount, 15);
     assert.equal(riner.rank, null);
     assert.equal(matches.at(-1)?.candidateId, "riner");
     assert.equal(onlyRankedMatches(matches).length, activeIds.length - 1);
   });
 
-  it("stays without a rank when only the four documented items are answered", () => {
+  it("stays without a rank when only the documented core items are answered", () => {
     const four = Object.fromEntries(
       core
         .filter((i) =>

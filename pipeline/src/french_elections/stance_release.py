@@ -151,7 +151,17 @@ def date_en(day: str) -> str:
 def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
     """Return the fixed bilingual rationale of one cell (no free text by a model)."""
     key = _key(cell)
-    if "supplement" in cell.get("flags", []):
+    if "coverage_v034" in cell.get("flags", []):
+        fr = (
+            "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 "
+            f"(déclarations depuis 2022, règle fixée après le contrôle d’accord){NNBSP}: "
+            f"{REASON_FR[key]}."
+        )
+        en = (
+            "Retrieval protocol v1, supplement search of 20 December 2026 "
+            f"(statements since 2022, rule set after the agreement check): {REASON_EN[key]}."
+        )
+    elif "supplement" in cell.get("flags", []):
         fr = (
             "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 "
             f"(déclarations depuis 2022){NNBSP}: {REASON_FR[key]}."
@@ -434,12 +444,14 @@ def build_evidence(
     evidence_sha256: str,
     owner_review_open: Sequence[str],
     supplement_sha256: str | None = None,
+    more: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Return ``stance_evidence.json``: the public part of each cell of ``evidence.json``.
 
     ``owner_review_open`` lists the cells of the owner list that the owner did not review
     (deviation 20). The web does not read this field yet: its label "evidence under review"
-    shows only a position without a quote.
+    shows only a position without a quote. ``more`` holds the hashes of the later supplement
+    rounds (deviation 46), in the order of the command line.
     """
     open_cells = set(owner_review_open)
     cells = []
@@ -456,6 +468,7 @@ def build_evidence(
         "seed": evidence["seed"],
         "evidence_sha256": evidence_sha256,
         **({"supplement_sha256": supplement_sha256} if supplement_sha256 else {}),
+        **({"supplement_sha256_more": list(more)} if more else {}),
         "protocol": "docs/retrieval-protocol-v1.md",
         "cells": cells,
     }
@@ -495,24 +508,35 @@ def write(
         str, typer.Option(help="The decision that accepts the variance exceptions.")
     ] = VARIANCE_EXCEPTION_REF,
     supplement: Annotated[
-        Path | None,
-        typer.Option(help="supplement_cells.json of the supplement search (deviation 22)."),
+        list[Path] | None,
+        typer.Option(
+            help="supplement_cells.json of a supplement search (deviations 22 and 46). Repeat "
+            "the option for more rounds, oldest first; two rounds never write the same cell."
+        ),
     ] = None,
     supplement_gates: Annotated[
-        Path | None,
-        typer.Option(help="Locked G5/G6 rows of the supplement quotes (deviation 33)."),
+        list[Path] | None,
+        typer.Option(help="Locked G5/G6 rows of the supplement quotes (deviation 33). Repeatable."),
     ] = None,
 ) -> None:
     """Write candidate_stances_seed.json and stance_evidence.json. No value changes."""
     core.check_lock(run_dir, "evidence.json")
     evidence = core.load_json(run_dir / "evidence.json")
     digest = core.sha256_file(run_dir / "evidence.json")
-    if supplement is not None:
-        core.check_lock(supplement.parent, supplement.name)
-        evidence = merge_supplement(evidence, core.load_json(supplement))
-    if supplement_gates is not None:
-        core.check_lock(supplement_gates.parent, supplement_gates.name)
-        evidence = apply_supplement_gates(evidence, list(core.read_jsonl(supplement_gates)))
+    supplements = list(supplement or [])
+    for path in supplements:
+        core.check_lock(path.parent, path.name)
+        # merge_supplement refuses a cell that already has a value, so two rounds
+        # never write the same cell.
+        evidence = merge_supplement(evidence, core.load_json(path))
+    gate_rows: list[dict[str, Any]] = []
+    for path in supplement_gates or []:
+        core.check_lock(path.parent, path.name)
+        gate_rows += list(core.read_jsonl(path))
+    if len({r["cell"] for r in gate_rows}) != len(gate_rows):
+        raise typer.BadParameter("two G5/G6 files have a row for the same cell")
+    if gate_rows:
+        evidence = apply_supplement_gates(evidence, gate_rows)
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")
@@ -532,8 +556,8 @@ def write(
     # A cell that the supplement replaced is not the cell of the owner list any more.
     replaced = {c["cell"] for c in evidence["cells"] if "replaces_null_type" in c}
     open_cells = [c for c in open_cells if c not in replaced]
-    sup_digest = core.sha256_file(supplement) if supplement is not None else None
-    ev = build_evidence(evidence, digest, open_cells, sup_digest)
+    sup_digests = [core.sha256_file(path) for path in supplements]
+    ev = build_evidence(evidence, digest, open_cells, *sup_digests[:1], more=sup_digests[1:])
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     values = sum(

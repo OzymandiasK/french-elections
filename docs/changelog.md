@@ -4,6 +4,23 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.3.4] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+
+Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recovery-v0.3.4-plan.md`](plans/coverage-recovery-v0.3.4-plan.md); deviations 45 and 46 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); run record section "Coverage recovery v0.3.4"). Claims and veracity scores do not change.
+
+### Changed — positions (deviations 45 and 46)
+- 23 of the 119 empty cells get a value: 384 values, 96 `null` (before 361 and 119). No existing value changes.
+- By candidate: Philippe 26 → 36 of 40, Attal 34 → 37, Roussel 30 → 33, Villepin 27 → 29, Zemmour 27 → 29, Riner 6 → 9 (Riner stays below the 50 % coverage rule and has no rank).
+- Sources of the new statements: 20 old v0.3.0 quotes checked again (R2) and a new Helium High search of 99 cells (R4). R1 (glued page text) gave 0 cells; R3 (YouTube captions) stayed blocked by HTTP 429.
+- The coding round failed the agreement gate (kappa 0.554 < 0.67; alpha 0.955). Deviation 46, set after the gate result: only the 24 cells that both coders valued are kept; the 26 other cells stay empty. After an independent review, the owner also dropped the one cell whose final value matched neither coder (philippe q-core-14), so 23 values remain. Each new rationale names this rule.
+- All 23 quotes pass G5 (the page answers) and G6 (a Wayback copy; 6 saved with Save Page Now). The date of attal q-deep-03 comes from the official Assemblée page (19 July 2023), not the T0 fallback.
+- CHES check: mean distance 0.206 → 0.198, GAL-TAN error 0.116 → 0.104, economic rank correlation 0.88 → 0.75.
+
+### Added — data and tools
+- `stance-release write` accepts more than one `--supplement` and `--supplement-gates`; `stance_evidence.json` lists the later hashes in `supplement_sha256_more`.
+- Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/` and the deploy default stay on v0.3.3 until the owner decides the release.
+- Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Anthropic API cost 0.20 USD (coder A batch).
+
 ## [v0.3.3] — not released (branch `claude/veracity-p1-p3-929aa2`, waits for the owner)
 
 Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).

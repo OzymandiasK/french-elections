@@ -551,9 +551,9 @@ describe("getCorpusData() — HydratedCandidate v0.2.0 fields", () => {
     const corpus = getCorpusData();
     const riner = corpus.candidates.find((c) => c.id === "riner");
     assert.ok(riner, "Expected riner candidate in hydrated corpus");
-    assert.equal(riner.codedStanceCount, 6);
+    assert.equal(riner.codedStanceCount, 9);
     assert.equal(riner.stanceItemsTotal, 40);
-    assert.equal(riner.coreCodedStanceCount, 4);
+    assert.equal(riner.coreCodedStanceCount, 6);
     assert.equal(riner.coreItemsTotal, 15);
 
     const lepen = corpus.candidates.find((c) => c.id === "lepen");

@@ -5,6 +5,9 @@
   "seed": "fe-retrieval-v1-2026-12-19",
   "evidence_sha256": "b80926602347052c5c52802ad57a0b301ff72274bc79dfec83c968bf5b81c20d",
   "supplement_sha256": "596d5349c1ebea161ac1647bc7c1a5f2b9046acc1ed0da4fae7481ffdb9ed166",
+  "supplement_sha256_more": [
+    "72d841537b170482515754957495d0dd7b25b6a9643f7b96b648f2db9a057031"
+  ],
   "protocol": "docs/retrieval-protocol-v1.md",
   "cells": [
     {
@@ -685,15 +688,19 @@
       "cell": "attal|q-deep-01",
       "candidate_id": "attal",
       "item_id": "q-deep-01",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "B": {
           "a": null,
@@ -701,7 +708,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261219095706/https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement",
+        "date": "2026-11-11",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Il se montre également critique à l’égard de l’encadrement des loyers. Sans défendre une suppression brutale des protections existantes, il estime que ce dispositif ne permet pas de créer de nouveaux logements et peut contribuer à bloquer le marché.",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -709,8 +724,10 @@
         "documents": 435,
         "passages": 23,
         "screened": 17,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -763,18 +780,32 @@
       "cell": "attal|q-deep-03",
       "candidate_id": "attal",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233337/https://questions.assemblee-nationale.fr/q16/16-1115QG.htm",
+        "date": "2023-07-19",
+        "date_source": "official page: question au Gouvernement n° 1115, publiée le 19 juillet 2023 (owner decision 2026-12-21)",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Vous évoquez les réformes fiscales, en particulier le prélèvement forfaitaire unique. Néanmoins, si la France est un paradis fiscal, cela veut dire que l'Espagne, où vos amis du parti Podemos sont au pouvoir, est un superparadis fiscal ! L'impôt sur la fortune n'existe plus et les dividendes y sont moins taxés que chez nous !",
+        "url": "https://questions.assemblee-nationale.fr/q16/16-1115QG.htm",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -782,8 +813,10 @@
         "documents": 435,
         "passages": 7,
         "screened": 7,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -1625,15 +1658,20 @@
       "cell": "attal|q-deep-22",
       "candidate_id": "attal",
       "item_id": "q-deep-22",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         },
         "B": {
           "a": null,
@@ -1641,14 +1679,34 @@
           "final": null
         },
         "M1": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261003060644/https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau",
+        "date": "2026-07-15",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Enfin, et c'est un point essentiel, ce droit ne peut être exercé que si les soins palliatifs ont d'abord été proposés. La décision ne peut être libre que si toutes les alternatives ont pu être tentées pour apaiser la souffrance. C'est pourquoi nous engageons, dans le même mouvement, un investissement massif dans les soins palliatifs : création et renforcement d'unités dans les territoires qui en sont aujourd'hui dépourvus, formation renforcée des soignants, développement de la recherche, et meilleure coordination avec la médecine de ville pour permettre un accompagnement à domicile.",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [
+        {
+          "codes": {
+            "A": {
+              "a": null,
+              "b": "balance"
+            }
+          },
+          "date": "2024-01-31",
+          "reason": "other_direction",
+          "statement_id": "sup-6d9226de93d3da80",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2023-2024/deuxieme-seance-du-mardi-30-janvier-2024"
+        },
         {
           "codes": {},
           "date": "2024-10-01",
@@ -1662,8 +1720,10 @@
         "documents": 435,
         "passages": 14,
         "screened": 12,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -12646,15 +12706,22 @@
       "cell": "philippe|q-core-08",
       "candidate_id": "philippe",
       "item_id": "q-core-08",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "balance",
+          "final": "oppose"
         },
         "B": {
           "a": null,
@@ -12662,21 +12729,44 @@
           "final": null
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220011913/https://www.edouardphilippe.fr/programme/entreprises",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Édouard Philippe veut achever en priorité l’Union des marchés de capitaux pour permettre aux entreprises françaises et européennes de trouver des sources de financement plus facilement et permettre à l’épargne européenne de financer l’innovation européenne. Il veut aussi achever le marché unique en supprimant les spécifications nationales qui agissent comme des droits de douane cachés. Nos entreprises pourront ainsi vendre librement à 450 millions de consommateurs.",
+        "url": "https://www.edouardphilippe.fr/programme/entreprises",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
-      "history": [],
+      "history": [
+        {
+          "codes": {
+            "A": {
+              "a": null,
+              "b": "support_partial"
+            }
+          },
+          "date": "2026-10-15",
+          "reason": "other_direction",
+          "statement_id": "sup-ba9c66be2fd273e9",
+          "url": "https://www.edouardphilippe.fr/actualites/mondial-de-l-auto-un-pacte-pour-la-filiere-automobile"
+        }
+      ],
       "not_verified": [],
       "n": {
         "documents": 344,
         "passages": 11,
         "screened": 11,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12818,15 +12908,20 @@
       "cell": "philippe|q-core-12",
       "candidate_id": "philippe",
       "item_id": "q-core-12",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "B": {
           "a": null,
@@ -12834,7 +12929,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220011957/https://www.edouardphilippe.fr/programme/immigration",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Pas de régularisation massive. Édouard Philippe propose un « verrou Schengen » : aucun État européen ne pourrait engager seul une régularisation massive au-delà d’un seuil défini ensemble, sans l’accord préalable de ses partenaires. Pour répondre aux besoins de main-d’œuvre, il préfère une voie claire et assumée : des quotas pour choisir notre immigration économique.",
+        "url": "https://www.edouardphilippe.fr/programme/immigration",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -12842,8 +12945,10 @@
         "documents": 344,
         "passages": 2,
         "screened": 2,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -12978,15 +13083,20 @@
       "cell": "philippe|q-deep-01",
       "candidate_id": "philippe",
       "item_id": "q-deep-01",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         },
         "B": {
           "a": null,
@@ -12994,7 +13104,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220013511/https://www.edouardphilippe.fr/programme/logement",
+        "date": "2026-11-22",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Édouard Philippe veut faire confiance au bloc communal. Il veut confier aux maires la responsabilité pleine et entière de mettre en place ou non l’encadrement des loyers, d’attribuer les logements sociaux, de distribuer les aides à la rénovation énergétique et les aides à la pierre.",
+        "url": "https://www.edouardphilippe.fr/programme/logement",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13002,8 +13120,10 @@
         "documents": 344,
         "passages": 14,
         "screened": 14,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13121,18 +13241,30 @@
       "cell": "philippe|q-deep-05",
       "candidate_id": "philippe",
       "item_id": "q-deep-05",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233417/https://www.edouardphilippe.fr/actualites/bfmtv-ordre-et-progres-edouard-philippe-face-a-apolline-de-malherbe",
+        "date": "2026-12-09",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Le programme d'Édouard Philippe repose sur deux notions, l'ordre et le progrès. L'ordre dans nos comptes pour éviter une crise financière qui frapperait d'abord les plus modestes, avec une réforme des retraites et une règle d'or dès les premiers mois.",
+        "url": "https://www.edouardphilippe.fr/actualites/bfmtv-ordre-et-progres-edouard-philippe-face-a-apolline-de-malherbe",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13140,8 +13272,10 @@
         "documents": 344,
         "passages": 12,
         "screened": 11,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13248,18 +13382,31 @@
       "cell": "philippe|q-deep-08",
       "candidate_id": "philippe",
       "item_id": "q-deep-08",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220115933/https://www.edouardphilippe.fr/programme/adaptation-climatique",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Oui. Édouard Philippe veut zéro surtransposition agricole : aucune règle française ne viendra plus s’ajouter à celles de l’Union européenne. Nos agriculteurs ne seront plus désavantagés face à leurs voisins européens.",
+        "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique#edouard-philippe-va-t-il-arreter-d-ajouter-des-normes-pour",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13267,8 +13414,10 @@
         "documents": 344,
         "passages": 10,
         "screened": 10,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13351,18 +13500,31 @@
       "cell": "philippe|q-deep-11",
       "candidate_id": "philippe",
       "item_id": "q-deep-11",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220011957/https://www.edouardphilippe.fr/programme/immigration",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Sans revenir sur le droit du sol, Édouard Philippe veut que l’acquisition de la nationalité française ne soit plus jamais automatique.",
+        "url": "https://www.edouardphilippe.fr/programme/immigration",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13370,8 +13532,10 @@
         "documents": 344,
         "passages": 7,
         "screened": 7,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13431,10 +13595,15 @@
       "cell": "philippe|q-deep-13",
       "candidate_id": "philippe",
       "item_id": "q-deep-13",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -13442,12 +13611,20 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220012254/https://www.edouardphilippe.fr/programme/securite",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Édouard Philippe refuse que les réseaux utilisent des mineurs comme une main-d’œuvre sans risque. Pour les faits liés au trafic de drogue, il veut lever l’excuse de minorité et permettre la comparution immédiate des mineurs. Il propose aussi des établissements de réinsertion et de soin pour les mineurs condamnés, afin de les sortir durablement de l’emprise des trafiquants.",
+        "url": "https://www.edouardphilippe.fr/programme/securite",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13455,8 +13632,10 @@
         "documents": 344,
         "passages": 13,
         "screened": 13,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13646,18 +13825,31 @@
       "cell": "philippe|q-deep-18",
       "candidate_id": "philippe",
       "item_id": "q-deep-18",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261219113843/https://www.edouardphilippe.fr/questions-reponses/ecoles",
+        "date": "2026-10-23",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Pas de guerre scolaire : l'école privée fonctionne et la liberté scolaire doit être défendue. Sur les établissements hors contrat, vigilance et exigence. Mais la vraie réponse à la fuite vers le privé, c'est de rétablir la méritocratie et l'excellence dans l'école publique, celle où Édouard Philippe et ses enfants ont fait toute leur scolarité.",
+        "url": "https://www.edouardphilippe.fr/questions-reponses/ecoles",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13665,26 +13857,41 @@
         "documents": 344,
         "passages": 9,
         "screened": 6,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
       "cell": "philippe|q-deep-19",
       "candidate_id": "philippe",
       "item_id": "q-deep-19",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261219203122/https://www.edouardphilippe.fr/questions-reponses/sante",
+        "date": "2026-12-19",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Je crois à notre modèle de 1945 et je refuse une sécurité sociale à deux vitesses. Premier ministre, j'ai créé le 100 % Santé, qui permet un remboursement intégral des lunettes, des prothèses dentaires et des aides auditives.",
+        "url": "https://www.edouardphilippe.fr/questions-reponses/sante",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -13692,8 +13899,10 @@
         "documents": 344,
         "passages": 11,
         "screened": 11,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -13834,32 +14043,62 @@
       "cell": "philippe|q-deep-23",
       "candidate_id": "philippe",
       "item_id": "q-deep-23",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "B": {
           "a": null,
-          "b": null,
+          "b": "balance",
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220011913/https://www.edouardphilippe.fr/programme/entreprises",
+        "date": "2026-11-13",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Édouard Philippe veut achever en priorité l’Union des marchés de capitaux pour permettre aux entreprises françaises et européennes de trouver des sources de financement plus facilement et permettre à l’épargne européenne de financer l’innovation européenne. Il veut aussi achever le marché unique en supprimant les spécifications nationales qui agissent comme des droits de douane cachés. Nos entreprises pourront ainsi vendre librement à 450 millions de consommateurs.",
+        "url": "https://www.edouardphilippe.fr/programme/entreprises#que-veut-changer-edouard-philippe-au-marche-unique-europee",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
-      "history": [],
+      "history": [
+        {
+          "codes": {
+            "B": {
+              "a": null,
+              "b": "oppose_partial"
+            }
+          },
+          "date": "2026-11-13",
+          "reason": "other_direction",
+          "statement_id": "sup-9ed989c5538d8f0c",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises#edouard-philippe-veut-il-taxer-les-produits-chinois"
+        }
+      ],
       "not_verified": [],
       "n": {
         "documents": 344,
         "passages": 12,
         "screened": 12,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 3
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -15974,15 +16213,21 @@
       "cell": "riner|q-core-07",
       "candidate_id": "riner",
       "item_id": "q-core-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -15995,7 +16240,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261219173705/https://www.riner2027.fr/",
+        "date": "2026-10-12",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Renforcer la voix de la France dans les institutions européennes, réduire les normes qui entravent l’État et la compétitivité des entreprises.",
+        "url": "https://www.riner2027.fr/",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -16003,8 +16256,10 @@
         "documents": 92,
         "passages": 2,
         "screened": 2,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -16191,10 +16446,14 @@
       "cell": "riner|q-core-13",
       "candidate_id": "riner",
       "item_id": "q-core-13",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -16202,17 +16461,25 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "C": {
           "a": null,
-          "b": null,
+          "b": "support_partial",
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233456/https://portail.free.fr/divertissement/people/teddy-riner-passage-par-la-case-prison/",
+        "date": "2026-11-27",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Devant les micros, le judoka a appelé « l’État à prendre ses responsabilités » en construisant « plus de prisons pour que les peines soient réellement faites ». « Il faut que les peines soient faites, on a un devoir de sécuriser la population qui vit à l’extérieur », a-t-il insisté au micro de BFMTV.",
+        "url": "https://portail.free.fr/divertissement/people/teddy-riner-passage-par-la-case-prison/",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -16220,8 +16487,10 @@
         "documents": 92,
         "passages": 8,
         "screened": 8,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -16398,18 +16667,30 @@
       "cell": "riner|q-deep-04",
       "candidate_id": "riner",
       "item_id": "q-deep-04",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_access",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261219123407/https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+        "date": "2026-11-10",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Teddy Riner souhaite aussi « réformer » le système de retraites : « C'est une nécessité incontournable, car le système actuel ne tient pas », déclare-t-il. Le judoka promet de garder le « système solidaire par répartition », même s'il n'écarte pas la possibilité de recourir à « une part de capitalisation », comme ont pu le proposer Edouard Philippe, Gabriel Attal ou encore Bruno Retailleau.",
+        "url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -16417,8 +16698,10 @@
         "documents": 92,
         "passages": 7,
         "screened": 6,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_access",
       "owner_review_open": false
     },
     {
@@ -17987,18 +18270,31 @@
       "cell": "roussel|q-deep-03",
       "candidate_id": "roussel",
       "item_id": "q-deep-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233525/https://www.pcf.fr/posts/6HfQ7BcaHYHtqmvVb7fUIU/universite-d-ete-2025-discours-d-ouverture-de-guillaume-roubaud-quashie",
+        "date": "2025-08-22",
+        "doc_id": null,
+        "level": "S3",
+        "text": "C’est la mise en place de ce qu’on appelle la « flat tax », un cadeau en moyenne de plus de 100 000 euros par an aux 1 300 foyers les plus riches",
+        "url": "https://www.pcf.fr/posts/6HfQ7BcaHYHtqmvVb7fUIU/universite-d-ete-2025-discours-d-ouverture-de-guillaume-roubaud-quashie",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -18006,8 +18302,10 @@
         "documents": 400,
         "passages": 8,
         "screened": 8,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -18050,18 +18348,31 @@
       "cell": "roussel|q-deep-05",
       "candidate_id": "roussel",
       "item_id": "q-deep-05",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose_partial",
+          "final": "oppose_partial"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233549/https://www.pcf.fr/posts/VgvRbGaqTlLoPZpakPe3x/la-france-n-a-pas-besoin-d-austerite-mais-de-vitamines",
+        "date": "2025-04-16",
+        "doc_id": null,
+        "level": "S3",
+        "text": "C’est en bâtissant que nous produirons des richesses. C’est par l’emploi et une croissance centrée sur la réponse aux besoins humains et aux exigences écologiques que nous réduirons le déficit, pas par l’étouffement du pays.",
+        "url": "https://www.pcf.fr/posts/VgvRbGaqTlLoPZpakPe3x/la-france-n-a-pas-besoin-d-austerite-mais-de-vitamines",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [
         {
@@ -18077,8 +18388,10 @@
         "documents": 400,
         "passages": 21,
         "screened": 21,
-        "statements": 1
+        "statements": 1,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -18331,18 +18644,31 @@
       "cell": "roussel|q-deep-11",
       "candidate_id": "roussel",
       "item_id": "q-deep-11",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -1.0,
+      "value_reason": "oppose_all",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose",
+          "b": "oppose",
+          "final": "oppose"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261220233614/https://www.pcf.fr/posts/4UEWwR15SW95pKvnPqgCGg/restriction-du-droit-du-sol-a-mayotte-une-loi-inutile-et-dangereuse-pour-la-republique",
+        "date": "2025-02-07",
+        "doc_id": null,
+        "level": "S3",
+        "text": "Ce texte, non seulement s’attaque frontalement à un principe fondamental de notre République, mais il ne réglera aucune des difficultés de la population à Mayotte.",
+        "url": "https://www.pcf.fr/posts/4UEWwR15SW95pKvnPqgCGg/restriction-du-droit-du-sol-a-mayotte-une-loi-inutile-et-dangereuse-pour-la-republique",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -18350,8 +18676,10 @@
         "documents": 400,
         "passages": 2,
         "screened": 2,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -19129,32 +19457,65 @@
       "cell": "villepin|q-core-03",
       "candidate_id": "villepin",
       "item_id": "q-core-03",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.0,
+      "value_reason": "balance_only",
+      "null_type": null,
+      "flags": [
+        "changed",
+        "contradiction",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         },
         "X": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "balance",
+          "b": "balance",
+          "final": "balance"
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261123081950/https://villepin.fr/",
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S2",
+        "text": "Huit budgets consécutifs maintiennent la France autour de 5 % de déficit, des niveaux records en temps de paix. Mais rien n’y fait et même lorsqu’on consent à des sacrifices, c’est en vain, c’est autant de hausses d’impôts ou de baisses de dépenses qui depuis près de vingt ans sont engloutis par l’inefficacité publique l’année suivante.",
+        "url": "https://villepin.fr/",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
-      "history": [],
+      "history": [
+        {
+          "codes": {
+            "A": {
+              "a": null,
+              "b": "oppose_partial"
+            },
+            "X": {
+              "a": null,
+              "b": "support_partial"
+            }
+          },
+          "date": "2026-11-20",
+          "reason": "other_direction",
+          "statement_id": "sup-05b9894a95947183",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+        }
+      ],
       "not_verified": [],
       "n": {
         "documents": 195,
         "passages": 37,
         "screened": 24,
-        "statements": 5
+        "statements": 5,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -19280,10 +19641,15 @@
       "cell": "villepin|q-core-07",
       "candidate_id": "villepin",
       "item_id": "q-core-07",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": -0.5,
+      "value_reason": "oppose_part",
+      "null_type": null,
+      "flags": [
+        "coverage_v034",
+        "date_estimated",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -19291,9 +19657,9 @@
           "final": null
         },
         "B": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "oppose_partial",
+          "b": "oppose",
+          "final": "oppose"
         },
         "X": {
           "a": null,
@@ -19301,7 +19667,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261210064944/https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+        "date": "2026-11-20",
+        "doc_id": null,
+        "level": "S3",
+        "text": "En fixant un prix au carbone en France, et autant que possible, dans le monde. C’est le sens d’un encadrement fiscal du prix des produits fossiles, pour atteindre un signal prix durable et incitatif au changement. Le prix du carburant sera plafonné à 2,50 euros par litre, par une réduction des accises en cas de dépassement et maintenu à 1,75 euros par litre par une augmentation respective de l’accise lorsqu’il baissera en dessous.",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -19309,8 +19683,10 @@
         "documents": 195,
         "passages": 44,
         "screened": 24,
-        "statements": 10
+        "statements": 10,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -22032,15 +22408,21 @@
       "cell": "zemmour|q-deep-20",
       "candidate_id": "zemmour",
       "item_id": "q-deep-20",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 0.5,
+      "value_reason": "support_part",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "before_window",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support_partial",
+          "b": "support_partial",
+          "final": "support_partial"
         },
         "B": {
           "a": null,
@@ -22053,7 +22435,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20260618011509/https://pro.publicsenat.fr/actualites/eric-zemmour-la-dit-dans-bonjour-chez-vous-special-presidentielle-mecredi-26-janvier-2022-81c3-02e48.html",
+        "date": "2022-01-26",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Pour l'instant, je ne veux pas mettre fin à la liberté d'installation des médecins. Il faut une réflexion là-dessus",
+        "url": "https://pro.publicsenat.fr/actualites/eric-zemmour-la-dit-dans-bonjour-chez-vous-special-presidentielle-mecredi-26-janvier-2022-81c3-02e48.html",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -22061,8 +22451,10 @@
         "documents": 123,
         "passages": 15,
         "screened": 15,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 2
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {
@@ -22096,15 +22488,20 @@
       "cell": "zemmour|q-deep-22",
       "candidate_id": "zemmour",
       "item_id": "q-deep-22",
-      "value": null,
-      "value_reason": "no_clause",
-      "null_type": "null_searched",
-      "flags": [],
+      "value": 1.0,
+      "value_reason": "support_all",
+      "null_type": null,
+      "flags": [
+        "before_candidacy",
+        "coverage_v034",
+        "post_hoc_46",
+        "supplement"
+      ],
       "clause_codes": {
         "A": {
-          "a": null,
-          "b": null,
-          "final": null
+          "a": "support",
+          "b": "support",
+          "final": "support"
         },
         "B": {
           "a": null,
@@ -22117,7 +22514,15 @@
           "final": null
         }
       },
-      "quote": null,
+      "quote": {
+        "archive_url": "https://web.archive.org/web/20261207211654/https://www.cnews.fr/france/2025-05-18/aide-mourir-cest-une-espece-de-retablissement-de-la-peine-de-mort-qui-ne-dit-pas",
+        "date": "2025-05-18",
+        "doc_id": null,
+        "level": "S1",
+        "text": "Si on en est à administrer la mort, par un médecin, c'est une espèce de rétablissement de la peine de mort qui ne dit pas son nom pour des innocents",
+        "url": "https://www.cnews.fr/france/2025-05-18/aide-mourir-cest-une-espece-de-retablissement-de-la-peine-de-mort-qui-ne-dit-pas",
+        "gates_checked_on": "2026-12-20"
+      },
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -22125,8 +22530,10 @@
         "documents": 123,
         "passages": 1,
         "screened": 1,
-        "statements": 0
+        "statements": 0,
+        "supplement_statements": 1
       },
+      "replaces_null_type": "null_searched",
       "owner_review_open": false
     },
     {

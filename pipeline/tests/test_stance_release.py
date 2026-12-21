@@ -248,3 +248,32 @@ def test_supplement_gates_keep_an_existing_archive() -> None:
     kept = out["cells"][0]["quote"]
     assert kept["archive_url"] == "https://web.archive.org/web/1/x"
     assert "archive_reason" not in kept
+
+
+def test_coverage_v034_rationale_names_the_post_hoc_rule() -> None:
+    cell = _sup_cell("a|q-1", 0.5, ["supplement", "coverage_v034", "post_hoc_46"])
+    cell["quote"] = {"date": "2026-11-13", "level": "S2"}
+    text = sr.rationale(cell)
+    assert "20 décembre 2026" in text["fr"]
+    assert "après le contrôle d’accord" in text["fr"]
+    assert "rule set after the agreement check" in text["en"]
+    assert not check_french_typography(text["fr"])
+
+
+def test_second_round_cannot_write_a_cell_of_the_first_round() -> None:
+    ev = {"cells": [_sup_cell("a|q-1", None), _sup_cell("a|q-2", None)]}
+    first = sr.merge_supplement(ev, [_sup_cell("a|q-1", 0.5, ["supplement"])])
+    second = sr.merge_supplement(first, [_sup_cell("a|q-2", -1.0, ["supplement", "coverage_v034"])])
+    out = {c["cell"]: c["value"] for c in second["cells"]}
+    assert out == {"a|q-1": 0.5, "a|q-2": -1.0}
+    with pytest.raises(ValueError, match="already has a value"):
+        sr.merge_supplement(second, [_sup_cell("a|q-1", 1.0, ["supplement", "coverage_v034"])])
+
+
+def test_build_evidence_lists_the_later_supplement_hashes() -> None:
+    ev = {"run_id": "r", "t0": "t", "seed": "s", "cells": []}
+    one = sr.build_evidence(ev, "abc", [], "h1")
+    assert "supplement_sha256_more" not in one
+    two = sr.build_evidence(ev, "abc", [], "h1", more=["h2"])
+    assert two["supplement_sha256"] == "h1"
+    assert two["supplement_sha256_more"] == ["h2"]

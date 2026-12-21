@@ -14,6 +14,8 @@ from french_elections.config import DATA_DIR
 from french_elections.schemas import Claim
 
 EXPORTS = DATA_DIR / "exports"
+# The stances of the v0.3.2 and v0.3.3 bundles (same seed). The live seed is newer (v0.3.4).
+STANCES_V033 = Path(__file__).parent / "fixtures" / "stances_v033.json"
 
 
 def _load(path: Any) -> Any:
@@ -37,7 +39,7 @@ def _rebuild() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     out = rx.rebuild_candidates(
         base,
         _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
-        _load(DATA_DIR / "seeds" / "candidate_stances_seed.json"),
+        _load(STANCES_V033),
         claims,
         datetime(2026, 12, 20, tzinfo=UTC),
     )
@@ -88,7 +90,7 @@ def test_committed_v033_candidates_come_from_the_live_claims() -> None:
     out = rx.rebuild_candidates(
         _load(EXPORTS / "v0.3.2" / "candidates.json")["records"],
         _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
-        _load(DATA_DIR / "seeds" / "candidate_stances_seed.json"),
+        _load(STANCES_V033),
         claims,
         datetime(2026, 12, 20, 18, tzinfo=UTC),
         "0.3.3",
@@ -98,6 +100,28 @@ def test_committed_v033_candidates_come_from_the_live_claims() -> None:
         assert by_id[new["id"]]["veracity_summary"] == new["veracity_summary"]
         assert by_id[new["id"]]["coordinates"] == new["coordinates"]
     assert by_id["glucksmann"]["veracity_summary"]["ci_low"] is not None
+
+
+def test_committed_v034_candidates_come_from_the_live_seed() -> None:
+    """v0.3.4 changes only the stances (deviations 45 and 46): 23 new values."""
+    claims = [
+        Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
+    ]
+    out = rx.rebuild_candidates(
+        _load(EXPORTS / "v0.3.3" / "candidates.json")["records"],
+        _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
+        _load(DATA_DIR / "seeds" / "candidate_stances_seed.json"),
+        claims,
+        datetime(2026, 12, 21, tzinfo=UTC),
+        "0.3.4",
+    )
+    old = {r["id"]: r for r in _load(EXPORTS / "v0.3.3" / "candidates.json")["records"]}
+    by_id = {r["id"]: r for r in _load(EXPORTS / "v0.3.4" / "candidates.json")["records"]}
+    for new in out:
+        assert by_id[new["id"]] == new
+        assert new["veracity_summary"] == old[new["id"]]["veracity_summary"]
+    moved = {cid for cid in by_id if by_id[cid]["coordinates"] != old[cid]["coordinates"]}
+    assert moved == {"attal", "philippe", "riner", "roussel", "villepin", "zemmour"}
 
 
 def test_committed_v033_audit_notes_come_from_the_report() -> None:
@@ -192,7 +216,7 @@ def test_schema_0_3_3_needs_the_interval_fields() -> None:
     args = (
         base,
         _load(DATA_DIR / "seeds" / "quiz_items_seed.json"),
-        _load(DATA_DIR / "seeds" / "candidate_stances_seed.json"),
+        _load(STANCES_V033),
         claims,
         datetime(2026, 12, 20, tzinfo=UTC),
         "0.3.3",
