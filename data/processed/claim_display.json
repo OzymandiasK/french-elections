@@ -1,0 +1,1479 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T15:47:20Z",
+  "claims_sha256": "36bba4369594b95c0eaad4bd676ed8ff5dfbbcecd214663f5fab12c93649ae8b",
+  "method": "Written by Claude Opus 5.5 (medium) from the stored synthesis only. Checked by build_claim_display.py and by a second reader of another model family.",
+  "records": [
+    {
+      "id": "clm-2025-roussel-03",
+      "quote_kind": "programme",
+      "focus_fr": "recrutement de 60 000 fonctionnaires dans la police, la gendarmerie et les douanes",
+      "focus_en": "recruiting 60,000 civil servants across the police, gendarmerie, and customs",
+      "note": {
+        "fr": "Il faudrait 12 000 créations nettes par an, près de huit fois le rythme actuel, pour un coût de 3 à 5 milliards d’euros par an.",
+        "en": "It would take 12,000 net new posts a year, nearly eight times the current pace, at a cost of 3 to 5 billion euros a year."
+      }
+    },
+    {
+      "id": "clm-2025-attal-02",
+      "quote_kind": "direct",
+      "focus_fr": "deux fois plus représentés dans les affaires de coups et blessures que le reste de la population",
+      "focus_en": "twice as represented in assault and battery cases as the rest of the population",
+      "note": {
+        "fr": "Pour les 13-17 ans, le taux est de 1,6 fois pour les violences et de 3,4 fois pour les stupéfiants en 2025 ; l’ensemble des mineurs est sous-représenté.",
+        "en": "For 13- to 17-year-olds, the 2025 rates are 1.6 times for violence and 3.4 times for drug trafficking; minors as a whole are under-represented."
+      }
+    },
+    {
+      "id": "clm-2025-lepen-03",
+      "quote_kind": "reported",
+      "focus_fr": "permettant aux juges français d’écarter toute règle de droit international ou communautaire qui lui serait contraire",
+      "focus_en": "enabling French judges to set aside any rule of international or European Union law that conflicts with it",
+      "note": {
+        "fr": "Une règle de la Constitution ne libère pas la France de ses traités ni de la primauté du droit de l’UE, et la voie de l’article 11 est contestée.",
+        "en": "A constitutional rule does not release France from its treaties or from the primacy of EU law, and the Article 11 referendum route is disputed."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-02",
+      "quote_kind": "reported",
+      "focus_fr": "les interpellations de personnes en situation irrégulière avaient bondi de 30 %",
+      "focus_en": "arrests of undocumented migrants had jumped by 30%",
+      "note": {
+        "fr": "La hausse est de 30,6 % selon le ministère, mais de 19,0 % ou 12,1 % selon d’autres sources, et seuls 11 % des éloignements sont exécutés.",
+        "en": "The rise is 30.6% in ministry figures but 19.0% or 12.1% in other sources, and only 11% of removal orders are carried out."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-01",
+      "quote_kind": "direct",
+      "focus_fr": "contre 35 % en moyenne européenne",
+      "focus_en": "compared with a 35% European average",
+      "note": {
+        "fr": "Le chiffre de 47 % pour la France est exact, mais 35 % est la moyenne de l’OCDE ; celle des pays de l’UE est de 41,7 %.",
+        "en": "The 47% figure for France is correct, but 35% is the OECD average; the average of EU countries is 41.7%."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-03",
+      "quote_kind": "direct",
+      "focus_fr": "coups et blessures en hausse de 51 %, homicides en hausse de 16 %",
+      "focus_en": "assault and battery up 51%, homicides up 16%",
+      "note": {
+        "fr": "Les homicides enregistrés passent de 835 à 976 (+16,9 %) et les tentatives de 87,8 %, mais une part de la hausse vient de plaintes plus nombreuses.",
+        "en": "Recorded homicides rose from 835 to 976 (+16.9%) and attempts by 87.8%, but part of the rise reflects more complaints being filed."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-04",
+      "quote_kind": "direct",
+      "focus_fr": "la Sécurité sociale rembourse mieux les actes dans les zones sous-dotées que dans les zones saturées",
+      "focus_en": "Social Security reimburses medical procedures at higher rates in underserved areas than in saturated areas",
+      "note": {
+        "fr": "L’accès direct aux infirmiers et kinés soulage en partie les généralistes, mais les incitations financières seules n’ont pas résorbé les déserts médicaux.",
+        "en": "Direct access to nurses and physiotherapists partly relieves GPs, but financial incentives alone have not ended medical deserts."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-01",
+      "quote_kind": "direct",
+      "focus_fr": "Cela nous permettra de récupérer 15 milliards d’euros",
+      "focus_en": "This will allow us to collect 15 billion euros",
+      "note": {
+        "fr": "15 Md€ de plus par an, c’est environ 72 % des 20,8 Md€ de droits de succession et de donation perçus au total en 2023.",
+        "en": "An extra EUR 15bn a year is about 72% of the EUR 20.8bn raised by all inheritance and gift taxes in 2023."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-03",
+      "quote_kind": "direct",
+      "focus_fr": "Un enseignant français en école primaire gagne moins qu’un enseignant portugais ou slovène",
+      "focus_en": "A French primary school teacher earns less than a Portuguese or Slovenian teacher",
+      "note": {
+        "fr": "À 15 ans de carrière, un enseignant du primaire gagne 51 038 $ en France, contre 57 045 $ au Portugal et 69 569 $ en Slovénie, à pouvoir d’achat égal.",
+        "en": "At 15 years of service, a primary teacher earns $51,038 in France, against $57,045 in Portugal and $69,569 in Slovenia, adjusted for purchasing power."
+      }
+    },
+    {
+      "id": "clm-2026-attal-03",
+      "quote_kind": "direct",
+      "focus_fr": "devrait en compter 1,7 million de moins d'ici dix ans",
+      "focus_en": "is projected to have 1.7 million fewer pupils within ten years",
+      "note": {
+        "fr": "Les projections officielles prévoient 1,68 million d’élèves de moins entre 2025 et 2035, et la rentrée 2026 en compte déjà 186 100 de moins.",
+        "en": "Official projections expect 1.68 million fewer pupils between 2025 and 2035, and the 2026 school year already has 186,100 fewer."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-01",
+      "quote_kind": "direct",
+      "focus_fr": "Nous avons subi 20 % d'inflation en cinq ans",
+      "focus_en": "We have experienced 20% cumulative inflation over five years",
+      "note": {
+        "fr": "L’écart de salaire de 22 % est confirmé, mais l’inflation cumulée sur cinq ans est de 15,4 %, et non de 20 %.",
+        "en": "The 22% pay gap is confirmed, but cumulative inflation over five years is 15.4%, not 20%."
+      }
+    },
+    {
+      "id": "clm-2026-attal-01",
+      "quote_kind": "programme",
+      "focus_fr": "Le Parlement votera ensuite des quotas limitatifs, fixés par métier, par origine géographique et par nationalité",
+      "focus_en": "Parliament would then vote binding quotas set by occupation, geographic origin, and nationality",
+      "note": {
+        "fr": "Des quotas sont possibles pour l’immigration de travail, mais exclus pour le regroupement familial, l’asile et les citoyens européens.",
+        "en": "Quotas are possible for labour migration, but ruled out for family reunification, asylum and EU citizens."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-01",
+      "quote_kind": "direct",
+      "focus_fr": "les nouveaux réacteurs EPR2, qui produisent de l'électricité à un coût inférieur aux énergies renouvelables subventionnées",
+      "focus_en": "new EPR2 reactors, which produce electricity at a lower cost than subsidized renewables",
+      "note": {
+        "fr": "Prolonger jusqu’à 60 ans est le moins cher, mais 80 ans n’est ni chiffré ni autorisé ; l’avantage des EPR2 dépend du coût du capital.",
+        "en": "Extending reactors to 60 years is the cheapest option, but 80 years is neither costed nor licensed; the EPR2 cost edge depends on financing costs."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-01",
+      "quote_kind": "reported",
+      "focus_fr": "la réduction de la TVA dans la restauration, dont l’effet sur les prix aurait été nul",
+      "focus_en": "the VAT reduction in the restaurant sector, whose effect on consumer prices was allegedly zero",
+      "note": {
+        "fr": "La baisse de TVA de 2009 dans la restauration a réduit les prix d’environ 1,9 %, et pour les carburants la répercussion à la pompe est presque complète.",
+        "en": "The 2009 restaurant VAT cut lowered prices by about 1.9%, and for fuel the pass-through to pump prices is nearly complete."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-03",
+      "quote_kind": "direct",
+      "focus_fr": "sont impossibles sans révision constitutionnelle",
+      "focus_en": "are impossible without a constitutional amendment",
+      "note": {
+        "fr": "Les peines planchers ont été validées en 2007 et une rétention de 210 jours en juillet 2026, sans révision de la Constitution.",
+        "en": "Minimum sentences were upheld in 2007 and a 210-day detention in July 2026, without amending the Constitution."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-04",
+      "quote_kind": "direct",
+      "focus_fr": "la France a perdu 44 points en lecture et 38 en mathématiques au classement PISA",
+      "focus_en": "France has lost 44 points in reading and 38 points in mathematics in the PISA rankings",
+      "note": {
+        "fr": "De 2015 à 2025, la baisse PISA est de 43 points en lecture et de 35 en mathématiques ; la baisse de 38 points vaut pour 2018-2025.",
+        "en": "From 2015 to 2025, French PISA scores fell 43 points in reading and 35 in maths; the 38-point drop covers 2018 to 2025."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-01",
+      "quote_kind": "reported",
+      "focus_fr": "Cela pourrait rapporter 3,4 milliards d’euros en baisse de dépense en 2027",
+      "focus_en": "This could yield 3.4 billion euros in spending reductions in 2027",
+      "note": {
+        "fr": "Les fonctions support de ces organismes coûtent 2,7 Md€ au total ; supprimer une structure ne supprime ni ses missions ni ses agents.",
+        "en": "These bodies' support functions cost EUR 2.7bn in total; abolishing a body does not remove its tasks or its staff."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-04",
+      "quote_kind": "reported",
+      "focus_fr": "il propose de saisir les avoirs publics russes pour financer ce soutien",
+      "focus_en": "he proposes seizing frozen Russian public assets to finance this support",
+      "note": {
+        "fr": "La saisie définitive des quelque 210 Md€ est jugée juridiquement fragile et risquée pour les marchés ; l’UE en interdit pour l’instant le transfert.",
+        "en": "Permanent seizure of the roughly EUR 210bn is widely seen as legally fragile and risky for markets; EU law so far bars transferring the principal."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-02",
+      "quote_kind": "programme",
+      "focus_fr": "elle retrouvera la compétitivité que lui donnent ses investissements dans le nucléaire et l’hydroélectricité",
+      "focus_en": "it will recover the competitiveness afforded by its investments in nuclear and hydroelectric power",
+      "note": {
+        "fr": "Les gros clients français paient déjà l’électricité 23 % moins cher que la moyenne de l’UE, et sortir du couplage européen est déconseillé.",
+        "en": "Large French users already pay 23% less than the EU average for electricity, and leaving EU market coupling is advised against."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-04",
+      "quote_kind": "direct",
+      "focus_fr": "la contribution brute des Français a augmenté de 40 % et la contribution nette a presque doublé",
+      "focus_en": "France's gross contribution has increased by 40% and its net contribution has nearly doubled",
+      "note": {
+        "fr": "La contribution brute est passée de 16,4 à 23,0 milliards d’euros de 2017 à 2025, et le solde net de 4,4 à 9,5 milliards, en euros courants.",
+        "en": "The gross contribution rose from 16.4 to 23.0 billion euros between 2017 and 2025, and the net balance from 4.4 to 9.5 billion, in current euros."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-03",
+      "quote_kind": "direct",
+      "focus_fr": "l’hôpital public a perdu 80 000 lits, des centaines de maternités et de services d’urgence",
+      "focus_en": "public hospitals have lost 80,000 beds, hundreds of maternity wards and emergency departments",
+      "note": {
+        "fr": "Les 80 000 lits, les maternités et les 6 millions sans médecin traitant sont confirmés, mais pas des centaines de services d’urgence fermés.",
+        "en": "The 80,000 beds, maternity closures and 6 million people without a regular doctor are confirmed, but not hundreds of closed emergency units."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-04",
+      "quote_kind": "direct",
+      "focus_fr": "même si cela n’est pas permis par les traités",
+      "focus_en": "even if this is not permitted by the treaties",
+      "note": {
+        "fr": "Le droit de l’UE prime sur le droit national depuis 1964 ; un refus unilatéral expose à des sanctions, comme 1 million d’euros par jour en 2021.",
+        "en": "EU law has prevailed over national law since 1964; a unilateral refusal brings penalties, such as 1 million euros a day in 2021."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-02",
+      "quote_kind": "direct",
+      "focus_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public",
+      "focus_en": "Over the five-year term, we will invest 200 billion euros of public funds",
+      "note": {
+        "fr": "200 milliards sur cinq ans se situe dans le haut des besoins publics estimés, mais l’effet d’entraînement sur l’investissement privé reste débattu.",
+        "en": "200 billion over five years sits at the upper end of estimated public needs, but the pull on private investment is still debated."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-01",
+      "quote_kind": "programme",
+      "focus_fr": "baisser de 50 milliards d’euros les impôts de production, en supprimant autant d’aides publiques improductives",
+      "focus_en": "cutting production taxes by 50 billion euros while eliminating an equal amount of unproductive public subsidies",
+      "note": {
+        "fr": "Aucun audit public ne trouve 50 Md€ d’aides inutiles : les subventions directes font environ 7 Md€, et la baisse de 2021 n’a pas d’effet clair mesuré.",
+        "en": "No public audit finds EUR 50bn of useless subsidies: direct grants total about EUR 7bn, and the 2021 cut shows no clear effect on investment."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-02",
+      "quote_kind": "reported",
+      "focus_fr": "un retour du déficit sous 2,5 % de la richesse nationale en 2032",
+      "focus_en": "a return of the deficit below 2.5% of national output by 2032",
+      "note": {
+        "fr": "Environ 25 milliards par an rejoint la trajectoire de la Cour des comptes, mais sans impôt nouveau et depuis 5,5 % de déficit, c’est très incertain.",
+        "en": "About 25 billion a year matches the public auditor's path, but with no new tax and a 5.5% starting deficit, it is very uncertain."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-04",
+      "quote_kind": "programme",
+      "focus_fr": "100 000 obus par an et atteindre l’échelle des 700 000 produits par l’Allemagne",
+      "focus_en": "100,000 artillery shells per year and reach the scale of the 700,000 shells produced by Germany",
+      "note": {
+        "fr": "Aucune statistique indépendante ne mesure ces capacités, et les 700 000 obus incluent des usines hors d’Allemagne ; l’usine allemande vise 140 000 en 2026.",
+        "en": "No independent statistic measures these capacities, and the 700,000 shells include plants outside Germany; the German plant targets 140,000 in 2026."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-04",
+      "quote_kind": "programme",
+      "focus_fr": "Il propose de recruter 90 000 enseignantes et enseignants pour réduire les effectifs par classe",
+      "focus_en": "He proposes recruiting 90,000 teachers to reduce class sizes",
+      "note": {
+        "fr": "Les classes seraient plus petites si les postes étaient pourvus, mais en 2025 il y a eu 20 759 admis pour 22 519 postes, et l’effet sur la réussite est débattu.",
+        "en": "Classes would shrink if posts were filled, but in 2025 there were 20,759 admitted for 22,519 posts, and the effect on results is debated."
+      }
+    },
+    {
+      "id": "clm-2026-attal-04",
+      "quote_kind": "programme",
+      "focus_fr": "15 à 20 millions de consultations en plus chaque année",
+      "focus_en": "15 to 20 million additional consultations each year",
+      "note": {
+        "fr": "L’effet va dans le bon sens, mais 20 000 assistants donneraient au plus environ 8 millions d’actes bruts, et l’outil d’IA n’a pas de gain prouvé.",
+        "en": "The direction holds, but 20,000 assistants would give at most about 8 million gross visits, and the AI tool has no proven gain."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-02",
+      "quote_kind": "direct",
+      "focus_fr": "remplaçant par des alternatives plus humaines et efficaces",
+      "focus_en": "replace them with more humane and effective alternatives",
+      "note": {
+        "fr": "L’hébergement ouvert coûte bien moins cher, mais pour les renvois forcés : 18 % de départs sous assignation à résidence, contre 38,8 % depuis les centres.",
+        "en": "Open housing costs far less, but for forced removals: 18% departures under house arrest, against 38.8% removals from detention centres."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-03",
+      "quote_kind": "direct",
+      "focus_fr": "de leur poche 9,3 % des dépenses de santé, contre 15,5 % en moyenne",
+      "focus_en": "9.3% of healthcare spending out of pocket, compared with an average of 15.5%",
+      "note": {
+        "fr": "Les chiffres récents donnent 9,7 % à 10,2 % en France contre 14,8 à 15,2 % dans l’UE : l’écart est confirmé, les taux exacts diffèrent un peu.",
+        "en": "Recent figures give 9.7% to 10.2% in France against 14.8% to 15.2% in the EU: the gap holds, though exact rates differ slightly."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-02",
+      "quote_kind": "programme",
+      "focus_fr": "Pour baisser les prix de 30 %, il propose de sortir de ce marché",
+      "focus_en": "To cut bills by 30%, he proposes exiting this market",
+      "note": {
+        "fr": "La fourniture ne pèse que 41,5 % du prix de l’électricité ; la baisse réaliste serait de 15 à 21 %, et une sortie unilatérale enfreint le droit de l’UE.",
+        "en": "Supply is only 41.5% of the household power price; a realistic cut is 15% to 21%, and leaving the market alone would breach EU law."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-02",
+      "quote_kind": "reported",
+      "focus_fr": "Un plan de réduction des dépenses de 80 milliards d'euros en 2028",
+      "focus_en": "A spending reduction plan of 80 billion euros in 2028",
+      "note": {
+        "fr": "80 Md€ en un an, c’est environ 2,5 % du PIB, bien au-delà du seuil de 1 point jugé déjà difficile ; le risque de récession est fort.",
+        "en": "EUR 80bn in a single year is about 2.5% of GDP, far above the 1-point annual effort already seen as hard, with a strong risk of recession."
+      }
+    },
+    {
+      "id": "clm-2025-roussel-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "risque d’accentuer en réalité le recours au travail illégal dans notre pays",
+      "focus_en": "risks increasing recourse to illegal labor in our country",
+      "note": {
+        "fr": "Aucune étude n’évalue en France l’effet d’un durcissement de la régularisation par le travail sur le travail non déclaré ou les salaires.",
+        "en": "No study measures, for France, the effect of stricter work-based regularization on undeclared work or wages."
+      }
+    },
+    {
+      "id": "clm-2025-lepen-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "plus de 66 % des infirmiers ont subi des violences et 75 % ont été victimes d’insultes",
+      "focus_en": "more than 66% of nurses have suffered violence and 75% have been victims of insults",
+      "note": {
+        "fr": "Les chiffres reprennent l’enquête 2023 de l’Ordre des infirmiers, mais le taux est de 66 % (pas plus) et les 75 % incluent les témoins d’insultes.",
+        "en": "The figures match the 2023 survey of the nurses' Order, but the rate is 66% (not more) and the 75% includes witnesses of insults."
+      }
+    },
+    {
+      "id": "clm-2025-roussel-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "211 milliards d’euros d’aides publiques aux multinationales sans critère",
+      "focus_en": "211 billion euros in unconditional public aid to multinationals",
+      "note": {
+        "fr": "Les 6,7 Md€ de défense en 2026 sont exacts ; les 211 Md€ d’aides suivent un périmètre large, et l’essentiel va aux PME, pas aux multinationales.",
+        "en": "The EUR 6.7bn extra for defence in 2026 is accurate; the EUR 211bn aid total uses a broad scope, and most of it goes to small firms, not multinationals."
+      }
+    },
+    {
+      "id": "clm-2025-dupont-aignan-b2-03",
+      "quote_kind": "direct",
+      "focus_fr": "plus on produit d’électricité éolienne, plus on doit utiliser d’énergie fossile à consommation constante",
+      "focus_en": "the more wind electricity is produced, the more fossil energy must be used at constant consumption",
+      "note": {
+        "fr": "Plus d’éolien remplace la production fossile : même les études critiques trouvent une baisse nette de 10 à 20 % des émissions fossiles.",
+        "en": "More wind displaces fossil generation: even critical studies find a net 10 to 20% fall in fossil emissions, never a rise."
+      }
+    },
+    {
+      "id": "clm-2025-glucksmann-b2-03",
+      "quote_kind": "reported",
+      "focus_fr": "les cryptomonnaies, qui servent à laver l’argent des trafiquants",
+      "focus_en": "cryptocurrencies, which are used to launder traffickers’ money",
+      "note": {
+        "fr": "Les saisies de cryptoactifs liées au narcotrafic sont passées de 1 en 2020 à 28 en 2022 ; le lien entre revenus et délinquance est plus nuancé.",
+        "en": "Drug-related crypto-asset seizures rose from 1 in 2020 to 28 in 2022; the link between income and exposure to crime is more mixed."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-b2-01",
+      "quote_kind": "programme",
+      "focus_fr": "débranche les centrales au gré du vent ou du soleil, ce qui altère leur rentabilité",
+      "focus_en": "power plants are switched on and off according to wind or sunlight, which undermines their profitability",
+      "note": {
+        "fr": "Les réacteurs modulent bien plus souvent, mais la baisse de rentabilité du parc tient surtout à leur moindre disponibilité, selon la Cour des comptes.",
+        "en": "Reactors do adjust output more often, but the fall in fleet profitability comes mainly from lower reactor availability, according to the national audit court."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "moins on a de médecins, moins ils font d’ordonnances",
+      "focus_en": "the fewer doctors there are, the fewer prescriptions they write",
+      "note": {
+        "fr": "Le quota d’étudiants en médecine, réduit dans les années 1980-1990, n’a pas freiné les dépenses de santé et pèse beaucoup dans la pénurie actuelle.",
+        "en": "The quota of medical students, cut in the 1980s and 1990s, did not curb health spending and is a major cause of today's shortage."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-b2-02",
+      "quote_kind": "reported",
+      "focus_fr": "l’immigration zéro n’est ni souhaitable, ni possible",
+      "focus_en": "zero immigration is neither desirable nor possible",
+      "note": {
+        "fr": "Aucun droit universel à s’installer n’existe et le droit actuel exclut zéro entrée ; sur le plan démographique, ce serait un coût élevé, pas une impossibilité.",
+        "en": "There is no universal right to settle, and current law rules out zero entries; demographically, it would be a high cost, not an impossibility."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-yt-02",
+      "quote_kind": "direct",
+      "focus_fr": "Le regroupement familial, c’est 5 % seulement de l’immigration globale",
+      "focus_en": "Family reunification accounts for only 5% of total immigration",
+      "note": {
+        "fr": "En 2024, 16 429 décisions favorables de regroupement familial pour 313 000 immigrés arrivés, soit environ 5,2 %.",
+        "en": "In 2024, there were 16,429 family reunification approvals against 313,000 immigrant arrivals, about 5.2%."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "l’effort de défense que nous proposons ne représente finalement que 47 % de celui que réalise l’Allemagne",
+      "focus_en": "the defense effort we are proposing ultimately represents only 47% of Germany's",
+      "note": {
+        "fr": "La cible de 3,5 % et le ratio d’environ 47 % sont exacts, mais ils visent 2035 et 2029-2030, pas les budgets de 2026.",
+        "en": "The 3.5% target and the ratio of about 47% are right, but they refer to 2035 and 2029-2030, not to 2026 budgets."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "Il y a quatre fois moins de procureurs en France que la moyenne européenne",
+      "focus_en": "There are four times fewer prosecutors in France than the European average",
+      "note": {
+        "fr": "Les écarts sur les procureurs et les juges sont confirmés, mais il manque environ 20 600 à 22 100 places de prison, et non 40 000.",
+        "en": "The gaps in prosecutors and judges are confirmed, but the prison shortfall is about 20,600 to 22,100 places, not 40,000."
+      }
+    },
+    {
+      "id": "clm-2026-attal-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "Une baisse de taxe générale profite d’abord aux plus aisés",
+      "focus_en": "A blanket tax cut benefits the wealthiest first",
+      "note": {
+        "fr": "En 2022, la remise sur les carburants a fait gagner 64 à 115 euros aux 25 % les plus aisés, contre 29 à 48 euros aux 25 % les plus modestes.",
+        "en": "In 2022, the fuel rebate saved the richest 25% of households 64 to 115 euros, against 29 to 48 euros for the poorest 25%."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-b2-04",
+      "quote_kind": "programme",
+      "focus_fr": "propose de suivre la voie du Danemark, dispensé des règles communes d’asile et d’immigration",
+      "focus_en": "proposes following Denmark's path, which is exempt from common asylum and immigration rules",
+      "note": {
+        "fr": "Une dérogation à la danoise exigerait l’accord unanime des États membres ; réviser l’article 55 ne délie pas la France de la Convention des droits de l’homme.",
+        "en": "A Danish-style opt-out would need a treaty change approved by all 27 states, and amending Article 55 does not free France from the human rights convention."
+      }
+    },
+    {
+      "id": "clm-2026-attal-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "Repasser sous les 3 % avant 2032 exige 150 milliards d’euros d’économies",
+      "focus_en": "Getting back below 3% before 2032 requires 150 billion euros in savings",
+      "note": {
+        "fr": "Les estimations publiques vont de 112 à 135 Md€ : 150 Md€ est plausible comme haut de fourchette, mais aucune source ne confirme les deux tiers sur le social.",
+        "en": "Public estimates range from EUR 112bn to 135bn: 150bn is plausible as an upper bound, but no source confirms the two-thirds share on social spending."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "la facture explose plus tard, en hospitalisations et en traitements lourds",
+      "focus_en": "the bill explodes later in hospitalizations and heavy treatments",
+      "note": {
+        "fr": "Le renoncement aux soins est confirmé chez les plus fragiles, mais sur toute la population, les franchises réduisent la dépense totale de santé.",
+        "en": "Forgone care is confirmed among the poorest and sickest, but across the whole population, deductibles lower total health spending."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-yt-02",
+      "quote_kind": "direct",
+      "focus_fr": "on éteint les incendies qui coûtent 3 milliards",
+      "focus_en": "you put out the wildfires that cost 3 billion euros",
+      "note": {
+        "fr": "30 avions coûteraient environ 2,74 milliards d’euros à l’achat, mais les 3 milliards de dégâts évités ne correspondent à aucune donnée annuelle française.",
+        "en": "30 aircraft would cost about 2.74 billion euros to buy, but the 3 billion in avoided damage matches no French annual figure."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "employeurs supportent 10,0 % du PIB contre 7,7 % en moyenne",
+      "focus_en": "employers bear 10.0% of GDP versus 7.7% on average",
+      "note": {
+        "fr": "Les cotisations patronales font 9,9 % du PIB contre 7,6 % dans la zone euro, et les impôts de production des sociétés 3,1 % contre 0,7 % en Allemagne.",
+        "en": "Employer contributions are 9.9% of GDP against 7.6% in the euro area, and company production taxes 3.1% against 0.7% in Germany."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-03",
+      "quote_kind": "reported",
+      "focus_fr": "la création de six EPR d’ici à 2035 et quatorze d’ici à 2045",
+      "focus_en": "the construction of six EPR reactors by 2035 and fourteen by 2045",
+      "note": {
+        "fr": "La création de la première paire de réacteurs n’a été autorisée qu’en décembre 2026, et la première mise en service n’est pas attendue avant 2038.",
+        "en": "The first pair of reactors was only authorised in December 2026, and the first start-up is not expected before 2038."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "Elle ne peut pas en plus s’occuper de 500000, 600000 jeunes et les former",
+      "focus_en": "It cannot simultaneously accommodate and train 500,000 to 600,000 young people",
+      "note": {
+        "fr": "Un service de six mois pour une classe d’âge coûterait environ 14,5 milliards d’euros par an et serait impossible à mettre en place en moins de cinq ans.",
+        "en": "A six-month service for a full age group would cost about 14.5 billion euros a year and could not be set up in under five years."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-04",
+      "quote_kind": "reported",
+      "focus_fr": "les détenus étrangers, qu’il estime à 25 % de la population carcérale française",
+      "focus_en": "foreign inmates, whom he estimates at 25% of the French prison population",
+      "note": {
+        "fr": "Les étrangers sont 24,7 % des détenus, mais le texte de 1945 permettait l’expulsion pour menace à l’ordre public, sans l’imposer pour un coût budgétaire.",
+        "en": "Foreign nationals are 24.7% of inmates, but the 1945 text allowed expulsion for threats to public order; it never required it for budget cost."
+      }
+    },
+    {
+      "id": "clm-2026-attal-b2-03",
+      "quote_kind": "programme",
+      "focus_fr": "ramène cette part sous les 30 % en 2035",
+      "focus_en": "brings that share below 30% by 2035",
+      "note": {
+        "fr": "Les fossiles font bien près de 60 % de la consommation finale et les plans officiels visent environ 30 % en 2035, mais l’électrification est en retard.",
+        "en": "Fossil fuels are indeed near 60% of final energy use and official plans aim at about 30% in 2035, but electrification is lagging."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "vous avez payé la retraite à 60 ans",
+      "focus_en": "you have paid for retirement at age 60",
+      "note": {
+        "fr": "À travail égal, l’écart de salaire est de 3,6 % : le combler rapporterait 4 à 6 milliards, alors qu’un an de moins coûte déjà 13 milliards en 2035.",
+        "en": "For equal work the pay gap is 3.6%: closing it brings 4 to 6 billion, while one year off the retirement age already costs 13 billion in 2035."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-06",
+      "quote_kind": "direct",
+      "focus_fr": "Ils représentaient 20 % des élèves des grandes écoles en 1965, contre 9 % en moyenne aujourd’hui",
+      "focus_en": "They represented 20% of students in the grandes écoles in 1965, compared with 9% on average today",
+      "note": {
+        "fr": "Les parts brutes sont proches (environ 20 % dans les années 1960, 8 % en 2016), mais la part des ouvriers dans la population a aussi baissé.",
+        "en": "The raw shares are close (about 20% in the 1960s, 8% in 2016), but the share of manual workers in the population also fell."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-b2-03",
+      "quote_kind": "reported",
+      "focus_fr": "Il espère toutefois quatre milliards d’euros au niveau des arrêts maladie",
+      "focus_en": "He nevertheless expects four billion euros in savings on sick leave",
+      "note": {
+        "fr": "4 Md€, c’est environ un tiers des 10 à 12 Md€ d’indemnités maladie, qui viennent surtout des arrêts longs, peu sensibles à un jour de carence.",
+        "en": "EUR 4bn is about a third of the EUR 10bn to 12bn spent on sick pay, mostly on long absences that a waiting day barely affects."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-06",
+      "quote_kind": "reported",
+      "focus_fr": "un examen à l’entrée en sixième et en seconde",
+      "focus_en": "an entrance exam for sixth grade and tenth grade",
+      "note": {
+        "fr": "Une méta-analyse de 53 études ne trouve aucun gain du tri précoce des élèves sur le niveau moyen, mais une hausse des inégalités.",
+        "en": "A meta-analysis of 53 studies finds no gain in average achievement from early tracking of pupils, but a rise in inequality."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-yt-02",
+      "quote_kind": "direct",
+      "focus_fr": "il y aurait 50 milliards de déficit public en moins",
+      "focus_en": "the public deficit would be 50 billion euros lower",
+      "note": {
+        "fr": "Le taux d’emploi est bien d’environ 69 %, contre 77,2 % en Allemagne, mais le gain de 50 milliards est une borne haute très optimiste.",
+        "en": "The employment rate is indeed about 69%, against 77.2% in Germany, but the 50 billion gain is a very optimistic upper bound."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "seulement 11 % des décisions des chefs d’établissement sont prises en totale autonomie",
+      "focus_en": "only 11% of school principals' decisions are taken with full autonomy",
+      "note": {
+        "fr": "Selon l’OCDE, 2 % des décisions sont prises en totale autonomie, et PISA ne teste que des élèves de 15 ans.",
+        "en": "According to the OECD, 2% of decisions are taken with full autonomy, and PISA tests only 15-year-olds."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-yt-02",
+      "quote_kind": "direct",
+      "focus_fr": "on produit un quart en trop",
+      "focus_en": "we produce a quarter too much",
+      "note": {
+        "fr": "Le solde exportateur de 92,3 TWh représente 17 % de la production, pas un quart, et les exportations ont rapporté un gain net de 5,4 Md€.",
+        "en": "Net exports of 92.3 TWh equal 17% of output, not a quarter, and exports brought a net gain of EUR 5.4bn."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-b2-01",
+      "quote_kind": "reported",
+      "focus_fr": "une personne célibataire sans enfant au SMIC, de percevoir 130 euros de plus par mois",
+      "focus_en": "a single childless worker on the minimum wage to receive 130 euros more per month",
+      "note": {
+        "fr": "Un gain d’environ 130 euros est plausible, mais le Conseil constitutionnel a censuré deux fois une contribution sociale progressive sur le seul salaire.",
+        "en": "A gain of about 130 euros is plausible, but the Constitutional Council twice struck down a progressive social levy based on wages alone."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "Le patrimoine de l’État est pourtant supérieur à sa dette",
+      "focus_en": "Yet the State’s assets exceed its debt",
+      "note": {
+        "fr": "L’ensemble des administrations a une valeur nette d’environ 11 700 € par habitant, mais celle de l’État seul est négative, autour de -2 116 Md€.",
+        "en": "All public bodies together have a net worth of about EUR 11,700 per person, but the State alone is deeply negative, around EUR -2,116bn."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "Atteindre le 100 % d’énergies renouvelables au plus tard en 2060",
+      "focus_en": "Reach 100% renewable energy by 2060 at the latest",
+      "note": {
+        "fr": "Une électricité 100 % renouvelable en 2060 est faisable, avec un surcoût d’environ 10 milliards par an, mais rien ne le montre pour toute l’énergie.",
+        "en": "100% renewable electricity by 2060 is feasible at about 10 billion a year extra cost, but nothing shows it for all energy use."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-b2-03",
+      "quote_kind": "direct",
+      "focus_fr": "de sorte à favoriser une stratégie de maintien de l’ordre basée sur la désescalade",
+      "focus_en": "so as to foster a public-order policing strategy based on de-escalation",
+      "note": {
+        "fr": "Les lanceurs de balles de défense blessent gravement dans les foules, mais au quotidien les pistolets à impulsion électrique réduisent souvent les blessures.",
+        "en": "Rubber-bullet launchers cause serious injuries in crowds, but in everyday policing electric stun guns often reduce injuries."
+      }
+    },
+    {
+      "id": "clm-2026-melenchon-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "Les difficultés de lecture touchent un adulte sur dix",
+      "focus_en": "Reading difficulties affect one in ten adults",
+      "note": {
+        "fr": "L’INSEE compte 10 % des 18-64 ans, soit 4,0 millions, et 24 % en outre-mer ; mais les femmes ne sont pas six sur dix pour la lecture seule.",
+        "en": "INSEE counts 10% of adults aged 18 to 64, or 4.0 million, and 24% overseas; but women are not six in ten for reading alone."
+      }
+    },
+    {
+      "id": "clm-2026-glucksmann-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "une augmentation de 100 euros sur la fiche de paie pour quelqu’un qui touche 2000 euros par mois",
+      "focus_en": "a 100-euro increase on the payslip for someone earning 2,000 euros per month",
+      "note": {
+        "fr": "Une baisse d’environ cinq points donnerait bien 86 euros au SMIC et 100 euros à 2 000 euros, avec un risque de censure constitutionnelle.",
+        "en": "A cut of about five points would indeed give 86 euros at the minimum wage and 100 euros at 2,000 euros, with a risk of constitutional censure."
+      }
+    },
+    {
+      "id": "clm-2026-riner-b2-02",
+      "quote_kind": "reported",
+      "focus_fr": "le système actuel ne tient pas",
+      "focus_en": "the current system is unsustainable",
+      "note": {
+        "fr": "Le déficit projeté est modeste en 2030 (0,2 point de PIB) mais atteint 2,4 points en 2070 ; l’effet de la capitalisation divise les économistes.",
+        "en": "The projected deficit is small in 2030 (0.2% of GDP) but reaches 2.4% in 2070; economists disagree on the effect of funded pensions."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-05",
+      "quote_kind": "direct",
+      "focus_fr": "construction de 100 000 places de prison en 24 mois",
+      "focus_en": "construction of 100,000 prison places in 24 months",
+      "note": {
+        "fr": "Le plan lancé en 2017 n’a livré que 5 411 places en plus de sept ans, et supprimer l’excuse de minorité heurte la Constitution.",
+        "en": "The plan launched in 2017 delivered only 5,411 places in over seven years, and abolishing the juvenile defense conflicts with the Constitution."
+      }
+    },
+    {
+      "id": "clm-2026-retailleau-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "le déficit repasse sous 3 % en 2031 (2,8 %) et atteint 2,2 % en 2032",
+      "focus_en": "the deficit drops back below 3% in 2031 (2.8%) and reaches 2.2% in 2032",
+      "note": {
+        "fr": "Aucune évaluation indépendante ne chiffre ce plan de 197 milliards d’euros, dont la composition détaillée n’est pas précisée.",
+        "en": "No independent assessment costs this 197 billion euro plan, whose detailed breakdown is not specified."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "c’est 60 000 agents, c’est un peu plus d’un milliard d’euros pour la sécurité",
+      "focus_en": "it is 60,000 officers, which costs a little over one billion euros for security",
+      "note": {
+        "fr": "À environ 50 000 euros par agent hors pensions, 60 000 recrues coûtent 3,0 à 3,6 milliards par an, soit trois à cinq fois plus.",
+        "en": "At about 50,000 euros per officer excluding pensions, 60,000 recruits cost 3.0 to 3.6 billion a year, three to five times more."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-yt-02",
+      "quote_kind": "direct",
+      "focus_fr": "c’est plus 2 % d’élèves et c’est 11 % de profs en moins",
+      "focus_en": "student enrollment has increased by 2% while the number of teachers has fallen by 11%",
+      "note": {
+        "fr": "Les élèves ont augmenté de 2,3 %, mais le nombre d’enseignants du second degré a aussi augmenté, de 0,7 %, entre 2015 et 2024.",
+        "en": "Student numbers rose by 2.3%, but secondary teacher numbers also rose, by 0.7%, between 2015 and 2024."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-02",
+      "quote_kind": "reported",
+      "focus_fr": "compte ne pas renouveler 800 000 emplois dans ce secteur",
+      "focus_en": "leave 800,000 jobs unreplaced in the sector",
+      "note": {
+        "fr": "Avec 2,2 millions de postes protégés, ne pas remplacer un tiers des départs supprime environ 150 000 à 185 000 emplois en cinq ans, pas 800 000.",
+        "en": "With 2.2 million posts protected, not replacing one third of retirements removes about 150,000 to 185,000 jobs in five years, not 800,000."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-07",
+      "quote_kind": "reported",
+      "focus_fr": "Il y a à peu près 11 000 médecins qui sont reçus sur 50 000 candidats",
+      "focus_en": "Roughly 11,000 doctors are admitted out of 50,000 applicants",
+      "note": {
+        "fr": "Environ 11 000 à 11 500 places face à plus de 50 000 inscrits, mais ces inscrits visent aussi pharmacie, dentaire, maïeutique et kinésithérapie.",
+        "en": "About 11,000 to 11,500 places for over 50,000 first-year students, though these students also aim at pharmacy, dentistry, midwifery and physiotherapy."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-08",
+      "quote_kind": "reported",
+      "focus_fr": "de l’ordre de 50 % par exemple pour l’automobile ou de 100 % pour le textile",
+      "focus_en": "on the order of 50% for example on automobiles or 100% on textiles",
+      "note": {
+        "fr": "Les études des hausses américaines de 2018-2019 montrent que les faibles gains ont été annulés par des intrants plus chers et des représailles.",
+        "en": "Studies of the 2018-2019 US tariff increases show that small gains were cancelled out by costlier inputs and retaliation."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-b2-02",
+      "quote_kind": "reported",
+      "focus_fr": "empêcher les aménagements de peine au-delà de six mois de condamnation pour des atteintes à l’intégrité physique",
+      "focus_en": "prevent sentence adjustments for prison terms exceeding six months for offenses against physical integrity",
+      "note": {
+        "fr": "Les prisons sont à 143,3 % de densité avec 1 564 places libres, alors que 41 % des peines fermes sont aménagées avant l’incarcération.",
+        "en": "Prisons run at 143.3% density with 1,564 free places, while 41% of prison sentences are adjusted before incarceration."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "aux Français et à ceux qui ont travaillé pendant 5 ans en équivalent temps plein",
+      "focus_en": "reserve them for French nationals and for foreigners who have worked for 5 years full-time equivalent",
+      "note": {
+        "fr": "En 2024, le Conseil constitutionnel a censuré une condition plus souple pour l’aide au logement ; le droit de l’UE protège aussi les résidents de longue durée.",
+        "en": "In 2024 the Constitutional Council struck down a looser condition on housing aid; EU law also protects long-term residents from such unequal treatment."
+      }
+    },
+    {
+      "id": "clm-2026-zemmour-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "On supprime la CSG sur les revenus d’activité pour augmenter tous les revenus de 10 %",
+      "focus_en": "We abolish the CSG on earned income to increase all incomes by 10%",
+      "note": {
+        "fr": "Le salaire net au Smic monterait de 11,4 %, mais après impôts et prime d’activité le gain tombe vers 6,8 %, et les chômeurs ne gagnent rien.",
+        "en": "Take-home pay at the minimum wage would rise 11.4%, but after tax and in-work benefits the gain falls to about 6.8%, and the unemployed gain nothing."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-b2-03",
+      "quote_kind": "reported",
+      "focus_fr": "il n'y aura plus de contrôle continu",
+      "focus_en": "there will no longer be continuous assessment",
+      "note": {
+        "fr": "Aucune étude n’évalue en France un accès au supérieur fondé sur le seul bac, ni son effet sur les tensions entre parents et enseignants.",
+        "en": "No study in France assesses admission to higher education based on the baccalauréat alone, or its effect on parent-teacher tensions."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "Supprimer l’Aide Médicale d’État (AME) et la remplacer par une aide d’urgence : 700 millions d’euros d’économies",
+      "focus_en": "replace it with emergency medical assistance: 700 million euros in savings",
+      "note": {
+        "fr": "Sur 1 386,8 millions de coût en 2024, économiser 700 millions nets supposerait d’effacer environ 56 % des autres dépenses sans report vers l’hôpital.",
+        "en": "Out of 1,386.8 million in 2024 costs, saving 700 million net would mean cutting about 56% of other spending with no shift to hospitals."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "porter sa part à 20 % à la fin du quinquennat",
+      "focus_en": "raise its modal share to 20% by the end of the five-year term",
+      "note": {
+        "fr": "La part est bien sous 10 % (9,8 % en 2024), mais la doubler en cinq ans est jugé très peu réaliste.",
+        "en": "The share is indeed below 10% (9.8% in 2024), but doubling it in five years is judged very unrealistic."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-b2-02",
+      "quote_kind": "programme",
+      "focus_fr": "suspendre le regroupement familial pendant le quinquennat",
+      "focus_en": "suspending family reunification for the five-year term",
+      "note": {
+        "fr": "Le droit européen limite l’attente du regroupement familial à deux ou trois ans, et les motifs familial et économique ne font que 37 % des premiers titres.",
+        "en": "EU law caps the wait for family reunification at two or three years, and family and work permits make up only 37% of first permits."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-b2-03",
+      "quote_kind": "programme",
+      "focus_fr": "sanctionner dès la première infraction par une peine courte et dissuasive, comme les pays du Nord",
+      "focus_en": "punish from the first offense with a short deterrent sentence, as in Nordic countries",
+      "note": {
+        "fr": "Des revues de 116 études concluent que la prison ferme ne dissuade pas mieux que les autres peines ; en Norvège, l’effet vient de la réinsertion.",
+        "en": "Reviews covering 116 studies find prison deters reoffending no better than other sentences; in Norway the effect comes from rehabilitation, not short terms."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-b2-04",
+      "quote_kind": "programme",
+      "focus_fr": "Les élèves y gagneront en concentration, et les professeurs en sérénité.",
+      "focus_en": "Students will gain in concentration, and teachers in calm.",
+      "note": {
+        "fr": "Certaines études trouvent des gains scolaires et moins de harcèlement, mais deux grandes études récentes trouvent un effet moyen proche de zéro.",
+        "en": "Some studies find better results and less bullying, but two large recent studies find an average effect close to zero."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-b2-03",
+      "quote_kind": "programme",
+      "focus_fr": "ce qui reste à payer pour les patients ne cesse d’augmenter",
+      "focus_en": "what patients must pay out of pocket keeps rising",
+      "note": {
+        "fr": "La part payée par les ménages a baissé de 2010 à 2019, et les frais de gestion épargnés couvrent environ un quart des 22,5 milliards d’euros du coût public.",
+        "en": "The share paid by households fell from 2010 to 2019, and the saved management costs cover only about a quarter of the 22.5 billion euro public cost."
+      }
+    },
+    {
+      "id": "clm-2026-roussel-b2-04",
+      "quote_kind": "programme",
+      "focus_fr": "l’OTAN a fixé à ses membres un objectif de 5 % du PIB",
+      "focus_en": "NATO has set its members a target of 5% of GDP",
+      "note": {
+        "fr": "La loi de 2023 prévoit 413 Md€ sur sept ans et l’OTAN a fixé 5 % du PIB d’ici 2035, dont au moins 3,5 % pour les dépenses militaires strictes.",
+        "en": "The 2023 law plans EUR 413bn over seven years, and NATO set 5% of GDP by 2035, of which at least 3.5% is for core defence."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "des paliers de l’ordre de 35 milliards d’euros par an",
+      "focus_en": "tranches of around 35 billion euros per year",
+      "note": {
+        "fr": "Les 35 Md€ par an viennent d’un calcul statique ; les effets sur l’emploi et la consommation réduiraient fortement le gain net réel.",
+        "en": "The EUR 35bn a year comes from a static calculation; effects on jobs and spending would sharply cut the real net gain."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "c’est le niveau auquel nous stabiliserons le ratio de dettes par rapport à la richesse nationale",
+      "focus_en": "that is the level at which we will stabilize the debt-to-GDP ratio",
+      "note": {
+        "fr": "Un déficit de 2,9 % ne stabilise la dette qu’avec 2,5 % de croissance nominale, et la dette française n’a été sous l’allemande qu’en 2006.",
+        "en": "A 2.9% deficit stabilizes debt only with 2.5% nominal growth, and French debt was below Germany's only in 2006."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-03",
+      "quote_kind": "direct",
+      "focus_fr": "au prix de production du parc électrique français pour 95 % de leur facture par des Contrats pour Différence",
+      "focus_en": "to the production cost of the French electricity fleet for 95% of their electricity bill via Contracts for Difference",
+      "note": {
+        "fr": "Les règles européennes limitent ces aides à 50 % du prix de gros sur 50 % de la consommation au plus, loin des 95 % de la facture.",
+        "en": "EU rules cap such aid at 50% of the wholesale price on at most 50% of consumption, far from 95% of the bill."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "près de la moitié sont enregistrées dans le cadre de l’AME",
+      "focus_en": "nearly half are currently registered under State Medical Aid (AME)",
+      "note": {
+        "fr": "Environ 51 % des personnes éligibles recourent à l’aide médicale de l’État, mais ne pas y recourir ne veut pas dire échapper à tout fichier public.",
+        "en": "About 51% of eligible people use State Medical Aid, but not using it does not mean escaping every public record."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-05",
+      "quote_kind": "direct",
+      "focus_fr": "créer 15 000 places dans des structures éducatives fermées nouvelle génération",
+      "focus_en": "create 15,000 places in next-generation closed educational facilities",
+      "note": {
+        "fr": "Avec 779 mineurs détenus et environ 670 places en centres fermés, 15 000 places dépasseraient près de vingt fois la population carcérale mineure.",
+        "en": "With 779 minors in custody and about 670 closed-centre places, 15,000 places would be nearly twenty times the juvenile prison population."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-06",
+      "quote_kind": "direct",
+      "focus_fr": "une année de collège entière s’est perdue depuis le début du quinquennat",
+      "focus_en": "an entire year of middle school has been lost since the start of the five-year term",
+      "note": {
+        "fr": "Les scores ont baissé de 16 et 18 points depuis 2022, près d’un an de scolarité ; l’écart seconde-quatrième vaut deux ans, cumulés depuis 2018.",
+        "en": "Scores fell by 16 and 18 points since 2022, nearly one school year; the gap between the two grades cited is two years, built up since 2018."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-07",
+      "quote_kind": "direct",
+      "focus_fr": "Le coût des affections longue durée a augmenté de 72 % depuis 2015",
+      "focus_en": "The cost of long-term chronic conditions (ALD) has increased by 72% since 2015",
+      "note": {
+        "fr": "Une étude officielle de 2026 donne les trois chiffres : +72 % depuis 2015, 22 % des assurés et 67 % des dépenses remboursables.",
+        "en": "An official 2026 study gives all three figures: up 72% since 2015, 22% of insured people and 67% of reimbursable spending."
+      }
+    },
+    {
+      "id": "clm-2026-villepin-b2-08",
+      "quote_kind": "direct",
+      "focus_fr": "cinq pays réunissant 2/3 de la population de l’UE et composant 2/3 de son PIB",
+      "focus_en": "five countries accounting for two-thirds of the EU's population and two-thirds of its GDP",
+      "note": {
+        "fr": "Les cinq pays font 65,8 % de la population et 65,7 % du PIB de l’UE, assez pour bloquer à eux seuls une décision à la majorité qualifiée.",
+        "en": "The five countries hold 65.8% of the EU population and 65.7% of its GDP, enough to block a qualified-majority decision on their own."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "qui fait 4000 pages, hein, donc de loin le plus gros code du travail du monde",
+      "focus_en": "a Labor Code that is 4,000 pages long, by far the largest labor code in the world",
+      "note": {
+        "fr": "Le chômage est bien plus haut qu’en Allemagne (7,7 % contre 3,8 % en 2025), mais les 4 000 pages viennent d’éditions annotées, pas du seul texte.",
+        "en": "Unemployment is indeed higher than in Germany (7.7% vs 3.8% in 2025), but the 4,000 pages come from annotated editions, not the text alone."
+      }
+    },
+    {
+      "id": "clm-2026-riner-b2-03",
+      "quote_kind": "direct",
+      "focus_fr": "un formidable levier de réussite scolaire, de confiance en soi et d’ouverture culturelle",
+      "focus_en": "a powerful lever for academic achievement, self-confidence, and cultural openness",
+      "note": {
+        "fr": "Les études internationales montrent un effet positif mais faible ; en France, les essais aléatoires ne trouvent pas d’effet moyen sur les résultats scolaires.",
+        "en": "International studies show a small positive effect; in France, randomised trials find no average effect on school results."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-08",
+      "quote_kind": "direct",
+      "focus_fr": "traités de libre-échange déloyaux responsables de notre balance commerciale désastreuse (-163 milliards d’euros en 2022)",
+      "focus_en": "unfair free-trade treaties responsible for our disastrous trade balance (−163 billion euros in 2022)",
+      "note": {
+        "fr": "Le déficit de 2022 est exact, mais l’énergie en explique environ 61 %, et celui avec les pays liés par un accord ne serait que de 9 milliards.",
+        "en": "The 2022 deficit is correct, but energy explains about 61% of it, and the deficit with countries under an EU agreement is only about 9 billion."
+      }
+    },
+    {
+      "id": "clm-2026-riner-b2-04",
+      "quote_kind": "reported",
+      "focus_fr": "on envoie des troupes en Ukraine sans qu’on soit au courant",
+      "focus_en": "we are sending troops to Ukraine without people being informed",
+      "note": {
+        "fr": "De petits détachements non combattants sont en Ukraine depuis l’été 2026 sans annonce, mais le public et le Parlement en ont été informés en novembre.",
+        "en": "Small non-combat detachments have been in Ukraine since summer 2026 without announcement, but the public and Parliament were told in November."
+      }
+    },
+    {
+      "id": "clm-2026-attal-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "qu’on les utilise pour financer le soutien à l’Ukraine",
+      "focus_en": "let us use them to finance support for Ukraine",
+      "note": {
+        "fr": "Le montant tient (environ 230 Md€ en Europe élargie), mais une confiscation définitive divise les juristes, et l’UE s’en tient à un gel réversible.",
+        "en": "The amount holds (about EUR 230bn across wider Europe), but permanent confiscation divides lawyers, and the EU so far keeps the assets frozen, not seized."
+      }
+    },
+    {
+      "id": "clm-2026-attal-b2-04",
+      "quote_kind": "programme",
+      "focus_fr": "porter l’effort de défense à 3 % de la richesse nationale d’ici 2032, puis à 3,5 % en 2035",
+      "focus_en": "raise the defense effort to 3% of national output by 2032, then to 3.5% in 2035",
+      "note": {
+        "fr": "Passer à 3,5 % du PIB pour la défense tout en ramenant le déficit de 5,1 % à moins de 3 %, sans impôts nouveaux, exigerait des coupes sans précédent.",
+        "en": "Raising defence to 3.5% of GDP while cutting the deficit from 5.1% to below 3%, with no new taxes, would need unprecedented spending cuts."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-05",
+      "quote_kind": "direct",
+      "focus_fr": "stock de 88 000 peines de prison ferme jamais exécutées, faute de lits disponibles",
+      "focus_en": "a backlog of 88,000 custodial sentences never executed due to a lack of available beds",
+      "note": {
+        "fr": "Les 81 600 détenus et environ 62 358 places sont exacts, mais les 88 000 peines non exécutées ne sont pas une statistique officielle.",
+        "en": "The 81,600 inmates and about 62,358 places are correct, but the 88,000 unexecuted sentences are not an official statistic."
+      }
+    },
+    {
+      "id": "clm-2026-lepen-b2-01",
+      "quote_kind": "reported",
+      "focus_fr": "une hausse d’impôts de 3,7 milliards d’euros et élargira l’impôt sur le revenu à 600 000 retraités",
+      "focus_en": "a 3.7 billion euro tax increase and will extend income tax to 600,000 retirees",
+      "note": {
+        "fr": "Aucune étude publiée ne chiffre le plafond de 1 000 € : 3,7 Md€ reste plausible mais non vérifié, et rien ne confirme les 600 000 retraités.",
+        "en": "No published study costs the EUR 1,000 cap: EUR 3.7bn is plausible but unverified, and no source confirms the 600,000 newly taxed retirees."
+      }
+    },
+    {
+      "id": "clm-2026-lisnard-b2-03",
+      "quote_kind": "direct",
+      "focus_fr": "abroger la carte scolaire qui enferme les familles dans leur quartier",
+      "focus_en": "repeal the school catchment map that traps families in their neighborhood",
+      "note": {
+        "fr": "L’évitement par les plus aisés est bien établi, mais le chèque scolaire universel au Chili a accru le tri social sans gain global fiable.",
+        "en": "Avoidance by better-off families is well documented, but Chile's universal voucher increased social sorting with no reliable overall gain."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-01",
+      "quote_kind": "direct",
+      "focus_fr": "Baisser de 40 centimes le prix des carburants",
+      "focus_en": "Cut fuel prices by 40 cents per liter",
+      "note": {
+        "fr": "Supprimer la TVA sur la taxe carburant (13 centimes) est contraire au droit de l’UE, et aucune source ne confirme les 10 centimes sur les marges.",
+        "en": "Removing VAT on the fuel excise tax (13 cents) breaches EU law, and no source confirms the 10 cents from capping refiners' margins."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-02",
+      "quote_kind": "direct",
+      "focus_fr": "permettra d’économiser au terme des 5 ans 10 milliards d’euros par an des intérêts d’emprunt",
+      "focus_en": "will save 10 billion euros per year in debt-service interest after five years",
+      "note": {
+        "fr": "Les traités européens interdisent ce financement par la banque centrale, et une hausse de 0,3 point du taux moyen de la dette effacerait le gain.",
+        "en": "EU treaties ban this kind of central bank financing, and a 0.3-point rise in the average interest rate on the debt would wipe out the gain."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-04",
+      "quote_kind": "direct",
+      "focus_fr": "la demande d’asile est passée de 47 700 à 153 715",
+      "focus_en": "asylum applications rose from 47,700 to 153,715",
+      "note": {
+        "fr": "Les chiffres officiels donnent 47 625 demandes en 2009 et 153 715 en 2024, soit +222 %, réexamens et mineurs compris.",
+        "en": "Official data show 47,625 applications in 2009 and 153,715 in 2024, a 222% rise, including repeat applications and minors."
+      }
+    },
+    {
+      "id": "clm-2026-dupont-aignan-b2-07",
+      "quote_kind": "direct",
+      "focus_fr": "Entre 60 et 80 % des principes actifs utilisés en Europe sont fabriqués hors de l’Union européenne",
+      "focus_en": "Between 60% and 80% of active pharmaceutical ingredients used in Europe are manufactured outside the European Union",
+      "note": {
+        "fr": "L’agence du médicament a recensé exactement 3 887 signalements en 2025 ; la fourchette de 60 à 80 % concorde avec les estimations officielles.",
+        "en": "The medicines agency recorded exactly 3,887 reports in 2025; the 60% to 80% range matches official estimates, though not one single statistical series."
+      }
+    },
+    {
+      "id": "clm-2026-philippe-yt-01",
+      "quote_kind": "direct",
+      "focus_fr": "mettre en concurrence la Sécurité sociale avec des assureurs privés",
+      "focus_en": "putting Social Security in competition with private insurers",
+      "note": {
+        "fr": "Aucune étude ne mesure en France l’effet d’une ouverture de l’assurance maladie à des assureurs privés sur l’accès aux soins.",
+        "en": "No study measures, for France, how opening health insurance to private insurers would affect access to care."
+      }
+    },
+    {
+      "id": "clm-2026-riner-b2-01",
+      "quote_kind": "reported",
+      "focus_fr": "Encore cette année on perd soixante usines qui ferment",
+      "focus_en": "Again this year we are losing sixty factories that are closing",
+      "note": {
+        "fr": "Un baromètre comptait 57 sites de moins en 2025, mais pour 2026 Bpifrance compte un solde positif de 28 sites sur neuf mois.",
+        "en": "One barometer counted 57 fewer sites in 2025, but for 2026 Bpifrance counts a net gain of 28 sites over nine months."
+      }
+    },
+    {
+      "id": "batch_004a-c-b424e6e91905",
+      "quote_kind": "direct",
+      "focus_fr": "votre nouvelle taxe sur le carburant de 23 centimes par litre dès 2027",
+      "focus_en": "your new fuel tax of 23 cents per liter starting in 2027",
+      "note": {
+        "fr": "Le système européen visé est un marché de quotas, pas une taxe fixe : ses garde-fous visent environ 12 à 18 centimes par litre, et un report à 2028 est prévu.",
+        "en": "The EU scheme in question is an emissions market, not a fixed tax: its safeguards aim at about 12 to 18 cents per litre, and a delay to 2028 is planned."
+      }
+    },
+    {
+      "id": "batch_004a-c-646ec34af1c8",
+      "quote_kind": "direct",
+      "focus_fr": "atténuer l'excuse de minorité",
+      "focus_en": "weaken the excuse of minority",
+      "note": null
+    },
+    {
+      "id": "batch_004a-c-df9371c36874",
+      "quote_kind": "direct",
+      "focus_fr": "Supprimer les dispositifs d'encadrement des loyers issus de la loi ELAN",
+      "focus_en": "Abolish rent control mechanisms introduced by the ELAN law",
+      "note": null
+    },
+    {
+      "id": "batch_004a-c-4c5b3cac125e",
+      "quote_kind": "direct",
+      "focus_fr": "Un âge légal porté à 65 ans, comme chez la plupart de nos voisins européens",
+      "focus_en": "A legal retirement age raised to 65, as in most of our European neighbors",
+      "note": {
+        "fr": "Tous les pays voisins sont à 65 ans ou plus, la plupart à 66 ou 67 ans, et passer à 65 ans relève d’une loi ordinaire.",
+        "en": "All neighbouring countries are at 65 or above, most at 66 or 67, and raising the age to 65 needs only an ordinary law."
+      }
+    },
+    {
+      "id": "batch_004a-c-38f8d901d901",
+      "quote_kind": "direct",
+      "focus_fr": "anticiper l’interdiction à la vente des véhicules thermiques neufs prévue pour 2035",
+      "focus_en": "anticipate the ban on the sale of new combustion-engine vehicles scheduled for 2035",
+      "note": {
+        "fr": "Aucune étude ne peut tester l’effet : la politique visée n’est pas précisée, et « anticiper » peut vouloir dire avancer la date ou s’y préparer.",
+        "en": "No study can test the effect: the policy is not specified, and \"anticipate\" can mean moving the date forward or preparing for it."
+      }
+    },
+    {
+      "id": "batch_004a-c-e7971a9e61ef",
+      "quote_kind": "direct",
+      "focus_fr": "pour un déficit sous 3 % en 2031 et 2,2 % en 2032",
+      "focus_en": "for a deficit below 3% in 2031 and 2.2% in 2032",
+      "note": {
+        "fr": "Partir de 5,4 % en 2026 suppose environ 0,53 point de PIB d’effort par an : faisable en calcul, mais exigeant et risqué.",
+        "en": "Starting from 5.4% in 2026 means about 0.53 GDP points of effort a year: feasible on paper, but demanding and risky."
+      }
+    },
+    {
+      "id": "batch_004a-c-35143b7766dd",
+      "quote_kind": "direct",
+      "focus_fr": "24 mois de pré- sence au lieu de 18",
+      "focus_en": "24 months of residence instead of 18",
+      "note": {
+        "fr": "Le droit de l’UE autorise jusqu’à 24 mois de séjour et des conditions de langue, de logement et de ressources, sous réserve d’un examen individuel.",
+        "en": "EU law allows up to 24 months of prior residence and language, housing and income conditions, provided each case is examined individually."
+      }
+    },
+    {
+      "id": "batch_004a-c-05f46ba3dc5e",
+      "quote_kind": "direct",
+      "focus_fr": "100 milliards d’€ de gaspillages en moins en 5 ans",
+      "focus_en": "100 billion euros less in waste over 5 years",
+      "note": {
+        "fr": "Il faudrait 20 milliards d’euros d’économies par an, or les trois postes cités restent très loin de ce montant, même en valeur brute.",
+        "en": "Savings of 20 billion euros a year would be needed, but the three items cited fall far short of that, even on a gross basis."
+      }
+    },
+    {
+      "id": "batch_004a-c-164952682df7",
+      "quote_kind": "direct",
+      "focus_fr": "délai permettant d’être exonéré d’impôts sur les plus-values et cotisations immobilières à 10 ans",
+      "focus_en": "holding period required to be exempt from capital gains taxes and real estate social contributions to 10 years",
+      "note": {
+        "fr": "Les délais actuels de 22 et 30 ans relèvent d’une loi de finances ordinaire ; le coût pour l’État et la Sécurité sociale reste la principale réserve.",
+        "en": "Today's 22- and 30-year holding periods can be changed by an ordinary budget law; the revenue loss for the State and Social Security is the main caveat."
+      }
+    },
+    {
+      "id": "batch_004a-c-1beac1bbaee0",
+      "quote_kind": "direct",
+      "focus_fr": "Aucune aide sociale aux étrangers ne sera versée avant 5 ans de présence régulière",
+      "focus_en": "No social benefits will be paid to foreigners before 5 years of legal residence",
+      "note": null
+    },
+    {
+      "id": "batch_004a-c-23bb57395d82",
+      "quote_kind": "direct",
+      "focus_fr": "plus que doubler la production d’énergie renouvelable d’ici 2035",
+      "focus_en": "more than double renewable energy production by 2035",
+      "note": {
+        "fr": "Les plans officiels donnent un facteur de 1,8 à 2,3 d’ici 2035 : le doublement est possible, mais dans le haut de la fourchette.",
+        "en": "Official plans imply a factor of about 1.8 to 2.3 by 2035: doubling is possible, but at the top of the range."
+      }
+    },
+    {
+      "id": "batch_004a-c-6714c292e151",
+      "quote_kind": "direct",
+      "focus_fr": "contribution nette de la France au budget de l’Union européenne, afin qu’elle ne dépasse plus 5 milliards",
+      "focus_en": "net contribution to the European Union budget, so that it no longer exceeds 5 billion",
+      "note": {
+        "fr": "Il faudrait l’accord unanime des 27 États, et passer d’un solde net d’environ 9,33 milliards à 5 reporterait plus de 4,3 milliards par an sur les autres.",
+        "en": "All 27 member states would have to agree, and cutting a net balance of about 9.33 billion to 5 would shift over 4.3 billion a year onto the others."
+      }
+    },
+    {
+      "id": "batch_004b-c-035e81a8b9bc",
+      "quote_kind": "direct",
+      "focus_fr": "supprimer le droit du sol qui constitue un appel d’air pour l’immigration",
+      "focus_en": "abolish birthright citizenship, which acts as a pull factor for immigration",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-25f093832088",
+      "quote_kind": "direct",
+      "focus_fr": "Ca interdit les courtes peines de prison",
+      "focus_en": "It bans short prison sentences",
+      "note": {
+        "fr": "Seules les peines de prison ferme d’un mois ou moins sont interdites ; en 2024, 67 702 peines de un à six mois ont été prononcées.",
+        "en": "Only unsuspended prison terms of one month or less are banned; in 2024, courts imposed 67,702 sentences of one to six months."
+      }
+    },
+    {
+      "id": "batch_004b-c-fd837004abb0",
+      "quote_kind": "reported",
+      "focus_fr": "déposer un amendement » pour faire revenir l’âge de départ à la retraite à 62 ans",
+      "focus_en": "table an amendment\" to bring the retirement age back to 62",
+      "note": {
+        "fr": "L’article 40 de la Constitution bloque un tel amendement venant d’un parlementaire, mais pas un amendement du Gouvernement.",
+        "en": "Article 40 of the Constitution blocks such an amendment from a member of Parliament, but not one from the Government."
+      }
+    },
+    {
+      "id": "batch_004b-c-4b1f59323083",
+      "quote_kind": "direct",
+      "focus_fr": "vous avez refusé toutes nos propositions de baisse du train de vie de l’État",
+      "focus_en": "you rejected all our proposals to reduce the State's operating expenses",
+      "note": {
+        "fr": "Plusieurs amendements de ce type ont été rejetés, mais aucune source ne recense toutes les propositions et leur sort.",
+        "en": "Several such amendments were rejected, but no source lists all the proposals and what happened to them."
+      }
+    },
+    {
+      "id": "batch_004b-c-9be2cf34c971",
+      "quote_kind": "direct",
+      "focus_fr": "vous avez refusé notre proposition d’impôt sur la fortune financière",
+      "focus_en": "you rejected our proposal for a tax on financial wealth",
+      "note": {
+        "fr": "Les amendements créant un impôt sur la fortune financière ont été rejetés en commission des finances pour les budgets 2026 et 2027.",
+        "en": "Amendments creating a tax on financial wealth were rejected in the finance committee for the 2026 and 2027 budget bills."
+      }
+    },
+    {
+      "id": "batch_004b-c-257bd59c6caf",
+      "quote_kind": "direct",
+      "focus_fr": "Rétablir la retraite à 60 ans avec 40 annuités",
+      "focus_en": "Restore retirement at 60 with 40 years of contributions",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-2a255663470c",
+      "quote_kind": "direct",
+      "focus_fr": "Le Smic passera à 1 700 euros.",
+      "focus_en": "The minimum wage (Smic) will rise to 1,700 euros.",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-e1671c09170e",
+      "quote_kind": "direct",
+      "focus_fr": "un Français sur trois est, selon la formule de Bally, un héritier de l’immigration",
+      "focus_en": "one in three French people is, in Bally's words, an heir of immigration",
+      "note": {
+        "fr": "Environ 32 % des moins de 60 ans résidant en France sont immigrés ou descendants d’immigrés, mais ce chiffre inclut les étrangers.",
+        "en": "About 32% of under-60s living in France are immigrants or their descendants, but this figure includes foreign nationals."
+      }
+    },
+    {
+      "id": "batch_004b-c-1551887f2292",
+      "quote_kind": "direct",
+      "focus_fr": "contre la peine de mort pour les meurtriers, mais pour l’euthanasie de nos aînés",
+      "focus_en": "against the death penalty for murderers, but in favor of euthanizing our elders",
+      "note": {
+        "fr": "La loi d’août 2026 sur l’aide à mourir exige une maladie grave et incurable en phase avancée : l’âge seul n’ouvre aucun droit.",
+        "en": "The August 2026 assisted-dying law requires a serious, incurable illness at an advanced stage: age alone gives no right to it."
+      }
+    },
+    {
+      "id": "batch_004b-c-4ce5fc23e280",
+      "quote_kind": "direct",
+      "focus_fr": "ils ne sont pas sortis des traités européens. Eh bien nous ferons comme eux",
+      "focus_en": "they have not left the European treaties. Well, we will do as they do",
+      "note": {
+        "fr": "Le domaine d’action et les pays de référence ne sont pas précisés : sans ce périmètre, les preuves ne permettent pas de conclure.",
+        "en": "Neither the policy area nor the reference countries are named: without that scope, the evidence cannot settle the question."
+      }
+    },
+    {
+      "id": "batch_004b-c-2acb15e4acf5",
+      "quote_kind": "direct",
+      "focus_fr": "d’abord la hausse de la rémunération des enseignants, ensuite une baisse du nombre d’élèves par classe en primaire",
+      "focus_en": "first increasing teachers' pay, then reducing the number of students per class in primary school",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-713ff468c921",
+      "quote_kind": "direct",
+      "focus_fr": "Abandonner sur les produits phytosanitaires les trajectoires arbitraires",
+      "focus_en": "Abandon arbitrary trajectories for plant protection products",
+      "note": {
+        "fr": "L’objectif national de 50 % peut être révisé, mais une directive européenne impose toujours des objectifs de réduction des risques.",
+        "en": "The national 50% target can be revised, but an EU directive still requires pesticide risk-reduction objectives."
+      }
+    },
+    {
+      "id": "batch_004b-c-116657da36ea",
+      "quote_kind": "direct",
+      "focus_fr": "Réduction de 50 % du prix de l’électricité par la sortie du marché européen",
+      "focus_en": "50% reduction in the price of electricity by exiting the European market",
+      "note": {
+        "fr": "Environ 55 à 60 % de la facture (taxes et réseau) ne dépend pas du marché européen : cette sortie seule ne peut pas baisser le prix de 50 %.",
+        "en": "About 55 to 60% of the bill (taxes and grid) does not depend on the European market, so this exit alone cannot cut the price by 50%."
+      }
+    },
+    {
+      "id": "batch_004b-c-6607d78512d9",
+      "quote_kind": "reported",
+      "focus_fr": "diviser l’immigration légale par deux",
+      "focus_en": "cut legal immigration in half",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-65bdac43d8a1",
+      "quote_kind": "direct",
+      "focus_fr": "maintenir en rétention jusqu'à 24 mois les sortants de prison et profils dangereux",
+      "focus_en": "keep prison leavers and dangerous individuals in administrative detention for up to 24 months",
+      "note": {
+        "fr": "La rétention est limitée à 90 jours, et 210 jours au plus pour terrorisme ; le Conseil constitutionnel a censuré en 2025 son extension à d’autres profils.",
+        "en": "Detention is capped at 90 days, and at most 210 days for terrorism; the Constitutional Council struck down its extension to other profiles in 2025."
+      }
+    },
+    {
+      "id": "batch_004b-c-fbddb5edacd0",
+      "quote_kind": "direct",
+      "focus_fr": "Diviser le flux par deux, mettre fin au visa étudiant quasi automatique",
+      "focus_en": "Halve the inflow, end the near-automatic student visa",
+      "note": {
+        "fr": "Exiger des ressources est permis, mais le droit de l’UE oblige à admettre tout étudiant qui remplit ses conditions : diviser le flux est fragile.",
+        "en": "Requiring resources is allowed, but EU law requires admitting any student who meets its conditions, so halving the inflow is legally fragile."
+      }
+    },
+    {
+      "id": "batch_004b-c-2655e3ef22c1",
+      "quote_kind": "direct",
+      "focus_fr": "atteindre un budget européen de 2 % du PIB en 2035",
+      "focus_en": "reach a European budget of 2% of GDP in 2035",
+      "note": {
+        "fr": "Le budget de l’UE vaut 1,13 % du revenu national ; viser 2 % en 2035 supposerait presque de le doubler, avec l’accord unanime des États.",
+        "en": "The EU budget is 1.13% of national income; reaching 2% by 2035 would nearly double it and needs the unanimous agreement of member states."
+      }
+    },
+    {
+      "id": "batch_004b-c-5021c71990ad",
+      "quote_kind": "direct",
+      "focus_fr": "l'État ouvrirait un plan d'épargne retraite de 1 000 €",
+      "focus_en": "the State would open a €1,000 retirement savings plan",
+      "note": {
+        "fr": "Avec 645 000 naissances, le coût serait d’environ 645 M€ par an ; une loi serait nécessaire, car le PER est fermé aux mineurs depuis 2024.",
+        "en": "With 645,000 births, the cost would be about EUR 645m a year; a new law is needed, as the retirement plan has been closed to minors since 2024."
+      }
+    },
+    {
+      "id": "batch_004b-c-da81064706aa",
+      "quote_kind": "direct",
+      "focus_fr": "au moins 200 € nets de plus par mois pour les professeurs dès 2027",
+      "focus_en": "at least €200 net more per month for teachers starting in 2027",
+      "note": {
+        "fr": "Environ 2 milliards nets par an, c’est finançable, mais avec un déficit de 5,1 points de PIB il faut des économies ou recettes non précisées.",
+        "en": "About 2 billion net a year is fundable, but with a deficit of 5.1 GDP points it needs savings or revenue that are not specified."
+      }
+    },
+    {
+      "id": "batch_004b-c-3796e45db8f6",
+      "quote_kind": "direct",
+      "focus_fr": "briser le tabou de la planification, comme les États-Unis et la Chine le font",
+      "focus_en": "break the taboo of planning, as the United States and China do",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-6259742fb9ff",
+      "quote_kind": "direct",
+      "focus_fr": "Créer 40 000 places de prison supplémentaires au cours du quinquennat",
+      "focus_en": "Create 40,000 additional prison places over the five-year term",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-6b7fb524777b",
+      "quote_kind": "direct",
+      "focus_fr": "Je supprimerai la folle interdiction du moteur thermique en 2035",
+      "focus_en": "I will abolish the crazy ban on internal combustion engines in 2035",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-97a4f6c69749",
+      "quote_kind": "direct",
+      "focus_fr": "20 % d’augmentation automatique pour tous les professeurs",
+      "focus_en": "a 20% automatic raise for all teachers",
+      "note": {
+        "fr": "Une hausse de 20 % coûterait environ 8 à 10 milliards par an, le double de l’effort 2022-2026, avec un déficit à 5,4 % du PIB.",
+        "en": "A 20% raise for all would cost about 8 to 10 billion a year, twice the 2022-2026 effort, with the deficit at 5.4% of GDP."
+      }
+    },
+    {
+      "id": "batch_004b-c-c5202f4ada58",
+      "quote_kind": "direct",
+      "focus_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public",
+      "focus_en": "We will invest, over the duration of the five-year term, 200 billion euros of public money",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-0c6dea16ea16",
+      "quote_kind": "direct",
+      "focus_fr": "Réduire partout les effectifs par classe pour faire mieux que la moyenne européenne de 19 élèves par classe",
+      "focus_en": "Reduce class sizes everywhere to do better than the European average of 19 students per class",
+      "note": {
+        "fr": "La moyenne de 19 élèves vaut pour le primaire, pas pour le collège (20,7) ; passer partout sous 19 exigerait des dizaines de milliers d’enseignants en plus.",
+        "en": "The 19-pupil average holds for primary school, not lower secondary (20.7); going below 19 everywhere would need tens of thousands more teachers."
+      }
+    },
+    {
+      "id": "batch_004b-c-f8ca128b9528",
+      "quote_kind": "direct",
+      "focus_fr": "plus efficace en la matière que toutes les offres privées",
+      "focus_en": "more effective in this area than all private plans",
+      "note": {
+        "fr": "Les frais de gestion des complémentaires font 20 % des cotisations, contre parfois moins de 3 % à la Sécurité sociale ; « toutes les offres » reste trop large.",
+        "en": "Private insurers' management costs average 20% of premiums, against sometimes under 3% for Social Security; 'all private plans' is too broad."
+      }
+    },
+    {
+      "id": "batch_004b-c-2580f46d90f8",
+      "quote_kind": "direct",
+      "focus_fr": "le doublement de la production d’électricité décarbonnée avec le renfort de l’énergie nucléaire",
+      "focus_en": "doubling carbon-free electricity production with the support of nuclear energy",
+      "note": null
+    },
+    {
+      "id": "batch_004b-c-902963701cf6",
+      "quote_kind": "direct",
+      "focus_fr": "90 000 enseignants recrutés à la rentrée",
+      "focus_en": "90,000 teachers recruited for the start of the school year",
+      "note": {
+        "fr": "90 000 recrutements en une rentrée, c’est plus de trois fois les 27 712 admis de 2025, et plus que les inscrits aux concours du secondaire.",
+        "en": "90,000 hires in one school year is over three times the 27,712 admitted in 2025, and more than all candidates for secondary teaching exams."
+      }
+    },
+    {
+      "id": "batch_004b-c-b0d7cbe4cc8f",
+      "quote_kind": "direct",
+      "focus_fr": "un investissement important dans la santé, l’école, la Sécurité sociale à 100 %",
+      "focus_en": "a major investment in healthcare, schools, and 100% Social Security coverage",
+      "note": {
+        "fr": "Le seul volet « Sécurité sociale à 100 % » coûterait 22,5 Md€ selon le Sénat, sans financement prévu, avec un déficit déjà à 5,1 % du PIB.",
+        "en": "The '100% Social Security' part alone would cost EUR 22.5bn according to the Senate, with no funding plan and a deficit already at 5.1% of GDP."
+      }
+    },
+    {
+      "id": "batch_004b-c-ccd3635665cb",
+      "quote_kind": "direct",
+      "focus_fr": "engager toujours plus de milliards dans les dépenses militaires",
+      "focus_en": "committing ever more billions to military spending",
+      "note": {
+        "fr": "Les crédits militaires augmentent de 6,7 Md€ en 2026 et de 6,2 Md€ en 2027 ; la doctrine officielle parle toutefois de dissuasion plus que de guerre.",
+        "en": "Military funding rises by EUR 6.7bn in 2026 and EUR 6.2bn in 2027; official doctrine frames this as deterrence rather than preparing for war."
+      }
+    },
+    {
+      "id": "batch_004b-c-b4e1784f0c25",
+      "quote_kind": "direct",
+      "focus_fr": "Supprimer l’AME qui soigne les clandestins avec votre argent.",
+      "focus_en": "Abolish State Medical Aid (AME), which treats undocumented immigrants with your money.",
+      "note": {
+        "fr": "L’Aide médicale d’État finance bien des soins sur fonds publics, mais sa suppression totale se heurte au droit et déplacerait les coûts vers l’hôpital.",
+        "en": "State Medical Aid does fund care with public money, but abolishing it outright faces legal barriers and would shift costs to hospitals."
+      }
+    }
+  ]
+}
