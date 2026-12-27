@@ -86,7 +86,8 @@ def problems(claim: dict[str, Any], row: dict[str, Any], banned: list[str]) -> l
         return out
     for lang in ("fr", "en"):
         text = note[lang]
-        allowed = numbers(evaluation["synthesis"][lang]) | numbers(claim["neutral_proposition"][lang])
+        proposition = claim["neutral_proposition"][lang]
+        allowed = numbers(evaluation["synthesis"][lang]) | numbers(proposition)
         if extra := numbers(text) - allowed:
             out.append(f"note_{lang}: numbers not in the synthesis: {sorted(extra)}")
         if len(text) > MAX_NOTE:
