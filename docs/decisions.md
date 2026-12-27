@@ -162,3 +162,16 @@
 |---|---|---|
 | D49 | **One Method for Quiz Positions** | Positions come only from the retrieval protocol v1: frozen sources, fixed patterns, masked double coding by clause, and a script that computes the value. A cell without evidence is `null`. A person cannot correct a value by hand. A correction needs new evidence and a new run of the cell for all 12 candidates. Votes set no position (they stay in the parliamentary check, see `D20`). Social media are outside the frame, and one coding window starts on 2024-07-08 (see `D15`). *(Accepted by the owner on 2026-12-17. Protocol: [`docs/retrieval-protocol-v1.md`](./retrieval-protocol-v1.md). It replaces the rule for compound items of [`docs/v0.2.0-deepen-stances.md`](./v0.2.0-deepen-stances.md) and makes it exact.)* |
 | D50 | **The Complete Reader Is Gemini Hydrogen High** | The complete reading of the documents (channel 2 of the protocol, step P3) always uses `gemini-4-hydrogen-high` through Antigravity (`agy --no-swarm`, one folder for each run). Do not use Sonnet for this task. Reason (2026-12-18): on the 40 documents of the first recall test, against 140 extracts of the Opus check reader, Sonnet 5.5 at medium effort found 37 (0.26) in two reads, and the union with the patterns found 114 (0.81, fail). Hydrogen High alone found 132 (0.94), and the union with Hydrogen found 137 (0.98). The recall test (P3t) still uses a reader of another model. Owner decision of 2026-12-18. |
+
+---
+
+## Area 12: The site checks statements (D51–D54, 2026-12-27)
+
+The owner asked for a site that is clearer about its goal: to check if the statements of the candidates are true. The plan is [`docs/plans/veracity-home-redesign.md`](./plans/veracity-home-redesign.md).
+
+| # | Decision Topic | Agreed Decision |
+|---|---|---|
+| D51 | **The Home Page Shows a Check, Not the Map** | The home title is a question: « Ils l'ont dit. Est-ce vrai ? » One statement with its verdict fills the first screen. The second screen shows all checked statements. The 2D map moves to `/boussole`. This replaces Design Law 1 for the home page (the map fills 55 % or more of the first screen). The law stays true for `/boussole`. |
+| D52 | **One Question, Five Answers** | The question is the same for each statement: « Les preuves confirment-elles cette affirmation ? » The answers are Non, Plutôt non, En partie, Plutôt oui and Oui, one for each support tier. "On ne peut pas trancher" (not enough data) and "Choix de valeur" have no place on the scale. Reason: a different question for each type of statement turns some answers around (`clm-2026-retailleau-03`: "impossible without a revision of the Constitution"). |
+| D53 | **Quotation Marks Only for the Candidate's Own Words** | The display file `data/processed/claim_display.json` says who speaks in each stored quote: `direct`, `programme` or `reported`. Only `direct` gets quotation marks. The tested sentence always shows near the quote. |
+| D54 | **No Ranking of Candidates by Veracity** | No page puts the candidates in an order of veracity, and no table shows one percentage for each candidate side by side. Reason: only 17 of 66 pairs of candidates are separable at 95 %. The home page shows one statement of each candidate in turn. The candidate page keeps its score with the interval. |
