@@ -735,6 +735,32 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - **Not solved:** the check tests the side, not the strength. 18 of the 129 values of +1 or -1 have only partial support for both readers. In philippe q-core-09 and glucksmann q-core-03, both readers say `mixed`. Both points need an owner decision.
 - **Cost:** 0 USD on APIs; plans only.
 
+### Pilot: how many checkable statements the stored text holds (2026-12-27)
+
+Goal: answer the owner's question "is there a way to get more passages and opinions?" with a measure. This pilot adds no claim and changes no score.
+
+| Item | Value |
+|---|---|
+| Population | 1,801 stored web and official documents of the 12 active candidates, 1,534,549 words (video captions not included) |
+| Sample | 72 documents, 6 for each candidate, drawn at random (seed `fe-claim-pilot-2026-12-27`), at most 1,500 words read in each, 50,044 words in total |
+| Reader | `gemini-4-hydrogen-high` through `agy --no-swarm`, 3 folders of 24 documents in a mixed order, no candidate name added |
+| Result | 237 statements. 236 are exact parts of the text, 1 is not and was removed |
+| By type | 153 facts, 28 effects of a measure, 55 feasibility |
+| Rate | 4.7 statements for 1,000 words (lowest: Lisnard 2.5; highest: Retailleau 9.3) |
+| Raw estimate for all documents | about 7,600 statements, of which about 5,600 are facts or effects |
+| Files | Not in git, because they hold page text: `docs/project-log/sources/claim-yield-pilot-2026-12-27/` (key `63ee5773aef38942`, answers `093533ee886ccca5`, `dcde88d0979920b5`, `2f27f1f856fdaaa9`; first 16 characters of SHA-256) |
+| Cost | 0 USD (Google plan) |
+
+Incident: reads 0 and 2 stopped with no answer, because shell commands are refused in that mode. The task text was changed to "use no shell commands" and the two reads ran again. Read 1 is the first run.
+
+Limits:
+
+- One reader, no second reader and no hand check of all lines. A look at 14 lines shows that some are trivial, repeated or not useful to a voter.
+- 6 documents for each candidate give a rough estimate only. Do not compare candidates with these rates.
+- The estimate counts repeated statements each time. The number of different and useful statements is much lower.
+
+Conclusion: the stored text is not the limit. Part B read only the text near the 40 quiz questions (855 marks, 46 claims). A complete reading can give many more claims without a new search.
+
 ## 3. Cost so far
 
 | Account | Spent |

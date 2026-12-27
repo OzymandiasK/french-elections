@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T15:47:20Z",
+  "generated_at": "2026-12-27T15:57:23Z",
   "claims_sha256": "36bba4369594b95c0eaad4bd676ed8ff5dfbbcecd214663f5fab12c93649ae8b",
   "method": "Written by Claude Opus 5.5 (medium) from the stored synthesis only. Checked by build_claim_display.py and by a second reader of another model family.",
   "records": [
@@ -40,8 +40,8 @@
       "focus_fr": "les interpellations de personnes en situation irrégulière avaient bondi de 30 %",
       "focus_en": "arrests of undocumented migrants had jumped by 30%",
       "note": {
-        "fr": "La hausse est de 30,6 % selon le ministère, mais de 19,0 % ou 12,1 % selon d’autres sources, et seuls 11 % des éloignements sont exécutés.",
-        "en": "The rise is 30.6% in ministry figures but 19.0% or 12.1% in other sources, and only 11% of removal orders are carried out."
+        "fr": "La hausse est de 30,6 % selon le ministère, mais de 19,0 % ou 12,1 % selon d’autres sources. En 2025, 11 % des obligations de quitter la France sont exécutées.",
+        "en": "The rise is 30.6% in ministry figures but 19.0% or 12.1% in other sources. In 2025, 11% of orders to leave France were carried out."
       }
     },
     {
@@ -50,8 +50,8 @@
       "focus_fr": "contre 35 % en moyenne européenne",
       "focus_en": "compared with a 35% European average",
       "note": {
-        "fr": "Le chiffre de 47 % pour la France est exact, mais 35 % est la moyenne de l’OCDE ; celle des pays de l’UE est de 41,7 %.",
-        "en": "The 47% figure for France is correct, but 35% is the OECD average; the average of EU countries is 41.7%."
+        "fr": "Le chiffre de 47 % est exact pour la France, mais 35 % est la moyenne de l’OCDE ; celle des 22 pays de l’UE membres de l’OCDE est de 41,7 %.",
+        "en": "The 47% figure is correct for France, but 35% is the OECD average; the average of the 22 EU countries in the OECD is 41.7%."
       }
     },
     {
@@ -60,8 +60,8 @@
       "focus_fr": "coups et blessures en hausse de 51 %, homicides en hausse de 16 %",
       "focus_en": "assault and battery up 51%, homicides up 16%",
       "note": {
-        "fr": "Les homicides enregistrés passent de 835 à 976 (+16,9 %) et les tentatives de 87,8 %, mais une part de la hausse vient de plaintes plus nombreuses.",
-        "en": "Recorded homicides rose from 835 to 976 (+16.9%) and attempts by 87.8%, but part of the rise reflects more complaints being filed."
+        "fr": "Les faits enregistrés ont bien augmenté à peu près dans ces proportions, mais une part de la hausse des violences physiques vient de plaintes plus nombreuses.",
+        "en": "Recorded cases did rise by roughly these amounts, but part of the rise in physical assaults reflects more complaints being filed."
       }
     },
     {
@@ -90,8 +90,8 @@
       "focus_fr": "Un enseignant français en école primaire gagne moins qu’un enseignant portugais ou slovène",
       "focus_en": "A French primary school teacher earns less than a Portuguese or Slovenian teacher",
       "note": {
-        "fr": "À 15 ans de carrière, un enseignant du primaire gagne 51 038 $ en France, contre 57 045 $ au Portugal et 69 569 $ en Slovénie, à pouvoir d’achat égal.",
-        "en": "At 15 years of service, a primary teacher earns $51,038 in France, against $57,045 in Portugal and $69,569 in Slovenia, adjusted for purchasing power."
+        "fr": "À 15 ans de carrière, le salaire statutaire est plus bas en France qu’au Portugal et en Slovénie ; en salaire effectif, la France devance de peu la Slovénie.",
+        "en": "At 15 years of service, statutory pay is lower in France than in Portugal and Slovenia; in actual pay, France is slightly ahead of Slovenia."
       }
     },
     {
@@ -110,8 +110,8 @@
       "focus_fr": "Nous avons subi 20 % d'inflation en cinq ans",
       "focus_en": "We have experienced 20% cumulative inflation over five years",
       "note": {
-        "fr": "L’écart de salaire de 22 % est confirmé, mais l’inflation cumulée sur cinq ans est de 15,4 %, et non de 20 %.",
-        "en": "The 22% pay gap is confirmed, but cumulative inflation over five years is 15.4%, not 20%."
+        "fr": "L’écart salarial de 22 % dans le privé et la stagnation des salaires réels sont confirmés, mais l’inflation sur cinq ans est de 15,4 %, et non de 20 %.",
+        "en": "The 22% private-sector pay gap and stagnant real wages are confirmed, but inflation over five years is 15.4%, not 20%."
       }
     },
     {
@@ -130,8 +130,8 @@
       "focus_fr": "les nouveaux réacteurs EPR2, qui produisent de l'électricité à un coût inférieur aux énergies renouvelables subventionnées",
       "focus_en": "new EPR2 reactors, which produce electricity at a lower cost than subsidized renewables",
       "note": {
-        "fr": "Prolonger jusqu’à 60 ans est le moins cher, mais 80 ans n’est ni chiffré ni autorisé ; l’avantage des EPR2 dépend du coût du capital.",
-        "en": "Extending reactors to 60 years is the cheapest option, but 80 years is neither costed nor licensed; the EPR2 cost edge depends on financing costs."
+        "fr": "À 60 ans, c’est l’électricité pilotable bas carbone la moins chère, mais 80 ans n’est ni chiffré ni validé ; l’avantage des EPR2 dépend du coût du capital.",
+        "en": "At 60 years it is the cheapest dispatchable low-carbon power, but 80 years is neither costed nor approved; the EPR2 edge depends on financing costs."
       }
     },
     {
@@ -140,8 +140,8 @@
       "focus_fr": "la réduction de la TVA dans la restauration, dont l’effet sur les prix aurait été nul",
       "focus_en": "the VAT reduction in the restaurant sector, whose effect on consumer prices was allegedly zero",
       "note": {
-        "fr": "La baisse de TVA de 2009 dans la restauration a réduit les prix d’environ 1,9 %, et pour les carburants la répercussion à la pompe est presque complète.",
-        "en": "The 2009 restaurant VAT cut lowered prices by about 1.9%, and for fuel the pass-through to pump prices is nearly complete."
+        "fr": "La baisse de TVA de 2009 dans la restauration a réduit les prix d’environ 1,9 %, et pour les carburants la répercussion à la pompe est très élevée.",
+        "en": "The 2009 restaurant VAT cut lowered prices by about 1.9%, and for fuel the pass-through to pump prices is very high."
       }
     },
     {
@@ -170,8 +170,8 @@
       "focus_fr": "Cela pourrait rapporter 3,4 milliards d’euros en baisse de dépense en 2027",
       "focus_en": "This could yield 3.4 billion euros in spending reductions in 2027",
       "note": {
-        "fr": "Les fonctions support de ces organismes coûtent 2,7 Md€ au total ; supprimer une structure ne supprime ni ses missions ni ses agents.",
-        "en": "These bodies' support functions cost EUR 2.7bn in total; abolishing a body does not remove its tasks or its staff."
+        "fr": "Hors universités et recherche, leurs fonctions support coûtent 2,7 milliards au total ; supprimer une structure ne supprime ni ses missions ni ses agents.",
+        "en": "Excluding universities and research, their support functions cost 2.7 billion in total; abolishing a body removes neither its tasks nor its staff."
       }
     },
     {
@@ -230,8 +230,8 @@
       "focus_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public",
       "focus_en": "Over the five-year term, we will invest 200 billion euros of public funds",
       "note": {
-        "fr": "200 milliards sur cinq ans se situe dans le haut des besoins publics estimés, mais l’effet d’entraînement sur l’investissement privé reste débattu.",
-        "en": "200 billion over five years sits at the upper end of estimated public needs, but the pull on private investment is still debated."
+        "fr": "200 milliards sur cinq ans se situe dans le haut des besoins publics additionnels estimés, mais l’effet d’entraînement sur le privé reste débattu.",
+        "en": "200 billion over five years sits at the upper end of estimated additional public needs, but the pull on private investment is still debated."
       }
     },
     {
@@ -310,8 +310,8 @@
       "focus_fr": "Pour baisser les prix de 30 %, il propose de sortir de ce marché",
       "focus_en": "To cut bills by 30%, he proposes exiting this market",
       "note": {
-        "fr": "La fourniture ne pèse que 41,5 % du prix de l’électricité ; la baisse réaliste serait de 15 à 21 %, et une sortie unilatérale enfreint le droit de l’UE.",
-        "en": "Supply is only 41.5% of the household power price; a realistic cut is 15% to 21%, and leaving the market alone would breach EU law."
+        "fr": "La fourniture ne pèse que 41,5 % du prix de l’électricité des ménages ; la baisse plafonne vers 15 à 21 %, et une sortie unilatérale enfreint le droit européen.",
+        "en": "Supply is only 41.5% of the household electricity price; the cut would top out around 15% to 21%, and a unilateral exit breaches EU law."
       }
     },
     {
@@ -350,8 +350,8 @@
       "focus_fr": "211 milliards d’euros d’aides publiques aux multinationales sans critère",
       "focus_en": "211 billion euros in unconditional public aid to multinationals",
       "note": {
-        "fr": "Les 6,7 Md€ de défense en 2026 sont exacts ; les 211 Md€ d’aides suivent un périmètre large, et l’essentiel va aux PME, pas aux multinationales.",
-        "en": "The EUR 6.7bn extra for defence in 2026 is accurate; the EUR 211bn aid total uses a broad scope, and most of it goes to small firms, not multinationals."
+        "fr": "Les 6,7 milliards de défense sont exacts ; les 211 milliards d’aides suivent un périmètre large et vont surtout aux TPE, PME et secteurs à bas salaires.",
+        "en": "The 6.7 billion for defence is accurate; the 211 billion in aid uses a broad scope and goes mostly to small and mid-size firms and low-wage sectors."
       }
     },
     {
@@ -360,8 +360,8 @@
       "focus_fr": "plus on produit d’électricité éolienne, plus on doit utiliser d’énergie fossile à consommation constante",
       "focus_en": "the more wind electricity is produced, the more fossil energy must be used at constant consumption",
       "note": {
-        "fr": "Plus d’éolien remplace la production fossile : même les études critiques trouvent une baisse nette de 10 à 20 % des émissions fossiles.",
-        "en": "More wind displaces fossil generation: even critical studies find a net 10 to 20% fall in fossil emissions, never a rise."
+        "fr": "Plus d’éolien remplace la production fossile : même les études critiques trouvent une baisse nette de 10 à 20 % des émissions fossiles, pas une hausse.",
+        "en": "More wind displaces fossil generation: even critical studies find a net 10 to 20% fall in fossil emissions, not a rise."
       }
     },
     {
@@ -600,8 +600,8 @@
       "focus_fr": "on produit un quart en trop",
       "focus_en": "we produce a quarter too much",
       "note": {
-        "fr": "Le solde exportateur de 92,3 TWh représente 17 % de la production, pas un quart, et les exportations ont rapporté un gain net de 5,4 Md€.",
-        "en": "Net exports of 92.3 TWh equal 17% of output, not a quarter, and exports brought a net gain of EUR 5.4bn."
+        "fr": "Le solde exportateur est de 17 % de la production, pas un quart, avec un gain net de 5,4 milliards ; les renouvelables reçoivent bien 6,2 milliards d’aides.",
+        "en": "Net exports are 17% of output, not a quarter, with a net gain of 5.4 billion; renewables do receive 6.2 billion in public support."
       }
     },
     {
@@ -630,8 +630,8 @@
       "focus_fr": "Atteindre le 100 % d’énergies renouvelables au plus tard en 2060",
       "focus_en": "Reach 100% renewable energy by 2060 at the latest",
       "note": {
-        "fr": "Une électricité 100 % renouvelable en 2060 est faisable, avec un surcoût d’environ 10 milliards par an, mais rien ne le montre pour toute l’énergie.",
-        "en": "100% renewable electricity by 2060 is feasible at about 10 billion a year extra cost, but nothing shows it for all energy use."
+        "fr": "Une électricité 100 % renouvelable en 2060 est faisable, pour environ 10 milliards de plus par an ; pour toute l’énergie, la question reste ouverte.",
+        "en": "100% renewable electricity by 2060 is feasible, at about 10 billion more a year; for all energy use, the question remains open."
       }
     },
     {
@@ -700,8 +700,8 @@
       "focus_fr": "c’est 60 000 agents, c’est un peu plus d’un milliard d’euros pour la sécurité",
       "focus_en": "it is 60,000 officers, which costs a little over one billion euros for security",
       "note": {
-        "fr": "À environ 50 000 euros par agent hors pensions, 60 000 recrues coûtent 3,0 à 3,6 milliards par an, soit trois à cinq fois plus.",
-        "en": "At about 50,000 euros per officer excluding pensions, 60,000 recruits cost 3.0 to 3.6 billion a year, three to five times more."
+        "fr": "60 000 recrues coûteraient 3,0 à 3,6 milliards d’euros par an au début, puis 4,8 à 5,4 milliards : trois à cinq fois le montant annoncé.",
+        "en": "60,000 recruits would cost 3.0 to 3.6 billion euros a year at first, then 4.8 to 5.4 billion: three to five times the stated amount."
       }
     },
     {
@@ -770,8 +770,8 @@
       "focus_fr": "On supprime la CSG sur les revenus d’activité pour augmenter tous les revenus de 10 %",
       "focus_en": "We abolish the CSG on earned income to increase all incomes by 10%",
       "note": {
-        "fr": "Le salaire net au Smic monterait de 11,4 %, mais après impôts et prime d’activité le gain tombe vers 6,8 %, et les chômeurs ne gagnent rien.",
-        "en": "Take-home pay at the minimum wage would rise 11.4%, but after tax and in-work benefits the gain falls to about 6.8%, and the unemployed gain nothing."
+        "fr": "Au Smic, le salaire net avant impôt monterait de 11,4 %, mais la baisse de la prime d’activité ramène le gain vers 6,8 %, et les chômeurs ne gagnent rien.",
+        "en": "At the minimum wage, net pay before tax would rise 11.4%, but lower in-work benefits cut the gain to about 6.8%, and the unemployed gain nothing."
       }
     },
     {
@@ -790,8 +790,8 @@
       "focus_fr": "Supprimer l’Aide Médicale d’État (AME) et la remplacer par une aide d’urgence : 700 millions d’euros d’économies",
       "focus_en": "replace it with emergency medical assistance: 700 million euros in savings",
       "note": {
-        "fr": "Sur 1 386,8 millions de coût en 2024, économiser 700 millions nets supposerait d’effacer environ 56 % des autres dépenses sans report vers l’hôpital.",
-        "en": "Out of 1,386.8 million in 2024 costs, saving 700 million net would mean cutting about 56% of other spending with no shift to hospitals."
+        "fr": "Aucune source ne confirme ces 700 millions d’économies nettes ; des études montrent que les soins se reportent vers des urgences plus coûteuses.",
+        "en": "No source confirms the 700 million in net savings; studies show that care shifts to more expensive emergency services."
       }
     },
     {
@@ -820,8 +820,8 @@
       "focus_fr": "sanctionner dès la première infraction par une peine courte et dissuasive, comme les pays du Nord",
       "focus_en": "punish from the first offense with a short deterrent sentence, as in Nordic countries",
       "note": {
-        "fr": "Des revues de 116 études concluent que la prison ferme ne dissuade pas mieux que les autres peines ; en Norvège, l’effet vient de la réinsertion.",
-        "en": "Reviews covering 116 studies find prison deters reoffending no better than other sentences; in Norway the effect comes from rehabilitation, not short terms."
+        "fr": "Une revue de 116 études conclut que la prison ferme ne dissuade pas mieux que les autres peines ; en Norvège, l’effet vient de la réinsertion.",
+        "en": "A review of 116 studies finds that prison deters no better than other sentences; in Norway, the effect comes from rehabilitation."
       }
     },
     {
@@ -961,7 +961,7 @@
       "focus_en": "unfair free-trade treaties responsible for our disastrous trade balance (−163 billion euros in 2022)",
       "note": {
         "fr": "Le déficit de 2022 est exact, mais l’énergie en explique environ 61 %, et celui avec les pays liés par un accord ne serait que de 9 milliards.",
-        "en": "The 2022 deficit is correct, but energy explains about 61% of it, and the deficit with countries under an EU agreement is only about 9 billion."
+        "en": "The 2022 deficit is correct, but energy explains about 61% of it, and one official estimate puts the deficit with agreement countries at only 9 billion."
       }
     },
     {
@@ -970,8 +970,8 @@
       "focus_fr": "on envoie des troupes en Ukraine sans qu’on soit au courant",
       "focus_en": "we are sending troops to Ukraine without people being informed",
       "note": {
-        "fr": "De petits détachements non combattants sont en Ukraine depuis l’été 2026 sans annonce, mais le public et le Parlement en ont été informés en novembre.",
-        "en": "Small non-combat detachments have been in Ukraine since summer 2026 without announcement, but the public and Parliament were told in November."
+        "fr": "De petits détachements non combattants y sont depuis l’été 2026 sans annonce ; le public et la commission de la défense en ont été informés en novembre.",
+        "en": "Small non-combat detachments have been there since summer 2026, unannounced; the public and the Assembly's defence committee were told in November."
       }
     },
     {
@@ -1060,8 +1060,8 @@
       "focus_fr": "Entre 60 et 80 % des principes actifs utilisés en Europe sont fabriqués hors de l’Union européenne",
       "focus_en": "Between 60% and 80% of active pharmaceutical ingredients used in Europe are manufactured outside the European Union",
       "note": {
-        "fr": "L’agence du médicament a recensé exactement 3 887 signalements en 2025 ; la fourchette de 60 à 80 % concorde avec les estimations officielles.",
-        "en": "The medicines agency recorded exactly 3,887 reports in 2025; the 60% to 80% range matches official estimates, though not one single statistical series."
+        "fr": "L’agence du médicament a bien recensé 3 887 signalements en 2025 ; les 60 à 80 % concordent avec les estimations officielles, sans série statistique unique.",
+        "en": "The medicines agency did record 3,887 reports in 2025; the 60% to 80% range matches official estimates, without one single statistical series."
       }
     },
     {
@@ -1090,8 +1090,8 @@
       "focus_fr": "votre nouvelle taxe sur le carburant de 23 centimes par litre dès 2027",
       "focus_en": "your new fuel tax of 23 cents per liter starting in 2027",
       "note": {
-        "fr": "Le système européen visé est un marché de quotas, pas une taxe fixe : ses garde-fous visent environ 12 à 18 centimes par litre, et un report à 2028 est prévu.",
-        "en": "The EU scheme in question is an emissions market, not a fixed tax: its safeguards aim at about 12 to 18 cents per litre, and a delay to 2028 is planned."
+        "fr": "Le système européen visé est un marché de quotas, pas une taxe fixe ; ses garde-fous visent environ 12 à 18 centimes par litre, et l’UE veut le reporter à 2028.",
+        "en": "The EU scheme in question is an emissions market, not a fixed tax; its safeguards aim at about 12 to 18 cents per litre, and the EU wants to delay it to 2028."
       }
     },
     {
@@ -1262,8 +1262,8 @@
       "focus_fr": "un Français sur trois est, selon la formule de Bally, un héritier de l’immigration",
       "focus_en": "one in three French people is, in Bally's words, an heir of immigration",
       "note": {
-        "fr": "Environ 32 % des moins de 60 ans résidant en France sont immigrés ou descendants d’immigrés, mais ce chiffre inclut les étrangers.",
-        "en": "About 32% of under-60s living in France are immigrants or their descendants, but this figure includes foreign nationals."
+        "fr": "Environ 32 % des moins de 60 ans résidant en France métropolitaine sont immigrés ou descendants d’immigrés, mais ce chiffre inclut les étrangers.",
+        "en": "About 32% of under-60s living in mainland France are immigrants or their descendants, but this figure includes foreign nationals."
       }
     },
     {
@@ -1424,8 +1424,8 @@
       "focus_fr": "plus efficace en la matière que toutes les offres privées",
       "focus_en": "more effective in this area than all private plans",
       "note": {
-        "fr": "Les frais de gestion des complémentaires font 20 % des cotisations, contre parfois moins de 3 % à la Sécurité sociale ; « toutes les offres » reste trop large.",
-        "en": "Private insurers' management costs average 20% of premiums, against sometimes under 3% for Social Security; 'all private plans' is too broad."
+        "fr": "Les frais de gestion des complémentaires font en moyenne 20 % des cotisations, contre parfois moins de 3 % à la Sécurité sociale ; « toutes » reste trop large.",
+        "en": "Top-up insurers' management costs average 20% of premiums, against sometimes under 3% for Social Security; 'all' private plans is too broad."
       }
     },
     {
@@ -1461,8 +1461,8 @@
       "focus_fr": "engager toujours plus de milliards dans les dépenses militaires",
       "focus_en": "committing ever more billions to military spending",
       "note": {
-        "fr": "Les crédits militaires augmentent de 6,7 Md€ en 2026 et de 6,2 Md€ en 2027 ; la doctrine officielle parle toutefois de dissuasion plus que de guerre.",
-        "en": "Military funding rises by EUR 6.7bn in 2026 and EUR 6.2bn in 2027; official doctrine frames this as deterrence rather than preparing for war."
+        "fr": "Les crédits militaires augmentent de 6,7 milliards en 2026 et de 6,2 milliards en 2027 ; la doctrine officielle prépare un conflit majeur pour le dissuader.",
+        "en": "Military funding rises by 6.7 billion in 2026 and 6.2 billion in 2027; official doctrine prepares for a major conflict in order to deter it."
       }
     },
     {
