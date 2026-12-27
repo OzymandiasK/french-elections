@@ -830,4 +830,4 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
 - 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.
-- 2026-12-27 16:20 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
+- 2026-12-27 16:03 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
