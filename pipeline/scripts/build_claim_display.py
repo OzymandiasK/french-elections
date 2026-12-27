@@ -32,9 +32,23 @@ MIN_FOCUS_WORDS: Final = 2
 MAX_FOCUS_WORDS: Final = 28
 NNBSP: Final = "\u202f"
 PARTIES: Final = (
-    "RN", "LFI", "LR", "PS", "PCF", "EELV", "Renaissance", "Horizons", "Reconquête",
-    "Rassemblement national", "France insoumise", "Républicains", "Place publique",
-    "Nouvelle Énergie", "Debout la France", "Parti communiste", "La France humaniste",
+    "RN",
+    "LFI",
+    "LR",
+    "PS",
+    "PCF",
+    "EELV",
+    "Renaissance",
+    "Horizons",
+    "Reconquête",
+    "Rassemblement national",
+    "France insoumise",
+    "Républicains",
+    "Place publique",
+    "Nouvelle Énergie",
+    "Debout la France",
+    "Parti communiste",
+    "La France humaniste",
 )
 METHOD: Final = (
     "Written by Claude Opus 5.5 (medium) from the stored synthesis only. Checked by "
