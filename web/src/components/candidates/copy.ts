@@ -499,6 +499,9 @@ export const CANDIDATE_COPY = {
     compShareUrlHint: "Lien synchronisé automatiquement dans la barre d’adresse.",
     compMaskedRationaleNote:
       "Justifications nominatives et URL de campagne voilées en Mode Masqué.",
+    compMaskedQuote: "Citation et source voilées en Mode Masqué.",
+    compQuoteExpand: "Lire la citation entière",
+    compQuoteCollapse: "Réduire la citation",
     compSelectCandidateAria: "Choisir le candidat {index}",
   },
   en: {
@@ -734,6 +737,9 @@ export const CANDIDATE_COPY = {
     compShareUrlHint: "Selection syncs automatically in the address bar.",
     compMaskedRationaleNote:
       "Candidate-identifying rationales and campaign URLs are veiled in Masked Mode.",
+    compMaskedQuote: "Quote and source veiled in Masked Mode.",
+    compQuoteExpand: "Read the full quote",
+    compQuoteCollapse: "Collapse the quote",
     compSelectCandidateAria: "Select candidate {index}",
   },
 } as const;
