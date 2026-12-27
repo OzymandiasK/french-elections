@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteTitle": "France 2027 · Bas les masques",
-    "siteSubtitle": "Independent political compass and scientific claim audit for the 2027 French presidential election",
-    "homeTitle": "2027 Compass · France 2027 · Bas les masques",
-    "homeDescription": "Neutral two-axis political compass, certified French polling aggregation, and independent scientific claim audit for the 2027 presidential election, with blind Masked Mode.",
+    "siteSubtitle": "The statements of the 2027 French presidential candidates, checked one by one against studies, law and public accounts.",
+    "homeTitle": "They said it. Is it true? · France 2027 · Bas les masques",
+    "homeDescription": "What the 2027 French presidential candidates say, checked against studies, law and public accounts. A clear answer, and the evidence behind it.",
     "themesTitle": "Topics & Evidence Briefs · France 2027 · Bas les masques",
     "themesDescription": "Twelve flagship 2027 policy evidence briefs: empirical consensus ranges, peer-reviewed literature, competing schools of thought, and live-verified primary sources.",
     "comparerTitle": "Compare Candidates · France 2027 · Bas les masques",
@@ -15,16 +15,21 @@
     "candidateTitle": "{name} · 2027 Dossier · Bas les masques",
     "candidateDescription": "2027 dossier for {name} ({party}): {role}. Primary-sourced stances across fifteen core propositions, certified polling history, parliamentary registries, and empirical checks.",
     "legalTitle": "Legal Notice, Privacy & Right of Reply · France 2027 · Bas les masques",
-    "legalDescription": "French LCEN Act No. 2004-575 legal notice, zero-cookie CNIL / GDPR Art. 9 privacy policy, 1881 Press Law right of reply, 1977 polling law compliance, and portrait attribution."
+    "legalDescription": "French LCEN Act No. 2004-575 legal notice, zero-cookie CNIL / GDPR Art. 9 privacy policy, 1881 Press Law right of reply, 1977 polling law compliance, and portrait attribution.",
+    "verificationsTitle": "All fact checks · France 2027 · Bas les masques",
+    "verificationsDescription": "Every checked statement of the 2027 French presidential candidates: the exact words, the answer in plain words and the sources behind it.",
+    "candidatesTitle": "The candidates · France 2027 · Bas les masques",
+    "candidatesDescription": "The twelve 2027 French presidential candidates: checked statements, quoted positions and the answers found, in alphabetical order.",
+    "boussoleTitle": "2027 Compass · Where the candidates stand · Bas les masques",
+    "boussoleDescription": "Where do the 2027 candidates really stand? Their sourced positions on two axes, with voting intentions and a blind mode."
   },
   "nav": {
     "brand": "Bas les masques",
     "brandSub": "France 2027",
     "compass": "Compass",
     "themes": "Topics",
-    "compare": "Compare",
     "quiz": "Quiz",
-    "method": "Methodology",
+    "method": "Method",
     "primaryNavLabel": "Primary navigation",
     "languageLabel": "Switch language",
     "maskShort": "Judge blind",
@@ -32,7 +37,9 @@
     "skipToContent": "Skip to main content",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
-    "themeToggleAria": "Toggle color theme"
+    "themeToggleAria": "Toggle color theme",
+    "verifications": "Fact checks",
+    "candidates": "Candidates"
   },
   "mask": {
     "inviteCta": "“Judge blind”",

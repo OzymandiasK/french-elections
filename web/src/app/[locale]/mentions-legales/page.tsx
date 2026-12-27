@@ -334,7 +334,7 @@ export default async function MentionsLegalesPage({
 
         {/* Quiet broadsheet footer links */}
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--rule)] pt-4 text-[0.86rem]">
-          <Link href="/" className="editorial-link">
+          <Link href="/boussole" className="editorial-link">
             {t("backToCompass")}
           </Link>
           <Link href="/methode" className="editorial-link">
