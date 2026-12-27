@@ -41,6 +41,9 @@ import { PollingTrendChart } from "./PollingTrendChart";
 import { ClaimExplorer } from "./ClaimExplorer";
 import { ParliamentaryRecordPanel } from "./ParliamentaryRecordPanel";
 import { MacroFiscalRealityCheck } from "./MacroFiscalRealityCheck";
+import { PositionsSection } from "./PositionsSection";
+import { getPositionsCopy } from "./positions-copy";
+import type { CandidatePositions } from "@/lib/positions";
 
 interface CandidateDossierViewProps {
   candidate: HydratedCandidate;
@@ -48,6 +51,7 @@ interface CandidateDossierViewProps {
   pollingMeta: PollingWindowMeta;
   coreItems: readonly HydratedQuizItem[];
   topicBriefs: readonly TopicBriefSeed[];
+  positions: CandidatePositions;
 }
 
 const CONSENSUS_ORDER: readonly ConsensusStrength[] = [
@@ -136,6 +140,7 @@ export function CandidateDossierView({
   pollingMeta,
   coreItems,
   topicBriefs,
+  positions,
 }: CandidateDossierViewProps) {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("candidate");
@@ -148,6 +153,7 @@ export function CandidateDossierView({
   const { masked, setMasked } = useModeMasque();
   const { isDark } = useTheme();
   const copy = getCandidateCopy(locale);
+  const posCopy = getPositionsCopy(locale);
 
   const displayName = masked
     ? tMask("candidateCode", { letter: candidate.maskedLetter })
@@ -200,8 +206,8 @@ export function CandidateDossierView({
     <article>
       {/* Top Utility Row */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="editorial-link text-[0.84rem]">
-          ← {t("backToCompass")}
+        <Link href="/candidats" className="editorial-link text-[0.84rem]">
+          ← {posCopy.backToAll}
         </Link>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -229,7 +235,7 @@ export function CandidateDossierView({
       </div>
 
       {/* MODULE 1: Dossier Header & Coordinate Audit */}
-      <header id="reperes" className="border-b border-[var(--rule)] pb-6">
+      <header className="border-b border-[var(--rule)] pb-6">
         <div className="rubrique-row">
           <div className="rubrique-left">
             <span className="rubrique-mark" aria-hidden="true" />
@@ -316,26 +322,45 @@ export function CandidateDossierView({
           aria-label={copy.jumpToLabel}
           className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--rule)] pt-3 text-[0.8rem] text-[var(--ink-muted)]"
         >
+          <a href="#affirmations" className="editorial-link">
+            1. {posCopy.navClaims} ({candidate.extractedClaimsCount})
+          </a>
+          <a href="#positions" className="editorial-link">
+            2. {posCopy.navPositions} ({positions.positionCount})
+          </a>
           <a href="#reperes" className="editorial-link">
-            1. {copy.navAudit}
+            3. {posCopy.navReferences}
           </a>
           <a href="#sondages" className="editorial-link">
-            2. {copy.navPolls}
-          </a>
-          <a href="#affirmations" className="editorial-link">
-            3. {copy.navClaims} ({candidate.extractedClaimsCount})
+            4. {posCopy.navPolls}
           </a>
           <a href="#programme-votes" className="editorial-link">
-            4. {copy.navParliament}
+            5. {posCopy.navVotes}
           </a>
           <a href="#bilan-budgetaire" className="editorial-link">
-            5. {copy.navFiscal}
+            6. {posCopy.navBudget}
           </a>
         </nav>
       </header>
 
-      {/* 3-Column Open-Paper Hairline Audit Strip */}
-      <section className="grid grid-cols-1 gap-7 border-b border-[var(--rule)] py-7 lg:grid-cols-3">
+      {/* The page starts with what the candidate says and if it is true. */}
+      <ClaimExplorer
+        claims={candidate.claims as readonly ExtendedHydratedClaim[]}
+        locale={locale}
+      />
+
+      {/* Positions on the public questions: sourced, not graded. */}
+      <PositionsSection
+        positions={positions}
+        displayName={displayName}
+        locale={locale}
+        masked={masked}
+      />
+
+      {/* Background: three reference blocks (polls, 2D position, weighted veracity). */}
+      <section
+        id="reperes"
+        className="scroll-mt-16 grid grid-cols-1 gap-7 border-b border-[var(--rule)] py-7 lg:grid-cols-3">
         {/* Column 1: Recency-Weighted Polling */}
         <div>
           <div className="editorial-kicker mb-1.5">{t("pollingStat")}</div>
@@ -661,12 +686,6 @@ export function CandidateDossierView({
         ringColor={candidate.ringColor}
         ringColorDark={candidate.ringColorDark}
         windowMeta={pollingMeta}
-        locale={locale}
-      />
-
-      {/* MODULE 3: 2-Layer Progressive Disclosure Claim Explorer */}
-      <ClaimExplorer
-        claims={candidate.claims as readonly ExtendedHydratedClaim[]}
         locale={locale}
       />
 
