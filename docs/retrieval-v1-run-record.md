@@ -735,6 +735,28 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - **Not solved:** the check tests the side, not the strength. 18 of the 129 values of +1 or -1 have only partial support for both readers. In philippe q-core-09 and glucksmann q-core-03, both readers say `mixed`. Both points need an owner decision.
 - **Cost:** 0 USD on APIs; plans only.
 
+### Display text of the 151 claims (2026-12-27)
+
+Goal: give each claim the text that the new statement display needs. No claim, score, tier or citation changes.
+
+| Item | Value |
+|---|---|
+| Input | `data/processed/claims.json` (151 claims; the output file holds its SHA-256) |
+| Fields | `quote_kind` (who speaks), `focus_fr` and `focus_en` (exact part of the quote that the check tests), `note` (one sentence from the synthesis, French and English) |
+| Writer | `claude-opus-5-5`, effort medium, 3 parts |
+| Gates | `pipeline/scripts/build_claim_display.py`: focus is an exact part of the quote, each number of a note is in the synthesis or the proposition, no name of a person or a party, 170 characters or fewer, a note if and only if there is an evaluation |
+| Quote kinds | direct 109, reported 25, programme 17 |
+| Second reader | `gemini-4-neon-high` through `agy --no-swarm`, 3 parts, all 151 records |
+| Result | 25 notes refused (17 %), 0 quote kinds refused |
+| Decision | Claude Opus 5.6 read each refused note beside its synthesis, agreed with all 25 and wrote them again |
+| Second reading of the 25 | 23 accepted, 2 refused. The two were written again and passed the gates. Nobody read these last two again. |
+| Output | `data/processed/claim_display.json` |
+| Cost | 0 USD (Claude and Google plans) |
+
+Most frequent defect: the note dropped a limit of the synthesis (a population, a ceiling, "in the private sector"), or the English said more than the French.
+
+Limit: the reader is a model. No person checked the 151 notes.
+
 ### Pilot: how many checkable statements the stored text holds (2026-12-27)
 
 Goal: answer the owner's question "is there a way to get more passages and opinions?" with a measure. This pilot adds no claim and changes no score.
@@ -808,3 +830,4 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
 - 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.
+- 2026-12-27 16:20 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.

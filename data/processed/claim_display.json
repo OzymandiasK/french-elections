@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T15:57:23Z",
+  "generated_at": "2026-12-27T16:03:02Z",
   "claims_sha256": "36bba4369594b95c0eaad4bd676ed8ff5dfbbcecd214663f5fab12c93649ae8b",
   "method": "Written by Claude Opus 5.5 (medium) from the stored synthesis only. Checked by build_claim_display.py and by a second reader of another model family.",
   "records": [
@@ -1424,8 +1424,8 @@
       "focus_fr": "plus efficace en la matière que toutes les offres privées",
       "focus_en": "more effective in this area than all private plans",
       "note": {
-        "fr": "Les frais de gestion des complémentaires font en moyenne 20 % des cotisations, contre parfois moins de 3 % à la Sécurité sociale ; « toutes » reste trop large.",
-        "en": "Top-up insurers' management costs average 20% of premiums, against sometimes under 3% for Social Security; 'all' private plans is too broad."
+        "fr": "Les frais de gestion prennent en moyenne 20 % des cotisations des complémentaires, parfois moins de 3 % à la Sécurité sociale ; aucun effet sur la santé n’est établi.",
+        "en": "Management costs take 20% of top-up insurers' premiums on average, sometimes under 3% for Social Security; no effect on health is shown."
       }
     },
     {
@@ -1461,8 +1461,8 @@
       "focus_fr": "engager toujours plus de milliards dans les dépenses militaires",
       "focus_en": "committing ever more billions to military spending",
       "note": {
-        "fr": "Les crédits militaires augmentent de 6,7 milliards en 2026 et de 6,2 milliards en 2027 ; la doctrine officielle prépare un conflit majeur pour le dissuader.",
-        "en": "Military funding rises by 6.7 billion in 2026 and 6.2 billion in 2027; official doctrine prepares for a major conflict in order to deter it."
+        "fr": "Les crédits militaires augmentent de 6,7 milliards en 2026 et de 6,2 milliards en 2027 ; la doctrine officielle se prépare à un conflit majeur pour le prévenir.",
+        "en": "Military funding rises by 6.7 billion in 2026 and 6.2 billion in 2027; official doctrine prepares for a major conflict in order to prevent it."
       }
     },
     {
