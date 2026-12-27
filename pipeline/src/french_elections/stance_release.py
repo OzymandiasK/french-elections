@@ -57,6 +57,10 @@ REASON_FR: Final[dict[str, str]] = {
         "aucune déclaration retenue, et plus de la moitié des documents d’une source "
         "du candidat n’a pas pu être lue (accès technique)"
     ),
+    "null_source_check": (
+        "la vérification à la source a écarté une déclaration (auteur ou sens), et les autres "
+        "ne suffisent pas à confirmer la position"
+    ),
 }
 REASON_EN: Final[dict[str, str]] = {
     "support_all": "the selected statements support all core clauses of the item",
@@ -79,6 +83,10 @@ REASON_EN: Final[dict[str, str]] = {
     "null_access": (
         "no statement qualified, and more than half of the documents of one source of "
         "the candidate could not be read (technical access)"
+    ),
+    "null_source_check": (
+        "the source check removed a statement (speaker or meaning), and the other statements "
+        "do not confirm the position"
     ),
 }
 LEVEL_FR: Final[dict[str, str]] = {
@@ -380,6 +388,44 @@ def apply_supplement_gates(
     return {**evidence, "cells": cells}
 
 
+def apply_source_check(
+    evidence: Mapping[str, Any], rows: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Return ``evidence`` with the result of the source check (deviation 50).
+
+    ``action`` ``null`` removes the value of a cell. ``action`` ``quote`` replaces the public
+    quotes of a cell, because its value did not change without the failed statement. The
+    check never writes another value.
+    """
+    todo = {r["cell"]: r for r in rows}
+    if len(todo) != len(rows):
+        raise ValueError("the source check has two rows for one cell")
+    cells = []
+    for cell in evidence["cells"]:
+        row = todo.pop(cell["cell"], None)
+        if row is None:
+            cells.append(cell)
+            continue
+        if cell["value"] is None or cell["value"] != row["old_value"]:
+            raise ValueError(f"source check of {cell['cell']}: the value is not the checked one")
+        checked = {**cell, "flags": sorted({*cell["flags"], "source_check"})}
+        if row["action"] == "null":
+            checked |= {
+                "value": None,
+                "null_type": "null_source_check",
+                "quote": None,
+                "quotes_other_side": [],
+            }
+        elif row["action"] == "quote":
+            checked |= {"quote": row["quote"], "quotes_other_side": row["quotes_other_side"]}
+        else:
+            raise ValueError(f"source check of {cell['cell']}: unknown action {row['action']}")
+        cells.append(checked)
+    if todo:
+        raise ValueError(f"source check of unknown cells: {sorted(todo)}")
+    return {**evidence, "cells": cells}
+
+
 def build_seed(
     old_seed: Mapping[str, Any],
     evidence: Mapping[str, Any],
@@ -535,8 +581,15 @@ def write(
         list[Path] | None,
         typer.Option(help="Locked G5/G6 rows of the supplement quotes (deviation 33). Repeatable."),
     ] = None,
+    source_check: Annotated[
+        Path | None,
+        typer.Option(help="Locked result.json of the source check (deviation 50)."),
+    ] = None,
 ) -> None:
-    """Write candidate_stances_seed.json and stance_evidence.json. No value changes."""
+    """Write candidate_stances_seed.json and stance_evidence.json.
+
+    No value changes to another value. The source check can remove a value.
+    """
     core.check_lock(run_dir, "evidence.json")
     evidence = core.load_json(run_dir / "evidence.json")
     digest = core.sha256_file(run_dir / "evidence.json")
@@ -554,6 +607,9 @@ def write(
         raise typer.BadParameter("two G5/G6 files have a row for the same cell")
     if gate_rows:
         evidence = apply_supplement_gates(evidence, gate_rows)
+    if source_check:
+        core.check_lock(source_check.parent, source_check.name)
+        evidence = apply_source_check(evidence, core.load_json(source_check))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")
@@ -575,6 +631,8 @@ def write(
     open_cells = [c for c in open_cells if c not in replaced]
     sup_digests = [core.sha256_file(path) for path in supplements]
     ev = build_evidence(evidence, digest, open_cells, *sup_digests[:1], more=sup_digests[1:])
+    if source_check:
+        ev["source_check_sha256"] = core.sha256_file(source_check)
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     values = sum(

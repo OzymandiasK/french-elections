@@ -261,6 +261,36 @@ def test_supplement_gates_keep_an_existing_archive() -> None:
     assert "archive_reason" not in kept
 
 
+def test_source_check_removes_a_value_or_replaces_a_quote_only() -> None:
+    one = {**_sup_cell("a|q-1", 1.0), "quote": {"text": "x"}, "quotes_other_side": []}
+    two = {**_sup_cell("a|q-2", 0.5), "quote": {"text": "x"}, "quotes_other_side": []}
+    ev = {"cells": [one, two, _sup_cell("a|q-3", -1.0)]}
+    rows = [
+        {"cell": "a|q-1", "action": "null", "old_value": 1.0},
+        {
+            "cell": "a|q-2",
+            "action": "quote",
+            "old_value": 0.5,
+            "quote": {"text": "y"},
+            "quotes_other_side": [],
+        },
+    ]
+    out = {c["cell"]: c for c in sr.apply_source_check(ev, rows)["cells"]}
+    assert out["a|q-1"]["value"] is None and out["a|q-1"]["quote"] is None
+    assert not check_french_typography(sr.rationale(out["a|q-1"])["fr"])
+    assert "source check" in sr.rationale(out["a|q-1"])["en"]
+    assert out["a|q-2"]["value"] == 0.5 and out["a|q-2"]["quote"] == {"text": "y"}
+    assert out["a|q-3"] is ev["cells"][2]
+
+
+def test_source_check_refuses_another_value_or_an_unknown_cell() -> None:
+    ev = {"cells": [_sup_cell("a|q-1", 1.0)]}
+    with pytest.raises(ValueError, match="not the checked one"):
+        sr.apply_source_check(ev, [{"cell": "a|q-1", "action": "null", "old_value": 0.5}])
+    with pytest.raises(ValueError, match="unknown cells"):
+        sr.apply_source_check(ev, [{"cell": "a|q-9", "action": "null", "old_value": 1.0}])
+
+
 def test_coverage_v034_rationale_names_the_post_hoc_rule() -> None:
     cell = _sup_cell("a|q-1", 0.5, ["supplement", "coverage_v034", "post_hoc_46"])
     cell["quote"] = {"date": "2026-11-13", "level": "S2"}
