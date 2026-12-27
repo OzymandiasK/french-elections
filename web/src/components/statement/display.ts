@@ -132,7 +132,7 @@ export function figureModel(statement: StatementView, locale: AppLocale, masked:
     return {
       speaker: null,
       letterLabel,
-      label: copy.checked,
+      label: statement.kind === "value" ? copy.restated : copy.checked,
       sentence: splitFocus(proposition, null),
       full: null,
       step: lengthStep(proposition),

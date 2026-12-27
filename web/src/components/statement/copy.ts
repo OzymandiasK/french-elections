@@ -7,10 +7,15 @@ export interface StatementCopy {
   reportedBy: (outlet: string) => string;
   translated: string;
   letter: (letter: string) => string;
+  /** Label above the neutral sentence. */
   checked: string;
+  /** The same label for a value choice, because nobody checked it. */
+  restated: string;
   readAll: string;
   readLess: string;
   demonstration: string;
+  /** Link text for a value choice. */
+  whyNoGrade: string;
   sources: (count: number) => string;
   valueLine: string;
   guessPrompt: string;
@@ -37,9 +42,11 @@ export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
     translated: "Traduit du français",
     letter: (letter) => `Candidat ${letter}`,
     checked: "Ce que nous avons vérifié",
+    restated: "En d’autres termes",
     readAll: "Lire tout le passage",
     readLess: "Revenir à l’extrait",
     demonstration: "Lire la démonstration",
+    whyNoGrade: "Pourquoi nous ne notons pas",
     sources: (count) => (count === 1 ? "1 source" : `${count} sources`),
     valueLine: "Nous vérifions des faits. Nous ne notons pas les valeurs.",
     guessPrompt: "Et vous, qu’en pensez-vous\u202F?",
@@ -67,9 +74,11 @@ export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
     translated: "Translated from French",
     letter: (letter) => `Candidate ${letter}`,
     checked: "What we checked",
+    restated: "In other words",
     readAll: "Read the whole passage",
     readLess: "Back to the excerpt",
     demonstration: "Read the full check",
+    whyNoGrade: "Why we do not grade it",
     sources: (count) => (count === 1 ? "1 source" : `${count} sources`),
     valueLine: "We check facts. We do not grade values.",
     guessPrompt: "What do you think?",

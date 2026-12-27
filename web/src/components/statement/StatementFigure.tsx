@@ -128,7 +128,9 @@ function FigureBody({
 
         {model.checked && (
           <div className={`${styles.checkedArea} ${styles.checked}`}>
-            <span className={`editorial-kicker ${styles.checkedLabel}`}>{copy.checked}</span>
+            <span className={`editorial-kicker ${styles.checkedLabel}`}>
+              {statement.kind === "value" ? copy.restated : copy.checked}
+            </span>
             <p className={styles.checkedText}>{model.checked}</p>
           </div>
         )}

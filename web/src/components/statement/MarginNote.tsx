@@ -108,7 +108,7 @@ export function MarginNote({
             {href && (
               <div>
                 <Link href={href} className={styles.more}>
-                  {copy.demonstration}
+                  {verdict.kind === "value" ? copy.whyNoGrade : copy.demonstration}
                 </Link>
               </div>
             )}
