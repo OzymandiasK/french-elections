@@ -83,15 +83,8 @@ export interface ThemesCopy {
   // Linked Campaign Claims (Documentary Exhibits)
   claimsKicker: string;
   claimsHeading: string;
-  claimsScopeDomainNote: (domainLabel: string, count: number) => string;
-  claimsScopeLinkedNote: (count: number) => string;
-  claimAuditPendingBadge: string;
-  claimAuditPendingExplain: string;
-  claimsEvaluatedSummary: (evaluated: number, total: number) => string;
-  claimCitationsCount: (count: number) => string;
-  claimSourceVerifyLink: string;
-  claimMaskedAttribution: string;
-  claimEvaluatedScore: (score: string) => string;
+  claimsScopeDomainNote: (domainLabel: string) => string;
+  claimsScopeLinkedNote: string;
 
   // Schools of Thought Breakdown
   schoolsKicker: string;
@@ -227,25 +220,12 @@ const FR_COPY: ThemesCopy = {
   spectrumReadingNote:
     "Les deux registres sont alignés visuellement pour confronter l’état des connaissances et les clivages programmatiques, sans jamais attribuer de valeur chiffrée artificielle à un candidat.",
 
-  claimsKicker: "PIÈCES AU DOSSIER · AFFIRMATIONS EXTRAITES",
-  claimsHeading: "Affirmations de campagne suivies dans ce domaine",
-  claimsScopeDomainNote: (domainLabel, count) =>
-    `${count} affirmations sourcées extraites dans le domaine «${NNBSP}${domainLabel}${NNBSP}».`,
-  claimsScopeLinkedNote: (count) =>
-    `${count} affirmations directement rattachées à cette synthèse.`,
-  claimAuditPendingBadge: "Arbitrage croisé à l’aveugle en cours",
-  claimAuditPendingExplain:
-    "Aucun score n’est affiché avant réconciliation indépendante entre modèles.",
-  claimsEvaluatedSummary: (evaluated, total) =>
-    evaluated === total
-      ? `${evaluated} sur ${total} évaluées à l’aveugle (double arbitrage indépendant).`
-      : `${evaluated} sur ${total} évaluées à l’aveugle (les restantes en cours d’arbitrage).`,
-  claimCitationsCount: (count) =>
-    count === 1 ? "1 source vérifiée" : `${count} sources vérifiées`,
-  claimSourceVerifyLink: "Consulter la source",
-  claimMaskedAttribution:
-    "Citation verbatim et média source masqués en Mode Masqué (seule la proposition neutre est exposée).",
-  claimEvaluatedScore: (score) => `Étayage empirique${NNBSP}: ${score}`,
+  claimsKicker: "Ce que disent les candidats",
+  claimsHeading: "Ils l’ont dit. Est-ce vrai\u202F?",
+  claimsScopeDomainNote: (domainLabel) =>
+    `Toutes les affirmations des candidats sur le thème «${NNBSP}${domainLabel}${NNBSP}», des plus récentes aux plus anciennes.`,
+  claimsScopeLinkedNote:
+    "Les affirmations qui touchent directement cette question, des plus récentes aux plus anciennes.",
 
   schoolsKicker: "ÉTAT DES DÉBATS SCIENTIFIQUES",
   schoolsHeading: "Courants empiriques et hypothèses sous-jacentes",
@@ -391,25 +371,11 @@ const EN_COPY: ThemesCopy = {
   spectrumReadingNote:
     "Both registers share one visual frame so readers can compare scientific consensus with programmatic divergence without fabricating numeric claims for contenders.",
 
-  claimsKicker: "DOCUMENTARY EXHIBITS · EXTRACTED CLAIMS",
-  claimsHeading: "Tracked campaign claims in this domain",
-  claimsScopeDomainNote: (domainLabel, count) =>
-    `${count} primary-source claims extracted within the “${domainLabel}” domain.`,
-  claimsScopeLinkedNote: (count) =>
-    `${count} campaign claims directly mapped to this brief.`,
-  claimAuditPendingBadge: "Blinded cross-model audit in progress",
-  claimAuditPendingExplain:
-    "No empirical score publishes prior to independent cross-model reconciliation.",
-  claimsEvaluatedSummary: (evaluated, total) =>
-    evaluated === total
-      ? `${evaluated} of ${total} evaluated blind (independent cross-check).`
-      : `${evaluated} of ${total} evaluated blind (remaining items under cross-model review).`,
-  claimCitationsCount: (count) =>
-    count === 1 ? "1 verified source" : `${count} verified sources`,
-  claimSourceVerifyLink: "Inspect primary source",
-  claimMaskedAttribution:
-    "Verbatim quote and media outlet veiled in Masked Mode (only the candidate-blind neutral proposition is shown).",
-  claimEvaluatedScore: (score) => `Empirical support: ${score}`,
+  claimsKicker: "What the candidates say",
+  claimsHeading: "They said it. Is it true?",
+  claimsScopeDomainNote: (domainLabel) =>
+    `All the candidates’ statements on “${domainLabel}”, newest first.`,
+  claimsScopeLinkedNote: "The statements that bear directly on this question, newest first.",
 
   schoolsKicker: "STATE OF SCIENTIFIC DEBATE",
   schoolsHeading: "Empirical schools of thought & core assumptions",

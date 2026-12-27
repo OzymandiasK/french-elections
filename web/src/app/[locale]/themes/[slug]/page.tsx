@@ -5,6 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData, getTopicBriefBySlug } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
+import { getStatements } from "@/lib/statements";
+import { rowStatement } from "@/components/candidates/copy";
 import { pickLocaleText } from "@/lib/typography";
 import { TopicBriefDetailView } from "@/components/themes/TopicBriefDetailView";
 import type { BriefCandidateSummary, BriefNavLink } from "@/components/themes/types";
@@ -87,9 +89,6 @@ export default async function TopicBriefPage({
       neededCandidateIds.add(pos.candidate_id);
     }
   }
-  for (const claim of domainClaims) {
-    neededCandidateIds.add(claim.candidateId);
-  }
 
   const candidatesById: Record<string, BriefCandidateSummary> = {};
   for (const cand of corpus.candidates) {
@@ -108,6 +107,12 @@ export default async function TopicBriefPage({
       pollingPct: cand.polling.weighted_pct,
     };
   }
+
+  // The rows show the neutral sentence and the answer. The full check is on its own page.
+  const claimIds = new Set(domainClaims.map((c) => c.id));
+  const statements = getStatements()
+    .filter((s) => claimIds.has(s.id))
+    .map(rowStatement);
 
   const prevSeed = briefIdx > 0 ? corpus.topicBriefs[briefIdx - 1] : undefined;
   const nextSeed =
@@ -136,7 +141,7 @@ export default async function TopicBriefPage({
     <TopicBriefDetailView
       brief={brief}
       linkedQuizItems={linkedQuizItems}
-      domainClaims={domainClaims}
+      statements={statements}
       hasDirectLinkedClaims={hasDirectLinkedClaims}
       candidatesById={candidatesById}
       previousBrief={previousBrief}

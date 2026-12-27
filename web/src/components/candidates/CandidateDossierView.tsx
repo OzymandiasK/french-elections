@@ -34,7 +34,6 @@ import { useTheme } from "@/components/layout/ThemeContext";
 import {
   getCandidateCopy,
   type CandidatePollWave,
-  type ExtendedHydratedClaim,
   type PollingWindowMeta,
 } from "./copy";
 import { PollingTrendChart } from "./PollingTrendChart";
@@ -44,6 +43,7 @@ import { MacroFiscalRealityCheck } from "./MacroFiscalRealityCheck";
 import { PositionsSection } from "./PositionsSection";
 import { getPositionsCopy } from "./positions-copy";
 import type { CandidatePositions } from "@/lib/positions";
+import type { StatementView } from "@/lib/statements";
 
 interface CandidateDossierViewProps {
   candidate: HydratedCandidate;
@@ -52,6 +52,8 @@ interface CandidateDossierViewProps {
   coreItems: readonly HydratedQuizItem[];
   topicBriefs: readonly TopicBriefSeed[];
   positions: CandidatePositions;
+  /** The statements of this candidate, made small for the list rows. */
+  statements: readonly StatementView[];
 }
 
 const CONSENSUS_ORDER: readonly ConsensusStrength[] = [
@@ -141,6 +143,7 @@ export function CandidateDossierView({
   coreItems,
   topicBriefs,
   positions,
+  statements,
 }: CandidateDossierViewProps) {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("candidate");
@@ -323,7 +326,7 @@ export function CandidateDossierView({
           className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--rule)] pt-3 text-[0.8rem] text-[var(--ink-muted)]"
         >
           <a href="#affirmations" className="editorial-link">
-            1. {posCopy.navClaims} ({candidate.extractedClaimsCount})
+            1. {posCopy.navClaims} ({statements.length})
           </a>
           <a href="#positions" className="editorial-link">
             2. {posCopy.navPositions} ({positions.positionCount})
@@ -344,10 +347,7 @@ export function CandidateDossierView({
       </header>
 
       {/* The page starts with what the candidate says and if it is true. */}
-      <ClaimExplorer
-        claims={candidate.claims as readonly ExtendedHydratedClaim[]}
-        locale={locale}
-      />
+      <ClaimExplorer statements={statements} locale={locale} />
 
       {/* Positions on the public questions: sourced, not graded. */}
       <PositionsSection
