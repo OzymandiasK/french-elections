@@ -243,7 +243,7 @@ describe("veracity uncertainty: Mode Masqué", () => {
     }
   });
 
-  it("the method section and the claim explorer read the masked flag", () => {
+  it("the method section reads the masked flag, and the claim list shows only neutral rows", () => {
     const method = fs.readFileSync(
       path.join(WEB_ROOT, "src/components/methode/VeracityMethodSection.tsx"),
       "utf-8",
@@ -254,7 +254,10 @@ describe("veracity uncertainty: Mode Masqué", () => {
       path.join(WEB_ROOT, "src/components/candidates/ClaimExplorer.tsx"),
       "utf-8",
     );
-    assert.ok(/masked\s*\?[\s\S]{0,200}claimCitationMasked/.test(explorer));
+    // The list shows StatementRow, which prints the neutral sentence, and links by slug.
+    assert.ok(explorer.includes("<StatementRow"));
+    assert.ok(explorer.includes("/verifications/${s.slug}"));
+    assert.ok(!explorer.includes("verbatimQuote"));
   });
 });
 
@@ -337,14 +340,15 @@ describe("veracity uncertainty: citations", () => {
     assert.equal(parsed.archive_local_path, "data/archive/a.html");
   });
 
-  it("the claim explorer labels the excerpt as a source summary", () => {
-    const copy = fs.readFileSync(
-      path.join(WEB_ROOT, "src/components/candidates/copy.ts"),
+  it("the claim list leaves the citations to the page of the statement", () => {
+    // The candidate page shows one row for each statement. The citations, with their
+    // "source summary" label, are on /verifications/[slug] only.
+    const explorer = fs.readFileSync(
+      path.join(WEB_ROOT, "src/components/candidates/ClaimExplorer.tsx"),
       "utf-8",
     );
-    assert.ok(copy.includes('claimCitationExcerptLabel: "Résumé de la source"'));
-    assert.ok(copy.includes('claimCitationExcerptLabel: "Source summary"'));
-    assert.ok(copy.includes('claimArchiveLocalCopy: "copie locale"'));
+    assert.ok(!explorer.includes("citations"));
+    assert.ok(!explorer.includes("excerpt"));
   });
 });
 

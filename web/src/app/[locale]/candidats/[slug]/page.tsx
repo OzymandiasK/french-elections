@@ -5,10 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCandidateById, getCorpusData } from "@/lib/data";
 import { getPositions } from "@/lib/positions";
+import { getStatements } from "@/lib/statements";
 import { buildPageMetadata } from "@/lib/seo";
 import { pickLocaleText } from "@/lib/typography";
 import { CandidateDossierView } from "@/components/candidates/CandidateDossierView";
-import type { CandidatePollWave } from "@/components/candidates/copy";
+import { rowStatement, type CandidatePollWave } from "@/components/candidates/copy";
 
 export function generateStaticParams() {
   const corpus = getCorpusData();
@@ -106,6 +107,9 @@ export default async function CandidateDossierPage({
       coreItems={coreItems}
       topicBriefs={corpus.topicBriefs}
       positions={getPositions(candidate.id)}
+      statements={getStatements()
+        .filter((s) => s.speaker.id === candidate.id)
+        .map(rowStatement)}
     />
   );
 }

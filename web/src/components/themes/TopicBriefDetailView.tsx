@@ -4,23 +4,21 @@ import { useCallback, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import type { HydratedClaim, HydratedQuizItem } from "@/lib/data";
+import type { HydratedQuizItem } from "@/lib/data";
+import type { StatementView } from "@/lib/statements";
+import { StatementRow } from "@/components/statement";
+import { tallySentences, tallyStatements } from "@/components/candidates/copy";
 import type { EvidenceTier, TopicBriefSeed } from "@/lib/schemas";
 import {
-  formatEditorialDate,
   formatLocalizedUnit,
   formatQuote,
   pickLocaleText,
 } from "@/lib/typography";
-import { formatClaimScorePercent } from "@/lib/veracity-uncertainty";
-import { useModeMasque } from "@/components/layout/ModeMasqueContext";
-import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import {
   formatEmpiricalValue,
   formatShortCitationLabel,
   getConsensusColor,
   getTierColor,
-  resolveDarkRingColor,
   useThemesCopy,
 } from "./copy";
 import { EmpiricalConsensusPlot } from "./EmpiricalConsensusPlot";
@@ -29,7 +27,8 @@ import type { BriefCandidateSummary, BriefNavLink } from "./types";
 interface TopicBriefDetailViewProps {
   brief: TopicBriefSeed;
   linkedQuizItems: readonly HydratedQuizItem[];
-  domainClaims: readonly HydratedClaim[];
+  /** Statements on this subject, made small with `rowStatement`. */
+  statements: readonly StatementView[];
   hasDirectLinkedClaims: boolean;
   candidatesById: Readonly<Record<string, BriefCandidateSummary>>;
   previousBrief: BriefNavLink | null;
@@ -39,7 +38,7 @@ interface TopicBriefDetailViewProps {
 export function TopicBriefDetailView({
   brief,
   linkedQuizItems,
-  domainClaims,
+  statements,
   hasDirectLinkedClaims,
   candidatesById,
   previousBrief,
@@ -50,10 +49,6 @@ export function TopicBriefDetailView({
   const t = useTranslations("themes");
   const tDomains = useTranslations("domains");
   const tConsensus = useTranslations("consensus");
-  const tClaimTypes = useTranslations("claimTypes");
-  const tSupportTiers = useTranslations("supportTiers");
-  const tMask = useTranslations("mask");
-  const { masked } = useModeMasque();
 
   // Interactive citation spotlight state (clickable from Schools of Thought)
   const [highlightedCitationIds, setHighlightedCitationIds] = useState<
@@ -163,12 +158,10 @@ export function TopicBriefDetailView({
 
   const minTier = presentTiers[0] ?? 1;
   const maxTier = presentTiers[presentTiers.length - 1] ?? 3;
-  const evaluatedDomainClaimsCount = useMemo(
-    () => domainClaims.filter((c) => c.evaluation !== null).length,
-    [domainClaims],
+  const [claimsLead, ...claimsMore] = useMemo(
+    () => tallySentences(tallyStatements(statements), locale),
+    [statements, locale],
   );
-  const allDomainClaimsEvaluated =
-    domainClaims.length > 0 && evaluatedDomainClaimsCount === domainClaims.length;
 
   return (
     <article>
@@ -194,7 +187,7 @@ export function TopicBriefDetailView({
           >
             {copy.navSpectrum}
           </a>
-          {domainClaims.length > 0 && (
+          {statements.length > 0 && (
             <a
               href="#claims"
               className="text-inherit no-underline transition-colors duration-150 hover:text-[var(--ink)]"
@@ -312,195 +305,29 @@ export function TopicBriefDetailView({
         candidatesById={candidatesById}
       />
 
-      {/* Section 3: Linked Campaign Claims (Mediapart Documentary Exhibits, Mode Masqué Safe) */}
-      {domainClaims.length > 0 && (
-        <section
-          id="claims"
-          className="scroll-mt-20 border-b border-[var(--rule)] py-7"
-        >
-          <div className="mb-5">
-            <div className="editorial-kicker mb-1 text-[var(--ink-muted)]">
-              {copy.claimsKicker}
-            </div>
-            <h2 className="enquete-h2">{copy.claimsHeading}</h2>
-            <p className="mb-0 mt-1.5 max-w-[72ch] text-[0.86rem] leading-[1.5] text-[var(--ink-muted)]">
-              {hasDirectLinkedClaims
-                ? copy.claimsScopeLinkedNote(domainClaims.length)
-                : copy.claimsScopeDomainNote(
-                    tDomains(brief.domain),
-                    domainClaims.length,
-                  )}{" "}
-              {evaluatedDomainClaimsCount > 0 ? (
-                <span className="font-serif italic text-[var(--accent)]">
-                  {copy.claimsEvaluatedSummary(
-                    evaluatedDomainClaimsCount,
-                    domainClaims.length,
-                  )}
-                </span>
-              ) : null}
-              {!allDomainClaimsEvaluated && (
-                <>
-                  {evaluatedDomainClaimsCount > 0 ? " " : ""}
-                  <span className="font-serif italic">
-                    {copy.claimAuditPendingExplain}
-                  </span>
-                </>
-              )}
-            </p>
-          </div>
-
-          <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-            {domainClaims.map((claim) => {
-              const cand = candidatesById[claim.candidateId];
-              const displayName = cand
-                ? masked
-                  ? tMask("candidateCode", { letter: cand.maskedLetter })
-                  : cand.name
-                : masked
-                  ? tMask("candidateCode", { letter: "?" })
-                  : claim.candidateId;
-
-              const evaluation = claim.evaluation;
-              const evalScore = evaluation?.empirical_support_score;
-              const evalTier = evaluation?.support_tier;
-
-              return (
-                <article
-                  key={claim.id}
-                  className="grid grid-cols-1 gap-4 py-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8"
-                >
-                  {/* Candidate Identity Column (Strictly Veiled in Mode Masqué) */}
-                  <div className="flex items-start gap-3">
-                    {cand && (
-                      <CandidatePortrait
-                        candidateName={cand.name}
-                        maskedLetter={cand.maskedLetter}
-                        portraitPlateUrl={cand.portraitPlateUrl}
-                        blindSealUrl={cand.blindSealUrl}
-                        ringColor={cand.ringColor}
-                        ringColorDark={resolveDarkRingColor(
-                          cand.ringColor,
-                          cand.ringColorDark,
-                        )}
-                        size={38}
-                        dashedRing={cand.status !== "active"}
-                      />
-                    )}
-                    <div className="min-w-0">
-                      {!masked && cand ? (
-                        <Link
-                          href={`/candidats/${cand.id}`}
-                          className="font-serif text-[1rem] font-medium text-[var(--ink)] no-underline hover:text-[var(--accent)]"
-                        >
-                          {displayName}
-                        </Link>
-                      ) : (
-                        <div className="font-serif text-[1rem] font-medium text-[var(--ink)]">
-                          {displayName}
-                        </div>
-                      )}
-                      <div className="mt-0.5 text-[0.76rem] text-[var(--ink-faint)]">
-                        {!masked && cand ? `${cand.partyShort} · ` : ""}
-                        {formatEditorialDate(claim.statementDate, locale)}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Documentary Exhibit Body */}
-                  <div className="min-w-0">
-                    <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="editorial-kicker text-[var(--ink-muted)]">
-                        {tClaimTypes(claim.claimType)}
-                      </span>
-                      {evaluation ? (
-                        <span className="tabular flex flex-wrap items-baseline gap-x-2 text-[0.82rem]">
-                          {evalScore != null && evalTier ? (
-                            <span className="font-serif italic text-[var(--accent)]">
-                              {copy.claimEvaluatedScore(
-                                formatClaimScorePercent(evalScore, locale),
-                              )}{" "}
-                              · {tSupportTiers(evalTier)}
-                            </span>
-                          ) : null}
-                          <span
-                            className="font-serif italic"
-                            style={{
-                              color: getConsensusColor(
-                                evaluation.consensus_strength,
-                              ),
-                            }}
-                          >
-                            {tConsensus(evaluation.consensus_strength)}
-                          </span>
-                          {claim.citations.length > 0 && (
-                            <span className="text-[0.74rem] text-[var(--ink-faint)]">
-                              · {copy.claimCitationsCount(claim.citations.length)}
-                            </span>
-                          )}
-                        </span>
-                      ) : (
-                        <span className="font-serif text-[0.82rem] italic text-[var(--ink-faint)]">
-                          {copy.claimAuditPendingBadge}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Candidate-blind neutral proposition (always visible) */}
-                    <p className="m-0 max-w-[72ch] font-serif text-[1.01rem] leading-[1.54] text-[var(--ink)]">
-                      {pickLocaleText(claim.neutralProposition, locale)}
-                    </p>
-
-                    {/* Blind-evaluated scientific synthesis (always Mode Masqué safe) */}
-                    {evaluation && (
-                      <p className="mb-0 mt-2 max-w-[72ch] text-[0.84rem] leading-[1.52] text-[var(--ink-muted)]">
-                        {pickLocaleText(evaluation.synthesis, locale)}
-                      </p>
-                    )}
-
-                    {/* Verbatim quote & outlet: strictly suppressed in Mode Masqué */}
-                    {masked ? (
-                      <p className="mb-0 mt-2 text-[0.78rem] italic text-[var(--ink-faint)]">
-                        {copy.claimMaskedAttribution}
-                      </p>
-                    ) : (
-                      <blockquote className="mb-0 ml-0 mt-2.5 border-l-[2px] border-[var(--accent)] pl-4 font-serif text-[0.9rem] italic leading-[1.5] text-[var(--ink-muted)]">
-                        {formatQuote(
-                          locale === "fr"
-                            ? claim.verbatimQuoteFr
-                            : claim.verbatimQuoteEn,
-                          locale,
-                        )}{" "}
-                        <span className="not-italic text-[0.78rem] text-[var(--ink-faint)]">
-                          {claim.sourceOutlet ? `· ${claim.sourceOutlet} ` : ""}
-                          <a
-                            href={claim.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="editorial-link"
-                          >
-                            {copy.claimSourceVerifyLink} ↗
-                          </a>
-                          {claim.archiveUrl && (
-                            <>
-                              {" · "}
-                              <a
-                                href={claim.archiveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="editorial-link"
-                              >
-                                {copy.archiveLinkLabel} ↗
-                              </a>
-                            </>
-                          )}
-                        </span>
-                      </blockquote>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+      {/* Section 3: what the candidates said on this subject, and the answers. */}
+      {statements.length > 0 && (
+        <section id="claims" className="scroll-mt-20 border-b border-[var(--rule)] py-8">
+          <div className="editorial-kicker mb-1.5">{copy.claimsKicker}</div>
+          <h2 className="enquete-h2 max-w-[40ch]">{copy.claimsHeading}</h2>
+          <p className="tabular mb-0 mt-4 max-w-[60ch] font-serif text-[1.12rem] leading-[1.45] text-[var(--ink)]">
+            {claimsLead}
+            {claimsMore.length > 0 && (
+              <span className="text-[var(--ink-muted)]"> {claimsMore.join(" ")}</span>
+            )}
+          </p>
+          <p className="mb-0 mt-1.5 max-w-[68ch] text-[0.86rem] leading-[1.5] text-[var(--ink-muted)]">
+            {hasDirectLinkedClaims
+              ? copy.claimsScopeLinkedNote
+              : copy.claimsScopeDomainNote(tDomains(brief.domain))}
+          </p>
+          <ol className="m-0 mt-4 list-none border-t border-[var(--rule-strong)] p-0">
+            {statements.map((s) => (
+              <li key={s.slug}>
+                <StatementRow statement={s} href={`/verifications/${s.slug}`} showSpeaker />
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 
