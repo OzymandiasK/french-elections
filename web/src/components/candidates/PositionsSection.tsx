@@ -34,12 +34,17 @@ export function excerpt(text: string, max = POSITION_QUOTE_CHARS): string {
   return `${kept.trimEnd()}\u00A0[…]`;
 }
 
+/** True for the exact words of the person: level S1, and not a sentence of the press. */
+function isSpeech(quote: PositionQuoteData): boolean {
+  return quote.level === "S1" && !quote.reported;
+}
+
 /**
- * Only the exact words of the person (S1) get guillemets.
+ * Only the exact words of the person get guillemets.
  * Text from a website (S2, S3) shows as a written extract, never as speech.
  */
 export function quoteForm(quote: PositionQuoteData, text: string): string {
-  return quote.level === "S1" ? wrapExactQuote(text) : text;
+  return isSpeech(quote) ? wrapExactQuote(text) : text;
 }
 
 function Chevron() {
@@ -76,7 +81,7 @@ function captionParts(quote: PositionQuoteData, locale: AppLocale) {
       key: "level",
       node: (
         <span className="font-medium text-[var(--ink-muted)]">
-          {levelWords(quote.level, locale)}
+          {levelWords(quote.level, locale, quote.reported)}
         </span>
       ),
     },
@@ -123,7 +128,7 @@ export function groupTeaser(group: PositionGroup): PositionQuoteData | null {
   const quotes = group.rows.flatMap((r) =>
     r.quote && !r.quote.text.includes("«") ? [r.quote] : [],
   );
-  const spoken = quotes.filter((q) => q.level === "S1");
+  const spoken = quotes.filter(isSpeech);
   const pool = spoken.length > 0 ? spoken : quotes;
   const short = [...pool].sort((a, b) => a.text.length - b.text.length)[0];
   return short ?? null;
@@ -137,10 +142,9 @@ function QuoteBlock({
   locale: AppLocale;
 }) {
   const copy = getPositionsCopy(locale);
-  const isSpeech = quote.level === "S1";
   const isLong = quote.text.length > POSITION_QUOTE_CHARS;
   // A website extract gets a thin rule on its left, like a cutting.
-  const frame = isSpeech ? "" : "border-l border-[var(--rule-axis)] pl-3.5";
+  const frame = isSpeech(quote) ? "" : "border-l border-[var(--rule-axis)] pl-3.5";
   const full = (
     <blockquote
       lang="fr"

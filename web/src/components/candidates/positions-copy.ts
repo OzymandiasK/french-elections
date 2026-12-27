@@ -11,6 +11,8 @@ export interface PositionsCopy {
   groupCount: (questions: number, positions: number) => string;
   stance: Record<"-1" | "-0.5" | "0" | "0.5" | "1" | "none", string>;
   level: Record<QuoteLevel, string>;
+  /** Label of a press sentence that holds the words of the person. */
+  reported: string;
   levelUnknown: string;
   dateEstimated: string;
   archive: string;
@@ -52,6 +54,7 @@ const FR: PositionsCopy = {
     S2: "Site du candidat",
     S3: "Site de son parti",
   },
+  reported: "Propos rapportés",
   levelUnknown: "Source",
   dateEstimated: "date estimée",
   archive: "archive",
@@ -103,6 +106,7 @@ const EN: PositionsCopy = {
     S2: "Candidate’s website",
     S3: "Party website",
   },
+  reported: "Reported words",
   levelUnknown: "Source",
   dateEstimated: "estimated date",
   archive: "archive",
@@ -144,7 +148,12 @@ export function stanceWords(stance: LikertValue | null, locale: AppLocale): stri
 }
 
 /** Returns the plain words for who wrote the quote. */
-export function levelWords(level: QuoteLevel | null, locale: AppLocale): string {
+export function levelWords(
+  level: QuoteLevel | null,
+  locale: AppLocale,
+  reported = false,
+): string {
   const copy = getPositionsCopy(locale);
+  if (reported) return copy.reported;
   return level === null ? copy.levelUnknown : copy.level[level];
 }

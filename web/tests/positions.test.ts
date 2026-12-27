@@ -10,6 +10,7 @@ import {
 } from "@/components/candidates/PositionsSection";
 import { levelWords, stanceWords } from "@/components/candidates/positions-copy";
 import { getCorpusData } from "@/lib/data";
+import { hasPublishedQuote, isReportedText } from "@/lib/evidence";
 import { getPositions, type PositionQuoteData } from "@/lib/positions";
 
 // The test runner uses the classic JSX transform, which reads a global React.
@@ -22,8 +23,29 @@ const ids = [
 const all = ids.map((id) => getPositions(id));
 
 describe("candidate positions", () => {
-  it("holds 375 positions with a quote in total", () => {
-    assert.equal(all.reduce((sum, p) => sum + p.quotedCount, 0), 375);
+  it("holds each position of the quiz data that has a quote", () => {
+    const expected = corpus.quizItems
+      .flatMap((q) => q.candidate_positions)
+      .filter((p) => p.stance !== null && hasPublishedQuote(p)).length;
+    assert.ok(expected > 0);
+    assert.equal(all.reduce((sum, p) => sum + p.quotedCount, 0), expected);
+  });
+
+  it("gives no quotation marks to a sentence of the press", () => {
+    const quotes = all.flatMap((p) =>
+      p.groups.flatMap((g) => g.rows.flatMap((r) => (r.quote ? [r.quote] : []))),
+    );
+    assert.ok(quotes.some((q) => q.reported));
+    for (const quote of quotes) {
+      if (quote.reported) assert.equal(quote.level, "S1");
+      if (quote.level === "S1" && !quote.reported) {
+        assert.equal(quote.text.includes("«"), false);
+      }
+      if (quote.reported) assert.equal(quoteForm(quote, quote.text), quote.text);
+    }
+    assert.equal(levelWords("S1", "fr", true), "Propos rapportés");
+    assert.equal(isReportedText("Le maire doit pouvoir sanctionner", "Philippe"), false);
+    assert.equal(isReportedText("« Oui », assure Fabien Roussel", "Roussel"), true);
   });
 
   it("gives each candidate 40 questions in 8 subjects", () => {
@@ -57,6 +79,7 @@ describe("candidate positions", () => {
     const base: PositionQuoteData = {
       text: "Un plan d’économies",
       level: "S3",
+      reported: false,
       date: null,
       dateEstimated: true,
       url: "https://www.example.org/",

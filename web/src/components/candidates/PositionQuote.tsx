@@ -58,7 +58,9 @@ const QUOTE_CLASS =
   "m-0 whitespace-pre-line border-l-2 border-[var(--rule-axis)] pl-2.5 font-serif text-[0.88rem] italic leading-[1.5] text-[var(--ink)] [overflow-wrap:anywhere]";
 
 /**
- * Shows the exact quote, its source and the rationale of one position.
+ * Shows the exact text of the source, its address and the rationale of one position.
+ * It adds no quotation marks: most texts come from a website or a programme, and
+ * this view has no field that says who speaks (decision D53). The left line marks an extract.
  * The caller must test `hasQuotedStance(position)` first.
  * In Mode Masqué, it shows one neutral line and no quote, link or rationale.
  */
@@ -79,7 +81,7 @@ export function PositionQuote({ position, locale, masked }: PositionQuoteProps) 
 
   const blockquote = (
     <blockquote lang="fr" cite={sourceUrl} className={QUOTE_CLASS}>
-      {wrapExactQuote(quote)}
+      {quote}
     </blockquote>
   );
 
@@ -90,7 +92,7 @@ export function PositionQuote({ position, locale, masked }: PositionQuoteProps) 
           <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             {/* The excerpt goes away when the full quote is open. */}
             <span lang="fr" className={`${QUOTE_CLASS} block group-open:hidden`}>
-              {wrapExactQuote(quoteExcerpt(quote))}
+              {quoteExcerpt(quote)}
             </span>
             <span className="mt-1 inline-block border-b border-[var(--rule-axis)] text-[0.75rem] text-[var(--accent)] group-open:mb-1.5 group-open:mt-0">
               <span className="group-open:hidden">{copy.compQuoteExpand} ▾</span>

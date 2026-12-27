@@ -32,3 +32,12 @@ export function isEvidenceUnderReview(
   if (!position || position.stance === null) return false;
   return !hasPublishedQuote(position);
 }
+
+/**
+ * Returns `true` when a stored text is a sentence of the press about the candidate.
+ * Such a text holds an inner quotation, or it names the candidate.
+ * It is not the candidate's own words, so it gets no quotation marks (decision D53).
+ */
+export function isReportedText(text: string, lastName: string): boolean {
+  return text.includes("«") || text.includes(lastName);
+}

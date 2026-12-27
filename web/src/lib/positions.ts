@@ -3,7 +3,7 @@ import path from "node:path";
 import { cache } from "react";
 import { z } from "zod";
 import { getCorpusData } from "./data";
-import { hasPublishedQuote, isEvidenceUnderReview } from "./evidence";
+import { hasPublishedQuote, isEvidenceUnderReview, isReportedText } from "./evidence";
 import {
   CORE_DOMAINS,
   type BilingualText,
@@ -30,6 +30,8 @@ export interface PositionQuoteData {
   /** Exact text, as the source publishes it. */
   text: string;
   level: QuoteLevel | null;
+  /** True when an S1 text is a sentence of the press around the words of the person. */
+  reported: boolean;
   /** ISO date (YYYY-MM-DD), or null. */
   date: string | null;
   /** True when the source gives no date and the team estimated it. */
@@ -114,6 +116,8 @@ function isDateEstimated(rationale: BilingualText | null | undefined): boolean {
 export function getPositions(candidateId: string): CandidatePositions {
   const corpus = getCorpusData();
   const evidence = getEvidenceCells();
+  const name = corpus.candidates.find((c) => c.id === candidateId)?.name ?? "";
+  const lastName = name.split(" ").at(-1) ?? "";
 
   const rows: PositionRow[] = corpus.quizItems.map((item) => {
     const position =
@@ -121,10 +125,13 @@ export function getPositions(candidateId: string): CandidatePositions {
     const cell = evidence.get(`${candidateId}|${item.id}`);
     const stance = position?.stance ?? null;
     const published = stance !== null && hasPublishedQuote(position);
+    const text = (position?.verbatim_quote_fr ?? "").trim();
+    const level = cell?.quote?.level ?? null;
     const quote: PositionQuoteData | null = published
       ? {
-          text: (position?.verbatim_quote_fr ?? "").trim(),
-          level: cell?.quote?.level ?? null,
+          text,
+          level,
+          reported: level === "S1" && lastName !== "" && isReportedText(text, lastName),
           date: cell?.quote?.date ?? null,
           dateEstimated: isDateEstimated(position?.rationale),
           url: position?.source_urls[0] ?? cell?.quote?.url ?? null,
