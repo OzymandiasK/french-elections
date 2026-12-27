@@ -79,7 +79,8 @@ export default async function CandidatesIndexPage({
       sealUrl: c.blindSealUrl,
       ringColor: c.ringColor,
       ringColorDark: c.ringColorDark,
-      checked: own.length,
+      // A value choice has no verdict, so it is not a checked statement.
+      checked: own.filter((s) => s.kind === "scored" || s.kind === "open").length,
       answered: TIER_ORDER.reduce((sum, t) => sum + tiers[t], 0),
       tiers,
       quoted,

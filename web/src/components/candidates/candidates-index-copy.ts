@@ -36,7 +36,7 @@ export const CANDIDATES_INDEX_COPY: Record<AppLocale, CandidatesIndexCopy> = {
     rubrique: "Présidentielle 2027 · Les candidats",
     headline: (count) => `Les ${count} candidats, et ce qu’ils ont dit`,
     chapo:
-      "Pour chacun, les affirmations vérifiées et les réponses trouvées dans les études, le droit et les comptes publics.",
+      "Pour chacun, les affirmations vérifiées et les réponses trouvées dans les études, le droit et les comptes publics. Nous ne vérifions pas tout ce qu’un candidat dit\u202F: ces nombres ne forment pas un classement.",
     orderAlpha: "Ordre alphabétique",
     orderMasked: "Ordre des lettres",
     compare: "Comparer deux candidats",
@@ -57,7 +57,7 @@ export const CANDIDATES_INDEX_COPY: Record<AppLocale, CandidatesIndexCopy> = {
     rubrique: "France 2027 · The candidates",
     headline: (count) => `The ${count} candidates, and what they said`,
     chapo:
-      "For each one, the checked statements and the answers found in studies, law and public accounts.",
+      "For each one, the checked statements and the answers found in studies, law and public accounts. We do not check everything a candidate says: these counts are not a ranking.",
     orderAlpha: "Alphabetical order",
     orderMasked: "Order of the letters",
     compare: "Compare two candidates",
