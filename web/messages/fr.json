@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteTitle": "France 2027 · Bas les masques",
-    "siteSubtitle": "Cartographie politique et audit scientifique indépendant de l’élection présidentielle",
-    "homeTitle": "Boussole 2027 · France 2027 · Bas les masques",
-    "homeDescription": "Cartographie politique neutre à deux axes, agrégation des sondages agréés et audit scientifique indépendant des programmes de la présidentielle 2027, avec mode à l’aveugle.",
+    "siteSubtitle": "Les affirmations des candidats à la présidentielle 2027, vérifiées une à une à l’aide des études, du droit et des comptes publics.",
+    "homeTitle": "Ils l’ont dit. Est-ce vrai\u202f? · Présidentielle 2027 · Bas les masques",
+    "homeDescription": "Ce que disent les candidats à la présidentielle 2027, confronté aux études, au droit et aux comptes publics. Une réponse claire, et ses preuves.",
     "themesTitle": "Thèmes et synthèses scientifiques · France 2027 · Bas les masques",
     "themesDescription": "Douze synthèses scientifiques de référence pour la présidentielle 2027\u202f: fourchettes empiriques, consensus de la recherche, écoles de pensée et sources primaires vérifiées.",
     "comparerTitle": "Comparer les candidats · France 2027 · Bas les masques",
@@ -15,14 +15,19 @@
     "candidateTitle": "{name} · Dossier 2027 · Bas les masques",
     "candidateDescription": "Dossier 2027 de {name} ({party})\u202f: {role}. Positions sourcées sur les quinze propositions socles, agrégation sondagière, mandats parlementaires et vérifications empiriques.",
     "legalTitle": "Mentions légales, confidentialité et droit de réponse · France 2027 · Bas les masques",
-    "legalDescription": "Mentions légales (loi LCEN n°\u00a02004-575), politique de confidentialité sans cookie (CNIL / RGPD art.\u00a09), droit de réponse (loi du 29 juillet 1881), loi sondages de 1977 et crédits iconographiques."
+    "legalDescription": "Mentions légales (loi LCEN n°\u00a02004-575), politique de confidentialité sans cookie (CNIL / RGPD art.\u00a09), droit de réponse (loi du 29 juillet 1881), loi sondages de 1977 et crédits iconographiques.",
+    "verificationsTitle": "Toutes les vérifications · Présidentielle 2027 · Bas les masques",
+    "verificationsDescription": "Chaque affirmation vérifiée des candidats à la présidentielle 2027\u202f: la phrase exacte, la réponse en mots et les sources qui la fondent.",
+    "candidatesTitle": "Les candidats · Présidentielle 2027 · Bas les masques",
+    "candidatesDescription": "Les douze candidats à la présidentielle 2027\u202f: affirmations vérifiées, positions citées et réponses obtenues, dans l’ordre alphabétique.",
+    "boussoleTitle": "Boussole 2027 · Où se situent les candidats · Bas les masques",
+    "boussoleDescription": "Où se situent vraiment les candidats de 2027\u202f? Leurs positions sourcées placées sur deux axes, avec les intentions de vote et un mode à l’aveugle."
   },
   "nav": {
     "brand": "Bas les masques",
     "brandSub": "Présidentielle 2027",
     "compass": "Boussole",
     "themes": "Thèmes",
-    "compare": "Comparer",
     "quiz": "Quiz",
     "method": "Méthode",
     "primaryNavLabel": "Navigation principale",
@@ -32,7 +37,9 @@
     "skipToContent": "Aller au contenu principal",
     "themeToDark": "Passer en mode sombre",
     "themeToLight": "Passer en mode clair",
-    "themeToggleAria": "Changer le thème d’affichage"
+    "themeToggleAria": "Changer le thème d’affichage",
+    "verifications": "Vérifications",
+    "candidates": "Candidats"
   },
   "mask": {
     "inviteCta": "«\u202fJuger à l’aveugle\u202f»",

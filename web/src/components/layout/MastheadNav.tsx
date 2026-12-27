@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useModeMasque } from "./ModeMasqueContext";
@@ -11,24 +12,45 @@ export function MastheadNav() {
   const pathname = usePathname();
   const { masked, toggleMasked } = useModeMasque();
   const { isDark, mounted, toggleTheme } = useTheme();
+  const navRef = useRef<HTMLElement>(null);
+
+  // On a narrow phone the row of sections scrolls. Bring the active one into view.
+  // This moves only the row, never the page.
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    const overflowRight = active.offsetLeft + active.offsetWidth - nav.clientWidth;
+    nav.scrollLeft = Math.max(0, overflowRight + 24);
+  }, [pathname]);
   const themeLabel = mounted
     ? isDark
       ? t("themeToLight")
       : t("themeToDark")
     : t("themeToggleAria");
 
+  // Six sections. "Candidats" also covers the comparison pages.
   const items = [
-    { href: "/", label: t("compass"), match: (p: string) => p === "/" },
+    {
+      href: "/verifications",
+      label: t("verifications"),
+      match: (p: string) => p.startsWith("/verifications"),
+    },
+    {
+      href: "/candidats",
+      label: t("candidates"),
+      match: (p: string) =>
+        p.startsWith("/candidats") || p.startsWith("/comparer"),
+    },
     {
       href: "/themes",
       label: t("themes"),
       match: (p: string) => p.startsWith("/themes"),
     },
     {
-      href: "/comparer",
-      label: t("compare"),
-      match: (p: string) =>
-        p.startsWith("/comparer") || p.startsWith("/candidats"),
+      href: "/boussole",
+      label: t("compass"),
+      match: (p: string) => p.startsWith("/boussole"),
     },
     {
       href: "/quiz",
@@ -57,12 +79,13 @@ export function MastheadNav() {
             className="inline-block h-[2px] w-4 bg-[var(--ochre)] self-center"
           />
           <span className="masthead-brand-title">{t("brand")}</span>
-          <span className="masthead-brand-sub hidden md:inline">
+          <span className="masthead-brand-sub">
             {t("brandSub")}
           </span>
         </Link>
 
         <nav
+          ref={navRef}
           aria-label={t("primaryNavLabel")}
           className="masthead-nav-links"
         >
