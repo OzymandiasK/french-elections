@@ -19,7 +19,7 @@ export interface StatementRowProps {
   showSpeaker?: boolean;
 }
 
-/** One statement in a list: the neutral proposition on the left, the answer on the right. */
+/** One statement in a list: the neutral proposition, then the answer and its reason in the margin. */
 export function StatementRow({ statement, href, showSpeaker = false }: StatementRowProps) {
   const locale = useLocale() as AppLocale;
   const tDomains = useTranslations("domains");
@@ -62,6 +62,7 @@ export function StatementRow({ statement, href, showSpeaker = false }: Statement
           >
             {verdict.answer}
           </span>
+          {model.note && <p className={styles.rowNote}>{model.note}</p>}
           {verdict.evidence && <p className={styles.rowEvidence}>{verdict.evidence}</p>}
           <EvidenceScale
             score={statement.score}

@@ -9,7 +9,7 @@
 
 /* The list keeps a reading width, so the answer stays near its sentence. */
 .view {
-  max-width: 72rem;
+  max-width: none;
 }
 
 .title {

@@ -3,10 +3,11 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
-import { getStatements, type StatementView } from "@/lib/statements";
+import { getStatements } from "@/lib/statements";
 import { buildPageMetadata } from "@/lib/seo";
+import { rowStatement } from "@/components/statement/display";
 import { LIST_COPY } from "@/components/verifications/copy";
-import { parseFilters } from "@/components/verifications/filters";
+import { checkedOnly, parseFilters } from "@/components/verifications/filters";
 import { VerificationsView } from "@/components/verifications/VerificationsView";
 import styles from "@/components/verifications/verifications.module.css";
 
@@ -36,23 +37,6 @@ export async function generateMetadata({
 function lastNameKey(fullName: string): string {
   const rest = fullName.trim().split(/\s+/).slice(1).join(" ");
   return (rest || fullName).replace(/^(de|d’|d')\s*/i, "");
-}
-
-/**
- * A row shows the neutral proposition, never the quote. So the browser gets no quote,
- * no source address, no outlet and no claim id: masked mode cannot leak them from the list.
- */
-function forRow(s: StatementView): StatementView {
-  return {
-    ...s,
-    // Some claim ids hold a name. The row needs only the slug.
-    id: s.slug,
-    sourceUrl: "",
-    sourceOutlet: null,
-    quote: { fr: "", en: "" },
-    focus: { fr: null, en: null },
-    note: null,
-  };
 }
 
 export default async function VerificationsPage({
@@ -87,11 +71,11 @@ export default async function VerificationsPage({
           </div>
         </div>
         <h1 className={`enquete-h1 ${styles.title}`}>{copy.title}</h1>
-        <p className="enquete-chapo">{copy.chapo(statements.length)}</p>
+        <p className="enquete-chapo">{copy.chapo(checkedOnly(statements).length)}</p>
       </header>
       <VerificationsView
         locale={locale}
-        statements={statements.map(forRow)}
+        statements={statements.map(rowStatement)}
         candidates={candidates}
         initial={initial}
       />

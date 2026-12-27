@@ -5,6 +5,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
 import { CORE_DOMAINS } from "@/lib/schemas";
 import { getStatements, homeSeries } from "@/lib/statements";
+import { rowStatement } from "@/components/statement/display";
 import { buildPageMetadata } from "@/lib/seo";
 import { HomeView } from "@/components/home/HomeView";
 import { homeData } from "@/components/home/home-data";
@@ -53,7 +54,8 @@ export default async function HomePage({
       checkedCount={data.checkedCount}
       candidateCount={data.candidates.length}
       series={homeSeries(day)}
-      statements={statements}
+      // The field shows neither the quote nor the note, so they stay on the server.
+      statements={statements.map((s) => ({ ...rowStatement(s), note: null }))}
       subjects={CORE_DOMAINS.map((domain) => ({
         domain,
         label: tDomains(domain),

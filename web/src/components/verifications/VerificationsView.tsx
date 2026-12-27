@@ -11,6 +11,7 @@ import { FilterSentence, type CandidateOption } from "./FilterSentence";
 import {
   NO_FILTERS,
   applyFilters,
+  checkedOnly,
   filtersToQuery,
   isFiltered,
   monthKey,
@@ -72,6 +73,9 @@ export function VerificationsView({ locale, statements, candidates, initial }: V
     return ClaimTypeSchema.options.filter((t) => found.has(t));
   }, [statements]);
 
+  const checkedCount = useMemo(() => checkedOnly(statements).length, [statements]);
+  const valueCount = statements.length - checkedCount;
+  const onlyValues = results.length > 0 && results.every((s) => s.kind === "value");
   const filtered = isFiltered(filters, masked);
   const visible = results.slice(0, shown);
   const groups = byMonth(visible);
@@ -112,8 +116,20 @@ export function VerificationsView({ locale, statements, candidates, initial }: V
 
       <div className={styles.countLine}>
         <span className={styles.count} aria-live="polite">
-          {copy.count(results.length, statements.length)}
+          {onlyValues ? copy.countValues(results.length) : copy.count(results.length, checkedCount)}
         </span>
+        {!filtered && valueCount > 0 && (
+          <span>
+            {copy.valuesLeftOut(valueCount)}{" "}
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={() => change({ ...NO_FILTERS, reponse: "valeur" })}
+            >
+              {copy.valuesShow}
+            </button>
+          </span>
+        )}
         {filtered && results.length > 0 && (
           <button type="button" className={styles.textButton} onClick={() => change(NO_FILTERS)}>
             {copy.clear}

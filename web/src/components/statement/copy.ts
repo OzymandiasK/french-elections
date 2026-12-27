@@ -50,15 +50,15 @@ export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
     sources: (count) => (count === 1 ? "1 source" : `${count} sources`),
     valueLine: "Nous vérifions des faits. Nous ne notons pas les valeurs.",
     guessPrompt: "Et vous, qu’en pensez-vous\u202F?",
-    guessYes: "Plutôt oui",
-    guessNo: "Plutôt non",
+    guessYes: "Plutôt vrai",
+    guessNo: "Plutôt faux",
     guessUnsure: "Je ne sais pas",
     showAnswer: "Voir la réponse",
     youThought: (guess) =>
       guess === "yes"
-        ? "Vous pensiez\u202F: plutôt oui."
+        ? "Vous pensiez\u202F: plutôt vrai."
         : guess === "no"
-          ? "Vous pensiez\u202F: plutôt non."
+          ? "Vous pensiez\u202F: plutôt faux."
           : "Vous n’aviez pas d’avis.",
     scaleLow: "contredit",
     scaleHigh: "confirmé",
@@ -82,15 +82,15 @@ export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
     sources: (count) => (count === 1 ? "1 source" : `${count} sources`),
     valueLine: "We check facts. We do not grade values.",
     guessPrompt: "What do you think?",
-    guessYes: "Mostly yes",
-    guessNo: "Mostly no",
+    guessYes: "Probably true",
+    guessNo: "Probably false",
     guessUnsure: "I don’t know",
     showAnswer: "Show the answer",
     youThought: (guess) =>
       guess === "yes"
-        ? "You thought: mostly yes."
+        ? "You thought: probably true."
         : guess === "no"
-          ? "You thought: mostly no."
+          ? "You thought: probably false."
           : "You had no view.",
     scaleLow: "contradicted",
     scaleHigh: "confirmed",

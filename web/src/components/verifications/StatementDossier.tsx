@@ -38,13 +38,13 @@ function Around({
       <span className={styles.aroundLabel}>
         {side === "previous" && (
           <span className={`${styles.arrow} ${styles.arrowBack}`} aria-hidden="true">
-            ←{" "}
+            {"\u2190\u00A0"}
           </span>
         )}
         {label}
         {side === "next" && (
           <span className={`${styles.arrow} ${styles.arrowNext}`} aria-hidden="true">
-            {" "}→
+            {"\u00A0\u2192"}
           </span>
         )}
       </span>

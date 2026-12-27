@@ -399,7 +399,6 @@
   }
   .aroundNext {
     grid-column: 2;
-    text-align: right;
   }
 }
 

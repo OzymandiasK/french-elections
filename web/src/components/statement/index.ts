@@ -6,6 +6,7 @@ export {
   excerptAround,
   figureModel,
   rowModel,
+  rowStatement,
   splitFocus,
   whoSpeaks,
   wrapQuote,

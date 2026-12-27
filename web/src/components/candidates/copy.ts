@@ -363,12 +363,6 @@ export const CANDIDATE_COPY = {
     claimExpand: "Examiner la pièce",
 
     // YouTube zero-cookie facade
-    ytKicker: "Extrait vidéo vérifié · Sans cookie",
-    ytTimestampLabel: "Repère temporel",
-    ytPrivacyNote:
-      "Aucun traceur ni cookie YouTube n’est chargé avant votre clic (lecteur youtube-nocookie.com).",
-    ytLoadCta: "Charger l’extrait vidéo",
-    ytOpenDirect: "Ouvrir sur YouTube à ce moment",
 
     // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAMME ET ACTES",
@@ -556,12 +550,6 @@ export const CANDIDATE_COPY = {
     claimExpand: "Inspect exhibit",
 
     // YouTube zero-cookie facade
-    ytKicker: "Verified video excerpt · Zero-cookie",
-    ytTimestampLabel: "Timestamp",
-    ytPrivacyNote:
-      "Zero YouTube cookies or requests load until you click (served via youtube-nocookie.com).",
-    ytLoadCta: "Load video excerpt",
-    ytOpenDirect: "Open on YouTube at timestamp",
 
     // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAM & RECORD",
@@ -847,21 +835,4 @@ export function tallySentences(tally: ClaimTally, locale: AppLocale): string[] {
   if (tally.value > 0) out.push(copy.values(tally.value));
   if (tally.pending > 0) out.push(copy.pending(tally.pending));
   return out;
-}
-
-/**
- * Keep only what a list row needs. The row shows the neutral sentence, never the quote,
- * so the quote, the source and the claim id stay on the server. The id becomes the slug,
- * because some claim ids hold a name.
- */
-export function rowStatement(s: StatementView): StatementView {
-  return {
-    ...s,
-    id: s.slug,
-    sourceUrl: "",
-    sourceOutlet: null,
-    quote: { fr: "", en: "" },
-    focus: { fr: null, en: null },
-    note: null,
-  };
 }

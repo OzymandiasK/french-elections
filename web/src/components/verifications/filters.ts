@@ -106,6 +106,19 @@ export function isFiltered(filters: Filters, masked: boolean): boolean {
   return filtersToQuery(filters, masked) !== "";
 }
 
+/**
+ * A value choice has no verdict. The list shows it only when the reader asks for it,
+ * by the answer or by the type. The page always says how many there are.
+ */
+function wantsValues(f: Filters): boolean {
+  return f.reponse === "valeur" || f.type === "normative_value";
+}
+
+/** Statements that the site checked: all of them but the value choices. */
+export function checkedOnly<T extends Pick<Filterable, "kind">>(items: readonly T[]): T[] {
+  return items.filter((s) => s.kind !== "value");
+}
+
 /** Keep the statements that pass all filters. The order does not change. */
 export function applyFilters<T extends Filterable>(
   items: readonly T[],
@@ -115,6 +128,7 @@ export function applyFilters<T extends Filterable>(
   const f = effectiveFilters(filters, masked);
   return items.filter(
     (s) =>
+      (s.kind !== "value" || wantsValues(f)) &&
       (f.sujet === null || s.domain === f.sujet) &&
       (f.reponse === null || answerKeyOf(s) === f.reponse) &&
       (f.candidat === null || s.speaker.id === f.candidat) &&

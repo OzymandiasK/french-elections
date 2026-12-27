@@ -27,6 +27,11 @@ export interface VerificationsCopy {
   answerWords: Record<AnswerKey, string>;
   typeWords: Record<ClaimType, string>;
   count: (shown: number, total: number) => string;
+  /** Said when the list holds value choices only. */
+  countValues: (count: number) => string;
+  /** The value choices that the list leaves out, and the way to see them. */
+  valuesLeftOut: (count: number) => string;
+  valuesShow: string;
   clear: string;
   more: (count: number) => string;
   shownOf: (shown: number, total: number) => string;
@@ -40,7 +45,7 @@ export const LIST_COPY: Record<AppLocale, VerificationsCopy> = {
     rubrique: "Vérifications",
     title: "Tout ce que nous avons vérifié",
     chapo: (count) =>
-      `${count} affirmations des candidats, de la plus récente à la plus ancienne. Pour chacune, une réponse en mots et les preuves qui la fondent.`,
+      `${count} affirmations de candidats, de la plus récente à la plus ancienne. Pour chacune, une réponse et sa raison.`,
     show: "Montrer",
     on: "sur",
     forWho: "pour",
@@ -73,6 +78,9 @@ export const LIST_COPY: Record<AppLocale, VerificationsCopy> = {
       shown === total
         ? `${total} affirmations`
         : `${shown} ${shown > 1 ? "affirmations" : "affirmation"} sur ${total}`,
+    countValues: (count) => `${count} choix de valeur, que nous ne notons pas`,
+    valuesLeftOut: (count) => `Non notés\u202F: ${count} choix de valeur.`,
+    valuesShow: "Les lire",
     clear: "Retirer les filtres",
     more: (count) => `Afficher ${count} de plus`,
     shownOf: (shown, total) => `${shown} sur ${total} affichées`,
@@ -84,7 +92,7 @@ export const LIST_COPY: Record<AppLocale, VerificationsCopy> = {
     rubrique: "Fact checks",
     title: "Everything we have checked",
     chapo: (count) =>
-      `${count} statements by the candidates, newest first. For each one, an answer in words and the evidence behind it.`,
+      `${count} statements by the candidates, newest first. For each one, an answer and its reason.`,
     show: "Show",
     on: "on",
     forWho: "for",
@@ -117,6 +125,9 @@ export const LIST_COPY: Record<AppLocale, VerificationsCopy> = {
       shown === total
         ? `${total} statements`
         : `${shown} ${shown === 1 ? "statement" : "statements"} of ${total}`,
+    countValues: (count) => `${count} value ${count === 1 ? "choice" : "choices"}, which we do not grade`,
+    valuesLeftOut: (count) => `Not graded: ${count} value choices.`,
+    valuesShow: "Read them",
     clear: "Remove the filters",
     more: (count) => `Show ${count} more`,
     shownOf: (shown, total) => `${shown} of ${total} shown`,

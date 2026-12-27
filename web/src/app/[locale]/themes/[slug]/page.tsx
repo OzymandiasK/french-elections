@@ -6,7 +6,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData, getTopicBriefBySlug } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
 import { getStatements } from "@/lib/statements";
-import { rowStatement } from "@/components/candidates/copy";
+import { rowStatement } from "@/components/statement/display";
 import { pickLocaleText } from "@/lib/typography";
 import { TopicBriefDetailView } from "@/components/themes/TopicBriefDetailView";
 import type { BriefCandidateSummary, BriefNavLink } from "@/components/themes/types";

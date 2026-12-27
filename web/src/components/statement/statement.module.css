@@ -260,36 +260,46 @@
 
 /* ---------- Guess first ---------- */
 
+/* The choices look like links, never like the answer: nobody must read them as the verdict. */
 .guesses {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: 0.2rem 0 0;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.35rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .guessButton {
-  padding: 0.3rem 0;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   background: none;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1.1rem + 0.6cqi, 1.55rem);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
   line-height: 1.2;
-  color: var(--ink);
+  color: var(--accent);
   text-align: left;
   cursor: pointer;
   text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
   transition: text-decoration-color 160ms var(--ease-ui);
 }
 
-.guessUnsure { font-size: 1.02rem; color: var(--ink-muted); }
+.guessPrompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink);
+}
 
 .showAnswer {
-  margin-top: 0.9rem;
+  margin-top: 0.35rem;
 }
 
 /* ---------- Evidence scale ---------- */
@@ -378,8 +388,8 @@
 
 @container (min-width: 620px) {
   .rowLink {
-    grid-template-columns: minmax(0, 1fr) 230px;
-    column-gap: clamp(1.5rem, 4cqi, 3rem);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 5cqi, 4rem);
     align-items: start;
   }
 }
@@ -400,14 +410,14 @@
 .rowText {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   line-height: 1.42;
   color: var(--ink);
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   max-width: 74ch;
-  line-clamp: 3;
+  line-clamp: 4;
   overflow: hidden;
 }
 
@@ -423,6 +433,15 @@
 }
 
 .rowAnswerWide { font-size: 1.02rem; font-weight: 400; }
+
+.rowNote {
+  margin: 0.45rem 0 0;
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
 
 /* The ochre line appears under the answer on hover and focus. */
 .rowAnswer::after {
@@ -441,7 +460,7 @@
 .rowLink:focus-visible .rowAnswer::after { transform: scaleX(1); }
 
 .rowEvidence {
-  margin: 0.45rem 0 0.35rem;
+  margin: 0.55rem 0 0.35rem;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   color: var(--ink-muted);

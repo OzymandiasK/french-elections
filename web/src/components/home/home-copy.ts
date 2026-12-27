@@ -57,7 +57,7 @@ export const HOME_COPY: Record<AppLocale, HomeCopy> = {
     candidateLetter: (letter) => `Candidat ${letter}`,
     orderAlpha: "Ordre alphabétique",
     orderMasked: "Ordre des lettres",
-    otherWays: "Autrement",
+    otherWays: "Et aussi",
     quiz: "Le quiz",
     quizNote: `vos réponses, à l’aveugle, face aux positions des candidats`,
     compass: "La boussole",

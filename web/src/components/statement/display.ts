@@ -182,11 +182,28 @@ export function rowModel(
   statement: StatementView,
   locale: AppLocale,
   masked: boolean,
-): { speakerLabel: string; text: string } {
+): { speakerLabel: string; text: string; note: string | null } {
   return {
     speakerLabel: masked
       ? STATEMENT_COPY[locale].letter(statement.speaker.letter)
       : statement.speaker.name,
     text: curlApostrophes(statement.proposition[locale]),
+    note: statement.note ? curlApostrophes(statement.note[locale]) : null,
+  };
+}
+
+/**
+ * Keep only what a list row needs. The row shows the neutral sentence, never the quote,
+ * so the quote, the source and the claim id stay on the server. The id becomes the slug,
+ * because some claim ids hold a name. The note stays: it names nobody.
+ */
+export function rowStatement(s: StatementView): StatementView {
+  return {
+    ...s,
+    id: s.slug,
+    sourceUrl: "",
+    sourceOutlet: null,
+    quote: { fr: "", en: "" },
+    focus: { fr: null, en: null },
   };
 }

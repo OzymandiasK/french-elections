@@ -11,6 +11,7 @@ import {
   NO_FILTERS,
   answerKeyOf,
   applyFilters,
+  checkedOnly,
   filtersToQuery,
   parseFilters,
   presentAnswers,
@@ -54,8 +55,21 @@ describe("verifications: filters", () => {
     const id = [...speakerIds][0] ?? "";
     const filters = { ...NO_FILTERS, candidat: id };
     assert.equal(filtersToQuery(filters, true), "");
-    assert.equal(applyFilters(statements, filters, true).length, statements.length);
-    assert.ok(applyFilters(statements, filters, false).length < statements.length);
+    const all = checkedOnly(statements).length;
+    assert.equal(applyFilters(statements, filters, true).length, all);
+    assert.ok(applyFilters(statements, filters, false).length < all);
+  });
+
+  it("shows a value choice only when the reader asks for it", () => {
+    const isValue = (s: { kind: string }) => s.kind === "value";
+    const byDefault = applyFilters(statements, NO_FILTERS, false);
+    assert.equal(byDefault.some(isValue), false);
+    assert.equal(byDefault.length, checkedOnly(statements).length);
+    const values = statements.filter(isValue).length;
+    const asked = applyFilters(statements, { ...NO_FILTERS, reponse: "valeur" }, false);
+    assert.equal(asked.length, values);
+    const byType = applyFilters(statements, { ...NO_FILTERS, type: "normative_value" }, false);
+    assert.equal(byType.filter(isValue).length, values);
   });
 
   it("keeps the order of the list (newest first)", () => {

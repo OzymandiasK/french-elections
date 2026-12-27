@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { getStatement, getStatements, type StatementView } from "@/lib/statements";
+import { ANSWERS } from "@/lib/verdict";
+import { STATEMENT_COPY } from "@/components/statement/copy";
 import {
   LONG_QUOTE,
   curlApostrophes,
@@ -140,5 +142,17 @@ describe("statement display: scale text", () => {
     assert.equal(scaleLabel(35, [33, 39], "fr"), "Résultat\u202F: 35 sur 100. Les deux lectures\u202F: 33 et 39.");
     assert.equal(scaleLabel(91.5, [91, 92], "en"), "Result: 91.5 out of 100. The two readings: 91 and 92.");
     assert.ok(scaleLabel(null, [26], "fr").startsWith("Pas de résultat"));
+  });
+});
+
+describe("guess before the answer", () => {
+  it("never uses the words of a verdict for the reader's own view", () => {
+    for (const locale of ["fr", "en"] as const) {
+      const copy = STATEMENT_COPY[locale];
+      const verdictWords: string[] = Object.values(ANSWERS[locale]);
+      for (const word of [copy.guessYes, copy.guessNo, copy.guessUnsure]) {
+        assert.equal(verdictWords.includes(word), false, word);
+      }
+    }
   });
 });

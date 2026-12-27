@@ -42,7 +42,7 @@ export function HomeStatement({ series }: { series: StatementView[] }) {
               {copy.position(index + 1, total)}
             </span>
             <button type="button" className={styles.nextButton} onClick={next}>
-              {last ? copy.restart : copy.next}
+              <span className={styles.nextLabel}>{last ? copy.restart : copy.next}</span>
               {!last && (
                 <span aria-hidden="true" className={styles.nextArrow}>
                   {"\u2192"}

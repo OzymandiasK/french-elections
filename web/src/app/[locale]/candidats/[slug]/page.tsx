@@ -9,7 +9,8 @@ import { getStatements } from "@/lib/statements";
 import { buildPageMetadata } from "@/lib/seo";
 import { pickLocaleText } from "@/lib/typography";
 import { CandidateDossierView } from "@/components/candidates/CandidateDossierView";
-import { rowStatement, type CandidatePollWave } from "@/components/candidates/copy";
+import type { CandidatePollWave } from "@/components/candidates/copy";
+import { rowStatement } from "@/components/statement/display";
 
 export function generateStaticParams() {
   const corpus = getCorpusData();

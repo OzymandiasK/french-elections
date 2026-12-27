@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { rowStatement } from "@/components/statement/display";
 import { getCorpusData } from "@/lib/data";
 import { getStatements } from "@/lib/statements";
 import { ANSWERS } from "@/lib/verdict";
 import {
   ANSWER_ORDER,
   CLAIM_LIST_COPY,
-  rowStatement,
   tallySentences,
   tallyStatements,
 } from "@/components/candidates/copy";
@@ -72,6 +72,30 @@ describe("claim list: row data", () => {
       assert.equal(row.proposition, s.proposition);
       assert.equal(row.score, s.score);
     }
+  });
+});
+
+describe("claim list: masked mode", () => {
+  // The row shows the proposition and the note while the names are hidden.
+  it("does not name the speaker or the party in the text of a row", () => {
+    const people = new Map(getCorpusData().candidates.map((c) => [c.id, c]));
+    const found: string[] = [];
+    for (const s of getStatements()) {
+      const person = people.get(s.speaker.id);
+      assert.ok(person, s.speaker.id);
+      const row = rowStatement(s);
+      const lastName = person.name.split(/\s+/).slice(1).join(" ").replace(/^de\s+/i, "");
+      for (const text of [row.proposition.fr, row.proposition.en, row.note?.fr, row.note?.en]) {
+        if (!text) continue;
+        // "Nouvelle Énergie (NE)" gives the name and the short name.
+        const party = person.party.split(/[()]/).map((part) => part.trim()).filter(Boolean);
+        const words = text.split(/[^\p{L}\p{N}]+/u);
+        for (const word of [lastName, ...party]) {
+          if (word.includes(" ") ? text.includes(word) : words.includes(word)) found.push(`${s.slug}: ${word}: ${text}`);
+        }
+      }
+    }
+    assert.deepEqual(found, []);
   });
 });
 

@@ -51,11 +51,12 @@ export function MarginNote({
   return (
     <figcaption className={styles.note}>
       <span className={styles.noteRule} aria-hidden="true" />
-      {verdict.question && <p className={styles.question}>{verdict.question}</p>}
+      {open && verdict.question && <p className={styles.question}>{verdict.question}</p>}
       <div aria-live="polite">
         {!open ? (
           <div>
-            <ul className={styles.guesses} aria-label={verdict.question ?? undefined}>
+            <p className={styles.guessPrompt}>{copy.guessPrompt}</p>
+            <ul className={styles.guesses} aria-label={copy.guessPrompt}>
               <li>
                 <button type="button" className={styles.guessButton} onClick={() => onGuess("yes")}>
                   {copy.guessYes}
@@ -69,7 +70,7 @@ export function MarginNote({
               <li>
                 <button
                   type="button"
-                  className={`${styles.guessButton} ${styles.guessUnsure}`}
+                  className={styles.guessButton}
                   onClick={() => onGuess("unsure")}
                 >
                   {copy.guessUnsure}
