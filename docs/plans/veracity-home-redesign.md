@@ -1,6 +1,6 @@
 # Plan: a site that says clearly what it checks (veracity home)
 
-Date: 2026-12-27. Status: in progress. Branch: `claude/veracity-home`, cut from `d8576b9` (local, not pushed).
+Date: 2026-12-27. Status: built and tested. It waits for the owner's review. Branch: `claude/veracity-home`, cut from `d8576b9` (local, not pushed).
 Run folder: `/Users/alexk/.cache/tandem/french-elections-veracity-home-2026-12-27-1626` (Carbon answers, briefs, screenshots).
 Models: Gemini Carbon High for the brainstorm (Carbon has no Extra High level in `agy`). Claude Opus 5.5 medium for the implementation (owner request).
 
@@ -33,13 +33,13 @@ Rejected: a title such as "Programmes et annonces de 2027 face à l'état des sa
 | ID | Result | Files | Needs | Status |
 |---|---|---|---|---|
 | P0 | Verdict words, statement view, display text of 151 claims | `web/src/lib/{verdict,statements}.ts`, `data/processed/claim_display.json`, `pipeline/scripts/build_claim_display.py` | none | done |
-| S | The statement with its margin note, three sizes | `web/src/components/statement/` | P0 | wave 1 |
-| F | The field of all checked statements | `web/src/components/home/EvidenceField.tsx` | P0 | wave 1 |
-| N | Menu, `/boussole`, `/candidats`, sitemap, page titles | `MastheadNav`, `messages/`, routes | P0 | wave 1 |
-| Q | The 375 quoted positions on the candidate pages | `web/src/components/candidates/PositionsSection.tsx` | P0 | wave 1 |
-| H | Home page | `app/[locale]/page.tsx`, `components/home/` | S, F, N | wave 2 |
-| V | `/verifications` and one page for each statement | `app/[locale]/verifications/` | S, N | wave 2 |
-| C | The same display on candidate and subject pages, method text | `ClaimExplorer`, themes, methode | S, Q | wave 2 |
+| S | The statement with its margin note, three sizes | `web/src/components/statement/` | P0 | done |
+| F | The field of all checked statements | `web/src/components/home/EvidenceField.tsx` | P0 | done |
+| N | Menu, `/boussole`, `/candidats`, sitemap, page titles | `MastheadNav`, `messages/`, routes | P0 | done |
+| Q | The 375 quoted positions on the candidate pages | `web/src/components/candidates/PositionsSection.tsx` | P0 | done |
+| H | Home page | `app/[locale]/page.tsx`, `components/home/` | S, F, N | done |
+| V | `/verifications` and one page for each statement | `app/[locale]/verifications/` | S, N | done |
+| C | The same display on candidate and subject pages, method text | `ClaimExplorer`, themes, methode | S, Q | done |
 | Z | Review, browser checks, documents | all | all | last |
 
 ## 4. More evidence (not started, owner decision)

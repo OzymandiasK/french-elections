@@ -125,3 +125,11 @@ export function getVerdict(input: VerdictInput, locale: AppLocale): Verdict {
         : EVIDENCE_WORDS[locale][input.consensus],
   };
 }
+
+/**
+ * A checked statement has a verdict or an open question. A value choice is restated, not
+ * checked, and a pending statement is not checked yet. All counts use this function.
+ */
+export function isChecked(statement: { kind: VerdictKind }): boolean {
+  return statement.kind === "scored" || statement.kind === "open";
+}

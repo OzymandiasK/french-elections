@@ -757,6 +757,14 @@ Most frequent defect: the note dropped a limit of the synthesis (a population, a
 
 Limit: the reader is a model. No person checked the 151 notes.
 
+Correction of the quote kinds (2026-12-27, 16:20 to 16:35 UTC):
+
+- An independent review of the site found programme text in quotation marks as "Ses mots" (the candidate's own words). Cause: the brief for the writers and for the second reader permitted `direct` for programme text in the voice of the campaign. This was not decision D53 (quotation marks only for the candidate's own words).
+- New rule in `build_claim_display.py`: written text of a campaign or a party cannot be `direct`. A quote from these sources is `direct` only if its page was read and the candidate says or signs the text. The script lists these 11 exceptions with the reason for each one.
+- Result: 69 records change from `direct` to `programme`. Counts: `direct` 109 to 40, `programme` 17 to 86, `reported` 25 (no change). No note, focus, claim or score changes.
+- Pages read for the decision: 20 ambiguous quotes. The stored text of the run gave the context for 16. The public page gave it for the 4 party posts that are not in the store.
+- Test: `pipeline/tests/test_claim_display.py` (the file belongs to the current claims, each record obeys the rules, each exception is necessary).
+
 ### Pilot: how many checkable statements the stored text holds (2026-12-27)
 
 Goal: answer the owner's question "is there a way to get more passages and opinions?" with a measure. This pilot adds no claim and changes no score.
@@ -831,3 +839,4 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
 - 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.
 - 2026-12-27 16:03 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
+- 2026-12-27 16:35 UTC: correction of 69 quote kinds in the display text (`direct` to `programme`).

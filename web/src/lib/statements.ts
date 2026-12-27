@@ -100,7 +100,8 @@ const DISPLAY_PATH = path.resolve(
 );
 
 const loadDisplay = cache((): Map<string, ClaimDisplay> => {
-  if (!fs.existsSync(DISPLAY_PATH)) return new Map();
+  // Without this file the pages would lose the notes and say nothing. Stop instead.
+  if (!fs.existsSync(DISPLAY_PATH)) throw new Error(`Missing data file: ${DISPLAY_PATH}`);
   const file = ClaimDisplayFileSchema.parse(
     JSON.parse(fs.readFileSync(DISPLAY_PATH, "utf-8")),
   );

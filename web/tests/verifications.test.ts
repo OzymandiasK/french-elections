@@ -14,8 +14,10 @@ import {
   checkedOnly,
   filtersToQuery,
   parseFilters,
+  parseShown,
   presentAnswers,
 } from "@/components/verifications/filters";
+import { arbiterReason } from "@/components/verifications/copy";
 import { nameMatcher } from "@/components/verifications/masking";
 
 const corpus = getCorpusData();
@@ -70,6 +72,14 @@ describe("verifications: filters", () => {
     assert.equal(asked.length, values);
     const byType = applyFilters(statements, { ...NO_FILTERS, type: "normative_value" }, false);
     assert.equal(byType.filter(isValue).length, values);
+  });
+
+  it("keeps the number of rows in the address", () => {
+    assert.equal(filtersToQuery(NO_FILTERS, false, 60), "?lignes=60");
+    assert.equal(parseShown("60", 30), 60);
+    for (const wrong of [null, "", "-5", "12", "1e9", "abc", "31.5"]) {
+      assert.equal(parseShown(wrong, 30), 30, String(wrong));
+    }
   });
 
   it("keeps the order of the list (newest first)", () => {
@@ -163,6 +173,27 @@ describe("verifications: words", () => {
   it("uses a thin space before the French colon", () => {
     for (const copy of Object.values(LIST_COPY.fr).filter((v) => typeof v === "string")) {
       assert.ok(!/[^\u202F]:/.test(copy as string), copy as string);
+    }
+  });
+});
+
+describe("verifications: why a third reading decided", () => {
+  it("says far apart only when the scores are more than 15 points apart", () => {
+    assert.equal(arbiterReason([22, 22]), "evidence");
+    assert.equal(arbiterReason([20, 35]), "evidence");
+    assert.equal(arbiterReason([20, 36]), "scores");
+    assert.equal(arbiterReason([40]), "missing");
+    assert.equal(arbiterReason([]), "missing");
+  });
+
+  it("fits the stored data: close scores always have two views of the evidence", () => {
+    for (const claim of corpus.claims) {
+      const cross = claim.evaluation?.cross_model_scores;
+      if (!cross?.reconciliation_triggered) continue;
+      const readings = [cross.gemini_score, cross.claude_score].filter((n) => n !== null && n !== undefined);
+      if (arbiterReason(readings) === "evidence") {
+        assert.notEqual(cross.gemini_consensus, cross.claude_consensus, claim.id);
+      }
     }
   });
 });

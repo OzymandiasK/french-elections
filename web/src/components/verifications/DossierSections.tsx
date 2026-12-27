@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { StatementView } from "@/lib/statements";
 import { EVIDENCE_WORDS } from "@/lib/verdict";
 import { curlApostrophes } from "@/components/statement/display";
-import { DOSSIER_COPY, scoreText } from "./copy";
+import { DOSSIER_COPY, scoreText, arbiterReason } from "./copy";
 import type { Dossier, DossierText } from "./dossier";
 import { SourcesList } from "./SourcesList";
 import styles from "./dossier.module.css";
@@ -47,7 +47,11 @@ function ReadingsText({ statement, locale }: { statement: Readings; locale: AppL
   else if (a !== undefined) lines.push(copy.readingsOne(num(a)));
   else lines.push(copy.readingsNone);
   if (statement.kind === "scored" && statement.score !== null) {
-    lines.push(statement.arbitrated ? copy.arbiter(num(statement.score)) : copy.agreed(num(statement.score)));
+    lines.push(
+      statement.arbitrated
+        ? `${copy.arbiterWhy[arbiterReason(statement.readings)]} ${copy.arbiter(num(statement.score))}`
+        : copy.agreed(num(statement.score)),
+    );
   } else {
     lines.push(copy.openResult);
   }
@@ -180,7 +184,12 @@ export function DossierSections({ locale, masked, statement, dossier }: DossierS
         <h2 id="sources" className={styles.h2}>
           {copy.sources}
         </h2>
-        <SourcesList citations={dossier.citations} locale={locale} masked={masked} />
+        <SourcesList
+          citations={dossier.citations}
+          locale={locale}
+          masked={masked}
+          showStance={scorable}
+        />
       </section>
     </div>
   );

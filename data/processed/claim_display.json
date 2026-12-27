@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T16:03:02Z",
+  "generated_at": "2026-12-27T16:33:17Z",
   "claims_sha256": "36bba4369594b95c0eaad4bd676ed8ff5dfbbcecd214663f5fab12c93649ae8b",
   "method": "Written by Claude Opus 5.5 (medium) from the stored synthesis only. Checked by build_claim_display.py and by a second reader of another model family.",
   "records": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "clm-2026-lisnard-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "contre 35 % en moyenne européenne",
       "focus_en": "compared with a 35% European average",
       "note": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "clm-2026-lisnard-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "coups et blessures en hausse de 51 %, homicides en hausse de 16 %",
       "focus_en": "assault and battery up 51%, homicides up 16%",
       "note": {
@@ -66,7 +66,7 @@
     },
     {
       "id": "clm-2026-lisnard-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "la Sécurité sociale rembourse mieux les actes dans les zones sous-dotées que dans les zones saturées",
       "focus_en": "Social Security reimburses medical procedures at higher rates in underserved areas than in saturated areas",
       "note": {
@@ -96,7 +96,7 @@
     },
     {
       "id": "clm-2026-attal-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "devrait en compter 1,7 million de moins d'ici dix ans",
       "focus_en": "is projected to have 1.7 million fewer pupils within ten years",
       "note": {
@@ -126,7 +126,7 @@
     },
     {
       "id": "clm-2026-retailleau-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "les nouveaux réacteurs EPR2, qui produisent de l'électricité à un coût inférieur aux énergies renouvelables subventionnées",
       "focus_en": "new EPR2 reactors, which produce electricity at a lower cost than subsidized renewables",
       "note": {
@@ -146,7 +146,7 @@
     },
     {
       "id": "clm-2026-retailleau-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "sont impossibles sans révision constitutionnelle",
       "focus_en": "are impossible without a constitutional amendment",
       "note": {
@@ -156,7 +156,7 @@
     },
     {
       "id": "clm-2026-retailleau-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "la France a perdu 44 points en lecture et 38 en mathématiques au classement PISA",
       "focus_en": "France has lost 44 points in reading and 38 points in mathematics in the PISA rankings",
       "note": {
@@ -196,7 +196,7 @@
     },
     {
       "id": "clm-2026-lepen-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "la contribution brute des Français a augmenté de 40 % et la contribution nette a presque doublé",
       "focus_en": "France's gross contribution has increased by 40% and its net contribution has nearly doubled",
       "note": {
@@ -206,7 +206,7 @@
     },
     {
       "id": "clm-2026-melenchon-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "l’hôpital public a perdu 80 000 lits, des centaines de maternités et de services d’urgence",
       "focus_en": "public hospitals have lost 80,000 beds, hundreds of maternity wards and emergency departments",
       "note": {
@@ -216,7 +216,7 @@
     },
     {
       "id": "clm-2026-melenchon-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "même si cela n’est pas permis par les traités",
       "focus_en": "even if this is not permitted by the treaties",
       "note": {
@@ -226,7 +226,7 @@
     },
     {
       "id": "clm-2026-glucksmann-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public",
       "focus_en": "Over the five-year term, we will invest 200 billion euros of public funds",
       "note": {
@@ -286,7 +286,7 @@
     },
     {
       "id": "clm-2026-melenchon-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "remplaçant par des alternatives plus humaines et efficaces",
       "focus_en": "replace them with more humane and effective alternatives",
       "note": {
@@ -296,7 +296,7 @@
     },
     {
       "id": "clm-2026-philippe-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "de leur poche 9,3 % des dépenses de santé, contre 15,5 % en moyenne",
       "focus_en": "9.3% of healthcare spending out of pocket, compared with an average of 15.5%",
       "note": {
@@ -356,7 +356,7 @@
     },
     {
       "id": "clm-2025-dupont-aignan-b2-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "plus on produit d’électricité éolienne, plus on doit utiliser d’énergie fossile à consommation constante",
       "focus_en": "the more wind electricity is produced, the more fossil energy must be used at constant consumption",
       "note": {
@@ -436,7 +436,7 @@
     },
     {
       "id": "clm-2026-attal-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Une baisse de taxe générale profite d’abord aux plus aisés",
       "focus_en": "A blanket tax cut benefits the wealthiest first",
       "note": {
@@ -456,7 +456,7 @@
     },
     {
       "id": "clm-2026-attal-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Repasser sous les 3 % avant 2032 exige 150 milliards d’euros d’économies",
       "focus_en": "Getting back below 3% before 2032 requires 150 billion euros in savings",
       "note": {
@@ -466,7 +466,7 @@
     },
     {
       "id": "clm-2026-glucksmann-b2-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "la facture explose plus tard, en hospitalisations et en traitements lourds",
       "focus_en": "the bill explodes later in hospitalizations and heavy treatments",
       "note": {
@@ -486,7 +486,7 @@
     },
     {
       "id": "clm-2026-retailleau-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "employeurs supportent 10,0 % du PIB contre 7,7 % en moyenne",
       "focus_en": "employers bear 10.0% of GDP versus 7.7% on average",
       "note": {
@@ -546,7 +546,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-06",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Ils représentaient 20 % des élèves des grandes écoles en 1965, contre 9 % en moyenne aujourd’hui",
       "focus_en": "They represented 20% of students in the grandes écoles in 1965, compared with 9% on average today",
       "note": {
@@ -616,7 +616,7 @@
     },
     {
       "id": "clm-2026-melenchon-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Le patrimoine de l’État est pourtant supérieur à sa dette",
       "focus_en": "Yet the State’s assets exceed its debt",
       "note": {
@@ -626,7 +626,7 @@
     },
     {
       "id": "clm-2026-melenchon-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Atteindre le 100 % d’énergies renouvelables au plus tard en 2060",
       "focus_en": "Reach 100% renewable energy by 2060 at the latest",
       "note": {
@@ -636,7 +636,7 @@
     },
     {
       "id": "clm-2026-melenchon-b2-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "de sorte à favoriser une stratégie de maintien de l’ordre basée sur la désescalade",
       "focus_en": "so as to foster a public-order policing strategy based on de-escalation",
       "note": {
@@ -646,7 +646,7 @@
     },
     {
       "id": "clm-2026-melenchon-b2-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Les difficultés de lecture touchent un adulte sur dix",
       "focus_en": "Reading difficulties affect one in ten adults",
       "note": {
@@ -676,7 +676,7 @@
     },
     {
       "id": "clm-2026-zemmour-b2-05",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "construction de 100 000 places de prison en 24 mois",
       "focus_en": "construction of 100,000 prison places in 24 months",
       "note": {
@@ -686,7 +686,7 @@
     },
     {
       "id": "clm-2026-retailleau-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "le déficit repasse sous 3 % en 2031 (2,8 %) et atteint 2,2 % en 2032",
       "focus_en": "the deficit drops back below 3% in 2031 (2.8%) and reaches 2.2% in 2032",
       "note": {
@@ -786,7 +786,7 @@
     },
     {
       "id": "clm-2026-lisnard-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Supprimer l’Aide Médicale d’État (AME) et la remplacer par une aide d’urgence : 700 millions d’euros d’économies",
       "focus_en": "replace it with emergency medical assistance: 700 million euros in savings",
       "note": {
@@ -796,7 +796,7 @@
     },
     {
       "id": "clm-2026-philippe-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "porter sa part à 20 % à la fin du quinquennat",
       "focus_en": "raise its modal share to 20% by the end of the five-year term",
       "note": {
@@ -856,7 +856,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "des paliers de l’ordre de 35 milliards d’euros par an",
       "focus_en": "tranches of around 35 billion euros per year",
       "note": {
@@ -866,7 +866,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "c’est le niveau auquel nous stabiliserons le ratio de dettes par rapport à la richesse nationale",
       "focus_en": "that is the level at which we will stabilize the debt-to-GDP ratio",
       "note": {
@@ -876,7 +876,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "au prix de production du parc électrique français pour 95 % de leur facture par des Contrats pour Différence",
       "focus_en": "to the production cost of the French electricity fleet for 95% of their electricity bill via Contracts for Difference",
       "note": {
@@ -886,7 +886,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "près de la moitié sont enregistrées dans le cadre de l’AME",
       "focus_en": "nearly half are currently registered under State Medical Aid (AME)",
       "note": {
@@ -896,7 +896,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-05",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "créer 15 000 places dans des structures éducatives fermées nouvelle génération",
       "focus_en": "create 15,000 places in next-generation closed educational facilities",
       "note": {
@@ -906,7 +906,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-06",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "une année de collège entière s’est perdue depuis le début du quinquennat",
       "focus_en": "an entire year of middle school has been lost since the start of the five-year term",
       "note": {
@@ -916,7 +916,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-07",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Le coût des affections longue durée a augmenté de 72 % depuis 2015",
       "focus_en": "The cost of long-term chronic conditions (ALD) has increased by 72% since 2015",
       "note": {
@@ -926,7 +926,7 @@
     },
     {
       "id": "clm-2026-villepin-b2-08",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "cinq pays réunissant 2/3 de la population de l’UE et composant 2/3 de son PIB",
       "focus_en": "five countries accounting for two-thirds of the EU's population and two-thirds of its GDP",
       "note": {
@@ -946,7 +946,7 @@
     },
     {
       "id": "clm-2026-riner-b2-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "un formidable levier de réussite scolaire, de confiance en soi et d’ouverture culturelle",
       "focus_en": "a powerful lever for academic achievement, self-confidence, and cultural openness",
       "note": {
@@ -956,7 +956,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-08",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "traités de libre-échange déloyaux responsables de notre balance commerciale désastreuse (-163 milliards d’euros en 2022)",
       "focus_en": "unfair free-trade treaties responsible for our disastrous trade balance (−163 billion euros in 2022)",
       "note": {
@@ -996,7 +996,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-05",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "stock de 88 000 peines de prison ferme jamais exécutées, faute de lits disponibles",
       "focus_en": "a backlog of 88,000 custodial sentences never executed due to a lack of available beds",
       "note": {
@@ -1016,7 +1016,7 @@
     },
     {
       "id": "clm-2026-lisnard-b2-03",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "abroger la carte scolaire qui enferme les familles dans leur quartier",
       "focus_en": "repeal the school catchment map that traps families in their neighborhood",
       "note": {
@@ -1026,7 +1026,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-01",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Baisser de 40 centimes le prix des carburants",
       "focus_en": "Cut fuel prices by 40 cents per liter",
       "note": {
@@ -1036,7 +1036,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-02",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "permettra d’économiser au terme des 5 ans 10 milliards d’euros par an des intérêts d’emprunt",
       "focus_en": "will save 10 billion euros per year in debt-service interest after five years",
       "note": {
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-04",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "la demande d’asile est passée de 47 700 à 153 715",
       "focus_en": "asylum applications rose from 47,700 to 153,715",
       "note": {
@@ -1056,7 +1056,7 @@
     },
     {
       "id": "clm-2026-dupont-aignan-b2-07",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Entre 60 et 80 % des principes actifs utilisés en Europe sont fabriqués hors de l’Union européenne",
       "focus_en": "Between 60% and 80% of active pharmaceutical ingredients used in Europe are manufactured outside the European Union",
       "note": {
@@ -1103,14 +1103,14 @@
     },
     {
       "id": "batch_004a-c-df9371c36874",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Supprimer les dispositifs d'encadrement des loyers issus de la loi ELAN",
       "focus_en": "Abolish rent control mechanisms introduced by the ELAN law",
       "note": null
     },
     {
       "id": "batch_004a-c-4c5b3cac125e",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Un âge légal porté à 65 ans, comme chez la plupart de nos voisins européens",
       "focus_en": "A legal retirement age raised to 65, as in most of our European neighbors",
       "note": {
@@ -1120,7 +1120,7 @@
     },
     {
       "id": "batch_004a-c-38f8d901d901",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "anticiper l’interdiction à la vente des véhicules thermiques neufs prévue pour 2035",
       "focus_en": "anticipate the ban on the sale of new combustion-engine vehicles scheduled for 2035",
       "note": {
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "batch_004a-c-e7971a9e61ef",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "pour un déficit sous 3 % en 2031 et 2,2 % en 2032",
       "focus_en": "for a deficit below 3% in 2031 and 2.2% in 2032",
       "note": {
@@ -1140,7 +1140,7 @@
     },
     {
       "id": "batch_004a-c-35143b7766dd",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "24 mois de pré- sence au lieu de 18",
       "focus_en": "24 months of residence instead of 18",
       "note": {
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "batch_004a-c-05f46ba3dc5e",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "100 milliards d’€ de gaspillages en moins en 5 ans",
       "focus_en": "100 billion euros less in waste over 5 years",
       "note": {
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "batch_004a-c-164952682df7",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "délai permettant d’être exonéré d’impôts sur les plus-values et cotisations immobilières à 10 ans",
       "focus_en": "holding period required to be exempt from capital gains taxes and real estate social contributions to 10 years",
       "note": {
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "batch_004a-c-23bb57395d82",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "plus que doubler la production d’énergie renouvelable d’ici 2035",
       "focus_en": "more than double renewable energy production by 2035",
       "note": {
@@ -1187,7 +1187,7 @@
     },
     {
       "id": "batch_004a-c-6714c292e151",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "contribution nette de la France au budget de l’Union européenne, afin qu’elle ne dépasse plus 5 milliards",
       "focus_en": "net contribution to the European Union budget, so that it no longer exceeds 5 billion",
       "note": {
@@ -1244,7 +1244,7 @@
     },
     {
       "id": "batch_004b-c-257bd59c6caf",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Rétablir la retraite à 60 ans avec 40 annuités",
       "focus_en": "Restore retirement at 60 with 40 years of contributions",
       "note": null
@@ -1295,7 +1295,7 @@
     },
     {
       "id": "batch_004b-c-713ff468c921",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Abandonner sur les produits phytosanitaires les trajectoires arbitraires",
       "focus_en": "Abandon arbitrary trajectories for plant protection products",
       "note": {
@@ -1305,7 +1305,7 @@
     },
     {
       "id": "batch_004b-c-116657da36ea",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Réduction de 50 % du prix de l’électricité par la sortie du marché européen",
       "focus_en": "50% reduction in the price of electricity by exiting the European market",
       "note": {
@@ -1322,7 +1322,7 @@
     },
     {
       "id": "batch_004b-c-65bdac43d8a1",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "maintenir en rétention jusqu'à 24 mois les sortants de prison et profils dangereux",
       "focus_en": "keep prison leavers and dangerous individuals in administrative detention for up to 24 months",
       "note": {
@@ -1332,7 +1332,7 @@
     },
     {
       "id": "batch_004b-c-fbddb5edacd0",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Diviser le flux par deux, mettre fin au visa étudiant quasi automatique",
       "focus_en": "Halve the inflow, end the near-automatic student visa",
       "note": {
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "batch_004b-c-2655e3ef22c1",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "atteindre un budget européen de 2 % du PIB en 2035",
       "focus_en": "reach a European budget of 2% of GDP in 2035",
       "note": {
@@ -1352,7 +1352,7 @@
     },
     {
       "id": "batch_004b-c-5021c71990ad",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "l'État ouvrirait un plan d'épargne retraite de 1 000 €",
       "focus_en": "the State would open a €1,000 retirement savings plan",
       "note": {
@@ -1362,7 +1362,7 @@
     },
     {
       "id": "batch_004b-c-da81064706aa",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "au moins 200 € nets de plus par mois pour les professeurs dès 2027",
       "focus_en": "at least €200 net more per month for teachers starting in 2027",
       "note": {
@@ -1372,14 +1372,14 @@
     },
     {
       "id": "batch_004b-c-3796e45db8f6",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "briser le tabou de la planification, comme les États-Unis et la Chine le font",
       "focus_en": "break the taboo of planning, as the United States and China do",
       "note": null
     },
     {
       "id": "batch_004b-c-6259742fb9ff",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Créer 40 000 places de prison supplémentaires au cours du quinquennat",
       "focus_en": "Create 40,000 additional prison places over the five-year term",
       "note": null
@@ -1393,7 +1393,7 @@
     },
     {
       "id": "batch_004b-c-97a4f6c69749",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "20 % d’augmentation automatique pour tous les professeurs",
       "focus_en": "a 20% automatic raise for all teachers",
       "note": {
@@ -1403,14 +1403,14 @@
     },
     {
       "id": "batch_004b-c-c5202f4ada58",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Nous investirons, sur la durée du quinquennat, 200 milliards d’euros d’argent public",
       "focus_en": "We will invest, over the duration of the five-year term, 200 billion euros of public money",
       "note": null
     },
     {
       "id": "batch_004b-c-0c6dea16ea16",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Réduire partout les effectifs par classe pour faire mieux que la moyenne européenne de 19 élèves par classe",
       "focus_en": "Reduce class sizes everywhere to do better than the European average of 19 students per class",
       "note": {
@@ -1420,7 +1420,7 @@
     },
     {
       "id": "batch_004b-c-f8ca128b9528",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "plus efficace en la matière que toutes les offres privées",
       "focus_en": "more effective in this area than all private plans",
       "note": {
@@ -1437,7 +1437,7 @@
     },
     {
       "id": "batch_004b-c-902963701cf6",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "90 000 enseignants recrutés à la rentrée",
       "focus_en": "90,000 teachers recruited for the start of the school year",
       "note": {
@@ -1457,7 +1457,7 @@
     },
     {
       "id": "batch_004b-c-ccd3635665cb",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "engager toujours plus de milliards dans les dépenses militaires",
       "focus_en": "committing ever more billions to military spending",
       "note": {
@@ -1467,7 +1467,7 @@
     },
     {
       "id": "batch_004b-c-b4e1784f0c25",
-      "quote_kind": "direct",
+      "quote_kind": "programme",
       "focus_fr": "Supprimer l’AME qui soigne les clandestins avec votre argent.",
       "focus_en": "Abolish State Medical Aid (AME), which treats undocumented immigrants with your money.",
       "note": {

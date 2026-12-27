@@ -44,6 +44,7 @@ import { PositionsSection } from "./PositionsSection";
 import { getPositionsCopy } from "./positions-copy";
 import type { CandidatePositions } from "@/lib/positions";
 import type { StatementView } from "@/lib/statements";
+import { isChecked } from "@/lib/verdict";
 
 interface CandidateDossierViewProps {
   candidate: HydratedCandidate;
@@ -326,7 +327,7 @@ export function CandidateDossierView({
           className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--rule)] pt-3 text-[0.8rem] text-[var(--ink-muted)]"
         >
           <a href="#affirmations" className="editorial-link">
-            1. {posCopy.navClaims} ({statements.length})
+            1. {posCopy.navClaims} ({statements.filter(isChecked).length})
           </a>
           <a href="#positions" className="editorial-link">
             2. {posCopy.navPositions} ({positions.positionCount})

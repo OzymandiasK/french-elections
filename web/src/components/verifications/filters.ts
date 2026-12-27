@@ -1,5 +1,6 @@
 import { ClaimTypeSchema, PolicyDomainSchema, type ClaimType, type PolicyDomain } from "@/lib/schemas";
 import type { StatementView } from "@/lib/statements";
+import { isChecked } from "@/lib/verdict";
 
 /**
  * Filters of the /verifications list. Pure functions, no JSX: tests import this file.
@@ -90,14 +91,21 @@ export function effectiveFilters(filters: Filters, masked: boolean): Filters {
   return masked ? { ...filters, candidat: null } : filters;
 }
 
+/** The number of rows to show: `?lignes=60`. A wrong value gives the first page. */
+export function parseShown(value: string | null, pageSize: number): number {
+  const rows = Number(value);
+  return Number.isInteger(rows) && rows > pageSize && rows <= 1000 ? rows : pageSize;
+}
+
 /** The query string for the address, with "?" when it is not empty. */
-export function filtersToQuery(filters: Filters, masked: boolean): string {
+export function filtersToQuery(filters: Filters, masked: boolean, rows: number | null = null): string {
   const f = effectiveFilters(filters, masked);
   const params = new URLSearchParams();
   if (f.sujet) params.set("sujet", f.sujet);
   if (f.reponse) params.set("reponse", f.reponse);
   if (f.candidat) params.set("candidat", f.candidat);
   if (f.type) params.set("type", TYPE_KEYS[f.type]);
+  if (rows !== null) params.set("lignes", String(rows));
   const query = params.toString();
   return query ? `?${query}` : "";
 }
@@ -107,16 +115,18 @@ export function isFiltered(filters: Filters, masked: boolean): boolean {
 }
 
 /**
- * A value choice has no verdict. The list shows it only when the reader asks for it,
- * by the answer or by the type. The page always says how many there are.
+ * A value choice and a pending statement have no verdict. The list shows them only when the
+ * reader asks for them. The page always says how many value choices there are.
  */
-function wantsValues(f: Filters): boolean {
-  return f.reponse === "valeur" || f.type === "normative_value";
+function isAskedFor(s: Filterable, f: Filters): boolean {
+  if (s.kind === "value") return f.reponse === "valeur" || f.type === "normative_value";
+  if (s.kind === "pending") return f.reponse === "en-cours";
+  return true;
 }
 
-/** Statements that the site checked: all of them but the value choices. */
+/** Statements that the site checked. */
 export function checkedOnly<T extends Pick<Filterable, "kind">>(items: readonly T[]): T[] {
-  return items.filter((s) => s.kind !== "value");
+  return items.filter(isChecked);
 }
 
 /** Keep the statements that pass all filters. The order does not change. */
@@ -128,7 +138,7 @@ export function applyFilters<T extends Filterable>(
   const f = effectiveFilters(filters, masked);
   return items.filter(
     (s) =>
-      (s.kind !== "value" || wantsValues(f)) &&
+      isAskedFor(s, f) &&
       (f.sujet === null || s.domain === f.sujet) &&
       (f.reponse === null || answerKeyOf(s) === f.reponse) &&
       (f.candidat === null || s.speaker.id === f.candidat) &&

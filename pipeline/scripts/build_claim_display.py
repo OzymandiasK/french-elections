@@ -20,6 +20,7 @@ import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
+from urllib.parse import urlparse
 
 DATA: Final = Path(__file__).resolve().parents[2] / "data"
 CLAIMS: Final = DATA / "processed" / "claims.json"
@@ -27,6 +28,29 @@ OUT: Final = DATA / "processed" / "claim_display.json"
 SEED: Final = DATA / "raw" / "candidates_2027_seed.json"
 
 KINDS: Final = {"direct", "programme", "reported"}
+# Written text of a campaign or a party is not a quote of the candidate (decision D53).
+WRITTEN_SOURCES: Final = {"official_program", "party_platform"}
+CAMPAIGN_HOSTS: Final = (
+    "marinelepen.com",
+    "pcf.fr",
+    "place-publique.eu",
+    "riner2027.fr",
+    "unenouvelleenergie.fr",
+)
+# Exceptions: the page was read, and the candidate says or signs the text.
+SPOKEN_OR_SIGNED: Final = {
+    "batch_004a-c-1beac1bbaee0": "speech in Yerres, 8 March 2025, printed in a booklet",
+    "batch_004b-c-6b7fb524777b": "speech in Yerres, 8 March 2025, printed in a booklet",
+    "batch_004b-c-1551887f2292": "words on BFMTV, 1 July 2026, in quotation marks on the site",
+    "batch_004b-c-2a255663470c": "transcript of the speech in Saint-Denis, 7 June 2026",
+    "batch_004b-c-e1671c09170e": "transcript of the speech in Saint-Denis, 7 June 2026",
+    "batch_004b-c-4ce5fc23e280": "transcript of the speech at the Adidas Arena, 5 July 2026",
+    "batch_004b-c-2580f46d90f8": "letter in the first person, signed by the candidate",
+    "batch_004b-c-b0d7cbe4cc8f": "letter in the first person, signed by the candidate",
+    "clm-2026-roussel-01": "transcript of the speech at the summer university, 2026",
+    "clm-2025-roussel-b2-01": "statement signed by the candidate, 15 July 2025",
+    "clm-2025-roussel-b2-02": "statement signed by the candidate, 24 January 2025",
+}
 MAX_NOTE: Final = 170
 MIN_FOCUS_WORDS: Final = 2
 MAX_FOCUS_WORDS: Final = 28
@@ -77,11 +101,23 @@ def names(seed: list[dict[str, Any]]) -> list[str]:
     return [*last, *PARTIES]
 
 
+def needs_proof_of_speech(claim: dict[str, Any]) -> bool:
+    """Return true if the source is written text of a campaign or a party."""
+    host = (urlparse(claim["source_url"]).hostname or "").removeprefix("www.")
+    return claim["source_type"] in WRITTEN_SOURCES or host in CAMPAIGN_HOSTS
+
+
 def problems(claim: dict[str, Any], row: dict[str, Any], banned: list[str]) -> list[str]:
     """Return each rule that one display record breaks."""
     out: list[str] = []
     if row["quote_kind"] not in KINDS:
         out.append("quote_kind")
+    if (
+        row["quote_kind"] == "direct"
+        and needs_proof_of_speech(claim)
+        and claim["id"] not in SPOKEN_OR_SIGNED
+    ):
+        out.append("written campaign text cannot be `direct`")
     for lang in ("fr", "en"):
         focus = row[f"focus_{lang}"]
         if focus is None:

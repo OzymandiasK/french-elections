@@ -27,7 +27,7 @@ describe("statement display: who speaks", () => {
   it("puts quotation marks only around direct words", () => {
     assert.deepEqual(whoSpeaks({ ...base, quoteKind: "direct" }, "fr"), { label: "Ses mots", quoted: true });
     assert.deepEqual(whoSpeaks({ ...base, quoteKind: "programme" }, "fr"), {
-      label: "Texte de son programme",
+      label: "Texte de sa campagne ou de son parti",
       quoted: false,
     });
     assert.deepEqual(whoSpeaks({ ...base, quoteKind: "reported" }, "fr"), {
@@ -51,16 +51,16 @@ describe("statement display: who speaks", () => {
   });
 
   it("gives each kind of real statement the right form", () => {
-    const direct = figureModel(must("clm-2026-attal-03"), "fr", false);
+    const direct = figureModel(must("clm-2026-attal-yt-01"), "fr", false);
     assert.equal(direct.label, "Ses mots");
     assert.ok(direct.sentence.before.startsWith("«\u202F"));
     const programme = figureModel(must("clm-2026-philippe-01"), "fr", false);
-    assert.equal(programme.label, "Texte de son programme");
+    assert.equal(programme.label, "Texte de sa campagne ou de son parti");
     assert.ok(!programme.sentence.before.includes("«\u202F"));
     const reported = figureModel(must("clm-2026-melenchon-01"), "fr", false);
     assert.equal(reported.label, "Propos rapportés par Public Sénat");
     assert.ok(!reported.sentence.before.startsWith("«"));
-    const english = figureModel(must("clm-2026-attal-03"), "en", false);
+    const english = figureModel(must("clm-2026-attal-yt-01"), "en", false);
     assert.equal(english.translated, true);
     assert.ok(english.sentence.before.startsWith("“"));
   });

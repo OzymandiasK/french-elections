@@ -4,6 +4,29 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [Unreleased] — verification first (branch `claude/veracity-home`, local, waits for the owner's review)
+
+The site now says first what it does: it checks statements against public evidence. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
+
+### Changed — home page
+- The home page opens with one question ("Ils l'ont dit. Est-ce vrai ?") and one checked statement with its answer. The reader can ask for another statement, one from each candidate in turn, and give a view before the answer (D51).
+- One field shows all scored statements from "contradicted" to "confirmed". Then come the subjects and the candidates in alphabetical order.
+- The compass moves to `/boussole`.
+
+### Added — statements
+- One question and five answers in words: Oui, Plutôt oui, En partie, Plutôt non, Non. A second word gives the strength of the evidence (D52).
+- `/verifications` lists the 138 checked statements with filters in the address. The 13 value choices have no verdict, so the list leaves them out and links to them.
+- `/verifications/[slug]` is one page for each statement: evidence, arguments for and against, how the answer was decided, sources. Old claim links redirect.
+- `data/processed/claim_display.json` holds one short reason in French and English for each of the 151 claims, and the type of each quote. `pipeline/scripts/build_claim_display.py` makes and checks this file.
+- Quotation marks appear only around words that the candidate says or signs (D53): 40 of 151 quotes. 86 quotes are text of the campaign or the party, 25 are reports of the press.
+
+### Changed — candidate, subject and method pages
+- Candidate pages show the checked statements first, then the positions with their quotes and sources. `/candidats` lists all candidates and says that the counts are not a ranking (D54).
+- Subject pages use the same rows. The method page explains how to read an answer.
+
+### Removed
+- The video facade component of the candidate pages. The statement page loads a video only when the reader asks.
+
 ## [v0.3.4] — release candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
 
 Owner decision 2026-12-21: v0.3.3 and v0.3.4 go out together as v0.3.4. The live site is on v0.3.0, so this release also brings v0.3.1 and v0.3.2.

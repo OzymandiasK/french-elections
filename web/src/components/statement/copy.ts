@@ -37,7 +37,7 @@ export type Guess = "yes" | "no" | "unsure";
 export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
   fr: {
     ownWords: "Ses mots",
-    programme: "Texte de son programme",
+    programme: "Texte de sa campagne ou de son parti",
     reportedBy: (outlet) => `Propos rapportés par ${outlet}`,
     translated: "Traduit du français",
     letter: (letter) => `Candidat ${letter}`,
@@ -69,7 +69,7 @@ export const STATEMENT_COPY: Record<AppLocale, StatementCopy> = {
   },
   en: {
     ownWords: "In their words",
-    programme: "From the manifesto",
+    programme: "Text of the campaign or party",
     reportedBy: (outlet) => `As reported by ${outlet}`,
     translated: "Translated from French",
     letter: (letter) => `Candidate ${letter}`,

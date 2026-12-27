@@ -7,11 +7,15 @@ import { getStatements } from "@/lib/statements";
 import { buildPageMetadata } from "@/lib/seo";
 import { rowStatement } from "@/components/statement/display";
 import { LIST_COPY } from "@/components/verifications/copy";
-import { checkedOnly, parseFilters } from "@/components/verifications/filters";
+import { checkedOnly } from "@/components/verifications/filters";
 import { VerificationsView } from "@/components/verifications/VerificationsView";
 import styles from "@/components/verifications/verifications.module.css";
 
 // All checked statements, newest first. No ranking and no average for each candidate.
+
+// The list reads its filters from the address. Render each request, so that the first HTML
+// already has the right rows.
+export const dynamic = "force-dynamic";
 
 function resolveLocale(locale: string): AppLocale {
   return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
@@ -41,10 +45,8 @@ function lastNameKey(fullName: string): string {
 
 export default async function VerificationsPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale: rawLocale } = await params;
   setRequestLocale(rawLocale);
@@ -59,7 +61,6 @@ export default async function VerificationsPage({
       lastNameKey(a.name).localeCompare(lastNameKey(b.name), "fr", { sensitivity: "base" }),
     )
     .map((c) => ({ id: c.id, name: c.name }));
-  const initial = parseFilters(await searchParams, speakerIds);
 
   return (
     <div>
@@ -77,7 +78,6 @@ export default async function VerificationsPage({
         locale={locale}
         statements={statements.map(rowStatement)}
         candidates={candidates}
-        initial={initial}
       />
     </div>
   );

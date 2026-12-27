@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
 import { CORE_DOMAINS, ClaimTypeSchema } from "@/lib/schemas";
@@ -15,6 +16,8 @@ import {
   filtersToQuery,
   isFiltered,
   monthKey,
+  parseFilters,
+  parseShown,
   presentAnswers,
   type Filters,
 } from "./filters";
@@ -28,7 +31,6 @@ interface VerificationsViewProps {
   statements: readonly StatementView[];
   /** Active candidates with a statement, in alphabetical order of the last name. */
   candidates: readonly CandidateOption[];
-  initial: Filters;
 }
 
 interface MonthGroup {
@@ -53,11 +55,17 @@ function monthLabel(key: string, locale: AppLocale): string {
   return `${MONTHS[locale][Number(month) - 1] ?? month} ${year}`;
 }
 
-export function VerificationsView({ locale, statements, candidates, initial }: VerificationsViewProps) {
+export function VerificationsView({ locale, statements, candidates }: VerificationsViewProps) {
   const copy = LIST_COPY[locale];
   const { masked } = useModeMasque();
-  const [filters, setFilters] = useState<Filters>(initial);
-  const [shown, setShown] = useState(PAGE_SIZE);
+  // The address is the only store of the filters and of the number of rows. So the back
+  // button, the menu link and the language link all show what the address says.
+  const params = useSearchParams();
+  const filters = useMemo(
+    () => parseFilters(Object.fromEntries(params), new Set(candidates.map((c) => c.id))),
+    [params, candidates],
+  );
+  const shown = parseShown(params.get("lignes"), PAGE_SIZE);
   // Index of the first row added by "show more": it gets the focus and a short fade.
   const [freshFrom, setFreshFrom] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -74,30 +82,34 @@ export function VerificationsView({ locale, statements, candidates, initial }: V
   }, [statements]);
 
   const checkedCount = useMemo(() => checkedOnly(statements).length, [statements]);
-  const valueCount = statements.length - checkedCount;
+  const valueCount = useMemo(() => statements.filter((s) => s.kind === "value").length, [statements]);
   const onlyValues = results.length > 0 && results.every((s) => s.kind === "value");
   const filtered = isFiltered(filters, masked);
   const visible = results.slice(0, shown);
   const groups = byMonth(visible);
   const rest = results.length - visible.length;
 
-  // The address holds the filters. In masked mode it holds no candidate id.
-  useEffect(() => {
-    const next = `${window.location.pathname}${filtersToQuery(filters, masked)}`;
-    if (next !== `${window.location.pathname}${window.location.search}`) {
-      window.history.replaceState(null, "", next);
-    }
-  }, [filters, masked]);
+  const write = (next: Filters, rows: number) => {
+    const query = filtersToQuery(next, masked, rows > PAGE_SIZE ? rows : null);
+    window.history.replaceState(null, "", `${window.location.pathname}${query}`);
+  };
 
-  // After "show more", move the focus to the first new row.
+  // In masked mode the address must hold no candidate id.
   useEffect(() => {
-    if (freshFrom === null) return;
+    if (!masked || !params.has("candidat")) return;
+    window.history.replaceState(null, "", `${window.location.pathname}${filtersToQuery(filters, true)}`);
+  }, [filters, masked, params]);
+
+  // After "show more", move the focus to the first new row. The address changes first, so
+  // the new rows come one step later: wait until they are in the list.
+  const rowCount = visible.length;
+  useEffect(() => {
+    if (freshFrom === null || rowCount <= freshFrom) return;
     listRef.current?.querySelector<HTMLElement>(`[data-index="${freshFrom}"]`)?.focus();
-  }, [freshFrom]);
+  }, [freshFrom, rowCount]);
 
   const change = (next: Filters) => {
-    setFilters(next);
-    setShown(PAGE_SIZE);
+    write(next, PAGE_SIZE);
     setFreshFrom(null);
   };
 
@@ -175,7 +187,7 @@ export function VerificationsView({ locale, statements, candidates, initial }: V
             className={styles.moreButton}
             onClick={() => {
               setFreshFrom(shown);
-              setShown((value) => value + PAGE_SIZE);
+              write(filters, shown + PAGE_SIZE);
             }}
           >
             {copy.more(Math.min(PAGE_SIZE, rest))}

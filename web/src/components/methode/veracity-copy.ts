@@ -180,8 +180,8 @@ export const VERDICT_READING_COPY: Record<AppLocale, VerdictReadingCopy> = {
     ],
     whoTitle: "Qui parle dans une citation",
     whoIntro: "Un mot au-dessus de chaque texte dit d’où il vient.",
-    whoDirect: "les mots exacts du candidat, entre guillemets.",
-    whoProgramme: "un passage du programme écrit, sans guillemets.",
+    whoDirect: "les mots exacts du candidat, dits ou signés, entre guillemets.",
+    whoProgramme: "un passage du programme, d’un tract ou d’un site, sans guillemets.",
     whoReported: "un média résume les propos. Nous nommons le média, sans guillemets.",
   },
   en: {
@@ -253,8 +253,8 @@ export const VERDICT_READING_COPY: Record<AppLocale, VerdictReadingCopy> = {
     ],
     whoTitle: "Who speaks in a quote",
     whoIntro: "A label above each text says where it comes from.",
-    whoDirect: "the exact words of the candidate, in quotation marks.",
-    whoProgramme: "a passage of the written manifesto, without quotation marks.",
+    whoDirect: "the exact words of the candidate, spoken or signed, in quotation marks.",
+    whoProgramme: "a passage of the manifesto, a leaflet or a website, without quotation marks.",
     whoReported: "an outlet sums up what was said. We name the outlet, without quotation marks.",
   },
 };

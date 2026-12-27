@@ -150,6 +150,8 @@ export interface DossierCopy {
   readingsTwo: (a: string, b: string) => string;
   readingsOne: (a: string) => string;
   readingsNone: string;
+  /** Why a third reading was necessary. One sentence for each real reason. */
+  arbiterWhy: Record<ArbiterReason, string>;
   arbiter: (score: string) => string;
   agreed: (score: string) => string;
   openResult: string;
@@ -210,8 +212,12 @@ export const DOSSIER_COPY: Record<AppLocale, DossierCopy> = {
     readingsOne: (a) =>
       `Une seule lecture a donné une note, sans connaître l’auteur de l’affirmation\u202F: ${a} sur 100.`,
     readingsNone: "Aucune des deux lectures n’a pu donner de note.",
-    arbiter: (score) =>
-      `Les deux lectures s’écartaient. Une troisième lecture a repris le dossier et retenu ${score} sur 100.`,
+    arbiterWhy: {
+      scores: "Les deux notes s’écartaient de plus de 15 points.",
+      evidence: "Les deux notes sont proches, mais les deux lectures ne jugeaient pas les preuves aussi solides.",
+      missing: "L’autre lecture n’a pas donné de note.",
+    },
+    arbiter: (score) => `Une troisième lecture a repris le dossier et retenu ${score} sur 100.`,
     agreed: (score) => `Les deux lectures concordent. Résultat retenu\u202F: ${score} sur 100.`,
     openResult: "Les preuves disponibles ne suffisent pas pour répondre par oui ou par non.",
     evidenceStrength: (words) => `Force des preuves\u202F: ${words.toLowerCase()}.`,
@@ -280,8 +286,12 @@ export const DOSSIER_COPY: Record<AppLocale, DossierCopy> = {
     readingsOne: (a) =>
       `Only one reading gave a score, without knowing who made the statement: ${a} out of 100.`,
     readingsNone: "Neither reading could give a score.",
-    arbiter: (score) =>
-      `The two readings were far apart. A third reading went through the file again and set ${score} out of 100.`,
+    arbiterWhy: {
+      scores: "The two scores were more than 15 points apart.",
+      evidence: "The two scores are close, but the two readings did not judge the evidence equally strong.",
+      missing: "The other reading gave no score.",
+    },
+    arbiter: (score) => `A third reading went through the file again and set ${score} out of 100.`,
     agreed: (score) => `The two readings agree. Result: ${score} out of 100.`,
     openResult: "The evidence available is not enough to answer yes or no.",
     evidenceStrength: (words) => `Strength of the evidence: ${words.toLowerCase()}.`,
@@ -354,3 +364,15 @@ export const MONTHS: Record<AppLocale, readonly string[]> = {
     "July", "August", "September", "October", "November", "December",
   ],
 };
+
+/** Two scores more than this far apart ask for a third reading (config.py of the pipeline). */
+export const FAR_APART = 15;
+
+export type ArbiterReason = "scores" | "evidence" | "missing";
+
+/** Why a third reading decided: far scores, another view of the evidence, or one score only. */
+export function arbiterReason(readings: readonly number[]): ArbiterReason {
+  const [low, high] = readings;
+  if (low === undefined || high === undefined) return "missing";
+  return Math.abs(high - low) > FAR_APART ? "scores" : "evidence";
+}

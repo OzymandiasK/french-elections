@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useModeMasque } from "./ModeMasqueContext";
@@ -8,7 +9,6 @@ import { useTheme } from "./ThemeContext";
 
 export function MastheadNav() {
   const t = useTranslations("nav");
-  const locale = useLocale();
   const pathname = usePathname();
   const { masked, toggleMasked } = useModeMasque();
   const { isDark, mounted, toggleTheme } = useTheme();
@@ -159,28 +159,47 @@ export function MastheadNav() {
             role="group"
             aria-label={t("languageLabel")}
           >
-            <Link
-              href={pathname}
-              locale="fr"
-              aria-current={locale === "fr" ? "true" : undefined}
-              className="lang-link"
-            >
-              FR
-            </Link>
-            <span aria-hidden="true" className="text-[var(--rule-strong)]">
-              /
-            </span>
-            <Link
-              href={pathname}
-              locale="en"
-              aria-current={locale === "en" ? "true" : undefined}
-              className="lang-link"
-            >
-              EN
-            </Link>
+            <Suspense fallback={<LanguageLinks query="" />}>
+              <LanguageLinksWithQuery />
+            </Suspense>
           </div>
         </div>
       </div>
     </header>
   );
+}
+
+/** The language links keep the address, with its filters. */
+function LanguageLinks({ query }: { query: string }) {
+  const locale = useLocale();
+  const pathname = usePathname();
+  const href = query ? `${pathname}?${query}` : pathname;
+  return (
+    <>
+      <Link
+        href={href}
+        locale="fr"
+        aria-current={locale === "fr" ? "true" : undefined}
+        className="lang-link"
+      >
+        FR
+      </Link>
+      <span aria-hidden="true" className="text-[var(--rule-strong)]">
+        /
+      </span>
+      <Link
+        href={href}
+        locale="en"
+        aria-current={locale === "en" ? "true" : undefined}
+        className="lang-link"
+      >
+        EN
+      </Link>
+    </>
+  );
+}
+
+/** Static pages have no query on the server, so this part waits for the browser. */
+function LanguageLinksWithQuery() {
+  return <LanguageLinks query={useSearchParams().toString()} />;
 }

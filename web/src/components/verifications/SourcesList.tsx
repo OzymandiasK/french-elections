@@ -10,6 +10,8 @@ interface SourcesListProps {
   citations: readonly DossierCitation[];
   locale: AppLocale;
   masked: boolean;
+  /** False for a value choice: no source can confirm or contradict it. */
+  showStance: boolean;
 }
 
 /** External link that opens in a new tab. */
@@ -34,7 +36,7 @@ function Out({
  * statement, in words. In masked mode a title or address that names a candidate or a
  * party is hidden, and the extracts are hidden.
  */
-export function SourcesList({ citations, locale, masked }: SourcesListProps) {
+export function SourcesList({ citations, locale, masked, showStance }: SourcesListProps) {
   const copy = DOSSIER_COPY[locale];
   if (citations.length === 0) return <p className={styles.quiet}>{copy.sourcesNone}</p>;
 
@@ -69,8 +71,12 @@ export function SourcesList({ citations, locale, masked }: SourcesListProps) {
               </p>
               {line.length > 0 && <p className={styles.sourceLine}>{line.join(" · ")}</p>}
               <p className={styles.sourceKind}>
-                <span className={styles.stance}>{copy.stance[c.stance]}</span>
-                {" · "}
+                {showStance && (
+                  <>
+                    <span className={styles.stance}>{copy.stance[c.stance]}</span>
+                    {" · "}
+                  </>
+                )}
                 {copy.tier[c.tier]}
                 {c.publishedOn && ` · ${copy.publishedOn(formatEditorialDate(c.publishedOn, locale))}`}
                 {c.doi && (

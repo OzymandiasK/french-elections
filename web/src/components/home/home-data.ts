@@ -1,5 +1,6 @@
 import type { PolicyDomain } from "@/lib/schemas";
 import type { StatementView } from "@/lib/statements";
+import { isChecked } from "@/lib/verdict";
 import type { HomeCandidateEntry } from "./HomeCandidates";
 
 /**
@@ -16,10 +17,6 @@ interface CandidateSource {
   blindSealUrl: string;
   ringColor: string;
   ringColorDark: string;
-}
-
-export function isChecked(s: Pick<StatementView, "kind">): boolean {
-  return s.kind === "scored" || s.kind === "open";
 }
 
 /** The last name for the order: "Dominique de Villepin" gives "Villepin". */

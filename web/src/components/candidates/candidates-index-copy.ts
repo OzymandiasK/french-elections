@@ -34,7 +34,7 @@ const plural = (count: number, one: string, many: string): string =>
 export const CANDIDATES_INDEX_COPY: Record<AppLocale, CandidatesIndexCopy> = {
   fr: {
     rubrique: "Présidentielle 2027 · Les candidats",
-    headline: (count) => `Les ${count} candidats, et ce qu’ils ont dit`,
+    headline: (count) => `${count} candidats, et ce qu’ils ont dit`,
     chapo:
       "Pour chacun, les affirmations vérifiées et les réponses trouvées dans les études, le droit et les comptes publics. Nous ne vérifions pas tout ce qu’un candidat dit\u202F: ces nombres ne forment pas un classement.",
     orderAlpha: "Ordre alphabétique",
@@ -49,13 +49,13 @@ export const CANDIDATES_INDEX_COPY: Record<AppLocale, CandidatesIndexCopy> = {
     otherGroups: {
       withdrawn: "Candidatures retirées\u202F:",
       below_threshold: "Sous le seuil des sondages\u202F:",
-      non_qualified: "Testés dans les sondages, sans candidature\u202F:",
+      non_qualified: "Autres personnalités testées dans les sondages\u202F:",
     },
     answerCount: (answer, n) => `${answer}\u202F: ${n}`,
   },
   en: {
     rubrique: "France 2027 · The candidates",
-    headline: (count) => `The ${count} candidates, and what they said`,
+    headline: (count) => `${count} candidates, and what they said`,
     chapo:
       "For each one, the checked statements and the answers found in studies, law and public accounts. We do not check everything a candidate says: these counts are not a ranking.",
     orderAlpha: "Alphabetical order",
@@ -69,7 +69,7 @@ export const CANDIDATES_INDEX_COPY: Record<AppLocale, CandidatesIndexCopy> = {
     otherGroups: {
       withdrawn: "Withdrawn:",
       below_threshold: "Below the poll threshold:",
-      non_qualified: "Tested in polls, not running:",
+      non_qualified: "Other people tested in polls:",
     },
     answerCount: (answer, n) => `${answer}: ${n}`,
   },

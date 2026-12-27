@@ -5,7 +5,8 @@ import { describe, it } from "node:test";
 import { getCorpusData } from "@/lib/data";
 import { CORE_DOMAINS } from "@/lib/schemas";
 import { getStatements, homeSeries } from "@/lib/statements";
-import { homeData, isChecked } from "@/components/home/home-data";
+import { homeData } from "@/components/home/home-data";
+import { isChecked } from "@/lib/verdict";
 import { HOME_COPY } from "@/components/home/home-copy";
 
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf-8");

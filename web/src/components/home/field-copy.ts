@@ -37,7 +37,7 @@ export const FIELD_COPY: Record<AppLocale, FieldCopy> = {
           `${yes} ${yes > 1 ? "sont confirmées ou plutôt confirmées" : "est confirmée ou plutôt confirmée"}, ` +
           `${no} ${no > 1 ? "contredites ou plutôt contredites" : "contredite ou plutôt contredite"}.`,
     scope: (from, to) =>
-      `Un trait, une affirmation vérifiée, prononcée entre le ${from} et le ${to}. ` +
+      `Chaque trait est une affirmation, prononcée ou publiée entre le ${from} et le ${to}. ` +
       `Ces affirmations ne forment pas un échantillon pris au hasard dans tout ce que dit un candidat${N}: ` +
       "ce graphique ne classe personne.",
     show: "Afficher",
@@ -69,7 +69,7 @@ export const FIELD_COPY: Record<AppLocale, FieldCopy> = {
           `${yes} ${yes === 1 ? "is" : "are"} confirmed or mostly confirmed, ` +
           `${no} contradicted or mostly contradicted.`,
     scope: (from, to) =>
-      `One line, one checked statement, made between ${from} and ${to}. ` +
+      `Each line is one statement, made or published between ${from} and ${to}. ` +
       "These statements are not a random sample of all that a candidate says: this chart ranks nobody.",
     show: "Show",
     allSubjects: "all subjects",
