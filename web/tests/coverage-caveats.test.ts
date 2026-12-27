@@ -67,13 +67,13 @@ describe("coverage & pilot-veracity methodological caveats", () => {
   });
 
   describe("real corpus hydration via getCorpusData()", () => {
-    it("exposes codedStanceCount === 9 and stanceItemsTotal === 40 for riner and triggers partial coverage", () => {
+    it("exposes codedStanceCount === 8 and stanceItemsTotal === 40 for riner and triggers partial coverage", () => {
       const corpus = getCorpusData();
       const riner = corpus.candidates.find((c) => c.id === "riner");
       assert.ok(riner, "expected riner candidate in hydrated corpus");
-      assert.equal(riner.codedStanceCount, 9);
+      assert.equal(riner.codedStanceCount, 8);
       assert.equal(riner.stanceItemsTotal, 40);
-      assert.equal(riner.coreCodedStanceCount, 6);
+      assert.equal(riner.coreCodedStanceCount, 5);
       assert.equal(riner.coreItemsTotal, 15);
       assert.equal(
         isPartialStanceCoverage(riner.codedStanceCount, riner.stanceItemsTotal),
@@ -84,19 +84,19 @@ describe("coverage & pilot-veracity methodological caveats", () => {
     it("does not trigger partial coverage for high-coverage active contenders across all 40 items", () => {
       const corpus = getCorpusData();
       // v0.3.4 values (retrieval protocol v1, supplement search of deviation 22 and coverage
-      // rounds of deviations 45 to 49).
+      // rounds of deviations 45 to 49, source check of deviation 50).
       const expectedCounts: Record<string, number> = {
         melenchon: 40,
         lisnard: 40,
-        retailleau: 39,
+        retailleau: 34,
         attal: 37,
         "dupont-aignan": 34,
-        villepin: 30,
-        lepen: 32,
+        villepin: 26,
+        lepen: 31,
         roussel: 33,
-        glucksmann: 28,
+        glucksmann: 26,
         zemmour: 31,
-        philippe: 37,
+        philippe: 35,
       };
       for (const [id, expected] of Object.entries(expectedCounts)) {
         const cand = corpus.candidates.find((c) => c.id === id);

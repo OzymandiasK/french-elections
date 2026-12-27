@@ -169,7 +169,7 @@ describe("low-coverage candidates", () => {
     const riner = matches.find((m) => m.candidateId === "riner");
     assert.ok(riner);
     assert.equal(riner.matchPct, 100);
-    assert.equal(riner.comparedItemCount, 6);
+    assert.equal(riner.comparedItemCount, 5);
     assert.equal(riner.answeredItemCount, 15);
     assert.equal(riner.rank, null);
     assert.equal(matches.at(-1)?.candidateId, "riner");

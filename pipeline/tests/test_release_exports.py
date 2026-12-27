@@ -103,7 +103,10 @@ def test_committed_v033_candidates_come_from_the_live_claims() -> None:
 
 
 def test_committed_v034_candidates_come_from_the_live_seed() -> None:
-    """v0.3.4 changes only the stances (deviations 45 to 49): 29 new values."""
+    """v0.3.4 changes only the stances (deviations 45 to 50).
+
+    29 cells got a value. Then the source check removed 15 values.
+    """
     claims = [
         Claim.model_validate(c) for c in _load(DATA_DIR / "processed" / "claims.json")["records"]
     ]
@@ -121,7 +124,17 @@ def test_committed_v034_candidates_come_from_the_live_seed() -> None:
         assert by_id[new["id"]] == new
         assert new["veracity_summary"] == old[new["id"]]["veracity_summary"]
     moved = {cid for cid in by_id if by_id[cid]["coordinates"] != old[cid]["coordinates"]}
-    assert moved == {"attal", "lepen", "philippe", "riner", "roussel", "villepin", "zemmour"}
+    assert moved == {
+        "attal",
+        "glucksmann",
+        "lepen",
+        "philippe",
+        "retailleau",
+        "riner",
+        "roussel",
+        "villepin",
+        "zemmour",
+    }
 
 
 def test_committed_v033_audit_notes_come_from_the_report() -> None:

@@ -717,6 +717,24 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - **Release preparation (owner, 2026-12-21: commit and one release for v0.3.3 and v0.3.4, no deploy before a local review):** `latest/audit_report.json` = `audit-v0.3.4`; `cd.yml` export default v0.3.4. No push, tag or deploy.
 - **R3 state at 22:30 UTC:** 3 retries after a wait of 1 hour (20:35 and 21:35 UTC) each got HTTP 429 on the first request. `R3/text` holds captions of 12 videos (a `.json` and a `.txt` for each): the 5 test videos and 7 more (fetch log: 7 OK, 3 WALL).
 
+### Source check of all positions (deviation 50, 2026-12-27)
+
+- **Cause:** the study of 2026-12-26 found that villepin q-core-11 and q-deep-12 use a sentence of Édouard Philippe. Work folder `source_check_v034/` in the run folder; reader folders in `~/.cache/tandem/french-elections-source-check/`.
+- **Rules first:** commit `46270be`, precisions `580c90c` and `119216b`, all before any result was read. The official speaker field was added for the judge after the readers and before the judge; the deviation says so.
+- **Input:** 873 statements with a code, 390 cells, `statements.jsonl` `39c285404dc1`. The recompute script without a removal gives the same 390 values and public quotes. `run.json` holds an older hash of `core.py` (changed by `fd09d47`); the replay still gives the locked `evidence.json` for all 480 cells, so the hash check was skipped for this script only.
+- **Reader 1:** Claude Sonnet 5.6 (`claude-sonnet-5-6`), 16 subagents, 5 min 14 s, 2,495,690 tokens, 873 of 873.
+- **Reader 2:** `gemini-4-neon-high` through agy, 16 runs, about 8 min, 873 of 873, 0 rejects. Gemini weekly quota 98 % to 97 %.
+- **Incident:** four Sonnet readers used the same helper file name (`w.py`) in a shared scratch folder. The answers of part 01 were overwritten once and written again by the reader. Then `integrity.py` checked that each proof is text of its own task: 873 of 873 for both readers, 62 of 62 for the judge.
+- **Agreement:** speaker class 92.1 % (kappa 0.882); stance class 83.3 % (kappa 0.761); pass or fail 97.0 % (kappa 0.660). `readers.jsonl` `ff0748e8fe2f`.
+- **Official records:** 48 parliament passages, 48 under the right speaker name in the frozen files of the Assemblée nationale, the Sénat and the European Parliament. One quote skips an applause note inside the sentence.
+- **Judge:** Claude Opus 5.6 (`claude-opus-5-6`), 4 subagents, 47 s, 354,421 tokens, 62 cases: 45 pass, 17 fail. `verdicts.jsonl` `665eca9332b1`.
+- **Result:** 44 statements failed in 40 cells: 21 cells keep value and quote, 4 keep the value with another quote, 15 become `null`. `result.json` `db8afe2d2509`; with G5 (the page answers) and G6 (an archive copy) for the 4 new supplement quotes, all pass: `result.gated.json` `39a373ce58eb`.
+- **Seeds:** 375 values, 105 `null`. `candidate_stances_seed.json` `e8813103b529`, `stance_evidence.json` `bf33b23283f0`. Coverage: melenchon 40, lisnard 40, attal 37, philippe 35, retailleau 34, dupont-aignan 34, roussel 33, lepen 31, zemmour 31, glucksmann 26, villepin 26, riner 8.
+- **Bundle `data/exports/v0.3.4/` rebuilt:** 15 files, 0 SHA-256 mismatches; manifest `403f9c50097f`, audit `c414253acb8d`, candidates `9e1e41bacc70`.
+- **CHES:** mean distance 0.2069, X Spearman 0.867, Y Spearman 0.983 (9 candidates).
+- **Not solved:** the check tests the side, not the strength. 18 of the 129 values of +1 or -1 have only partial support for both readers. In philippe q-core-09 and glucksmann q-core-03, both readers say `mixed`. Both points need an owner decision.
+- **Cost:** 0 USD on APIs; plans only.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -763,3 +781,4 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - 2026-12-20 18:51 UTC: fixes after the final review (deviation 44); replay of steps 4 to 11; bundle built again.
 - 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
+- 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.

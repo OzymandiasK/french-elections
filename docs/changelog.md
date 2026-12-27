@@ -19,7 +19,18 @@ Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recover
 - Caption round (R3): Gemini Helium High searched the captions of 312 videos for the 96 cells that were still empty. The rules were fixed before any model call (deviation 47). 24 quotes in 13 cells; the agreement gate passed (kappa 1.0, alpha 0.970, small sample). 11 values passed the keep rule. The owner left out philippe q-deep-06 after the hand check, because its value misleads (deviation 48, post hoc). Gate G11 (Gemini on Vertex AI confirms the words and the speaker of each video quote, 0.38 USD) then removed 4 of the 10 other values: 3 quotes have a caption error in a name or a key word, and 1 has an unknown second speaker (deviation 49; deviation 47 had left G11 out by mistake). The 6 remaining quotes pass G5, G6 and G11. They keep small caption errors, and each rationale says so.
 - CHES check: mean distance 0.206 → 0.199, GAL-TAN error 0.116 → 0.103, economic rank correlation 0.88 → 0.87.
 
+### Changed — source check of all positions (deviation 50, 2026-12-27)
+- Claude Sonnet 5.6 and Gemini Neon High read all 873 statements behind the 390 values again, with their page context and without our values. Claude Opus 5.6 decided 62 split or unclear cases. 44 statements failed: 3 have another speaker, 1 has an unknown speaker, 34 are not about the quiz statement, 6 go the other way.
+- 15 positions become empty, so v0.3.4 has 375 values and 105 `null`: glucksmann q-deep-14 and q-deep-19; lepen q-deep-03; philippe q-deep-10 and q-deep-24; retailleau q-core-10, q-core-13, q-core-14, q-deep-04 and q-deep-23; riner q-core-07; villepin q-core-08, q-core-11, q-core-14 and q-deep-12. No value changes to another value.
+- 4 positions keep their value and get another public quote: lisnard q-deep-23, retailleau q-deep-20 and q-deep-24, villepin q-core-03.
+- villepin q-core-11 and q-deep-12 rested on a sentence of Édouard Philippe. One of three statements of melenchon q-core-12 was a text of Génération·s; the value stays with the two others.
+- CHES check after the source check: mean distance 0.207 (0.199 before), economic rank correlation 0.87, GAL-TAN 0.98.
+
+### Added — exact quotes on the comparison page
+- Each position with a value shows its exact words, its source link and its rationale. Mode Masqué shows one neutral line and no quote or link.
+
 ### Added — data and tools
+- `stance-release write --source-check` applies the locked result of the source check. It can remove a value or replace a quote; it refuses all other changes.
 - `stance-release write` accepts more than one `--supplement` and `--supplement-gates`; `stance_evidence.json` lists the later hashes in `supplement_sha256_more`.
 - `stance-release write` refuses a supplement quote from YouTube without a `verified` G11 result.
 - The method page and `methodology.md` describe both supplement searches.

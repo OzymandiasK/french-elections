@@ -1,33 +1,33 @@
 {
-  "exported_at": "2026-12-21T14:25:27.352431Z",
+  "exported_at": "2026-12-27T13:16:02.977522Z",
   "files": [
     {
       "filename": "audit_report.json",
       "format": "json",
       "record_count": 1,
-      "sha256": "f3adffcba353acaaf8c5e12b590d3f85571679a0ca6c76f67471f083c0894398",
+      "sha256": "c414253acb8d010adebe8efe7daa838e99460f7776f7c55e3e3024675cb65437",
       "size_bytes": 6527
     },
     {
       "filename": "candidates.csv",
       "format": "csv",
       "record_count": 12,
-      "sha256": "4e55b94a643ad6ae9637900603854dd9e054e73ec4ee11a92298de9bc3885c15",
-      "size_bytes": 16516
+      "sha256": "9719ac954868575ee082903172f32aefea12b3d544dccb5043c9831d97e797d4",
+      "size_bytes": 16542
     },
     {
       "filename": "candidates.json",
       "format": "json",
       "record_count": 12,
-      "sha256": "d98700061178bfbf6d1849c396310f62ef1aa0a482bce12a7fc84755d18260eb",
-      "size_bytes": 284129
+      "sha256": "9e1e41bacc70c3d8295dac40e2edfbe746d74504c00829c7838161e558a5ebfb",
+      "size_bytes": 284037
     },
     {
       "filename": "candidates.parquet",
       "format": "parquet",
       "record_count": 12,
-      "sha256": "23c1a538f5b1584f45a24f60d8f699b69447107b5717648563129d1d75763d99",
-      "size_bytes": 22184
+      "sha256": "5c4f2f160346970c0bcf83129131a33a5198620e064f1763cdd8add4f6c36a2d",
+      "size_bytes": 22188
     },
     {
       "filename": "citations.bib",
@@ -54,7 +54,7 @@
       "filename": "claims.json",
       "format": "json",
       "record_count": 151,
-      "sha256": "88539433c18dbd4ad5db26baae096666ab69fff93b2de047180fc85e74d94639",
+      "sha256": "d4a0424b6c47e3e9af16263d9b10482efc4bbc12627f9e7018f3c425b8720bc6",
       "size_bytes": 2611413
     },
     {
@@ -75,7 +75,7 @@
       "filename": "polls.json",
       "format": "json",
       "record_count": 74,
-      "sha256": "c5ba56531170809a9565631061505455e83ff4e50b0ae5bd4d6eb4b51fa4be3d",
+      "sha256": "5910cfcef2f180dc0a51c96eff48e8f8f80e99fae6f8c352fd039b2d2c4e7087",
       "size_bytes": 257403
     },
     {
@@ -89,14 +89,14 @@
       "filename": "quiz_items.json",
       "format": "json",
       "record_count": 40,
-      "sha256": "e984e8bd8b1bcab054d1cb07e5675d54151807e5d91bef51b40101783c04495e",
+      "sha256": "de63bd6f7a73431ea156ac153e7c5b25a5995fa4aa0737aff7e5b8a981e15f99",
       "size_bytes": 57568
     },
     {
       "filename": "topic_briefs.json",
       "format": "json",
       "record_count": 12,
-      "sha256": "bcc1b7e4bb3c0dd5acc368f9119fee27e8c331ebb0e161b50dc9982a8e18ff7b",
+      "sha256": "916ce7977c8f830530911e7c849231f7e1949b494c58a364a92286b173c2abf8",
       "size_bytes": 99508
     }
   ],

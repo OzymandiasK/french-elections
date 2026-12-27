@@ -83,7 +83,7 @@ describe("Phase 7A — Quiz tier schema contracts", () => {
 // ---------------------------------------------------------------------------
 
 describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
-  it("hydrates all 40/40 quiz items with 12 declared candidates each (390 non-null, 90 null)", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (375 non-null, 105 null)", () => {
     const seedPath = path.resolve(
       process.cwd(),
       "..",
@@ -135,8 +135,8 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
 
     assert.equal(totalSlots, 480);
-    assert.equal(nonNullSlots, 390);
-    assert.equal(nullSlots, 90);
+    assert.equal(nonNullSlots, 375);
+    assert.equal(nullSlots, 105);
   });
 
   it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {

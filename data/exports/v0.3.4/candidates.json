@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-21T14:25:27.352431Z",
+  "exported_at": "2026-12-27T13:16:02.977522Z",
   "filters_applied": {},
   "record_count": 12,
   "records": [
@@ -1134,10 +1134,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.168 (ΔX = -0.073, ΔY = -0.151).",
-          "fr": "Écart CHES : d = 0,168 (ΔX = -0,073, ΔY = -0,151)."
+          "en": "CHES delta: d = 0.144 (ΔX = -0.067, ΔY = -0.128).",
+          "fr": "Écart CHES : d = 0,144 (ΔX = -0,067, ΔY = -0,128)."
         },
-        "ches_delta": 0.16752529263806526,
+        "ches_delta": 0.1439329014728213,
         "ches_reference_x": -0.3273,
         "ches_reference_y": 0.4545,
         "domain_breakdowns": {
@@ -1167,7 +1167,7 @@
             "y": 0.0625
           },
           "health": {
-            "item_count": 3,
+            "item_count": 2,
             "x": -0.5,
             "y": 0.0
           },
@@ -1177,16 +1177,16 @@
             "y": 0.6666666666666666
           },
           "security_justice": {
-            "item_count": 3,
+            "item_count": 2,
             "x": 0.0,
-            "y": 0.3333333333333333
+            "y": 0.5
           }
         },
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.4,
-        "y": 0.30357142857142855
+        "x": -0.3939393939393939,
+        "y": 0.3269230769230769
       },
       "fiscal_summary": null,
       "id": "glucksmann",
@@ -1812,10 +1812,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.057 (ΔX = -0.057, ΔY = +0.006).",
-          "fr": "Écart CHES : d = 0,057 (ΔX = -0,057, ΔY = +0,006)."
+          "en": "CHES delta: d = 0.079 (ΔX = -0.079, ΔY = +0.006).",
+          "fr": "Écart CHES : d = 0,079 (ΔX = -0,079, ΔY = +0,006)."
         },
-        "ches_delta": 0.057460484104818445,
+        "ches_delta": 0.07901854817069592,
         "ches_reference_x": 0.2,
         "ches_reference_y": -0.6727,
         "domain_breakdowns": {
@@ -1825,8 +1825,8 @@
             "y": 0.5
           },
           "economy_tax": {
-            "item_count": 5,
-            "x": 0.3,
+            "item_count": 4,
+            "x": 0.25,
             "y": 0.0
           },
           "education": {
@@ -1863,7 +1863,7 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.14285714285714285,
+        "x": 0.12121212121212122,
         "y": -0.6666666666666666
       },
       "fiscal_summary": null,
@@ -3650,10 +3650,10 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.318 (ΔX = -0.010, ΔY = -0.318).",
-          "fr": "Écart CHES : d = 0,318 (ΔX = -0,010, ΔY = -0,318)."
+          "en": "CHES delta: d = 0.332 (ΔX = -0.014, ΔY = -0.332).",
+          "fr": "Écart CHES : d = 0,332 (ΔX = -0,014, ΔY = -0,332)."
         },
-        "ches_delta": 0.31820595024257464,
+        "ches_delta": 0.3321805892581784,
         "ches_reference_x": 0.36,
         "ches_reference_y": -0.06,
         "domain_breakdowns": {
@@ -3678,7 +3678,7 @@
             "y": -0.21428571428571427
           },
           "europe_foreign": {
-            "item_count": 5,
+            "item_count": 4,
             "x": 0.5,
             "y": 0.0
           },
@@ -3688,8 +3688,8 @@
             "y": -0.5
           },
           "immigration": {
-            "item_count": 5,
-            "x": 0.5,
+            "item_count": 4,
+            "x": 0.0,
             "y": -0.5
           },
           "security_justice": {
@@ -3701,8 +3701,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.35,
-        "y": -0.3780487804878049
+        "x": 0.34615384615384615,
+        "y": -0.3918918918918919
       },
       "fiscal_summary": null,
       "id": "philippe",
@@ -4223,16 +4223,16 @@
       },
       "coordinates": {
         "calibration_notes": {
-          "en": "CHES delta: d = 0.115 (ΔX = -0.076, ΔY = -0.086).",
-          "fr": "Écart CHES : d = 0,115 (ΔX = -0,076, ΔY = -0,086)."
+          "en": "CHES delta: d = 0.172 (ΔX = -0.010, ΔY = -0.172).",
+          "fr": "Écart CHES : d = 0,172 (ΔX = -0,010, ΔY = -0,172)."
         },
-        "ches_delta": 0.11468812966834757,
+        "ches_delta": 0.17197325220530274,
         "ches_reference_x": 0.5636,
         "ches_reference_y": -0.4364,
         "domain_breakdowns": {
           "budget_debt": {
-            "item_count": 5,
-            "x": 0.8,
+            "item_count": 4,
+            "x": 0.875,
             "y": -0.5
           },
           "economy_tax": {
@@ -4251,9 +4251,9 @@
             "y": -0.5
           },
           "europe_foreign": {
-            "item_count": 5,
-            "x": -0.4,
-            "y": -0.375
+            "item_count": 3,
+            "x": -0.5,
+            "y": -0.5
           },
           "health": {
             "item_count": 4,
@@ -4266,16 +4266,16 @@
             "y": -0.8
           },
           "security_justice": {
-            "item_count": 5,
+            "item_count": 3,
             "x": 0.0,
-            "y": -0.4
+            "y": -0.6666666666666666
           }
         },
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.4880952380952381,
-        "y": -0.5227272727272727
+        "x": 0.5540540540540541,
+        "y": -0.6081081081081081
       },
       "fiscal_summary": null,
       "id": "retailleau",
@@ -4808,11 +4808,6 @@
             "x": -0.5,
             "y": 0.0
           },
-          "energy_climate": {
-            "item_count": 1,
-            "x": 0.5,
-            "y": -0.5
-          },
           "europe_foreign": {
             "item_count": 2,
             "x": 0.5,
@@ -4832,8 +4827,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": 0.19230769230769232,
-        "y": -0.21428571428571427
+        "x": 0.13636363636363635,
+        "y": -0.16666666666666666
       },
       "fiscal_summary": null,
       "id": "riner",
@@ -5853,9 +5848,9 @@
             "y": 0.21428571428571427
           },
           "europe_foreign": {
-            "item_count": 4,
-            "x": 0.0,
-            "y": 0.21428571428571427
+            "item_count": 3,
+            "x": 1.0,
+            "y": 0.3333333333333333
           },
           "health": {
             "item_count": 2,
@@ -5863,12 +5858,12 @@
             "y": 0.0
           },
           "immigration": {
-            "item_count": 4,
+            "item_count": 2,
             "x": -1.0,
-            "y": 0.125
+            "y": 1.0
           },
           "security_justice": {
-            "item_count": 3,
+            "item_count": 2,
             "x": 0.0,
             "y": 0.5
           }
@@ -5876,8 +5871,8 @@
         "marpor_delta": null,
         "marpor_reference_x": null,
         "marpor_reference_y": null,
-        "x": -0.07894736842105263,
-        "y": 0.25862068965517243
+        "x": -0.05555555555555555,
+        "y": 0.45454545454545453
       },
       "fiscal_summary": null,
       "id": "villepin",

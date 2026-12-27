@@ -30,23 +30,23 @@
     "core_item_count": 15,
     "deepen_item_count": 25,
     "total_stance_slots": 480,
-    "non_null_stance_count": 390,
-    "null_stance_count": 90,
-    "unique_verified_urls": 230,
-    "live_http_200_verified_urls": 230,
+    "non_null_stance_count": 375,
+    "null_stance_count": 105,
+    "unique_verified_urls": 221,
+    "live_http_200_verified_urls": 221,
     "ches_benchmark_candidates_count": 9,
     "ches_citation": "Rovny, J., Polk, J., Bakker, R., Hooghe, L., Jolly, S., Marks, G., Steenbergen, M., & Vachudova, M. A. (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe. Electoral Studies, 97, 102981. https://doi.org/10.1016/j.electstud.2025.102981",
     "ches_all_40_summary": {
       "benchmarked_candidate_count": 9,
-      "economic_x_pearson_r": 0.9479,
+      "economic_x_pearson_r": 0.9459,
       "economic_x_spearman_rho": 0.8667,
-      "economic_x_mae": 0.1349,
-      "economic_x_median_ae": 0.0755,
-      "galtan_y_pearson_r": 0.9808,
+      "economic_x_mae": 0.1297,
+      "economic_x_median_ae": 0.0788,
+      "galtan_y_pearson_r": 0.9781,
       "galtan_y_spearman_rho": 0.9833,
-      "galtan_y_mae": 0.1031,
-      "galtan_y_median_ae": 0.0863,
-      "mean_euclidean_delta": 0.1992,
+      "galtan_y_mae": 0.1115,
+      "galtan_y_median_ae": 0.1144,
+      "mean_euclidean_delta": 0.2069,
       "median_euclidean_delta": 0.1851,
       "min_euclidean_delta": 0.0161,
       "max_euclidean_delta": 0.4172
@@ -58,39 +58,39 @@
       "q-core-04": 0.595,
       "q-core-05": 0.1225,
       "q-core-06": 0.4219,
-      "q-core-07": 0.2222,
-      "q-core-08": 0.3223,
+      "q-core-07": 0.2314,
+      "q-core-08": 0.3525,
       "q-core-09": 0.3223,
-      "q-core-10": 0.6667,
-      "q-core-11": 0.595,
+      "q-core-10": 0.7273,
+      "q-core-11": 0.61,
       "q-core-12": 0.4125,
-      "q-core-13": 0.2222,
-      "q-core-14": 0.3086,
+      "q-core-13": 0.2314,
+      "q-core-14": 0.3681,
       "q-core-15": 0.1094,
       "q-deep-01": 0.2934,
       "q-deep-02": 0.1983,
-      "q-deep-03": 0.8125,
-      "q-deep-04": 0.5191,
+      "q-deep-03": 0.96,
+      "q-deep-04": 0.5661,
       "q-deep-05": 0.5273,
       "q-deep-06": 0.4,
       "q-deep-07": 0.2727,
       "q-deep-08": 0.4961,
       "q-deep-09": 0.2222,
-      "q-deep-10": 0.44,
+      "q-deep-10": 0.4691,
       "q-deep-11": 0.96,
-      "q-deep-12": 0.3678,
+      "q-deep-12": 0.4025,
       "q-deep-13": 0.3398,
-      "q-deep-14": 0.5833,
+      "q-deep-14": 0.64,
       "q-deep-15": 0.4444,
       "q-deep-16": 0.0347,
       "q-deep-17": 0.24,
       "q-deep-18": 0.4592,
-      "q-deep-19": 0.4722,
+      "q-deep-19": 0.54,
       "q-deep-20": 0.219,
       "q-deep-21": 0.6836,
       "q-deep-22": 0.6111,
-      "q-deep-23": 0.2525,
-      "q-deep-24": 0.3525,
+      "q-deep-23": 0.2778,
+      "q-deep-24": 0.3889,
       "q-deep-25": 0.3264
     },
     "stance_evidence_file": "data/seeds/stance_evidence.json",
@@ -728,13 +728,13 @@
         "candidate_id": "villepin",
         "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : position d’équilibre explicite sur les clauses centrales. Citation datée du 20 novembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): an explicit middle position on the core clauses. Quote dated 20 November 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : position d’équilibre explicite sur les clauses centrales. Citation datée du 20 novembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): an explicit middle position on the core clauses. Quote dated 20 November 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
-          "https://villepin.fr/"
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
         ],
-        "verbatim_quote_fr": "Huit budgets consécutifs maintiennent la France autour de 5 % de déficit, des niveaux records en temps de paix. Mais rien n’y fait et même lorsqu’on consent à des sacrifices, c’est en vain, c’est autant de hausses d’impôts ou de baisses de dépenses qui depuis près de vingt ans sont engloutis par l’inefficacité publique l’année suivante.",
+        "verbatim_quote_fr": "Baisser les dépenses publiques ou hausser les impôts sans avoir ouvert la boîte noire de notre machine fiscale, c’est la garantie de l’effort inutile, comme nous en connaissons depuis vingt ans.",
         "linked_claim_ids": []
       },
       {
@@ -1331,15 +1331,13 @@
       },
       {
         "candidate_id": "riner",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 12 octobre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): the selected statements support the item in part. Quote with an estimated date: 12 October 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.riner2027.fr/"
-        ],
-        "verbatim_quote_fr": "Renforcer la voix de la France dans les institutions européennes, réduire les normes qui entravent l’État et la compétitivité des entreprises.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -1500,15 +1498,13 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
-        ],
-        "verbatim_quote_fr": "Créer un Fonds France, fonds national de souveraineté et de solidarité",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -1762,15 +1758,13 @@
       },
       {
         "candidate_id": "retailleau",
-        "stance": 0.0,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : position d’équilibre explicite sur les clauses centrales. Citation datée du 11 septembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: an explicit middle position on the core clauses. Quote dated 11 September 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du"
-        ],
-        "verbatim_quote_fr": "Poser sans ambiguïté que le Conseil constitutionnel est compétent pour vérifier que les institutions européennes respectent les limites fixées par les traités.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -1970,15 +1964,13 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": 1.0,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent toutes les clauses centrales de l’item. Citation datée du 29 octobre 2026 (propos du candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support all core clauses of the item. Quote dated 29 October 2026 (the candidate's own words)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
-        ],
-        "verbatim_quote_fr": "Je veux, au cours du prochain quinquennat, diviser l’immigration légale par deux en limitant la délivrance de titres de séjour aux seuls motifs professionnels et aux étudiants, restreindre le regroupement familial",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -2230,15 +2222,13 @@
       },
       {
         "candidate_id": "retailleau",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation datée du 12 septembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote dated 12 September 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.avecretailleau.fr/projet/mesure/abaisser-le-seuil-du-referendum-d-initiative-partagee"
-        ],
-        "verbatim_quote_fr": "un référendum sur la mise en place de peines plancher pour les délinquants récidivistes",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -2386,15 +2376,13 @@
       },
       {
         "candidate_id": "retailleau",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation datée du 11 septembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote dated 11 September 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle"
-        ],
-        "verbatim_quote_fr": "interdiction expresse de la reconnaissance faciale en temps réel dans l'espace public à des fins de surveillance de masse",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -2434,15 +2422,13 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 20 novembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 20 November 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
-        ],
-        "verbatim_quote_fr": "Proposition 62. Créer une inspection générale interministérielle indépendante et à disposition du Premier ministre et des ministres ainsi que du Parlement. Elle aura pour mission de contrôler le bon usage de tous les deniers publics, de veiller à la discipline et au respect des règles des agents de l’État de manière indépendante du ministère de tutelle des agents, de conseiller le gouvernement sur les politiques publiques essentielles et d’évaluer l’action des administrations et la mise en œuvre des lois, en particulier au regard des impératifs écologiques et sociaux et de la qualité du service rendu aux usagers des services publics.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -2935,15 +2921,13 @@
     "q-deep-03": [
       {
         "candidate_id": "lepen",
-        "stance": -0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues rejettent l’item en partie. Citation de date estimée : 20 novembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements reject the item in part. Quote with an estimated date: 20 November 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
-        ],
-        "verbatim_quote_fr": "Le plan est équilibré par un effort des plus aisés : flat tax et remplacement de l’impôt sur la fortune immobilière par un impôt sur la fortune financière, qui épargne l’immobilier et les biens professionnels.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -3146,15 +3130,13 @@
       },
       {
         "candidate_id": "retailleau",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation datée du 16 novembre 2026 (propos du candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote dated 16 November 2026 (the candidate's own words)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.youtube.com/watch?v=omQ6RQwV_vo&t=8240s"
-        ],
-        "verbatim_quote_fr": "Et pour les jeunes, bien sûr, un pilier de retraite par capitalisation.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -4053,15 +4035,13 @@
       },
       {
         "candidate_id": "philippe",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation datée du 5 juillet 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote dated 5 July 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
-        ],
-        "verbatim_quote_fr": "Ces pays n'ont pas modifié leur constitution, ils ne sont pas sortis de la Convention européenne des droits de l'homme, ils ne sont pas sortis des traités européens. Eh bien nous ferons comme eux, en veillant notamment à ce que les étrangers délinquants soient expulsés et n'aient plus droit aux aides sociales.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -4419,15 +4399,13 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": -0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues rejettent l’item en partie. Citation datée du 29 octobre 2026 (propos du candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements reject the item in part. Quote dated 29 October 2026 (the candidate's own words)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
-        ],
-        "verbatim_quote_fr": "diviser l’immigration légale par deux",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -4662,15 +4640,13 @@
       },
       {
         "candidate_id": "glucksmann",
-        "stance": 0.0,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : position d’équilibre explicite sur les clauses centrales. Citation de date estimée : 20 octobre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): an explicit middle position on the core clauses. Quote with an estimated date: 20 October 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
-        ],
-        "verbatim_quote_fr": "Organiser une convention citoyenne sur la politique vis-à-vis des drogues, notamment la question de la légalisation du cannabis.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -5426,15 +5402,13 @@
       },
       {
         "candidate_id": "glucksmann",
-        "stance": 0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 20 octobre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 20 October 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
-        ],
-        "verbatim_quote_fr": "Mutualiser les systèmes d’information entre assurance maladie obligatoire et complémentaires santé, afin de limiter les frais de fonctionnement du double système et simplifier les remboursements pour les patients.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -6029,13 +6003,13 @@
         "candidate_id": "lisnard",
         "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 12 octobre 2025 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 12 October 2025 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 27 octobre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 27 October 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
-          "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+          "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
         ],
-        "verbatim_quote_fr": "Nous proposons d’en finir avec les surtranspositions françaises, l’alignement réglementaire avec le marché commun, et la mise en œuvre de clauses miroirs obligatoires pour les produits importés. Ce que nous interdisons ici ne doit plus être autorisé là-bas.",
+        "verbatim_quote_fr": "Sur l’accord commercial entre l’Union européenne et le Mercosur, David Lisnard défend le libre-échange tout en refusant de sacrifier l’élevage français. Il propose d’exclure cette filière de l’accord ou d’imposer des clauses miroirs garantissant des conditions de concurrence équitables.",
         "linked_claim_ids": []
       },
       {
@@ -6066,15 +6040,13 @@
       },
       {
         "candidate_id": "retailleau",
-        "stance": -0.5,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues rejettent l’item en partie. Citation datée du 8 janvier 2026 (propos du candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements reject the item in part. Quote dated 8 January 2026 (the candidate's own words)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.franceinfo.fr/economie/commerce/mercosur/mercosur-le-vote-positif-de-la-france-serait-une-sorte-d-acte-d-agression-estime-bruno-retailleau_7728055.html"
-        ],
-        "verbatim_quote_fr": "« Le vote positif de la France » pour signer l'accord de libre-échange avec les pays latino-américains du Mercosur « serait une sorte d'acte d'agression », estime jeudi 8 janvier sur France Inter le président des Républicains Bruno Retailleau. Mercredi soir, le sénateur et ancien ministre de l'Intérieur avait déjà déclaré que si Emmanuel Macron « votait pour » l'accord de libre-échange, il prendrait le « risque d'une censure du gouvernement » de Sébastien Lecornu.",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
@@ -6212,28 +6184,26 @@
       },
       {
         "candidate_id": "philippe",
-        "stance": 0.0,
+        "stance": null,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : autant de clauses centrales soutenues que rejetées. Citation datée du 4 novembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: as many core clauses supported as rejected. Quote dated 4 November 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : la vérification à la source a écarté une déclaration (auteur ou sens), et les autres ne suffisent pas à confirmer la position.",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the source check removed a statement (speaker or meaning), and the other statements do not confirm the position."
         },
-        "source_urls": [
-          "https://www.edouardphilippe.fr/actualites/a-zuydcoote-edouard-philippe-veut-reprendre-la-maitrise-de-la-frontiere-et"
-        ],
-        "verbatim_quote_fr": "La France n’est pas le sous-traitant de l’Angleterre pour garder ses frontières. Je veux reprendre le contrôle de notre frontière",
+        "source_urls": [],
+        "verbatim_quote_fr": null,
         "linked_claim_ids": []
       },
       {
         "candidate_id": "retailleau",
         "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 26 septembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 26 September 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 12 novembre 2026 (site de campagne ou programme signé).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 12 November 2026 (campaign site or signed programme)."
         },
         "source_urls": [
-          "https://www.avecretailleau.fr/projet/theme/institutions"
+          "https://www.avecretailleau.fr/projet/mesure/reprendre-le-controle-de-nos-frontieres-de-chez-nous-jusqu"
         ],
-        "verbatim_quote_fr": "Il sera simplement placé en dessous de notre Constitution, à deux conditions : la respecter, et respecter la subsidiarité.",
+        "verbatim_quote_fr": "Garantir les contrôles et le refus d'entrée via la Charte de l'ordre républicain, renforcer la Force frontière, déployer la frontière technologique",
         "linked_claim_ids": []
       },
       {
@@ -6474,16 +6444,16 @@
   },
   "computed_coordinates_preview": {
     "lepen": {
-      "x": 0.1429,
+      "x": 0.1212,
       "y": -0.6667,
-      "coded_item_count": 32,
-      "null_item_count": 8,
-      "coverage_pct": 80.0,
+      "coded_item_count": 31,
+      "null_item_count": 9,
+      "coverage_pct": 77.5,
       "domain_breakdowns": {
         "economy_tax": {
-          "x": 0.3,
+          "x": 0.25,
           "y": 0.0,
-          "item_count": 5
+          "item_count": 4
         },
         "budget_debt": {
           "x": 0.4,
@@ -6523,12 +6493,12 @@
       },
       "ches_reference_x": 0.2,
       "ches_reference_y": -0.6727,
-      "ches_dx": -0.0571,
+      "ches_dx": -0.0788,
       "ches_dy": 0.006,
-      "ches_delta": 0.0575,
+      "ches_delta": 0.079,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,057 (ΔX = -0,057, ΔY = +0,006).",
-        "en": "CHES delta: d = 0.057 (ΔX = -0.057, ΔY = +0.006)."
+        "fr": "Écart CHES : d = 0,079 (ΔX = -0,079, ΔY = +0,006).",
+        "en": "CHES delta: d = 0.079 (ΔX = -0.079, ΔY = +0.006)."
       }
     },
     "melenchon": {
@@ -6645,11 +6615,11 @@
       "calibration_notes": null
     },
     "glucksmann": {
-      "x": -0.4,
-      "y": 0.3036,
-      "coded_item_count": 28,
-      "null_item_count": 12,
-      "coverage_pct": 70.0,
+      "x": -0.3939,
+      "y": 0.3269,
+      "coded_item_count": 26,
+      "null_item_count": 14,
+      "coverage_pct": 65.0,
       "domain_breakdowns": {
         "economy_tax": {
           "x": -0.5,
@@ -6664,7 +6634,7 @@
         "health": {
           "x": -0.5,
           "y": 0.0,
-          "item_count": 3
+          "item_count": 2
         },
         "education": {
           "x": -0.5,
@@ -6688,26 +6658,26 @@
         },
         "security_justice": {
           "x": 0.0,
-          "y": 0.3333,
-          "item_count": 3
+          "y": 0.5,
+          "item_count": 2
         }
       },
       "ches_reference_x": -0.3273,
       "ches_reference_y": 0.4545,
-      "ches_dx": -0.0727,
-      "ches_dy": -0.1509,
-      "ches_delta": 0.1675,
+      "ches_dx": -0.0666,
+      "ches_dy": -0.1276,
+      "ches_delta": 0.1439,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,168 (ΔX = -0,073, ΔY = -0,151).",
-        "en": "CHES delta: d = 0.168 (ΔX = -0.073, ΔY = -0.151)."
+        "fr": "Écart CHES : d = 0,144 (ΔX = -0,067, ΔY = -0,128).",
+        "en": "CHES delta: d = 0.144 (ΔX = -0.067, ΔY = -0.128)."
       }
     },
     "philippe": {
-      "x": 0.35,
-      "y": -0.378,
-      "coded_item_count": 37,
-      "null_item_count": 3,
-      "coverage_pct": 92.5,
+      "x": 0.3462,
+      "y": -0.3919,
+      "coded_item_count": 35,
+      "null_item_count": 5,
+      "coverage_pct": 87.5,
       "domain_breakdowns": {
         "economy_tax": {
           "x": 0.625,
@@ -6737,12 +6707,12 @@
         "europe_foreign": {
           "x": 0.5,
           "y": 0.0,
-          "item_count": 5
+          "item_count": 4
         },
         "immigration": {
-          "x": 0.5,
+          "x": 0.0,
           "y": -0.5,
-          "item_count": 5
+          "item_count": 4
         },
         "security_justice": {
           "x": 0.0,
@@ -6752,20 +6722,20 @@
       },
       "ches_reference_x": 0.36,
       "ches_reference_y": -0.06,
-      "ches_dx": -0.01,
-      "ches_dy": -0.318,
-      "ches_delta": 0.3182,
+      "ches_dx": -0.0138,
+      "ches_dy": -0.3319,
+      "ches_delta": 0.3322,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,318 (ΔX = -0,010, ΔY = -0,318).",
-        "en": "CHES delta: d = 0.318 (ΔX = -0.010, ΔY = -0.318)."
+        "fr": "Écart CHES : d = 0,332 (ΔX = -0,014, ΔY = -0,332).",
+        "en": "CHES delta: d = 0.332 (ΔX = -0.014, ΔY = -0.332)."
       }
     },
     "retailleau": {
-      "x": 0.4881,
-      "y": -0.5227,
-      "coded_item_count": 39,
-      "null_item_count": 1,
-      "coverage_pct": 97.5,
+      "x": 0.5541,
+      "y": -0.6081,
+      "coded_item_count": 34,
+      "null_item_count": 6,
+      "coverage_pct": 85.0,
       "domain_breakdowns": {
         "economy_tax": {
           "x": 0.8,
@@ -6773,9 +6743,9 @@
           "item_count": 5
         },
         "budget_debt": {
-          "x": 0.8,
+          "x": 0.875,
           "y": -0.5,
-          "item_count": 5
+          "item_count": 4
         },
         "health": {
           "x": -0.25,
@@ -6793,9 +6763,9 @@
           "item_count": 5
         },
         "europe_foreign": {
-          "x": -0.4,
-          "y": -0.375,
-          "item_count": 5
+          "x": -0.5,
+          "y": -0.5,
+          "item_count": 3
         },
         "immigration": {
           "x": 0.5,
@@ -6804,18 +6774,18 @@
         },
         "security_justice": {
           "x": 0.0,
-          "y": -0.4,
-          "item_count": 5
+          "y": -0.6667,
+          "item_count": 3
         }
       },
       "ches_reference_x": 0.5636,
       "ches_reference_y": -0.4364,
-      "ches_dx": -0.0755,
-      "ches_dy": -0.0863,
-      "ches_delta": 0.1147,
+      "ches_dx": -0.0095,
+      "ches_dy": -0.1717,
+      "ches_delta": 0.172,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,115 (ΔX = -0,076, ΔY = -0,086).",
-        "en": "CHES delta: d = 0.115 (ΔX = -0.076, ΔY = -0.086)."
+        "fr": "Écart CHES : d = 0,172 (ΔX = -0,010, ΔY = -0,172).",
+        "en": "CHES delta: d = 0.172 (ΔX = -0.010, ΔY = -0.172)."
       }
     },
     "attal": {
@@ -6935,11 +6905,11 @@
       }
     },
     "riner": {
-      "x": 0.1923,
-      "y": -0.2143,
-      "coded_item_count": 9,
-      "null_item_count": 31,
-      "coverage_pct": 22.5,
+      "x": 0.1364,
+      "y": -0.1667,
+      "coded_item_count": 8,
+      "null_item_count": 32,
+      "coverage_pct": 20.0,
       "domain_breakdowns": {
         "economy_tax": {
           "x": 0.5,
@@ -6961,11 +6931,6 @@
           "y": 0.0,
           "item_count": 1
         },
-        "energy_climate": {
-          "x": 0.5,
-          "y": -0.5,
-          "item_count": 1
-        },
         "europe_foreign": {
           "x": 0.5,
           "y": 0.0,
@@ -6985,11 +6950,11 @@
       "calibration_notes": null
     },
     "villepin": {
-      "x": -0.0789,
-      "y": 0.2586,
-      "coded_item_count": 30,
-      "null_item_count": 10,
-      "coverage_pct": 75.0,
+      "x": -0.0556,
+      "y": 0.4545,
+      "coded_item_count": 26,
+      "null_item_count": 14,
+      "coverage_pct": 65.0,
       "domain_breakdowns": {
         "economy_tax": {
           "x": -0.25,
@@ -7017,19 +6982,19 @@
           "item_count": 4
         },
         "europe_foreign": {
-          "x": 0.0,
-          "y": 0.2143,
-          "item_count": 4
+          "x": 1.0,
+          "y": 0.3333,
+          "item_count": 3
         },
         "immigration": {
           "x": -1.0,
-          "y": 0.125,
-          "item_count": 4
+          "y": 1.0,
+          "item_count": 2
         },
         "security_justice": {
           "x": 0.0,
           "y": 0.5,
-          "item_count": 3
+          "item_count": 2
         }
       },
       "ches_reference_x": null,

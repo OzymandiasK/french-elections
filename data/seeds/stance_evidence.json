@@ -6155,11 +6155,12 @@
       "cell": "glucksmann|q-deep-14",
       "candidate_id": "glucksmann",
       "item_id": "q-deep-14",
-      "value": 0.0,
+      "value": null,
       "value_reason": "balance_only",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "date_estimated",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -6169,15 +6170,7 @@
           "final": "balance"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261210154149/https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
-        "date": "2026-10-20",
-        "doc_id": null,
-        "level": "S3",
-        "text": "Organiser une convention citoyenne sur la politique vis-à-vis des drogues, notamment la question de la légalisation du cannabis.",
-        "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -6357,11 +6350,12 @@
       "cell": "glucksmann|q-deep-19",
       "candidate_id": "glucksmann",
       "item_id": "q-deep-19",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "date_estimated",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -6371,15 +6365,7 @@
           "final": "support_partial"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261210154149/https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
-        "date": "2026-10-20",
-        "doc_id": null,
-        "level": "S3",
-        "text": "Mutualiser les systèmes d’information entre assurance maladie obligatoire et complémentaires santé, afin de limiter les frais de fonctionnement du double système et simplifier les remboursements pour les patients.",
-        "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -7380,11 +7366,12 @@
       "cell": "lepen|q-deep-03",
       "candidate_id": "lepen",
       "item_id": "q-deep-03",
-      "value": -0.5,
+      "value": null,
       "value_reason": "oppose_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "date_estimated",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -7394,15 +7381,7 @@
           "final": "oppose_partial"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261219184405/https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
-        "date": "2026-11-20",
-        "doc_id": null,
-        "level": "S2",
-        "text": "Le plan est équilibré par un effort des plus aisés : flat tax et remplacement de l’impôt sur la fortune immobilière par un impôt sur la fortune financière, qui épargne l’immobilier et les biens professionnels.",
-        "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -10087,6 +10066,7 @@
         "before_candidacy",
         "changed",
         "date_estimated",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -10102,13 +10082,13 @@
         }
       },
       "quote": {
-        "archive_url": "http://web.archive.org/web/20261216163527/https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
-        "date": "2025-10-12",
+        "archive_url": "https://web.archive.org/web/20261219120908/https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/",
+        "date": "2026-10-27",
         "doc_id": null,
+        "gates_checked_on": "2026-12-27",
         "level": "S3",
-        "text": "Nous proposons d’en finir avec les surtranspositions françaises, l’alignement réglementaire avec le marché commun, et la mise en œuvre de clauses miroirs obligatoires pour les produits importés. Ce que nous interdisons ici ne doit plus être autorisé là-bas.",
-        "url": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
-        "gates_checked_on": "2026-12-20"
+        "text": "Sur l’accord commercial entre l’Union européenne et le Mercosur, David Lisnard défend le libre-échange tout en refusant de sacrifier l’élevage français. Il propose d’exclure cette filière de l’accord ou d’imposer des clauses miroirs garantissant des conditions de concurrence équitables.",
+        "url": "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
       },
       "quotes_other_side": [],
       "history": [
@@ -13502,10 +13482,11 @@
       "cell": "philippe|q-deep-10",
       "candidate_id": "philippe",
       "item_id": "q-deep-10",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -13520,15 +13501,7 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261214012043/https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena",
-        "date": "2026-07-05",
-        "doc_id": null,
-        "level": "S2",
-        "text": "Ces pays n'ont pas modifié leur constitution, ils ne sont pas sortis de la Convention européenne des droits de l'homme, ils ne sont pas sortis des traités européens. Eh bien nous ferons comme eux, en veillant notamment à ce que les étrangers délinquants soient expulsés et n'aient plus droit aux aides sociales.",
-        "url": "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -14151,10 +14124,12 @@
       "cell": "philippe|q-deep-24",
       "candidate_id": "philippe",
       "item_id": "q-deep-24",
-      "value": 0.0,
+      "value": null,
       "value_reason": "mixed_equal",
-      "null_type": null,
-      "flags": [],
+      "null_type": "null_source_check",
+      "flags": [
+        "source_check"
+      ],
       "clause_codes": {
         "A": {
           "a": "oppose_partial",
@@ -14172,24 +14147,8 @@
           "final": "support_partial"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261214012937/https://www.edouardphilippe.fr/actualites/a-zuydcoote-edouard-philippe-veut-reprendre-la-maitrise-de-la-frontiere-et",
-        "date": "2026-11-04",
-        "doc_id": "d-15e8a6154d1affdb",
-        "level": "S2",
-        "text": "La France n’est pas le sous-traitant de l’Angleterre pour garder ses frontières. Je veux reprendre le contrôle de notre frontière",
-        "url": "https://www.edouardphilippe.fr/actualites/a-zuydcoote-edouard-philippe-veut-reprendre-la-maitrise-de-la-frontiere-et"
-      },
-      "quotes_other_side": [
-        {
-          "archive_url": "http://web.archive.org/web/20261214012043/https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena",
-          "date": "2026-07-05",
-          "doc_id": "d-faf9bcccf8998866",
-          "level": "S2",
-          "text": "Ces pays n'ont pas modifié leur constitution, ils ne sont pas sortis de la Convention européenne des droits de l'homme, ils ne sont pas sortis des traités européens. Eh bien nous ferons comme eux",
-          "url": "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
-        }
-      ],
+      "quote": null,
+      "quotes_other_side": [],
       "history": [],
       "not_verified": [],
       "n": {
@@ -14654,12 +14613,13 @@
       "cell": "retailleau|q-core-10",
       "candidate_id": "retailleau",
       "item_id": "q-core-10",
-      "value": 0.0,
+      "value": null,
       "value_reason": "balance_only",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "changed",
-        "contradiction"
+        "contradiction",
+        "source_check"
       ],
       "clause_codes": {
         "A": {
@@ -14678,24 +14638,8 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261214015932/https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du",
-        "date": "2026-09-11",
-        "doc_id": "d-de1f1488cc909c38",
-        "level": "S2",
-        "text": "Poser sans ambiguïté que le Conseil constitutionnel est compétent pour vérifier que les institutions européennes respectent les limites fixées par les traités.",
-        "url": "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du"
-      },
-      "quotes_other_side": [
-        {
-          "archive_url": "http://web.archive.org/web/20261217044749/https://www.avecretailleau.fr/projet/mesure/proteger-les-donnees-sensibles-sous-juridiction-europeenne",
-          "date": "2026-09-01",
-          "doc_id": "d-d5d7fc6bff03bc12",
-          "level": "S2",
-          "text": "Créer, sous autorité publique, de grands espaces de données sectoriels souverains dans les domaines stratégiques, consolidés au niveau européen sous une marque unifiée, EuroDatas.",
-          "url": "https://www.avecretailleau.fr/projet/mesure/proteger-les-donnees-sensibles-sous-juridiction-europeenne"
-        }
-      ],
+      "quote": null,
+      "quotes_other_side": [],
       "history": [
         {
           "codes": {
@@ -14816,10 +14760,12 @@
       "cell": "retailleau|q-core-13",
       "candidate_id": "retailleau",
       "item_id": "q-core-13",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
-      "flags": [],
+      "null_type": "null_source_check",
+      "flags": [
+        "source_check"
+      ],
       "clause_codes": {
         "A": {
           "a": "support_partial",
@@ -14837,14 +14783,7 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": null,
-        "date": "2026-09-12",
-        "doc_id": "d-d2dc80859880d560",
-        "level": "S2",
-        "text": "un référendum sur la mise en place de peines plancher pour les délinquants récidivistes",
-        "url": "https://www.avecretailleau.fr/projet/mesure/abaisser-le-seuil-du-referendum-d-initiative-partagee"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -14860,10 +14799,12 @@
       "cell": "retailleau|q-core-14",
       "candidate_id": "retailleau",
       "item_id": "q-core-14",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
-      "flags": [],
+      "null_type": "null_source_check",
+      "flags": [
+        "source_check"
+      ],
       "clause_codes": {
         "A": {
           "a": null,
@@ -14881,14 +14822,7 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261215005618/https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle",
-        "date": "2026-09-11",
-        "doc_id": "d-2ce5978b42a5d756",
-        "level": "S2",
-        "text": "interdiction expresse de la reconnaissance faciale en temps réel dans l'espace public à des fins de surveillance de masse",
-        "url": "https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [
@@ -15090,10 +15024,12 @@
       "cell": "retailleau|q-deep-04",
       "candidate_id": "retailleau",
       "item_id": "q-deep-04",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
-      "flags": [],
+      "null_type": "null_source_check",
+      "flags": [
+        "source_check"
+      ],
       "clause_codes": {
         "A": {
           "a": "support",
@@ -15101,14 +15037,7 @@
           "final": "support_partial"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261204135630/https://www.youtube.com/watch?v=omQ6RQwV_vo",
-        "date": "2026-11-16",
-        "doc_id": "d-c0f5c35f85fb5c3f",
-        "level": "S1",
-        "text": "Et pour les jeunes, bien sûr, un pilier de retraite par capitalisation.",
-        "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo&t=8240s"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [
@@ -15748,6 +15677,7 @@
       "flags": [
         "before_candidacy",
         "date_estimated",
+        "source_check",
         "supplement",
         "weaker_later"
       ],
@@ -15769,22 +15699,23 @@
         }
       },
       "quote": {
-        "archive_url": "http://web.archive.org/web/20261216235358/https://www.avecretailleau.fr/projet/faq",
+        "archive_url": "https://web.archive.org/web/20261224142403/https://www.avecretailleau.fr/projet/faq",
         "date": "2026-10-17",
         "doc_id": null,
+        "gates_checked_on": "2026-12-27",
         "level": "S2",
         "text": "Aucun territoire ne doit rester sans médecin. Le projet mise sur la régulation de l'installation là où l'offre manque, la revalorisation des carrières hospitalières et le soutien aux maisons de santé pluriprofessionnelles. La proximité du soin est une exigence républicaine, pas une variable d'ajustement budgétaire.",
-        "url": "https://www.avecretailleau.fr/projet/faq",
-        "gates_checked_on": "2026-12-20"
+        "url": "https://www.avecretailleau.fr/projet/faq"
       },
       "quotes_other_side": [
         {
-          "archive_url": null,
-          "date": "2025-09-03",
+          "archive_url": "https://web.archive.org/web/20261109080419/https://republicains.fr/actualites/2025/08/28/bruno-retailleau-la-france-nest-pas-condamnee-au-chaos/",
+          "date": "2025-08-28",
           "doc_id": null,
+          "gates_checked_on": "2026-12-27",
           "level": "S3",
-          "text": "Diminuer les franchises médicales sans toucher à la gratuité des soins pour les clandestins, c’est pour nous inconcevable.",
-          "url": "https://republicains.fr/actualites/2025/09/03/bruno-retailleau-le-pays-avant-tout-pourquoi-nous-devons-voter-contre-les-ingenieurs-du-chaos/"
+          "text": "Nous sommes un des pays d’Europe où le reste à charge est le plus faible. On ne peut plus faire le « tout gratuit », il faut augmenter la franchise, c’est absolument nécessaire. C’est une question de responsabilité.",
+          "url": "https://republicains.fr/actualites/2025/08/28/bruno-retailleau-la-france-nest-pas-condamnee-au-chaos/"
         }
       ],
       "history": [],
@@ -15883,12 +15814,13 @@
       "cell": "retailleau|q-deep-23",
       "candidate_id": "retailleau",
       "item_id": "q-deep-23",
-      "value": -0.5,
+      "value": null,
       "value_reason": "oppose_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "before_candidacy",
         "changed",
+        "source_check",
         "supplement",
         "weaker_later"
       ],
@@ -15904,15 +15836,7 @@
           "final": "oppose"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20260108090621/https://www.franceinfo.fr/economie/commerce/mercosur/mercosur-le-vote-positif-de-la-france-serait-une-sorte-d-acte-d-agression-estime-bruno-retailleau_7728055.html",
-        "date": "2026-01-08",
-        "doc_id": null,
-        "level": "S1",
-        "text": "« Le vote positif de la France » pour signer l'accord de libre-échange avec les pays latino-américains du Mercosur « serait une sorte d'acte d'agression », estime jeudi 8 janvier sur France Inter le président des Républicains Bruno Retailleau. Mercredi soir, le sénateur et ancien ministre de l'Intérieur avait déjà déclaré que si Emmanuel Macron « votait pour » l'accord de libre-échange, il prendrait le « risque d'une censure du gouvernement » de Sébastien Lecornu.",
-        "url": "https://www.franceinfo.fr/economie/commerce/mercosur/mercosur-le-vote-positif-de-la-france-serait-une-sorte-d-acte-d-agression-estime-bruno-retailleau_7728055.html",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [
         {
@@ -15947,7 +15871,8 @@
       "value_reason": "support_part",
       "null_type": null,
       "flags": [
-        "date_estimated"
+        "date_estimated",
+        "source_check"
       ],
       "clause_codes": {
         "A": {
@@ -15967,12 +15892,12 @@
         }
       },
       "quote": {
-        "archive_url": "http://web.archive.org/web/20261214020456/https://www.avecretailleau.fr/projet/theme/institutions",
-        "date": "2026-09-26",
-        "doc_id": "d-00813f890d14c219",
+        "archive_url": null,
+        "date": "2026-11-12",
+        "doc_id": "d-e69c832dc7698002",
         "level": "S2",
-        "text": "Il sera simplement placé en dessous de notre Constitution, à deux conditions : la respecter, et respecter la subsidiarité.",
-        "url": "https://www.avecretailleau.fr/projet/theme/institutions"
+        "text": "Garantir les contrôles et le refus d'entrée via la Charte de l'ordre républicain, renforcer la Force frontière, déployer la frontière technologique",
+        "url": "https://www.avecretailleau.fr/projet/mesure/reprendre-le-controle-de-nos-frontieres-de-chez-nous-jusqu"
       },
       "quotes_other_side": [],
       "history": [],
@@ -16259,14 +16184,15 @@
       "cell": "riner|q-core-07",
       "candidate_id": "riner",
       "item_id": "q-core-07",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "before_candidacy",
         "coverage_v034",
         "date_estimated",
         "post_hoc_46",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -16286,15 +16212,7 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": "https://web.archive.org/web/20261219173705/https://www.riner2027.fr/",
-        "date": "2026-10-12",
-        "doc_id": null,
-        "level": "S2",
-        "text": "Renforcer la voix de la France dans les institutions européennes, réduire les normes qui entravent l’État et la compétitivité des entreprises.",
-        "url": "https://www.riner2027.fr/",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -19511,6 +19429,7 @@
         "contradiction",
         "coverage_v034",
         "post_hoc_46",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -19526,13 +19445,13 @@
         }
       },
       "quote": {
-        "archive_url": "https://web.archive.org/web/20261123081950/https://villepin.fr/",
+        "archive_url": "https://web.archive.org/web/20261221153230/https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
         "date": "2026-11-20",
         "doc_id": null,
-        "level": "S2",
-        "text": "Huit budgets consécutifs maintiennent la France autour de 5 % de déficit, des niveaux records en temps de paix. Mais rien n’y fait et même lorsqu’on consent à des sacrifices, c’est en vain, c’est autant de hausses d’impôts ou de baisses de dépenses qui depuis près de vingt ans sont engloutis par l’inefficacité publique l’année suivante.",
-        "url": "https://villepin.fr/",
-        "gates_checked_on": "2026-12-20"
+        "gates_checked_on": "2026-12-27",
+        "level": "S3",
+        "text": "Baisser les dépenses publiques ou hausser les impôts sans avoir ouvert la boîte noire de notre machine fiscale, c’est la garantie de l’effort inutile, comme nous en connaissons depuis vingt ans.",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
       },
       "quotes_other_side": [],
       "history": [
@@ -19739,12 +19658,13 @@
       "cell": "villepin|q-core-08",
       "candidate_id": "villepin",
       "item_id": "q-core-08",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "date_estimated",
-        "party_only"
+        "party_only",
+        "source_check"
       ],
       "clause_codes": {
         "A": {
@@ -19763,14 +19683,7 @@
           "final": null
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261128221245/https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html",
-        "date": "2026-12-19",
-        "doc_id": "d-d38ce89d9948a7de",
-        "level": "S3",
-        "text": "Créer un Fonds France, fonds national de souveraineté et de solidarité",
-        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -19882,11 +19795,12 @@
       "cell": "villepin|q-core-11",
       "candidate_id": "villepin",
       "item_id": "q-core-11",
-      "value": 1.0,
+      "value": null,
       "value_reason": "support_all",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
-        "before_candidacy"
+        "before_candidacy",
+        "source_check"
       ],
       "clause_codes": {
         "A": {
@@ -19895,14 +19809,7 @@
           "final": "support"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261116161540/https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique",
-        "date": "2026-10-29",
-        "doc_id": "d-eca6fcdaa2ecbb0b",
-        "level": "S1",
-        "text": "Je veux, au cours du prochain quinquennat, diviser l’immigration légale par deux en limitant la délivrance de titres de séjour aux seuls motifs professionnels et aux étudiants, restreindre le regroupement familial",
-        "url": "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -19997,11 +19904,12 @@
       "cell": "villepin|q-core-14",
       "candidate_id": "villepin",
       "item_id": "q-core-14",
-      "value": 0.5,
+      "value": null,
       "value_reason": "support_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "date_estimated",
+        "source_check",
         "supplement"
       ],
       "clause_codes": {
@@ -20021,15 +19929,7 @@
           "final": "support_partial"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261208073827/https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
-        "date": "2026-11-20",
-        "doc_id": null,
-        "level": "S3",
-        "text": "Proposition 62. Créer une inspection générale interministérielle indépendante et à disposition du Premier ministre et des ministres ainsi que du Parlement. Elle aura pour mission de contrôler le bon usage de tous les deniers publics, de veiller à la discipline et au respect des règles des agents de l’État de manière indépendante du ministère de tutelle des agents, de conseiller le gouvernement sur les politiques publiques essentielles et d’évaluer l’action des administrations et la mise en œuvre des lois, en particulier au regard des impératifs écologiques et sociaux et de la qualité du service rendu aux usagers des services publics.",
-        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
-        "gates_checked_on": "2026-12-20"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -20533,12 +20433,13 @@
       "cell": "villepin|q-deep-12",
       "candidate_id": "villepin",
       "item_id": "q-deep-12",
-      "value": -0.5,
+      "value": null,
       "value_reason": "oppose_part",
-      "null_type": null,
+      "null_type": "null_source_check",
       "flags": [
         "before_candidacy",
-        "party_only"
+        "party_only",
+        "source_check"
       ],
       "clause_codes": {
         "A": {
@@ -20557,14 +20458,7 @@
           "final": "support"
         }
       },
-      "quote": {
-        "archive_url": "http://web.archive.org/web/20261116161540/https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique",
-        "date": "2026-10-29",
-        "doc_id": "d-eca6fcdaa2ecbb0b",
-        "level": "S1",
-        "text": "diviser l’immigration légale par deux",
-        "url": "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
-      },
+      "quote": null,
       "quotes_other_side": [],
       "history": [],
       "not_verified": [],
@@ -22762,5 +22656,6 @@
       },
       "owner_review_open": false
     }
-  ]
+  ],
+  "source_check_sha256": "39a373ce58ebc231e7e2a933918367724f65149f8adc0b4de3de289957e7fe60"
 }

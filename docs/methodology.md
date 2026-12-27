@@ -1,7 +1,7 @@
 # Scientific Methodology & Epistemic Specification
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
-**Version:** 0.8.0 (Updated 2026-12-21, claims data v0.3.3, positions data v0.3.4)
+**Version:** 0.9.0 (Updated 2026-12-27, claims data v0.3.3, positions data v0.3.4)
 
 ---
 
@@ -241,6 +241,20 @@ Two later searches filled cells that the main run left `null`. They use statemen
   - One part used old quotes and open pages. Its agreement check failed (kappa 0.554, limit 0.67). Only cells that both coders valued were kept. This rule came after the result, and each rationale says so.
   - One part used the captions of videos. Its agreement check passed. Each quote also needs G11.
 
-### 7.6 Replay
+### 7.6 Source check before the release
+
+Gate G4 (the speaker level) passed one sentence of another candidate. For this reason, two more models read every statement behind a value again (deviation 50, 2026-12-27).
+
+- **Scope:** 873 statements of 390 positions.
+- **Readers:** Claude Sonnet 5.6 and Gemini Neon High. They see the page address, the title and the text around the quote. They do not see our value, our codes or the other reader.
+- **Questions:** whose words are these, and what do they say about the quiz statement?
+- **Judge:** Claude Opus 5.6 decides when the results of the readers differ, or when a speaker is unclear (62 statements). For a speech in a parliament, the judge also sees the speaker name of the official record.
+- **Rejection:** a statement fails if another person or body speaks, if it is not about the statement, or if it goes the other way than our codes. 44 statements failed.
+- **Effect:** the script computes the position again without the failed statement. If the value is not the same, the position becomes empty. No value changes to another value.
+- **Result:** 15 positions became empty and 4 got another public quote. 375 positions stay.
+- **Agreement of the readers:** the same speaker class for 92.1 % of the statements (kappa 0.882), and the same pass or fail result for 97.0 % (kappa 0.660).
+- **Limit:** the check looks at the side of a statement, not at its strength (0.5 or 1). Models can also share an error.
+
+### 7.7 Replay
 
 The scripts and the frozen files give the same values again. The stored requests and answers of the video check make the replay possible. Model reading is not fully deterministic. The report publishes the measured difference between runs.
