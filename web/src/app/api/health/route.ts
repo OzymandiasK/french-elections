@@ -4,9 +4,9 @@ import { NextResponse } from "next/server";
  * Lightweight zero-cookie liveness and readiness probe for Cloud Run (`europe-west9`)
  * and local container verification.
  *
- * Strictly adheres to CNIL / GDPR Art. 9 invariants:
+ * Privacy rules of this code (the Cloud Run request log is separate):
  * - Zero cookies read or set (`Set-Cookie` is never emitted).
- * - Zero request metadata or PII inspected.
+ * - This code does not read request metadata.
  * - Does not instantiate Firestore or perform upstream I/O so liveness probes stay
  *   fast and cost-free even when Cloud Run scales from zero.
  */

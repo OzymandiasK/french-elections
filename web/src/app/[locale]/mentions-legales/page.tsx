@@ -165,7 +165,7 @@ export default async function MentionsLegalesPage({
         </dl>
       </section>
 
-      {/* 02 · Politique de confidentialité (CNIL / RGPD, art. 9) */}
+      {/* 02 · Vie privée */}
       <section
         id="confidentialite-cnil"
         aria-labelledby="privacy-heading"

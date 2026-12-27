@@ -31,7 +31,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 /**
  * In-memory editorial theme provider for Edition I / Édition Nuit.
  *
- * Privacy and CNIL / GDPR Art. 9 compliance:
+ * Privacy:
  * - Zero cookies and zero client-side browser persistence are read or written.
  * - Before any explicit reader override, `data-theme` is intentionally left
  *   unset on `<html>` so CSS `@media (prefers-color-scheme: dark)` rules paint

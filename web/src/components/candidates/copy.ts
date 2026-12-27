@@ -394,7 +394,7 @@ export const CANDIDATE_COPY = {
     claimStanceContextual: "Contexte",
 
     // YouTube zero-cookie facade
-    ytKicker: "Extrait vidéo vérifié · Sans cookie",
+    ytKicker: "Extrait vidéo vérifié · Chargé à votre clic",
     ytTimestampLabel: "Repère temporel",
     ytPrivacyNote:
       "Aucun traceur ni cookie YouTube n’est chargé avant votre clic (lecteur youtube-nocookie.com).",
@@ -621,7 +621,7 @@ export const CANDIDATE_COPY = {
     claimStanceContextual: "Contextual",
 
     // YouTube zero-cookie facade
-    ytKicker: "Verified video excerpt · Zero-cookie",
+    ytKicker: "Verified video excerpt · Loads on your click",
     ytTimestampLabel: "Timestamp",
     ytPrivacyNote:
       "Zero YouTube cookies or requests load until you click (served via youtube-nocookie.com).",

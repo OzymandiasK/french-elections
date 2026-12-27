@@ -176,17 +176,17 @@ const FR_COPY: QuizCopy = {
   introMethodology:
     `Les propositions sont formulées à polarité équilibrée (moitié orientées vers un pôle, moitié vers l’autre) pour neutraliser le biais d’acquiescement. Chaque question rapporte des points selon le sens et l’intensité des deux réponses, puis le classement en fait la moyenne pondérée\u202F: deux désaccords opposés ne s’annulent jamais.`,
   introBlindPledge:
-    `Protocole strictement anonyme${NNBSP}: zéro compte, zéro cookie, zéro adresse IP stockée. Vos réponses individuelles ne quittent jamais votre navigateur.`,
+    "Sans compte ni cookie. Quand vos résultats s’affichent, vos réponses, votre position et votre premier candidat sont envoyés à notre serveur, qui les ajoute à des compteurs. Le journal de Google garde 30 jours l’adresse IP, le navigateur et l’heure de l’envoi, pas les réponses.",
   introViewResultsCta: "Voir les résultats des répondants",
   introHideResultsCta: "Masquer les résultats des répondants",
   browseResultsBannerSub:
-    `Résultats agrégés et anonymes de l’ensemble des répondants du site (aucune réponse individuelle n’est consultable ni stockée).`,
-  browseResultsLoading: "Chargement des agrégats anonymes…",
+    "Totaux de l’ensemble des répondants du site (aucune réponse individuelle n’est consultable ici).",
+  browseResultsLoading: "Chargement des totaux…",
   browseHistogramsSub:
-    "Répartition agrégée et anonyme des réponses sur les propositions du questionnaire (échantillon web volontaire).",
+    "Répartition agrégée des réponses sur les propositions du questionnaire (échantillon web volontaire).",
   browseHistogramsGatedNote: (current, threshold) =>
-    `Les distributions agrégées du site s’affichent automatiquement dès ${threshold} participations complètes afin de respecter le seuil de confidentialité CNIL (${current} / ${threshold} enregistrées).`,
-  browseResultsCountBadge: (count) => `${count} participations anonymes enregistrées`,
+    `Les distributions agrégées du site s’affichent automatiquement dès ${threshold} participations complètes, notre seuil de confidentialité (${current} / ${threshold} enregistrées).`,
+  browseResultsCountBadge: (count) => `${count} participations enregistrées`,
   browseStartQuizCta: "Répondre au questionnaire",
   introStep1Title: "1. Quinze propositions à l’aveugle",
   introStep1Body:
@@ -200,7 +200,7 @@ const FR_COPY: QuizCopy = {
   keyboardLegendTitle: "Raccourcis clavier",
   keyboardLegendBody:
     `Touches 1 à 5 pour répondre · S pour passer · P pour doubler le poids (2×) · ← / → pour naviguer.`,
-  sharedBannerKicker: "POSITION PARTAGÉE · LIEN ANONYME",
+  sharedBannerKicker: "POSITION PARTAGÉE · LIEN SANS ÉTAT",
   sharedBannerHeading: "Une position de boussole a été partagée avec vous",
   sharedBannerSub:
     `Ce lien sans état contient uniquement des coordonnées arrondies et au plus trois pourcentages de proximité, sans aucune réponse individuelle. Répondez au questionnaire à l’aveugle pour situer vos propres convictions.`,
@@ -240,11 +240,11 @@ const FR_COPY: QuizCopy = {
   densityToggleOn: "Masquer la densité des répondants",
   densityToggleOff: "Afficher la densité des répondants",
   densityLayerLegend: (n) =>
-    `Contours de densité anonyme (grille 20×20 · ${n} participations web volontaires)`,
+    `Contours de densité (grille 20×20 · ${n} participations web volontaires)`,
   densityThresholdTitle: (current, threshold) =>
-    `Couche de densité en attente du seuil CNIL (${current} / ${threshold})`,
+    `Couche de densité en attente de notre seuil de participations (${current} / ${threshold})`,
   densityThresholdBody:
-    `Par protection contre toute ré-identification (CNIL / RGPD art. 9), la carte de densité anonyme ne s’affiche qu’à partir de 25 participations complètes. Ces données reflètent un échantillon web volontaire, non un sondage représentatif.`,
+    `Pour limiter le risque de ré-identification, la carte de densité ne s’affiche qu’à partir de 25 participations complètes. Ces données reflètent un échantillon web volontaire, non un sondage représentatif.`,
   optInDisclaimerBadge:
     "Échantillon web volontaire · non représentatif de l’électorat français",
   compassMicroKey:
@@ -268,7 +268,7 @@ const FR_COPY: QuizCopy = {
   checkpointBody:
     "Vous pouvez découvrir vos résultats immédiatement, ou poursuivre l’affinage sans biais (+1 à 25 questions à fort pouvoir discriminant, arrêt possible à tout moment).",
   checkpointAntiBiasNote:
-    `Aucun candidat ni coordonnée n’est révélé tant que vous affinez${NNBSP}: vos réponses complémentaires restent protégées contre tout biais d’ancrage ou de confirmation.`,
+    `Aucun candidat ni coordonnée n’est révélé tant que vous affinez${NNBSP}: vos réponses complémentaires restent protégées contre tout biais d’ancrage ou de confirmation. Ouvrir vos résultats envoie vos réponses, votre position et votre premier candidat à nos compteurs. Le journal de Google garde 30 jours l’adresse IP et l’heure de l’envoi.`,
   checkpointContinueCta: (remaining) =>
     `Poursuivre l’affinage (+1 à ${remaining} questions)`,
   checkpointResultsCta: "Voir mes résultats maintenant",
@@ -284,7 +284,7 @@ const FR_COPY: QuizCopy = {
   deepenResultsActionCta: (remaining) =>
     `Affiner davantage (+1 à ${remaining} questions)`,
   deepenPostResultsNotice:
-    "Affinage complémentaire depuis vos résultats\u202F: chaque nouvelle réponse ajuste votre position sans double compte.",
+    "Affinage complémentaire depuis vos résultats\u202F: chaque nouvelle réponse ajuste votre position, puis part vers nos compteurs à votre retour aux résultats, sans double compte.",
   matchesHeading: "Proximité par candidat, véracité et sondages",
   matchesSubhead: (codedCount) =>
     `Moyenne pondérée sur au plus ${codedCount} propositions documentées\u202F: réponse identique 100\u202F%, même sens 75\u202F%, un seul avis neutre 25\u202F%, sens opposé 0\u202F%. Les priorités 2× comptent double, les «\u202FSans opinion\u202F» sont exclus.`,
@@ -323,7 +323,7 @@ const FR_COPY: QuizCopy = {
   alignmentAgree: "Convergence",
   alignmentPartial: "Nuance",
   alignmentDisagree: "Divergence",
-  distributionsSectionKicker: "AGRÉGATS ANONYMES · ÉCHANTILLON WEB VOLONTAIRE",
+  distributionsSectionKicker: "RÉPONSES AGRÉGÉES · ÉCHANTILLON WEB VOLONTAIRE",
   distributionsSectionTitle: "Comment répondent les autres participants\u202F?",
   histogramsHeading: "Distributions par question",
   histogramsSub:
@@ -334,7 +334,7 @@ const FR_COPY: QuizCopy = {
   histogramsYourPick: "Vous",
   histogramsPriorityCount: (pct) => `Prioritaire 2×\u202F: ${pct}`,
   histogramsGatedNote: (current, threshold) =>
-    `Distributions agrégées masquées sous le seuil CNIL de ${threshold} participations (${current} / ${threshold} enregistrées). Votre propre réponse reste affichée à titre de repère.`,
+    `Distributions agrégées masquées sous notre seuil de ${threshold} participations (${current} / ${threshold} enregistrées). Votre propre réponse reste affichée à titre de repère.`,
   topMatchHeading: "Répartition du 1er rapprochement",
   topMatchSub:
     "Part de chaque candidature arrivant en tête des proximités au sein de l’échantillon web volontaire.",
@@ -343,21 +343,21 @@ const FR_COPY: QuizCopy = {
   topMatchYourLeader: "Votre 1re proximité",
   topMatchShareLabel: (pct, count) => `${pct} (${count})`,
   shareSectionKicker: "PARTAGE SANS TRACEUR & CONTEXTE SCIENTIFIQUE",
-  shareSectionTitle: "Exporter votre carte anonyme",
+  shareSectionTitle: "Exporter votre carte",
   sharePrivacyPledge:
-    "Zéro donnée personnelle\u202F: l’image PNG (1\u202F200 × 630) et le lien contiennent exclusivement vos coordonnées quantifiées (X, Y) et vos trois principaux pourcentages de proximité, jamais vos réponses individuelles.",
+    "L’image PNG (1\u202F200 × 630) et le lien contiennent votre position arrondie (X, Y) et au plus trois pourcentages de proximité, jamais vos réponses individuelles. Si une personne ouvre le lien, le journal de Google garde 30 jours son adresse IP et le contenu du lien.",
   shareMaskedNote:
     "Le Mode Masqué est actif\u202F: la carte exportée voile également les noms de candidats par leurs codes anonymes.",
   shareDownloadPng: "Télécharger la carte PNG",
   shareDownloadingPng: "Génération en cours…",
   shareCopyUrl: "Copier le lien de partage",
-  shareCopiedUrl: "Lien anonyme copié",
+  shareCopiedUrl: "Lien copié",
   shareCanvasTitle: "Ma position sur la boussole 2027",
   shareCanvasSubtitle:
-    "Questionnaire anonyme à l’aveugle · coordonnées quantifiées",
+    "Questionnaire à l’aveugle · coordonnées quantifiées",
   shareCanvasTop3Heading: "TROIS PRINCIPALES PROXIMITÉS",
   shareCanvasFooter:
-    "Carte générée localement · aucune réponse individuelle ni donnée personnelle transmise",
+    "Carte générée dans le navigateur · sans le détail des réponses",
   shareCanvasMaskedTag: "Mode Masqué actif",
   scienceSectionKicker: "POUR ALLER PLUS LOIN · LITTÉRATURE ÉVALUÉE PAR LES PAIRS",
   scienceAccordionPrompt: (count) =>
@@ -366,10 +366,10 @@ const FR_COPY: QuizCopy = {
     "Présentation facultative, ouverte uniquement après vos réponses afin de préserver la neutralité du questionnaire. Chaque repère renvoie vers la synthèse scientifique complète et sa bibliographie vérifiée.",
   scienceReadBriefCta: "Lire la synthèse complète",
   scienceCitationsCount: (count) => `${count} sources vérifiées`,
-  statsSyncSaving: "Mise à jour anonyme…",
-  statsSyncRecorded: "Agrégat anonyme enregistré (sans cookie)",
+  statsSyncSaving: "Envoi aux compteurs…",
+  statsSyncRecorded: "Réponses ajoutées aux compteurs (sans cookie)",
   statsSyncRefined: "Position agrégée mise à jour sans double compte",
-  statsSyncOffline: "Calcul 100\u202F% local sur votre appareil",
+  statsSyncOffline: "Envoi non confirmé · résultat calculé sur votre appareil",
   likertShort: {
     "-1": "Pas du tout",
     "-0.5": "Plutôt non",
@@ -394,17 +394,17 @@ const EN_COPY: QuizCopy = {
   introMethodology:
     "Propositions are polarity-balanced (half oriented toward each pole) to neutralize acquiescence bias. Each question earns points for the direction and intensity of both answers, and the ranking is their weighted average, so opposing views never cancel each other out.",
   introBlindPledge:
-    "Strictly anonymous protocol: zero accounts, zero cookies, zero IP logging. Your individual answers never leave your browser.",
+    "No account, no cookies. When your results open, your answers, your position and your closest candidate are sent to our server, which adds them to counters. Google’s log keeps the IP address, browser and time of that request for 30 days, not the answers.",
   introViewResultsCta: "View respondent results",
   introHideResultsCta: "Hide respondent results",
   browseResultsBannerSub:
-    "Anonymous site-wide aggregates across all opt-in respondents (individual answers are never stored or viewable).",
-  browseResultsLoading: "Loading anonymous aggregates…",
+    "Site-wide totals across all respondents (individual answers cannot be viewed here).",
+  browseResultsLoading: "Loading totals…",
   browseHistogramsSub:
-    "Anonymous aggregate response distribution across the questionnaire’s propositions (opt-in web sample).",
+    "Aggregate response distribution across the questionnaire’s propositions (opt-in web sample).",
   browseHistogramsGatedNote: (current, threshold) =>
-    `Site-wide aggregate histograms unlock automatically once ${threshold} full completions are recorded to satisfy the CNIL privacy threshold (${current} / ${threshold} recorded).`,
-  browseResultsCountBadge: (count) => `${count} anonymous completions recorded`,
+    `Site-wide aggregate histograms unlock automatically once ${threshold} full completions are recorded, our privacy threshold (${current} / ${threshold} recorded).`,
+  browseResultsCountBadge: (count) => `${count} completions recorded`,
   browseStartQuizCta: "Take the questionnaire",
   introStep1Title: "1. Fifteen candidate-blind items",
   introStep1Body:
@@ -458,11 +458,11 @@ const EN_COPY: QuizCopy = {
   densityToggleOn: "Hide respondent density",
   densityToggleOff: "Show respondent density",
   densityLayerLegend: (n) =>
-    `Anonymous density contours (20×20 grid · ${n} opt-in web completions)`,
+    `Density contours (20×20 grid · ${n} opt-in web completions)`,
   densityThresholdTitle: (current, threshold) =>
-    `Density overlay awaiting CNIL threshold (${current} / ${threshold})`,
+    `Density overlay awaiting our completion threshold (${current} / ${threshold})`,
   densityThresholdBody:
-    "To prevent re-identification (CNIL / GDPR Art. 9), the anonymous respondent density layer activates only once 25 full completions are collected. Respondent stats represent an opt-in web sample, not a representative poll.",
+    "To limit the risk of re-identification, the respondent density layer activates only once 25 full completions are collected. Respondent stats represent an opt-in web sample, not a representative poll.",
   optInDisclaimerBadge: "Opt-in web sample · not a representative French poll",
   compassMicroKey:
     "Blue marker: your placement · Circles: voting intention (√) · Rings: economic orientation",
@@ -485,7 +485,7 @@ const EN_COPY: QuizCopy = {
   checkpointBody:
     "You can view your results right away, or continue deepening without bias (+1 to 25 high-discrimination questions; stop at any moment).",
   checkpointAntiBiasNote:
-    "No candidate names or coordinates are shown while you refine, protecting your additional answers from anchoring and confirmation bias.",
+    "No candidate names or coordinates are shown while you refine, protecting your additional answers from anchoring and confirmation bias. Opening your results sends your answers, your position and your closest candidate to our counters. Google’s log keeps the IP address and time of that request for 30 days.",
   checkpointContinueCta: (remaining) =>
     `Continue deepening (+1 to ${remaining} questions)`,
   checkpointResultsCta: "View my results now",
@@ -501,7 +501,7 @@ const EN_COPY: QuizCopy = {
   deepenResultsActionCta: (remaining) =>
     `Deepen further (+1 to ${remaining} questions)`,
   deepenPostResultsNotice:
-    "Continuing from your results: each new answer refines your placement without double-counting.",
+    "Continuing from your results: each new answer refines your placement, then goes to our counters when you return to the results, without double-counting.",
   matchesHeading: "Candidate alignment, veracity & polling",
   matchesSubhead: (codedCount) =>
     `Weighted average across up to ${codedCount} documented propositions: identical answer 100%, same side 75%, only one side neutral 25%, opposite side 0%. 2× priorities count double and skipped items are excluded.`,
@@ -539,7 +539,7 @@ const EN_COPY: QuizCopy = {
   alignmentAgree: "Agree",
   alignmentPartial: "Partial",
   alignmentDisagree: "Diverge",
-  distributionsSectionKicker: "ANONYMOUS AGGREGATES · OPT-IN WEB SAMPLE",
+  distributionsSectionKicker: "AGGREGATE ANSWERS · OPT-IN WEB SAMPLE",
   distributionsSectionTitle: "How other respondents answered",
   histogramsHeading: "Per-question histograms",
   histogramsSub:
@@ -550,7 +550,7 @@ const EN_COPY: QuizCopy = {
   histogramsYourPick: "You",
   histogramsPriorityCount: (pct) => `Priority 2×: ${pct}`,
   histogramsGatedNote: (current, threshold) =>
-    `Aggregate histograms remain hidden below the CNIL threshold of ${threshold} completions (${current} / ${threshold} recorded). Your own answer is shown for reference.`,
+    `Aggregate histograms remain hidden below our threshold of ${threshold} completions (${current} / ${threshold} recorded). Your own answer is shown for reference.`,
   topMatchHeading: "Top-match distribution",
   topMatchSub:
     "Share of opt-in web respondents for whom each contender ranked first in weighted agreement.",
@@ -558,21 +558,21 @@ const EN_COPY: QuizCopy = {
     `This chart activates automatically once ${threshold} full completions are reached (${current} / ${threshold} recorded). Reflects an opt-in web sample, not a representative poll.`,
   topMatchYourLeader: "Your #1 match",
   topMatchShareLabel: (pct, count) => `${pct} (${count})`,
-  shareSectionKicker: "PRIVACY-SAFE SHARE & SCIENTIFIC CONTEXT",
-  shareSectionTitle: "Export your anonymous card",
+  shareSectionKicker: "TRACKER-FREE SHARING & SCIENTIFIC CONTEXT",
+  shareSectionTitle: "Export your card",
   sharePrivacyPledge:
-    "Zero personal data: the PNG card (1,200 × 630) and URL contain exclusively your quantized (X, Y) coordinates and top-three match percentages, never your individual answers.",
+    "The PNG card (1,200 × 630) and the link contain your rounded position (X, Y) and at most three match percentages, never your individual answers. If someone opens the link, Google’s log keeps their IP address and the content of the link for 30 days.",
   shareMaskedNote:
     "Masked Mode is active: the exported card also veils candidate names behind anonymous blind codes.",
   shareDownloadPng: "Download PNG card",
   shareDownloadingPng: "Generating…",
   shareCopyUrl: "Copy share link",
-  shareCopiedUrl: "Anonymous link copied",
+  shareCopiedUrl: "Link copied",
   shareCanvasTitle: "My placement on the 2027 compass",
-  shareCanvasSubtitle: "Anonymous blind questionnaire · quantized coordinates",
+  shareCanvasSubtitle: "Blind questionnaire · quantized coordinates",
   shareCanvasTop3Heading: "TOP THREE CANDIDATE MATCHES",
   shareCanvasFooter:
-    "Generated locally in-browser · zero individual answers or personal data transmitted",
+    "Card made in the browser · does not show individual answers",
   shareCanvasMaskedTag: "Masked Mode active",
   scienceSectionKicker: "FURTHER READING · PEER-REVIEWED LITERATURE",
   scienceAccordionPrompt: (count) =>
@@ -581,10 +581,10 @@ const EN_COPY: QuizCopy = {
     "Optional reference shown strictly after completion to keep the quiz un-nudged. Each item links directly to the full empirical evidence brief and verified bibliography.",
   scienceReadBriefCta: "Read full evidence brief",
   scienceCitationsCount: (count) => `${count} verified citations`,
-  statsSyncSaving: "Updating anonymous aggregates…",
-  statsSyncRecorded: "Anonymous aggregate recorded (zero cookies)",
+  statsSyncSaving: "Sending to the counters…",
+  statsSyncRecorded: "Answers added to the counters (no cookies)",
   statsSyncRefined: "Aggregate updated atomically without double-counting",
-  statsSyncOffline: "Computed 100% locally on your device",
+  statsSyncOffline: "Sending not confirmed · result computed on your device",
   likertShort: {
     "-1": "Strongly no",
     "-0.5": "Mostly no",

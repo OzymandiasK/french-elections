@@ -141,7 +141,7 @@ export function ShareAndSciencePanel({
 
   return (
     <section className="border-t border-[var(--rule)] pt-8">
-      {/* Widget (5A): Privacy-Safe PNG Share Card & Stateless Share URL */}
+      {/* Widget (5A): PNG Share Card & Stateless Share URL */}
       <div className="grid grid-cols-1 gap-8 pb-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
         <div>
           <div className="editorial-kicker">{copy.shareSectionKicker}</div>

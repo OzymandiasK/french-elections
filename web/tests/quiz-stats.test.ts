@@ -307,11 +307,11 @@ function assertZeroSetCookieAndPrivacyHeaders(response: Response): void {
   assert.equal(
     response.headers.get("set-cookie"),
     null,
-    "CNIL Art. 9 violation: Set-Cookie header must NEVER be emitted",
+    "Set-Cookie header must NEVER be emitted",
   );
   assert.equal(
     response.headers.get("x-privacy-policy"),
-    "CNIL-Art9-Zero-PII",
+    "/fr/mentions-legales#confidentialite-cnil",
   );
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
