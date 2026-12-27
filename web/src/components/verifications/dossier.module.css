@@ -1,0 +1,449 @@
+/* One statement and its demonstration. Open paper: space, alignment and 1px rules. */
+
+.page {
+  padding-top: 28px;
+}
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-family: var(--font-kicker);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.trailMark {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--ochre);
+}
+
+.trail a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+}
+
+.trail a:focus-visible,
+.link:focus-visible,
+.aroundLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .trail a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ---------- Grid: the demonstration, and a margin column ---------- */
+
+.dossier {
+  container-type: inline-size;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    column-gap: clamp(2rem, 4.5cqi, 4rem);
+    align-items: start;
+  }
+  .aside {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(1.5rem, 3cqi, 2.5rem);
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+.section {
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.section + .section {
+  border-top-color: var(--rule);
+}
+
+.h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0;
+  text-wrap: wrap;
+  max-width: 62ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.prose {
+  margin: 0;
+  max-width: 64ch;
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
+  line-height: 1.66;
+  color: var(--ink-muted);
+}
+
+.prose + .prose {
+  margin-top: 0.7rem;
+}
+
+.quiet {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+/* The two sides, next to each other when there is room. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.6rem;
+}
+
+@container (min-width: 900px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.25rem;
+  }
+  .pair > * + * {
+    border-left: 1px solid var(--rule);
+    padding-left: 2.25rem;
+  }
+}
+
+/* ---------- Schools of thought ---------- */
+
+.schools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.school:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.term {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- Sources ---------- */
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.source:first-child {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.sourceN {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.sourceTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sourceLine {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.sourceKind {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+
+.stance {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.extract {
+  margin: 0.6rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--ochre);
+  max-width: 62ch;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.excerpt {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-style: normal;
+  border-left-color: var(--rule-axis);
+}
+
+.extractLabel {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-style: normal;
+  color: var(--ink-faint);
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 150ms var(--ease-ui), text-decoration-color 150ms var(--ease-ui);
+}
+
+.titleLink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+  transition: color 150ms var(--ease-ui), text-decoration-color 150ms var(--ease-ui);
+}
+
+.titleLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover,
+  .titleLink:hover {
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* ---------- Margin column ---------- */
+
+.block {
+  padding: 1.6rem 0 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.block:first-child {
+  border-top: 1px solid var(--rule-strong);
+}
+
+@container (min-width: 760px) {
+  .block:first-child {
+    border-top: 0;
+    padding-top: 1.6rem;
+  }
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.links li + li {
+  margin-top: 0.55rem;
+}
+
+.revisions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.revisions li + li {
+  margin-top: 0.7rem;
+}
+
+.date {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.textButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.video {
+  margin-top: 0.75rem;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Previous and next on the same subject ---------- */
+
+.around {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.aroundGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  margin-top: 0.8rem;
+}
+
+@media (min-width: 760px) {
+  .aroundGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .aroundNext {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.aroundLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.aroundLabel {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.aroundText {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.42;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .aroundLink:hover .aroundText {
+    text-decoration-color: var(--ochre);
+  }
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 180ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .aroundLink:hover .arrowBack {
+    transform: translateX(-3px);
+  }
+  .aroundLink:hover .arrowNext {
+    transform: translateX(3px);
+  }
+}
