@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "host_roles": {
+        "jeandupuis2027.fr": "campaign",
+        "mouvement-horizon.fr": "party"
+      },
+      "id": "alpha",
+      "name": "Jean Dupuis",
+      "official_hosts": [
+        "jeandupuis2027.fr",
+        "mouvement-horizon.fr"
+      ]
+    },
+    {
+      "host_roles": {
+        "marielenoir.fr": "campaign",
+        "parti-du-nord.fr": "party"
+      },
+      "id": "beta",
+      "name": "Marie Lenoir",
+      "official_hosts": [
+        "marielenoir.fr",
+        "parti-du-nord.fr"
+      ]
+    }
+  ],
+  "live_query_hosts": {
+    "L2": [
+      "lcp.fr",
+      "publicsenat.fr"
+    ]
+  },
+  "streams": {
+    "V": {
+      "by_seeded_hash": 4,
+      "cap_per_candidate_and_group": 8,
+      "min_seconds": 600,
+      "newest": 4,
+      "playlist_end": 120
+    }
+  }
+}

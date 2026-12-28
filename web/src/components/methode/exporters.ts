@@ -956,6 +956,10 @@ export function buildCsvExport(
       "ches_delta",
       "veracity_weighted_score",
       "veracity_scored_claims",
+      "veracity_ci95_low",
+      "veracity_ci95_high",
+      "veracity_balanced_score",
+      "veracity_few_claims",
       "extracted_claims_count",
     ];
     const rows = records.map((c) => [
@@ -977,6 +981,10 @@ export function buildCsvExport(
       c.coordinates?.ches_delta ?? "",
       c.veracity.weighted_score ?? "",
       c.veracity.scored_claim_count,
+      c.veracityUncertainty?.ciLow ?? "",
+      c.veracityUncertainty?.ciHigh ?? "",
+      c.veracityUncertainty?.balancedScore ?? "",
+      c.veracityUncertainty ? String(c.veracityUncertainty.fewClaims) : "",
       c.extractedClaimsCount,
     ]);
     return buildCsvFromRows(headers, rows);

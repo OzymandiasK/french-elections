@@ -442,6 +442,7 @@ def test_citations_verify_live_mode_mocked_offline(
         citation: Citation,
         *,
         check_archive: bool = False,
+        claim_type: str | None = None,
     ) -> CitationVerificationResult:
         seen_check_archive.append(check_archive)
         return CitationVerificationResult(
@@ -497,6 +498,7 @@ def test_citations_verify_live_cellar_fallback_cli_flag_and_report(
         citation: Citation,
         *,
         check_archive: bool = False,
+        claim_type: str | None = None,
     ) -> CitationVerificationResult:
         seen_flags.append(self.enable_cellar_fallback)
         if not self.enable_cellar_fallback:
@@ -1382,12 +1384,15 @@ def test_validate_all_real_data_tree_passes() -> None:
     assert res.exit_code == 0, res.output
     normalized = " ".join(res.output.split())
     assert "0 failed" in normalized
-    assert "11 passed" in normalized
+    # v0.3.1: one deepen item is below the variance rule D20 with an owner exception
+    # (retrieval-v1 deviation 22), so the stance seed check is WARN, not PASS.
+    assert "10 passed, 1 warnings" in normalized
     assert "Contract A nullable" in normalized
     assert "quiz_tier=all_40" in normalized
-    assert "25 deepen var>=0.15" in normalized
-    assert "claims=108" in normalized
-    assert "108 archived" in normalized
+    assert "24 deepen var>=0.15" in normalized
+    assert "owner exception (retrieval-v1 deviation 22" in normalized
+    assert "claims=151" in normalized  # v0.3.3: 3 duplicates removed (deviation 37)
+    assert "141 archived" in normalized
     assert "parliamentary=8" in normalized
 
 
@@ -1734,3 +1739,34 @@ def test_validate_all_enforces_contract_a_stances_variance_and_claim_revisions(
     assert "Candidate Stances Seed" in normalized
     assert "deepen stance variance" in normalized
     assert "Processed Corpus & Provenance" in normalized
+
+
+def test_citations_verify_uses_the_claim_type_for_legal_tiers(tmp_path: Path) -> None:
+    """P3-13 (question-specific tiers): the gate needs the claim type (v0.3.3 review)."""
+    from french_elections import cli as cli_mod
+
+    legal = {
+        "id": "cit-lf",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006308291",
+        "title": "Code général des impôts, article 197",
+        "tier": 1,
+        "venue_or_institution": "Légifrance",
+    }
+    claims = {"records": [{"id": "clm-x", "claim_type": "fiscal_legal_feasibility",
+                           "citations": [legal]}]}  # fmt: skip
+    entries = cli_mod._extract_citations_from_payload(claims)
+    types = cli_mod._claim_types_by_context(claims)
+    assert types == {"clm-x": "fiscal_legal_feasibility"}
+    ctx, raw = entries[0]
+    assert cli_mod._verify_citation_dry_run(ctx, raw, types.get(ctx))["classified_tier"] == 1
+    assert cli_mod._verify_citation_dry_run(ctx, raw)["classified_tier"] == 2
+
+    blind = {"items": [{"blind_id": "b-1", "citations": [legal]}]}
+    envelope = tmp_path / "envelope.json"
+    envelope.write_text(
+        json.dumps(
+            {"propositions": [{"blind_id": "b-1", "claim_type": "fiscal_legal_feasibility"}]}
+        ),
+        encoding="utf-8",
+    )
+    assert cli_mod._claim_types_by_context(blind, envelope) == {"b-1": "fiscal_legal_feasibility"}

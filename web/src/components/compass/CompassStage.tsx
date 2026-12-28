@@ -15,10 +15,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { CorpusSummary, HydratedCandidate } from "@/lib/data";
-import {
-  isPartialStanceCoverage,
-  isPilotVeracitySample,
-} from "@/lib/coverage";
+import { isPartialStanceCoverage } from "@/lib/coverage";
 import {
   computePollingRadius,
   filterClaims,
@@ -115,23 +112,6 @@ function splitTwoLines(label: string): string[] {
   if (words.length <= 2) return [label];
   const mid = Math.ceil(words.length / 2);
   return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
-}
-
-function wrapLines(str: string, maxChars: number): string[] {
-  const words = str.split(" ");
-  const lines: string[] = [];
-  let cur = "";
-  for (const word of words) {
-    const next = cur ? `${cur} ${word}` : word;
-    if (cur && next.length > maxChars) {
-      lines.push(cur);
-      cur = word;
-    } else {
-      cur = next;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines;
 }
 
 function toAnchorRect(rect: DOMRect): TooltipAnchorRect {
@@ -491,7 +471,9 @@ export function CompassStage({
         domain: selectedDomain,
         sourceType: sourceFilter,
         claimType: claimTypeFilter,
-        asOf: activeSnapshot.asOfDate,
+        // The latest stop shows the whole corpus: claims recorded after the polling
+        // date must count, or the score differs from the candidate page (v0.3.3 review).
+        asOf: isLatestSnapshot ? null : activeSnapshot.asOfDate,
       });
 
       const filteredClaims = matched.map((m) => m.raw);
@@ -589,7 +571,7 @@ export function CompassStage({
       })),
     );
     const withinDate = filterClaims(allClaims, {
-      asOf: activeSnapshot.asOfDate,
+      asOf: isLatestSnapshot ? null : activeSnapshot.asOfDate,
     });
 
     const byDomain: Record<string, number> = { all: withinDate.length };
@@ -632,7 +614,7 @@ export function CompassStage({
     };
 
     return { byDomain, bySource, byClaimType };
-  }, [visibleCandidates, activeSnapshot.asOfDate, selectedDomain, selectedSource]);
+  }, [visibleCandidates, activeSnapshot.asOfDate, isLatestSnapshot, selectedDomain, selectedSource]);
 
   // Non-occluding anchor pin classification (open-paper pin vs cluster rim cue)
   const tetherSpecs = useMemo(() => {
@@ -705,15 +687,6 @@ export function CompassStage({
         : null,
     [plotted, selectedId],
   );
-
-  const showAnnotations =
-    !isCompactLayout &&
-    !masked &&
-    selectedDomain === "all" &&
-    selectedSource === "all" &&
-    selectedClaimType === "all" &&
-    isLatestSnapshot &&
-    !showArchived;
 
   const hasPartialCoverageNode = useMemo(
     () => plotted.some((node) => node.isPartialCoverage),
@@ -1349,54 +1322,6 @@ export function CompassStage({
               )}
             </g>
 
-            {/* Layer 3: 3 Calm NYT Direct On-Canvas Editorial Callouts (default desktop view only) */}
-            {showAnnotations && (
-              <g className={styles.annotationsLayer} aria-hidden="true">
-                {copy.annotations.map((annot) => {
-                  const ax = xScale(annot.anchorDataX);
-                  const ay = yScale(annot.anchorDataY);
-                  const lx = annot.labelX;
-                  const ly = annot.labelY;
-                  const ctrlX = (ax + lx) * 0.5;
-                  const ctrlY = ly;
-                  const pathD = `M ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${lx.toFixed(1)} ${(ly - 4).toFixed(1)}`;
-                  const textX = annot.textAnchor === "end" ? lx - 6 : lx + 6;
-                  const subLines = wrapLines(annot.subtext, annot.maxChars);
-
-                  return (
-                    <g key={annot.id}>
-                      <path className={styles.annotLeader} d={pathD} />
-                      <circle
-                        className={styles.annotDot}
-                        cx={ax}
-                        cy={ay}
-                        r={2.1}
-                      />
-                      <text
-                        className={styles.annotTitle}
-                        x={textX}
-                        y={ly - 2}
-                        textAnchor={annot.textAnchor}
-                      >
-                        {annot.title}
-                      </text>
-                      {subLines.map((line, idx) => (
-                        <text
-                          key={`${annot.id}-sub-${idx}`}
-                          className={styles.annotSub}
-                          x={textX}
-                          y={ly + 12 + idx * 13}
-                          textAnchor={annot.textAnchor}
-                        >
-                          {line}
-                        </text>
-                      ))}
-                    </g>
-                  );
-                })}
-              </g>
-            )}
-
             {/* Layer 4: Open-Paper Exact-Coordinate Anchor Pins & Hairline Tethers */}
             <g aria-hidden="true">
               {tetherSpecs.openPins.map((pin) => {
@@ -1934,10 +1859,11 @@ export function CompassStage({
 
         <div className="border-y border-[var(--rule)]">
           {/* Single column header row (never repeated per candidate) */}
-          <div className="grid grid-cols-[minmax(0,1fr)_76px_84px] items-end gap-x-3 border-b border-[var(--rule)] py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.07em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1fr)_130px_148px_126px] sm:gap-x-5">
+          {/* No column for a veracity score: most pairs of candidates cannot be
+              separated by that number, so a column of percentages would mislead. */}
+          <div className="grid grid-cols-[minmax(0,1fr)_96px] items-end gap-x-3 border-b border-[var(--rule)] py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.07em] text-[var(--ink-faint)] sm:grid-cols-[minmax(0,1fr)_150px_140px] sm:gap-x-5">
             <div>{locale === "fr" ? "Candidat" : "Candidate"}</div>
             <div className="text-right leading-tight">{t("pollingLabel")}</div>
-            <div className="text-right leading-tight">{t("veracityLabel")}</div>
             <div className="hidden text-right sm:block" aria-hidden="true" />
           </div>
 
@@ -1951,16 +1877,11 @@ export function CompassStage({
                 isPartialCoverage,
                 snapshotPolling,
                 untestedInWindow,
-                filteredClaims,
-                veracity,
               } = node;
               const portraitRingDark =
                 cand.hasCoordinates && selectedDomain === "all"
                   ? cand.ringColorDark
                   : ringColorDark;
-              const isPilotVeracity =
-                veracity.weighted_score != null &&
-                isPilotVeracitySample(veracity.scored_claim_count);
               const dossierAction = masked ? (
                 <button
                   type="button"
@@ -1981,7 +1902,7 @@ export function CompassStage({
               return (
                 <div
                   key={cand.id}
-                  className="grid grid-cols-[minmax(0,1fr)_76px_84px] items-center gap-x-3 py-3 sm:grid-cols-[minmax(0,1fr)_130px_148px_126px] sm:gap-x-5"
+                  className="grid grid-cols-[minmax(0,1fr)_96px] items-center gap-x-3 py-3 sm:grid-cols-[minmax(0,1fr)_150px_140px] sm:gap-x-5"
                 >
                   <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
                     <CandidatePortrait
@@ -2030,27 +1951,6 @@ export function CompassStage({
                         ? "–"
                         : formatPercent(snapshotPolling.weightedPct, locale)}
                     </div>
-                  </div>
-
-                  <div className="tabular text-right">
-                    <div
-                      className={
-                        veracity.weighted_score != null
-                          ? "font-serif text-[1.02rem] text-[var(--ink)] sm:text-[1.05rem]"
-                          : "text-[0.82rem] text-[var(--ink-muted)]"
-                      }
-                    >
-                      {veracity.weighted_score != null
-                        ? formatPercent(veracity.weighted_score, locale, 0)
-                        : copy.directory.claimsMeta(filteredClaims.length)}
-                    </div>
-                    {isPilotVeracity && (
-                      <div className="text-[0.68rem] italic text-[var(--ink-faint)]">
-                        {copy.tooltip.pilotVeracitySample(
-                          veracity.scored_claim_count,
-                        )}
-                      </div>
-                    )}
                   </div>
 
                   <div className="hidden text-right sm:block">

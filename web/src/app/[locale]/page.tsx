@@ -3,25 +3,29 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getCorpusData } from "@/lib/data";
+import { CORE_DOMAINS } from "@/lib/schemas";
+import { getStatements, homeSeries } from "@/lib/statements";
+import { rowStatement } from "@/components/statement/display";
 import { buildPageMetadata } from "@/lib/seo";
-import { CompassStage } from "@/components/compass/CompassStage";
-import {
-  ARCHIVED_COMPASS_IDS,
-  buildCampaignTimelineSnapshots,
-} from "@/components/compass/timeline";
+import { HomeView } from "@/components/home/HomeView";
+import { homeData } from "@/components/home/home-data";
+
+// The series of the day changes once a day. One hour is enough to follow the date.
+export const revalidate = 3600;
+
+function resolveLocale(locale: string): AppLocale {
+  return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+}
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const resolvedLocale: AppLocale = hasLocale(routing.locales, locale)
-    ? locale
-    : routing.defaultLocale;
-  const t = await getTranslations({ locale: resolvedLocale, namespace: "meta" });
+  const locale = resolveLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "meta" });
   return buildPageMetadata({
-    locale: resolvedLocale,
+    locale,
     routePath: "",
     title: t("homeTitle"),
     description: t("homeDescription"),
@@ -34,46 +38,30 @@ export default async function HomePage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  const { locale: rawLocale } = await params;
+  setRequestLocale(rawLocale);
+  const locale = resolveLocale(rawLocale);
+  const tDomains = await getTranslations({ locale, namespace: "domains" });
 
-  const corpus = getCorpusData();
-  const activeCompassIds = new Set(corpus.compassCandidates.map((c) => c.id));
-
-  // Withdrawn and actively-polled below-threshold contenders revealed via the inline archived lens
-  const archivedCompassCandidates = corpus.candidates.filter(
-    (c) =>
-      !activeCompassIds.has(c.id) &&
-      (c.status === "withdrawn" ||
-        c.status === "below_threshold" ||
-        ARCHIVED_COMPASS_IDS.has(c.id)),
-  );
-  const archivedIds = new Set(archivedCompassCandidates.map((c) => c.id));
-
-  const otherCandidates = corpus.candidates.filter(
-    (c) => !activeCompassIds.has(c.id) && !archivedIds.has(c.id),
-  );
-
-  // Compute exact recency-weighted multi-wave campaign timeline snapshots from real polls.json
-  const trackedIds = [
-    ...corpus.compassCandidates.map((c) => c.id),
-    ...archivedCompassCandidates.map((c) => c.id),
-  ];
-  const timelineSnapshots = buildCampaignTimelineSnapshots(
-    corpus.polls,
-    trackedIds,
-    corpus.summary.asOfDate,
-    corpus.summary.windowDays,
-    corpus.summary.halfLifeDays,
-  );
+  // The server picks the day (UTC). Client components never read the clock.
+  const day = new Date().toISOString().slice(0, 10);
+  const statements = getStatements();
+  const data = homeData(statements, getCorpusData().activeCandidates);
 
   return (
-    <CompassStage
-      compassCandidates={corpus.compassCandidates}
-      archivedCompassCandidates={archivedCompassCandidates}
-      otherCandidates={otherCandidates}
-      timelineSnapshots={timelineSnapshots}
-      summary={corpus.summary}
+    <HomeView
+      locale={locale}
+      checkedCount={data.checkedCount}
+      candidateCount={data.candidates.length}
+      series={homeSeries(day)}
+      // The field shows neither the quote nor the note, so they stay on the server.
+      statements={statements.map((s) => ({ ...rowStatement(s), note: null }))}
+      subjects={CORE_DOMAINS.map((domain) => ({
+        domain,
+        label: tDomains(domain),
+        checked: data.byDomain.get(domain) ?? 0,
+      }))}
+      candidates={data.candidates}
     />
   );
 }

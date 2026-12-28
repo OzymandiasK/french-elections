@@ -1,0 +1,3401 @@
+{
+ "ches_reference_coords": {
+  "attal": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "626",
+   "ches_party_label": "RE",
+   "normalized_x": 0.2364,
+   "normalized_y": 0.1818,
+   "note": {
+    "en": "Direct party match with Renaissance (CHES party_id 626, 2024 wave, prior to the security and fiscal-rule rightward shift of his 2027 platform).",
+    "fr": "Correspondance directe avec Renaissance (code CHES 626, vague 2024, antérieure au tournant sécuritaire et budgétaire de la plateforme 2027)."
+   },
+   "raw_galtan_0_10": 4.0909,
+   "raw_lrecon_0_10": 6.1818,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "dupont-aignan": {
+   "benchmark_scope": "direct_party_2019",
+   "ches_available": true,
+   "ches_party_id": "628",
+   "ches_party_label": "DLF",
+   "normalized_x": 0.4,
+   "normalized_y": -0.6571,
+   "note": {
+    "en": "Direct party match with Debout la France (CHES party_id 628, latest available wave: CHES 2019, as DLF was not included in the CHES 2024 sample).",
+    "fr": "Correspondance directe avec Debout la France (code CHES 628, dernière vague disponible : CHES 2019, le parti ne figurant plus dans l’échantillon CHES 2024)."
+   },
+   "raw_galtan_0_10": 8.2857,
+   "raw_lrecon_0_10": 7.0,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES2019V3.csv",
+   "survey_wave": "CHES 2019"
+  },
+  "glucksmann": {
+   "benchmark_scope": "coalition_partner_ps",
+   "ches_available": true,
+   "ches_party_id": "602",
+   "ches_party_label": "PS (coalition benchmark)",
+   "normalized_x": -0.3273,
+   "normalized_y": 0.4545,
+   "note": {
+    "en": "Place publique lacks a standalone CHES code; calibrated against coalition partner Parti socialiste (CHES party_id 602, 2024 wave) following his October 2026 Socialist primary win.",
+    "fr": "Place publique ne dispose pas de code CHES autonome ; repère de coalition adossé au Parti socialiste (code CHES 602, vague 2024) après sa victoire à la primaire socialiste d’octobre 2026."
+   },
+   "raw_galtan_0_10": 2.7273,
+   "raw_lrecon_0_10": 3.3636,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "lepen": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "610",
+   "ches_party_label": "RN",
+   "normalized_x": 0.2,
+   "normalized_y": -0.6727,
+   "note": {
+    "en": "Direct party match with Rassemblement national (CHES party_id 610, 2024 wave).",
+    "fr": "Correspondance directe avec le Rassemblement national (code CHES 610, vague 2024)."
+   },
+   "raw_galtan_0_10": 8.3636,
+   "raw_lrecon_0_10": 6.0,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "lisnard": {
+   "benchmark_scope": "none",
+   "ches_available": false,
+   "ches_party_id": null,
+   "ches_party_label": null,
+   "normalized_x": null,
+   "normalized_y": null,
+   "note": {
+    "en": "Nouvelle Énergie is not independently surveyed in CHES 2019 or CHES 2024; no numeric CHES delta is imputed.",
+    "fr": "Nouvelle Énergie n’est pas codé séparément dans CHES 2019 ni CHES 2024 ; aucun écart CHES numérique n’est imputé."
+   },
+   "raw_galtan_0_10": null,
+   "raw_lrecon_0_10": null,
+   "source_url": null,
+   "survey_wave": null
+  },
+  "melenchon": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "627",
+   "ches_party_label": "FI",
+   "normalized_x": -0.8182,
+   "normalized_y": 0.6364,
+   "note": {
+    "en": "Direct party match with La France insoumise (CHES party_id 627, 2024 wave).",
+    "fr": "Correspondance directe avec La France insoumise (code CHES 627, vague 2024)."
+   },
+   "raw_galtan_0_10": 1.8182,
+   "raw_lrecon_0_10": 0.9091,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "philippe": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "631",
+   "ches_party_label": "Horizons",
+   "normalized_x": 0.36,
+   "normalized_y": -0.06,
+   "note": {
+    "en": "Direct party match with Horizons (newly added CHES party_id 631 in the 2024 wave).",
+    "fr": "Correspondance directe avec Horizons (nouveau code CHES 631 introduit dans la vague 2024)."
+   },
+   "raw_galtan_0_10": 5.3,
+   "raw_lrecon_0_10": 6.8,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "retailleau": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "609",
+   "ches_party_label": "LR",
+   "normalized_x": 0.5636,
+   "normalized_y": -0.4364,
+   "note": {
+    "en": "Direct party match with Les Républicains (CHES party_id 609, 2024 wave, fielded prior to Retailleau’s 2025 party presidency).",
+    "fr": "Correspondance directe avec Les Républicains (code CHES 609, vague 2024, antérieure à la présidence Retailleau de 2025)."
+   },
+   "raw_galtan_0_10": 7.1818,
+   "raw_lrecon_0_10": 7.8182,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "riner": {
+   "benchmark_scope": "none",
+   "ches_available": false,
+   "ches_party_id": null,
+   "ches_party_label": null,
+   "normalized_x": null,
+   "normalized_y": null,
+   "note": {
+    "en": "Independent non-partisan candidate declared on 9 November 2026; absent from CHES.",
+    "fr": "Candidat indépendant sans étiquette déclaré le 9 novembre 2026 ; absent de CHES."
+   },
+   "raw_galtan_0_10": null,
+   "raw_lrecon_0_10": null,
+   "source_url": null,
+   "survey_wave": null
+  },
+  "roussel": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "601",
+   "ches_party_label": "PCF",
+   "normalized_x": -0.7455,
+   "normalized_y": 0.2909,
+   "note": {
+    "en": "Direct party match with Parti communiste français (CHES party_id 601, 2024 wave).",
+    "fr": "Correspondance directe avec le Parti communiste français (code CHES 601, vague 2024)."
+   },
+   "raw_galtan_0_10": 3.5455,
+   "raw_lrecon_0_10": 1.2727,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  },
+  "villepin": {
+   "benchmark_scope": "none",
+   "ches_available": false,
+   "ches_party_id": null,
+   "ches_party_label": null,
+   "normalized_x": null,
+   "normalized_y": null,
+   "note": {
+    "en": "La France humaniste, founded in June 2025, post-dates the CHES 2024 survey; no CHES score is imputed.",
+    "fr": "La France humaniste, fondée en juin 2025, est postérieure à la vague CHES 2024 ; aucun score CHES n’est imputé."
+   },
+   "raw_galtan_0_10": null,
+   "raw_lrecon_0_10": null,
+   "source_url": null,
+   "survey_wave": null
+  },
+  "zemmour": {
+   "benchmark_scope": "direct_party",
+   "ches_available": true,
+   "ches_party_id": "630",
+   "ches_party_label": "REC",
+   "normalized_x": 0.6667,
+   "normalized_y": -0.82,
+   "note": {
+    "en": "Direct party match with Reconquête (newly added CHES party_id 630 in the 2024 wave).",
+    "fr": "Correspondance directe avec Reconquête (nouveau code CHES 630 introduit dans la vague 2024)."
+   },
+   "raw_galtan_0_10": 9.1,
+   "raw_lrecon_0_10": 8.3333,
+   "source_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+   "survey_wave": "CHES 2024"
+  }
+ },
+ "note": "Stances, source URLs and CHES reference of data/seeds/candidate_stances_seed.json at v0.3.3 (commit 2ed7605). Frozen for the replay tests of the v0.3.2 and v0.3.3 bundles.",
+ "stances_by_quiz_item": {
+  "q-core-01": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2026O1N124.xml#p3997748"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://republicains.fr/actualites/2025/11/24/bruno-retailleau-ce-budget-cest-le-hold-up-du-siecle/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N001.xml#p3512240"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/3tqZPUco6OtULaE6SkOfFl/2026-lettre-retraite.pdf"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-core-02": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/deplacements"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon.fr/2026/11/07/grand-meeting-du-bourget-notre-programme-de-gouvernement/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://horizonsleparti.fr/wp-content/uploads/2026/02/Plaidoyer-Jeunes-Horizons.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/theme/industrie-entreprises"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.publicsenat.fr/actualites/politique/un-an-pour-convaincre-pour-son-premier-grand-meeting-gabriel-attal-mise-sur-lespoir-et-joue-sa-difference-avec-edouard-philippe"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-agen"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/franchises_le_gouvernement_fait_payer_les_malades"
+    ],
+    "stance": -0.5
+   }
+  ],
+  "q-core-03": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/les-accords-de-coalition/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/grand-oral-du-tourisme-david-lisnard-veut-liberer-les-entreprises-et-renforcer-lattractivite-de-la-france/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/edouard-philippe"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.franceinfo.fr/economie/budget/budget-bruno-retailleau-demande-au-gouvernement-d-avoir-le-courage-de-faire-un-49-3_7728046.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/tract-dupont-aignan.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/5LP5YG4kr2A5zyd9e3JQtm/lettre-rn-fabienroussel-bat.pdf"
+    ],
+    "stance": -1.0
+   }
+  ],
+  "q-core-04": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2026O1N046.xml#p3904499"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/les-accords-de-coalition/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/retraites"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.youtube.com/watch?v=omQ6RQwV_vo&t=8156s"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N066.xml#p3591971"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-immigration-voile-marine-le-pen-ce-qu-il-faut-retenir-de-l-interview-d-eric-zemmour-sur-bfmtv_AV-202609170966.html"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.publicsenat.fr/actualites/politique/retraites-une-reforme-abominable-inutile-et-injuste-pour-nicolas-dupont-aignan"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/introduction_de_fabien_roussel_securite_sociale"
+    ],
+    "stance": 1.0
+   }
+  ],
+  "q-core-05": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://www.place-publique.eu/posts/2fgDdljEIy36rgxBjRyiQZ/raphael-glucksmann-sa-lettre-aux-francais"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/sante"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/faq"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.parti.re/2026/Un%20temps%20d%27avance.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-agen"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/5LP5YG4kr2A5zyd9e3JQtm/lettre-rn-fabienroussel-bat.pdf"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-core-06": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon.fr/wp-content/uploads/2022/03/discours-melenchon-20-mars-2022.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/questions-reponses/ecoles"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/reconstruire-la-formation-et-le-recrutement-des-maitres"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/programme/autre-presidence/simplifier"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-udt"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-core-07": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon.fr/2024/09/11/lettre-a-arnaud-montebourg-2/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/adaptation-climatique"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.youtube.com/watch?v=eXnkqbg4id0&t=3328s"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-udt-2024"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/ue_25_discours_fr"
+    ],
+    "stance": -0.5
+   }
+  ],
+  "q-core-08": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-de-droite/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://republicains.fr/actualites/2026/09/16/produire-en-france-la-meilleure-des-solutions-ecologiques/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/emmanuel-macron-saccage-edf-pour-chercher-a-se-faire-reelire"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/2euxVhdlo9R66u6oxS7evF/2026-lettre-pme-1.pdf"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-core-09": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/synthese-des-contributions/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://glucks2027.fr/revolution-ecologique/revolution-equitable/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://horizonsleparti.fr/wp-content/uploads/2026/02/Plaidoyer-Jeunes-Horizons.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.youtube.com/watch?v=omQ6RQwV_vo&t=928s"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-chaumont-sur-tharonne"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-core-10": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-a"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/edouard-philippe"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/programme/france-puissante"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours_d_eric_zemmour_bruxelles_national_conservatism_conference"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/mesures.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/ue_26_discours_fr"
+    ],
+    "stance": -1.0
+   }
+  ],
+  "q-core-11": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/materiel-de-campagne/defendons-la-republique/01a21885-6629-7f9d-8970-2f05047d2396"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/recompenser-l-etudiant-qui-s-investit-et-lui-donner-les"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/posts/4zIT1EWWCtm1zozXOk1p1l/proletaires-de-tous-les-pays-unissons-nous"
+    ],
+    "stance": -0.5
+   }
+  ],
+  "q-core-12": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N010.xml#p3522051"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.parti.re/conventions/Restitution-Regalien-Une-Republique-ferme-une-France-apaisee.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/posts/4zIT1EWWCtm1zozXOk1p1l/proletaires-de-tous-les-pays-unissons-nous"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-core-13": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/materiel-de-campagne/defendons-la-republique/01a21885-6629-7f9d-8970-2f05047d2396"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/stop-a-lincompetence-et-a-la-pretention-dune-technocratie-depassee/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://horizonsleparti.fr/wp-content/uploads/2026/02/Plaidoyer-Jeunes-Horizons.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/abaisser-le-seuil-du-referendum-d-initiative-partagee"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/programme/thematiques/justice"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/09/brochure-parrainage.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://actu.orange.fr/videos/france/peines-planchers-qu-il-y-ait-une-automaticite-des-peines-je-n-y-suis-pas-favorable-declare-fabien-roussel-pcf-CNT000002j4ODI.html"
+    ],
+    "stance": -0.5
+   }
+  ],
+  "q-core-14": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2022-2023/deuxieme-seance-du-mercredi-22-mars-2023"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-core-15": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-jordan-bardella-a-orleans"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ENFANCE_ST.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/education/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://lcp.fr/actualites/presidentielle-salaires-des-enseignants-sanctions-pour-les-parents-ce-que-propose"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/refonder-l-education-prioritaire-et-passer-de-l-inclusion"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-udt-2023"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-01": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/les-accords-de-coalition/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/theme/logement"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-saulieu"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/economie.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/congres_hlm_de_bordeaux_du_22_au_24_septembre_2026"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/projet/logement/"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-02": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/logement"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/theme/logement"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/economie.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/congres_hlm_de_bordeaux_du_22_au_24_septembre_2026"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Cahier-rouge-2026_11-12.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-03": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/alleger-l-impot-sur-les-loyers"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-04": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://actu.orange.fr/politique/presidentielle-2027-les-candidats-s-echarpent-sur-la-retraite-par-capitalisation-ou-par-repartition-l-express-via-6medias-CNT000002tLaTb.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://lcp.fr/actualites/retraites-edouard-philippe-veut-porter-l-age-de-depart-a-65-ans-et-la-duree-de"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.youtube.com/watch?v=omQ6RQwV_vo&t=8240s"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-immigration-voile-marine-le-pen-ce-qu-il-faut-retenir-de-l-interview-d-eric-zemmour-sur-bfmtv_AV-202609170966.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/3tqZPUco6OtULaE6SkOfFl/2026-lettre-retraite.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Cahier-rouge-2026_11-12.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-05": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/la-regle-d-or-de-2011"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-06": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/questions/quelle-difference-entre-david-lisnard-et-le-rn-de-marine-le-pen-et-jordan-bardella/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://glucks2027.fr/revolution-ecologique/200-milliards/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/cesser-de-subventionner-ce-qui-fait-monter-la-facture-les"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/3Qyq6ZyKme4me8IomBHruJ/tract-lycee.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/actualite/nicolas-dupont-aignan-presente-ses-12-travaux-dhercule-pour-sauver-la-france/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-07": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N174.xml#p3716786"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/synthese-des-contributions/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/energie"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/theme/electricite"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/universite-ete-2022"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/face_explosion_des_prix_le_gouvernement_doit_declarer_l_etat_d_urgence_energetique"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-08": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/supprimer-le-principe-de-precaution-par-referendum"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/posts/1r1V4DceIofEuPT6rFH8CW/lettre-de-fabien-roussel-a-francois-bayrou-sur-la-loi-duplomb"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/wp-content/uploads/2025/02/Agriculture_Livret-2025_02-25.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-09": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.politico.eu/article/philippe-glucksmann-retailleau-les-temps-forts-du-sommet-sur-la-competitivite-economique-de-politico/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://parti-renaissance.fr/nos-ambitions/une-mobilite-partout-et-pour-tous"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/journee_industrie_fr"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-10": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-a"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/reduire-les-aides-sociales-accessibles-aux-etrangers"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.parti.re/2026/Un%20temps%20d%27avance.pdf"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-2.html"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/congres_hlm_de_bordeaux_du_22_au_24_septembre_2026"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-11": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/supprimer-le-droit-du-sol"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.parti.re/conventions/Restitution-Regalien-Une-Republique-ferme-une-France-apaisee.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/actualite/20-mesures-pour-retablir-lordre-et-defendre-la-justice-sociale/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-12": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/materiel-de-campagne/defendons-la-republique/01a21885-6629-7f9d-8970-2f05047d2396"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/les-accords-de-coalition/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/actualites/a-mayotte-edouard-philippe-veut-maitriser-l-immigration-et-accelerer-la"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N001.xml#p3512240"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://www.valeursactuelles.com/politique/presidentielle-2027-philippe-critique-la-surrepresentation-de-jeunes-issus-de-limmigration-lors-des-violences-du-17-octobre-villepin-replique"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/posts/4zIT1EWWCtm1zozXOk1p1l/proletaires-de-tous-les-pays-unissons-nous"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/livret-discours-dupont-aignan.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-13": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/materiel-de-campagne/defendons-la-republique/01a21885-6629-7f9d-8970-2f05047d2396"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N066.xml#p3591971"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-agen"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/09/brochure-parrainage.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-14": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://softsecrets.com/fr/article/david-lisnard-est-il-favorable-la-legalisation"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/sante"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://questions.assemblee-nationale.fr/q17/17-418QG.htm"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://greenboyz.fr/cannabis-cbd-election-presidentielle-candidats-legalisation/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-15": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2025O1N001.xml#p3512073"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/justice"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.bfmtv.com/police-justice/une-revolution-penale-et-technologique-la-reponse-de-bruno-retailleau-apres-les-violences-en-marge-du-sacre-du-psg_AN-202506040174.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://parti-renaissance.fr/nos-ambitions/sanctionner-avec-les-travaux-dinteret-general"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/actualite/nicolas-dupont-aignan-presente-ses-12-travaux-dhercule-pour-sauver-la-france/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-16": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-jordan-bardella-a-orleans"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/ecole"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/concentrer-le-primaire-et-le-college-sur-les-savoirs"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://www.publicsenat.fr/actualites/education/la-republique-a-un-moteur-cest-lecole-gabriel-attal-place-leducation-au-coeur-de-ses-propositions"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-saint-quentin"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-18.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/1fuogLv0NXDF5MZeXXaYlb/plan-jeunesse-2027-2032.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Cahier-rouge-2026_11-12.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr/"
+    ],
+    "stance": 0.5
+   }
+  ],
+  "q-deep-17": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.publicsenat.fr/actualites/politique/presidentielle-duel-macron-le-pen-quelles-sont-les-propositions-des-candidats-en"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/education/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/questions-reponses/ecoles"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/mettre-l-intelligence-artificielle-au-service-des"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/priorites"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/pages/5IjXcQscIoaGp08b3hJgRF/creation-de-300-000-places-dans-l-enseignement-superieur"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/wp-content/uploads/2022/07/100-Decisions-pour-la-France_VFIN.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-18": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/instaurer-une-veritable-gestion-des-ressources-humaines-et"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-19": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/introduction/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/justice-sociale.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/5LP5YG4kr2A5zyd9e3JQtm/lettre-rn-fabienroussel-bat.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-20": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://www.place-publique.eu/posts?p=2"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/sante"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/faq"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.parti.re/2026/Un%20temps%20d%27avance.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/ue_26_discours_fr"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.debout-la-france.fr/projet/sante/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-21": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.admd.org/presidentielle/marine-le-pen.html"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/david-lisnard-je-peux-trouver-dieu-dans-une-foret-une-montagne-ou-dans-la-beaute-dun-opera-de-mozart/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://actu.orange.fr/politique/fin-de-vie-edouard-philippe-se-confie-sur-son-parcours-personnel-sans-etre-pour-une-inscription-dans-la-loi-magic-CNT000002hd3Ip.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://data.senat.fr/data/debats/cri.zip#cri/d20260511.xml/int_295"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/actualite/la-macronie-est-contre-la-peine-de-mort-pour-les-meurtriers-mais-pour-leuthanasie-de-nos-aines-%c2%b7-bfmtv-01-07-26/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-22": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.admd.org/presidentielle/marine-le-pen.html"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/david-lisnard-je-peux-trouver-dieu-dans-une-foret-une-montagne-ou-dans-la-beaute-dun-opera-de-mozart/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://actu.orange.fr/politique/fin-de-vie-edouard-philippe-se-confie-sur-son-parcours-personnel-sans-etre-pour-une-inscription-dans-la-loi-magic-CNT000002hd3Ip.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://data.senat.fr/data/debats/cri.zip#cri/d20260511.xml/int_295"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/actualite/la-macronie-est-contre-la-peine-de-mort-pour-les-meurtriers-mais-pour-leuthanasie-de-nos-aines-%c2%b7-bfmtv-01-07-26/"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-23": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/deplacements"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3/"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.franceinfo.fr/economie/commerce/mercosur/mercosur-le-vote-positif-de-la-france-serait-une-sorte-d-acte-d-agression-estime-bruno-retailleau_7728055.html"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-calais"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.pcf.fr/posts/1POZxi459Lt6zf7AUwcOSb/voeux-2026-fabien-roussel"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-24": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon2027.fr/programme/les-accords-de-coalition/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/actualites/a-zuydcoote-edouard-philippe-veut-reprendre-la-maitrise-de-la-frontiere-et"
+    ],
+    "stance": 0.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/theme/institutions"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://parti-renaissance.fr"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-calais"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [],
+    "stance": null
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/06/tract-dupont-aignan.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [],
+    "stance": null
+   }
+  ],
+  "q-deep-25": [
+   {
+    "candidate_id": "lepen",
+    "source_urls": [
+     "https://www.assemblee-nationale.fr/dyn/opendata/CRSANR5L17S2026O1N089.xml#p3966339"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "melenchon",
+    "source_urls": [
+     "https://melenchon.fr/category/langue-etrangere/"
+    ],
+    "stance": -0.5
+   },
+   {
+    "candidate_id": "lisnard",
+    "source_urls": [
+     "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "glucksmann",
+    "source_urls": [
+     "https://data.europarl.europa.eu/api/v2/speeches/MTG-PL-2025-11-26-OTH-2017049435653"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "philippe",
+    "source_urls": [
+     "https://www.edouardphilippe.fr/programme/defense"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "retailleau",
+    "source_urls": [
+     "https://www.avecretailleau.fr/projet/mesure/multiplier-par-cinq-les-moyens-de-l-ia-de-defense"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "attal",
+    "source_urls": [
+     "https://doc.attal.app/programme.pdf"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "zemmour",
+    "source_urls": [
+     "https://www.ericzemmour.fr/discours-mont-saint-michel"
+    ],
+    "stance": 1.0
+   },
+   {
+    "candidate_id": "villepin",
+    "source_urls": [
+     "https://lafrancehumaniste.fr/programme/institutions.html"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "roussel",
+    "source_urls": [
+     "https://www.fabienroussel2027.fr/document/1fuogLv0NXDF5MZeXXaYlb/plan-jeunesse-2027-2032.pdf"
+    ],
+    "stance": -1.0
+   },
+   {
+    "candidate_id": "dupont-aignan",
+    "source_urls": [
+     "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Cahier-rouge-2026_11-12.pdf"
+    ],
+    "stance": 0.5
+   },
+   {
+    "candidate_id": "riner",
+    "source_urls": [
+     "https://www.riner2027.fr"
+    ],
+    "stance": 0.5
+   }
+  ]
+ }
+}

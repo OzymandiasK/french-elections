@@ -1,0 +1,58 @@
+[
+  {
+    "clauses": [
+      {
+        "core": true,
+        "id": "A",
+        "kind": "independent",
+        "text_fr": "rétablir un impôt sur la fortune"
+      },
+      {
+        "id": "B",
+        "kind": "means_of_A",
+        "text_fr": "financer les services publics"
+      }
+    ],
+    "domain": "economy_tax",
+    "find_regex": "impot sur la fortune|\\bisf\\b",
+    "id": "t-01",
+    "live_query_fr": "impôt sur la fortune",
+    "statement_fr": "Il faut rétablir un impôt sur la fortune."
+  },
+  {
+    "clauses": [
+      {
+        "core": true,
+        "id": "A",
+        "kind": "independent",
+        "text_fr": "baisser les cotisations patronales"
+      }
+    ],
+    "domain": "economy_tax",
+    "find_regex": "cotisations? patronales?|charges sociales",
+    "id": "t-02",
+    "live_query_fr": "cotisations patronales",
+    "statement_fr": "Il faut baisser les cotisations des entreprises."
+  },
+  {
+    "clauses": [
+      {
+        "core": true,
+        "id": "A",
+        "kind": "independent",
+        "text_fr": "augmenter le budget de l'hôpital"
+      },
+      {
+        "core": true,
+        "id": "B",
+        "kind": "independent",
+        "text_fr": "créer des postes de soignants"
+      }
+    ],
+    "domain": "health",
+    "find_regex": "hopital|hopitaux",
+    "id": "t-03",
+    "live_query_fr": "hôpital public",
+    "statement_fr": "Il faut plus de moyens pour l'hôpital."
+  }
+]

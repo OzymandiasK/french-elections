@@ -1,0 +1,942 @@
+{
+ "protocol": "retrieval-v1",
+ "status": "draft for owner review",
+ "normalisation": "One function for all steps: lower case; œ to oe and æ to ae; straight apostrophe; NFKD, then remove the combining marks; each run of white space to one space.",
+ "items": [
+  {
+   "id": "q-core-01",
+   "domain": "economy_tax",
+   "statement_fr": "Il faut instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers afin de réduire les inégalités de richesse.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer un impôt annuel progressif sur les très hauts patrimoines financiers et immobiliers"
+    }
+   ],
+   "find_regex": "impot sur la fortune|\\bisf\\b|\\bifi\\b|taxe zucman|zucman|(?:impot|taxe|taxer|taxation|imposer|contribution)\\W+(?:\\w+\\W+){0,6}(?:patrimoines?|fortunes?|milliardaires?|ultra-?riches|grandes? fortunes?)|hauts patrimoines|taxer (?:\\w+ ){0,2}(?:plus )?riches|plus riches|superprofits",
+   "live_query_fr": "impôt sur la fortune hauts patrimoines taxe Zucman",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-02",
+   "domain": "economy_tax",
+   "statement_fr": "Il faut réduire les impôts de production et les cotisations sociales pesant sur les entreprises pour stimuler la compétitivité et l’emploi, quitte à limiter les hausses discrétionnaires du salaire minimum.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réduire les impôts de production pesant sur les entreprises"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réduire les cotisations sociales pesant sur les entreprises"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "limiter les hausses discrétionnaires du salaire minimum"
+    }
+   ],
+   "find_regex": "impots? de production|\\bcvae\\b|cotisation fonciere|\\bc3s\\b|cotisations? (?:sociales?|patronales?|salariales?)|charges? (?:sociales?|patronales?)|baisse\\w* (?:de |des |les )?charges|cout du travail|\\bsmic\\b|salaire minimum|cotisations? (?:patronales?|sociales?|salariales?)|baisse\\w* (?:\\w+ ){0,3}cotisations|impots? de production|charges sociales|handicap fiscal|allegements? (?:de )?(?:charges|cotisations)",
+   "live_query_fr": "impôts de production cotisations sociales entreprises",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-03",
+   "domain": "budget_debt",
+   "statement_fr": "Pour redresser les finances publiques, il faut réduire en priorité le volume global des dépenses publiques plutôt que d’augmenter les impôts et prélèvements obligatoires.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réduire en priorité le volume global des dépenses publiques"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "ne pas augmenter les impôts et les prélèvements obligatoires"
+    }
+   ],
+   "find_regex": "depenses? publiques?|baisse\\w* (?:de |des |les |la )?depenses?|milliards? (?:d'euros )?d'economies|train de vie de l'etat|reduction des depenses|hausse\\w* d'impots?|augment\\w+ (?:les |des |d')impots?|prelevements obligatoires|depenses? publiques?|depens\\w+ moins|baisse des depenses|reduire la dette|economies? (?:de|sur)",
+   "live_query_fr": "baisse des dépenses publiques hausse d’impôts économies",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-04",
+   "domain": "budget_debt",
+   "statement_fr": "Il faut abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans et financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "abaisser l’âge légal de départ à la retraite vers 60 ou 62 ans"
+    },
+    {
+     "id": "M1",
+     "kind": "means_of_A",
+     "text_fr": "financer l’équilibre du système par une hausse des cotisations ou des recettes publiques dédiées"
+    }
+   ],
+   "find_regex": "age (?:legal|de depart|de la retraite)|retraites? a (?:taux plein )?(?:6\\d|soixante\\S*)|(?:6[0-7]|soixante\\S*) ans|reforme des retraites|annuites|abrog\\w+\\W+(?:\\w+\\W+){0,5}retraites?|(?<!il y a )\\b6[0-7] ans\\b|age de (?:la )?(?:depart|retraite)|reforme des retraites|annuites|trimestres|(?:abroger|abrogation|suspen\\w+)\\W+(?:\\w+\\W+){0,5}(?:reforme|retraites?|borne)",
+   "live_query_fr": "âge légal retraite 60 62 64 ans",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-05",
+   "domain": "health",
+   "statement_fr": "Il faut augmenter durablement le financement public de l’hôpital et encadrer l’installation des médecins libéraux dans les zones déjà bien dotées afin de lutter contre les déserts médicaux.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "augmenter durablement le financement public de l’hôpital"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "encadrer l’installation des médecins libéraux dans les zones déjà bien dotées"
+    }
+   ],
+   "find_regex": "hopita\\w+ publi\\w+|financement de l'hopital|budget de l'hopital|moyens (?:pour|de|a) l'hopital|\\bondam\\b|lits d'hopital|deserts? medica\\w+|(?:liberte d')?installation des medecins|medecins\\W+(?:\\w+\\W+){0,6}install\\w+|conventionnement selectif|moyens (?:\\w+ ){0,3}(?:hopita\\w+|sante)|hopita\\w+ publics?|desert\\w* medica\\w+",
+   "live_query_fr": "hôpital public déserts médicaux installation des médecins",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-06",
+   "domain": "education",
+   "statement_fr": "Il faut accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement et développer le libre choix des familles entre écoles publiques et privées sous contrat.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "accorder aux chefs d’établissement scolaires une large autonomie de gestion et de recrutement"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "développer le libre choix des familles entre écoles publiques et privées sous contrat"
+    }
+   ],
+   "find_regex": "autonomie des (?:etablissements|ecoles|lycees|colleges)|chefs? d'etablissements?|(?:libre|liberte de|liberte du) choix\\W+(?:\\w+\\W+){0,6}(?:ecoles?|familles?|parents)|cheque education|cheque scolaire|carte scolaire|ecoles? (?:privees?|libres?)|prive sous contrat|enseignement (?:prive|libre)|carte scolaire|liberte scolaire|ecole (?:libre|privee)|cheque[- ](?:education|scolaire)|chefs? d'etablissement",
+   "live_query_fr": "autonomie des établissements scolaires école privée libre choix",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-07",
+   "domain": "energy_climate",
+   "statement_fr": "Il faut alléger les normes environnementales et les taxes carbone pesant sur les agriculteurs et les industriels français, même si cela ralentit le calendrier national de réduction des émissions.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "alléger les normes environnementales pesant sur les agriculteurs et les industriels français"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "alléger les taxes carbone pesant sur les agriculteurs et les industriels français"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "ralentir le calendrier national de réduction des émissions"
+    }
+   ],
+   "find_regex": "\\bnormes? (?:environnementales?|ecologiques?|agricoles?|vertes?|europeennes?)|surtranspos\\w+|taxes? carbone|ecologie punitive|green deal|pacte vert|loi duplomb|simplifi\\w+\\W+(?:\\w+\\W+){0,6}(?:agricul\\w+|industri\\w+)|moratoire\\W+(?:\\w+\\W+){0,4}normes|principe de precaution|\\bnormes? (?:environnementales?|ecologiques?|agricoles?)|taxe carbone|\\bzan\\b|surtransposition|ecologie punitive|trop de normes|\\bnormes?\\b",
+   "live_query_fr": "normes environnementales agriculteurs taxe carbone",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-08",
+   "domain": "europe_foreign",
+   "statement_fr": "L’État doit instaurer des protections douanières nationales et piloter directement les filières industrielles stratégiques, quitte à déroger aux règles du marché unique européen.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer des protections douanières nationales"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "piloter directement les filières industrielles stratégiques"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "déroger aux règles du marché unique européen"
+    }
+   ],
+   "find_regex": "protectionnis\\w+|droits? de douane|barrieres? douanieres?|protections? (?:douanieres?|aux frontieres)|preference (?:nationale|europeenne)\\W+(?:\\w+\\W+){0,6}(?:achat|commande|industri)\\w*|filieres? (?:strategiques?|industrielles?)|etat (?:stratege|actionnaire)|nationalis(?:er|ation|ations)\\b|planification|reindustrialis\\w+",
+   "live_query_fr": "protectionnisme droits de douane État stratège industrie",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-09",
+   "domain": "energy_climate",
+   "statement_fr": "Il faut accélérer la sortie des énergies fossiles en misant prioritairement sur la sobriété énergétique et les énergies renouvelables, même au prix de contraintes réglementaires plus fortes sur la consommation.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "accélérer la sortie des énergies fossiles"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "donner la priorité à la sobriété énergétique et aux énergies renouvelables"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "accepter des contraintes réglementaires plus fortes sur la consommation"
+    }
+   ],
+   "find_regex": "energies? (?:fossiles?|renouvelables?)|sobriete|eolien\\w*|photovoltaique|panneaux solaires|energie solaire|sortie d(?:u|es) (?:petrole|gaz|fossiles?)|neutralite carbone|transition energetique",
+   "live_query_fr": "énergies renouvelables sobriété sortie des fossiles",
+   "cut": "first cut kept: The choice of sobriety and renewables against nuclear power is a separate debate, not a detail."
+  },
+  {
+   "id": "q-core-10",
+   "domain": "europe_foreign",
+   "statement_fr": "Il faut approfondir l’intégration politique, économique et de défense de l’Union européenne, y compris en renforçant le marché unique et les pouvoirs du Parlement européen.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "approfondir l’intégration politique, économique et de défense de l’Union européenne"
+    },
+    {
+     "id": "M1",
+     "kind": "means_of_A",
+     "text_fr": "renforcer le marché unique"
+    },
+    {
+     "id": "M2",
+     "kind": "means_of_A",
+     "text_fr": "renforcer les pouvoirs du Parlement européen"
+    }
+   ],
+   "find_regex": "federalis\\w+|integration europeenne|marche unique|parlement europeen|defense europeenne|armee europeenne|souverainete europeenne|europe (?:puissance|federale|des nations)|traites? europeens?|commission europeenne|transferts? de (?:competences?|souverainete)|institutions europeennes|union europeenne|europe de la defense|federalis\\w+|droit europeen|parlement europeen|souverainete europeenne|plus d'europe|moins d'europe|integration europeenne",
+   "live_query_fr": "intégration européenne défense européenne Parlement européen",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-11",
+   "domain": "immigration",
+   "statement_fr": "Il faut durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens afin de réduire fortement les flux migratoires.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "durcir nettement les conditions d’entrée, de regroupement familial et de séjour des ressortissants extra-européens"
+    }
+   ],
+   "find_regex": "regroupement familial|titres? de sejour|quotas? (?:migratoires?|d'immigration)|(?:reduire|diviser|stopper|arreter|maitriser|baisser)\\W+(?:\\w+\\W+){0,4}immigration|immigration\\W+(?:\\w+\\W+){0,3}(?:zero|legale|massive|choisie)|moratoire\\W+(?:\\w+\\W+){0,4}immigration|flux migratoires?|politique migratoire|immigration|flux migratoires|regroupement familial|accord (?:franco-algerien|de (?:19)?68)|titres? de sejour|droit d'asile|demandeurs? d'asile|expulsions?|\\boqtf\\b|naturalisations?|etudiants etrangers|eloignement force|reglement retour|frontieres?|clandestins?|submersion|migratoires?|conditions d'entree",
+   "live_query_fr": "immigration titres de séjour regroupement familial",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-12",
+   "domain": "immigration",
+   "statement_fr": "Il faut faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension et maintenir l’accès universel à l’aide médicale de l’État (AME).",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "faciliter la régularisation par le travail des personnes étrangères exerçant dans les métiers en tension"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "maintenir l’accès universel à l’aide médicale de l’État (AME)"
+    }
+   ],
+   "find_regex": "regularis\\w+|sans-?papiers|metiers en tension|aide medicale (?:de l'|d')etat|aide medicale (?:de )?l?'?etat|sans[- ]papiers|regularis\\w+|aide medicale (?:de )?l?'?etat",
+   "live_query_fr": "régularisation métiers en tension aide médicale de l’État",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-13",
+   "domain": "security_justice",
+   "statement_fr": "Il faut instaurer des peines planchers automatiques, construire massivement des places de prison et restreindre les aménagements de peine afin de renforcer la fermeté judiciaire.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer des peines planchers automatiques"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "construire massivement des places de prison"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "restreindre les aménagements de peine"
+    }
+   ],
+   "find_regex": "peines? (?:planchers?|minimales?|automatiques?|incompressibles?)|places? de prison|construi\\w+\\W+(?:\\w+\\W+){0,4}prisons?|amenagements? (?:de|des) peines?|juges? (?:de l'|d')application des peines|surpopulation carcerale|courtes peines|peines? (?:courtes?|minimales?|automatiques?)|(?:amenagements?|reductions?|remises?) de peines?|places? de prison|tolerance zero|laxisme|fermete",
+   "live_query_fr": "peines planchers places de prison aménagements de peine",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-14",
+   "domain": "security_justice",
+   "statement_fr": "Il faut encadrer plus strictement les contrôles d’identité, interdire la vidéosurveillance algorithmique dans l’espace public et renforcer le contrôle indépendant des forces de l’ordre.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "encadrer plus strictement les contrôles d’identité"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "interdire la vidéosurveillance algorithmique dans l’espace public"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "renforcer le contrôle indépendant des forces de l’ordre"
+    }
+   ],
+   "find_regex": "controles? (?:d'identite|au facies)|recepisse|video-?(?:surveillance|protection)|reconnaissance faciale|surveillance algorithmique|\\bigpn\\b|violences? policieres?|controle\\W+(?:\\w+\\W+){0,4}(?:police|forces de l'ordre)|presomption de legitime defense",
+   "live_query_fr": "contrôles d’identité vidéosurveillance algorithmique IGPN",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-core-15",
+   "domain": "education",
+   "statement_fr": "Il faut rétablir l’autorité traditionnelle à l’école publique par le port obligatoire de l’uniforme, des sanctions disciplinaires plus strictes et un enseignement renforcé du récit national.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "rendre obligatoire le port de l’uniforme à l’école publique"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "appliquer des sanctions disciplinaires plus strictes à l’école"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "renforcer l’enseignement du récit national"
+    }
+   ],
+   "find_regex": "uniformes?|tenue (?:unique|commune)|recit national|roman national|histoire de france|autorite\\W+(?:\\w+\\W+){0,6}(?:ecole|professeurs?|maitres?|eleves?)|conseils? de discipline|sanctions?\\W+(?:\\w+\\W+){0,6}(?:eleves?|ecole|parents)|exclusion\\W+(?:\\w+\\W+){0,4}eleves?|uniforme|blouse|discipline|autorite (?:a l'ecole|du maitre|des professeurs)|recit national|notes chiffrees|internats? disciplinaires?|sanctions? scolaires?",
+   "live_query_fr": "uniforme à l’école autorité récit national",
+   "cut": "first cut kept: The three measures are the demand. « Autorité » alone has no exact content."
+  },
+  {
+   "id": "q-deep-01",
+   "domain": "economy_tax",
+   "statement_fr": "Il faut généraliser et pérenniser l’encadrement strict des loyers dans toutes les zones urbaines tendues ainsi que construire massivement des logements sociaux publics.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "généraliser et pérenniser l’encadrement strict des loyers dans toutes les zones urbaines tendues"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "construire massivement des logements sociaux publics"
+    }
+   ],
+   "find_regex": "encadrement (?:des|du prix des) loyers|encadrer les loyers|(?:bloquer|blocage|gel|geler)\\W+(?:\\w+\\W+){0,2}loyers|logements? (?:sociaux|social|publics?)|\\bhlm\\b|loi sru|\\bloyers?\\b|logements? soci\\w+|\\bhlm\\b|loi sru|marche du logement|production de logements",
+   "live_query_fr": "encadrement des loyers logements sociaux",
+   "cut": "first cut kept: Two verbs, one measure: generalise and make permanent are one rent rule."
+  },
+  {
+   "id": "q-deep-02",
+   "domain": "economy_tax",
+   "statement_fr": "Il faut supprimer l’encadrement des loyers, simplifier les règles d’urbanisme et alléger la fiscalité immobilière afin de provoquer un choc d’offre de construction privée.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "supprimer l’encadrement des loyers"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "simplifier les règles d’urbanisme",
+     "core_reason": "Nearly every side can ask for this, so the clause alone does not separate the two sides."
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "alléger la fiscalité immobilière"
+    }
+   ],
+   "find_regex": "encadrement (?:des|du prix des) loyers|encadrer les loyers|choc d'offre|regles? d'urbanisme|permis de construire|zero artificialisation|\\bzan\\b|fiscalite immobiliere|taxe fonciere|droits de mutation|frais de notaire|statut du bailleur|crise du logement|\\bloyers?\\b|bailleurs?|parc locatif|\\bdpe\\b|droits? de mutation|vacance (?:longue|des logements)|loi zan|\\bzan\\b|permis de construire|urbanisme",
+   "live_query_fr": "logement urbanisme fiscalité immobilière choc d’offre",
+   "cut": "first cut kept: Simpler building rules are common to all sides."
+  },
+  {
+   "id": "q-deep-03",
+   "domain": "economy_tax",
+   "statement_fr": "Il faut supprimer le prélèvement forfaitaire unique (flat tax) sur les revenus du capital afin de les soumettre au barème progressif de l’impôt sur le revenu, au même titre que les salaires.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "supprimer le prélèvement forfaitaire unique (flat tax) sur les revenus du capital"
+    }
+   ],
+   "find_regex": "flat ?tax|prelevement forfaitaire|\\bpfu\\b|revenus? du capital|impos\\w+\\W+(?:\\w+\\W+){0,5}dividendes|tax\\w+\\W+(?:\\w+\\W+){0,5}dividendes|capital comme le travail|(?:fiscalite|taxation|taxer|impots?|imposition|surcharges?|revenus?)\\W+(?:\\w+\\W+){0,6}(?:capital|dividendes?)|\\bpfu\\b",
+   "live_query_fr": "flat tax prélèvement forfaitaire unique revenus du capital",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-04",
+   "domain": "budget_debt",
+   "statement_fr": "Il faut introduire une part obligatoire ou fortement incitée de retraite par capitalisation afin de diversifier le financement face au vieillissement démographique.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "introduire une part obligatoire ou fortement incitée de retraite par capitalisation"
+    }
+   ],
+   "find_regex": "capitalisation|fonds? de pension|epargne retraite|fonds souverain|retraites? par repartition|repartition\\b|compte individuel|capital a son nom|fonds de pension|epargne retraite",
+   "live_query_fr": "retraite par capitalisation",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-05",
+   "domain": "budget_debt",
+   "statement_fr": "Il faut instaurer une règle d’or budgétaire contraignante dans la Constitution afin de plafonner la dépense publique et de revenir durablement sous 3 % de déficit.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer une règle d’or budgétaire contraignante dans la Constitution"
+    }
+   ],
+   "find_regex": "regle d'or|equilibre budgetaire|budget\\w*\\W+(?:\\w+\\W+){0,3}equilibre|constitution\\w*\\W+(?:\\w+\\W+){0,10}(?:deficit|dette|budget\\w*)|(?:3|trois) ?(?:%|pour ?cent) (?:de |du )?(?:deficit|pib)|sous les? (?:3|trois) ?(?:%|pour ?cent)|regle (?:d'or|budgetaire|institutionnelle)|limitation des deficits|trajectoire des finances publiques|plafond de depenses?|lois? de programmation des finances|stabilis\\w+ (?:puis \\w+ )?(?:de )?la dette|3 ?% (?:de deficit|du pib)",
+   "live_query_fr": "règle d’or budgétaire Constitution déficit 3 %",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-06",
+   "domain": "budget_debt",
+   "statement_fr": "L’État doit lancer un grand plan d’investissement public dans la transition écologique et les services publics financé par l’emprunt et par une taxation accrue du capital, quitte à reporter le retour sous 3 % de déficit.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "lancer un grand plan d’investissement public dans la transition écologique et les services publics"
+    },
+    {
+     "id": "M1",
+     "kind": "means_of_A",
+     "text_fr": "financer ce plan par l’emprunt"
+    },
+    {
+     "id": "M2",
+     "kind": "means_of_A",
+     "text_fr": "financer ce plan par une taxation accrue du capital"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "reporter le retour sous 3 % de déficit"
+    }
+   ],
+   "find_regex": "plan d'investissements?|investissements? publics?|milliards? d'investissements?|grand emprunt|investi\\w+\\W+(?:\\w+\\W+){0,6}(?:services publics|transition|ecologi\\w+)|planification ecologique|bifurcation ecologique|politique de l'offre|austerite|milliards? d'euros d'(?:argent|investissements?) public|plan d'investissement|fonds public|investi\\w+\\W+(?:\\w+\\W+){0,8}milliards|reduire (?:d'abord )?la depense|depenses? publiques?|endette\\w*",
+   "live_query_fr": "investissement public transition écologique emprunt",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-07",
+   "domain": "energy_climate",
+   "statement_fr": "La France doit prolonger au maximum ses réacteurs nucléaires existants et lancer un vaste programme de construction de nouveaux réacteurs plutôt que de viser un mix électrique 100 % renouvelable.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "prolonger au maximum ses réacteurs nucléaires existants"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "lancer un vaste programme de construction de nouveaux réacteurs"
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "renoncer à viser un mix électrique 100 % renouvelable"
+    }
+   ],
+   "find_regex": "nucleaires?|\\bepr2?\\b|reacteurs?|fessenheim|100 ?% renouvelables?|eolien\\w*|solaire\\b|nucleaire|reacteurs?|\\bepr\\b",
+   "live_query_fr": "nucléaire nouveaux réacteurs EPR",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-08",
+   "domain": "energy_climate",
+   "statement_fr": "Il faut conditionner l’ensemble des subventions agricoles publiques à des objectifs contraignants de réduction des pesticides, des engrais azotés et des émissions de gaz à effet de serre.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "conditionner l’ensemble des subventions agricoles publiques à des objectifs contraignants de réduction des pesticides, des engrais azotés et des émissions de gaz à effet de serre"
+    }
+   ],
+   "find_regex": "pesticides?|glyphosate|neonicotinoides?|acetamipride|phytosanitaires?|engrais|politique agricole commune|aides? (?:de la )?pac\\b|politique agricole commune|(?:aides|subventions)\\W+(?:\\w+\\W+){0,4}agricol\\w+|agroecologie|agriculture biologique|loi duplomb|substances? actives?|pesticides?|phytosanitaires?|surtransposition|politique agricole|politique agricole commune|aides? (?:de la )?pac\\b|regle francaise|glyphosate|acetamipride|engrais",
+   "live_query_fr": "aides agricoles PAC pesticides conditionnalité",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-09",
+   "domain": "energy_climate",
+   "statement_fr": "Il faut interdire la vente de véhicules thermiques neufs d’ici 2035 et instaurer des zones à faibles émissions strictes dans les grandes métropoles pour réduire la pollution et les émissions climatiques.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "interdire la vente de véhicules thermiques neufs d’ici 2035"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer des zones à faibles émissions strictes dans les grandes métropoles"
+    }
+   ],
+   "find_regex": "2035|(?:voitures?|vehicules?|moteurs?) (?:thermiques?|diesel|essence|electriques?)|\\bzfe\\b|zones? a faibles? emissions?|\\bzfe\\b|zones? a faibles? emissions?|voitures? (?:electriques?|thermiques?)|vehicules? (?:electriques?|thermiques?)|moteurs? thermiques?",
+   "live_query_fr": "interdiction voitures thermiques 2035 ZFE",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-10",
+   "domain": "immigration",
+   "statement_fr": "Il faut réserver les prestations sociales non contributives et la priorité d’accès au logement social aux citoyens français ou après plusieurs années de résidence légale et de travail.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réserver les prestations sociales non contributives aux citoyens français ou après plusieurs années de résidence légale et de travail"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réserver la priorité d’accès au logement social aux citoyens français ou après plusieurs années de résidence légale et de travail"
+    }
+   ],
+   "find_regex": "priorite nationale|preference nationale|prestations? sociales?|(?:aides|allocations?) (?:sociales?|familiales?)\\W+(?:\\w+\\W+){0,10}(?:etrangers?|francais|residence|immigr\\w+)|(?:annees?|ans) de (?:residence|presence|travail|cotisation)|logements? sociaux?\\W+(?:\\w+\\W+){0,8}(?:francais|etrangers?)|\\bapl\\b|priorite nationale|preference nationale|loi immigration|logement social|aides? sociales?|prestations? sociales?|allocations? (?:familiales|sociales)",
+   "live_query_fr": "priorité nationale prestations sociales étrangers logement social",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-11",
+   "domain": "immigration",
+   "statement_fr": "Il faut supprimer l’acquisition automatique de la nationalité française par le droit du sol pour les enfants nés en France de parents étrangers.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "supprimer l’acquisition automatique de la nationalité française par le droit du sol pour les enfants nés en France de parents étrangers"
+    }
+   ],
+   "find_regex": "droit du sol|droit du sang|(?:acquisition|acces)\\W+(?:\\w+\\W+){0,3}nationalite|code de la nationalite|naturalisations?|decheance de (?:la )?nationalite|droit du sol|nationalite francaise|droit du sol a mayotte|naturalis\\w+",
+   "live_query_fr": "droit du sol nationalité française",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-12",
+   "domain": "immigration",
+   "statement_fr": "Il faut ouvrir plus largement les voies légales d’immigration de travail et d’accueil des réfugiés, et reconnaître positivement la diversité culturelle dans la société française.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "ouvrir plus largement les voies légales d’immigration de travail"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "ouvrir plus largement les voies légales d’accueil des réfugiés"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "reconnaître positivement la diversité culturelle dans la société française",
+     "core_reason": "A different subject: culture, not the legal ways of entry."
+    }
+   ],
+   "find_regex": "immigration (?:de travail|economique|choisie)|voies? legales?|refugies?|droit d'asile|demandeurs? d'asile|\\bdiversite(?: culturelle)?\\b|creolisation|multicultural\\w+|assimilation|accueil\\w*\\W+(?:\\w+\\W+){0,4}(?:migrants|etrangers|exiles)|titres? de sejour|immigration legale|regularis\\w+|personnes migrantes|accueil (?:digne|des (?:refugies|migrants))|droit d'asile|creolisation|arreter l'immigration|quotas? (?:d'immigration|migratoires?)",
+   "live_query_fr": "immigration de travail réfugiés droit d’asile diversité",
+   "cut": "first cut kept: Work and asylum are two objects, and a person can accept one and refuse the other."
+  },
+  {
+   "id": "q-deep-13",
+   "domain": "security_justice",
+   "statement_fr": "Il faut abaisser la majorité pénale à 16 ans et supprimer l’excuse de minorité pour les mineurs récidivistes impliqués dans des délits graves.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "abaisser la majorité pénale à 16 ans"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "supprimer l’excuse de minorité pour les mineurs récidivistes impliqués dans des délits graves"
+    }
+   ],
+   "find_regex": "majorite penale|excuse de minorite|justice des mineurs|mineurs? (?:delinquants?|recidivistes?)|delinquance des mineurs|ordonnance de (?:19)?45|(?:juges?|tribuna\\w+) (?:des|pour) (?:enfants|mineurs)|emeutes?|mineurs?|majorite penale|excuse de minorite",
+   "live_query_fr": "majorité pénale 16 ans excuse de minorité",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-14",
+   "domain": "security_justice",
+   "statement_fr": "Il faut légaliser et encadrer par l’État la production et la vente de cannabis pour les adultes afin de recentrer les forces de police sur les trafics violents.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "légaliser et encadrer par l’État la production et la vente de cannabis pour les adultes"
+    }
+   ],
+   "find_regex": "cannabis|legalis\\w+ (?:\\w+ ){0,3}(?:cannabis|drogues?)\\W+(?:\\w+\\W+){0,3}(?:drogues?|shit|joint|stupefiants?)|depenalis\\w+|narcotraf\\w+|trafic de (?:drogue|stupefiants)|consommateurs? de (?:drogue|stupefiants)|\\bafd\\b|cannabis|stupefiants?|\\bdrogues?\\b|consommateurs? de drogue|trafiquants?|\\bjoint\\b|legalis\\w+ (?:\\w+ ){0,3}(?:cannabis|drogues?)",
+   "live_query_fr": "légalisation cannabis",
+   "cut": "first cut kept: Two verbs, one measure: legal sale under State control."
+  },
+  {
+   "id": "q-deep-15",
+   "domain": "security_justice",
+   "statement_fr": "Il faut privilégier les peines alternatives en milieu ouvert, le renforcement de la police de proximité et les budgets de prévention plutôt que l’augmentation du nombre de détenus.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "privilégier les peines alternatives en milieu ouvert"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "renforcer la police de proximité",
+     "core_reason": "Nearly every side can ask for this, so the clause alone does not separate the two sides."
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "renforcer les budgets de prévention",
+     "core_reason": "Nearly every side can ask for this, so the clause alone does not separate the two sides."
+    },
+    {
+     "id": "X",
+     "kind": "concession",
+     "text_fr": "ne pas donner la priorité à l’augmentation du nombre de détenus"
+    }
+   ],
+   "find_regex": "peines? alternatives?|alternatives? a (?:la prison|l'incarceration|la detention)|milieu ouvert|bracelets? electroniques?|travaux? d'interet general|police de proximite|prevention\\W+(?:\\w+\\W+){0,5}(?:delinquance|specialisee|securite)|educateurs?|surpopulation carcerale|(?:amenagements?|reductions?|remises?) de peines?|peines? (?:courtes?|alternatives?|planchers?)|bracelet electronique|surpopulation carcerale|police de proximite|travaux d'interet general",
+   "live_query_fr": "peines alternatives police de proximité prévention",
+   "cut": "first cut kept: If local police and prevention set the side, a person who refuses alternative sentences gets +0.5."
+  },
+  {
+   "id": "q-deep-16",
+   "domain": "education",
+   "statement_fr": "Il faut augmenter fortement le budget de l’Éducation nationale, revaloriser massivement les salaires des enseignants et étendre le dédoublement des classes afin de réduire les inégalités sociales scolaires.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "augmenter fortement le budget de l’Éducation nationale"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "revaloriser massivement les salaires des enseignants"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "étendre le dédoublement des classes"
+    }
+   ],
+   "find_regex": "(?:salaires?|remuneration|revaloris\\w+|payer|payes)\\W+(?:\\w+\\W+){0,6}(?:enseignants?|professeurs?|profs?)|(?:enseignants?|professeurs?|profs?)\\W+(?:\\w+\\W+){0,8}(?:salaires?|remuner\\w+|revaloris\\w+|payes?)|budget de l'(?:education|ecole)|dedoubl\\w+|effectifs?\\W+(?:\\w+\\W+){0,4}classes?|postes? d'enseignants?|eleves par classe|(?:salaires?|remunerations?|revaloris\\w+|grilles?|point d'indice|augmentation)\\W+(?:\\w+\\W+){0,12}(?:enseignants?|professeurs?|profs?)|(?:enseignants?|professeurs?)\\W+(?:\\w+\\W+){0,12}(?:salaires?|remunerations?|revaloris\\w+|recrut\\w+)|suppressions? de postes|budget de l'(?:ecole|education)|dedoubl\\w+|point d'indice|embauche\\w* d'enseignants|(?:valoriser|revaloriser|recruter|remplacer) (?:\\w+ ){0,4}(?:professeurs|enseignants)",
+   "live_query_fr": "salaires des enseignants budget Éducation nationale dédoublement",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-17",
+   "domain": "education",
+   "statement_fr": "Il faut instaurer une sélection plus précoce et des groupes de niveau stricts au collège ainsi que des frais d’inscription modulés à l’université pour améliorer l’excellence académique.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer une sélection plus précoce au collège"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer des groupes de niveau stricts au collège"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "instaurer des frais d’inscription modulés à l’université"
+    }
+   ],
+   "find_regex": "groupes? de (?:niveaux?|besoins?)|college unique|examen d'entree en (?:6e|sixieme)|orientation (?:precoce|des la)|brevet\\W+(?:\\w+\\W+){0,6}(?:lycee|seconde)|redoublement|frais d'inscription|droits d'inscription|selection (?:a l'entree|a l'universite|au college|precoce|scolaire|des eleves)\\W+(?:\\w+\\W+){0,5}(?:universite|college|fac|lycee)|parcoursup|choc des savoirs|groupes? de (?:niveau|besoins?)|classes? de niveau|college unique|certificat (?:de fin de primaire|d'etudes)|entree (?:en|au) (?:sixieme|6e|college)|frais d'inscription|parcoursup|selection (?:a l'entree|a l'universite|au college|precoce|scolaire|des eleves)",
+   "live_query_fr": "groupes de niveau collège unique frais d’inscription université",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-18",
+   "domain": "education",
+   "statement_fr": "Il faut imposer des quotas contraignants de mixité sociale dans l’affectation aux collèges publics et privés sous contrat financés par l’État.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "imposer des quotas contraignants de mixité sociale dans l’affectation aux collèges publics et privés sous contrat financés par l’État"
+    }
+   ],
+   "find_regex": "mixite (?:sociale|scolaire)|segregation (?:sociale|scolaire)|carte scolaire|prive sous contrat|(?:ecoles?|etablissements?|colleges?) prives?\\w*|enseignement (?:prive|catholique)|ghettois\\w+|indice de position sociale|\\bips\\b|mixite (?:sociale|scolaire)|carte scolaire|prive sous contrat|segregation scolaire|\\b80[-/ ]20\\b|(?:financement|subventionn\\w+)\\W+(?:\\w+\\W+){0,6}prive",
+   "live_query_fr": "mixité sociale collège privé sous contrat quotas",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-19",
+   "domain": "health",
+   "statement_fr": "Il faut fusionner les complémentaires santé dans une grande Sécurité sociale publique assurant un remboursement intégral des soins prescrits.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "fusionner les complémentaires santé dans une grande Sécurité sociale publique assurant un remboursement intégral des soins prescrits"
+    }
+   ],
+   "find_regex": "grande secu\\w*|\\bmutuelles?\\b|complementaires? sante|100 ?% secu\\w*|rembours\\w+\\W+(?:\\w+\\W+){0,4}(?:a )?(?:100|cent|integral\\w*)|reste a charge|100 ?% (?:secu|des soins)|complementaires? sante|complementaires?\\b|\\bmutuelles?\\b (?:sante)?|grande secu\\w*|reste a charge|soins prescrits|panier de soins",
+   "live_query_fr": "grande Sécurité sociale mutuelles complémentaires santé",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-20",
+   "domain": "health",
+   "statement_fr": "Il faut préserver la liberté d’installation des médecins libéraux, développer la place du secteur privé hospitalier et responsabiliser les patients via des franchises médicales ciblées.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "préserver la liberté d’installation des médecins libéraux"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "développer la place du secteur privé hospitalier"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "responsabiliser les patients via des franchises médicales ciblées"
+    }
+   ],
+   "find_regex": "(?:liberte d')?installation des medecins|medecins?\\W+(?:\\w+\\W+){0,6}install\\w+|(?:cliniques?|hopitaux|hospitalisation) prive\\w*|secteur prive\\W+(?:\\w+\\W+){0,5}(?:sante|hopital|hospitali\\w+)|franchises? medicales?|ticket moderateur|deremboursements?|reste a charge|responsabilis\\w+\\W+(?:\\w+\\W+){0,4}patients?|franchises?|desert\\w* medica\\w+|cliniques?|etablissements prives|hopita\\w+ (?:prives?|publics?)|financiarisation|tarification a l'acte|liberte d'installation|installation des medecins|reste a charge",
+   "live_query_fr": "liberté d’installation cliniques privées franchises médicales",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-21",
+   "domain": "health",
+   "statement_fr": "Il faut ouvrir légalement l’aide active à mourir (suicide assisté ou euthanasie) sous conditions médicales strictes pour les personnes majeures atteintes d’une maladie grave et incurable.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "ouvrir légalement l’aide active à mourir (suicide assisté ou euthanasie) sous conditions médicales strictes pour les personnes majeures atteintes d’une maladie grave et incurable"
+    }
+   ],
+   "find_regex": "euthanasie|suicide assiste|aide (?:active )?a mourir|fin de vie|mourir dans la dignite|fin de vie|aide a mourir|euthanasie|suicide assiste|aider a mourir|soins palliatifs",
+   "live_query_fr": "aide à mourir euthanasie fin de vie",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-22",
+   "domain": "health",
+   "statement_fr": "Il faut privilégier exclusivement le développement des soins palliatifs et maintenir l’interdiction légale de toute aide active à mourir ainsi qu’un encadrement bioéthique traditionnel de la filiation.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "maintenir l’interdiction légale de toute aide active à mourir"
+    },
+    {
+     "id": "M1",
+     "kind": "means_of_A",
+     "text_fr": "s’en tenir exclusivement au développement des soins palliatifs"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "maintenir un encadrement bioéthique traditionnel de la filiation",
+     "core_reason": "A different subject: parenthood, not the end of life."
+    }
+   ],
+   "find_regex": "euthanasie|suicide assiste|aide (?:active )?a mourir|soins palliatifs|fin de vie|bioethique|\\bgpa\\b|gestation pour autrui|\\bpma\\b|procreation medicalement|filiation|fin de vie|aide a mourir|aider a mourir|euthanasie|suicide assiste|soins palliatifs|\\bgpa\\b|\\bpma\\b|filiation|bioethique",
+   "live_query_fr": "soins palliatifs aide à mourir GPA PMA filiation",
+   "cut": "first cut kept: Support for palliative care is common to all sides. The word « exclusivement » has a meaning only with the ban."
+  },
+  {
+   "id": "q-deep-23",
+   "domain": "europe_foreign",
+   "statement_fr": "Il faut libéraliser davantage le marché européen des services et des capitaux et conclure de nouveaux accords de libre-échange afin de dynamiser les exportations françaises.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "libéraliser davantage le marché européen des services et des capitaux"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "conclure de nouveaux accords de libre-échange"
+    }
+   ],
+   "find_regex": "libre-?echange|mercosur|\\bceta\\b|accords? commercia\\w+|(?:union|marche) des capitaux|marche unique|concurrence deloyale|clauses? miroirs?|rapport draghi|libre[- ]echange|mercosur|\\bceta\\b|concurrence libre|marche unique|marche des capitaux|accords? commerciaux",
+   "live_query_fr": "accords de libre-échange Mercosur marché des capitaux",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-24",
+   "domain": "europe_foreign",
+   "statement_fr": "La France doit affirmer la primauté absolue de son droit national sur le droit européen, réduire sa contribution au budget de l’UE et rétablir des contrôles permanents aux frontières nationales.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "affirmer la primauté absolue de son droit national sur le droit européen"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "réduire sa contribution au budget de l’UE"
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "rétablir des contrôles permanents aux frontières nationales"
+    }
+   ],
+   "find_regex": "primaute\\W+(?:\\w+\\W+){0,5}droit|droit (?:national|francais|europeen)|souverainete (?:nationale|juridique)|contribution\\W+(?:\\w+\\W+){0,6}(?:union|europe\\w*|\\bue\\b)|budget (?:europeen|de l'(?:ue|union))|frexit|controles?\\W+(?:\\w+\\W+){0,5}frontieres?|schengen|double frontiere|(?:cour de justice|\\bcjue\\b|\\bcedh\\b)|clause de sauvegarde|bouclier constitutionnel|desobei\\w+|traites europeens|primaute|droit europeen|contribution (?:francaise )?au budget|controles? (?:aux|des) frontieres|schengen|\\bcedh\\b",
+   "live_query_fr": "primauté du droit national contribution UE contrôles aux frontières",
+   "cut": "blind cut"
+  },
+  {
+   "id": "q-deep-25",
+   "domain": "europe_foreign",
+   "statement_fr": "La France doit accroître fortement son budget militaire et renforcer son autonomie stratégique nationale ainsi que sa dissuasion face aux menaces géopolitiques.",
+   "clauses": [
+    {
+     "id": "A",
+     "kind": "independent",
+     "core": true,
+     "text_fr": "accroître fortement son budget militaire"
+    },
+    {
+     "id": "B",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "renforcer son autonomie stratégique nationale",
+     "core_reason": "(2) Nearly every side asks for national strategic autonomy, so this clause alone does not separate the two sides."
+    },
+    {
+     "id": "C",
+     "kind": "independent",
+     "core": false,
+     "text_fr": "renforcer sa dissuasion",
+     "core_reason": "(2) Nearly every side supports the nuclear deterrent, so this clause alone does not separate the two sides."
+    }
+   ],
+   "find_regex": "budget (?:militaire|de la defense|des armees)|depenses? (?:militaires?|de defense)|loi de programmation militaire|\\blpm\\b|dissuasion|arme nucleaire|rearm\\w+|autonomie strategique|independance strategique|effort de defense|\\botan\\b|service militaire|(?:budget|depenses?|effort|credits?)\\W+(?:\\w+\\W+){0,4}(?:defense|militaires?|armees?)|(?:investir|consacrer)\\W+(?:\\w+\\W+){0,12}defense|\\b[23](?:[,.]\\d)? ?% (?:du pib|de la richesse)|dissuasion|autonomie strategique|rearmement|\\botan\\b|porte-avions",
+   "live_query_fr": "budget militaire dissuasion autonomie stratégique",
+   "cut": "blind cut"
+  }
+ ],
+ "core_rule": "A value needs at least one coded core clause. A clause is not core when most parties can support it alone, or when it is a different subject from the statement.",
+ "concession_rule": "The clause text says what the statement accepts. \"oppose\" means that the person refuses to accept it."
+}

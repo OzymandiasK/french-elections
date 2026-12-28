@@ -14,10 +14,12 @@ import type {
   Poll,
   PortraitManifestCredit,
   TopicBriefSeed,
+  VeracitySummaryFile,
 } from "@/lib/schemas";
 import { formatEditorialDate } from "@/lib/typography";
 import { getMethodeCopy } from "./copy";
 import { EditorialMethodologySections } from "./EditorialMethodologySections";
+import { VeracityMethodSection } from "./VeracityMethodSection";
 import { CoverageSymmetryVisualizer } from "./CoverageSymmetryVisualizer";
 import {
   CrossModelReliabilityPanel,
@@ -38,6 +40,7 @@ export interface MethodologyViewProps {
   claims: readonly HydratedClaim[];
   portraitCredits: readonly PortraitManifestCredit[];
   auditReport: AuditReport | null;
+  veracitySummary: VeracitySummaryFile;
   batchMeta: BlindBatchMetadata;
 }
 
@@ -55,6 +58,7 @@ export function MethodologyView({
   claims,
   portraitCredits,
   auditReport,
+  veracitySummary,
   batchMeta,
 }: MethodologyViewProps) {
   const locale = useLocale() as AppLocale;
@@ -212,8 +216,27 @@ export function MethodologyView({
         </div>
       </section>
 
+      {/* Quiz positions: one fixed retrieval method */}
+      <section
+        aria-labelledby="quiz-positions-heading"
+        className="border-b border-[var(--rule)] py-7"
+      >
+        <h2 id="quiz-positions-heading" className="enquete-h2">
+          {t("positionsHeading")}
+        </h2>
+        <p className="mb-0 mt-2.5 max-w-[68ch] font-serif text-[0.98rem] leading-[1.55] text-[var(--ink-muted)]">
+          {t("positionsBody")}
+        </p>
+      </section>
+
       {/* 1. Readable Editorial Methodology Sections */}
       <EditorialMethodologySections />
+
+      {/* 1b. Score uncertainty: interval, separability, band edges, sensitivity */}
+      <VeracityMethodSection
+        summary={veracitySummary}
+        candidates={candidates}
+      />
 
       {/* 2. Interactive Self-Audit Suite Dashboard */}
       <section

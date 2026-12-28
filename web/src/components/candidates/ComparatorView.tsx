@@ -25,8 +25,11 @@ import {
   formatPercent,
   pickLocaleText,
 } from "@/lib/typography";
+import { isEvidenceUnderReview } from "@/lib/evidence";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
+import { VeracityUncertainty } from "@/components/veracity/VeracityUncertainty";
 import {
   formatHostLabel,
   formatParliamentaryStatus,
@@ -34,6 +37,7 @@ import {
   stanceShortLabel,
 } from "./copy";
 import { MiniCompassPlot } from "./MiniCompassPlot";
+import { PositionQuote, hasQuotedStance } from "./PositionQuote";
 
 interface ComparatorViewProps {
   candidates: readonly HydratedCandidate[];
@@ -738,6 +742,12 @@ export function ComparatorView({
                                   {tTiers(cand.veracity.support_tier)}
                                 </div>
                               )}
+                              <VeracityUncertainty
+                                uncertainty={cand.veracityUncertainty}
+                                veracity={cand.veracity}
+                                locale={locale}
+                                variant="compact"
+                              />
                               {evaluatedTotal > 0 && (
                                 <div
                                   className="mt-1.5 flex h-[4px] w-full max-w-[132px] overflow-hidden bg-[var(--chart-rail)]"
@@ -936,8 +946,13 @@ export function ComparatorView({
             <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
               {matrixRows.map(({ item, positions, isDivergent, brief }) => {
                 const isRowExpanded = Boolean(expandedRows[item.id]);
+                // A quoted position always shows its rationale.
+                // The button is only for the other positions.
                 const hasAnyRationale =
-                  !masked && positions.some((p) => Boolean(p?.rationale));
+                  !masked &&
+                  positions.some(
+                    (p) => Boolean(p?.rationale) && !hasQuotedStance(p),
+                  );
 
                 return (
                   <div key={item.id} className="py-4">
@@ -1014,10 +1029,11 @@ export function ComparatorView({
                       {selectedCandidates.map((cand, idx) => {
                         const pos = positions[idx] ?? null;
                         const stance = pos?.stance ?? null;
+                        const isQuoted = hasQuotedStance(pos);
                         return (
                           <div
                             key={idx}
-                            className="border-t border-[var(--rule)] pt-2.5 md:border-t-0 md:pt-0"
+                            className="min-w-0 border-t border-[var(--rule)] pt-2.5 md:border-t-0 md:pt-0"
                           >
                             <div
                               className={`mb-1 text-[0.72rem] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)] ${
@@ -1046,8 +1062,23 @@ export function ComparatorView({
                               {stanceShortLabel(stance, locale)}
                             </div>
 
+                            {isEvidenceUnderReview(pos) && (
+                              <div className="mt-1">
+                                <EvidenceUnderReviewLabel />
+                              </div>
+                            )}
+
+                            {/* Exact quote, source and rationale (veiled in Mode Masqué) */}
+                            {hasQuotedStance(pos) && (
+                              <PositionQuote
+                                position={pos}
+                                locale={locale}
+                                masked={masked}
+                              />
+                            )}
+
                             {/* Primary Source Citations (clickable, hidden in Mode Masqué) */}
-                            {!masked && pos && pos.source_urls.length > 0 && (
+                            {!masked && !isQuoted && pos && pos.source_urls.length > 0 && (
                               <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[0.72rem]">
                                 {pos.source_urls.slice(0, 2).map((url) => (
                                   <a
@@ -1064,7 +1095,7 @@ export function ComparatorView({
                             )}
 
                             {/* Expandable Documented Rationale */}
-                            {isRowExpanded && !masked && pos?.rationale && (
+                            {isRowExpanded && !masked && !isQuoted && pos?.rationale && (
                               <p className="mb-0 mt-2 border-l-2 border-[var(--rule-axis)] pl-2.5 text-[0.78rem] leading-[1.46] text-[var(--ink-muted)]">
                                 {pickLocaleText(pos.rationale, locale)}
                               </p>

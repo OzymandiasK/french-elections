@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteTitle": "France 2027 · Bas les masques",
-    "siteSubtitle": "Independent political compass and scientific claim audit for the 2027 French presidential election",
-    "homeTitle": "2027 Compass · France 2027 · Bas les masques",
-    "homeDescription": "Neutral two-axis political compass, certified French polling aggregation, and independent scientific claim audit for the 2027 presidential election, with blind Masked Mode.",
+    "siteSubtitle": "The statements of the 2027 French presidential candidates, checked one by one against studies, law and public accounts.",
+    "homeTitle": "French election 2027: who is telling the truth? · Bas les masques",
+    "homeDescription": "What the 2027 French presidential candidates say, checked against studies, law and public accounts. A clear answer, and the evidence behind it.",
     "themesTitle": "Topics & Evidence Briefs · France 2027 · Bas les masques",
     "themesDescription": "Twelve flagship 2027 policy evidence briefs: empirical consensus ranges, peer-reviewed literature, competing schools of thought, and live-verified primary sources.",
     "comparerTitle": "Compare Candidates · France 2027 · Bas les masques",
@@ -15,16 +15,21 @@
     "candidateTitle": "{name} · 2027 Dossier · Bas les masques",
     "candidateDescription": "2027 dossier for {name} ({party}): {role}. Primary-sourced stances across fifteen core propositions, certified polling history, parliamentary registries, and empirical checks.",
     "legalTitle": "Legal Notice, Privacy & Right of Reply · France 2027 · Bas les masques",
-    "legalDescription": "French LCEN Act No. 2004-575 legal notice, privacy (data sent, data kept and for how long), 1881 Press Law right of reply, 1977 polling law compliance, and portrait attribution."
+    "legalDescription": "French LCEN Act No. 2004-575 legal notice, privacy (data sent, data kept and for how long), 1881 Press Law right of reply, 1977 polling law compliance, and portrait attribution.",
+    "verificationsTitle": "All fact checks · France 2027 · Bas les masques",
+    "verificationsDescription": "Every checked statement of the 2027 French presidential candidates: what was said, the answer in plain words and the sources behind it.",
+    "candidatesTitle": "The candidates · France 2027 · Bas les masques",
+    "candidatesDescription": "Twelve 2027 French presidential candidates: checked statements, quoted positions and the answers found, in alphabetical order.",
+    "boussoleTitle": "2027 Compass · Where the candidates stand · Bas les masques",
+    "boussoleDescription": "Where do the 2027 candidates really stand? Their sourced positions on two axes, with voting intentions and a blind mode."
   },
   "nav": {
     "brand": "Bas les masques",
     "brandSub": "France 2027",
     "compass": "Compass",
     "themes": "Topics",
-    "compare": "Compare",
     "quiz": "Quiz",
-    "method": "Methodology",
+    "method": "Method",
     "primaryNavLabel": "Primary navigation",
     "languageLabel": "Switch language",
     "maskShort": "Judge blind",
@@ -32,7 +37,9 @@
     "skipToContent": "Skip to main content",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
-    "themeToggleAria": "Toggle color theme"
+    "themeToggleAria": "Toggle color theme",
+    "verifications": "Fact checks",
+    "candidates": "Candidates"
   },
   "mask": {
     "inviteCta": "“Judge blind”",
@@ -222,13 +229,6 @@
     "resetQuiz": "Start over",
     "resultsHeading": "Your placement on the 2027 compass",
     "matchesHeading": "Candidate agreement (weighted average)",
-    "likert": {
-      "-1": "Strongly disagree",
-      "-0.5": "Somewhat disagree",
-      "0": "Neutral / Mixed",
-      "0.5": "Somewhat agree",
-      "1": "Strongly agree"
-    },
     "scienceAccordionTitle": "What does scientific literature say about these topics?",
     "optInSampleNotice": "Respondent distributions display only once 25 responses are reached and reflect an opt-in web sample rather than a representative poll."
   },
@@ -264,7 +264,9 @@
     "exportsHeading": "Open data & reproducible citations",
     "exportsNote": "Structured JSON, CSV, BibTeX, and APA citation exports live centrally on this page for journalistic and academic reuse.",
     "pollingLawHeading": "Polling compliance (French Law of 19 July 1977)",
-    "pollingLawBody": "Only Commission des sondages–certified pollsters are aggregated using a 21-day exponential half-life across a rolling 90-day window. Default inclusion requires at least 2% across at least 3 waves from at least 2 distinct institutes."
+    "pollingLawBody": "Only Commission des sondages–certified pollsters are aggregated using a 21-day exponential half-life across a rolling 90-day window. Default inclusion requires at least 2% across at least 3 waves from at least 2 distinct institutes.",
+    "positionsHeading": "Quiz positions: one fixed method",
+    "positionsBody": "Each quiz position follows one fixed method. Two coders read frozen sources from 8 July 2024 on, and they do not see the names. A script computes the value, and nobody corrects it by hand. A video quote counts only if Gemini confirms the words and the speaker, without face or voice recognition. A position without a checked quote shows the label \u201cevidence under review\u201d. To fill missing positions, two supplement searches used statements since 2022. The first looked at up to ten empty positions for each candidate, drawn at random. The second looked at every position that was still empty. These positions say so in their rationale. Before publication, two models of different families read each statement again in its original page, without seeing the value, to check who speaks and what is said. A third model decided when they disagreed. A position that does not hold without a rejected statement becomes empty. The scripts and the frozen files give the same values again, but model reading can vary, and the report publishes the measured difference."
   },
   "colophon": {
     "title": "Editorial notes, methodology & credits",
@@ -279,6 +281,10 @@
     "creditsHeading": "Engraved portraits & credits",
     "creditsNote": "Monochrome copperplate-lithograph plates adapted from open-license Wikimedia Commons and European Parliament portraits under editorial right to inform.",
     "showAllCredits": "Inspect all {count} portrait credits in Methodology"
+  },
+  "evidence": {
+    "underReview": "Evidence under review",
+    "underReviewNote": "No published quote supports this position yet. It is being reviewed again."
   },
   "legal": {
     "rubrique": "LEGAL FRAMEWORK · LCEN, PRIVACY & RIGHT OF REPLY",

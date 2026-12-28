@@ -32,15 +32,6 @@ export interface MethodologyCopy {
   rubricKicker: string;
   rubricTitle: string;
   rubricIntro: string;
-  dimATitle: string;
-  dimATiers: ReadonlyArray<{ range: string; label: string; note: string }>;
-  dimBTitle: string;
-  dimBLevels: ReadonlyArray<{
-    level: string;
-    weight: string;
-    colorVar: string;
-    note: string;
-  }>;
   formulaHeading: string;
   formulaCaption: string;
   compassMathHeading: string;
@@ -291,7 +282,9 @@ export interface MethodologyCopy {
 const FR_COPY: MethodologyCopy = {
   tocAriaLabel: "Sommaire de la page méthode",
   tocItems: [
+    { id: "lire-une-reponse", label: "Lire une réponse" },
     { id: "protocole", label: "Protocole scientifique" },
+    { id: "incertitude", label: "Incertitude des scores" },
     { id: "auto-audit", label: "Auto-audit et symétrie" },
     { id: "etalonnage", label: "Étalonnage (28 faits)" },
     { id: "donnees-ouvertes", label: "Données ouvertes" },
@@ -302,7 +295,7 @@ const FR_COPY: MethodologyCopy = {
   editorialLead:
     "Chaque score, chaque coordonnée et chaque synthèse publiés sur ce site obéissent à un protocole public, reproductible et vérifiable de bout en bout. Les choix éditoriaux, les pondérations mathématiques et les limites connues sont exposés ci-dessous sans boîte noire.",
 
-  taxonomyKicker: "1 · Typologie des affirmations",
+  taxonomyKicker: "2 · Typologie des affirmations",
   taxonomyTitle: "Quatre catégories distinctes\u202F: les jugements de valeur ne sont jamais notés",
   taxonomyIntro:
     "Toute prise de position extraite d’un programme officiel, d’une intervention publique ou d’un débat parlementaire est classée avant évaluation dans l’une de quatre catégories strictement disjointes.",
@@ -330,52 +323,17 @@ const FR_COPY: MethodologyCopy = {
     },
     {
       code: "Type 4",
-      label: "Valeur normative",
+      label: "Choix de valeur",
       scope: "Exclu de la véracité",
       description:
         "Priorité éthique, choix de société ou jugement idéologique non falsifiable empiriquement. Strictement exclu du score de véracité et orienté uniquement vers la boussole politique 2D.",
     },
   ],
 
-  rubricKicker: "2 · Grille orthogonale en deux dimensions",
+  rubricKicker: "3 · Grille orthogonale en deux dimensions",
   rubricTitle: "Séparer le degré d’étayage empirique de la solidité du consensus scientifique",
   rubricIntro:
-    "Une affirmation ne se résume jamais à un tampon binaire «\u202FVrai / Faux\u202F». Chaque proposition vérifiable reçoit deux mesures indépendantes\u202F: son degré d’étayage empirique S (de 0 à 100) et la force du consensus C dans la littérature scientifique.",
-  dimATitle: "Dimension A · Étayage empirique (S de 0 à 100)",
-  dimATiers: [
-    { range: "0–19", label: "Contredit par les données", note: "En contradiction directe avec les mesures ou le droit établi." },
-    { range: "20–39", label: "Plutôt contredit", note: "L’essentiel des travaux conclut en sens contraire, hors hypothèses marginales." },
-    { range: "40–59", label: "Mitigé / Nuancé", note: "Résultats contrastés, partiellement exacts ou fortement dépendants des hypothèses." },
-    { range: "60–79", label: "Plutôt étayé", note: "Ordre de grandeur cohérent avec la littérature, avec incertitudes bornées." },
-    { range: "80–100", label: "Étayé par la recherche", note: "Solidement confirmé par les données officielles ou les synthèses à comité de lecture." },
-  ],
-  dimBTitle: "Dimension B · Force du consensus et poids dans la moyenne (w)",
-  dimBLevels: [
-    {
-      level: "Consensus fort",
-      weight: "w = 1,00",
-      colorVar: "var(--cons-high)",
-      note: "Méta-analyses convergentes, rapports du GIEC ou statistique publique directe (INSEE, Eurostat, Cour des comptes).",
-    },
-    {
-      level: "Consensus modéré",
-      weight: "w = 0,60",
-      colorVar: "var(--cons-mod)",
-      note: "Plusieurs études à comité de lecture ou modèles institutionnels présentant une fourchette d’incertitude bornée.",
-    },
-    {
-      level: "Débattu scientifiquement",
-      weight: "w = 0,25",
-      colorVar: "var(--cons-cont)",
-      note: "Désaccord actif entre courants académiques reconnus\u202F; présenté avec une carte des écoles de pensée.",
-    },
-    {
-      level: "Données insuffisantes",
-      weight: "w = 0,00 (exclu)",
-      colorVar: "var(--cons-insuff)",
-      note: "Absence de littérature vérifiable ou échec du contrôle de sources. Exclu de la moyenne mais affiché en toute transparence.",
-    },
-  ],
+    "Une affirmation ne se résume jamais à un tampon binaire «\u202FVrai / Faux\u202F». Chaque proposition vérifiable reçoit deux mesures indépendantes\u202F: son degré d’étayage empirique S (de 0 à 100) et la force du consensus C dans la littérature scientifique. La partie 1 donne le mot de chaque tranche de S et le poids w de chaque niveau de C.",
   formulaHeading: "Équation publique de véracité agrégée",
   formulaCaption:
     "Pour chaque candidat k et chaque filtre actif F (domaine, source, type d’affirmation), seules les affirmations vérifiables dotées d’un poids w > 0 entrent dans la moyenne pondérée, toujours affichée avec l’effectif N et la ventilation par niveau de consensus.",
@@ -383,7 +341,7 @@ const FR_COPY: MethodologyCopy = {
   compassMathBody:
     "Candidats et citoyens partagent le même espace normalisé (X, Y) ∈ [−1, +1]², calculé sur des propositions équilibrées en polarité (±1) et calibrées face aux référentiels académiques CHES et MARPOR. Le score de proximité, distinct de cette projection, fait la moyenne des points s de chaque proposition\u202F: 1 si les réponses sont identiques, 0,75 si elles vont dans le même sens, 0,25 si une seule est neutre, 0 si elles s’opposent. Deux désaccords opposés ne se compensent donc jamais, et une réponse tirée au hasard sur les cinq choix obtient en moyenne 40\u202F% face à toute position, modérée ou tranchée, de gauche ou de droite. Des réponses surtout neutres ou nuancées restent en moyenne plus proches des candidatures aux positions nuancées. À pourcentage égal, la candidature dont l’intensité est la plus proche passe devant. Une candidature documentée sur moins de la moitié de vos réponses, ou sur moins de la moitié du questionnaire, reste affichée hors classement.",
 
-  pyramidKicker: "3 · Hiérarchie des preuves et contrôle des sources",
+  pyramidKicker: "4 · Hiérarchie des preuves et contrôle des sources",
   pyramidTitle: "Pyramide de preuves à quatre niveaux et validation déterministe",
   pyramidIntro:
     "Aucune citation générée de mémoire n’est admise. Chaque référence doit passer un contrôle programmatique (résolution de DOI via Crossref ou OpenAlex, accès vérifié à HAL, EUR-Lex ou aux portails publics) et reçoit un niveau de preuve explicite.",
@@ -414,7 +372,7 @@ const FR_COPY: MethodologyCopy = {
     },
   ],
 
-  protocolKicker: "4 · Arbitrage contradictoire à l’aveugle",
+  protocolKicker: "5 · Arbitrage contradictoire à l’aveugle",
   protocolTitle: "Cinq étapes pour neutraliser le biais partisan et les angles morts d’un modèle unique",
   protocolIntro:
     "Pour éviter qu’un nom célèbre, un parti ou les biais d’une seule famille de modèles n’orientent la notation, l’évaluation des affirmations s’effectue à l’aveugle selon une chaîne en cinq temps.",
@@ -446,7 +404,7 @@ const FR_COPY: MethodologyCopy = {
     },
   ],
 
-  pollingKicker: "5 · Sondages et éligibilité",
+  pollingKicker: "6 · Sondages et éligibilité",
   pollingTitle: "Conformité à la loi du 19 juillet 1977",
   pollingRules: [
     { label: "Seuil d’inclusion actif", value: "≥ 2,0\u202F% dans au moins 3 vagues et 2 instituts agréés sur 90 jours glissants" },
@@ -457,7 +415,7 @@ const FR_COPY: MethodologyCopy = {
   pollingNote:
     "Chaque vague intégrée conserve obligatoirement le nom de l’institut agréé par la Commission des sondages, le commanditaire, les dates de terrain, la taille d’échantillon n, la méthode d’échantillonnage et la marge d’erreur à 95\u202F%.",
 
-  privacyKicker: "6 · Vie privée",
+  privacyKicker: "7 · Vie privée",
   privacyTitle: "Ce que le quiz envoie, ce qui est conservé",
   privacyCommitments: [
     { label: "Ni compte ni cookie", value: "Aucun compte, aucun traceur, aucun cookie déposé par ce site" },
@@ -771,7 +729,9 @@ const FR_COPY: MethodologyCopy = {
 const EN_COPY: MethodologyCopy = {
   tocAriaLabel: "Methodology page sections",
   tocItems: [
+    { id: "lire-une-reponse", label: "Reading an answer" },
     { id: "protocole", label: "Scientific protocol" },
+    { id: "incertitude", label: "Score uncertainty" },
     { id: "auto-audit", label: "Self-audit & symmetry" },
     { id: "etalonnage", label: "Calibration (28 facts)" },
     { id: "donnees-ouvertes", label: "Open data" },
@@ -782,7 +742,7 @@ const EN_COPY: MethodologyCopy = {
   editorialLead:
     "Every score, coordinate, and evidence brief published here follows a public, reproducible protocol. Editorial choices, mathematical weights, and known boundaries are documented below without black boxes.",
 
-  taxonomyKicker: "1 · Four-Type Claim Taxonomy",
+  taxonomyKicker: "2 · Four-Type Claim Taxonomy",
   taxonomyTitle: "Four strict categories: normative values are never veracity-scored",
   taxonomyIntro:
     "Every statement extracted from an official manifesto, public interview, or parliamentary record is classified before evaluation into one of four mutually exclusive categories.",
@@ -810,52 +770,17 @@ const EN_COPY: MethodologyCopy = {
     },
     {
       code: "Type 4",
-      label: "Normative value",
+      label: "Value choice",
       scope: "Excluded from veracity",
       description:
         "Ethical priority, social choice, or ideological preference not empirically falsifiable. Strictly excluded from veracity scoring and routed solely to the 2D compass.",
     },
   ],
 
-  rubricKicker: "2 · Orthogonal Two-Dimensional Rubric",
+  rubricKicker: "3 · Orthogonal Two-Dimensional Rubric",
   rubricTitle: "Separating empirical support from the strength of scientific consensus",
   rubricIntro:
-    "Complex public claims never fit a binary “True / False” stamp. Each verifiable proposition receives two orthogonal evaluations: its Empirical Support score S (0 to 100) and its Consensus Strength C across the scientific literature.",
-  dimATitle: "Dimension A · Empirical Support (S from 0 to 100)",
-  dimATiers: [
-    { range: "0–19", label: "Contradicted", note: "Directly contradicted by established measurements or settled law." },
-    { range: "20–39", label: "Mostly Contradicted", note: "Most credible studies point in the opposite direction outside fringe assumptions." },
-    { range: "40–59", label: "Mixed / Nuanced", note: "Mixed evidence, partially accurate, or highly sensitive to model assumptions." },
-    { range: "60–79", label: "Mostly Supported", note: "Consistent with the bulk of literature within bounded uncertainty." },
-    { range: "80–100", label: "Supported", note: "Firmly corroborated by official data or peer-reviewed syntheses." },
-  ],
-  dimBTitle: "Dimension B · Consensus Strength & Aggregate Weight (w)",
-  dimBLevels: [
-    {
-      level: "High consensus",
-      weight: "w = 1.00",
-      colorVar: "var(--cons-high)",
-      note: "Convergent peer-reviewed meta-analyses, IPCC reports, or direct official statistical/legal records (INSEE, Eurostat, Cour des comptes).",
-    },
-    {
-      level: "Moderate consensus",
-      weight: "w = 0.60",
-      colorVar: "var(--cons-mod)",
-      note: "Multiple peer-reviewed studies or institutional models with bounded uncertainty ranges.",
-    },
-    {
-      level: "Scientifically contested",
-      weight: "w = 0.25",
-      colorVar: "var(--cons-cont)",
-      note: "Active disagreement across respected peer-reviewed schools of thought; always paired with a Schools of Thought overview.",
-    },
-    {
-      level: "Insufficient data",
-      weight: "w = 0.00 (excluded)",
-      colorVar: "var(--cons-insuff)",
-      note: "Lack of verifiable literature or ungrounded citation fallback. Excluded from averages and disclosed transparently.",
-    },
-  ],
+    "Complex public claims never fit a binary “True / False” stamp. Each verifiable proposition receives two orthogonal evaluations: its Empirical Support score S (0 to 100) and its Consensus Strength C across the scientific literature. Part 1 gives the word for each band of S and the weight w of each level of C.",
   formulaHeading: "Public consensus-weighted veracity formula",
   formulaCaption:
     "For every candidate k and active filter slice F (domain, source type, claim type), only verifiable claims with weight w > 0 enter the weighted mean, always paired with claim count N and consensus breakdown.",
@@ -863,7 +788,7 @@ const EN_COPY: MethodologyCopy = {
   compassMathBody:
     "Candidates and citizens are projected into the exact same normalized space (X, Y) ∈ [−1, +1]² via polarity-balanced propositions (±1) cross-checked against CHES and MARPOR academic benchmarks. The match score is separate from this projection. It averages the points s of each proposition: 1 for identical answers, 0.75 for the same side, 0.25 when only one side is neutral, 0 for opposite sides. Opposing disagreements therefore never cancel out, and an answer drawn at random from the five choices earns 40% on average against any stance, moderate or sharp, left or right. Answers that are mostly neutral or mild still land closer, on average, to contenders with mild positions. At equal percentages, the contender with the closest intensity comes first. A contender documented on less than half of your answers, or less than half of the questionnaire, is shown but not ranked.",
 
-  pyramidKicker: "3 · Four-Tier Evidence Pyramid & Citation Gate",
+  pyramidKicker: "4 · Four-Tier Evidence Pyramid & Citation Gate",
   pyramidTitle: "Deterministic citation verification across four evidentiary tiers",
   pyramidIntro:
     "No unverified citation from memory is permitted. Every reference must pass programmatic resolution (Crossref/OpenAlex DOIs, HAL, EUR-Lex, or live public portals) and carries an explicit tier.",
@@ -894,7 +819,7 @@ const EN_COPY: MethodologyCopy = {
     },
   ],
 
-  protocolKicker: "4 · Blinded Adversarial Cross-Model Protocol",
+  protocolKicker: "5 · Blinded Adversarial Cross-Model Protocol",
   protocolTitle: "Five stages neutralizing brand bias and single-model blind spots",
   protocolIntro:
     "To prevent candidate reputation, party cues, or single-model blind spots from skewing verdicts, claim verification runs blind across five locked stages.",
@@ -926,7 +851,7 @@ const EN_COPY: MethodologyCopy = {
     },
   ],
 
-  pollingKicker: "5 · Polling Eligibility & Statutory Rules",
+  pollingKicker: "6 · Polling Eligibility & Statutory Rules",
   pollingTitle: "Compliance with the French Law of 19 July 1977",
   pollingRules: [
     { label: "Active inclusion threshold", value: "≥ 2.0% across at least 3 waves and 2 certified institutes in a rolling 90-day window" },
@@ -937,7 +862,7 @@ const EN_COPY: MethodologyCopy = {
   pollingNote:
     "Every ingested wave preserves the Commission des sondages–certified institute, commissioner, fieldwork start/end dates, sample size n, sampling methodology, and 95% margin of error.",
 
-  privacyKicker: "6 · Privacy",
+  privacyKicker: "7 · Privacy",
   privacyTitle: "What the quiz sends and what is kept",
   privacyCommitments: [
     { label: "No accounts, no cookies", value: "No user accounts, no trackers, no cookies set by this site" },

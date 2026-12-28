@@ -551,16 +551,16 @@ describe("getCorpusData() — HydratedCandidate v0.2.0 fields", () => {
     const corpus = getCorpusData();
     const riner = corpus.candidates.find((c) => c.id === "riner");
     assert.ok(riner, "Expected riner candidate in hydrated corpus");
-    assert.equal(riner.codedStanceCount, 7);
+    assert.equal(riner.codedStanceCount, 8);
     assert.equal(riner.stanceItemsTotal, 40);
-    assert.equal(riner.coreCodedStanceCount, 4);
+    assert.equal(riner.coreCodedStanceCount, 5);
     assert.equal(riner.coreItemsTotal, 15);
 
     const lepen = corpus.candidates.find((c) => c.id === "lepen");
     assert.ok(lepen, "Expected lepen candidate in hydrated corpus");
-    assert.equal(lepen.codedStanceCount, 38);
+    assert.equal(lepen.codedStanceCount, 31);
     assert.equal(lepen.stanceItemsTotal, 40);
-    assert.equal(lepen.coreCodedStanceCount, 15);
+    assert.equal(lepen.coreCodedStanceCount, 12);
     assert.equal(lepen.coreItemsTotal, 15);
 
     const parlConsistencyPath = path.resolve(

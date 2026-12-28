@@ -4,7 +4,134 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
-## [Unreleased]
+## [v0.3.5] — verification first (2026-12-28)
+
+This is the first public release after v0.3.0.1. It also brings v0.3.1 to v0.3.4, which had no release of their own.
+
+The site now says first what it does: it checks statements against official figures, studies and the law. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
+
+### Changed — home page
+- The home page opens with one question ("Présidentielle 2027 : qui dit vrai ?") and one checked statement with its answer. The reader can ask for another statement, one from each candidate in turn, and give a view before the answer (D51).
+- One field shows all scored statements from "contradicted" to "confirmed". Then come the subjects and the candidates in alphabetical order.
+- The compass moves to `/boussole`.
+
+### Added — statements
+- One question and five answers in words: Oui, Plutôt oui, En partie, Plutôt non, Non. A second word gives the strength of the evidence (D52).
+- `/verifications` lists the 138 checked statements with filters in the address. The 13 value choices have no verdict, so the list leaves them out and links to them.
+- `/verifications/[slug]` is one page for each statement: evidence, arguments for and against, how the answer was decided, sources. Old claim links redirect.
+- `data/processed/claim_display.json` holds one short reason in French and English for each of the 151 claims, and the type of each quote. `pipeline/scripts/build_claim_display.py` makes and checks this file.
+- Quotation marks appear only around words that the candidate says or signs (D53): 40 of 151 quotes. 86 quotes are text of the campaign or the party, 25 are reports of the press.
+
+### Changed — candidate, subject and method pages
+- Candidate pages show the checked statements first, then the positions with their quotes and sources. `/candidats` lists all candidates and says that the counts are not a ranking (D54).
+- Subject pages use the same rows. The method page explains how to read an answer.
+
+### Fixed
+- The statement page says that YouTube receives the IP address of the reader when the video loads. It does not say "no cookie". This follows the privacy text of v0.3.0.1, which is merged into this branch.
+
+### Removed
+- The video facade component of the candidate pages. The statement page loads a video only when the reader asks.
+
+## [v0.3.4] — no separate release, part of v0.3.5
+
+Owner decision 2026-12-21: v0.3.3 and v0.3.4 go out together as v0.3.4. The live site is on v0.3.0, so this release also brings v0.3.1 and v0.3.2.
+
+Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recovery-v0.3.4-plan.md`](plans/coverage-recovery-v0.3.4-plan.md); deviations 45 to 49 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); run record section "Coverage recovery v0.3.4"). Claims and veracity scores do not change.
+
+### Changed — positions (deviations 45 to 49)
+- 29 of the 119 empty cells get a value: 390 values, 90 `null` (before 361 and 119). No existing value changes. 23 come from old quotes and a new search (deviations 45 and 46), 6 from video captions (deviations 47 to 49).
+- By candidate: Philippe 26 → 37 of 40, Attal 34 → 37, Roussel 30 → 33, Villepin 27 → 30, Zemmour 27 → 31, Le Pen 30 → 32, Riner 6 → 9 (Riner stays below the 50 % coverage rule and has no rank).
+- Sources of the 23 values: 20 old v0.3.0 quotes checked again (R2) and a new Helium High search of 99 cells (R4). R1 (glued page text) gave 0 cells; R3 (YouTube captions) was blocked by HTTP 429 at first; see the caption round.
+- The first coding round failed the agreement gate (kappa 0.554 < 0.67; alpha 0.955). Deviation 46, set after the gate result: only the 24 cells that both coders valued are kept; the 26 other cells stay empty. After an independent review, the owner also dropped the one cell whose final value matched neither coder (philippe q-core-14), so 23 values remain. Each new rationale names this rule.
+- All 23 quotes pass G5 (the page answers) and G6 (a Wayback copy; 6 saved with Save Page Now). The date of attal q-deep-03 comes from the official Assemblée page (19 July 2023), not the T0 fallback.
+- Caption round (R3): Gemini Helium High searched the captions of 312 videos for the 96 cells that were still empty. The rules were fixed before any model call (deviation 47). 24 quotes in 13 cells; the agreement gate passed (kappa 1.0, alpha 0.970, small sample). 11 values passed the keep rule. The owner left out philippe q-deep-06 after the hand check, because its value misleads (deviation 48, post hoc). Gate G11 (Gemini on Vertex AI confirms the words and the speaker of each video quote, 0.38 USD) then removed 4 of the 10 other values: 3 quotes have a caption error in a name or a key word, and 1 has an unknown second speaker (deviation 49; deviation 47 had left G11 out by mistake). The 6 remaining quotes pass G5, G6 and G11. They keep small caption errors, and each rationale says so.
+- CHES check: mean distance 0.206 → 0.199, GAL-TAN error 0.116 → 0.103, economic rank correlation 0.88 → 0.87.
+
+### Changed — source check of all positions (deviation 50, 2026-12-27)
+- Claude Sonnet 5.6 and Gemini Neon High read all 873 statements behind the 390 values again, with their page context and without our values. Claude Opus 5.6 decided 62 split or unclear cases. 44 statements failed: 3 have another speaker, 1 has an unknown speaker, 34 are not about the quiz statement, 6 go the other way.
+- 15 positions become empty, so v0.3.4 has 375 values and 105 `null`: glucksmann q-deep-14 and q-deep-19; lepen q-deep-03; philippe q-deep-10 and q-deep-24; retailleau q-core-10, q-core-13, q-core-14, q-deep-04 and q-deep-23; riner q-core-07; villepin q-core-08, q-core-11, q-core-14 and q-deep-12. No value changes to another value.
+- 4 positions keep their value and get another public quote: lisnard q-deep-23, retailleau q-deep-20 and q-deep-24, villepin q-core-03.
+- villepin q-core-11 and q-deep-12 rested on a sentence of Édouard Philippe. One of three statements of melenchon q-core-12 was a text of Génération·s; the value stays with the two others.
+- CHES check after the source check: mean distance 0.207 (0.199 before), economic rank correlation 0.87, GAL-TAN 0.98.
+
+### Added — exact quotes on the comparison page
+- Each position with a value shows its exact words, its source link and its rationale. Mode Masqué shows one neutral line and no quote or link.
+
+### Added — data and tools
+- `stance-release write --source-check` applies the locked result of the source check. It can remove a value or replace a quote; it refuses all other changes.
+- `stance-release write` accepts more than one `--supplement` and `--supplement-gates`; `stance_evidence.json` lists the later hashes in `supplement_sha256_more`.
+- `stance-release write` refuses a supplement quote from YouTube without a `verified` G11 result.
+- The method page and `methodology.md` describe both supplement searches.
+- Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.4. Not published.
+- Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Cost: 0.27 USD Anthropic API (coder A, 2 batches) and 0.38 USD Vertex AI (G11).
+
+## [v0.3.3] — no separate release, part of v0.3.5
+
+Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
+
+### Changed — claims (P1-1, P1-2, P1-3, P1-6, P2-11)
+- 3 duplicate claims removed (154 → 151); a new meaning check finds same-candidate duplicates in future batches.
+- 13 "should" claims are `normative_value` and have no score (138 evaluated, 129 scored). A new gate rejects such propositions before Stage 3.
+- 106 checked corrections of citations and texts (package F); 8 duplicate citations inside a claim merged (1,157 → 1,129); 2 copies with a different stance stay apart.
+- 13 one-sided cross-model pairs filled; the agreement statistics keep null pairs (pair counts, abstention agreement, support-band alpha).
+
+### Changed — evidence tiers (P1-4, P3-13; deviation 36 replaces deviation 27)
+- Explicit tier rules: ministry and parliament pages are Tier 3, ministry press releases Tier 4, working papers Tier 3, meta-analyses Tier 1; the venue text cannot promote a press host; legal and fiscal claims use primary texts as Tier 1.
+- `fe-pipeline retier` and a Crossref cache (`data/processed/doi_metadata.json`). Tiers on 1,129 citations: T1 28 → 86, T2 952 → 533, T3 102 → 475, T4 47 → 35. 2 claims go from high to moderate consensus (deviation 39).
+
+### Added — uncertainty on the site (P1-5, P2-10, P2-12)
+- 95 % bootstrap interval, scored-claim count, band span, "few claims" mark (below 8, Riner) and near-edge mark; no ranking; balanced score by domain and claim type; weight-sensitivity table on `/methode#incertitude`. Built by `fe-pipeline veracity summary` (`data/processed/veracity_summary.json`; 17 of 66 pairs separable).
+- Stratified sampler by candidate × domain × claim type for future batches.
+- The home compass counts all claims at the latest stop, so its scores, claim counts and intervals match the candidate pages.
+
+### Added — sources (P1-7, P1-8)
+- `excerpt` is the coder's summary; new `verbatim_quote` holds exact page text only. Stricter passage check (0.60 overlap, 5 shared words); a PDF without text fails.
+- `fe-pipeline archive` (run, apply, verbatim, recheck): Wayback availability, Save Page Now (at most 1 request each 5 s), SHA-256 of each copy. Raw copies stay out of Git.
+- 884 of 1,129 citations now have `archive_url` (before: 0); 366 have a `verbatim_quote`; 50 empty excerpts filled with exact page text. 32 of the 34 "could not open" citations open now.
+
+### Added — method (P1-6, P2-9, P3-14, P3-15, P3-16)
+- Calibration benchmark and framing test re-scored by both families on the current Stage 3 instruction (deviation 41). audit-v0.3.3: coverage, agreement (alpha 0.909 on 125 numeric pairs, null pairs kept), quiz and typography pass; calibration (MAE 8.25) and framing (mean shift 7.12) still fail; `overall_passed` is false.
+- Open-data bundle `data/exports/v0.3.3/` (schema 0.3.3, 15 files); the audit notes take their subset numbers from the calibration inputs.
+- Frozen masked evidence packet for future batches; cost estimate of a full re-score in [`docs/plans/rescore-cost-estimate-v0.3.3.md`](plans/rescore-cost-estimate-v0.3.3.md).
+- Gold-standard protocol and a seeded sample of 40 claims for 2 blinded experts ([`docs/gold-standard-protocol.md`](gold-standard-protocol.md)); not run.
+- Timeline filter also drops citations published after the cutoff date.
+- `methodology.md`, `decisions.md` and `config.py` match the code (no Semantic Scholar; schema 0.3.3; 9-channel legacy roster vs 21 retrieval-v1 channels; Riner 4 of 8 domains).
+
+---
+
+## [v0.3.2] — no separate release, part of v0.3.5
+
+### Added — 46 new blind-scored claims (retrieval protocol v1, part B, Batch 004)
+- **Selection:** extracts of the frozen part A corpus, marked twice (majority of three markers), at most one claim for each candidate and domain, in a seeded order (protocol 11.1). Neutral rewrite (Q1) and meaning check (Q2).
+- **Scoring:** two blind scorers (`gemini-4-neon-xhigh` and Opus), live `CitationGate` audit, reconciliation, blind Stage 4 when the scores differ by more than 15 points or the consensus differs (`D12`, `D13`, `D34`). Results: moderate 32, high 6, contested 5, insufficient data 3.
+- **Gates for publication:** G5 (the page answers) 46 of 46; G6 (Wayback copy) 36 of 46, `null` with the reason for 10; G11 (Gemini on Vertex AI hears the candidate say the words) for the one video claim.
+- **Data:** `data/processed/claims.json` 108 → 154 records; `data/raw/claims_batch_004_seed.json` (outlet names). Lisnard and Riner get no new claim.
+- **Not included:** Batch 003 (12 parliamentary claims) needs an owner agreement.
+- Records: [`docs/retrieval-v1-run-record.md`](retrieval-v1-run-record.md), deviations 23 to 31 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md).
+
+### Added — open-data bundle `v0.3.2` and `audit-v0.3.2` (deviation 35)
+- `data/exports/v0.3.2/`: 15 files with a verified SHA-256 manifest; 154 claims, 1,028 unique citations, 12 candidates with new coordinates and veracity summaries. Polls, quiz items and topic briefs are the same as in `v0.2.0`.
+- `audit-v0.3.2`: Krippendorff's alpha 0.904 on 141 pairs; coverage symmetry 0.801 (rule `D17`: at least 0.70); calibration and framing inputs of `v0.2.0` unchanged. `latest/audit_report.json` mirrors it. Not published.
+- `fe-pipeline release-exports candidates` and `audit-notes` make the candidate records and the audit notes from committed code; a replay gives the `v0.2.0` records.
+
+### Fixed
+- Tier classifier: official sites under `gouv.fr` and `europa.eu` are Tier 2 when no explicit list classifies them (deviation 27).
+
+---
+
+## [v0.3.1] — no separate release, part of v0.3.5
+
+### Changed — stance values from retrieval protocol v1, part A
+- 480 cells (40 items × 12 candidates) coded again from a frozen corpus with exact quotes: 361 values, 119 `null`. Two blind coders (Opus 5.5 medium, `gemini-helium-high`), agreement alpha 0.973, kappa 0.827; differences decided by Neon Medium.
+- New file `data/seeds/stance_evidence.json` (dates, speaker levels, archives, history). The schema of `candidate_stances_seed.json` does not change.
+- Compass against CHES (9 candidates): mean distance 0.21 (v0.3.0: 0.32).
+- Owner exception: q-deep-16 stays below the deepen variance rule (`D20`, deviation 22). Riner stays unranked (6 of 40 values).
+- Parliamentary consistency computed again from the new stances (deviation 32).
+- Records: the run record and deviations 1 to 22, 32.
+
+---
+
+## [v0.3.0.1] — privacy text (2026-12-28, tag on `main` commit `4a4d344`)
 
 ### Fixed: Privacy text
 - **Error:** the site said that the quiz answers never leave the browser and that no IP address is kept. This was false from the first public version to `v0.3.0`.

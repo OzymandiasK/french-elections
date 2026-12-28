@@ -67,13 +67,13 @@ describe("coverage & pilot-veracity methodological caveats", () => {
   });
 
   describe("real corpus hydration via getCorpusData()", () => {
-    it("exposes codedStanceCount === 7 and stanceItemsTotal === 40 for riner and triggers partial coverage", () => {
+    it("exposes codedStanceCount === 8 and stanceItemsTotal === 40 for riner and triggers partial coverage", () => {
       const corpus = getCorpusData();
       const riner = corpus.candidates.find((c) => c.id === "riner");
       assert.ok(riner, "expected riner candidate in hydrated corpus");
-      assert.equal(riner.codedStanceCount, 7);
+      assert.equal(riner.codedStanceCount, 8);
       assert.equal(riner.stanceItemsTotal, 40);
-      assert.equal(riner.coreCodedStanceCount, 4);
+      assert.equal(riner.coreCodedStanceCount, 5);
       assert.equal(riner.coreItemsTotal, 15);
       assert.equal(
         isPartialStanceCoverage(riner.codedStanceCount, riner.stanceItemsTotal),
@@ -83,18 +83,20 @@ describe("coverage & pilot-veracity methodological caveats", () => {
 
     it("does not trigger partial coverage for high-coverage active contenders across all 40 items", () => {
       const corpus = getCorpusData();
+      // v0.3.4 values (retrieval protocol v1, supplement search of deviation 22 and coverage
+      // rounds of deviations 45 to 49, source check of deviation 50).
       const expectedCounts: Record<string, number> = {
         melenchon: 40,
         lisnard: 40,
-        glucksmann: 39,
-        retailleau: 39,
-        lepen: 38,
-        attal: 38,
-        philippe: 38,
-        roussel: 38,
-        "dupont-aignan": 36,
-        villepin: 33,
-        zemmour: 32,
+        retailleau: 34,
+        attal: 37,
+        "dupont-aignan": 34,
+        villepin: 26,
+        lepen: 31,
+        roussel: 33,
+        glucksmann: 26,
+        zemmour: 31,
+        philippe: 35,
       };
       for (const [id, expected] of Object.entries(expectedCounts)) {
         const cand = corpus.candidates.find((c) => c.id === id);
@@ -143,11 +145,11 @@ describe("coverage & pilot-veracity methodological caveats", () => {
       assert.equal(/riner/i.test(en), false);
     });
 
-    it("formats pilot-sample veracity labels with U+202F thin no-break spaces in FR", () => {
+    it("formats the single few-claims mark in FR and EN", () => {
       const fr = formatPilotVeracityLabel(4, "fr");
       const en = formatPilotVeracityLabel(4, "en");
-      assert.equal(fr, "Échantillon pilote · N\u202F=\u202F4");
-      assert.equal(en, "Pilot sample · N = 4");
+      assert.equal(fr, "Peu d’affirmations (4)");
+      assert.equal(en, "Few claims (4)");
     });
   });
 

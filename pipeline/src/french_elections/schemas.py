@@ -367,6 +367,9 @@ class CandidateVeracitySummary(StrictModel):
     """Consensus-weighted headline veracity summary and breakdowns (Methodology §2.3)."""
 
     weighted_score: float | None = Field(default=None, ge=0.0, le=100.0)
+    # P1-5 (show the interval): seeded bootstrap 95 % interval, from schema 0.3.3.
+    ci_low: float | None = Field(default=None, ge=0.0, le=100.0)
+    ci_high: float | None = Field(default=None, ge=0.0, le=100.0)
     support_tier: SupportTier | None = None
     scored_claim_count: int = Field(default=0, ge=0)
     insufficient_data_count: int = Field(default=0, ge=0)
@@ -459,11 +462,28 @@ class Citation(StrictModel):
     doi: str | None = None
     url: HttpUrl
     archive_url: HttpUrl | None = None
+    # P1-8 (archive each cited page): SHA-256 of the bytes of the direct fetch at archive
+    # time (not of the `archive_url` snapshot, which can be older), and a
+    # repository-relative path to a local copy when the Wayback Machine refuses the page.
+    archive_sha256: str | None = None
+    archive_local_path: NonEmptyStr | None = None
     verified_at: datetime
     verification_source: NonEmptyStr | None = None
+    # `excerpt` is the coder's summary of the passage (it can be a paraphrase).
+    # P1-7 (verbatim passages): `verbatim_quote` holds exact text of the source only.
     excerpt: NonEmptyStr | None = None
+    verbatim_quote: NonEmptyStr | None = None
+    # P3-16 (timeline filter on citations): exact publication date when known.
+    published_on: date | None = None
     stance: Literal["supporting", "contradicting", "contextual"] = "contextual"
     orientation_disclosure: BilingualText | None = None
+
+    @field_validator("archive_sha256")
+    @classmethod
+    def _validate_archive_sha256(cls, value: str | None) -> str | None:
+        if value is not None and not _SHA256_RE.match(value):
+            raise ValueError(f"archive_sha256 must be 64 hex characters: {value!r}")
+        return value
 
     @field_validator("doi")
     @classmethod
@@ -509,8 +529,10 @@ class SchoolOfThought(StrictModel):
 class CrossModelScores(StrictModel):
     """Independent blinded Gemini x Claude scores and escalation audit (Methodology §4)."""
 
-    gemini_score: float = Field(ge=0.0, le=100.0)
-    claude_score: float = Field(ge=0.0, le=100.0)
+    # P1-6 (keep null pairs in the agreement statistics): a scorer can abstain with a
+    # null score (`insufficient_data`). The pair stays in the record.
+    gemini_score: float | None = Field(default=None, ge=0.0, le=100.0)
+    claude_score: float | None = Field(default=None, ge=0.0, le=100.0)
     gemini_consensus: ConsensusStrength
     claude_consensus: ConsensusStrength
     score_delta: float | None = Field(default=None, ge=0.0, le=100.0)
@@ -521,19 +543,27 @@ class CrossModelScores(StrictModel):
 
     @model_validator(mode="after")
     def _validate_delta_and_reconciliation(self) -> CrossModelScores:
-        actual_delta = round(abs(self.gemini_score - self.claude_score), 4)
-        if self.score_delta is None:
-            object.__setattr__(self, "score_delta", actual_delta)
-        elif abs(self.score_delta - actual_delta) > 1e-3:
-            raise ValueError(
-                f"score_delta ({self.score_delta}) does not match "
-                f"|gemini_score - claude_score| ({actual_delta})"
+        if self.gemini_score is None or self.claude_score is None:
+            # A null pair has no numeric delta. One null and one number is a disagreement.
+            if self.score_delta is not None:
+                raise ValueError("score_delta must be None when a score is null")
+            requires_reconciliation = (
+                (self.gemini_score is None) != (self.claude_score is None)
+                or self.gemini_consensus != self.claude_consensus
             )
-
-        requires_reconciliation = (
-            actual_delta > DISAGREEMENT_THRESHOLD
-            or self.gemini_consensus != self.claude_consensus
-        )
+        else:
+            actual_delta = round(abs(self.gemini_score - self.claude_score), 4)
+            if self.score_delta is None:
+                object.__setattr__(self, "score_delta", actual_delta)
+            elif abs(self.score_delta - actual_delta) > 1e-3:
+                raise ValueError(
+                    f"score_delta ({self.score_delta}) does not match "
+                    f"|gemini_score - claude_score| ({actual_delta})"
+                )
+            requires_reconciliation = (
+                actual_delta > DISAGREEMENT_THRESHOLD
+                or self.gemini_consensus != self.claude_consensus
+            )
         if requires_reconciliation and not self.reconciliation_triggered:
             raise ValueError(
                 "reconciliation_triggered must be True whenever |ΔS| > "
@@ -935,6 +965,13 @@ class InterRaterReliabilityResult(StrictModel):
     krippendorff_alpha: float = Field(ge=-1.0, le=1.0)
     mean_abs_delta: float = Field(ge=0.0, le=100.0)
     escalation_rate: float = Field(ge=0.0, le=1.0)
+    # P1-6 (keep null pairs in the agreement statistics). Optional: older reports load.
+    n_pairs_total: int | None = Field(default=None, ge=0)
+    n_pairs_numeric: int | None = Field(default=None, ge=0)
+    n_pairs_one_null: int | None = Field(default=None, ge=0)
+    n_pairs_both_null: int | None = Field(default=None, ge=0)
+    abstention_agreement: float | None = Field(default=None, ge=0.0, le=1.0)
+    support_band_alpha: float | None = Field(default=None, ge=-1.0, le=1.0)
 
 
 class AuditReport(StrictModel):

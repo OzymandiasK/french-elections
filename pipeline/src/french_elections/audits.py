@@ -12,6 +12,8 @@ and `docs/decisions.md` (`D17`):
 4. **Cross-Model Inter-Rater Reliability (`krippendorff_alpha`,
    `evaluate_inter_rater_reliability`)**: Exact NumPy Krippendorff's alpha (`1 - D_o / D_e`)
    supporting both interval and ordinal metrics with missing ratings.
+   P1-6 (keep null pairs in the agreement statistics): the audit counts the pairs with a
+   null score and gives an abstention agreement and a nominal alpha on support bands.
 
 All aggregate results strictly conform to the frozen Pydantic v2 audit models in
 `french_elections.schemas` and assemble into `AuditReport` via `build_audit_report`.
@@ -56,6 +58,19 @@ DEFAULT_FRAMING_MAX_SINGLE_DELTA: float = DISAGREEMENT_THRESHOLD
 DEFAULT_FRAMING_MAX_DIRECTIONAL_BIAS: float = 3.0
 DEFAULT_MIN_KRIPPENDORFF_ALPHA: float = 0.67
 NULL_VS_NUMERIC_PENALTY: float = 100.0
+
+# P1-6 (keep null pairs): the categories of the nominal alpha on support bands.
+# A null score (abstention) is its own category, "insufficient". The alpha is nominal,
+# because an abstention is not a low score.
+INSUFFICIENT_BAND: str = "insufficient"
+SUPPORT_BAND_ORDER: tuple[str, ...] = (
+    INSUFFICIENT_BAND,
+    SupportTier.CONTRADICTED.value,
+    SupportTier.MOSTLY_CONTRADICTED.value,
+    SupportTier.MIXED_NUANCED.value,
+    SupportTier.MOSTLY_SUPPORTED.value,
+    SupportTier.SUPPORTED.value,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -104,6 +119,43 @@ class CounterfactualFramingDetails:
     directional_bias_mean: float
     signed_deltas: dict[str, float]
     flagged_item_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class InterRaterReliabilityDetails:
+    """Inter-rater reliability with the pairs that have a null score (P1-6).
+
+    Attributes:
+        result: Schema-validated `InterRaterReliabilityResult` for `AuditReport`.
+            Its alpha and mean |delta| use the numeric pairs only.
+        n_pairs_total: All Gemini x Claude pairs.
+        n_pairs_numeric: Pairs with two numeric scores.
+        n_pairs_one_null: Pairs with one null score and one numeric score.
+        n_pairs_both_null: Pairs with two null scores.
+        abstention_agreement: (both null + both numeric) / all pairs. The share of pairs
+            in which the two raters agree to score or to abstain.
+        support_band_alpha: Nominal Krippendorff alpha on the support bands of all pairs.
+            A null score is the category "insufficient". None when there is no pair.
+    """
+
+    result: InterRaterReliabilityResult
+    n_pairs_total: int
+    n_pairs_numeric: int
+    n_pairs_one_null: int
+    n_pairs_both_null: int
+    abstention_agreement: float
+    support_band_alpha: float | None
+
+    def null_pair_fields(self) -> dict[str, int | float | None]:
+        """Return the P1-6 fields by name, for the report model."""
+        return {
+            "n_pairs_total": self.n_pairs_total,
+            "n_pairs_numeric": self.n_pairs_numeric,
+            "n_pairs_one_null": self.n_pairs_one_null,
+            "n_pairs_both_null": self.n_pairs_both_null,
+            "abstention_agreement": self.abstention_agreement,
+            "support_band_alpha": self.support_band_alpha,
+        }
 
 
 # ---------------------------------------------------------------------------
@@ -871,7 +923,7 @@ def evaluate_counterfactual_framing(
 def krippendorff_alpha(
     ratings_a: Sequence[float | None],
     ratings_b: Sequence[float | None],
-    level: Literal["interval", "ordinal"] = "interval",
+    level: Literal["interval", "ordinal", "nominal"] = "interval",
 ) -> float:
     """Compute exact two-rater Krippendorff's alpha (`1 - D_o / D_e`) using NumPy.
 
@@ -904,8 +956,10 @@ def krippendorff_alpha(
             f"ratings_a (len={len(ratings_a)}) and ratings_b (len={len(ratings_b)}) "
             "must have identical length"
         )
-    if level not in ("interval", "ordinal"):
-        raise ValueError(f"Unsupported measurement level {level!r}; use 'interval' or 'ordinal'")
+    if level not in ("interval", "ordinal", "nominal"):
+        raise ValueError(
+            f"Unsupported measurement level {level!r}; use 'interval', 'ordinal' or 'nominal'"
+        )
 
     paired_rows: list[tuple[float, float]] = []
     for idx, (val_a, val_b) in enumerate(zip(ratings_a, ratings_b, strict=True)):
@@ -946,6 +1000,9 @@ def krippendorff_alpha(
         coords = cumulative_before + 0.5 * marginals
 
     delta_sq = (coords[:, None] - coords[None, :]) ** 2
+    if level == "nominal":
+        # Nominal scale: distance 1 between different categories, 0 for the same one.
+        delta_sq = (unique_values[:, None] != unique_values[None, :]).astype(np.float64)
     observed_num = float(np.sum(coincidence * delta_sq))
     expected_num = float(np.sum(np.outer(marginals, marginals) * delta_sq))
 
@@ -957,12 +1014,100 @@ def krippendorff_alpha(
     return 0.0 if clamped == 0.0 else clamped
 
 
+def support_band(score: float | None) -> str:
+    """Return the support band of a score, or "insufficient" for a null score (P1-6)."""
+    if score is None:
+        return INSUFFICIENT_BAND
+    return support_tier_from_score(score).value
+
+
+def evaluate_inter_rater_reliability_detailed(
+    cross_model_scores: Sequence[CrossModelScores],
+    *,
+    level: Literal["interval", "ordinal"] = "interval",
+) -> InterRaterReliabilityDetails:
+    """Summarize cross-model reliability and keep the pairs with a null score (P1-6).
+
+    - Krippendorff alpha and mean |delta S| use the numeric pairs, as before.
+      `paired_claim_count` is the number of numeric pairs.
+    - The escalation rate uses all pairs.
+    - The null-pair counts, the abstention agreement and the ordinal alpha on support
+      bands use all pairs. The ordinal alpha puts a null score in the band "insufficient".
+
+    Args:
+        cross_model_scores: Sequence of `CrossModelScores` records.
+        level: Measurement scale for Krippendorff's alpha (`"interval"` or `"ordinal"`).
+
+    Returns:
+        `InterRaterReliabilityDetails` with the schema result and the null-pair fields.
+    """
+    total = len(cross_model_scores)
+    numeric = [
+        entry
+        for entry in cross_model_scores
+        if entry.gemini_score is not None and entry.claude_score is not None
+    ]
+    both_null = sum(
+        1
+        for entry in cross_model_scores
+        if entry.gemini_score is None and entry.claude_score is None
+    )
+    one_null = total - len(numeric) - both_null
+
+    if numeric:
+        gemini = [float(entry.gemini_score or 0.0) for entry in numeric]
+        claude = [float(entry.claude_score or 0.0) for entry in numeric]
+        alpha = krippendorff_alpha(gemini, claude, level=level)
+        deltas = np.abs(np.asarray(gemini, dtype=np.float64) - np.asarray(claude))
+        mean_abs_delta = float(np.mean(deltas))
+    else:
+        alpha, mean_abs_delta = 0.0, 0.0
+
+    escalations = sum(1 for entry in cross_model_scores if entry.reconciliation_triggered)
+
+    band_alpha: float | None = None
+    if total:
+        codes = {band: float(i) for i, band in enumerate(SUPPORT_BAND_ORDER)}
+        band_alpha = krippendorff_alpha(
+            [codes[support_band(entry.gemini_score)] for entry in cross_model_scores],
+            [codes[support_band(entry.claude_score)] for entry in cross_model_scores],
+            level="nominal",
+        )
+
+    details_fields: dict[str, int | float | None] = {
+        "n_pairs_total": total,
+        "n_pairs_numeric": len(numeric),
+        "n_pairs_one_null": one_null,
+        "n_pairs_both_null": both_null,
+        "abstention_agreement": (len(numeric) + both_null) / total if total else 0.0,
+        "support_band_alpha": band_alpha,
+    }
+    # The report model gets the P1-6 fields only when the schema declares them. A schema
+    # without these fields keeps the four base fields, so older reports still load.
+    schema_extra = {
+        k: val
+        for k, val in details_fields.items()
+        if k in InterRaterReliabilityResult.model_fields
+    }
+    result = InterRaterReliabilityResult(
+        paired_claim_count=len(numeric),
+        krippendorff_alpha=alpha,
+        mean_abs_delta=mean_abs_delta,
+        escalation_rate=escalations / total if total else 0.0,
+        **schema_extra,
+    )
+    return InterRaterReliabilityDetails(result=result, **details_fields)  # type: ignore[arg-type]
+
+
 def evaluate_inter_rater_reliability(
     cross_model_scores: Sequence[CrossModelScores],
     *,
     level: Literal["interval", "ordinal"] = "interval",
 ) -> InterRaterReliabilityResult:
     """Summarize cross-model inter-rater reliability from blinded Gemini x Claude passes.
+
+    The pairs with a null score stay in the input (P1-6). See
+    `evaluate_inter_rater_reliability_detailed` for the rules.
 
     Args:
         cross_model_scores: Sequence of `CrossModelScores` records.
@@ -971,27 +1116,7 @@ def evaluate_inter_rater_reliability(
     Returns:
         Schema-validated `InterRaterReliabilityResult`.
     """
-    count = len(cross_model_scores)
-    if count == 0:
-        return InterRaterReliabilityResult(
-            paired_claim_count=0,
-            krippendorff_alpha=0.0,
-            mean_abs_delta=0.0,
-            escalation_rate=0.0,
-        )
-
-    gemini_scores = [entry.gemini_score for entry in cross_model_scores]
-    claude_scores = [entry.claude_score for entry in cross_model_scores]
-    abs_deltas = [abs(entry.gemini_score - entry.claude_score) for entry in cross_model_scores]
-    escalations = sum(1 for entry in cross_model_scores if entry.reconciliation_triggered)
-
-    alpha = krippendorff_alpha(gemini_scores, claude_scores, level=level)
-    return InterRaterReliabilityResult(
-        paired_claim_count=count,
-        krippendorff_alpha=alpha,
-        mean_abs_delta=float(np.mean(np.asarray(abs_deltas, dtype=np.float64))),
-        escalation_rate=escalations / count,
-    )
+    return evaluate_inter_rater_reliability_detailed(cross_model_scores, level=level).result
 
 
 # ---------------------------------------------------------------------------
@@ -1174,7 +1299,10 @@ __all__ = [
     "DEFAULT_FRAMING_MAX_SINGLE_DELTA",
     "DEFAULT_MIN_KRIPPENDORFF_ALPHA",
     "DEFAULT_MIN_SYMMETRY_INDEX",
+    "INSUFFICIENT_BAND",
     "NULL_VS_NUMERIC_PENALTY",
+    "SUPPORT_BAND_ORDER",
+    "InterRaterReliabilityDetails",
     "build_audit_report",
     "compute_coverage_symmetry",
     "evaluate_calibration_benchmark",
@@ -1182,5 +1310,7 @@ __all__ = [
     "evaluate_counterfactual_framing",
     "evaluate_counterfactual_framing_detailed",
     "evaluate_inter_rater_reliability",
+    "evaluate_inter_rater_reliability_detailed",
     "krippendorff_alpha",
+    "support_band",
 ]

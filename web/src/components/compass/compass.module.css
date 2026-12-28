@@ -239,43 +239,6 @@
   stroke: var(--accent);
 }
 
-/* NYT Direct On-Canvas Editorial Callouts */
-.annotationsLayer {
-  transition: opacity 220ms var(--ease-ui);
-}
-
-.annotLeader {
-  fill: none;
-  stroke: var(--rule-strong);
-  stroke-width: 0.95;
-}
-
-.annotDot {
-  fill: var(--chart-tick-ink);
-}
-
-.annotTitle {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 12.5px;
-  font-weight: 500;
-  fill: var(--ink);
-  stroke: var(--surface-canvas);
-  stroke-width: 3px;
-  paint-order: stroke;
-  stroke-linejoin: round;
-}
-
-.annotSub {
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  fill: var(--ink-faint);
-  stroke: var(--surface-canvas);
-  stroke-width: 3px;
-  paint-order: stroke;
-  stroke-linejoin: round;
-}
-
 /* Collision Anchor Pins & Non-Occluding Cluster Rim Cues */
 .tetherLine {
   stroke: var(--rule-strong);

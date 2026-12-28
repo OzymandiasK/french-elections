@@ -3,6 +3,8 @@ import { describe, it } from "node:test";
 import { getCorpusData } from "@/lib/data";
 import {
   DENSITY_GRID_BINS,
+  onlyRankedMatches,
+  rankCandidateMatches,
   selectNextDeepenItem,
   type LikertResponseMap,
   type PriorityWeightMap,
@@ -576,7 +578,16 @@ describe("buildCoreCompletionPayload and buildDeepenDeltaPayload", () => {
     assert.equal(coreOnly.questionDeltas.length, 15);
     assert.ok(coreOnly.binX >= 0 && coreOnly.binX < DENSITY_GRID_BINS);
     assert.ok(coreOnly.binY >= 0 && coreOnly.binY < DENSITY_GRID_BINS);
-    assert.ok(coreOnly.topMatchCandidateId !== null);
+    // The top match is the first ranked candidate, or null if the first two share the
+    // same percentage (D48). The published stances decide which case applies.
+    const [first, second] = onlyRankedMatches(
+      rankCandidateMatches(responses, activeIds, corpus.quizItems, priorities),
+    );
+    assert.ok(first);
+    assert.equal(
+      coreOnly.topMatchCandidateId,
+      first.matchPct === second?.matchPct ? null : first.candidateId,
+    );
 
     // 2. Core-15 + all 25 pre-results Deepen items = 40 items in ONE atomic submission
     //    (also pass a duplicate item to verify strict deduplication)

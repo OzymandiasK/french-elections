@@ -1,6 +1,5 @@
 import type { AppLocale } from "@/i18n/routing";
 import { CORE_DOMAINS, type PolicyDomain } from "./schemas";
-import { NNBSP } from "./typography";
 
 /**
  * Minimum fraction of stance-hydrated benchmark propositions (40 items when
@@ -15,7 +14,7 @@ export const PARTIAL_COVERAGE_THRESHOLD = 0.5;
  * Minimum number of reconciled, scored verifiable claims required before a
  * candidate's consensus-weighted veracity percentage leaves the pilot-sample
  * regime. Candidates with `1 <= scored_claim_count < 8` display a quiet
- * "Échantillon pilote · N = X" / "Pilot sample · N = X" footnote so early
+ * "Peu d’affirmations (X)" / "Few claims (X)" mark so early
  * small-sample scores are never conflated with mature-corpus audits.
  * Candidates with `scored_claim_count === 0` retain their unscored
  * "audit in progress" messaging.
@@ -72,17 +71,18 @@ export function formatPartialCoverageCaveat(
 }
 
 /**
- * Formats the Mode Masqué–safe bilingual pilot-sample veracity reliability
- * footnote following Imprimerie nationale micro-typography (`\u202F` in FR).
+ * Formats the single "few claims" mark for a candidate with 1 to 7 scored claims.
+ * French: "Peu d’affirmations (4)". English: "Few claims (4)".
+ * The mark has no candidate name, so it is safe in Mode Masqué.
  */
 export function formatPilotVeracityLabel(
   scoredClaimCount: number,
   locale: AppLocale,
 ): string {
   if (locale === "en") {
-    return `Pilot sample · N = ${scoredClaimCount}`;
+    return `Few claims (${scoredClaimCount})`;
   }
-  return `Échantillon pilote · N${NNBSP}=${NNBSP}${scoredClaimCount}`;
+  return `Peu d’affirmations (${scoredClaimCount})`;
 }
 
 export const PARTIAL_PROGRAM_GAP_PREFIX = "partial_program:";

@@ -12,6 +12,8 @@ import {
   formatNumber,
   pickLocaleText,
 } from "@/lib/typography";
+import { isEvidenceUnderReview } from "@/lib/evidence";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import {
   formatHostLabel,
@@ -128,6 +130,11 @@ export function MacroFiscalRealityCheck({
                           <div className="text-[0.82rem] font-medium text-[var(--accent)]">
                             {stanceShortLabel(pos.stance, locale)}
                           </div>
+                          {isEvidenceUnderReview(pos) && (
+                            <div className="mt-1">
+                              <EvidenceUnderReviewLabel />
+                            </div>
+                          )}
                           <p className="mb-0 mt-1 text-[0.82rem] leading-[1.48] text-[var(--ink-muted)]">
                             {!masked && pos.rationale
                               ? pickLocaleText(pos.rationale, locale)

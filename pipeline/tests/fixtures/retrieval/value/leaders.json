@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-17",
+  "candidates": [
+    {
+      "candidate_id": "attal",
+      "roles": [
+        {"role": "party_leader_without_title", "start": "2024-12-08", "end": null, "source": "fixture"},
+        {"role": "official_2027_candidate", "start": "2026-09-15", "end": null, "source": "fixture"}
+      ]
+    },
+    {
+      "candidate_id": "lepen",
+      "roles": [{"role": "party_leader_without_title", "start": "2011-01-16", "end": null, "source": "fixture"}]
+    }
+  ]
+}

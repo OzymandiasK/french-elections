@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { getCorpusData } from "@/lib/data";
+import { getStatements } from "@/lib/statements";
+import { buildPageMetadata } from "@/lib/seo";
+import { rowStatement } from "@/components/statement/display";
+import { LIST_COPY } from "@/components/verifications/copy";
+import { checkedOnly } from "@/components/verifications/filters";
+import { VerificationsView } from "@/components/verifications/VerificationsView";
+import styles from "@/components/verifications/verifications.module.css";
+
+// All checked statements, newest first. No ranking and no average for each candidate.
+
+// The list reads its filters from the address. Render each request, so that the first HTML
+// already has the right rows.
+export const dynamic = "force-dynamic";
+
+function resolveLocale(locale: string): AppLocale {
+  return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = resolveLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildPageMetadata({
+    locale,
+    routePath: "/verifications",
+    title: t("verificationsTitle"),
+    description: t("verificationsDescription"),
+    siteName: t("siteTitle"),
+  });
+}
+
+/** The last name for the order: "Dominique de Villepin" gives "Villepin". */
+function lastNameKey(fullName: string): string {
+  const rest = fullName.trim().split(/\s+/).slice(1).join(" ");
+  return (rest || fullName).replace(/^(de|d’|d')\s*/i, "");
+}
+
+export default async function VerificationsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: rawLocale } = await params;
+  setRequestLocale(rawLocale);
+  const locale = resolveLocale(rawLocale);
+  const copy = LIST_COPY[locale];
+
+  const statements = getStatements();
+  const speakerIds = new Set(statements.map((s) => s.speaker.id));
+  const candidates = getCorpusData()
+    .candidates.filter((c) => speakerIds.has(c.id))
+    .sort((a, b) =>
+      lastNameKey(a.name).localeCompare(lastNameKey(b.name), "fr", { sensitivity: "base" }),
+    )
+    .map((c) => ({ id: c.id, name: c.name }));
+
+  return (
+    <div>
+      <header className={styles.head}>
+        <div className="rubrique-row">
+          <div className="rubrique-left">
+            <span className="rubrique-mark" aria-hidden="true" />
+            <span className="rubrique-text">{copy.rubrique}</span>
+          </div>
+        </div>
+        <h1 className={`enquete-h1 ${styles.title}`}>{copy.title}</h1>
+        <p className="enquete-chapo">{copy.chapo(checkedOnly(statements).length)}</p>
+      </header>
+      <VerificationsView
+        locale={locale}
+        statements={statements.map(rowStatement)}
+        candidates={candidates}
+      />
+    </div>
+  );
+}

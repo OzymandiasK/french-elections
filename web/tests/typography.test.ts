@@ -141,6 +141,14 @@ describe("getCorpusData() hydrated editorial copy invariants", () => {
     );
   });
 
+  // Human names that contain "Claude" and appear in the corpus. Every other "Claude"
+  // (any case, not after a hyphen as in "Jean-Claude") counts as a model name.
+  const HUMAN_CLAUDE_NAMES = /Claude[ \u00A0\u202F]+(Raynal|Thélot|Evin|Malhuret)\b/gu;
+  function hasAiModelName(text: string): boolean {
+    const rest = text.replace(HUMAN_CLAUDE_NAMES, "");
+    return /\bgemini\b/i.test(rest) || /(?<![-\p{L}])claude\b/iu.test(rest);
+  }
+
   it("neutralizes AI-model names in hydrated claim syntheses and reconciliation notes while preserving human names", () => {
     const corpus = getCorpusData();
     for (const claim of corpus.claims) {
@@ -148,13 +156,13 @@ describe("getCorpusData() hydrated editorial copy invariants", () => {
       for (const lang of ["fr", "en"] as const) {
         const syn = claim.evaluation.synthesis[lang];
         assert.ok(
-          !/\b(Gemini|Claude)\b/i.test(syn),
+          !hasAiModelName(syn),
           `AI model leak in ${claim.id}.evaluation.synthesis.${lang}: ${syn}`,
         );
         const rn = claim.evaluation.cross_model_scores?.reconciliation_notes?.[lang];
         if (rn) {
           assert.ok(
-            !/\b(Gemini|Claude)\b/i.test(rn),
+            !hasAiModelName(rn),
             `AI model leak in ${claim.id}.reconciliation_notes.${lang}: ${rn}`,
           );
         }

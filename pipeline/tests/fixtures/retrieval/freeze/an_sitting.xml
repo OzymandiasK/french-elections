@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<compteRendu xmlns="http://schemas.assemblee-nationale.fr/referentiel">
+   <uid>CRSANR5L17S2025O1N001</uid>
+   <seanceRef>RUANR5L17S2025IDS28577</seanceRef>
+   <sessionRef>SCR5A2025O1</sessionRef>
+   <metadonnees>
+      <dateSeance>20241001150000000</dateSeance>
+      <dateSeanceJour>mardi 01 octobre 2024</dateSeanceJour>
+      <numSeanceJour>Unique</numSeanceJour>
+      <numSeance>1</numSeance>
+      <typeAssemblee>AN</typeAssemblee>
+      <legislature>17</legislature>
+      <session>Session ordinaire 2024-2025</session>
+      <nomFichierJo>20240001</nomFichierJo>
+      <validite>valide</validite>
+      <etat>complet</etat>
+      <diffusion>public</diffusion>
+      <version>avant_JO</version>
+      <environnement>PROD</environnement>
+      <heureGeneration>2024-10-09T18:04:09.000+02:00</heureGeneration>
+      <sommaire>
+         <presidentSeance id_syceron="3511355">Présidence de Mme Yaël Braun-Pivet</presidentSeance>
+         <sommaire1 valeur_pts_odj="1">
+            <titreStruct id_syceron="3511359">
+               <intitule>Ouverture de la session ordinaire</intitule>
+               <sousIntitule>0</sousIntitule>
+            </titreStruct>
+         </sommaire1>
+         <sommaire1 valeur_pts_odj="2">
+            <titreStruct id_syceron="3511362">
+               <intitule>Hommage à Philippine</intitule>
+               <sousIntitule>0</sousIntitule>
+            </titreStruct>
+            <para id_syceron="3511363">Mme la présidente</para>
+         </sommaire1>
+         <sommaire1 valeur_pts_odj="3">
+            <titreStruct id_syceron="3511367">
+               <intitule>Souhaits de bienvenue</intitule>
+               <sousIntitule>0</sousIntitule>
+            </titreStruct>
+            <para id_syceron="3511368">Mme la présidente</para>
+         </sommaire1>
+         <sommaire1 valeur_pts_odj="4">
+            <titreStruct id_syceron="3511370">
+               <intitule>Déclaration du Gouvernement et débat</intitule>
+               <sousIntitule>0</sousIntitule>
+            </titreStruct>
+            <para id_syceron="3511373">M. Michel Barnier, Premier ministre</para>
+            <para id_syceron="3512073">Mme Marine Le Pen (RN)</para>
+            <para id_syceron="3512240">M. Gabriel Attal (EPR)</para>
+            <para id_syceron="3512384">Mme Mathilde Panot (LFI-NFP)</para>
+            <para id_syceron="3512427">M. Boris Vallaud (SOC)</para>
+            <para id_syceron="3512458">M. Laurent Wauquiez (DR)</para>
+            <para id_syceron="3512766">Mme Cyrielle Chatelain (EcoS)</para>
+            <para id_syceron="3512035">M. Marc Fesneau (Dem)</para>
+            <para id_syceron="3512141">M. Laurent Marcangeli (HOR)</para>
+            <para id_syceron="3512179">M. Stéphane Lenormand (LIOT)</para>
+            <para id_syceron="3512203">M. André Chassaigne (GDR)</para>
+            <para id_syceron="3512329">M. Éric Ciotti (UDR)</para>
+            <para id_syceron="3512351">M. Aurélien Pradié (NI)</para>
+            <para id_syceron="3512472">M. Michel Barnier, Premier ministre</para>
+         </sommaire1>
+         <sommaire1 valeur_pts_odj="5">
+            <titreStruct id_syceron="3513142">
+               <intitule>Ordre du jour de la prochaine séance</intitule>
+            </titreStruct>
+         </sommaire1>
+      </sommaire>
+   </metadonnees>
+   <contenu>
+<point nivpoint="1" valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537166"
+             ordre_absolu_seance="16"
+             code_grammaire="TITRE_TEXTE_DISCUSSION"
+             code_style="Titre"
+             code_parole=""
+             sommaire="1"
+             id_syceron="3511370"
+             valeur="">
+         <orateurs/>
+         <texte>Déclaration du Gouvernement et débat</texte>
+         <paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537167"
+                     ordre_absolu_seance="17"
+                     id_acteur="PA721908"
+                     id_mandat="PM843467"
+                     id_nomination_oe="0"
+                     id_nomination_op="PM845400"
+                     code_grammaire="ODJ_APPEL_DISCUSSION"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511371"
+                     valeur=""
+                     roledebat="president">
+            <orateurs>
+               <orateur>
+                  <nom>Mme la présidente</nom>
+                  <id>721908</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1137.49">L’ordre du jour appelle la déclaration du Gouvernement, suivie d’un débat, en application de l’article 50-1 de la Constitution.<br/>La parole est à M. le Premier ministre.</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537169"
+                     ordre_absolu_seance="19"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="1"
+                     id_syceron="3511373"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1216.03">Mesdames, messieurs les députés, avant de commencer cette déclaration de politique générale, je veux vous dire l’émotion qui a été la mienne et celle, j’en suis sûr, de chaque membre du Gouvernement en prenant part avec vous toutes et vous tous à cette minute de silence en mémoire de Philippine. Nous pensons à elle, nous pensons à sa famille et nous pensons à toutes les femmes victimes de violences.<br/>Alors que je m’adresse à vous pour la première fois en tant que Premier ministre, j’ai conscience de la gravité et de l’importance de ce moment pour notre action commune au service du pays et pour les Français…</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537171"
+                     ordre_absolu_seance="21"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511375"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Un député du groupe LFI-NFP</nom>
+                  <id>0</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1257.69">Ils n’ont pas voté pour vous !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537172"
+                     ordre_absolu_seance="22"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511376"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1275.59">…qui nous regardent et qui nous écoutent.<br/>À cet instant, j’ai en mémoire l’ordre de mission que le général de Gaulle, de sa propre main, a adressé depuis Londres, en mai 1942, à l’un de ses aides de camp, Pierre de Chevigné, pour l’envoyer aux États-Unis afin de tenter d’y créer une antenne de la France libre : « je vous demande de faire beaucoup avec peu et en partant de presque rien », lui écrivait-il.</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537174"
+                     ordre_absolu_seance="24"
+                     id_acteur="PA794166"
+                     id_mandat="PM842924"
+                     id_nomination_oe="-1"
+                     id_nomination_op="-1"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511378"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Matthias Tavel</nom>
+                  <id>794166</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1316.98">Il n’avait pas eu Marine Le Pen au téléphone ! <italique>(Exclamations sur les bancs du groupe DR.)</italique>
+            </texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537175"
+                     ordre_absolu_seance="25"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511379"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1324.79">Des décennies plus tard, dans un moment heureusement moins dramatique, cette exigence de « faire beaucoup avec peu », c’est la vie quotidienne de beaucoup de nos compatriotes (<italique>Plusieurs députés du groupe LFI-NFP brandissent leurs cartes d’électeur. – Exclamations sur plusieurs bancs du groupe DR) </italique>:…</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537176"
+                     ordre_absolu_seance="26"
+                     id_acteur="PA266797"
+                     id_mandat="PM843071"
+                     id_nomination_oe="-1"
+                     id_nomination_op="-1"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511380"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Philippe Gosselin</nom>
+                  <id>266797</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1340.13">Un peu de tenue !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537177"
+                     ordre_absolu_seance="27"
+                     id_acteur="PA266793"
+                     id_mandat="PM842402"
+                     id_nomination_oe="-1"
+                     id_nomination_op="-1"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511381"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Jean-Yves Bony</nom>
+                  <id>266793</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1342.04">Ça va pas commencer !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537178"
+                     ordre_absolu_seance="28"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511382"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1343.36">…les policiers, les gendarmes, les militaires qui assurent notre sécurité dans des conditions toujours plus dangereuses <italique>(Applaudissements sur les bancs du groupe DR et sur plusieurs bancs des groupes RN, EPR et UDR) </italique>; les aides-soignants, les infirmières, les médecins qui ont toujours moins de temps pour soigner toujours plus de patients <italique>(Mêmes mouvements)</italique> ; les professeurs, les éducateurs qui font tant d’efforts pour transmettre à nos jeunes le goût d’apprendre et l’esprit de citoyenneté <italique>(Exclamations sur quelques bancs du groupe LFI-NFP) </italique>; les personnes en situation de handicap…</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537178"
+                     ordre_absolu_seance="29"
+                     id_acteur="PA0"
+                     id_mandat="-1"
+                     id_nomination_oe="-1"
+                     id_nomination_op="-1"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511401"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Une députée du groupe LFI-NFP</nom>
+                  <id>0</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1361.68">Vous les aviez oubliées !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537178"
+                     ordre_absolu_seance="30"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511400"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1379.49">…et toutes les associations qui se battent pour l’accessibilité et contre les discriminations <italique>(Mêmes mouvements)</italique> ; les bénévoles qui donnent de leur temps et de leur énergie pour les autres ; les parents aussi qui connaissent des fins de mois difficiles et se sacrifient souvent pour donner le meilleur à leurs enfants ; enfin, les enfants des milieux modestes qui, par leur mérite, avec le soutien de l’école de la République,…</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537179"
+                     ordre_absolu_seance="31"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511383"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Un député du groupe LFI-NFP</nom>
+                  <id>0</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1386.95">Que vous avez dépouillée !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537180"
+                     ordre_absolu_seance="32"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511384"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1406.54">…parviennent à s’engager sur des chemins de vie désirés et non subis.<br/>Comme chacun de celles et de ceux que je viens de citer et combien d’autres, nous sommes collectivement sur une ligne de crête : nous devons faire beaucoup. Si nous n’arrivons pas à faire beaucoup dans tous les domaines, nous devons faire bien pour répondre aux attentes des Françaises et des Français. Et nous devons faire avec peu, dans une économie de moyens et de ressources, j’y reviendrai.</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537182"
+                     ordre_absolu_seance="34"
+                     id_acteur="PA795164"
+                     id_mandat="PM840444"
+                     id_nomination_oe="-1"
+                     id_nomination_op="-1"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511386"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Mme Aurélie Trouvé</nom>
+                  <id>795164</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1423.12">Il y en a qui ont beaucoup !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537183"
+                     ordre_absolu_seance="35"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511387"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1442.81">Contrairement aux termes de l’ordre de mission signé par le général de Gaulle, nous ne partons pas de « presque rien ». <italique>(Exclamations et applaudissements sur de nombreux bancs du groupe EPR.) </italique>Je pars, avec le Gouvernement, d’un vote populaire par lequel vous avez été élus, mesdames, messieurs les députés <italique>(Rires et exclamations sur les bancs des groupes LFI-NFP, EcoS et GDR)</italique>,<italique> …</italique>
+            </texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537184"
+                     ordre_absolu_seance="36"
+                     id_acteur="PA721908"
+                     id_mandat="PM843467"
+                     id_nomination_oe="0"
+                     id_nomination_op="PM845400"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511388"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Mme la présidente</nom>
+                  <id>721908</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1465.71">S’il vous plaît !</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537185"
+                     ordre_absolu_seance="37"
+                     id_acteur="PA368"
+                     id_mandat="-1"
+                     id_nomination_oe="PM847741"
+                     id_nomination_op="-1"
+                     code_grammaire="PAROLE_GENERIQUE"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511389"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>M. Michel Barnier</nom>
+                  <id>368</id>
+                  <qualite>Premier ministre</qualite>
+               </orateur>
+            </orateurs>
+            <texte stime="1468.96">…et qui traduit des attentes fortes, urgentes et justifiées pour des services publics efficaces, pour une sécurité au quotidien, mais aussi, j’en suis convaincu, pour que notre pays retrouve le chemin de l’apaisement, de la fraternité, de l’espérance.</texte>
+         </paragraphe>
+<paragraphe valeur_ptsodj="4" ordinal_prise="1" id_preparation="2537186"
+                     ordre_absolu_seance="38"
+                     code_grammaire="INTERRUPTION_1_10"
+                     code_style="NORMAL"
+                     code_parole=""
+                     sommaire="0"
+                     id_syceron="3511390"
+                     valeur="">
+            <orateurs>
+               <orateur>
+                  <nom>Un député du groupe LFI-NFP</nom>
+                  <id>0</id>
+                  <qualite/>
+               </orateur>
+            </orateurs>
+            <texte stime="1488.31">Avec Retailleau !</texte>
+         </paragraphe>
+</point>
+</contenu>
+</compteRendu>

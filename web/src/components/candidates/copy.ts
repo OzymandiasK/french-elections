@@ -1,10 +1,16 @@
 import type { AppLocale } from "@/i18n/routing";
 import type {
+  ClaimSourceType,
+  ClaimType,
   ConsensusStrength,
   EvidenceTier,
   LikertValue,
+  PolicyDomain,
+  SupportTier,
 } from "@/lib/schemas";
 import type { HydratedClaim } from "@/lib/data";
+import type { StatementView } from "@/lib/statements";
+import { ANSWERS } from "@/lib/verdict";
 
 /**
  * Joined poll-wave observation for a specific candidate, carrying full statutory
@@ -295,7 +301,8 @@ export const CANDIDATE_COPY = {
       "la position sur la boussole repose sur un nombre limité de prises de position publiques vérifiées et pourra évoluer à mesure que le programme se précise.",
     veracityScoredCount: "affirmations évaluées",
     veracityNormativeExcluded: "valeurs normatives hors score",
-    veracityPilotNote: "score indicatif sous le seuil de 8 affirmations évaluées.",
+    veracityPilotNote:
+      "score indicatif sous le seuil de 8 affirmations évaluées\u202F; l’intervalle n’est pas fiable.",
     veracityPendingDetail:
       "Aucune note n’est affichée avant la fin de l’arbitrage croisé indépendant à l’aveugle.",
     veracityExtractedSingular: "affirmation primaire extraite",
@@ -350,56 +357,12 @@ export const CANDIDATE_COPY = {
       "Mentions légales (loi n°\u00A077-808 du 19 juillet 1977)\u202F: les intentions de vote ne constituent pas une prévision électorale mais une photographie datée, assortie d’une marge d’erreur à 95\u202F% propre à chaque taille d’échantillon. La courbe lissée (noyau temporel) atténue les effets d’institut et converge vers la moyenne pondérée en tête de dossier (demi-vie de 21 jours sur 90 jours glissants).",
     pollsChartAria: "Graphique chronologique des intentions de vote certifiées",
 
-    // Module 3: Claim Explorer (2-Layer)
-    claimsKicker: "EXPLORATEUR D’AFFIRMATIONS",
-    claimsHeading: "Audit documentaire des déclarations et engagements",
-    claimsIntroEvaluated:
-      "Chaque affirmation vérifiable s’ouvre en deux niveaux\u202F: lecture synthétique d’abord, puis pièce documentaire complète (citation textuelle, défense charitable, contre-expertise, écoles de pensée et sources primaires vérifiées).",
-    claimsIntroPending:
-      "Les affirmations extraites de sources primaires sont exposées en toute transparence avant l’issue de la réconciliation croisée à l’aveugle. Cliquez sur chaque affirmation pour examiner sa pièce documentaire.",
+    // Filter words that other panels reuse. The claim list has its own copy below.
     claimsFilterPrefix: "Filtrer\u202F:",
-    claimsCountLabel: "{shown} sur {total}",
     claimsReset: "Réinitialiser",
-    claimsEmptyFiltered: "Aucune affirmation ne correspond à ces critères.",
-    claimsEmptyCorpus:
-      "Aucune affirmation n’a encore été extraite pour cette personnalité dans le lot en cours.",
     claimExpand: "Examiner la pièce",
-    claimCollapse: "Refermer",
-    claimPendingBadge: "Arbitrage à l’aveugle en cours",
-    claimVerbatimHeading: "Citation textuelle vérifiée",
-    claimVerbatimOriginalFr: "Original français",
-    claimVerbatimMasked:
-      "Citation textuelle, média d’origine et lien source sont voilés en Mode Masqué afin d’éviter tout indice partisan.",
-    claimNeutralHeading: "Proposition neutre soumise à l’audit",
-    claimBlindToken: "Jeton d’évaluation",
-    claimPrimarySource: "Source primaire",
-    claimArchiveSnapshot: "Archive horodatée",
-    claimSteelmanHeading: "Défense charitable (Steelman)",
-    claimCounterHeading: "Contre-expertise critique",
-    claimSynthesisHeading: "Synthèse empirique",
-    claimSchoolsHeading: "Écoles de pensée et hypothèses",
-    claimAssumptions: "Hypothèses",
-    claimEmpiricalOrder: "Ordre de grandeur",
-    claimRevisionsHeading: "Historique des révisions",
-    claimCitationsHeading: "Références vérifiées (niveaux 1 à 4)",
-    claimTier4Disclosure: "Orientation déclarée",
-    claimCrossModelLabel: "Contrôle croisé indépendant",
-    claimCrossModelEscalated: "Réconciliation déclenchée (écart > 15 pts)",
-    claimPendingBreakdownTitle: "Dossier scientifique en attente de verrouillage",
-    claimPendingBreakdownBody:
-      "Cette proposition neutre est placée en file d’arbitrage contradictoire à l’aveugle (défense charitable, contre-expertise, cartographie des écoles de pensée et contrôle des références de niveaux 1 à 4). Aucune note provisoire n’est publiée avant validation croisée.",
-    claimSeeProtocol: "Lire le protocole d’audit",
-    claimStanceSupporting: "Étaye",
-    claimStanceContradicting: "Contredit",
-    claimStanceContextual: "Contexte",
 
     // YouTube zero-cookie facade
-    ytKicker: "Extrait vidéo vérifié · Chargé à votre clic",
-    ytTimestampLabel: "Repère temporel",
-    ytPrivacyNote:
-      "Aucun traceur ni cookie YouTube n’est chargé avant votre clic (lecteur youtube-nocookie.com).",
-    ytLoadCta: "Charger l’extrait vidéo",
-    ytOpenDirect: "Ouvrir sur YouTube à ce moment",
 
     // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAMME ET ACTES",
@@ -490,6 +453,9 @@ export const CANDIDATE_COPY = {
     compShareUrlHint: "Lien synchronisé automatiquement dans la barre d’adresse.",
     compMaskedRationaleNote:
       "Justifications nominatives et URL de campagne voilées en Mode Masqué.",
+    compMaskedQuote: "Citation et source voilées en Mode Masqué.",
+    compQuoteExpand: "Lire la citation entière",
+    compQuoteCollapse: "Réduire la citation",
     compSelectCandidateAria: "Choisir le candidat {index}",
   },
   en: {
@@ -522,7 +488,8 @@ export const CANDIDATE_COPY = {
       "compass placement rests on a limited set of verified public stances and may shift as fuller manifesto positions are documented.",
     veracityScoredCount: "evaluated claims",
     veracityNormativeExcluded: "normative values excluded",
-    veracityPilotNote: "indicative score below the 8-claim reliability threshold.",
+    veracityPilotNote:
+      "indicative score below the 8-claim reliability threshold; the interval is not reliable.",
     veracityPendingDetail:
       "No score displays prior to independent blinded cross-model reconciliation.",
     veracityExtractedSingular: "primary claim extracted",
@@ -577,56 +544,12 @@ export const CANDIDATE_COPY = {
       "Statutory notice (French Law No. 77-808 of 19 July 1977): voting intentions reflect dated survey snapshots rather than forecasts, each subject to a 95% sampling margin of error. The smoothed trend line (time-domain kernel) dampens house effects and aligns with the headline recency-weighted average (21-day half-life over a rolling 90-day window).",
     pollsChartAria: "Chronological chart of certified voting intention waves",
 
-    // Module 3: Claim Explorer (2-Layer)
-    claimsKicker: "CLAIM EXPLORER",
-    claimsHeading: "Documentary audit of statements and manifesto commitments",
-    claimsIntroEvaluated:
-      "Every verifiable statement opens in two layers: an at-a-glance editorial summary first, expanding into the full documentary file (verbatim quote, steelman, counter-evidence, schools of thought, and verified citations).",
-    claimsIntroPending:
-      "Primary-source claims extracted for this contender are published transparently ahead of blinded cross-model reconciliation. Select any claim to inspect its documentary exhibit.",
+    // Filter words that other panels reuse. The claim list has its own copy below.
     claimsFilterPrefix: "Filter:",
-    claimsCountLabel: "{shown} of {total}",
     claimsReset: "Reset",
-    claimsEmptyFiltered: "No claims match the active filters.",
-    claimsEmptyCorpus:
-      "No primary claims have been extracted for this figure in the current batch yet.",
     claimExpand: "Inspect exhibit",
-    claimCollapse: "Collapse",
-    claimPendingBadge: "Blinded audit in progress",
-    claimVerbatimHeading: "Verified verbatim quote",
-    claimVerbatimOriginalFr: "Original French",
-    claimVerbatimMasked:
-      "Verbatim quote, outlet name, and primary URL are veiled in Masked Mode to prevent partisan cues.",
-    claimNeutralHeading: "Neutral proposition submitted for blind audit",
-    claimBlindToken: "Audit token",
-    claimPrimarySource: "Primary source",
-    claimArchiveSnapshot: "Archived snapshot",
-    claimSteelmanHeading: "Charitable case (Steelman)",
-    claimCounterHeading: "Critical counter-evidence",
-    claimSynthesisHeading: "Empirical synthesis",
-    claimSchoolsHeading: "Schools of thought & assumptions",
-    claimAssumptions: "Core assumptions",
-    claimEmpiricalOrder: "Empirical range",
-    claimRevisionsHeading: "Revision history",
-    claimCitationsHeading: "Verified citations (Tiers 1–4)",
-    claimTier4Disclosure: "Orientation disclosure",
-    claimCrossModelLabel: "Independent cross-model check",
-    claimCrossModelEscalated: "Reconciliation triggered (delta > 15 pts)",
-    claimPendingBreakdownTitle: "Scientific breakdown pending lock",
-    claimPendingBreakdownBody:
-      "This neutral proposition is queued for blinded adversarial review (Steelman, Counter-Evidence, Schools of Thought, and Tier 1–4 source verification). No preliminary verdict is displayed prior to cross-model reconciliation.",
-    claimSeeProtocol: "Read audit protocol",
-    claimStanceSupporting: "Supporting",
-    claimStanceContradicting: "Contradicting",
-    claimStanceContextual: "Contextual",
 
     // YouTube zero-cookie facade
-    ytKicker: "Verified video excerpt · Loads on your click",
-    ytTimestampLabel: "Timestamp",
-    ytPrivacyNote:
-      "Zero YouTube cookies or requests load until you click (served via youtube-nocookie.com).",
-    ytLoadCta: "Load video excerpt",
-    ytOpenDirect: "Open on YouTube at timestamp",
 
     // Module 4: Stated Program vs. Parliamentary/EU Voting Record
     parlKicker: "PROGRAM & RECORD",
@@ -716,10 +639,200 @@ export const CANDIDATE_COPY = {
     compShareUrlHint: "Selection syncs automatically in the address bar.",
     compMaskedRationaleNote:
       "Candidate-identifying rationales and campaign URLs are veiled in Masked Mode.",
+    compMaskedQuote: "Quote and source veiled in Masked Mode.",
+    compQuoteExpand: "Read the full quote",
+    compQuoteCollapse: "Collapse the quote",
     compSelectCandidateAria: "Select candidate {index}",
   },
 } as const;
 
 export function getCandidateCopy(locale: AppLocale) {
   return locale === "en" ? CANDIDATE_COPY.en : CANDIDATE_COPY.fr;
+}
+
+/* ------------------------------------------------------------------ */
+/* The list of statements on a candidate page and on a topic page.     */
+/* ------------------------------------------------------------------ */
+
+/** The five answers, from yes to no. The tally reads them in this order. */
+export const ANSWER_ORDER: readonly SupportTier[] = [
+  "supported",
+  "mostly_supported",
+  "mixed_nuanced",
+  "mostly_contradicted",
+  "contradicted",
+];
+
+export interface ClaimListCopy {
+  kicker: string;
+  heading: string;
+  /** First word of the filter sentence. */
+  show: string;
+  /** Words between the type and the subject. */
+  on: string;
+  reset: string;
+  emptyFiltered: string;
+  emptyCorpus: string;
+  /** Names of the three menus, for screen readers. */
+  menuType: string;
+  menuDomain: string;
+  menuSource: string;
+  typeAll: string;
+  types: Record<ClaimType, string>;
+  domainAll: string;
+  domains: Record<PolicyDomain, string>;
+  sourceAll: string;
+  sources: Record<ClaimSourceType, string>;
+  checked: (count: number) => string;
+  open: string;
+  values: (count: number) => string;
+  pending: (count: number) => string;
+  noneChecked: string;
+}
+
+export const CLAIM_LIST_COPY: Record<AppLocale, ClaimListCopy> = {
+  fr: {
+    kicker: "Vérifications",
+    heading: "Ce qui a été dit, et ce qu’en disent les preuves",
+    show: "Montrer",
+    on: "sur",
+    reset: "Tout montrer",
+    emptyFiltered: "Rien ne répond à ces trois choix.",
+    emptyCorpus: "Aucune affirmation relevée pour l’instant.",
+    menuType: "Nature de l’affirmation",
+    menuDomain: "Sujet",
+    menuSource: "Source",
+    typeAll: "toutes les affirmations",
+    types: {
+      empirical_fact: "les faits",
+      causal_policy: "les effets d’une mesure",
+      fiscal_legal_feasibility: "les questions de faisabilité",
+      normative_value: "les choix de valeur",
+    },
+    domainAll: "tous les sujets",
+    domains: {
+      economy_tax: "l’économie et les impôts",
+      budget_debt: "le budget et la dette",
+      energy_climate: "l’énergie et le climat",
+      immigration: "l’immigration",
+      security_justice: "la sécurité et la justice",
+      education: "l’éducation",
+      health: "la santé",
+      europe_foreign: "l’Europe et le monde",
+    },
+    sourceAll: "dans toutes les sources",
+    sources: {
+      official_program: "dans le programme",
+      public_statement: "dans les déclarations publiques",
+      party_platform: "dans la plateforme du parti",
+      parliamentary_record: "dans les votes au Parlement",
+    },
+    checked: (n) => (n === 1 ? "1 affirmation vérifiée" : `${n} affirmations vérifiées`),
+    open: "qu’on ne peut pas trancher",
+    values: (n) =>
+      n === 1
+        ? "1 choix de valeur, ni vrai ni faux\u202F: nous ne le notons pas."
+        : `${n} choix de valeur, ni vrais ni faux\u202F: nous ne les notons pas.`,
+    pending: (n) => (n === 1 ? "1 vérification en cours." : `${n} vérifications en cours.`),
+    noneChecked: "Aucune affirmation vérifiée ici.",
+  },
+  en: {
+    kicker: "Checks",
+    heading: "What was said, and what the evidence says",
+    show: "Show",
+    on: "on",
+    reset: "Show all",
+    emptyFiltered: "Nothing matches these three choices.",
+    emptyCorpus: "No statement recorded yet.",
+    menuType: "Kind of statement",
+    menuDomain: "Subject",
+    menuSource: "Source",
+    typeAll: "all statements",
+    types: {
+      empirical_fact: "facts",
+      causal_policy: "effects of a measure",
+      fiscal_legal_feasibility: "questions of feasibility",
+      normative_value: "value choices",
+    },
+    domainAll: "all subjects",
+    domains: {
+      economy_tax: "the economy and taxes",
+      budget_debt: "the budget and debt",
+      energy_climate: "energy and climate",
+      immigration: "immigration",
+      security_justice: "security and justice",
+      education: "education",
+      health: "health",
+      europe_foreign: "Europe and the world",
+    },
+    sourceAll: "from all sources",
+    sources: {
+      official_program: "from the manifesto",
+      public_statement: "from public statements",
+      party_platform: "from the party platform",
+      parliamentary_record: "from votes in Parliament",
+    },
+    checked: (n) => (n === 1 ? "1 statement checked" : `${n} statements checked`),
+    open: "that the evidence cannot settle",
+    values: (n) =>
+      n === 1
+        ? "1 value choice, neither true nor false: we do not grade it."
+        : `${n} value choices, neither true nor false: we do not grade them.`,
+    pending: (n) => (n === 1 ? "1 check in progress." : `${n} checks in progress.`),
+    noneChecked: "No statement checked here.",
+  },
+};
+
+/** The count of each answer in a list of statements. */
+export interface ClaimTally {
+  answers: Record<SupportTier, number>;
+  open: number;
+  value: number;
+  pending: number;
+}
+
+export function tallyStatements(
+  statements: readonly Pick<StatementView, "kind" | "tier">[],
+): ClaimTally {
+  const tally: ClaimTally = {
+    answers: {
+      supported: 0,
+      mostly_supported: 0,
+      mixed_nuanced: 0,
+      mostly_contradicted: 0,
+      contradicted: 0,
+    },
+    open: 0,
+    value: 0,
+    pending: 0,
+  };
+  for (const s of statements) {
+    if (s.kind === "scored" && s.tier !== null) tally.answers[s.tier] += 1;
+    else if (s.kind === "scored" || s.kind === "open") tally.open += 1;
+    else if (s.kind === "value") tally.value += 1;
+    else tally.pending += 1;
+  }
+  return tally;
+}
+
+/**
+ * The distribution in words, for example
+ * "14 affirmations vérifiées : 3 oui, 4 plutôt oui, 1 qu’on ne peut pas trancher."
+ * The first sentence is the main line. The other sentences are for value choices and
+ * checks in progress. Answers with a count of zero are left out.
+ */
+export function tallySentences(tally: ClaimTally, locale: AppLocale): string[] {
+  const copy = CLAIM_LIST_COPY[locale];
+  const parts = ANSWER_ORDER.filter((tier) => tally.answers[tier] > 0).map(
+    // A no-break space keeps each number with its word at the end of a line.
+    (tier) => `${tally.answers[tier]}\u00A0${ANSWERS[locale][tier].toLowerCase()}`,
+  );
+  if (tally.open > 0) parts.push(`${tally.open}\u00A0${copy.open}`);
+  const checked = ANSWER_ORDER.reduce((sum, tier) => sum + tally.answers[tier], tally.open);
+  const colon = locale === "fr" ? "\u202F: " : ": ";
+  const out: string[] = [];
+  out.push(checked > 0 ? `${copy.checked(checked)}${colon}${parts.join(", ")}.` : copy.noneChecked);
+  if (tally.value > 0) out.push(copy.values(tally.value));
+  if (tally.pending > 0) out.push(copy.pending(tally.pending));
+  return out;
 }

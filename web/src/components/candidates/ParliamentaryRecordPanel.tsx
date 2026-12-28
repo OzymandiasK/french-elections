@@ -19,6 +19,8 @@ import {
   formatNumber,
   pickLocaleText,
 } from "@/lib/typography";
+import { isEvidenceUnderReview } from "@/lib/evidence";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import {
   europarlProfileUrl,
@@ -668,6 +670,11 @@ export function ParliamentaryRecordPanel({
                                     )}
                                   </span>
                                 </div>
+                                {isEvidenceUnderReview(position) && (
+                                  <div className="mt-1">
+                                    <EvidenceUnderReviewLabel />
+                                  </div>
+                                )}
                                 <p className="mb-0 mt-1 text-[0.8rem] leading-[1.46] text-[var(--ink-muted)]">
                                   {!masked && position?.rationale
                                     ? pickLocaleText(position.rationale, locale)
@@ -1105,6 +1112,11 @@ export function ParliamentaryRecordPanel({
                           {stanceShortLabel(position?.stance ?? null, locale)}
                         </span>
                       </div>
+                      {isEvidenceUnderReview(position) && (
+                        <div className="mt-1.5">
+                          <EvidenceUnderReviewLabel />
+                        </div>
+                      )}
                       {!masked && position?.rationale && (
                         <p className="mb-0 mt-1.5 text-[0.82rem] leading-[1.48] text-[var(--ink-muted)]">
                           {pickLocaleText(position.rationale, locale)}

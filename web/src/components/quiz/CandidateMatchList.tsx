@@ -15,10 +15,18 @@ import {
   type RankedMatchResult,
 } from "@/lib/math";
 import type { ConsensusStrength } from "@/lib/schemas";
+import { isEvidenceUnderReview } from "@/lib/evidence";
 import { formatPercent, pickLocaleText } from "@/lib/typography";
 import { CandidatePortrait } from "@/components/layout/CandidatePortrait";
+import { EvidenceUnderReviewLabel } from "@/components/layout/EvidenceUnderReviewLabel";
 import { useModeMasque } from "@/components/layout/ModeMasqueContext";
 import { useTheme } from "@/components/layout/ThemeContext";
+import { VeracityUncertainty } from "@/components/veracity/VeracityUncertainty";
+import {
+  SUPPORT_TIER_LABELS,
+  formatIntervalLabel,
+  intervalAppliesToScore,
+} from "@/lib/veracity-uncertainty";
 import { formatLikertLabel, getQuizCopy } from "./copy";
 
 interface CandidateMatchListProps {
@@ -102,6 +110,11 @@ export function CandidateMatchList({
       cand.stanceItemsTotal,
     );
     const pilotVeracity = isPilotVeracitySample(
+      cand.veracity.scored_claim_count,
+    );
+    const showsInterval = intervalAppliesToScore(
+      cand.veracityUncertainty,
+      veracityScore,
       cand.veracity.scored_claim_count,
     );
     const consensusBd = cand.veracity.by_consensus_strength;
@@ -252,6 +265,17 @@ export function CandidateMatchList({
                     ({claimsTag})
                   </span>
                 </div>
+                {cand.veracity.support_tier && (
+                  <div className="font-serif text-[0.72rem] italic text-[var(--accent)]">
+                    {SUPPORT_TIER_LABELS[locale][cand.veracity.support_tier]}
+                  </div>
+                )}
+                <VeracityUncertainty
+                  uncertainty={cand.veracityUncertainty}
+                  veracity={cand.veracity}
+                  locale={locale}
+                  variant="compact"
+                />
                 {consensusTotal > 0 && (
                   <div
                     className="mt-1.5 flex h-[3px] w-full overflow-hidden bg-[var(--chart-rail)]"
@@ -300,7 +324,15 @@ export function CandidateMatchList({
               {copy.matchesColVeracity}
               {locale === "fr" ? "\u202F: " : ": "}
               {veracityScore !== null && veracityScore !== undefined
-                ? `${formatPercent(veracityScore, locale, 0)} (${claimsTag})`
+                ? `${formatPercent(veracityScore, locale, 0)} (${claimsTag})${
+                    showsInterval && cand.veracityUncertainty
+                      ? `, ${formatIntervalLabel(
+                          cand.veracityUncertainty.ciLow as number,
+                          cand.veracityUncertainty.ciHigh as number,
+                          locale,
+                        )}`
+                      : ""
+                  }`
                 : copy.veracityPendingShort}
             </span>
             {veracityScore !== null &&
@@ -445,6 +477,12 @@ export function CandidateMatchList({
                           </span>
                         </div>
                       </div>
+
+                      {isEvidenceUnderReview(stanceObj) && (
+                        <p className="mb-0 mt-1.5">
+                          <EvidenceUnderReviewLabel />
+                        </p>
+                      )}
 
                       {masked ? (
                         <p className="mb-0 mt-1.5 text-[0.75rem] italic text-[var(--ink-faint)]">

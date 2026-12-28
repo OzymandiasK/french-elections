@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteTitle": "France 2027 · Bas les masques",
-    "siteSubtitle": "Cartographie politique et audit scientifique indépendant de l’élection présidentielle",
-    "homeTitle": "Boussole 2027 · France 2027 · Bas les masques",
-    "homeDescription": "Cartographie politique neutre à deux axes, agrégation des sondages agréés et audit scientifique indépendant des programmes de la présidentielle 2027, avec mode à l’aveugle.",
+    "siteSubtitle": "Les affirmations des candidats à la présidentielle 2027, vérifiées une à une à l’aide des études, du droit et des comptes publics.",
+    "homeTitle": "Présidentielle 2027\u202f: qui dit vrai\u202f? · Bas les masques",
+    "homeDescription": "Ce que disent les candidats à la présidentielle 2027, confronté aux études, au droit et aux comptes publics. Une réponse claire, et ses preuves.",
     "themesTitle": "Thèmes et synthèses scientifiques · France 2027 · Bas les masques",
     "themesDescription": "Douze synthèses scientifiques de référence pour la présidentielle 2027\u202f: fourchettes empiriques, consensus de la recherche, écoles de pensée et sources primaires vérifiées.",
     "comparerTitle": "Comparer les candidats · France 2027 · Bas les masques",
@@ -15,14 +15,19 @@
     "candidateTitle": "{name} · Dossier 2027 · Bas les masques",
     "candidateDescription": "Dossier 2027 de {name} ({party})\u202f: {role}. Positions sourcées sur les quinze propositions socles, agrégation sondagière, mandats parlementaires et vérifications empiriques.",
     "legalTitle": "Mentions légales, confidentialité et droit de réponse · France 2027 · Bas les masques",
-    "legalDescription": "Mentions légales (loi LCEN n°\u00a02004-575), vie privée (données envoyées, conservées et durée), droit de réponse (loi du 29 juillet 1881), loi sondages de 1977 et crédits iconographiques."
+    "legalDescription": "Mentions légales (loi LCEN n°\u00a02004-575), vie privée (données envoyées, conservées et durée), droit de réponse (loi du 29 juillet 1881), loi sondages de 1977 et crédits iconographiques.",
+    "verificationsTitle": "Toutes les vérifications · Présidentielle 2027 · Bas les masques",
+    "verificationsDescription": "Chaque affirmation vérifiée des candidats à la présidentielle 2027\u202f: ce qui a été dit, la réponse en mots et les sources qui la fondent.",
+    "candidatesTitle": "Les candidats · Présidentielle 2027 · Bas les masques",
+    "candidatesDescription": "Douze candidats à la présidentielle 2027\u202f: affirmations vérifiées, positions citées et réponses obtenues, dans l’ordre alphabétique.",
+    "boussoleTitle": "Boussole 2027 · Où se situent les candidats · Bas les masques",
+    "boussoleDescription": "Où se situent vraiment les candidats de 2027\u202f? Leurs positions sourcées placées sur deux axes, avec les intentions de vote et un mode à l’aveugle."
   },
   "nav": {
     "brand": "Bas les masques",
     "brandSub": "Présidentielle 2027",
     "compass": "Boussole",
     "themes": "Thèmes",
-    "compare": "Comparer",
     "quiz": "Quiz",
     "method": "Méthode",
     "primaryNavLabel": "Navigation principale",
@@ -32,7 +37,9 @@
     "skipToContent": "Aller au contenu principal",
     "themeToDark": "Passer en mode sombre",
     "themeToLight": "Passer en mode clair",
-    "themeToggleAria": "Changer le thème d’affichage"
+    "themeToggleAria": "Changer le thème d’affichage",
+    "verifications": "Vérifications",
+    "candidates": "Candidats"
   },
   "mask": {
     "inviteCta": "«\u202fJuger à l’aveugle\u202f»",
@@ -222,13 +229,6 @@
     "resetQuiz": "Recommencer",
     "resultsHeading": "Votre position sur la boussole 2027",
     "matchesHeading": "Proximité par candidat (accord pondéré)",
-    "likert": {
-      "-1": "Pas du tout d’accord",
-      "-0.5": "Plutôt pas d’accord",
-      "0": "Neutre / Mitigé",
-      "0.5": "Plutôt d’accord",
-      "1": "Tout à fait d’accord"
-    },
     "scienceAccordionTitle": "Que dit la littérature scientifique sur ces sujets\u202f?",
     "optInSampleNotice": "Les distributions de répondants ne sont affichées qu’à partir de 25 participations et reflètent un échantillon web volontaire, non un sondage représentatif."
   },
@@ -264,7 +264,9 @@
     "exportsHeading": "Données ouvertes et citations reproductibles",
     "exportsNote": "Les jeux de données structurés (JSON, CSV, BibTeX, APA) et le registre complet des sources primaires sont centralisés ici pour toute réutilisation journalistique ou académique.",
     "pollingLawHeading": "Conformité sondagière (loi du 19 juillet 1977)",
-    "pollingLawBody": "Seuls les instituts agréés par la Commission des sondages sont agrégés, avec une demi-vie exponentielle de 21 jours sur une fenêtre glissante de 90 jours. L’inclusion par défaut requiert au moins 2\u202f% dans au moins 3 vagues issues d’au moins 2 instituts distincts."
+    "pollingLawBody": "Seuls les instituts agréés par la Commission des sondages sont agrégés, avec une demi-vie exponentielle de 21 jours sur une fenêtre glissante de 90 jours. L’inclusion par défaut requiert au moins 2\u202f% dans au moins 3 vagues issues d’au moins 2 instituts distincts.",
+    "positionsHeading": "Positions du quiz\u202f: une méthode unique et fixe",
+    "positionsBody": "Chaque position du quiz suit une méthode unique et fixe. Deux codeurs lisent des sources figées, publiées depuis le 8 juillet 2024, sans voir les noms des candidats. Un script calcule la valeur, et personne ne la corrige à la main. Une citation vidéo ne compte que si Gemini confirme les mots et la personne qui parle, sans reconnaissance du visage ni de la voix. Une position sans citation vérifiée porte la mention «\u202fpreuve en cours de vérification\u202f». Pour combler des positions manquantes, deux recherches complémentaires ont utilisé des déclarations depuis 2022. La première a examiné, pour chaque candidat, jusqu’à dix positions vides tirées au sort. La seconde a examiné toutes les positions encore vides. Ces positions le signalent dans leur justification. Avant la publication, deux modèles de familles différentes ont relu chaque déclaration dans sa page d’origine, sans voir la valeur attribuée, pour vérifier qui parle et ce qui est dit. Un troisième a tranché leurs désaccords. Une position qui ne tient plus sans la déclaration écartée devient vide. Les scripts et les fichiers figés redonnent les mêmes valeurs\u202f; la lecture par un modèle peut toutefois varier, et le rapport publie l’écart mesuré."
   },
   "colophon": {
     "title": "Notes d’édition, méthode et crédits",
@@ -279,6 +281,10 @@
     "creditsHeading": "Portraits gravés et iconographie",
     "creditsNote": "Planches monochromes gravées d’après des portraits sous licences ouvertes Wikimedia Commons et Parlement européen, au titre du droit à l’information.",
     "showAllCredits": "Voir les {count} crédits complets dans Méthode"
+  },
+  "evidence": {
+    "underReview": "Preuve en cours de vérification",
+    "underReviewNote": "Aucune citation publiée ne soutient encore cette position. Elle est en cours de réexamen."
   },
   "legal": {
     "rubrique": "CADRE LÉGAL · LCEN, VIE PRIVÉE & DROIT DE RÉPONSE",

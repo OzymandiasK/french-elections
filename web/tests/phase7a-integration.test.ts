@@ -83,7 +83,7 @@ describe("Phase 7A — Quiz tier schema contracts", () => {
 // ---------------------------------------------------------------------------
 
 describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L1", () => {
-  it("hydrates all 40/40 quiz items with 12 declared candidates each (418 non-null, 62 null)", () => {
+  it("hydrates all 40/40 quiz items with 12 declared candidates each (375 non-null, 105 null)", () => {
     const seedPath = path.resolve(
       process.cwd(),
       "..",
@@ -135,12 +135,24 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
     }
 
     assert.equal(totalSlots, 480);
-    assert.equal(nonNullSlots, 418);
-    assert.equal(nullSlots, 62);
+    assert.equal(nonNullSlots, 375);
+    assert.equal(nullSlots, 105);
   });
 
   it("yields positive variance >= 0.15 across all 25 deepen_pool items and orders adaptively", () => {
     const corpus = getCorpusData();
+    // Owner exceptions to the variance rule D20 (retrieval-v1 deviation 22), read from the seed.
+    const stanceSeed = JSON.parse(
+      fs.readFileSync(
+        path.resolve(process.cwd(), "..", "data", "seeds", "candidate_stances_seed.json"),
+        "utf-8",
+      ),
+    ) as { metadata: { deepen_variance_exceptions?: Record<string, string> } };
+    const varianceExceptions = new Set(
+      Object.keys(stanceSeed.metadata.deepen_variance_exceptions ?? {}),
+    );
+    // The owner accepted exactly this item; a new item below the rule must fail.
+    assert.deepEqual([...varianceExceptions].sort(), ["q-deep-16"]);
     const activeIds = corpus.compassCandidates.map((c) => c.id);
     const answered = new Set<string>(
       corpus.quizItems.filter((q) => q.tier === "core_15").map((q) => q.id),
@@ -155,7 +167,7 @@ describe("Phase 7A — S2 40/40 candidate_stances_seed.json & Deepen Precision L
 
       const variance = computeItemStanceVariance(nextItem, activeIds);
       assert.ok(
-        variance >= 0.15,
+        variance >= 0.15 || varianceExceptions.has(nextItem.id),
         `Expected variance >= 0.15 for ${nextItem.id}, got ${variance}`,
       );
       selectedOrder.push({ id: nextItem.id, variance });
@@ -398,11 +410,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates 108/108 v0.2.0 claims with Wayback archives, source outlets, 16 YouTube timestamps, and preserved Batch 001 revisions", () => {
+  it("hydrates 151 claims (v0.3.3: 154 minus 3 duplicates; 13 normative claims without a score) with Wayback archives, source outlets, 17 YouTube timestamps, and preserved Batch 001 revisions", () => {
     const corpus = getCorpusData();
-    assert.equal(corpus.claims.length, 108);
-    assert.equal(corpus.summary.totalExtractedClaims, 108);
-    assert.equal(corpus.summary.totalEvaluatedClaims, 108);
+    assert.equal(corpus.claims.length, 151);
+    assert.equal(corpus.summary.totalExtractedClaims, 151);
+    assert.equal(corpus.summary.totalEvaluatedClaims, 138);
+    let batch004Count = 0;
+    let batch004ArchivedCount = 0;
 
     const sourceTypeCounts: Record<string, number> = {};
     const candidateClaimCounts: Record<string, number> = {};
@@ -411,14 +425,31 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     let pairedCrossModelCount = 0;
     let nullCrossModelCount = 0;
     let insufficientDataCount = 0;
+    let normativeCount = 0;
 
     for (const claim of corpus.claims) {
-      assert.equal(claim.auditStatus, "evaluated");
-      assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
-      assert.ok(
-        claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
-        `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
-      );
+      // v0.3.3 (P1-2): a "should" claim is normative_value, has no evaluation and no score.
+      if (claim.claimType === "normative_value") {
+        normativeCount += 1;
+        assert.equal(claim.auditStatus, "normative_not_scored");
+        assert.equal(claim.evaluation, null);
+      } else {
+        assert.equal(claim.auditStatus, "evaluated");
+        assert.ok(claim.evaluation, `Expected evaluation on ${claim.id}`);
+      }
+      // Batch 004 follows retrieval protocol v1, section 10: gate G6 (a Wayback address)
+      // never removes a claim; a failed lookup stores null. Batches 001 and 002 are all archived.
+      const isBatch004 = claim.id.startsWith("batch_004");
+      if (isBatch004) batch004Count += 1;
+      if (isBatch004 && claim.archiveUrl === null) {
+        // allowed: no Wayback copy was found
+      } else {
+        assert.ok(
+          claim.archiveUrl && claim.archiveUrl.startsWith("https://web.archive.org/web/"),
+          `Expected Wayback archiveUrl on ${claim.id}, got ${String(claim.archiveUrl)}`,
+        );
+        if (isBatch004) batch004ArchivedCount += 1;
+      }
       assert.ok(
         claim.sourceOutlet && claim.sourceOutlet.trim().length > 0,
         `Expected resolved French sourceOutlet on ${claim.id}`,
@@ -433,13 +464,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
         claimsWithRevisionsCount += 1;
       }
 
-      if (claim.evaluation.cross_model_scores) {
+      if (claim.evaluation?.cross_model_scores) {
         pairedCrossModelCount += 1;
-      } else {
+      } else if (claim.evaluation) {
         nullCrossModelCount += 1;
       }
 
-      if (claim.evaluation.consensus_strength === "insufficient_data") {
+      if (claim.evaluation?.consensus_strength === "insufficient_data") {
         insufficientDataCount += 1;
         assert.equal(claim.evaluation.empirical_support_score, null);
       }
@@ -470,31 +501,37 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       }
     }
 
-    assert.equal(youtubeClaimsCount, 16);
-    assert.equal(claimsWithRevisionsCount, 32);
-    assert.equal(pairedCrossModelCount, 99);
-    assert.equal(nullCrossModelCount, 9);
-    assert.equal(insufficientDataCount, 6);
+    assert.equal(batch004Count, 43);
+    assert.equal(batch004ArchivedCount, 33);
+    assert.equal(youtubeClaimsCount, 17);
+    // 32 before v0.3.3, plus 13 normative and 2 consensus-cap revisions.
+    assert.equal(claimsWithRevisionsCount, 47);
+    assert.equal(normativeCount, 13);
+    // v0.3.3 (P1-6): the 13 one-sided pairs are filled; every scored claim has a pair.
+    assert.equal(pairedCrossModelCount, 138);
+    assert.equal(nullCrossModelCount, 0);
+    assert.equal(insufficientDataCount, 9);
 
-    assert.equal(sourceTypeCounts.official_program, 40);
-    assert.equal(sourceTypeCounts.public_statement, 54);
+    assert.equal(sourceTypeCounts.official_program, 74);
+    assert.equal(sourceTypeCounts.public_statement, 59);
     assert.equal(sourceTypeCounts.party_platform, 12);
-    assert.equal(sourceTypeCounts.parliamentary_record, 2);
+    assert.equal(sourceTypeCounts.parliamentary_record, 6);
 
-    // All 12 active declared contenders have verified claims (11 full-program 9-10, riner 4)
+    // All 12 active declared contenders have verified claims. Batch 004 adds at most one claim
+    // per candidate and domain (protocol 11.1), so lisnard and riner get none.
     assert.deepEqual(candidateClaimCounts, {
-      attal: 9,
-      "dupont-aignan": 9,
-      glucksmann: 10,
-      lepen: 10,
+      attal: 14,
+      "dupont-aignan": 17,
+      glucksmann: 13,
+      lepen: 15,
       lisnard: 9,
-      melenchon: 10,
-      philippe: 9,
-      retailleau: 10,
+      melenchon: 17,
+      philippe: 11,
+      retailleau: 16,
       riner: 4,
-      roussel: 10,
-      villepin: 9,
-      zemmour: 9,
+      roussel: 15,
+      villepin: 10,
+      zemmour: 10,
     });
 
     // Verify all 5 D15 reclassified Batch 001 claims preserve public_statement + revisions[]
@@ -512,30 +549,35 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the published 4-pillar audit-v0.2.0 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.4 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.2.0");
-    assert.equal(audit.corpus_version, "0.2.0");
+    assert.equal(audit.report_id, "audit-v0.3.4");
+    assert.equal(audit.corpus_version, "0.3.4");
     assert.equal(audit.total_candidates, 12);
-    assert.equal(audit.total_claims, 108);
-    assert.equal(audit.total_citations, 802);
+    assert.equal(audit.total_claims, 151);
+    assert.equal(audit.total_citations, 1129);
     assert.equal(audit.citation_gate_pass_rate, 1);
     assert.equal(audit.bilingual_parity_pass_rate, 1);
     assert.equal(audit.french_typography_issue_count, 0);
     assert.equal(audit.overall_passed, false);
 
-    // Pillar 1: Combined Batch 001 + Batch 002 IRR (99 doubly-numeric pairs)
+    // Pillar 1: Combined Batch 001 + 002 + 004 IRR (125 doubly-numeric pairs; v0.3.3 keeps
+    // the 12 one-sided pairs and the 1 null-null pair in the statistics, P1-6).
     assert.ok(audit.inter_rater_reliability);
-    assert.equal(audit.inter_rater_reliability.paired_claim_count, 99);
+    assert.equal(audit.inter_rater_reliability.paired_claim_count, 125);
+    assert.equal(audit.inter_rater_reliability.n_pairs_total, 138);
+    assert.equal(audit.inter_rater_reliability.n_pairs_one_null, 12);
+    assert.equal(audit.inter_rater_reliability.n_pairs_both_null, 1);
     assert.ok(audit.inter_rater_reliability.krippendorff_alpha >= 0.85);
 
     // Pillar 2: 12-candidate Coverage Symmetry (0 blocking gaps, 1 non-blocking riner partial_program note)
     assert.equal(audit.coverage_symmetry.min_claims_per_candidate, 4);
-    assert.equal(audit.coverage_symmetry.max_claims_per_candidate, 10);
-    assert.ok(audit.coverage_symmetry.symmetry_index >= 0.85);
+    assert.equal(audit.coverage_symmetry.max_claims_per_candidate, 17);
+    // D17 acceptance rule: symmetry index of at least 0.70 (DEFAULT_MIN_SYMMETRY_INDEX).
+    assert.ok(audit.coverage_symmetry.symmetry_index >= 0.7);
 
     const { blockingGaps, partialProgramNotes } = partitionSymmetryGaps(
       audit.coverage_symmetry.gaps,
@@ -552,7 +594,7 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
       "security_justice",
     ]);
 
-    // Pillars 3 & 4: Calibration v2 & Counterfactual Framing v2
+    // Pillars 3 & 4: Calibration v3 & Counterfactual Framing v3 (re-scored, deviation 41)
     assert.equal(audit.calibration_benchmark?.benchmark_size, 28);
     assert.equal(audit.counterfactual_framing?.sample_size, 28);
 

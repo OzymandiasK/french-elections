@@ -2,10 +2,15 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AppLocale } from "@/i18n/routing";
-import { isPilotVeracitySample } from "@/lib/coverage";
+import {
+  formatPilotVeracityLabel,
+  isPilotVeracitySample,
+} from "@/lib/coverage";
+import { intervalAppliesToScore } from "@/lib/veracity-uncertainty";
 import { mineralSpectrum } from "@/lib/math";
 import { formatCoord, formatPercent } from "@/lib/typography";
 import { useTheme } from "@/components/layout/ThemeContext";
+import { VeracityUncertainty } from "@/components/veracity/VeracityUncertainty";
 import type { CompassCopy } from "./copy";
 import type { PlottedCandidateNode } from "./types";
 import styles from "./compass.module.css";
@@ -59,6 +64,12 @@ export function CompassTooltip({
     entry.veracity.weighted_score != null && entry.veracity.support_tier != null;
   const isPilotVeracity =
     hasVeracityScore && isPilotVeracitySample(entry.veracity.scored_claim_count);
+  // The interval is for all claims only. A lens filter changes the score on screen.
+  const showsInterval = intervalAppliesToScore(
+    entry.cand.veracityUncertainty,
+    entry.veracity.weighted_score,
+    entry.veracity.scored_claim_count,
+  );
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -98,6 +109,7 @@ export function CompassTooltip({
     masked,
     entry.isPartialCoverage,
     isPilotVeracity,
+    showsInterval,
   ]);
 
   const bd = entry.veracity.by_consensus_strength;
@@ -167,11 +179,18 @@ export function CompassTooltip({
               </div>
               {isPilotVeracity && (
                 <div className="tabular mt-0.5 text-[0.68rem] italic text-[var(--ink-faint)]">
-                  {copy.tooltip.pilotVeracitySample(
+                  {formatPilotVeracityLabel(
                     entry.veracity.scored_claim_count,
+                    locale,
                   )}
                 </div>
               )}
+              <VeracityUncertainty
+                uncertainty={entry.cand.veracityUncertainty}
+                veracity={entry.veracity}
+                locale={locale}
+                variant="compact"
+              />
             </>
           ) : (
             <>

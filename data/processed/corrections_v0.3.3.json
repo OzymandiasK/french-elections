@@ -1,0 +1,1337 @@
+{
+ "patches": [
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Pour une seule rentrée, le nombre d'inscrits aux concours (73 796 en 2025) est inférieur à 90 000, les concours ne pourvoient déjà pas tous les postes, et des novices non formés réduisent les résultats en mathématiques des élèves (Bressoux et al., 2009).",
+   "new": "Pour une seule rentrée, le nombre d’inscrits aux concours du second degré (73 796 en 2025, hors CRPE du premier degré) est inférieur à 90 000, les concours ne pourvoient déjà pas tous les postes, et des novices non formés réduisent les résultats en mathématiques des élèves (Bressoux et al., 2009).",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "For a single school start, exam registrations (73,796 in 2025) are below 90,000, the exams already fail to fill all posts, and untrained novices lower pupils' mathematics results (Bressoux et al., 2009).",
+   "new": "For a single school start, second-degree exam registrations (73,796 in 2025, excluding the first-degree CRPE exam) are below 90,000, the exams already fail to fill all posts, and untrained novices lower pupils' mathematics results (Bressoux et al., 2009).",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Sur le plan opérationnel, 90 000 recrutements pour une seule rentrée représentent plus de trois fois le volume annuel actuel (27 712 admis en 2025) et dépassent le vivier des inscrits (73 796 en 2025, en recul de 4 %). Une partie des postes ouverts reste déjà non pourvue : 1 686 postes (16,9 %) dans le premier degré en 2022 et près de 3 000 postes vacants en 2024. Cela représenterait aussi plus de 10 % des quelque 852 000 enseignants. Sur le plan budgétaire, au coût complet annuel de 53 520 € à 65 055 € par enseignant du premier degré (CAE), la dépense serait d'environ 4,8 à 5,9 Md€ par an, dans un contexte de déficit de 5,1 % du PIB. Recourir massivement à des contractuels non formés réduirait les résultats des élèves (Bressoux et al., 2009).",
+   "new": "Sur le plan opérationnel, 90 000 recrutements pour une seule rentrée représentent plus de trois fois le volume annuel actuel (27 712 admis en 2025) et dépassent le vivier des inscrits aux concours du second degré (73 796 en 2025, en recul de 4 %, hors CRPE). Une partie des postes ouverts reste déjà non pourvue : 1 686 postes (16,9 %) dans le premier degré en 2022 et près de 3 000 postes vacants en 2024. Cela représenterait aussi plus de 10 % des quelque 852 000 enseignants. Sur le plan budgétaire, au coût complet annuel de 53 520 € à 65 055 € par enseignant du premier degré (CAE), la dépense serait d'environ 4,8 à 5,9 Md€ par an, dans un contexte de déficit de 5,1 % du PIB. Recourir massivement à des contractuels non formés réduirait les résultats des élèves (Bressoux et al., 2009).",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "Operationally, 90,000 hires for one school start is more than three times the current annual volume (27,712 admitted in 2025) and exceeds the pool of registrants (73,796 in 2025, down 4%). Part of the posts opened already stays unfilled: 1,686 posts (16.9%) in primary in 2022 and nearly 3,000 vacant posts in 2024. It would also be more than 10% of the roughly 852,000 teachers. On the budget side, at a full annual cost of EUR 53,520-65,055 per primary teacher (CAE), the spending would be about EUR 4.8-5.9bn a year, with a deficit of 5.1% of GDP. Mass hiring of untrained contract staff would lower pupil results (Bressoux et al., 2009).",
+   "new": "Operationally, 90,000 hires for one school start is more than three times the current annual volume (27,712 admitted in 2025) and exceeds the pool of second-degree registrants (73,796 in 2025, down 4%, excluding the CRPE exam). Part of the posts opened already stays unfilled: 1,686 posts (16.9%) in primary in 2022 and nearly 3,000 vacant posts in 2024. It would also be more than 10% of the roughly 852,000 teachers. On the budget side, at a full annual cost of EUR 53,520-65,055 per primary teacher (CAE), the spending would be about EUR 4.8-5.9bn a year, with a deficit of 5.1% of GDP. Mass hiring of untrained contract staff would lower pupil results (Bressoux et al., 2009).",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "fr"
+   ],
+   "old": "Source de la divergence : l'étiquette seulement (8 contre 10). Le juge B a choisi « moderate » en raison du poids du volet budgétaire dans une proposition composée. Or la proposition est une conjonction : le seul volet opérationnel suffit à la réfuter. Les séries officielles de niveau 2 convergent : 27 712 admis à l'ensemble des concours enseignants en 2025, 73 796 inscrits en 2025, et 86,2 % (1er degré) et 86,1 % (2nd degré) d'admis par poste ouvert en 2024. Recruter 90 000 enseignants à une seule rentrée représente plus de trois fois les admissions annuelles et dépasse le nombre d'inscrits. Le coût (environ 4,8 à 5,9 Md€ par an selon les coûts unitaires du CAE) ne change pas le verdict. Le départage n° 1 (garder « high » quand des séries de niveau 1 et 2 réfutent nettement la proposition et que les réserves restantes ne sont pas décisives) s'applique.",
+   "new": "Source de la divergence : l'étiquette seulement (8 contre 10). Le juge B a choisi « moderate » en raison du poids du volet budgétaire dans une proposition composée. Or la proposition est une conjonction : le seul volet opérationnel suffit à la réfuter. Les séries officielles de niveau 2 convergent : 27 712 admis à l'ensemble des concours enseignants en 2025, 73 796 inscrits au second degré en 2025 (hors CRPE), et 86,2 % (1er degré) et 86,1 % (2nd degré) d'admis par poste ouvert en 2024. Recruter 90 000 enseignants à une seule rentrée représente plus de trois fois les admissions annuelles et dépasse le nombre d’inscrits au second degré. Le coût (environ 4,8 à 5,9 Md€ par an selon les coûts unitaires du CAE) ne change pas le verdict. Le départage n° 1 (garder « high » quand des séries de niveau 1 et 2 réfutent nettement la proposition et que les réserves restantes ne sont pas décisives) s'applique.",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "batch_004b-c-902963701cf6",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "en"
+   ],
+   "old": "Source of divergence: the label only (8 vs 10). Judge B chose 'moderate' because of the weight of the budget clause in a compound proposition. But the proposition is a conjunction: the operational clause alone refutes it. Official Tier 2 series converge: 27,712 candidates admitted across all teacher exams in 2025, 73,796 registrations in 2025, and 86.2% (primary) and 86.1% (secondary) admitted per post opened in 2024. Recruiting 90,000 teachers for one school start is more than three times annual admissions and exceeds the number of registrants. The cost (about EUR 4.8-5.9bn a year from CAE unit costs) does not change the verdict. Tie-Breaker 1 (keep 'high' when Tier 1-2 series decisively refute the proposition and residual caveats are not decisive) applies.",
+   "new": "Source of divergence: the label only (8 vs 10). Judge B chose 'moderate' because of the weight of the budget clause in a compound proposition. But the proposition is a conjunction: the operational clause alone refutes it. Official Tier 2 series converge: 27,712 candidates admitted across all teacher exams in 2025, 73,796 second-degree registrations in 2025 (CRPE excluded), and 86.2% (primary) and 86.1% (secondary) admitted per post opened in 2024. Recruiting 90,000 teachers for one school start is more than three times annual admissions and exceeds the number of second-degree registrants. The cost (about EUR 4.8-5.9bn a year from CAE unit costs) does not change the verdict. Tie-Breaker 1 (keep 'high' when Tier 1-2 series decisively refute the proposition and residual caveats are not decisive) applies.",
+   "reason": "The source lists the Agrégation, Capes and Capet exams. The figure 73,796 excludes the CRPE exam of the first degree.",
+   "source_url": "https://www.senat.fr/questions/base/2025/qSEQ250404275.html"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Les études vérifiées disponibles ne permettent pas d’attribuer un score empirique fiable à cette proposition (réconciliation de niveau 4 : passe Gemini à 62,0 / moderate vs passe Claude à null / insufficient_data ; verdict arbitré : insufficient_data). Aucune recherche de Tiers 1 à 3 n’évalue directement l’effet d’un durcissement des critères administratifs de régularisation par le travail en France, ni sur le travail dissimulé ni sur les salaires et les droits sociaux des travailleurs résidents. Les travaux disponibles portent soit sur la mesure inverse — régularisations massives en France en 1981 (Borjas et Edo, 2023, hausses d’emploi et de salaires peu qualifiés) et en Espagne (Elias, Monràs et Vázquez-Grenno, 2024, sortie des secteurs informels) sans garantie de symétrie face à un durcissement marginal — soit sur des politiques américaines de contrôle ou d’expulsion aux effets divergents sur les salaires natifs (baisse dans East et al., 2022 ; hausse pour les hommes natifs dans Orrenius et Zavodny, 2014). Aucune source ne mesure l’impact sur les droits sociaux.",
+   "new": "Les études vérifiées disponibles ne permettent pas d’attribuer un score empirique fiable à cette proposition (réconciliation de niveau 4 : passe Gemini à 62,0 / moderate vs passe Claude à null / insufficient_data ; verdict arbitré : insufficient_data). Aucune recherche de Tiers 1 à 3 n’évalue directement l’effet d’un durcissement des critères administratifs de régularisation par le travail en France, ni sur le travail dissimulé ni sur les salaires et les droits sociaux des travailleurs résidents. Les travaux disponibles portent soit sur la mesure inverse — régularisations massives en France en 1981 (Borjas et Edo, 2023, hausses d’emploi et de salaires peu qualifiés) et en Espagne (Elias, Monràs et Vázquez-Grenno, 2024, sortie des secteurs informels) sans garantie de symétrie face à un durcissement marginal — soit sur des politiques américaines de contrôle ou d’expulsion aux effets divergents sur les salaires natifs (baisse dans East et al., 2023 ; hausse pour les hommes natifs dans Amuedo-Dorantes et Bansak, 2014). Aucune source ne mesure l’impact sur les droits sociaux.",
+   "reason": "The E-Verify study is by Amuedo-Dorantes and Bansak (2014). The East et al. study is in volume 41(4) of the year 2023. Crossref confirms both.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152 ; https://api.crossref.org/works/10.1111/coep.12043"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "Available verified studies do not support assigning a reliable numeric empirical score to this proposition (Stage-4 reconciliation: independent Gemini pass scored 62.0 / moderate vs. independent Claude pass at null / insufficient_data; adjudicated verdict: insufficient_data). No Tier 1–3 study directly evaluates tightening administrative criteria for work-based regularization in France—whether on undeclared work, resident wages, or resident social rights. Available evidence examines either the opposite policy—mass amnesties in France in 1981 (Borjas & Edo, 2023, finding wage and employment gains for low-skill men) and Spain (Elias, Monràs & Vázquez-Grenno, 2024, documenting shifts out of informal sectors) without guaranteed symmetry for marginal tightening—or US enforcement policies yielding opposite native wage results (lower US-born wages in East et al., 2022 vs. higher native male hourly wages under E-Verify in Orrenius & Zavodny, 2014). Zero studies measure impacts on resident social rights.",
+   "new": "Available verified studies do not support assigning a reliable numeric empirical score to this proposition (Stage-4 reconciliation: independent Gemini pass scored 62.0 / moderate vs. independent Claude pass at null / insufficient_data; adjudicated verdict: insufficient_data). No Tier 1–3 study directly evaluates tightening administrative criteria for work-based regularization in France—whether on undeclared work, resident wages, or resident social rights. Available evidence examines either the opposite policy—mass amnesties in France in 1981 (Borjas & Edo, 2023, finding wage and employment gains for low-skill men) and Spain (Elias, Monràs & Vázquez-Grenno, 2024, documenting shifts out of informal sectors) without guaranteed symmetry for marginal tightening—or US enforcement policies yielding opposite native wage results (lower US-born wages in East et al., 2023 vs. higher native male hourly wages under E-Verify in Amuedo-Dorantes & Bansak, 2014). Zero studies measure impacts on resident social rights.",
+   "reason": "The E-Verify study is by Amuedo-Dorantes and Bansak (2014). The East et al. study is in volume 41(4) of the year 2023. Crossref confirms both.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152 ; https://api.crossref.org/works/10.1111/coep.12043"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "L’extrapolation vers un durcissement des critères actuels de régularisation en France reste non démontrée : inverser une amnistie historique (1981 en France, 2005 en Espagne) ne prouve pas un effet symétrique d’un durcissement administratif marginal, qui modifie aussi les flux d’entrées, de départs et d’embauches. Les études américaines sur le contrôle de l’emploi irrégulier divergent directement sur les salaires natifs (Orrenius et Zavodny, 2014, observent une hausse de la probabilité d’emploi et du salaire horaire des hommes natifs sous E-Verify, à l’inverse d’East et al., 2022), le Smic français encadre les salaires formels, et aucune étude ne mesure un effet sur les droits sociaux des résidents.",
+   "new": "L’extrapolation vers un durcissement des critères actuels de régularisation en France reste non démontrée : inverser une amnistie historique (1981 en France, 2005 en Espagne) ne prouve pas un effet symétrique d’un durcissement administratif marginal, qui modifie aussi les flux d’entrées, de départs et d’embauches. Les études américaines sur le contrôle de l’emploi irrégulier divergent directement sur les salaires natifs (Amuedo-Dorantes et Bansak, 2014, observent une hausse de la probabilité d’emploi et du salaire horaire des hommes natifs sous E-Verify, à l’inverse d’East et al., 2023), le Smic français encadre les salaires formels, et aucune étude ne mesure un effet sur les droits sociaux des résidents.",
+   "reason": "The E-Verify study is by Amuedo-Dorantes and Bansak (2014). The East et al. study is in volume 41(4) of the year 2023. Crossref confirms both.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152 ; https://api.crossref.org/works/10.1111/coep.12043"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Extrapolating to tighter work-based regularization rules in France remains unestablished: inverting large historical amnesties (France 1981, Spain 2005) does not establish symmetry for marginal administrative tightening, which may also alter arrivals, departures, and hiring. US enforcement studies point in opposite directions on native wages (Orrenius & Zavodny, 2014 find higher employment probability and hourly wages for native men under E-Verify, opposite to East et al., 2022), France’s binding minimum wage buffers formal pay, and no study evaluates effects on resident workers’ social rights.",
+   "new": "Extrapolating to tighter work-based regularization rules in France remains unestablished: inverting large historical amnesties (France 1981, Spain 2005) does not establish symmetry for marginal administrative tightening, which may also alter arrivals, departures, and hiring. US enforcement studies point in opposite directions on native wages (Amuedo-Dorantes & Bansak, 2014 find higher employment probability and hourly wages for native men under E-Verify, opposite to East et al., 2023), France’s binding minimum wage buffers formal pay, and no study evaluates effects on resident workers’ social rights.",
+   "reason": "The E-Verify study is by Amuedo-Dorantes and Bansak (2014). The East et al. study is in volume 41(4) of the year 2023. Crossref confirms both.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152 ; https://api.crossref.org/works/10.1111/coep.12043"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "steelman",
+    "fr"
+   ],
+   "old": "Le mécanisme de monopsone et d’informalité dispose d’indices indirects sérieux : l’étude de la régularisation française de 1981 (Borjas et Edo, 2023) montre que la légalisation réduit le pouvoir de monopsone patronal sur les travailleurs sans papiers et relève l’emploi et les salaires des travailleurs peu qualifiés natifs et immigrés, tandis que la régularisation espagnole (Elias et al., 2024) a permis aux travailleurs d’accéder à des secteurs moins informels (+4 000 € de cotisations par personne). Aux États-Unis, East et al. (2022) et Chassamboulli et Peri (2015) associent également un contrôle plus strict à une dégradation de l’emploi ou des salaires de certains natifs.",
+   "new": "Le mécanisme de monopsone et d’informalité dispose d’indices indirects sérieux : l’étude de la régularisation française de 1981 (Borjas et Edo, 2023) montre que la légalisation réduit le pouvoir de monopsone patronal sur les travailleurs sans papiers et relève l’emploi et les salaires des travailleurs peu qualifiés natifs et immigrés, tandis que la régularisation espagnole (Elias et al., 2024) a permis aux travailleurs d’accéder à des secteurs moins informels (+4 000 € de cotisations par personne). Aux États-Unis, East et al. (2023) et Chassamboulli et Peri (2015) associent également un contrôle plus strict à une dégradation de l’emploi ou des salaires de certains natifs.",
+   "reason": "The East et al. study is in volume 41(4) of the year 2023.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "evaluation",
+    "steelman",
+    "en"
+   ],
+   "old": "The monopsony and informality mechanism rests on credible indirect evidence: studying France’s 1981 amnesty, Borjas & Edo (2023) find legalization curbs employer monopsony power and raises employment and wages for low-skill native and immigrant men, while Spain’s work-permit reform (Elias et al., 2024) moved immigrants into less informal sectors and raised payroll-tax revenues by roughly €4,000 per legalized worker. In the US, East et al. (2022) and Chassamboulli & Peri (2015) likewise link stricter enforcement to lower employment or wages for certain native workers.",
+   "new": "The monopsony and informality mechanism rests on credible indirect evidence: studying France’s 1981 amnesty, Borjas & Edo (2023) find legalization curbs employer monopsony power and raises employment and wages for low-skill native and immigrant men, while Spain’s work-permit reform (Elias et al., 2024) moved immigrants into less informal sectors and raised payroll-tax revenues by roughly €4,000 per legalized worker. In the US, East et al. (2023) and Chassamboulli & Peri (2015) likewise link stricter enforcement to lower employment or wages for certain native workers.",
+   "reason": "The East et al. study is in volume 41(4) of the year 2023.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i21-east-hines-2022",
+    "year"
+   ],
+   "old": 2022,
+   "new": 2023,
+   "reason": "Journal of Labor Economics volume 41 issue 4 is dated October 2023.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152"
+  },
+  {
+   "claim_id": "clm-2025-roussel-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i21-east-hines-2022",
+    "authors"
+   ],
+   "old": [
+    "Chloe N. East",
+    "Annie Laurie Hines",
+    "Philip Luck"
+   ],
+   "new": [
+    "Chloe N. East",
+    "Annie Laurie Hines",
+    "Philip Luck",
+    "Hani Mansour",
+    "Andrea Velásquez"
+   ],
+   "reason": "Crossref lists five authors. Two authors were missing.",
+   "source_url": "https://api.crossref.org/works/10.1086/721152"
+  },
+  {
+   "claim_id": "batch_004a-c-4c5b3cac125e",
+   "path": [
+    "citations",
+    "rabate_rochut_2019",
+    "year"
+   ],
+   "old": 2019,
+   "new": 2020,
+   "reason": "The article is in volume 19 issue 3 of the Journal of Pension Economics and Finance, dated July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1017/s1474747218000392"
+  },
+  {
+   "claim_id": "batch_004a-c-4c5b3cac125e",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "La plupart des voisins sont à 66-67 ans, et non à 65 ans ; seuls le Luxembourg, les hommes en Suisse et les carrières longues en Espagne sont à 65 ans. Âge légal, âge normal et âge effectif de sortie ne se comparent pas directement. L'estimation de la Cour des comptes, 8,4 milliards d'euros en 2045, ne couvre qu'une partie du déficit projeté. Rabaté et Rochut (2019) et Ardito (2021) montrent que le relèvement de l'âge accroît aussi le chômage et les demandes d'invalidité, ce qui réduit l'économie nette.",
+   "new": "La plupart des voisins sont à 66-67 ans, et non à 65 ans ; seuls le Luxembourg, les hommes en Suisse et les carrières longues en Espagne sont à 65 ans. Âge légal, âge normal et âge effectif de sortie ne se comparent pas directement. L'estimation de la Cour des comptes, 8,4 milliards d'euros en 2045, ne couvre qu'une partie du déficit projeté. Rabaté et Rochut (2020) et Ardito (2021) montrent que le relèvement de l'âge accroît aussi le chômage et les demandes d'invalidité, ce qui réduit l'économie nette.",
+   "reason": "The article is in volume 19 issue 3, dated July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1017/s1474747218000392"
+  },
+  {
+   "claim_id": "batch_004a-c-4c5b3cac125e",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Most neighbours are at 66-67, not 65; only Luxembourg, Swiss men and Spanish long careers are at 65. Legal, normal and effective exit ages are not directly comparable. The Cour des comptes estimate of 8.4 billion euros by 2045 covers only part of the projected deficit. Rabaté and Rochut (2019) and Ardito (2021) show that raising the age also increases unemployment and disability claims, which reduces the net saving.",
+   "new": "Most neighbours are at 66-67, not 65; only Luxembourg, Swiss men and Spanish long careers are at 65. Legal, normal and effective exit ages are not directly comparable. The Cour des comptes estimate of 8.4 billion euros by 2045 covers only part of the projected deficit. Rabaté and Rochut (2020) and Ardito (2021) show that raising the age also increases unemployment and disability claims, which reduces the net saving.",
+   "reason": "The article is in volume 19 issue 3, dated July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1017/s1474747218000392"
+  },
+  {
+   "claim_id": "batch_004a-c-4c5b3cac125e",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "fr"
+   ],
+   "old": "Origine du désaccord : la définition de l'indicateur et la pondération des volets de la proposition composée, ainsi qu'une couverture inégale des preuves. Le juge A s'appuie sur des sources de niveau 2 pour chaque volet (tableaux CLEISS/MISSOC, rapport du COR de 2026, décision n° 2023-849 DC) et traite l'écart entre « 65 ans » et les 66-67 ans réels comme un simple arrondi. Le juge B, avec moins de sources, lit strictement le premier volet et pénalise la mesure parce qu'elle ne comble pas seule le déficit, ce que la proposition n'affirme pas. L'étape 1 est franchie : des sources de niveau 2 mesurent directement les âges légaux des voisins, la base juridique et l'effet budgétaire. L'étape 2 ne l'est pas : aucune école de niveau 1 à 3 ne conteste le sens de l'effet ; les études de déversement (Rabaté et Rochut, 2019 ; Ardito, 2021) réduisent l'économie sans l'inverser. L'étape 3 et le départage 1 (« moderate » et non « high » quand le verdict dépend de la définition de l'indicateur ou de la pondération des volets) conduisent à « moderate ». Lu comme « au moins 65 ans », le premier volet est exact ; lu comme « 65 ans exactement », il ne vaut que pour le Luxembourg, les hommes en Suisse et les carrières longues en Espagne. Les âges légaux et normaux diffèrent en outre de l'âge effectif de sortie. Note de 70 : le volet faisabilité est bien étayé (environ 85), le volet comparaison seulement en partie exact (environ 55) ; la note est inférieure à celle du juge A, qui a sous-pondéré l'erreur littérale, et supérieure à celle du juge B, qui a ignoré le COR et la jurisprudence constitutionnelle.",
+   "new": "Origine du désaccord : la définition de l'indicateur et la pondération des volets de la proposition composée, ainsi qu'une couverture inégale des preuves. Le juge A s'appuie sur des sources de niveau 2 pour chaque volet (tableaux CLEISS/MISSOC, rapport du COR de 2026, décision n° 2023-849 DC) et traite l'écart entre « 65 ans » et les 66-67 ans réels comme un simple arrondi. Le juge B, avec moins de sources, lit strictement le premier volet et pénalise la mesure parce qu'elle ne comble pas seule le déficit, ce que la proposition n'affirme pas. L'étape 1 est franchie : des sources de niveau 2 mesurent directement les âges légaux des voisins, la base juridique et l'effet budgétaire. L'étape 2 ne l'est pas : aucune école de niveau 1 à 3 ne conteste le sens de l'effet ; les études de déversement (Rabaté et Rochut, 2020 ; Ardito, 2021) réduisent l'économie sans l'inverser. L'étape 3 et le départage 1 (« moderate » et non « high » quand le verdict dépend de la définition de l'indicateur ou de la pondération des volets) conduisent à « moderate ». Lu comme « au moins 65 ans », le premier volet est exact ; lu comme « 65 ans exactement », il ne vaut que pour le Luxembourg, les hommes en Suisse et les carrières longues en Espagne. Les âges légaux et normaux diffèrent en outre de l'âge effectif de sortie. Note de 70 : le volet faisabilité est bien étayé (environ 85), le volet comparaison seulement en partie exact (environ 55) ; la note est inférieure à celle du juge A, qui a sous-pondéré l'erreur littérale, et supérieure à celle du juge B, qui a ignoré le COR et la jurisprudence constitutionnelle.",
+   "reason": "The article is in volume 19 issue 3, dated July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1017/s1474747218000392"
+  },
+  {
+   "claim_id": "batch_004a-c-4c5b3cac125e",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "en"
+   ],
+   "old": "Source of divergence: indicator definition and compound-clause weighting, plus uneven evidence coverage. Judge A cited Tier 2 sources on every clause (CLEISS/MISSOC tables, the 2026 COR report, the 2023-849 DC decision) and treated the gap between '65' and the actual 66-67 as minor rounding. Judge B used fewer sources, read the first clause strictly, and penalised the measure for not closing the deficit alone, which the proposition does not claim. Step 1 passes: Tier 2 sources directly measure neighbours' legal ages, the legal basis and the fiscal effect. Step 2 fails: no Tier 1-3 school disputes the direction; substitution studies (Rabaté and Rochut 2019; Ardito 2021) reduce the saving but do not reverse it. Step 3 and tie-breaker 1 (moderate, not high, when the verdict shifts with indicator definition or compound-clause weighting) give 'moderate'. Read as 'at least 65', the first clause is true; read as 'exactly 65', it fits only Luxembourg, Swiss men and Spanish long careers. Legal and normal ages also differ from effective exit ages. Score 70: the feasibility clause is well supported (about 85), the comparison clause only partly accurate (about 55); this is below Judge A, which underweighted the literal error, and above Judge B, which ignored the COR and constitutional evidence.",
+   "new": "Source of divergence: indicator definition and compound-clause weighting, plus uneven evidence coverage. Judge A cited Tier 2 sources on every clause (CLEISS/MISSOC tables, the 2026 COR report, the 2023-849 DC decision) and treated the gap between '65' and the actual 66-67 as minor rounding. Judge B used fewer sources, read the first clause strictly, and penalised the measure for not closing the deficit alone, which the proposition does not claim. Step 1 passes: Tier 2 sources directly measure neighbours' legal ages, the legal basis and the fiscal effect. Step 2 fails: no Tier 1-3 school disputes the direction; substitution studies (Rabaté and Rochut 2020; Ardito 2021) reduce the saving but do not reverse it. Step 3 and tie-breaker 1 (moderate, not high, when the verdict shifts with indicator definition or compound-clause weighting) give 'moderate'. Read as 'at least 65', the first clause is true; read as 'exactly 65', it fits only Luxembourg, Swiss men and Spanish long careers. Legal and normal ages also differ from effective exit ages. Score 70: the feasibility clause is well supported (about 85), the comparison clause only partly accurate (about 55); this is below Judge A, which underweighted the literal error, and above Judge B, which ignored the COR and constitutional evidence.",
+   "reason": "The article is in volume 19 issue 3, dated July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1017/s1474747218000392"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La véracité de l’énoncé dépend entièrement du périmètre institutionnel et comptable retenu. Dans les comptes de patrimoine de l’Insee (2025), l’ensemble consolidé des administrations publiques (État, collectivités locales et Sécurité sociale) conserve bien une valeur nette positive d’environ 750 milliards d’euros (~10 900 euros par habitant, soit plus de 10 000 euros). En revanche, l’affirmation est fausse pour « l’État » stricto sensu : au bilan général de l’État certifié par la Cour des comptes, la situation nette est profondément négative (environ -2 116 milliards d’euros fin 2025), l’essentiel des actifs non financiers publics appartenant aux collectivités locales et étant inaliénables ou illiquides, tandis que les engagements hors bilan de retraite ne figurent pas au passif.",
+   "new": "La véracité de l’énoncé dépend entièrement du périmètre institutionnel et comptable retenu. Dans les comptes de patrimoine de l’Insee (2025), l’ensemble consolidé des administrations publiques (État, collectivités locales et Sécurité sociale) conserve bien une valeur nette positive d’environ 811 milliards d’euros (~11 700 euros par habitant, soit plus de 10 000 euros). En revanche, l’affirmation est fausse pour « l’État » stricto sensu : au bilan général de l’État certifié par la Cour des comptes, la situation nette est profondément négative (environ -2 116 milliards d’euros fin 2025), l’essentiel des actifs non financiers publics appartenant aux collectivités locales et étant inaliénables ou illiquides, tandis que les engagements hors bilan de retraite ne figurent pas au passif.",
+   "reason": "INSEE gives 811 billion euros of net public wealth at end 2025 and 69.1 million residents on 1 January 2026. 811 divided by 69.1 gives about 11,700 euros per resident.",
+   "source_url": "https://www.insee.fr/fr/statistiques/9111734 ; https://www.insee.fr/fr/statistiques/8719824"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The proposition’s accuracy hinges entirely on institutional perimeter and accounting conventions. In INSEE’s 2025 national balance sheets, consolidated general government (central State, local authorities, and Social Security combined) indeed retains a positive net worth of roughly €750 billion (~€10,900 per resident, exceeding €10,000). However, the claim is false for 'the State' strictly defined: in the central State’s general balance sheet audited by the Cour des comptes, net worth is deeply negative (roughly -€2,116 billion at end-2025), because most non-financial public assets belong to autonomous local authorities and are largely illiquid/inalienable, while off-balance-sheet civil-servant pension liabilities are excluded.",
+   "new": "The proposition’s accuracy hinges entirely on institutional perimeter and accounting conventions. In INSEE’s 2025 national balance sheets, consolidated general government (central State, local authorities, and Social Security combined) indeed retains a positive net worth of roughly €811 billion (~€11,700 per resident, exceeding €10,000). However, the claim is false for 'the State' strictly defined: in the central State’s general balance sheet audited by the Cour des comptes, net worth is deeply negative (roughly -€2,116 billion at end-2025), because most non-financial public assets belong to autonomous local authorities and are largely illiquid/inalienable, while off-balance-sheet civil-servant pension liabilities are excluded.",
+   "reason": "INSEE gives 811 billion euros of net public wealth at end 2025 and 69.1 million residents on 1 January 2026. 811 divided by 69.1 gives about 11,700 euros per resident.",
+   "source_url": "https://www.insee.fr/fr/statistiques/9111734 ; https://www.insee.fr/fr/statistiques/8719824"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-01",
+   "path": [
+    "evaluation",
+    "steelman",
+    "fr"
+   ],
+   "old": "D’après les comptes de patrimoine en comptabilité nationale publiés par l’Insee (2025) et relayés par Vie-publique (2026), l’ensemble des administrations publiques (S.13) détient environ 2 945 milliards d’euros d’actifs non financiers (terrains, bâtiments, infrastructures) et 1 718 milliards d’actifs financiers, face à 3 913 milliards de passifs. Le patrimoine net public consolidé s’élève ainsi à environ 750 milliards d’euros fin 2025 (après 786 milliards en 2023), soit près de 10 900 euros par habitant pour une population d’environ 68,6 millions d’habitants — au-dessus du seuil de 10 000 euros cité.",
+   "new": "D’après les comptes de patrimoine en comptabilité nationale publiés par l’Insee (2025) et relayés par Vie-publique (2026), l’ensemble des administrations publiques (S.13) détient environ 2 945 milliards d’euros d’actifs non financiers (terrains, bâtiments, infrastructures) et 1 718 milliards d’actifs financiers, face à 3 913 milliards de passifs. Le patrimoine net public consolidé s’élève ainsi à environ 811 milliards d’euros fin 2025 (après environ 750 milliards fin 2024), soit près de 11 700 euros par habitant pour une population d’environ 69,1 millions d’habitants — au-dessus du seuil de 10 000 euros cité.",
+   "reason": "INSEE gives 811 billion euros of net public wealth at end 2025 and 69.1 million residents on 1 January 2026. 811 divided by 69.1 gives about 11,700 euros per resident.",
+   "source_url": "https://www.insee.fr/fr/statistiques/9111734 ; https://www.insee.fr/fr/statistiques/8719824"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-01",
+   "path": [
+    "evaluation",
+    "steelman",
+    "en"
+   ],
+   "old": "In INSEE’s 2025 national balance sheets (also summarized by Vie-publique, 2026), consolidated general government (S.13) holds roughly €2,945 billion in non-financial assets (land, buildings, infrastructure) plus €1,718 billion in financial assets against €3,913 billion in liabilities. Consolidated public net worth therefore stands near €750 billion at end-2025 (after €786 billion in 2023), equating to roughly €10,900 per resident across ~68.6 million inhabitants—above the stated €10,000 threshold.",
+   "new": "In INSEE’s 2025 national balance sheets (also summarized by Vie-publique, 2026), consolidated general government (S.13) holds roughly €2,945 billion in non-financial assets (land, buildings, infrastructure) plus €1,718 billion in financial assets against €3,913 billion in liabilities. Consolidated public net worth therefore stands near €811 billion at end-2025 (after roughly €750 billion at end-2024), equating to roughly €11,700 per resident across ~69.1 million inhabitants—above the stated €10,000 threshold.",
+   "reason": "INSEE gives 811 billion euros of net public wealth at end 2025 and 69.1 million residents on 1 January 2026. 811 divided by 69.1 gives about 11,700 euros per resident.",
+   "source_url": "https://www.insee.fr/fr/statistiques/9111734 ; https://www.insee.fr/fr/statistiques/8719824"
+  },
+  {
+   "claim_id": "clm-2026-lepen-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La proposition est nettement contredite par les statistiques pénitentiaires officielles sur la compatibilité avec les capacités actuelles et expose le dispositif à un risque constitutionnel élevé. Au 1er octobre 2026, le ministère de la Justice recense 63 452 places opérationnelles, seulement 1 564 places libres et 29 049 détenus en surnombre, soit une densité carcérale globale de 143,3 % (en hausse par rapport aux 133,0 % d’avril 2025). Alors que 41 % des peines de prison ferme sont aménagées ou converties avant incarcération (2025) et que les atteintes à la personne représentent 32 % des peines fermes délictuelles (2024), interdire tout aménagement au-delà de six mois est matériellement incompatible avec le parc actuel. Sur le plan constitutionnel, si le Conseil constitutionnel reconnaît une marge au législateur (n° 2007-554 DC), il censure les mécanismes automatiques privant le juge d’individualisation (n° 2025-1185 QPC, mars 2026).",
+   "new": "La proposition est nettement contredite par les statistiques pénitentiaires officielles sur la compatibilité avec les capacités actuelles et expose le dispositif à un risque constitutionnel élevé. Au 1er octobre 2026, le ministère de la Justice recense 63 452 places opérationnelles, seulement 1 564 places libres et 29 049 détenus en surnombre, soit une densité carcérale globale de 143,3 % (en hausse par rapport aux 133,0 % d’avril 2025). Alors que 41 % des peines de prison ferme sont aménagées ou converties avant incarcération (2025) et que les atteintes à la personne représentent 32 % des peines fermes délictuelles (2024), interdire tout aménagement au-delà de six mois est matériellement incompatible avec le parc actuel. Sur le plan constitutionnel, si le Conseil constitutionnel reconnaît une marge au législateur (n° 2007-554 DC), il censure les mécanismes automatiques privant le juge d’individualisation (par analogie : n° 2025-1185 QPC, mars 2026, sur la confiscation obligatoire de biens en matière de stupéfiants, article 222-49 du code pénal, et non sur les aménagements de peine).",
+   "reason": "Decision 2025-1185 QPC is about mandatory confiscation of property in drug cases (article 222-49 of the Criminal Code). It is not about sentence adjustments.",
+   "source_url": "https://juricaf.org/arret/FRANCE-CONSEILCONSTITUTIONNEL-20260313-20251185"
+  },
+  {
+   "claim_id": "clm-2026-lepen-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The proposition is sharply contradicted by official prison-capacity statistics and faces severe constitutional exposure. As of 1 October 2026, France’s Ministry of Justice recorded 63,452 operational places, just 1,564 vacant places, and 29,049 inmates above capacity—an overall density of 143.3% (up from 133.0% in April 2025). With 41% of firm custodial sentences adjusted or converted prior to incarceration (2025) and offenses against the person accounting for 32% of correctional firm prison sentences (2024), barring all sentence adjustments above six months is operationally incompatible with existing prison capacity. Constitutionally, while Parliament retains scope to ensure effective punishment (Decision 2007-554 DC), the Conseil constitutionnel strikes down non-modulable statutory automatisms (Decision 2025-1185 QPC, March 2026).",
+   "new": "The proposition is sharply contradicted by official prison-capacity statistics and faces severe constitutional exposure. As of 1 October 2026, France’s Ministry of Justice recorded 63,452 operational places, just 1,564 vacant places, and 29,049 inmates above capacity—an overall density of 143.3% (up from 133.0% in April 2025). With 41% of firm custodial sentences adjusted or converted prior to incarceration (2025) and offenses against the person accounting for 32% of correctional firm prison sentences (2024), barring all sentence adjustments above six months is operationally incompatible with existing prison capacity. Constitutionally, while Parliament retains scope to ensure effective punishment (Decision 2007-554 DC), the Conseil constitutionnel strikes down non-modulable statutory automatisms (by analogy: Decision 2025-1185 QPC, March 2026, on mandatory confiscation of property in drug cases under Article 222-49 of the Criminal Code, not on sentence adjustments).",
+   "reason": "Decision 2025-1185 QPC is about mandatory confiscation of property in drug cases (article 222-49 of the Criminal Code). It is not about sentence adjustments.",
+   "source_url": "https://juricaf.org/arret/FRANCE-CONSEILCONSTITUTIONNEL-20260313-20251185"
+  },
+  {
+   "claim_id": "clm-2026-lepen-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Le parc pénitentiaire ne dispose d’aucune marge d’absorption : la densité carcérale globale a atteint 143,3 % au 1er octobre 2026 (29 049 détenus en surnombre pour 63 452 places opérationnelles, contre 133,0 % et 4 752 matelas au sol au 1er avril 2025, ministère de la Justice). Avec 41 % des peines fermes aménagées ou converties (2025) et une part des atteintes à la personne passée de 22 % à 32 % des peines fermes entre 2017 et 2024 (Infostat Justice n° 207), une interdiction absolue au-delà de six mois aggraverait mécaniquement une suroccupation critique. Juridiquement, une exclusion automatique sans possibilité de dérogation heurte la jurisprudence constante sur l’individualisation (n° 2025-1185 QPC, mars 2026 ; Ponseille, 2019).",
+   "new": "Le parc pénitentiaire ne dispose d’aucune marge d’absorption : la densité carcérale globale a atteint 143,3 % au 1er octobre 2026 (29 049 détenus en surnombre pour 63 452 places opérationnelles, contre 133,0 % et 4 752 matelas au sol au 1er avril 2025, ministère de la Justice). Avec 41 % des peines fermes aménagées ou converties (2025) et une part des atteintes à la personne passée de 22 % à 32 % des peines fermes entre 2017 et 2024 (Infostat Justice n° 207), une interdiction absolue au-delà de six mois aggraverait mécaniquement une suroccupation critique. Juridiquement, une exclusion automatique sans possibilité de dérogation heurte la jurisprudence constante sur l’individualisation (par analogie : n° 2025-1185 QPC, mars 2026, sur la confiscation obligatoire en matière de stupéfiants ; Ponseille, 2019).",
+   "reason": "Decision 2025-1185 QPC is about mandatory confiscation of property in drug cases (article 222-49 of the Criminal Code). It is not about sentence adjustments.",
+   "source_url": "https://juricaf.org/arret/FRANCE-CONSEILCONSTITUTIONNEL-20260313-20251185"
+  },
+  {
+   "claim_id": "clm-2026-lepen-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "France’s prison estate has zero slack: overall density reached 143.3% on 1 October 2026 (29,049 inmates above capacity across 63,452 operational places, up from 133.0% and 4,752 floor mattresses on 1 April 2025, Ministry of Justice). With 41% of firm custodial sentences adjusted or converted (2025) and offenses against the person rising from 22% to 32% of firm sentences between 2017 and 2024 (Infostat Justice 207), a blanket ban above six months would severely worsen critical overcrowding. Legally, an absolute automatic exclusion with no judicial override clashes with individualized-sentencing jurisprudence (Decision 2025-1185 QPC, March 2026; Ponseille, 2019).",
+   "new": "France’s prison estate has zero slack: overall density reached 143.3% on 1 October 2026 (29,049 inmates above capacity across 63,452 operational places, up from 133.0% and 4,752 floor mattresses on 1 April 2025, Ministry of Justice). With 41% of firm custodial sentences adjusted or converted (2025) and offenses against the person rising from 22% to 32% of firm sentences between 2017 and 2024 (Infostat Justice 207), a blanket ban above six months would severely worsen critical overcrowding. Legally, an absolute automatic exclusion with no judicial override clashes with individualized-sentencing jurisprudence (by analogy: Decision 2025-1185 QPC, March 2026, on mandatory confiscation in drug cases; Ponseille, 2019).",
+   "reason": "Decision 2025-1185 QPC is about mandatory confiscation of property in drug cases (article 222-49 of the Criminal Code). It is not about sentence adjustments.",
+   "source_url": "https://juricaf.org/arret/FRANCE-CONSEILCONSTITUTIONNEL-20260313-20251185"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La proposition est nettement contredite par les jalons réglementaires, industriels et financiers établis. Fin 2026, l’Autorité de sûreté nucléaire et de radioprotection (ASNR) vient tout juste de rendre son avis favorable pour la création de la première paire d’EPR2 à Penly, sans qu’aucun décret ni premier béton nucléaire n’ait encore eu lieu : la mise en service du tout premier réacteur n’est plus envisagée avant 2038 au plus tôt. Construire et mettre en service six réacteurs d’ici 2035 et quatorze d’ici 2045 est donc physiquement, réglementairement et industriellement impossible.",
+   "new": "La proposition est nettement contredite par les jalons réglementaires, industriels et financiers établis. Fin 2026, l’Autorité de sûreté nucléaire et de radioprotection (ASNR) a rendu son avis favorable le 17 novembre 2026 pour la création de la première paire d’EPR2 à Penly, et le décret n° 2026-1131 du 7 décembre 2026 a autorisé cette création, mais le premier béton nucléaire n’a pas encore été coulé : la mise en service du tout premier réacteur n’est plus envisagée avant 2038 au plus tôt. Construire et mettre en service six réacteurs d’ici 2035 et quatorze d’ici 2045 est donc physiquement, réglementairement et industriellement impossible.",
+   "reason": "Decree No. 2026-1131 of 7 December 2026 authorises the creation of Penly 3 and Penly 4. The first nuclear concrete is not yet poured.",
+   "source_url": "https://reindustrialiser.com/ressources/autorisation-creation-penly-3-4-epr2/"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The proposition is decisively contradicted by established regulatory, industrial, and financial timelines. As of late 2026, France’s nuclear safety authority (ASNR) has only just issued its favorable safety opinion for the creation authorization of the very first pair of EPR2 units at Penly, with no construction decree or first nuclear concrete poured yet and earliest commissioning of the first reactor pushed to 2038. Building and commissioning six EPR reactors by 2035 and fourteen by 2045 is therefore industrially, regulatorily, and financially unfeasible.",
+   "new": "The proposition is decisively contradicted by established regulatory, industrial, and financial timelines. As of late 2026, France’s nuclear safety authority (ASNR) issued its favorable safety opinion on 17 November 2026 for the creation authorization of the very first pair of EPR2 units at Penly, and Decree No. 2026-1131 of 7 December 2026 then authorized their creation, but no first nuclear concrete has been poured yet and earliest commissioning of the first reactor pushed to 2038. Building and commissioning six EPR reactors by 2035 and fourteen by 2045 is therefore industrially, regulatorily, and financially unfeasible.",
+   "reason": "Decree No. 2026-1131 of 7 December 2026 authorises the creation of Penly 3 and Penly 4. The first nuclear concrete is not yet poured.",
+   "source_url": "https://reindustrialiser.com/ressources/autorisation-creation-penly-3-4-epr2/"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-03",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "The stated dates (six commissioned reactors by 2035 and fourteen by 2045) are calendrically impossible. ASNR issued its favorable safety opinion on the creation authorization for the first two Penly EPR2 units (filed June 2023) only on November 17, 2026, while the second site (Gravelines) remained in preliminary technical review for soft-soil reinforcement in late November 2026. Given remaining decree, final investment decision, EU state-aid approval, civil-construction, and commissioning lead times (typically 8–12 years per Gen-III reactor, even setting aside Flamanville 3’s 17-year build), zero EPR2 units—let alone six—can be commissioned by 2035, and commissioning fourteen units by 2045 would require an unprecedented build cadence incompatible with RTE’s own 2035–2050+ deployment envelopes (RTE, 2021; Lovering, Yip & Nordhaus, 2016) and financing requirements exceeding 70–85 billion euros for the first six units alone.",
+   "new": "The stated dates (six commissioned reactors by 2035 and fourteen by 2045) are calendrically impossible. ASNR issued its favorable safety opinion on the creation authorization for the first two Penly EPR2 units (filed June 2023) only on November 17, 2026, while the second site (Gravelines) remained in preliminary technical review for soft-soil reinforcement in late November 2026. Given remaining final investment decision, EU state-aid approval, civil-construction, and commissioning lead times (typically 8–12 years per Gen-III reactor, even setting aside Flamanville 3’s 17-year build), zero EPR2 units—let alone six—can be commissioned by 2035, and commissioning fourteen units by 2045 would require an unprecedented build cadence incompatible with RTE’s own 2035–2050+ deployment envelopes (RTE, 2021; Lovering, Yip & Nordhaus, 2016) and financing requirements exceeding 70–85 billion euros for the first six units alone.",
+   "reason": "Decree No. 2026-1131 of 7 December 2026 authorises the creation of Penly 3 and Penly 4. The first nuclear concrete is not yet poured.",
+   "source_url": "https://reindustrialiser.com/ressources/autorisation-creation-penly-3-4-epr2/"
+  },
+  {
+   "claim_id": "batch_004b-c-b0d7cbe4cc8f",
+   "path": [
+    "citations",
+    "berg_2012_public_investment",
+    "title"
+   ],
+   "old": "Public Investment, Growth, and Debt Sustainability",
+   "new": "Public Investment, Growth, and Debt Sustainability: Putting Together the Pieces",
+   "reason": "The title page of IMF Working Paper WP/12/144 shows this full title.",
+   "source_url": "https://www.afdb.org/sites/default/files/documents/publications/public_investment_growth_and_debt_sustainability_putting_together_the_pieces.pdf"
+  },
+  {
+   "claim_id": "batch_004b-c-b0d7cbe4cc8f",
+   "path": [
+    "citations",
+    "berg_2012_public_investment",
+    "authors"
+   ],
+   "old": [
+    "Andrew Berg",
+    "Rafael Portillo",
+    "Edward Buffie",
+    "Catherine Pattillo",
+    "Luis-Felipe Zanna"
+   ],
+   "new": [
+    "Edward Buffie",
+    "Andrew Berg",
+    "Catherine Pattillo",
+    "Rafael Portillo",
+    "Luis-Felipe Zanna"
+   ],
+   "reason": "The title page of the paper lists Buffie as first author, then Berg, Pattillo, Portillo and Zanna.",
+   "source_url": "https://www.afdb.org/sites/default/files/documents/publications/public_investment_growth_and_debt_sustainability_putting_together_the_pieces.pdf"
+  },
+  {
+   "claim_id": "batch_004b-c-b0d7cbe4cc8f",
+   "path": [
+    "citations",
+    "berg_2012_public_investment",
+    "venue_or_institution"
+   ],
+   "old": "IMF Working Papers",
+   "new": "IMF Working Paper WP/12/144",
+   "reason": "The paper is number 144 of the year 2012 in the IMF Working Papers series.",
+   "source_url": "https://www.afdb.org/sites/default/files/documents/publications/public_investment_growth_and_debt_sustainability_putting_together_the_pieces.pdf"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "citations",
+    "shan_2008_feds",
+    "doi"
+   ],
+   "old": "10.17016/feds.2008.53",
+   "new": "10.1016/j.jpubeco.2010.10.006",
+   "reason": "The record names the Journal of Public Economics 2011 article, but the DOI was the FEDS working paper DOI.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "citations",
+    "shan_2008_feds",
+    "url"
+   ],
+   "old": "https://doi.org/10.17016/feds.2008.53",
+   "new": "https://doi.org/10.1016/j.jpubeco.2010.10.006",
+   "reason": "The URL must lead to the Journal of Public Economics article.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "citations",
+    "shan_2008_feds",
+    "year"
+   ],
+   "old": 2008,
+   "new": 2011,
+   "reason": "The Journal of Public Economics article is in volume 95, issue 1-2, February 2011.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "citations",
+    "shan_2008_feds",
+    "venue_or_institution"
+   ],
+   "old": "Finance and Economics Discussion Series, Board of Governors of the Federal Reserve System (published in Journal of Public Economics, 2011)",
+   "new": "Journal of Public Economics 95(1-2), 177-188",
+   "reason": "Crossref gives the journal, volume, issue and pages. The FEDS working paper of 2008 is the earlier version.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "evaluation",
+    "steelman",
+    "fr"
+   ],
+   "old": "L'article 150 VC du CGI et l'article L. 136-7 du code de la sécurité sociale sont des dispositions législatives ordinaires que le Parlement peut modifier en loi de finances (et qu'il a déjà fait évoluer à plusieurs reprises). Empiriquement, Shan (2008) démontre à partir de la réforme fiscale américaine de 1997 que l'allègement de la taxation des plus-values immobilières lève l'effet de rétention (« lock-in effect ») et accroît sensiblement les ventes de logements ; en France, une hausse des transactions immobilières libérerait de l'offre dans les zones tendues tout en produisant des recettes dynamiques de DMTO (droits de mutation) et de TVA sur travaux venant compenser une fraction du coût statique.",
+   "new": "L'article 150 VC du CGI et l'article L. 136-7 du code de la sécurité sociale sont des dispositions législatives ordinaires que le Parlement peut modifier en loi de finances (et qu'il a déjà fait évoluer à plusieurs reprises). Empiriquement, Shan (2011) démontre à partir de la réforme fiscale américaine de 1997 que l'allègement de la taxation des plus-values immobilières lève l'effet de rétention (« lock-in effect ») et accroît sensiblement les ventes de logements ; en France, une hausse des transactions immobilières libérerait de l'offre dans les zones tendues tout en produisant des recettes dynamiques de DMTO (droits de mutation) et de TVA sur travaux venant compenser une fraction du coût statique.",
+   "reason": "The cited article is the Journal of Public Economics article of 2011.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "batch_004a-c-164952682df7",
+   "path": [
+    "evaluation",
+    "steelman",
+    "en"
+   ],
+   "old": "CGI Article 150 VC and Social Security Code Article L. 136-7 are ordinary statutory provisions that Parliament can amend through a finance bill (as it has done multiple times historically). Empirically, Shan (2008) shows from the 1997 US Taxpayer Relief Act that lowering housing capital-gains taxation reverses the lock-in effect and materially increases home sales; in France, unlocking held properties would boost housing turnover while generating dynamic offsetting revenues via real estate transfer duties (DMTO) and renovation VAT.",
+   "new": "CGI Article 150 VC and Social Security Code Article L. 136-7 are ordinary statutory provisions that Parliament can amend through a finance bill (as it has done multiple times historically). Empirically, Shan (2011) shows from the 1997 US Taxpayer Relief Act that lowering housing capital-gains taxation reverses the lock-in effect and materially increases home sales; in France, unlocking held properties would boost housing turnover while generating dynamic offsetting revenues via real estate transfer duties (DMTO) and renovation VAT.",
+   "reason": "The cited article is the Journal of Public Economics article of 2011.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2010.10.006"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "citations",
+    "cit-022",
+    "year"
+   ],
+   "old": 2020,
+   "new": 2021,
+   "reason": "PLOS ONE published the peer-reviewed version on 15 July 2021.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "citations",
+    "cit-022",
+    "venue_or_institution"
+   ],
+   "old": "medRxiv preprint (not peer reviewed)",
+   "new": "PLOS ONE 16(7): e0254088",
+   "reason": "The medRxiv preprint has a peer-reviewed PLOS ONE version.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "citations",
+    "cit-022",
+    "doi"
+   ],
+   "old": "10.1101/2020.07.07.20147975",
+   "new": "10.1371/journal.pone.0254088",
+   "reason": "The DOI of the final article replaces the DOI of the preprint.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "citations",
+    "cit-022",
+    "url"
+   ],
+   "old": "https://doi.org/10.1101/2020.07.07.20147975",
+   "new": "https://doi.org/10.1371/journal.pone.0254088",
+   "reason": "The URL must lead to the final article.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Trois limites empiriques réduisent fortement le gain net réaliste (plus proche de 5 à 13 millions/an en net hors effet nul de l’IA) : premièrement, l’effet de +2 actes/jour provient de médecins volontaires non randomisés et dépasser 20 000 assistants se heurte au manque de locaux et aux rendements décroissants (atteindre 20 millions exigerait ~3 actes/jour/assistant) ; deuxièmement, les docteurs juniors requièrent du temps d’encadrement de praticiens rares dans les zones sous-dotées (DREES, 2024) et retardent d’un an leur installation comme médecins pleinement autonomes ; troisièmement, les revues systématiques sur les outils d’IA (Riboli-Sasco et al., 2023, JMIR ; npj Digital Medicine, 2022 ; test sur vignettes, 2020) documentent une précision de triage très variable (48,8 à 90,1 %) et un sur-triage (51 % de conseils plus intensifs que les recommandations) susceptible d’accroître la demande de soins.",
+   "new": "Trois limites empiriques réduisent fortement le gain net réaliste (plus proche de 5 à 13 millions/an en net hors effet nul de l’IA) : premièrement, l’effet de +2 actes/jour provient de médecins volontaires non randomisés et dépasser 20 000 assistants se heurte au manque de locaux et aux rendements décroissants (atteindre 20 millions exigerait ~3 actes/jour/assistant) ; deuxièmement, les docteurs juniors requièrent du temps d’encadrement de praticiens rares dans les zones sous-dotées (DREES, 2024) et retardent d’un an leur installation comme médecins pleinement autonomes ; troisièmement, les revues systématiques sur les outils d’IA (Riboli-Sasco et al., 2023, JMIR ; npj Digital Medicine, 2022 ; test sur vignettes, 2021) documentent une précision de triage très variable (48,8 à 90,1 %) et un sur-triage (51 % de conseils plus intensifs que les recommandations) susceptible d’accroître la demande de soins.",
+   "reason": "The vignette study is the PLOS ONE article of 2021.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-attal-04",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Three empirical constraints sharply reduce plausible net gains (closer to 5–13 million/year net before AI): first, the +2 visits/day estimate comes from non-randomized early adopters, and scaling above 20,000 assistants hits office-space limits and diminishing marginal returns (reaching 20 million would require ~3 extra visits/day per assistant); second, junior doctors require scarce teaching supervisors in underserved zones (DREES, 2024) and delay full independent practice by one year; third, systematic reviews of AI symptom checkers (Riboli-Sasco et al., 2023, JMIR; npj Digital Medicine, 2022; vignette test, 2020) find wide triage accuracy (48.8–90.1%) and risk-averse over-triage (51% advising more care than guidelines), risking higher rather than lower visit demand.",
+   "new": "Three empirical constraints sharply reduce plausible net gains (closer to 5–13 million/year net before AI): first, the +2 visits/day estimate comes from non-randomized early adopters, and scaling above 20,000 assistants hits office-space limits and diminishing marginal returns (reaching 20 million would require ~3 extra visits/day per assistant); second, junior doctors require scarce teaching supervisors in underserved zones (DREES, 2024) and delay full independent practice by one year; third, systematic reviews of AI symptom checkers (Riboli-Sasco et al., 2023, JMIR; npj Digital Medicine, 2022; vignette test, 2021) find wide triage accuracy (48.8–90.1%) and risk-averse over-triage (51% advising more care than guidelines), risking higher rather than lower visit demand.",
+   "reason": "The vignette study is the PLOS ONE article of 2021.",
+   "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0254088"
+  },
+  {
+   "claim_id": "clm-2026-philippe-03",
+   "path": [
+    "citations",
+    "cit-drees-cns-2026",
+    "excerpt"
+   ],
+   "old": null,
+   "new": "La part des dépenses financée par les ménages recule un peu en 2025, à 9,7 %, après 9,8 % en 2024. Le reste à charge s’établit en moyenne dans l’Union européenne à 14,8 % de la DCSi.",
+   "reason": "The excerpt was empty. It now quotes the 2026 edition of the DREES health accounts.",
+   "source_url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees"
+  },
+  {
+   "claim_id": "clm-2026-philippe-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Les Comptes nationaux de la santé de la DREES (2025–2026), Eurostat (2026) et l’OCDE (Health at a Glance 2025) confirment très nettement l’avantage français, bien que les séries révisées les plus récentes décalent légèrement les deux taux. En France, le reste à charge direct des ménages dans la dépense courante de santé au sens international (DCSi/SHA) s’établit à 10,2 % en 2023 et en 2024 selon les données révisées (contre 9,2 à 9,4 % dans des éditions antérieures ou provisoires pour 2022–2023), face à une moyenne de l’Union européenne de 14,8 à 15,2 % (Eurostat, 2026 ; DREES, 2025), plaçant la France parmi les trois pays les plus faibles de l’UE. Toutefois, ce ratio exclut les cotisations aux complémentaires santé et masque des restes à charge élevés dans les soins de longue durée (26,5 %) et les dépassements d’honoraires.",
+   "new": "Les Comptes nationaux de la santé de la DREES (2025–2026), Eurostat (2026) et l’OCDE (Health at a Glance 2025) confirment très nettement l’avantage français, bien que les séries révisées les plus récentes décalent légèrement les deux taux. En France, le reste à charge direct des ménages dans la dépense courante de santé au sens international (DCSi/SHA) s’établit à 9,8 % en 2024 et à 9,7 % en 2025 selon la DREES (édition 2026), et à 10,2 % en 2023 et en 2024 selon la DREES (édition 2025) et Eurostat (contre 9,2 à 9,4 % dans des éditions antérieures ou provisoires pour 2022–2023), face à une moyenne de l’Union européenne de 14,8 à 15,2 % (Eurostat, 2026 ; DREES, 2025), plaçant la France parmi les trois pays les plus faibles de l’UE. Toutefois, ce ratio exclut les cotisations aux complémentaires santé et masque des restes à charge élevés dans les soins de longue durée (26,5 %) et les dépassements d’honoraires.",
+   "reason": "The 2026 edition of the DREES health accounts gives 9.8 percent for 2024 and 9.7 percent for 2025. The 2025 edition gave 10.2 percent.",
+   "source_url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees"
+  },
+  {
+   "claim_id": "clm-2026-philippe-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "DREES National Health Accounts (2025–2026), Eurostat (2026), and OECD Health at a Glance (2025) strongly confirm France's comparative advantage, although the latest revised series slightly shift both exact values. Direct household out-of-pocket (OOP) spending stands at 10.2% of international current health expenditure (DCSi/SHA) in France in 2023 and 2024 in revised accounts (versus 9.2–9.4% in earlier/provisional 2022–2023 releases), compared with an EU average of 14.8–15.2% (Eurostat, 2026; DREES, 2025)—keeping France among the three lowest EU member states. However, this metric excludes complementary health-insurance premiums paid by households and masks steeper OOP shares in long-term care (26.5%) and specialist balance billing.",
+   "new": "DREES National Health Accounts (2025–2026), Eurostat (2026), and OECD Health at a Glance (2025) strongly confirm France's comparative advantage, although the latest revised series slightly shift both exact values. Direct household out-of-pocket (OOP) spending stands at 9.8% in 2024 and 9.7% in 2025 of international current health expenditure (DCSi/SHA) in France in the DREES 2026 edition, and at 10.2% in 2023 and 2024 in the DREES 2025 edition and in Eurostat (versus 9.2–9.4% in earlier/provisional 2022–2023 releases), compared with an EU average of 14.8–15.2% (Eurostat, 2026; DREES, 2025)—keeping France among the three lowest EU member states. However, this metric excludes complementary health-insurance premiums paid by households and masks steeper OOP shares in long-term care (26.5%) and specialist balance billing.",
+   "reason": "The 2026 edition of the DREES health accounts gives 9.8 percent for 2024 and 9.7 percent for 2025. The 2025 edition gave 10.2 percent.",
+   "source_url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees"
+  },
+  {
+   "claim_id": "clm-2026-philippe-03",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Deux nuances factuelles qualifient l’énoncé : premièrement, dans les séries révisées de 2025–2026, ni 9,3 % ni 15,5 % ne correspondent aux chiffres actualisés — la France est à 10,2 % en 2023–2024 (10,4 % révisé pour 2022) et l’UE à 14,8–15,2 %, réduisant l’écart de 6,2 points à environ 5 points (Eurostat, DREES) ; deuxièmement, comme le souligne Vie-publique (2026), le reste à charge direct omet les primes de complémentaires santé (~12–13 % de la DCSi, pesant davantage sur les ménages modestes et âgés) et dissimule une forte dispersion (7,8 % sur les soins et biens médicaux contre 26,5 % sur les soins de longue durée en 2024, DREES).",
+   "new": "Deux nuances factuelles qualifient l’énoncé : premièrement, dans les séries révisées de 2025–2026, ni 9,3 % ni 15,5 % ne correspondent aux chiffres actualisés — la France est à 10,2 % en 2023–2024 selon Eurostat (10,4 % révisé pour 2022) et à 9,8 % en 2024 puis 9,7 % en 2025 selon la DREES (édition 2026), et l’UE à 14,8–15,2 %, réduisant l’écart de 6,2 points à environ 5 points (Eurostat, DREES) ; deuxièmement, comme le souligne Vie-publique (2026), le reste à charge direct omet les primes de complémentaires santé (~12–13 % de la DCSi, pesant davantage sur les ménages modestes et âgés) et dissimule une forte dispersion (7,8 % sur les soins et biens médicaux contre 26,5 % sur les soins de longue durée en 2024, DREES).",
+   "reason": "The 2026 edition of the DREES health accounts gives 9.8 percent for 2024 and 9.7 percent for 2025. The 2025 edition gave 10.2 percent.",
+   "source_url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees"
+  },
+  {
+   "claim_id": "clm-2026-philippe-03",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Two factual caveats qualify the statement: first, in revised 2025–2026 accounts, neither 9.3% nor 15.5% matches current series—France stands at 10.2% in 2023–2024 (10.4% revised for 2022) and the EU at 14.8–15.2%, narrowing the gap from 6.2 to ~5 percentage points (Eurostat, DREES); second, as Vie-publique (2026) notes, direct OOP ratios exclude complementary insurance premiums (~12–13% of DCSi, regressive for lower-income and older households) and conceal steep sectoral disparities (7.8% for medical care and goods vs. 26.5% for long-term care in 2024, DREES).",
+   "new": "Two factual caveats qualify the statement: first, in revised 2025–2026 accounts, neither 9.3% nor 15.5% matches current series—France stands at 10.2% in 2023–2024 per Eurostat (10.4% revised for 2022) and at 9.8% in 2024 then 9.7% in 2025 per DREES (2026 edition), and the EU at 14.8–15.2%, narrowing the gap from 6.2 to ~5 percentage points (Eurostat, DREES); second, as Vie-publique (2026) notes, direct OOP ratios exclude complementary insurance premiums (~12–13% of DCSi, regressive for lower-income and older households) and conceal steep sectoral disparities (7.8% for medical care and goods vs. 26.5% for long-term care in 2024, DREES).",
+   "reason": "The 2026 edition of the DREES health accounts gives 9.8 percent for 2024 and 9.7 percent for 2025. The 2025 edition gave 10.2 percent.",
+   "source_url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees"
+  },
+  {
+   "claim_id": "clm-2026-glucksmann-yt-01",
+   "path": [
+    "citations",
+    "cit-b2-s1-i4-bozio-restud",
+    "year"
+   ],
+   "old": 2025,
+   "new": 2026,
+   "reason": "The article is in volume 93 issue 3 of the Review of Economic Studies, printed on 11 May 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "citations",
+    "cit-b2-s1-i2-bozio-restud",
+    "year"
+   ],
+   "old": 2025,
+   "new": 2026,
+   "reason": "The article is in volume 93 issue 3 of the Review of Economic Studies, printed on 11 May 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-glucksmann-yt-01",
+   "path": [
+    "evaluation",
+    "steelman",
+    "fr"
+   ],
+   "old": "Au SMIC mensuel brut (1 801,80 euros en 2025, puis 1 823,03 euros en janvier 2026 et 1 867,02 euros en juin 2026 selon Vie-publique), la CSG (9,2 % sur 98,25 % du brut) atteint 163 à 169 euros par mois, et environ 181 euros à 2 000 euros brut. Une baisse ciblée d’environ 4,8 à 5,5 points délivre donc arithmétiquement les gains nets mensuels avancés (86 et 100 euros) dès la paie suivante, et parce qu’elle réduit un prélèvement salarial sans toucher au salaire brut ni aux cotisations patronales, l’effet immédiat sur le coût salarial unitaire des entreprises est nul (Bozio, Breda, Grenet et Guillouzouic, 2025).",
+   "new": "Au SMIC mensuel brut (1 801,80 euros en 2025, puis 1 823,03 euros en janvier 2026 et 1 867,02 euros en juin 2026 selon Vie-publique), la CSG (9,2 % sur 98,25 % du brut) atteint 163 à 169 euros par mois, et environ 181 euros à 2 000 euros brut. Une baisse ciblée d’environ 4,8 à 5,5 points délivre donc arithmétiquement les gains nets mensuels avancés (86 et 100 euros) dès la paie suivante, et parce qu’elle réduit un prélèvement salarial sans toucher au salaire brut ni aux cotisations patronales, l’effet immédiat sur le coût salarial unitaire des entreprises est nul (Bozio, Breda, Grenet et Guillouzouic, 2026).",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-glucksmann-yt-01",
+   "path": [
+    "evaluation",
+    "steelman",
+    "en"
+   ],
+   "old": "At France’s full-time gross minimum wage (€1,801.80 in 2025, rising to €1,823.03 in January 2026 and €1,867.02 in June 2026 per Vie-publique), monthly CSG (9.2% on 98.25% of gross pay) totals €163–169, and €181 at €2,000 gross. A targeted cut of roughly 4.8–5.5 points therefore mechanically delivers the stated €86 and €100 immediate net payslip gains while leaving gross wages and employer social contributions unchanged—producing zero direct employer labor-cost increase on impact (Bozio, Breda, Grenet & Guillouzouic, 2025).",
+   "new": "At France’s full-time gross minimum wage (€1,801.80 in 2025, rising to €1,823.03 in January 2026 and €1,867.02 in June 2026 per Vie-publique), monthly CSG (9.2% on 98.25% of gross pay) totals €163–169, and €181 at €2,000 gross. A targeted cut of roughly 4.8–5.5 points therefore mechanically delivers the stated €86 and €100 immediate net payslip gains while leaving gross wages and employer social contributions unchanged—producing zero direct employer labor-cost increase on impact (Bozio, Breda, Grenet & Guillouzouic, 2026).",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La proposition reflète un ordre de grandeur arithmétique exact sur le salaire net avant impôt d’un salarié non imposable, mais elle est largement contredite lorsqu’elle promet une hausse uniforme de 10 % du revenu net disponible de « tous les actifs ». Selon les barèmes officiels (Service-public, 2026), la CSG prélève 9,2 % sur 98,25 % du salaire brut (soit ~9,04 % du brut), ce qui relèverait mécaniquement le salaire net avant impôt de 11,4 % au Smic. Toutefois, le revenu disponible est mesuré après impôts et prestations : la fin de la déductibilité fiscale de 6,8 points de CSG majore l’impôt sur le revenu des ménages imposables, l’écrêtement de la prime d’activité (DREES, 2025) réduit le gain au Smic autour de 6,8 %, les chômeurs (inclus dans les actifs) ne perçoivent aucun gain salarial, l’incidence salariale se partage à moyen terme hors Smic (Bozio et al., 2023, 2025) et la perte d’environ 107 milliards d’euros de recettes sociales (70,3 % des 152,4 Md€ de CSG, DREES 2025) imposerait des financements compensatoires.",
+   "new": "La proposition reflète un ordre de grandeur arithmétique exact sur le salaire net avant impôt d’un salarié non imposable, mais elle est largement contredite lorsqu’elle promet une hausse uniforme de 10 % du revenu net disponible de « tous les actifs ». Selon les barèmes officiels (Service-public, 2026), la CSG prélève 9,2 % sur 98,25 % du salaire brut (soit ~9,04 % du brut), ce qui relèverait mécaniquement le salaire net avant impôt de 11,4 % au Smic. Toutefois, le revenu disponible est mesuré après impôts et prestations : la fin de la déductibilité fiscale de 6,8 points de CSG majore l’impôt sur le revenu des ménages imposables, l’écrêtement de la prime d’activité (DREES, 2025) réduit le gain au Smic autour de 6,8 %, les chômeurs (inclus dans les actifs) ne perçoivent aucun gain salarial, l’incidence salariale se partage à moyen terme hors Smic (Bozio et al., 2023, 2026) et la perte d’environ 107 milliards d’euros de recettes sociales (70,3 % des 152,4 Md€ de CSG, DREES 2025) imposerait des financements compensatoires.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The proposition captures an accurate first-round payslip order of magnitude for a non-taxable employee, but is mostly contradicted when claiming a uniform 10% rise in the net disposable income of 'all active workers'. Under official schedules (Service-public, 2026), CSG levies 9.2% on 98.25% of gross wages (~9.04% of gross pay), which would mechanically raise pre-tax take-home pay by 11.4% at the minimum wage. However, disposable income is measured after taxes and transfers: ending the 6.8-point income-tax deductibility of CSG raises income-tax liabilities for taxable earners, in-work benefit phase-outs (prime d’activité, DREES 2025) cut the minimum-wage gain to roughly 6.8%, unemployed active workers receive no wage gain, medium-run payroll-tax incidence shifts partly onto employers outside the minimum wage (Bozio et al., 2023, 2025), and repealing roughly €107 billion in annual Social Security revenue (70.3% of €152.4 billion CSG, DREES 2025) would require offsetting taxes or benefit cuts.",
+   "new": "The proposition captures an accurate first-round payslip order of magnitude for a non-taxable employee, but is mostly contradicted when claiming a uniform 10% rise in the net disposable income of 'all active workers'. Under official schedules (Service-public, 2026), CSG levies 9.2% on 98.25% of gross wages (~9.04% of gross pay), which would mechanically raise pre-tax take-home pay by 11.4% at the minimum wage. However, disposable income is measured after taxes and transfers: ending the 6.8-point income-tax deductibility of CSG raises income-tax liabilities for taxable earners, in-work benefit phase-outs (prime d’activité, DREES 2025) cut the minimum-wage gain to roughly 6.8%, unemployed active workers receive no wage gain, medium-run payroll-tax incidence shifts partly onto employers outside the minimum wage (Bozio et al., 2023, 2026), and repealing roughly €107 billion in annual Social Security revenue (70.3% of €152.4 billion CSG, DREES 2025) would require offsetting taxes or benefit cuts.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Quatre mécanismes fiscaux, sociaux et macroéconomiques contredisent une hausse de 10 % du revenu net disponible pour tous les actifs : (1) 6,8 points de CSG étant déductibles de l’impôt sur le revenu, leur suppression majore l’impôt des salariés imposables (ramenant le gain net vers 7,5 à 8,8 % dans les tranches marginales à 30–45 %) ; (2) la formule de la prime d’activité ne retenant que 59,85 % des revenus d’activité (DREES, 2025), un bénéficiaire perd environ 40 centimes par euro gagné, abaissant le gain au Smic autour de 6,8 %, tandis que les chômeurs actifs n’ont aucun salaire à exonérer ; (3) les études françaises d’incidence fiscale (Bozio, Breda et Guillot, 2023 ; Bozio et al., 2025) montrent un partage partiel de l’incidence à moyen terme hors Smic ; (4) remplacer les quelque 107 milliards d’euros de CSG sur les revenus d’activité (DREES, 2025 ; déficit social déjà élevé, Vie-publique 2025) par d’autres prélèvements ou coupes de prestations amputerait directement le revenu disponible.",
+   "new": "Quatre mécanismes fiscaux, sociaux et macroéconomiques contredisent une hausse de 10 % du revenu net disponible pour tous les actifs : (1) 6,8 points de CSG étant déductibles de l’impôt sur le revenu, leur suppression majore l’impôt des salariés imposables (ramenant le gain net vers 7,5 à 8,8 % dans les tranches marginales à 30–45 %) ; (2) la formule de la prime d’activité ne retenant que 59,85 % des revenus d’activité (DREES, 2025), un bénéficiaire perd environ 40 centimes par euro gagné, abaissant le gain au Smic autour de 6,8 %, tandis que les chômeurs actifs n’ont aucun salaire à exonérer ; (3) les études françaises d’incidence fiscale (Bozio, Breda et Guillot, 2023 ; Bozio et al., 2026) montrent un partage partiel de l’incidence à moyen terme hors Smic ; (4) remplacer les quelque 107 milliards d’euros de CSG sur les revenus d’activité (DREES, 2025 ; déficit social déjà élevé, Vie-publique 2025) par d’autres prélèvements ou coupes de prestations amputerait directement le revenu disponible.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Four fiscal, transfer, and macroeconomic mechanisms refute a uniform 10% disposable-income gain across all active workers: (1) because 6.8 CSG points are deductible from taxable income, repeal raises income taxes for taxable earners (cutting net gains to roughly 7.5%–8.8% in the 30%–45% brackets); (2) because France’s in-work benefit counts only 59.85% of earned income (DREES, 2025), recipients lose roughly 40 cents per euro gained—reducing the minimum-wage gain to roughly 6.8%—while unemployed members of the active labor force receive no wage gain; (3) French empirical payroll-tax incidence studies (Bozio, Breda & Guillot, 2023; Bozio et al., 2025) find partial shifting between workers and employers over the medium run outside the binding minimum wage; (4) replacing roughly €107 billion in annual earned-income CSG revenue (DREES, 2025; alongside an already deep Social Security deficit, Vie-publique 2025) via other taxes or benefit cuts would directly claw back household disposable income.",
+   "new": "Four fiscal, transfer, and macroeconomic mechanisms refute a uniform 10% disposable-income gain across all active workers: (1) because 6.8 CSG points are deductible from taxable income, repeal raises income taxes for taxable earners (cutting net gains to roughly 7.5%–8.8% in the 30%–45% brackets); (2) because France’s in-work benefit counts only 59.85% of earned income (DREES, 2025), recipients lose roughly 40 cents per euro gained—reducing the minimum-wage gain to roughly 6.8%—while unemployed members of the active labor force receive no wage gain; (3) French empirical payroll-tax incidence studies (Bozio, Breda & Guillot, 2023; Bozio et al., 2026) find partial shifting between workers and employers over the medium run outside the binding minimum wage; (4) replacing roughly €107 billion in annual earned-income CSG revenue (DREES, 2025; alongside an already deep Social Security deficit, Vie-publique 2025) via other taxes or benefit cuts would directly claw back household disposable income.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "fr"
+   ],
+   "old": "Escalade double (|ΔS| = 27,0 > 15,0 ; high vs moderate). Le juge Claude (55,0) a surpondéré l’ordre de grandeur mécanique sur le salaire net avant impôt (+11,4 % au Smic, Service-public 2026) tout en omettant les études économétriques françaises d’incidence (Bozio et al., 2023, 2025) et en sous-pondérant le gouffre de ~107 Md€ (DREES, 2025) et le périmètre exact de la proposition (« revenu net disponible de tous les actifs »). Le juge Gemini (28,0) a justement établi la réfutation fiscale, sociale et macroéconomique, mais sans simulation publiée du financement compensatoire ni du cas des indépendants, la sensibilité entre équilibre partiel et équilibre général relève du critère de départage 1 (moderate). Arbitrage : 36,0 / moderate.",
+   "new": "Escalade double (|ΔS| = 27,0 > 15,0 ; high vs moderate). Le juge Claude (55,0) a surpondéré l’ordre de grandeur mécanique sur le salaire net avant impôt (+11,4 % au Smic, Service-public 2026) tout en omettant les études économétriques françaises d’incidence (Bozio et al., 2023, 2026) et en sous-pondérant le gouffre de ~107 Md€ (DREES, 2025) et le périmètre exact de la proposition (« revenu net disponible de tous les actifs »). Le juge Gemini (28,0) a justement établi la réfutation fiscale, sociale et macroéconomique, mais sans simulation publiée du financement compensatoire ni du cas des indépendants, la sensibilité entre équilibre partiel et équilibre général relève du critère de départage 1 (moderate). Arbitrage : 36,0 / moderate.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-01",
+   "path": [
+    "evaluation",
+    "cross_model_scores",
+    "reconciliation_notes",
+    "en"
+   ],
+   "old": "Dual-trigger escalation (|ΔS| = 27.0 > 15.0; high vs. moderate). Claude (55.0) over-weighted the mechanical pre-tax payslip benchmark (+11.4% at the minimum wage, Service-public 2026) while omitting French empirical payroll-tax incidence studies (Bozio et al., 2023, 2025) and under-weighting both the ~€107 billion Social Security revenue gap (DREES, 2025) and the literal scope ('net disposable income of all active workers'). Gemini (28.0) accurately established the tax, benefit-clawback, and incidence refutation, yet because no published general-equilibrium microsimulation evaluates the replacement financing or self-employed workers, sensitivity to partial- versus general-equilibrium accounting triggers Tie-Breaker 1 (moderate). Adjudicated: 36.0 / moderate.",
+   "new": "Dual-trigger escalation (|ΔS| = 27.0 > 15.0; high vs. moderate). Claude (55.0) over-weighted the mechanical pre-tax payslip benchmark (+11.4% at the minimum wage, Service-public 2026) while omitting French empirical payroll-tax incidence studies (Bozio et al., 2023, 2026) and under-weighting both the ~€107 billion Social Security revenue gap (DREES, 2025) and the literal scope ('net disposable income of all active workers'). Gemini (28.0) accurately established the tax, benefit-clawback, and incidence refutation, yet because no published general-equilibrium microsimulation evaluates the replacement financing or self-employed workers, sensitivity to partial- versus general-equilibrium accounting triggers Tie-Breaker 1 (moderate). Adjudicated: 36.0 / moderate.",
+   "reason": "The article is in volume 93 issue 3, printed in 2026.",
+   "source_url": "https://api.crossref.org/works/10.1093/restud/rdaf059"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "citations",
+    "cit-b2-s3-39-heimberger",
+    "year"
+   ],
+   "old": 2020,
+   "new": 2021,
+   "reason": "The article is in volume 73 issue 3 of Oxford Economic Papers, printed in July 2021.",
+   "source_url": "https://api.crossref.org/works/10.1093/oep/gpaa037"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Il est avéré que la France enregistre un taux de chômage nettement supérieur à celui de l’Allemagne (7,7 % contre 3,8 % en 2025 selon Eurostat, et 8,3 % contre 4,1 % en octobre 2026) et que le droit du travail allemand repose sur des lois éparses plutôt que sur un code unique. En revanche, présenter le Code du travail français comme comptant 4 000 pages et « de loin le plus volumineux au monde » repose sur un biais de comparaison : ce volume correspond aux éditions commerciales annotées de jurisprudence, et non au seul texte officiel, et comparer un code unifié à des corpus non codifiés (lois sectorielles, règlements fédéraux, conventions collectives et jurisprudence) ne mesure pas la lourdeur normative réelle. En outre, la méta-analyse de Heimberger (2020) conclut à l’absence d’effet moyen robuste de la protection de l’emploi sur le taux de chômage agrégé.",
+   "new": "Il est avéré que la France enregistre un taux de chômage nettement supérieur à celui de l’Allemagne (7,7 % contre 3,8 % en 2025 selon Eurostat, et 8,3 % contre 4,1 % en octobre 2026) et que le droit du travail allemand repose sur des lois éparses plutôt que sur un code unique. En revanche, présenter le Code du travail français comme comptant 4 000 pages et « de loin le plus volumineux au monde » repose sur un biais de comparaison : ce volume correspond aux éditions commerciales annotées de jurisprudence, et non au seul texte officiel, et comparer un code unifié à des corpus non codifiés (lois sectorielles, règlements fédéraux, conventions collectives et jurisprudence) ne mesure pas la lourdeur normative réelle. En outre, la méta-analyse de Heimberger (2021) conclut à l’absence d’effet moyen robuste de la protection de l’emploi sur le taux de chômage agrégé.",
+   "reason": "The article is in volume 73 issue 3, printed in 2021.",
+   "source_url": "https://api.crossref.org/works/10.1093/oep/gpaa037"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "It is factually established that France records a significantly higher unemployment rate than Germany (7.7% versus 3.8% in 2025 according to Eurostat, and 8.3% versus 4.1% in October 2026) and that German labor law relies on separate federal statutes rather than a single unified code. However, describing France’s Labor Code as spanning 4,000 pages and being “by far the largest in the world” rests on an apples-to-oranges comparison: the 3,500–4,000-page figure reflects commercial editions heavily padded with case-law commentary rather than statutory text alone, and comparing a single consolidated code against dispersed statutes, regulations, collective agreements, and judge-made law does not measure true regulatory density. Moreover, Heimberger’s (2020) meta-analysis finds no statistically robust average effect of employment protection legislation on aggregate unemployment.",
+   "new": "It is factually established that France records a significantly higher unemployment rate than Germany (7.7% versus 3.8% in 2025 according to Eurostat, and 8.3% versus 4.1% in October 2026) and that German labor law relies on separate federal statutes rather than a single unified code. However, describing France’s Labor Code as spanning 4,000 pages and being “by far the largest in the world” rests on an apples-to-oranges comparison: the 3,500–4,000-page figure reflects commercial editions heavily padded with case-law commentary rather than statutory text alone, and comparing a single consolidated code against dispersed statutes, regulations, collective agreements, and judge-made law does not measure true regulatory density. Moreover, Heimberger’s (2021) meta-analysis finds no statistically robust average effect of employment protection legislation on aggregate unemployment.",
+   "reason": "The article is in volume 73 issue 3, printed in 2021.",
+   "source_url": "https://api.crossref.org/works/10.1093/oep/gpaa037"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "L’affirmation selon laquelle le Code du travail français serait « de loin le plus volumineux au monde » est méthodologiquement infondée : plus de la moitié des 3 500 à 4 000 pages des éditions privées est composée de notes jurisprudentielles et d’annexes éditoriales, tandis que des pays de droit non codifié (comme l’Allemagne avec sa jurisprudence abondante et ses dizaines de lois fédérales, ou les États-Unis avec le titre 29 du *Code of Federal Regulations*) cumulent des volumes normatifs tout aussi considérables sans les réunir dans un ouvrage unique. Surtout, l’implication causale reliant l’épaisseur du code à l’écart de chômage franco-allemand n’est pas étayée : la méta-analyse de Heimberger (2020, 881 estimations issues de 75 études) ne rejette pas un effet moyen nul de la protection de l’emploi sur le chômage une fois le biais de publication corrigé, et Cahuc, Carcillo et Rinne (2013) expliquent plutôt l’écart franco-allemand par le dualisme contractuel, la structure des coûts salariaux et l’apprentissage professionnel.",
+   "new": "L’affirmation selon laquelle le Code du travail français serait « de loin le plus volumineux au monde » est méthodologiquement infondée : plus de la moitié des 3 500 à 4 000 pages des éditions privées est composée de notes jurisprudentielles et d’annexes éditoriales, tandis que des pays de droit non codifié (comme l’Allemagne avec sa jurisprudence abondante et ses dizaines de lois fédérales, ou les États-Unis avec le titre 29 du *Code of Federal Regulations*) cumulent des volumes normatifs tout aussi considérables sans les réunir dans un ouvrage unique. Surtout, l’implication causale reliant l’épaisseur du code à l’écart de chômage franco-allemand n’est pas étayée : la méta-analyse de Heimberger (2021, 881 estimations issues de 75 études) ne rejette pas un effet moyen nul de la protection de l’emploi sur le chômage une fois le biais de publication corrigé, et Cahuc, Carcillo et Rinne (2013) expliquent plutôt l’écart franco-allemand par le dualisme contractuel, la structure des coûts salariaux et l’apprentissage professionnel.",
+   "reason": "The article is in volume 73 issue 3, printed in 2021.",
+   "source_url": "https://api.crossref.org/works/10.1093/oep/gpaa037"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "The claim that France’s Labor Code is “by far the largest in the world” is methodologically flawed: over half of the 3,500–4,000 pages in commercial editions consist of editorial case-law annotations and commentary, while non-codified legal systems (such as Germany’s dispersed federal statutes and extensive case law, or Title 29 of the U.S. Code of Federal Regulations) accumulate equally vast bodies of labor regulation without binding them into one volume. Crucially, the implied causal link between code length and the France–Germany unemployment gap is unsupported: Heimberger’s (2020) meta-analysis of 881 estimates from 75 studies cannot reject a zero average effect of employment protection legislation on unemployment after correcting for publication bias, and Cahuc, Carcillo, and Rinne (2013) attribute the bilateral gap mainly to labor-market dualism, wage/tax wedges, and vocational apprenticeship institutions.",
+   "new": "The claim that France’s Labor Code is “by far the largest in the world” is methodologically flawed: over half of the 3,500–4,000 pages in commercial editions consist of editorial case-law annotations and commentary, while non-codified legal systems (such as Germany’s dispersed federal statutes and extensive case law, or Title 29 of the U.S. Code of Federal Regulations) accumulate equally vast bodies of labor regulation without binding them into one volume. Crucially, the implied causal link between code length and the France–Germany unemployment gap is unsupported: Heimberger’s (2021) meta-analysis of 881 estimates from 75 studies cannot reject a zero average effect of employment protection legislation on unemployment after correcting for publication bias, and Cahuc, Carcillo, and Rinne (2013) attribute the bilateral gap mainly to labor-market dualism, wage/tax wedges, and vocational apprenticeship institutions.",
+   "reason": "The article is in volume 73 issue 3, printed in 2021.",
+   "source_url": "https://api.crossref.org/works/10.1093/oep/gpaa037"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-yt-01",
+   "path": [
+    "citations",
+    "cit-b2-s3-39-ce",
+    "url"
+   ],
+   "old": "https://www.conseil-etat.fr/content/download/152097/file/dos*pres*2006.pdf",
+   "new": "https://www.conseil-etat.fr/publications-colloques/etudes/etudes-annuelles/securite-juridique-et-complexite-du-droit",
+   "reason": "The old URL had literal asterisks and led to a press file. This page is the official page of the study of 2006.",
+   "source_url": "https://www.conseil-etat.fr/publications-colloques/etudes/etudes-annuelles/securite-juridique-et-complexite-du-droit"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-06",
+   "path": [
+    "citations",
+    "cit-2dca9494-05",
+    "doi"
+   ],
+   "old": "10.2139/ssrn.3408317",
+   "new": "10.1016/j.jpubeco.2020.104206",
+   "reason": "The journal article replaces the SSRN working paper of 2019.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2020.104206"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-06",
+   "path": [
+    "citations",
+    "cit-2dca9494-05",
+    "url"
+   ],
+   "old": "https://doi.org/10.2139/ssrn.3408317",
+   "new": "https://doi.org/10.1016/j.jpubeco.2020.104206",
+   "reason": "The URL must lead to the journal article.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2020.104206"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-06",
+   "path": [
+    "citations",
+    "cit-2dca9494-05",
+    "year"
+   ],
+   "old": 2019,
+   "new": 2020,
+   "reason": "The article is in volume 187 of the Journal of Public Economics, July 2020.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2020.104206"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-06",
+   "path": [
+    "citations",
+    "cit-2dca9494-05",
+    "venue_or_institution"
+   ],
+   "old": "SSRN (working paper)",
+   "new": "Journal of Public Economics 187, 104206",
+   "reason": "The article is published in the Journal of Public Economics.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2020.104206"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-06",
+   "path": [
+    "citations",
+    "cit-2dca9494-05",
+    "authors"
+   ],
+   "old": [
+    "Canaan, S."
+   ],
+   "new": [
+    "Serena Canaan"
+   ],
+   "reason": "Crossref gives the full author name.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.jpubeco.2020.104206"
+  },
+  {
+   "claim_id": "clm-2026-villepin-b2-05",
+   "path": [
+    "citations",
+    "cit-70eabe9d-01",
+    "excerpt"
+   ],
+   "old": "44 % des mineurs de l’échantillon retenu ont été condamnés à une peine de prison ferme après leur séjour dans un centre éducatif fermé",
+   "new": "la direction de la protection judiciaire de la jeunesse a mené une enquête sur la réitération des mineurs placés en centres éducatifs fermés entre 2003 et 2006 qui indiquait que 44 % des mineurs de l’échantillon retenu ont été condamnés à une peine de prison ferme après leur séjour dans un centre éducatif fermé",
+   "reason": "The report says the 44 percent comes from a survey of the years 2003 to 2006. The excerpt now shows the period.",
+   "source_url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b1566_rapport-information.pdf"
+  },
+  {
+   "claim_id": "clm-2026-villepin-b2-05",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Trois constats de Tiers 1 et 2 réfutent la proposition. Premièrement, 15 000 places fermées représentent près de 19 fois les 779 mineurs incarcérés en France (ministère de la Justice, 2026) et 22 fois les quelque 670 places existantes en CEF (occupées à 72 % en 2024, avec seulement 4 nouveaux centres ouverts sur 22 prévus en mars 2025 et un coût proche de 100 000 € par jeune, IGJ et Assemblée nationale 2025), ce qui constitue un massif élargissement carcéral plutôt qu’une alternative à la prison. Deuxièmement, la revue Campbell (Petrosino et al., 2010, 29 essais, 7 304 mineurs) conclut à des effets majoritairement négatifs du traitement formel des mineurs face à la déjudiciarisation (et Campbell 2006 ne trouve aucun avantage au placement fermé). Troisièmement, l’IGJ (2025) et la Cour des comptes (citée par l’AN, 2025) jugent l’efficacité des CEF « supposée mais non démontrée » (44 % de prison ferme ultérieure dans un échantillon ancien) sans aucune mesure sur le recrutement par les narcotrafiquants.",
+   "new": "Trois constats de Tiers 1 et 2 réfutent la proposition. Premièrement, 15 000 places fermées représentent près de 19 fois les 779 mineurs incarcérés en France (ministère de la Justice, 2026) et 22 fois les quelque 670 places existantes en CEF (occupées à 72 % en 2024, avec seulement 4 nouveaux centres ouverts sur 22 prévus en mars 2025 et un coût proche de 100 000 € par jeune, IGJ et Assemblée nationale 2025), ce qui constitue un massif élargissement carcéral plutôt qu’une alternative à la prison. Deuxièmement, la revue Campbell (Petrosino et al., 2010, 29 essais, 7 304 mineurs) conclut à des effets majoritairement négatifs du traitement formel des mineurs face à la déjudiciarisation (et Campbell 2006 ne trouve aucun avantage au placement fermé). Troisièmement, l’IGJ (2025) et la Cour des comptes (citée par l’AN, 2025) jugent l’efficacité des CEF « supposée mais non démontrée » (44 % de prison ferme ultérieure dans une enquête de la protection judiciaire de la jeunesse sur 2003-2006) sans aucune mesure sur le recrutement par les narcotrafiquants.",
+   "reason": "The 44 percent comes from a survey of the years 2003 to 2006.",
+   "source_url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b1566_rapport-information.pdf"
+  },
+  {
+   "claim_id": "clm-2026-villepin-b2-05",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Three Tier 1–2 findings contradict the claim. First, 15,000 closed beds equal nearly 19× France’s entire incarcerated juvenile population (779 on 1 January 2026, Ministry of Justice, 2026) and 22× the ~670 existing CEF beds (running at 72% occupancy in 2024, with only 4 of 22 planned centers opened by March 2025 and costing ~€100,000 per youth, IGJ & National Assembly 2025)—producing massive net-widening rather than substituting for prison. Second, the Campbell Systematic Review (Petrosino et al., 2010, 29 controlled trials, n = 7,304) finds predominantly negative delinquency effects from formal juvenile processing relative to diversion (and Campbell 2006 finds no custodial advantage). Third, IGJ (2025) and the Cour des comptes (cited by the National Assembly, 2025) report CEF effectiveness is 'assumed but not demonstrated' (44% later imprisoned in an earlier sample), with zero evidence of curbing drug-network recruitment.",
+   "new": "Three Tier 1–2 findings contradict the claim. First, 15,000 closed beds equal nearly 19× France’s entire incarcerated juvenile population (779 on 1 January 2026, Ministry of Justice, 2026) and 22× the ~670 existing CEF beds (running at 72% occupancy in 2024, with only 4 of 22 planned centers opened by March 2025 and costing ~€100,000 per youth, IGJ & National Assembly 2025)—producing massive net-widening rather than substituting for prison. Second, the Campbell Systematic Review (Petrosino et al., 2010, 29 controlled trials, n = 7,304) finds predominantly negative delinquency effects from formal juvenile processing relative to diversion (and Campbell 2006 finds no custodial advantage). Third, IGJ (2025) and the Cour des comptes (cited by the National Assembly, 2025) report CEF effectiveness is 'assumed but not demonstrated' (44% later imprisoned in a juvenile justice agency survey covering 2003–2006), with zero evidence of curbing drug-network recruitment.",
+   "reason": "The 44 percent comes from a survey of the years 2003 to 2006.",
+   "source_url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b1566_rapport-information.pdf"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Prise dans son ensemble, la faisabilité juridique et arithmétique de ce triptyque est largement contredite à droit constant par le droit européen, la jurisprudence constitutionnelle et les données démographiques officielles. Si l’article 79, paragraphe 5, du TFUE préserve la compétence des États membres pour fixer des volumes d’immigration économique et si la dénonciation de l’accord franco-algérien de 1968 fait l’objet d’analyses juridiques contrastées (HAL, 2026 ; Assemblée nationale, 2025), une suspension générale du regroupement familial pendant cinq ans contrevient directement à la directive 2003/86/CE (délai maximal de deux ans, ou trois ans par dérogation) et au droit constitutionnel à mener une vie familiale normale (Conseil constitutionnel, n° 93-325 DC). Sur le plan arithmétique, les motifs familial (31,7 %) et économique (13,3 %) ne représentaient ensemble que 45,0 % des 270 900 premiers titres délivrés en 2021 (Insee, 2023), rendant impossible une division par deux par ces seuls leviers.",
+   "new": "Prise dans son ensemble, la faisabilité juridique et arithmétique de ce triptyque est largement contredite à droit constant par le droit européen, la jurisprudence constitutionnelle et les données démographiques officielles. Si l’article 79, paragraphe 5, du TFUE préserve la compétence des États membres pour fixer des volumes d’immigration économique et si la dénonciation de l’accord franco-algérien de 1968 fait l’objet d’analyses juridiques contrastées (HAL, 2026 ; Assemblée nationale, 2025), une suspension générale du regroupement familial pendant cinq ans contrevient directement à la directive 2003/86/CE (délai maximal de deux ans, ou trois ans par dérogation) et au droit constitutionnel à mener une vie familiale normale (Conseil constitutionnel, n° 93-325 DC). Sur le plan arithmétique, les motifs familial (24 %) et économique (13 %) ne représentaient ensemble que 37 % des 377 000 premiers titres délivrés en 2025 (Insee, 2026), rendant impossible une division par deux par ces seuls leviers.",
+   "reason": "INSEE gives 377,000 first residence permits in 2025: 24 percent family and 13 percent economic, so 37 percent together. The old figure of 45.0 percent is from 2021.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "Taken as a conjunctive package, the legal and arithmetic feasibility of this three-part proposal is mostly contradicted under existing EU law, French constitutional jurisprudence, and official migration statistics. While Article 79(5) TFEU preserves Member States’ competence to set labor-immigration admission volumes and denouncing the 1968 Franco-Algerian agreement remains legally debated (HAL, 2026; National Assembly, 2025), a blanket five-year suspension of family reunification directly breaches Council Directive 2003/86/EC (maximum two-year waiting period, or three years under narrow derogation) and the constitutional right to a normal family life (Conseil constitutionnel Decision 93-325 DC). Arithmetically, family (31.7%) and economic (13.3%) permits together accounted for only 45.0% of the 270,900 first residence permits issued in 2021 (INSEE, 2023), making it impossible to halve legal immigration through these levers alone.",
+   "new": "Taken as a conjunctive package, the legal and arithmetic feasibility of this three-part proposal is mostly contradicted under existing EU law, French constitutional jurisprudence, and official migration statistics. While Article 79(5) TFEU preserves Member States’ competence to set labor-immigration admission volumes and denouncing the 1968 Franco-Algerian agreement remains legally debated (HAL, 2026; National Assembly, 2025), a blanket five-year suspension of family reunification directly breaches Council Directive 2003/86/EC (maximum two-year waiting period, or three years under narrow derogation) and the constitutional right to a normal family life (Conseil constitutionnel Decision 93-325 DC). Arithmetically, family (24%) and economic (13%) permits together accounted for only 37% of the 377,000 first residence permits issued in 2025 (INSEE, 2026), making it impossible to halve legal immigration through these levers alone.",
+   "reason": "INSEE gives 377,000 first residence permits in 2025: 24 percent family and 13 percent economic, so 37 percent together. The old figure of 45.0 percent is from 2021.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Deux verrous de Tier 2 réfutent frontalement le paquet conjonctif à droit constant. D’une part, une suspension de cinq ans du regroupement familial excède largement le plafond de deux ans (trois ans par dérogation) fixé par la directive 2003/86/CE et se heurte au principe constitutionnel permettant aux étrangers en séjour stable et régulier de mener une vie familiale normale (Conseil constitutionnel, décision n° 93-325 DC). D’autre part, les motifs familial (31,7 %) et économique (13,3 %, soit 36 100 titres) ne totalisant que 45,0 % des 270 900 premiers titres de séjour délivrés en 2021 (Insee, 2023), même leur suppression intégrale n’atteindrait pas une division par deux de l’immigration légale (hors étudiants, asile et libre circulation européenne).",
+   "new": "Deux verrous de Tier 2 réfutent frontalement le paquet conjonctif à droit constant. D’une part, une suspension de cinq ans du regroupement familial excède largement le plafond de deux ans (trois ans par dérogation) fixé par la directive 2003/86/CE et se heurte au principe constitutionnel permettant aux étrangers en séjour stable et régulier de mener une vie familiale normale (Conseil constitutionnel, décision n° 93-325 DC). D’autre part, les motifs familial (24 %, soit 91 000 titres) et économique (13 %, soit 51 000 titres) ne totalisant que 37 % des 377 000 premiers titres de séjour délivrés en 2025 (Insee, 2026), même leur suppression intégrale n’atteindrait pas une division par deux de l’immigration légale (hors étudiants, asile et libre circulation européenne).",
+   "reason": "INSEE gives 377,000 first residence permits in 2025: 24 percent family and 13 percent economic, so 37 percent together. The old figure of 45.0 percent is from 2021.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Two binding Tier 2 barriers directly refute the conjunctive package under current law. First, a five-year freeze on family reunification far exceeds the two-year limit (three years by derogation) set by Council Directive 2003/86/EC and clashes with the constitutional right of lawfully settled foreign nationals to lead a normal family life (Conseil constitutionnel Decision 93-325 DC). Second, because family (31.7%) and economic (13.3%, or 36,100 permits) grounds together totaled only 45.0% of the 270,900 first residence permits issued in 2021 (INSEE, 2023), even eliminating both entirely would fall short of halving legal immigration (excluding student, humanitarian, and EU free-movement inflows).",
+   "new": "Two binding Tier 2 barriers directly refute the conjunctive package under current law. First, a five-year freeze on family reunification far exceeds the two-year limit (three years by derogation) set by Council Directive 2003/86/EC and clashes with the constitutional right of lawfully settled foreign nationals to lead a normal family life (Conseil constitutionnel Decision 93-325 DC). Second, because family (24%, or 91,000 permits) and economic (13%, or 51,000 permits) grounds together totaled only 37% of the 377,000 first residence permits issued in 2025 (INSEE, 2026), even eliminating both entirely would fall short of halving legal immigration (excluding student, humanitarian, and EU free-movement inflows).",
+   "reason": "INSEE gives 377,000 first residence permits in 2025: 24 percent family and 13 percent economic, so 37 percent together. The old figure of 45.0 percent is from 2021.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "citations",
+    "cit-8c5c110a-07",
+    "title"
+   ],
+   "old": "Immigrés et descendants d’immigrés en France, édition 2023 : 2.4 L’admission au séjour en France",
+   "new": "Immigration, intégration et discriminations : Que nous apprennent les données sur les primo-délivrances des titres de séjour ?",
+   "reason": "The citation now points to the INSEE page of October 2026 with the data of 2025.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "citations",
+    "cit-8c5c110a-07",
+    "year"
+   ],
+   "old": 2023,
+   "new": 2026,
+   "reason": "The INSEE page was published on 15 October 2026.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "citations",
+    "cit-8c5c110a-07",
+    "venue_or_institution"
+   ],
+   "old": "Insee Références",
+   "new": "Insee",
+   "reason": "The publisher is INSEE.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "citations",
+    "cit-8c5c110a-07",
+    "url"
+   ],
+   "old": "https://www.insee.fr/fr/statistiques/fichier/version-html/6793250/IMMFRA23-F14.pdf",
+   "new": "https://www.insee.fr/fr/statistiques/8996938",
+   "reason": "The INSEE page of 2026 replaces the page of the edition 2023, which has the data of 2021.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-02",
+   "path": [
+    "citations",
+    "cit-8c5c110a-07",
+    "excerpt"
+   ],
+   "old": "En 2021, en France métropolitaine, 270 900 titres de séjour ont été délivrés en « primodélivrance » ; immigration familiale 31,7 %, motif économique 13,3 % (36 100)",
+   "new": "En 2025, 377 000 titres de séjour ont été délivrés en « primo-délivrance » à des ressortissants de pays tiers. Études : 117 000 (31 %) ; famille : 91 000 (24 %) ; humanitaire : 88 000 (23 %) ; motif économique : 51 000 (13 %).",
+   "reason": "The excerpt now gives the figures of 2025 from the INSEE page.",
+   "source_url": "https://www.insee.fr/fr/statistiques/8996938"
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-04",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "Le chiffre est exact, mais l’affirmation juridique est contredite par les sources examinées. Le ministère de la Justice compte 21 269 détenus de nationalité étrangère sur 86 140 au 1er janvier 2026, soit 24,7 %. La part est de 24,2 % au 1er avril 2026. En revanche, aucune source examinée ne confirme une règle imposant l’expulsion de tout étranger qui pèse sur les finances publiques. Selon un rapport de la commission des lois de l’Assemblée nationale de 2024, l’administration « peut décider » d’expulser un étranger dont la présence constitue une « menace grave pour l’ordre public ». Il s’agit d’une faculté, fondée sur l’ordre public, et non d’une obligation liée au coût budgétaire. Le texte original de 1945 n’a pas pu être consulté ; l’existence d’une formulation ancienne voisine ne peut donc pas être exclue.",
+   "new": "Le chiffre est exact, mais l’affirmation juridique est contredite par les sources examinées. Le ministère de la Justice compte 21 269 détenus de nationalité étrangère sur 86 140 au 1er janvier 2026, soit 24,7 %. La part est de 24,2 % au 1er avril 2026. En revanche, aucune source examinée ne confirme une règle imposant l’expulsion de tout étranger qui pèse sur les finances publiques. Selon un rapport de la commission des lois de l’Assemblée nationale de 2024, l’administration « peut décider » d’expulser un étranger dont la présence constitue une « menace grave pour l’ordre public ». Il s’agit d’une faculté, fondée sur l’ordre public, et non d’une obligation liée au coût budgétaire. Le texte original de l’article 23 de l’ordonnance n° 45-2658 du 2 novembre 1945 prévoyait que l’expulsion « peut être prononcée par arrêté du ministre de l’intérieur si la présence de l’étranger sur le territoire français constitue une menace pour l’ordre public ou le crédit public ». Cette rédaction prévoit une faculté, non une obligation d’expulser tout étranger.",
+   "reason": "Article 23 of the ordinance 45-2658 of 2 November 1945 allowed expulsion if the foreigner was a threat to public order or public credit. The text is on the GISTI page of the Journal officiel of 4 November 1945.",
+   "source_url": "https://www.gisti.org/spip.php?article3844="
+  },
+  {
+   "claim_id": "clm-2026-zemmour-b2-04",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The figure is accurate, but the legal assertion is contradicted by the sources examined. The Ministry of Justice counts 21,269 foreign nationals among 86,140 detainees on 1 January 2026, or 24.7%. The share is 24.2% on 1 April 2026. By contrast, no source examined confirms a rule requiring the deportation of every foreigner who burdens public finances. According to a 2024 report by the National Assembly's law committee, the administration \"may decide\" to expel a foreigner whose presence is a \"serious threat to public order\". This is a discretionary power based on public order, not an obligation linked to budgetary cost. The original 1945 text could not be consulted, so the existence of an older, similar wording cannot be ruled out.",
+   "new": "The figure is accurate, but the legal assertion is contradicted by the sources examined. The Ministry of Justice counts 21,269 foreign nationals among 86,140 detainees on 1 January 2026, or 24.7%. The share is 24.2% on 1 April 2026. By contrast, no source examined confirms a rule requiring the deportation of every foreigner who burdens public finances. According to a 2024 report by the National Assembly's law committee, the administration \"may decide\" to expel a foreigner whose presence is a \"serious threat to public order\". This is a discretionary power based on public order, not an obligation linked to budgetary cost. The original text of Article 23 of Ordinance No. 45-2658 of 2 November 1945 provided that expulsion \"may be ordered by order of the Minister of the Interior if the foreigner's presence on French territory is a threat to public order or public credit\". This wording gives a power, not an obligation to expel every foreigner.",
+   "reason": "Article 23 of the ordinance 45-2658 of 2 November 1945 allowed expulsion if the foreigner was a threat to public order or public credit. The text is on the GISTI page of the Journal officiel of 4 November 1945.",
+   "source_url": "https://www.gisti.org/spip.php?article3844="
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La faisabilité dépend de deux niveaux. Droit de l'UE : la directive 2008/115/CE plafonne la rétention à 18 mois (six mois prolongeables de douze) ; le nouveau règlement « Retour » (PE-CONS 40/26) porte le plafond à 12 mois, et jusqu'à 24 mois lorsque la procédure de retour est longue. Droit constitutionnel : la durée maximale est de 90 jours en droit commun et de 180, voire 210 jours pour les condamnés pour terrorisme ; le Conseil constitutionnel a censuré en août 2025 l'extension de ces durées longues à d'autres profils, et le Conseil d'État conditionne toute durée cumulée au-delà de 360 jours à une limitation stricte aux étrangers représentant les menaces les plus graves, sans méconnaître l'article 66 de la Constitution. Une rétention de 24 mois pour toutes les personnes sortant de prison est donc impossible aujourd'hui et resterait très exposée à la censure ; elle ne concerne en outre que les étrangers sous mesure d'éloignement.",
+   "new": "La faisabilité dépend de deux niveaux. Droit de l'UE : la directive 2008/115/CE plafonne la rétention à 18 mois (six mois prolongeables de douze) ; le règlement (UE) 2026/2280 « Retour » du 7 octobre 2026 (PE-CONS 40/26), applicable à partir du 17 octobre 2027 pour ses dispositions sur la rétention, porte le plafond à 12 mois, et jusqu’à 24 mois lorsque la procédure de retour est longue. Droit constitutionnel : la durée maximale est de 90 jours en droit commun et de 180, voire 210 jours pour les condamnés pour terrorisme ; le Conseil constitutionnel a censuré en août 2025 l'extension de ces durées longues à d'autres profils, et le Conseil d'État conditionne toute durée cumulée au-delà de 360 jours à une limitation stricte aux étrangers représentant les menaces les plus graves, sans méconnaître l'article 66 de la Constitution. Une rétention de 24 mois pour toutes les personnes sortant de prison est donc impossible aujourd'hui et resterait très exposée à la censure ; elle ne concerne en outre que les étrangers sous mesure d'éloignement.",
+   "reason": "Regulation (EU) 2026/2280 of 7 October 2026 was published on 15 October 2026. Most provisions, including detention, apply from 17 October 2027.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "Feasibility depends on two levels. EU law: Directive 2008/115/EC caps detention at 18 months (six months extendable by twelve); the new Return Regulation (PE-CONS 40/26) sets the cap at 12 months, and up to 24 months where the return procedure is long. Constitutional law: the maximum is 90 days in the general regime and 180, or even 210, days for persons convicted of terrorism; the Conseil constitutionnel struck down in August 2025 the extension of these long durations to other profiles, and the Conseil d'État makes any cumulative duration beyond 360 days conditional on a strict limit to foreigners posing the gravest threats, without breaching Article 66 of the Constitution. A 24-month detention for all prison leavers is therefore impossible today and would remain highly exposed to censure; it also concerns only foreigners under removal orders.",
+   "new": "Feasibility depends on two levels. EU law: Directive 2008/115/EC caps detention at 18 months (six months extendable by twelve); the new Return Regulation (EU) 2026/2280 of 7 October 2026 (PE-CONS 40/26), which applies from 17 October 2027 for its detention rules, sets the cap at 12 months, and up to 24 months where the return procedure is long. Constitutional law: the maximum is 90 days in the general regime and 180, or even 210, days for persons convicted of terrorism; the Conseil constitutionnel struck down in August 2025 the extension of these long durations to other profiles, and the Conseil d'État makes any cumulative duration beyond 360 days conditional on a strict limit to foreigners posing the gravest threats, without breaching Article 66 of the Constitution. A 24-month detention for all prison leavers is therefore impossible today and would remain highly exposed to censure; it also concerns only foreigners under removal orders.",
+   "reason": "Regulation (EU) 2026/2280 of 7 October 2026 was published on 15 October 2026. Most provisions, including detention, apply from 17 October 2027.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "evaluation",
+    "steelman",
+    "fr"
+   ],
+   "old": "Le futur règlement européen autorise explicitement jusqu'à 24 mois de rétention ; un dispositif strictement ciblé sur les profils les plus dangereux, avec des garanties renforcées, pourrait s'appuyer sur ce cadre, et le Conseil d'État admet une durée cumulée supérieure à 360 jours dans ces conditions.",
+   "new": "Le règlement européen (UE) 2026/2280, applicable à partir du 17 octobre 2027, autorise explicitement jusqu'à 24 mois de rétention ; un dispositif strictement ciblé sur les profils les plus dangereux, avec des garanties renforcées, pourrait s'appuyer sur ce cadre, et le Conseil d'État admet une durée cumulée supérieure à 360 jours dans ces conditions.",
+   "reason": "Regulation (EU) 2026/2280 of 7 October 2026 was published on 15 October 2026. Most provisions, including detention, apply from 17 October 2027.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "evaluation",
+    "steelman",
+    "en"
+   ],
+   "old": "The future EU regulation explicitly allows up to 24 months of detention; a scheme strictly targeted at the most dangerous profiles, with stronger safeguards, could rely on that framework, and the Conseil d'État accepts a cumulative duration beyond 360 days under those conditions.",
+   "new": "Regulation (EU) 2026/2280, which applies from 17 October 2027, explicitly allows up to 24 months of detention; a scheme strictly targeted at the most dangerous profiles, with stronger safeguards, could rely on that framework, and the Conseil d'État accepts a cumulative duration beyond 360 days under those conditions.",
+   "reason": "Regulation (EU) 2026/2280 of 7 October 2026 was published on 15 October 2026. Most provisions, including detention, apply from 17 October 2027.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "citations",
+    "eu_return_regulation_pecons40_2026",
+    "title"
+   ],
+   "old": "Regulation of the European Parliament and of the Council establishing a common system for the return of third-country nationals staying illegally in the Union, and repealing Directive 2008/115/EC (PE-CONS 40/26)",
+   "new": "Regulation (EU) 2026/2280 of the European Parliament and of the Council of 7 October 2026 establishing a common system for the return of third-country nationals staying illegally in the Union, and repealing Directive 2008/115/EC (PE-CONS 40/26)",
+   "reason": "The act is now published as Regulation (EU) 2026/2280 in the Official Journal of 15 October 2026.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "citations",
+    "eu_return_regulation_pecons40_2026",
+    "url"
+   ],
+   "old": "https://data.consilium.europa.eu/doc/document/PE-40-2026-INIT/en/pdf",
+   "new": "https://data.europa.eu/eli/reg/2026/2280/oj",
+   "reason": "The ELI link of the Official Journal text replaces the Council draft document.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "batch_004b-c-65bdac43d8a1",
+   "path": [
+    "citations",
+    "eu_return_regulation_pecons40_2026",
+    "venue_or_institution"
+   ],
+   "old": "Council of the European Union",
+   "new": "Official Journal of the European Union, L, 15.10.2026",
+   "reason": "The text is in the Official Journal of 15 October 2026.",
+   "source_url": "https://publications.europa.eu/resource/cellar/dbec2e15-c830-11f1-a77b-01aa75ed71a1.0006.01/DOC_1"
+  },
+  {
+   "claim_id": "clm-2025-dupont-aignan-b2-03",
+   "path": [
+    "citations",
+    "cit-b2-s3-48-emblemsvag",
+    "year"
+   ],
+   "old": 2021,
+   "new": 2022,
+   "reason": "Applied Energy volume 305 is dated January 2022.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2021.117748"
+  },
+  {
+   "claim_id": "clm-2025-dupont-aignan-b2-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "fr"
+   ],
+   "old": "La proposition est nettement contredite par le consensus climatique (GIEC AR6 GT3) et par les études économétriques haute fréquence sur réseaux électriques réels. À consommation électrique constante, accroître la production éolienne évince de la production thermique fossile et réduit en bilan net la consommation d’énergies fossiles et les émissions de CO₂, même en intégrant les pertes de rendement liées au cyclage et aux rampes des centrales à gaz de réserve (Cullen, 2013 ; Fell et Kaffine, 2018). Même les études critiques sur les systèmes fortement équilibrés au gaz concluent à une baisse nette de 10 % à 20 % des émissions fossiles (Emblemsvåg, 2021), et non à leur augmentation.",
+   "new": "La proposition est nettement contredite par le consensus climatique (GIEC AR6 GT3) et par les études économétriques haute fréquence sur réseaux électriques réels. À consommation électrique constante, accroître la production éolienne évince de la production thermique fossile et réduit en bilan net la consommation d’énergies fossiles et les émissions de CO₂, même en intégrant les pertes de rendement liées au cyclage et aux rampes des centrales à gaz de réserve (Cullen, 2013 ; Fell et Kaffine, 2018). Même les études critiques sur les systèmes fortement équilibrés au gaz concluent à une baisse nette de 10 % à 20 % des émissions fossiles (Emblemsvåg, 2022), et non à leur augmentation.",
+   "reason": "Applied Energy volume 305 is dated January 2022.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2021.117748"
+  },
+  {
+   "claim_id": "clm-2025-dupont-aignan-b2-03",
+   "path": [
+    "evaluation",
+    "synthesis",
+    "en"
+   ],
+   "old": "The proposition is decisively contradicted by the IPCC AR6 WG3 assessment and high-frequency empirical power-grid studies. Holding electricity consumption constant, adding wind power generation displaces fossil-fuel thermal dispatch and yields a clear net reduction in fossil-fuel combustion and CO₂ emissions, even after accounting for cycling and ramping efficiency penalties in backup thermal plants (Cullen, 2013; Fell and Kaffine, 2018). Even peer-reviewed studies highly critical of gas-backed wind grids still find a net 10%–20% reduction in fossil emissions (Emblemsvåg, 2021)—never an increase in total fossil-fuel use.",
+   "new": "The proposition is decisively contradicted by the IPCC AR6 WG3 assessment and high-frequency empirical power-grid studies. Holding electricity consumption constant, adding wind power generation displaces fossil-fuel thermal dispatch and yields a clear net reduction in fossil-fuel combustion and CO₂ emissions, even after accounting for cycling and ramping efficiency penalties in backup thermal plants (Cullen, 2013; Fell and Kaffine, 2018). Even peer-reviewed studies highly critical of gas-backed wind grids still find a net 10%–20% reduction in fossil emissions (Emblemsvåg, 2022)—never an increase in total fossil-fuel use.",
+   "reason": "Applied Energy volume 305 is dated January 2022.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2021.117748"
+  },
+  {
+   "claim_id": "clm-2025-dupont-aignan-b2-03",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "fr"
+   ],
+   "old": "Les données empiriques réfutent l’idée que l’éolien augmenterait la consommation nette de combustibles fossiles. Sur des données horaires et journalières de réseaux réels, Cullen (2013) et Fell et Kaffine (2018) démontrent que chaque mégawattheure éolien injecté évince directement de la production au charbon et au gaz naturel, réduisant massivement la consommation fossile nette même en tenant compte des dynamiques de démarrage et de rampe. Le GIEC (AR6 GT3, 2023) confirme que le déploiement de l’éolien réduit structurellement la consommation de combustibles fossiles dans le secteur électrique. De manière révélatrice, l’étude d’Emblemsvåg (2021) sur le réseau irlandais — pourtant critique de la soutenabilité d’un mix éolien équilibré par le gaz — établit elle-même par simulation de Monte-Carlo que l’éolien réduit les émissions fossiles de 10 % à 20 % en cycle de vie complet (cyclage et réserves inclus), infirmant l’hypothèse d’une hausse de la consommation fossile.",
+   "new": "Les données empiriques réfutent l’idée que l’éolien augmenterait la consommation nette de combustibles fossiles. Sur des données horaires et journalières de réseaux réels, Cullen (2013) et Fell et Kaffine (2018) démontrent que chaque mégawattheure éolien injecté évince directement de la production au charbon et au gaz naturel, réduisant massivement la consommation fossile nette même en tenant compte des dynamiques de démarrage et de rampe. Le GIEC (AR6 GT3, 2023) confirme que le déploiement de l’éolien réduit structurellement la consommation de combustibles fossiles dans le secteur électrique. De manière révélatrice, l’étude d’Emblemsvåg (2022) sur le réseau irlandais — pourtant critique de la soutenabilité d’un mix éolien équilibré par le gaz — établit elle-même par simulation de Monte-Carlo que l’éolien réduit les émissions fossiles de 10 % à 20 % en cycle de vie complet (cyclage et réserves inclus), infirmant l’hypothèse d’une hausse de la consommation fossile.",
+   "reason": "Applied Energy volume 305 is dated January 2022.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2021.117748"
+  },
+  {
+   "claim_id": "clm-2025-dupont-aignan-b2-03",
+   "path": [
+    "evaluation",
+    "counter_evidence",
+    "en"
+   ],
+   "old": "Empirical evidence squarely refutes the claim that wind power increases net fossil-fuel consumption. Using hourly and daily unit-level dispatch data, Cullen (2013) and Fell and Kaffine (2018) demonstrate that added wind generation directly displaces coal and gas generation, cutting net fossil-fuel use substantially even after accounting for start-up and ramping dynamics. The IPCC (AR6 WG3, 2023) confirms that wind deployment structurally lowers fossil-fuel use across power systems. Tellingly, even Emblemsvåg (2021)—a peer-reviewed critique of gas-balanced wind grids in Ireland incorporating full life-cycle and gas-ramping penalties—still finds a net 10%–20% reduction in fossil emissions via Monte Carlo simulation, directly refuting any net increase in fossil-fuel use.",
+   "new": "Empirical evidence squarely refutes the claim that wind power increases net fossil-fuel consumption. Using hourly and daily unit-level dispatch data, Cullen (2013) and Fell and Kaffine (2018) demonstrate that added wind generation directly displaces coal and gas generation, cutting net fossil-fuel use substantially even after accounting for start-up and ramping dynamics. The IPCC (AR6 WG3, 2023) confirms that wind deployment structurally lowers fossil-fuel use across power systems. Tellingly, even Emblemsvåg (2022)—a peer-reviewed critique of gas-balanced wind grids in Ireland incorporating full life-cycle and gas-ramping penalties—still finds a net 10%–20% reduction in fossil emissions via Monte Carlo simulation, directly refuting any net increase in fossil-fuel use.",
+   "reason": "Applied Energy volume 305 is dated January 2022.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2021.117748"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i28-krakowski-2016",
+    "authors"
+   ],
+   "old": [
+    "Vincent Krakowski",
+    "Edi Assoumou",
+    "Vincent G. Mazauric"
+   ],
+   "new": [
+    "Vincent Krakowski",
+    "Edi Assoumou",
+    "Vincent G. Mazauric",
+    "Nadia Maïzi"
+   ],
+   "reason": "Crossref lists four authors. Nadia Maïzi was missing.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.apenergy.2016.03.094"
+  },
+  {
+   "claim_id": "clm-2026-glucksmann-04",
+   "path": [
+    "citations",
+    "cit-107",
+    "venue_or_institution"
+   ],
+   "old": "European Journal of International Law 34(4), 1007-1019",
+   "new": "European Journal of International Law 34(4), 1007-1020",
+   "reason": "Crossref gives the pages 1007-1020.",
+   "source_url": "https://api.crossref.org/works/10.1093/ejil/chad050"
+  },
+  {
+   "claim_id": "clm-2026-philippe-b2-04",
+   "path": [
+    "citations",
+    "cit-b2-s2-i22-allcott-baron-dee-2026",
+    "authors"
+   ],
+   "old": [
+    "Hunt Allcott",
+    "E. Jason Baron",
+    "Thomas S. Dee"
+   ],
+   "new": [
+    "Hunt Allcott",
+    "E. Jason Baron",
+    "Thomas S. Dee",
+    "Angela Duckworth",
+    "Matthew Gentzkow",
+    "Brian Jacob"
+   ],
+   "reason": "Crossref lists six authors. Three authors were missing.",
+   "source_url": "https://api.crossref.org/works/10.3386/w35132"
+  },
+  {
+   "claim_id": "clm-2026-retailleau-yt-01",
+   "path": [
+    "citations",
+    "cit-e776f3e2-03",
+    "year"
+   ],
+   "old": null,
+   "new": 2024,
+   "reason": "The NCES page says it was last updated in May 2024.",
+   "source_url": "https://nces.ed.gov/programs/coe/indicator/cnu"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i35-irdes-qes245-2019",
+    "authors"
+   ],
+   "old": [
+    "Paul Dourgnon",
+    "Florence Jusot",
+    "Jérôme Wittwer"
+   ],
+   "new": [
+    "Florence Jusot",
+    "Paul Dourgnon",
+    "Jérôme Wittwer",
+    "Jawhar Sarhiri"
+   ],
+   "reason": "The IRDES page lists four authors: Jusot, Dourgnon, Wittwer and Sarhiri.",
+   "source_url": "https://www.irdes.fr/recherche/2019/qes-245-le-recours-a-l-aide-medicale-de-l-etat-des-personnes-en-situation-irreguliere-en-france-enquete-premiers-pas.html"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i35-irdes-qes245-2019",
+    "title"
+   ],
+   "old": "IRDES – Le recours à l’Aide médicale de l’État des personnes en situation irrégulière en France : enquête Premiers pas (QES n° 245)",
+   "new": "Le recours à l’Aide médicale de l’État des personnes en situation irrégulière en France : premiers enseignements de l’enquête Premiers pas (QES n° 245)",
+   "reason": "The IRDES page gives this title.",
+   "source_url": "https://www.irdes.fr/recherche/2019/qes-245-le-recours-a-l-aide-medicale-de-l-etat-des-personnes-en-situation-irreguliere-en-france-enquete-premiers-pas.html"
+  },
+  {
+   "claim_id": "clm-2026-lisnard-b2-02",
+   "path": [
+    "citations",
+    "cit-b2-s2-i35-irdes-qes245-2019",
+    "url"
+   ],
+   "old": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante/2019/qes-245-le-recours-a-l-aide-medicale-de-l-etat-des-personnes-en-situation-irreguliere-en-france-enquete-premiers-pas.html",
+   "new": "https://www.irdes.fr/recherche/2019/qes-245-le-recours-a-l-aide-medicale-de-l-etat-des-personnes-en-situation-irreguliere-en-france-enquete-premiers-pas.html",
+   "reason": "The old URL now leads to QES 313. This URL leads to QES 245.",
+   "source_url": "https://www.irdes.fr/recherche/2019/qes-245-le-recours-a-l-aide-medicale-de-l-etat-des-personnes-en-situation-irreguliere-en-france-enquete-premiers-pas.html"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-03",
+   "path": [
+    "citations",
+    "cit-7acc3a62-05",
+    "url"
+   ],
+   "old": "https://juricaf.org/arret/FRANCE-CONSEILDETAT-20190201-427386",
+   "new": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2019-02-01/427386",
+   "reason": "The Conseil d’État site hosts the decision of 1 February 2019. This URL replaces the Juricaf copy.",
+   "source_url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2019-02-01/427386"
+  },
+  {
+   "claim_id": "clm-2026-melenchon-b2-03",
+   "path": [
+    "citations",
+    "cit-7acc3a62-05",
+    "venue_or_institution"
+   ],
+   "old": "Conseil d'État (juge des référés), via Juricaf",
+   "new": "Conseil d'État (juge des référés)",
+   "reason": "The primary site is the Conseil d’État.",
+   "source_url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2019-02-01/427386"
+  }
+ ]
+}

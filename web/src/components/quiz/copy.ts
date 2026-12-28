@@ -301,8 +301,7 @@ const FR_COPY: QuizCopy = {
   matchesColVeracity: "Véracité",
   matchesColPolling: "Sondages",
   veracityPendingShort: "Audit en cours",
-  pilotVeracityLabel: (count) =>
-    `Échantillon pilote · N${NNBSP}=${NNBSP}${count}`,
+  pilotVeracityLabel: (count) => `Peu d’affirmations (${count})`,
   partialCoverageCaveat: (coded, total) =>
     `Couverture partielle (${coded}/${total} propositions documentées)`,
   drawerToggleOpen: "Où vous convergez / divergez",
@@ -518,7 +517,7 @@ const EN_COPY: QuizCopy = {
   matchesColVeracity: "Veracity",
   matchesColPolling: "Polling",
   veracityPendingShort: "Audit pending",
-  pilotVeracityLabel: (count) => `Pilot sample · N = ${count}`,
+  pilotVeracityLabel: (count) => `Few claims (${count})`,
   partialCoverageCaveat: (coded, total) =>
     `Partial coverage (${coded}/${total} documented positions)`,
   drawerToggleOpen: "Where you agree / disagree",

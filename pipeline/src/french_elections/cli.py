@@ -40,6 +40,14 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+from french_elections import (
+    citation_archive,
+    citations_retier,
+    consistency_release,
+    release_exports,
+    stance_release,
+    veracity_summary,
+)
 from french_elections.audits import (
     DEFAULT_MIN_KRIPPENDORFF_ALPHA,
     DEFAULT_MIN_SYMMETRY_INDEX,
@@ -64,6 +72,7 @@ from french_elections.citations import (
     get_tier_4_orientation_disclosure,
     normalize_doi,
 )
+from french_elections.claims_v1 import cli as claims_v1_cli
 from french_elections.compass_math import compute_item_stance_variance
 from french_elections.config import (
     CORE_DOMAINS,
@@ -112,6 +121,7 @@ from french_elections.portraits import (
     render_guilloche_seal_for_preset,
     render_portrait_file,
 )
+from french_elections.retrieval import cli as retrieval_cli
 from french_elections.schemas import (
     VALID_STANCES_SEED_TIERS,
     AuditReport,
@@ -193,6 +203,14 @@ app.add_typer(youtube_app, name="youtube")
 app.add_typer(audit_app, name="audit")
 app.add_typer(export_app, name="export")
 app.add_typer(portraits_app, name="portraits")
+app.add_typer(retrieval_cli.app, name="retrieval")
+app.add_typer(claims_v1_cli.app, name="claims")
+app.add_typer(consistency_release.app, name="consistency-release")
+app.add_typer(release_exports.app, name="release-exports")
+app.add_typer(stance_release.app, name="stance-release")
+app.add_typer(veracity_summary.app, name="veracity")
+app.add_typer(citation_archive.app, name="archive")
+app.add_typer(citations_retier.app, name="retier")
 
 
 def _console() -> Console:
@@ -756,9 +774,40 @@ def polls_aggregate(
 # ---------------------------------------------------------------------------
 
 
+def _claim_types_by_context(payload: Any, envelope: Path | None = None) -> dict[str, str]:
+    """Map each context id of `_extract_citations_from_payload` to its claim type.
+
+    P3-13 (question-specific tiers) needs the claim type: a primary legal text is Tier 1
+    only for a fiscal or legal claim. A claims file carries `claim_type` on each record;
+    blind files (retrieval candidates, scorer citations) get it from the envelope.
+    """
+    types: dict[str, str] = {}
+
+    def walk(node: Any) -> None:
+        if isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, Mapping):
+            key = node.get("id") or node.get("blind_id")
+            if key and isinstance(node.get("claim_type"), str):
+                types[str(key)] = str(node["claim_type"])
+            for value in node.values():
+                if isinstance(value, (list, Mapping)):
+                    walk(value)
+
+    walk(payload)
+    if envelope is not None:
+        raw = _load_json_file(envelope, label="Blind envelope")
+        for prop in raw.get("propositions") or []:
+            if isinstance(prop, Mapping) and isinstance(prop.get("claim_type"), str):
+                types.setdefault(str(prop.get("blind_id")), str(prop["claim_type"]))
+    return types
+
+
 def _verify_citation_dry_run(
     context_id: str,
     raw: Mapping[str, Any],
+    claim_type: str | None = None,
 ) -> dict[str, Any]:
     """Run deterministic offline citation classification, DOI/URL, and Tier 4 disclosure checks."""
     cit_id = str(raw.get("id") or "<missing-id>").strip()
@@ -802,6 +851,7 @@ def _verify_citation_dry_run(
         url=url or None,
         doi=norm_doi,
         venue_or_institution=venue or None,
+        claim_type=claim_type,
     )
     registered_t4 = get_tier_4_orientation_disclosure(
         url=url or None,
@@ -876,6 +926,7 @@ async def _verify_citations_live(
     *,
     check_archive: bool,
     enable_cellar_fallback: bool = True,
+    claim_types: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Run live `CitationGate` verification across a sequence of raw citation dicts."""
     now = datetime.now(UTC)
@@ -903,7 +954,11 @@ async def _verify_citations_live(
                 )
                 continue
 
-            res = await gate.verify_citation(citation, check_archive=check_archive)
+            res = await gate.verify_citation(
+                citation,
+                check_archive=check_archive,
+                claim_type=(claim_types or {}).get(context_id),
+            )
             status = "FAIL" if not res.verified else ("WARN" if res.warnings else "PASS")
             outcome: dict[str, Any] = {
                 "context_id": context_id,
@@ -971,6 +1026,13 @@ def citations_verify(
             help="Optional destination path to write the JSON citation verification report.",
         ),
     ] = None,
+    envelope: Annotated[
+        Path | None,
+        typer.Option(
+            "--envelope",
+            help="Blind envelope: gives the claim type of each blind id (P3-13 tiers).",
+        ),
+    ] = None,
 ) -> None:
     """Verify citations in a claims, topic-briefs, or calibration JSON file.
 
@@ -986,6 +1048,7 @@ def citations_verify(
     entries = _extract_citations_from_payload(payload)
     if not entries:
         _fail(f"No citations found in {json_path}.")
+    claim_types = _claim_types_by_context(payload, envelope)
 
     if live:
         outcomes = asyncio.run(
@@ -993,10 +1056,13 @@ def citations_verify(
                 entries,
                 check_archive=check_archive,
                 enable_cellar_fallback=cellar_fallback,
+                claim_types=claim_types,
             )
         )
     else:
-        outcomes = [_verify_citation_dry_run(ctx, raw) for ctx, raw in entries]
+        outcomes = [
+            _verify_citation_dry_run(ctx, raw, claim_types.get(ctx)) for ctx, raw in entries
+        ]
 
     passed = sum(1 for item in outcomes if item["verified"])
     failed = len(outcomes) - passed
@@ -2833,6 +2899,7 @@ def validate_all(
     if stances_path.is_file() and stances_path in parsed_files:
         stances_data = parsed_files[stances_path]
         stances_errors: list[str] = []
+        stances_warnings: list[str] = []
         if not isinstance(stances_data, Mapping):
             stances_errors.append("candidate_stances_seed.json root must be a JSON object")
         else:
@@ -2903,6 +2970,16 @@ def validate_all(
                     and meta["active_candidate_ids"]
                     else discovered_cands
                 )
+                # Owner exceptions to the variance rule D20 (the deepen item must separate the
+                # candidates). Each entry names the decision that accepts it.
+                raw_exceptions = (
+                    meta.get("deepen_variance_exceptions") if isinstance(meta, Mapping) else None
+                )
+                variance_exceptions: dict[str, str] = (
+                    {str(k): str(v) for k, v in raw_exceptions.items()}
+                    if isinstance(raw_exceptions, Mapping)
+                    else {}
+                )
                 for q_item in quiz_models:
                     if q_item.tier != QuizTier.DEEPEN_POOL or q_item.id not in validated_stances:
                         continue
@@ -2911,7 +2988,14 @@ def validate_all(
                         update={"candidate_positions": validated_stances[q_item.id]}
                     )
                     var = compute_item_stance_variance(hydrated, active_ids)
-                    if var < MIN_DEEPEN_STANCE_VARIANCE:
+                    if var < MIN_DEEPEN_STANCE_VARIANCE and q_item.id in variance_exceptions:
+                        deepen_checked -= 1
+                        stances_warnings.append(
+                            f"{q_item.id}: deepen stance variance {var:.4f} < "
+                            f"{MIN_DEEPEN_STANCE_VARIANCE:.2f}, owner exception "
+                            f"({variance_exceptions[q_item.id]})"
+                        )
+                    elif var < MIN_DEEPEN_STANCE_VARIANCE:
                         stances_errors.append(
                             f"{q_item.id}: deepen stance variance {var:.4f} < "
                             f"{MIN_DEEPEN_STANCE_VARIANCE:.2f}"
@@ -2926,14 +3010,15 @@ def validate_all(
                     if deepen_checked
                     else ""
                 )
+                detail = (
+                    f"{len(validated_stances)} items (quiz_tier={seed_tier}, "
+                    f"{total_slots} slots: {coded_slots} coded / {null_slots} null"
+                    f"{deepen_note})"
+                )
+                if stances_warnings:
+                    detail += "; " + "; ".join(stances_warnings)
                 checks.append(
-                    (
-                        "Candidate Stances Seed",
-                        "PASS",
-                        f"{len(validated_stances)} items (quiz_tier={seed_tier}, "
-                        f"{total_slots} slots: {coded_slots} coded / {null_slots} null"
-                        f"{deepen_note})",
-                    )
+                    ("Candidate Stances Seed", "WARN" if stances_warnings else "PASS", detail)
                 )
     else:
         checks.append(
