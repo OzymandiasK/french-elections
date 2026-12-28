@@ -6,10 +6,10 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ## [Unreleased] — verification first (branch `claude/veracity-home`, local, waits for the owner's review)
 
-The site now says first what it does: it checks statements against public evidence. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
+The site now says first what it does: it checks statements against official figures, studies and the law. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
 
 ### Changed — home page
-- The home page opens with one question ("Ils l'ont dit. Est-ce vrai ?") and one checked statement with its answer. The reader can ask for another statement, one from each candidate in turn, and give a view before the answer (D51).
+- The home page opens with one question ("Présidentielle 2027 : qui dit vrai ?") and one checked statement with its answer. The reader can ask for another statement, one from each candidate in turn, and give a view before the answer (D51).
 - One field shows all scored statements from "contradicted" to "confirmed". Then come the subjects and the candidates in alphabetical order.
 - The compass moves to `/boussole`.
 

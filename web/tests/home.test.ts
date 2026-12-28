@@ -65,8 +65,8 @@ describe("home: counts from the data", () => {
 
 describe("home: words for readers", () => {
   it("asks the question of the site in the title", () => {
-    assert.equal(`${HOME_COPY.fr.titleSaid} ${HOME_COPY.fr.titleTrue}`, "Ils l’ont dit. Est-ce vrai\u202F?");
-    assert.equal(`${HOME_COPY.en.titleSaid} ${HOME_COPY.en.titleTrue}`, "They said it. Is it true?");
+    assert.equal(`${HOME_COPY.fr.titleSubject} ${HOME_COPY.fr.titleQuestion}`, "Présidentielle 2027\u202F: qui dit vrai\u202F?");
+    assert.equal(`${HOME_COPY.en.titleSubject} ${HOME_COPY.en.titleQuestion}`, "French election 2027: who is telling the truth?");
   });
 
   it("uses French typography and no forbidden words", () => {

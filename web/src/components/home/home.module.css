@@ -20,9 +20,8 @@
 }
 
 /* The question carries the ochre line of the tested words: the title is annotated too. */
-.titleTrue {
+.titleQuestion {
   font-style: italic;
-  white-space: nowrap;
   text-decoration-line: underline;
   text-decoration-color: var(--ochre);
   text-decoration-thickness: max(2px, 0.055em);
@@ -30,13 +29,22 @@
   text-decoration-skip-ink: none;
 }
 
+/* Each part of the title stays on one line. Screens under 360 px are too narrow for this. */
+@media (min-width: 360px) {
+  .titleSubject,
+  .titleQuestion {
+    white-space: nowrap;
+  }
+}
+
 .lede {
   margin: 0.8rem 0 0;
-  max-width: 46rem;
+  max-width: 60rem;
   font-family: var(--font-serif);
   font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.24rem);
   line-height: 1.42;
   color: var(--ink-muted);
+  text-wrap: balance;
 }
 
 /* ---------- The series of the day ---------- */

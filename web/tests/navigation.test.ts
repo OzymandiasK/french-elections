@@ -78,8 +78,8 @@ describe("page titles for the new pages", () => {
   });
 
   it("asks the question of the site in the home title", () => {
-    assert.ok(messages("fr").meta?.homeTitle?.startsWith("Ils l’ont dit. Est-ce vrai\u202F?"));
-    assert.ok(messages("en").meta?.homeTitle?.startsWith("They said it. Is it true?"));
+    assert.ok(messages("fr").meta?.homeTitle?.startsWith("Présidentielle 2027\u202F: qui dit vrai\u202F?"));
+    assert.ok(messages("en").meta?.homeTitle?.startsWith("French election 2027: who is telling the truth?"));
   });
 });
 

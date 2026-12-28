@@ -8,9 +8,9 @@ import type { AppLocale } from "@/i18n/routing";
 const N = "\u202F";
 
 export interface HomeCopy {
-  /** The title in two parts. The second part gets the ochre line. */
-  titleSaid: string;
-  titleTrue: string;
+  /** The title in two parts: the election, then the question. The question gets the ochre line. */
+  titleSubject: string;
+  titleQuestion: string;
   /** Sub-headline with the counts from the data. */
   lede: (checked: number, candidates: number) => string;
   seriesLabel: string;
@@ -40,11 +40,11 @@ const plural = (n: number, one: string, many: string) => `${n}${"\u00A0"}${n > 1
 
 export const HOME_COPY: Record<AppLocale, HomeCopy> = {
   fr: {
-    titleSaid: "Ils l’ont dit.",
-    titleTrue: `Est-ce vrai${N}?`,
+    titleSubject: `Présidentielle 2027${N}:`,
+    titleQuestion: `qui dit vrai${N}?`,
     lede: (checked, candidates) =>
       `${plural(checked, "affirmation", "affirmations")} de ${candidates}${"\u00A0"}candidats, ` +
-      "confrontées une à une aux preuves publiques.",
+      "confrontées une à une aux chiffres officiels, aux études et au droit.",
     seriesLabel: "Une affirmation de chaque candidat, tour à tour",
     position: (index, total) => `${index} sur ${total}`,
     next: "Une autre affirmation",
@@ -68,10 +68,10 @@ export const HOME_COPY: Record<AppLocale, HomeCopy> = {
     methodLink: "Lire la méthode",
   },
   en: {
-    titleSaid: "They said it.",
-    titleTrue: "Is it true?",
+    titleSubject: "French election 2027:",
+    titleQuestion: "who is telling the truth?",
     lede: (checked, candidates) =>
-      `${checked} statements by ${candidates} candidates, each one tested against public evidence.`,
+      `${checked} statements by ${candidates} candidates, each one checked against official figures, studies and the law.`,
     seriesLabel: "One statement from each candidate, in turn",
     position: (index, total) => `${index} of ${total}`,
     next: "Another statement",

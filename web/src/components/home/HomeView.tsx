@@ -39,7 +39,8 @@ export function HomeView({
     <div className={styles.home}>
       <header className={styles.head}>
         <h1 className={styles.title}>
-          {copy.titleSaid} <span className={styles.titleTrue}>{copy.titleTrue}</span>
+          <span className={styles.titleSubject}>{copy.titleSubject}</span>{" "}
+          <span className={styles.titleQuestion}>{copy.titleQuestion}</span>
         </h1>
         <p className={styles.lede}>{copy.lede(checkedCount, candidateCount)}</p>
       </header>

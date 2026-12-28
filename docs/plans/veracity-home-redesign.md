@@ -15,7 +15,7 @@ Models: Gemini Carbon High for the brainstorm (Carbon has no Extra High level in
 
 | # | Decision | Reason |
 |---|---|---|
-| 1 | The home title is a question: "Ils l'ont dit. Est-ce vrai ?" | It says the goal in six words. A question makes no accusation. |
+| 1 | The home title is a question: "Présidentielle 2027 : qui dit vrai ?" (changed on 2026-12-28; before: "Ils l'ont dit. Est-ce vrai ?"). | The owner wants a title that is clear for a first visit. It names the election and the goal. |
 | 2 | One statement fills the first screen. Its verdict shows at once. | A reader sees a complete check in 5 seconds. |
 | 3 | The form is a note in the margin. The tested words have an ochre line. The note gives the answer and one sentence of evidence. | The form comes from the content: a text and its correction. |
 | 4 | One question for each statement: "Les preuves confirment-elles cette affirmation ?" Five answers: Non, Plutôt non, En partie, Plutôt oui, Oui. | A question for each type turns some answers around (example: `clm-2026-retailleau-03`, found by Carbon). |
