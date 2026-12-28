@@ -4,7 +4,9 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
-## [Unreleased] — verification first (branch `claude/veracity-home`, local, waits for the owner's review)
+## [v0.3.5] — verification first (2026-12-28)
+
+This is the first public release after v0.3.0.1. It also brings v0.3.1 to v0.3.4, which had no release of their own.
 
 The site now says first what it does: it checks statements against official figures, studies and the law. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
 
@@ -30,7 +32,7 @@ The site now says first what it does: it checks statements against official figu
 ### Removed
 - The video facade component of the candidate pages. The statement page loads a video only when the reader asks.
 
-## [v0.3.4] — release candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
+## [v0.3.4] — no separate release, part of v0.3.5
 
 Owner decision 2026-12-21: v0.3.3 and v0.3.4 go out together as v0.3.4. The live site is on v0.3.0, so this release also brings v0.3.1 and v0.3.2.
 
@@ -63,7 +65,7 @@ Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recover
 - Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.4. Not published.
 - Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Cost: 0.27 USD Anthropic API (coder A, 2 batches) and 0.38 USD Vertex AI (G11).
 
-## [v0.3.3] — no separate release, part of v0.3.4
+## [v0.3.3] — no separate release, part of v0.3.5
 
 Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
 
@@ -97,7 +99,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 
 ---
 
-## [v0.3.2] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+## [v0.3.2] — no separate release, part of v0.3.5
 
 ### Added — 46 new blind-scored claims (retrieval protocol v1, part B, Batch 004)
 - **Selection:** extracts of the frozen part A corpus, marked twice (majority of three markers), at most one claim for each candidate and domain, in a seeded order (protocol 11.1). Neutral rewrite (Q1) and meaning check (Q2).
@@ -117,7 +119,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 
 ---
 
-## [v0.3.1] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+## [v0.3.1] — no separate release, part of v0.3.5
 
 ### Changed — stance values from retrieval protocol v1, part A
 - 480 cells (40 items × 12 candidates) coded again from a frozen corpus with exact quotes: 361 values, 119 `null`. Two blind coders (Opus 5.5 medium, `gemini-helium-high`), agreement alpha 0.973, kappa 0.827; differences decided by Neon Medium.

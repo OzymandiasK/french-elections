@@ -791,6 +791,26 @@ Limits:
 
 Conclusion: the stored text is not the limit. Part B read only the text near the 40 quiz questions (855 marks, 46 claims). A complete reading can give many more claims without a new search.
 
+## Test of value rule v2 (deviation 51), 2026-12-27
+
+- **Input:** the 375 cells with a value at `f08a3a7`; 820 passages that passed the source check. Rule, limits and scripts committed first: `d8576b9` (before any reading). Folder `$R/value_rule_v2/`. `tasks.jsonl` `2fa53fca87e2`, `key.json` `06a6d5003cc9`.
+- **Control:** rule v1 in the new code gives the 375 values of the site again.
+- **Reader 1:** Claude Sonnet 5.6, 6 subagents, 856,387 tokens, 375 of 375. **Reader 2:** `gemini-4-neon-high` through agy, 12 runs, 375 of 375. Each proof is text of its own task (375 and 375).
+- **Agreement:** same answer 305 of 375; at most half a step apart in all 324 cells with two numbers. `readers.jsonl` `6bef854261ba`.
+- **Distance of rule v1 to the readings:** 0.1845 steps of the scale (all cells).
+
+| Part | Cells changed / removed | Distance v1 → new | `cannot_say` in removed cells | Agreement effect, mean / maximum (v1: 29.1 / 53.6) | Verdict |
+|---|---:|---|---|---|---|
+| `refusal` | 6 / 0 | 0.75 → 0.42 | - | 27.8 / 53.6 | pass |
+| `silence` | 0 / 55 | - | 38 of 110 | 25.1 / 50.0 | fail (b), (g) |
+| `cap` | 12 / 0 | 0.29 → 0.21 | - | 29.0 / 55.4 | fail (e) |
+| `order` | 2 / 0 | 0.25 → 0.25 | - | 28.5 / 53.6 | fail (a) |
+| `strict_silence` (diagnosis) | 0 / 139 | - | 62 of 278 | 26.0 / 50.0 (4 candidates only) | fail (b), (d), (g) |
+
+- **Exploratory scripts after the results:** `explore.py`, `narrow.py`. See deviation 51 (result).
+- **27 cells where both readers say `cannot_say`:** attal q-deep-20; dupont-aignan q-core-14, q-deep-01, q-deep-02, q-deep-20; glucksmann q-core-05, q-core-08, q-deep-20; lepen q-core-08, q-deep-02, q-deep-20; philippe q-deep-19; retailleau q-core-08, q-deep-24; riner q-core-02, q-core-05; roussel q-core-05, q-deep-08; villepin q-core-03, q-core-06, q-deep-01, q-deep-17, q-deep-20; zemmour q-core-05, q-deep-02, q-deep-16, q-deep-20. Without them each ranked candidate keeps 21 values or more.
+- **Site:** no value, seed or bundle changed. **Cost:** 0 USD on APIs.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -838,5 +858,6 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - 2026-12-20 19:04 UTC: fixes after the Carbon review (deviation 44).
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
 - 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.
+- 2026-12-27 15:50 UTC: test of value rule v2 (deviation 51).
 - 2026-12-27 16:03 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
 - 2026-12-27 16:35 UTC: correction of 69 quote kinds in the display text (`direct` to `programme`).

@@ -1,6 +1,6 @@
 # Plan: a site that says clearly what it checks (veracity home)
 
-Date: 2026-12-27. Status: built and tested. It waits for the owner's review. Branch: `claude/veracity-home`, cut from `d8576b9` (local, not pushed).
+Date: 2026-12-27. Status: built and tested. The owner asked for the release on 2026-12-28 (v0.3.5). Branch: `claude/veracity-home`, cut from `d8576b9`.
 Run folder: `/Users/alexk/.cache/tandem/french-elections-veracity-home-2026-12-27-1626` (Carbon answers, briefs, screenshots).
 Models: Gemini Carbon High for the brainstorm (Carbon has no Extra High level in `agy`). Claude Opus 5.5 medium for the implementation (owner request).
 
