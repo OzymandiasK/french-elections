@@ -1,6 +1,6 @@
 import type { AppLocale } from "@/i18n/routing";
 import type { LikertValue, PolicyDomain } from "@/lib/schemas";
-import type { QuoteLevel } from "@/lib/positions";
+import type { MixedReason, QuoteLevel } from "@/lib/positions";
 
 /** Texts for the positions section and the dossier menu. French typography: \u202F before : ; ! ? %. */
 export interface PositionsCopy {
@@ -10,6 +10,8 @@ export interface PositionsCopy {
   notGraded: string;
   groupCount: (questions: number, positions: number) => string;
   stance: Record<"-1" | "-0.5" | "0" | "0.5" | "1" | "none", string>;
+  /** Why a position is mixed. One sentence under the word "Partagé". */
+  mixedReason: Record<MixedReason, string>;
   level: Record<QuoteLevel, string>;
   /** Label of a press sentence that holds the words of the person. */
   reported: string;
@@ -48,6 +50,12 @@ const FR: PositionsCopy = {
     "-0.5": "Plutôt pas d’accord",
     "-1": "Pas d’accord",
     none: "Pas de position trouvée",
+  },
+  mixedReason: {
+    condition_refused:
+      "Soutient une partie de la proposition, mais refuse l’une de ses conditions.",
+    both_sides: "Soutient une partie de la proposition et en rejette une autre.",
+    middle: "Défend une position intermédiaire.",
   },
   level: {
     S1: "Ses mots",
@@ -100,6 +108,11 @@ const EN: PositionsCopy = {
     "-0.5": "Somewhat disagree",
     "-1": "Disagree",
     none: "No position found",
+  },
+  mixedReason: {
+    condition_refused: "Supports part of the proposal, but refuses one of its conditions.",
+    both_sides: "Supports one part of the proposal and rejects another.",
+    middle: "Takes a middle position.",
   },
   level: {
     S1: "In their words",

@@ -549,13 +549,13 @@ describe("Phase 7A — Promoted S1 & S3 canonical corpus hydration", () => {
     }
   });
 
-  it("hydrates the 4-pillar audit-v0.3.4 report with 0 blocking gaps and riner partial-program caveat", () => {
+  it("hydrates the 4-pillar audit-v0.3.6 report with 0 blocking gaps and riner partial-program caveat", () => {
     const corpus = getCorpusData();
     const audit = corpus.auditReport;
     assert.ok(audit, "Expected data/exports/latest/audit_report.json to hydrate");
 
-    assert.equal(audit.report_id, "audit-v0.3.4");
-    assert.equal(audit.corpus_version, "0.3.4");
+    assert.equal(audit.report_id, "audit-v0.3.6");
+    assert.equal(audit.corpus_version, "0.3.6");
     assert.equal(audit.total_candidates, 12);
     assert.equal(audit.total_claims, 151);
     assert.equal(audit.total_citations, 1129);

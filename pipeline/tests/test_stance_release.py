@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from french_elections import stance_release as sr
+from french_elections.retrieval import core
 from french_elections.typography import check_french_typography
 
 SEEDS = Path(__file__).resolve().parents[2] / "data" / "seeds"
@@ -329,3 +330,126 @@ def test_build_evidence_lists_the_later_supplement_hashes() -> None:
     two = sr.build_evidence(ev, "abc", [], "h1", more=["h2"])
     assert two["supplement_sha256"] == "h1"
     assert two["supplement_sha256_more"] == ["h2"]
+
+
+CONDITION_CLAUSES = {
+    "q-1": [
+        {"id": "A", "kind": "independent", "core": True},
+        {"id": "B", "kind": "independent", "core": False},
+        {"id": "M", "kind": "means_of_A"},
+        {"id": "X", "kind": "concession"},
+    ]
+}
+
+
+def _condition_cell(value: float, reason: str, **final: str) -> dict[str, Any]:
+    cell = _sup_cell("a|q-1", value)
+    codes = {k: {"a": None, "b": None, "final": final.get(k)} for k in "ABMX"}
+    quote = {"text": "x", "url": "https://a.fr/1", "date": "2026-12-19", "level": "S2"}
+    return {
+        **cell,
+        "item_id": "q-1",
+        "value_reason": reason,
+        "clause_codes": codes,
+        "quote": quote,
+        "quotes_other_side": [],
+    }
+
+
+@pytest.mark.parametrize("codes", [{"X": "oppose"}, {"X": "oppose_partial"}, {"M": "balance"}])
+def test_refused_condition_sets_support_in_part_to_zero(codes: dict[str, str]) -> None:
+    cell = _condition_cell(0.5, "support_part", A="support_partial", **codes)
+    other = {"text": "y", "url": "https://a.fr/2"}
+    rows = [{"cell": "a|q-1", "quotes_other_side": [other]}]
+    out = sr.apply_refused_condition({"cells": [cell]}, CONDITION_CLAUSES, rows)["cells"][0]
+    assert out["value"] == 0.0 and out["value_reason"] == sr.REFUSED_REASON
+    assert out["quote"] == cell["quote"] and out["quotes_other_side"] == [other]
+    assert "refused_condition" in out["flags"]
+    entry = sr.stance_entry(out, None)
+    assert entry["stance"] == 0.0
+    assert entry["source_urls"] == ["https://a.fr/1", "https://a.fr/2"]
+    assert "refusent le moyen" in entry["rationale"]["fr"]
+    assert "refuse the means" in entry["rationale"]["en"]
+    assert not check_french_typography(entry["rationale"]["fr"])
+
+
+@pytest.mark.parametrize(
+    ("value", "reason", "codes"),
+    [
+        (0.5, "support_part", {"A": "support_partial"}),
+        (0.5, "support_part", {"A": "support_partial", "X": "support"}),
+        # Another independent demand is not a condition (glucksmann q-deep-25).
+        (0.5, "support_part", {"A": "support_partial", "B": "oppose"}),
+        # Rule v1 already lowered this value for the refused condition.
+        (0.5, "support_without_means_or_concession", {"A": "support", "X": "oppose"}),
+        (-0.5, "oppose_part", {"A": "oppose_partial", "X": "oppose"}),
+    ],
+)
+def test_refused_condition_leaves_other_cells(
+    value: float, reason: str, codes: dict[str, str]
+) -> None:
+    ev = {"cells": [_condition_cell(value, reason, **codes)]}
+    assert sr.apply_refused_condition(ev, CONDITION_CLAUSES, [])["cells"][0] is ev["cells"][0]
+    # A row cannot select a cell.
+    with pytest.raises(ValueError, match="does not change"):
+        sr.apply_refused_condition(
+            ev, CONDITION_CLAUSES, [{"cell": "a|q-1", "quotes_other_side": []}]
+        )
+
+
+def test_refused_condition_needs_a_row_for_each_cell() -> None:
+    cell = _condition_cell(0.5, "support_part", A="support_partial", X="oppose")
+    with pytest.raises(ValueError, match="no refused-condition row"):
+        sr.apply_refused_condition({"cells": [cell]}, CONDITION_CLAUSES, [])
+
+
+def test_seeds_hold_the_rule_of_the_refused_condition() -> None:
+    before = {
+        (r["candidate_id"], item): r["stance"]
+        for item, rows in json.loads(
+            (Path(__file__).parent / "fixtures" / "stances_v034.json").read_text(encoding="utf-8")
+        )["stances_by_quiz_item"].items()
+        for r in rows
+    }
+    cells = _load("stance_evidence.json")["cells"]
+    clauses = {i["id"]: i["clauses"] for i in core.load_json(core.CODEBOOK_PATH)["items"]}
+    changed = {}
+    for c in cells:
+        codes = {k: v["final"] for k, v in c["clause_codes"].items()}
+        if c["value"] == 0.5 and c["value_reason"] == "support_part":
+            assert not sr.refused_conditions(clauses[c["item_id"]], codes), c["cell"]
+        if c["value"] != before[(c["candidate_id"], c["item_id"])]:
+            changed[c["cell"]] = (before[(c["candidate_id"], c["item_id"])], c["value"])
+    assert changed == {
+        "attal|q-deep-15": (0.5, 0.0),
+        "glucksmann|q-core-03": (0.5, 0.0),
+        "lepen|q-deep-06": (0.5, 0.0),
+        "philippe|q-core-09": (0.5, 0.0),
+        "villepin|q-deep-06": (0.5, 0.0),
+    }
+
+
+def test_quote_dates_mark_each_quote_and_correct_the_cell_flag() -> None:
+    cell = _condition_cell(0.0, "mixed_equal")
+    other = {"text": "y", "url": "https://a.fr/2", "date": "2026-10-01"}
+    cell |= {"quotes_other_side": [other], "flags": ["changed", "date_estimated"]}
+    ev = {"cells": [cell, _sup_cell("a|q-2", None)]}
+    row = {"cell": "a|q-1", "quote": False, "quotes_other_side": [True]}
+    out = sr.apply_quote_dates(ev, [row])["cells"]
+    assert out[0]["quote"]["date_estimated"] is False
+    assert out[0]["quotes_other_side"][0]["date_estimated"] is True
+    assert out[0]["flags"] == ["changed"] and out[0]["value"] == 0.0
+    assert "Citation datée du 19 décembre 2026" in sr.rationale(out[0])["fr"]
+    assert out[1] is ev["cells"][1]
+    with pytest.raises(ValueError, match="does not fit"):
+        sr.apply_quote_dates(ev, [{**row, "quotes_other_side": []}])
+    with pytest.raises(ValueError, match="does not fit"):
+        sr.apply_quote_dates(ev, [])
+
+
+def test_seeds_say_for_each_quote_if_the_date_is_estimated() -> None:
+    for c in _load("stance_evidence.json")["cells"]:
+        if c["quote"] is None:
+            continue
+        assert c["quote"]["date_estimated"] == ("date_estimated" in c["flags"]), c["cell"]
+        assert all(isinstance(q["date_estimated"], bool) for q in c["quotes_other_side"])

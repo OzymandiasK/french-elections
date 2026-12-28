@@ -811,6 +811,40 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - **27 cells where both readers say `cannot_say`:** attal q-deep-20; dupont-aignan q-core-14, q-deep-01, q-deep-02, q-deep-20; glucksmann q-core-05, q-core-08, q-deep-20; lepen q-core-08, q-deep-02, q-deep-20; philippe q-deep-19; retailleau q-core-08, q-deep-24; riner q-core-02, q-core-05; roussel q-core-05, q-deep-08; villepin q-core-03, q-core-06, q-deep-01, q-deep-17, q-deep-20; zemmour q-core-05, q-deep-02, q-deep-16, q-deep-20. Without them each ranked candidate keeps 21 values or more.
 - **Site:** no value, seed or bundle changed. **Cost:** 0 USD on APIs.
 
+## Rule of the refused condition (deviation 52), 2026-12-28
+
+Goal: apply the narrow form of the part `refusal` (deviation 51) to the positions. Owner: "Yes, change the five".
+
+| Item | Value |
+|---|---|
+| Rule | value +0.5 with the reason `support_part`, and a means or a concession with the final code `balance` or `oppose*` → 0 |
+| Code | `stance_release.apply_refused_condition`, commit `cb90ce1` (before the rule was applied) |
+| Selection | from the published clause codes; the codes after the source check give the same 5 cells |
+| Quote script | `value_rule_v2/apply_narrow.py` `faf9d74477b4`; output `refused_condition.json` `12090e3c7eb1` (locked) |
+| Cells | attal q-deep-15, glucksmann q-core-03, lepen q-deep-06, philippe q-core-09, villepin q-deep-06 |
+| Second quote | attal (programme, prisons), glucksmann (site, efforts of the richest first), lepen (site, rule on the deficit), villepin (programme, deficit below 3 % in 2031); philippe: the public quote holds both parts |
+| Gates | main-run quotes: G5 (the page answers) from the run; attal has no Wayback copy (G6 never removes a quote). New lepen page: G5 and G6 pass on 2026-12-28 |
+| Values | 375 values, 105 `null` (no change of the counts) |
+| CHES (9 candidates) | mean distance 0.2069 → 0.2107; X Spearman 0.867 → 0.833; Y Spearman 0.983 → 0.983 |
+| Item variance (D20, limit 0.15) | q-core-03 0.561 → 0.583; q-core-09 0.322 → 0.310; q-deep-06 0.400 → 0.340; q-deep-15 0.444 → 0.395 |
+| Seeds | `candidate_stances_seed.json` `453a4291f935`, `stance_evidence.json` `3c1ea76c1887` (at `ec0576c`; see the next section for the later files) |
+| Bundle v0.3.6 | manifest `3a19509d8fbd`, candidates `1b8a341c43cb`, audit `9e286f53a8be` |
+| Models and cost | no model call; 0 USD |
+
+- **Why v0.3.6:** v0.3.5 went live on 2026-12-28 with the positions of v0.3.4. The v0.3.4 bundle is a record of that state, so it does not change.
+- **Base:** `origin/main` (`bd67893`, v0.3.5) is merged into the branch (`96cb112`), locally.
+
+### Date mark of each quote (2026-12-28)
+
+Goal: show the second quote of a mixed position on the candidate page with a correct date mark. Owner: "Show both quotes".
+
+- **Problem:** the flag `date_estimated` of a cell speaks about one statement. 6 of the 16 second quotes have an exact date while the flag says "estimated".
+- **Script:** `value_rule_v2/quote_dates.py`; output `quote_dates.json` `d24982e76173` (locked). It finds the statement of each quote by cell, text and date, and reads the flag of this statement.
+- **Special case:** attal q-deep-03 has the date of the official page (deviation 46), so its date is exact.
+- **Found:** the flag was wrong for the first quote of 3 of 375 cells: lisnard q-deep-23 and retailleau q-deep-24 (exact, shown as estimated), villepin q-core-03 (estimated, shown as exact). Cause: the source check (deviation 50) replaced their quotes but not the flag. The flag and the rationale are now correct.
+- **Second quotes:** all 16 passed the source check of deviation 50. Gate G8 (French typography) now also reads them.
+- **Seeds:** `candidate_stances_seed.json` `cd00ddc8127c` (3 rationales change, no value), `stance_evidence.json` `58765287d7f6`. The bundle v0.3.6 does not hold the rationales, so it does not change.
+
 ## 3. Cost so far
 
 | Account | Spent |
@@ -861,3 +895,5 @@ Conclusion: the stored text is not the limit. Part B read only the text near the
 - 2026-12-27 15:50 UTC: test of value rule v2 (deviation 51).
 - 2026-12-27 16:03 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
 - 2026-12-27 16:35 UTC: correction of 69 quote kinds in the display text (`direct` to `programme`).
+- 2026-12-28 20:57 UTC: rule of the refused condition (deviation 52); seeds and bundle v0.3.6.
+- 2026-12-28 21:12 UTC: date mark of each quote; second quotes on the candidate pages.
