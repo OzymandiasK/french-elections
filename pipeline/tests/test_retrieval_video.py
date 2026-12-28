@@ -172,15 +172,17 @@ def test_only_verified_video_statements_go_to_the_packets() -> None:
 
 
 def test_the_command_needs_yes_and_a_limit_of_20_usd_or_less(tmp_path: Path) -> None:
+    from click import unstyle
     from typer.testing import CliRunner
 
     from french_elections.cli import app
 
+    # GitHub Actions turns the colours on. A colour code can split "--yes".
     base = ["retrieval", "--run-dir", str(tmp_path), "video-ask"]
     result = CliRunner().invoke(app, [*base, "--limit-usd", "5"])
-    assert result.exit_code != 0 and "--yes" in result.output
+    assert result.exit_code != 0 and "--yes" in unstyle(result.output)
     result = CliRunner().invoke(app, [*base, "--limit-usd", "25", "--yes"])
-    assert result.exit_code != 0 and "20 or less" in result.output
+    assert result.exit_code != 0 and "20 or less" in unstyle(result.output)
 
 
 def test_a_speaker_named_without_a_banner_or_words_does_not_agree(tmp_path: Path) -> None:
