@@ -415,16 +415,17 @@ const FR_COPY: MethodologyCopy = {
   pollingNote:
     "Chaque vague intégrée conserve obligatoirement le nom de l’institut agréé par la Commission des sondages, le commanditaire, les dates de terrain, la taille d’échantillon n, la méthode d’échantillonnage et la marge d’erreur à 95\u202F%.",
 
-  privacyKicker: "7 · Vie privée et conformité CNIL",
-  privacyTitle: "Architecture zéro donnée personnelle (RGPD art. 9)",
+  privacyKicker: "7 · Vie privée",
+  privacyTitle: "Ce que le quiz envoie, ce qui est conservé",
   privacyCommitments: [
-    { label: "Aucun traceur ni compte", value: "Zéro cookie publicitaire ou analytique, zéro authentification, zéro stockage d’adresse IP" },
-    { label: "Calcul 100\u202F% local du quiz", value: "Les réponses politiques restent strictement dans le navigateur de l’utilisateur" },
-    { label: "Seuil statistique CNIL", value: "Les distributions agrégées volontaires ne s’affichent qu’à partir de N ≥ 25 participations" },
+    { label: "Ni compte ni cookie", value: "Aucun compte, aucun traceur, aucun cookie déposé par ce site" },
+    { label: "Journal de 30 jours", value: "Google Cloud garde l’adresse IP, l’heure et le navigateur de chaque requête, pas les réponses" },
+    { label: "Envoi des réponses", value: "Le résultat est calculé dans le navigateur. Quand il s’affiche, les réponses, la position et le premier candidat sont envoyés à des compteurs" },
+    { label: "Seuil de 25 participations", value: "Les distributions agrégées volontaires ne s’affichent qu’à partir de N ≥ 25 participations" },
     { label: "Échantillon non représentatif", value: "Mention systématique distinguant les répondants volontaires d’un sondage représentatif" },
   ],
   privacyNote:
-    "Les opinions politiques constituent une catégorie particulière de données au sens de l’article 9 du RGPD. La contribution statistique anonyme au quiz demeure strictement facultative, réduite à une cellule quantifiée de grille 20×20 dépourvue de tout identifiant individuel.",
+    "Les opinions politiques sont des données sensibles au sens de l’article 9 du RGPD. L’envoi est automatique quand les résultats s’affichent. Les compteurs ne contiennent ni nom ni adresse IP, mais avec peu de participants ils peuvent refléter une seule personne.",
 
   auditSuiteHeading: "Suite d’auto-audit épistémique en direct",
   auditSuiteLead:
@@ -861,16 +862,17 @@ const EN_COPY: MethodologyCopy = {
   pollingNote:
     "Every ingested wave preserves the Commission des sondages–certified institute, commissioner, fieldwork start/end dates, sample size n, sampling methodology, and 95% margin of error.",
 
-  privacyKicker: "7 · Privacy & CNIL Compliance",
-  privacyTitle: "Zero-PII architecture (GDPR Art. 9)",
+  privacyKicker: "7 · Privacy",
+  privacyTitle: "What the quiz sends and what is kept",
   privacyCommitments: [
-    { label: "Zero trackers or accounts", value: "No advertising or analytics cookies, no user accounts, zero IP address storage" },
-    { label: "100% client-side quiz math", value: "Political quiz responses stay strictly on the reader’s device" },
-    { label: "CNIL statistical gate", value: "Aggregate opt-in respondent distributions display only once N ≥ 25 submissions are reached" },
+    { label: "No accounts, no cookies", value: "No user accounts, no trackers, no cookies set by this site" },
+    { label: "30-day log", value: "Google Cloud keeps the IP address, time and browser of each request, not the answers" },
+    { label: "Sending of answers", value: "The result is computed in the browser. When it opens, the answers, the position and the closest candidate are sent to counters" },
+    { label: "25-response threshold", value: "Aggregate opt-in respondent distributions display only once N ≥ 25 submissions are reached" },
     { label: "Non-representative disclosure", value: "Explicitly distinguishes voluntary web respondents from representative national polls" },
   ],
   privacyNote:
-    "Political opinions are special-category data under GDPR Article 9. Any opt-in anonymous statistical contribution from the quiz is strictly optional and quantized to a 20×20 grid cell carrying zero personal identifiers.",
+    "Political opinions are sensitive data under GDPR Article 9. Sending is automatic when the results open. The counters contain no name or IP address, but with few participants they can reflect a single person.",
 
   auditSuiteHeading: "Live epistemic self-audit suite",
   auditSuiteLead:

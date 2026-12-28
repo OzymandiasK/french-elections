@@ -1,5 +1,7 @@
 # Session 5 — Web Production Hardening (Legal/LCEN, SEO, CSP/HSTS, reCAPTCHA Frontend, Low-Coverage & Min-N UX, Parliamentary & GCS Hydration)
 
+> **Correction (2026-12-27):** This document is a record of its date. Its "zero IP", "zero PII", "anonymous" and "CNIL compliant" statements about the quiz are not correct. The browser sends the answers when the results open. The Google Cloud request log keeps the IP address and time of each request for 30 days. Read [`../../docs/architecture.md`](../../docs/architecture.md) §2.3.
+
 **Wave:** Wave 1 (Parallel — ONLY Wave 1 session touching `web/`, safe alongside Sessions 1, 2, 3, 4, 6)  
 **Target Model:** Gemini 4 Neon (Extra High) with `/swarm`  
 **Workspace:** `/Users/alexk/Documents/DataScience/french-elections`  

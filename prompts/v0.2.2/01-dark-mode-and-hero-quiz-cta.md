@@ -1,5 +1,7 @@
 # `v0.2.2` — Editorial Dark Mode (*Édition Nuit*) & Hero `« Découvrir mon candidat »` Quiz CTA
 
+> **Correction (2026-12-27):** This document is a record of its date. Its "zero IP", "zero PII", "anonymous" and "CNIL compliant" statements about the quiz are not correct. The browser sends the answers when the results open. The Google Cloud request log keeps the IP address and time of each request for 30 days. Read [`../../docs/architecture.md`](../../docs/architecture.md) §2.3.
+
 **Target Model:** Gemini 4 Neon (Extra High) with `/swarm`  
 **Workspace:** `/Users/alexk/Documents/DataScience/french-elections`  
 **Design System Reference:** [`docs/design-taste-research.md`](../../docs/design-taste-research.md) (12 Anti-Slop Design Laws), [`web/src/app/globals.css`](../../web/src/app/globals.css)

@@ -288,7 +288,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Levez les masques pour accéder à la fiche complète et aux registres parlementaires nominatifs.",
       maskWhisperOff: "Révéler les portraits, les noms et les familles politiques.",
       youtube: {
-        kicker: "Extrait vidéo · Sans cookie",
+        kicker: "Extrait vidéo · Chargé à votre clic",
         playLabel: "Charger l’extrait vidéo",
         timestampPrefix: "Repère",
         privacyNotice:
@@ -500,7 +500,7 @@ const COMPASS_COPY: Record<AppLocale, CompassCopy> = {
         "Lift the masks to inspect the named candidate dossier and parliamentary voting records.",
       maskWhisperOff: "Reveal portraits, names, and political affiliations.",
       youtube: {
-        kicker: "Video excerpt · Zero-cookie",
+        kicker: "Video excerpt · Loads on your click",
         playLabel: "Load video excerpt",
         timestampPrefix: "Timestamp",
         privacyNotice:

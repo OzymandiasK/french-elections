@@ -120,7 +120,7 @@ export function QuizWorkspace({
     useState<SharedQuizPlacement | null>(null);
   const [showSharedBanner, setShowSharedBanner] = useState(true);
 
-  // Live CNIL anonymous stats snapshot from `/api/quiz/stats`
+  // Live stats snapshot from `/api/quiz/stats`
   const [stats, setStats] = useState<QuizStatsSnapshot | null>(null);
   const [statsLoading, setStatsLoading] = useState(false);
   const [showCommunityResults, setShowCommunityResults] = useState(false);
@@ -187,7 +187,7 @@ export function QuizWorkspace({
         ? (deepenOrder[currentDeepenIdx] ?? null)
         : null;
 
-  // Fetch anonymous aggregate stats when viewing results OR browsing site-wide results from intro
+  // Fetch aggregate stats when viewing results OR browsing site-wide results from intro
   useEffect(() => {
     const needsStats = phase === "results" || showCommunityResults;
     if (!needsStats || stats !== null) return;

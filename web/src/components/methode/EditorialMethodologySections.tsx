@@ -247,7 +247,7 @@ export function EditorialMethodologySections() {
         </ol>
       </div>
 
-      {/* 6 & 7. Polling Compliance (Law 1977) & CNIL / GDPR Art. 9 */}
+      {/* 6 & 7. Polling Compliance (Law 1977) & privacy */}
       <div className="mt-9 grid grid-cols-1 gap-x-12 gap-y-8 border-t border-[var(--rule)] pt-7 lg:grid-cols-2">
         <div>
           <div className="editorial-kicker">{copy.pollingKicker}</div>

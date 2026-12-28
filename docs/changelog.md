@@ -24,6 +24,9 @@ The site now says first what it does: it checks statements against official figu
 - Candidate pages show the checked statements first, then the positions with their quotes and sources. `/candidats` lists all candidates and says that the counts are not a ranking (D54).
 - Subject pages use the same rows. The method page explains how to read an answer.
 
+### Fixed
+- The statement page says that YouTube receives the IP address of the reader when the video loads. It does not say "no cookie". This follows the privacy text of v0.3.0.1, which is merged into this branch.
+
 ### Removed
 - The video facade component of the candidate pages. The statement page loads a video only when the reader asks.
 
@@ -123,6 +126,19 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 - Owner exception: q-deep-16 stays below the deepen variance rule (`D20`, deviation 22). Riner stays unranked (6 of 40 values).
 - Parliamentary consistency computed again from the new stances (deviation 32).
 - Records: the run record and deviations 1 to 22, 32.
+
+---
+
+## [v0.3.0.1] — privacy text (2026-12-28, tag on `main` commit `4a4d344`)
+
+### Fixed: Privacy text
+- **Error:** the site said that the quiz answers never leave the browser and that no IP address is kept. This was false from the first public version to `v0.3.0`.
+- **Facts:** the browser sends the answers, the position and the first candidate when the results open. The Google Cloud request log keeps the IP address, browser type, time and URL of each request for 30 days, but not the answers.
+- **Correction:** new French and English text in the quiz (intro and checkpoint, before the answers go out), the page footer, the method page, the legal page and the API note. The share card and link text is corrected too.
+- **Removed:** "strictly anonymous" and "CNIL compliant". With few participants, the counters can show the answers of one person. Nobody checked legal compliance.
+- **API:** the `X-Privacy-Policy` header now gives the address of the privacy section. The app does not work differently.
+- **Earlier entries** of this changelog that say "zero-PII", "anonymous" or "CNIL" about the quiz are records of their date and are not correct.
+- **Test:** `web/tests/privacy-claims.test.ts` fails if an old promise comes back.
 
 ---
 

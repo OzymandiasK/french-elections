@@ -4,11 +4,11 @@ rules_version = '2';
 // France 2027 — Bas les masques (`french-elections`)
 // Firestore Native Security Rules (`europe-west9` Paris)
 //
-// CNIL / GDPR Art. 9 Zero-PII Invariant:
+// Access rule (political opinions are GDPR Art. 9 data):
 //   - Direct browser/client access to Firestore is unconditionally DENIED.
 //   - Only the least-privilege Cloud Run service account
 //     (`french-elections-web-sa`, granted `roles/datastore.user` via IAM) reads
-//     and writes pre-aggregated anonymous counter shards server-side via the
+//     and writes pre-aggregated counter shards server-side via the
 //     Node.js `@google-cloud/firestore` SDK:
 //       * `stats/global_summary/shards/{0..9}`
 //       * `stats/question_histograms/shards/{0..9}`

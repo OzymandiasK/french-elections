@@ -6,7 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 /**
  * Build a strict Content-Security-Policy header (Contract D).
  *
- * Security & CNIL zero-tracker invariants:
+ * Security & zero-tracker invariants:
  * - Default posture permits ZERO third-party Google/reCAPTCHA hosts.
  * - `https://www.google.com/recaptcha/` and `https://www.gstatic.com/recaptcha/`
  *   are whitelisted ONLY when `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` is explicitly

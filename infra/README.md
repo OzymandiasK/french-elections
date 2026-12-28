@@ -9,13 +9,13 @@
 
 ## 1. Architecture & EU Data Residency (`europe-west9`)
 
-All production compute, container images, anonymous aggregate quiz shards, and versioned open-data exports reside exclusively in **`europe-west9` (Paris, France)**, guarded upstream by automated GitHub Actions CI and downstream by optional GCP Billing Budget and Cloud Monitoring uptime guardrails:
+All production compute, container images, quiz counter shards, and versioned open-data exports reside exclusively in **`europe-west9` (Paris, France)**, guarded upstream by automated GitHub Actions CI and downstream by optional GCP Billing Budget and Cloud Monitoring uptime guardrails:
 
 ```mermaid
 flowchart LR
     GH["GitHub Actions CI\n(.github/workflows/ci.yml)\npipeline-check · web-check · hygiene-check"] -.->|"PR & push quality gates"| REPO["Repository\n(french-elections)"]
     CB["Cloud Build (europe-west9)\ninfra/cloudbuild.yaml\nContract D NEXT_PUBLIC_* args"] -->|"Push image\n(Compute / Legacy CB SA)"| AR["Artifact Registry (europe-west9)\nfrench-elections/web\n(keep 5 recent versions)"]
-    USER["Visitor Browser\n(Zero Cookies / Zero PII)"] -->|HTTPS| CR["Cloud Run (europe-west9)\nfrench-elections-web[-staging]\nNext.js 15 Standalone · Non-root :8080"]
+    USER["Visitor Browser\n(Zero Cookies)"] -->|HTTPS| CR["Cloud Run (europe-west9)\nfrench-elections-web[-staging]\nNext.js 15 Standalone · Non-root :8080"]
     AR -->|"Image pull"| CR
     CR <-->|"IAM roles/datastore.user\n10-shard atomic batches + 45s cache"| FS["Firestore Native (europe-west9)\nstats/global_summary/shards/{0..9}\nstats/question_histograms/shards/{0..9}"]
     USER -.->|"Direct client access DENIED\n(infra/firestore.rules)"| FS
@@ -328,19 +328,19 @@ infra/05-setup-monitoring.sh \
 
 ## 7. Privacy, Rate Limiting & Optional reCAPTCHA Enterprise Trade-Off (`D30`)
 
-Political opinion is sensitive personal data under **GDPR Art. 9 / CNIL**. This deployment enforces a strict **zero-cookie, zero-IP, zero-PII** posture by default:
+Political opinion is sensitive personal data under **GDPR Art. 9**. The app sets no cookies and writes no IP address to Firestore. But the Cloud Run request log keeps the IP address, `User-Agent`, time and URL of each request in the `_Default` log bucket for 30 days, also for quiz submissions. It does not keep the answers. The log bucket has the location `global`, not France. This deployment has these rules:
 
 1. **Zero Cookies Everywhere:**
    - `web/src/i18n/routing.ts` sets `localeCookie: false` (locale is always explicit in `/fr` and `/en` URLs).
    - No session, analytics, or consent cookies are emitted anywhere; `04-verify-production.sh` enforces `Set-Cookie` absence on every route and API probe.
-2. **Zero-PII Abuse Protection (Active by Default):**
+2. **Abuse Protection without IP or Cookie Keys (Active by Default):**
    - Strict `.strict()` Zod schema + published-corpus candidate/quiz-item allowlist reject unknown/PII fields and fabricated IDs with HTTP `400`.
-   - `16 KiB` request payload ceiling + global aggregate per-instance burst token bucket (`QUIZ_STATS_BURST_LIMIT_PER_MIN=600`) + stricter `deepen_delta` burst limiter with zero IP or device-fingerprint keying.
+   - `16 KiB` request payload ceiling + global aggregate per-instance burst token bucket (`QUIZ_STATS_BURST_LIMIT_PER_MIN=600`) + stricter `deepen_delta` burst limiter with no IP or device-fingerprint keys.
    - Cloud Run `--max-instances=10` and `--concurrency=80` bound peak blast radius.
    - Respondent distributions remain redacted (`null`) until `N >= 25` completions.
 3. **Optional Invisible reCAPTCHA Enterprise (`RECAPTCHA_ENTERPRISE_ENABLED=false` by Default):**
-   - **Why disabled by default:** Loading the third-party Google reCAPTCHA Enterprise JS SDK introduces external Google network beacons and can set third-party/functional anti-abuse cookies or local storage in visitor browsers—weakening the site's pure zero-third-party-request, zero-cookie CNIL posture and requiring explicit privacy-notice updates.
-   - **When to enable:** Only if sustained automated counter-stuffing materially skews anonymous quiz aggregates in production.
+   - **Why disabled by default:** Loading the third-party Google reCAPTCHA Enterprise JS SDK introduces external Google network beacons and can set third-party/functional anti-abuse cookies or local storage in visitor browsers—weakening the site's pure zero-third-party-request, zero-cookie posture. The legal page says that reCAPTCHA is not active. Correct `privacyThirdPartyBody` in `web/messages/fr.json` and `en.json` before you enable it.
+   - **When to enable:** Only if sustained automated counter-stuffing materially skews the quiz aggregates in production.
    - **How to enable:** Set `RECAPTCHA_ENTERPRISE_ENABLED="true"` and `RECAPTCHA_SITE_KEY="<key>"` in `infra/config.env`, re-run `infra/01-bootstrap-gcp.sh` (enables `recaptchaenterprise.googleapis.com` and grants `roles/recaptchaenterprise.agent` to `french-elections-web-sa`), and rebuild/redeploy via `infra/02-deploy-cloud-run.sh` (which validates and propagates BOTH build-time `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` and runtime `RECAPTCHA_SITE_KEY`).
 
 ---
@@ -366,7 +366,7 @@ gcloud run services update-traffic "$SERVICE_NAME" \
 
 ### Full Infrastructure Teardown
 
-> **Warning:** Permanently deletes Cloud Run services, container images, export bucket, service account, and anonymous quiz counters.
+> **Warning:** Permanently deletes Cloud Run services, container images, export bucket, service account, and quiz counters.
 
 ```bash
 source infra/config.env

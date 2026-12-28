@@ -73,7 +73,7 @@ export interface BuildDeepenDeltaPayloadParams {
 }
 
 export const DEFAULT_DEEPEN_TIE_THRESHOLD = 0.03;
-/** Minimum answers before a first place enters the anonymous statistics (half of Core-15). */
+/** Minimum answers before a first place enters the statistics (half of Core-15). */
 export const MIN_TOP_MATCH_ANSWERS = 8;
 export const MAX_CORE_COMPLETION_DELTAS = 40;
 export const MAX_DEEPEN_DELTA_ITEMS = 25;
