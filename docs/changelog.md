@@ -4,6 +4,19 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [Unreleased]
+
+### Fixed: Privacy text
+- **Error:** the site said that the quiz answers never leave the browser and that no IP address is kept. This was false from the first public version to `v0.3.0`.
+- **Facts:** the browser sends the answers, the position and the first candidate when the results open. The Google Cloud request log keeps the IP address, browser type, time and URL of each request for 30 days, but not the answers.
+- **Correction:** new French and English text in the quiz (intro and checkpoint, before the answers go out), the page footer, the method page, the legal page and the API note. The share card and link text is corrected too.
+- **Removed:** "strictly anonymous" and "CNIL compliant". With few participants, the counters can show the answers of one person. Nobody checked legal compliance.
+- **API:** the `X-Privacy-Policy` header now gives the address of the privacy section. The app does not work differently.
+- **Earlier entries** of this changelog that say "zero-PII", "anonymous" or "CNIL" about the quiz are records of their date and are not correct.
+- **Test:** `web/tests/privacy-claims.test.ts` fails if an old promise comes back.
+
+---
+
 ## [v0.3.0] — 2026-12-17
 
 ### Changed — Quiz Match Score & Coverage Rule (`D48`)

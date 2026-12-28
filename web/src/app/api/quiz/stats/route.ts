@@ -26,18 +26,25 @@ import {
 } from "@/lib/quiz-stats-store";
 
 /**
- * CNIL / GDPR Art. 9 Zero-PII Anonymous Quiz Statistics Route (`GET` / `POST`).
+ * Quiz Statistics Route (`GET` / `POST`).
  *
- * Strict privacy invariants:
+ * What the reader sends: one entry for each question (item, answer, 2x priority), the binned
+ * position and the first candidate. The browser sends this when the results open.
+ *
+ * What the request log keeps: Cloud Run writes the IP address, User-Agent, time and URL of
+ * each request, also for this route. The log bucket keeps them for 30 days. This code cannot
+ * prevent that. Do not promise anonymity or a log without IP addresses in the text of the site.
+ *
+ * Rules of this code:
  * - Zero cookies read or set (`Set-Cookie` is never emitted on any response code).
- * - Zero IP address, User-Agent, or device-fingerprint inspection or storage.
- * - Strict `.strict()` Zod payloads reject any unexpected or PII field.
+ * - This code does not read or store the IP address or the User-Agent.
+ * - Strict `.strict()` Zod payloads reject any unexpected field.
  * - Strict published-corpus allowlist rejects any unknown candidate slug or
  *   fabricated quiz item ID (`HTTP 400`).
  * - Payload size guard rejects POST bodies > 16 KiB (`HTTP 413`).
  * - Global aggregate per-instance burst limiter (`HTTP 429`) plus a stricter
  *   separate per-instance `deepen_delta` burst limiter (`HTTP 429`) to limit
- *   unauthenticated counter-decrement vandalism with zero IP/cookie keying.
+ *   unauthenticated counter-decrement vandalism with no IP or cookie keys.
  * - Optional opt-in invisible reCAPTCHA Enterprise verifier strictly disabled by
  *   default (`RECAPTCHA_ENTERPRISE_ENABLED !== "true"`) so zero third-party
  *   cookies are ever set.
@@ -167,14 +174,14 @@ const SAMPLE_DISCLAIMER = {
 };
 
 const PRIVACY_NOTE = {
-  fr: "Conformité CNIL et RGPD (art. 9)\u202F: zéro cookie, zéro adresse IP enregistrée, zéro identifiant de session. Seuls des compteurs agrégés anonymes sont conservés et publiés à partir de 25 participations.",
-  en: "CNIL & GDPR Art. 9 compliance: zero cookies, zero IP logging, zero session identifiers. Only anonymous aggregate counters are stored and published once 25 completions are reached.",
+  fr: "Sans compte ni cookie. Les réponses reçues sont ajoutées à des compteurs, sans adresse IP. Les distributions sont publiées à partir de 25 participations. Le journal de Google Cloud garde 30 jours l’adresse IP, le navigateur et l’heure de chaque requête, pas les réponses.",
+  en: "No account, no cookies. The answers received are added to counters, without an IP address. Distributions are published once 25 completions are reached. The Google Cloud log keeps the IP address, browser and time of each request for 30 days, not the answers.",
 };
 
 const PRIVACY_HEADERS: Record<string, string> = {
   "Cache-Control": "no-store, max-age=0",
   "X-Content-Type-Options": "nosniff",
-  "X-Privacy-Policy": "CNIL-Art9-Zero-PII",
+  "X-Privacy-Policy": "/fr/mentions-legales#confidentialite-cnil",
 };
 
 let cachedUnrankableIds: ReadonlySet<string> | null = null;
@@ -249,7 +256,7 @@ function sanitizeLogField(value: string, maxLen = 500): string {
 }
 
 /**
- * Emit a strictly non-PII storage error diagnostic to stderr containing ONLY
+ * Emit a storage error diagnostic to stderr containing ONLY
  * error name, optional error code, and error message — NEVER request payload,
  * headers, IP address, cookies, or user data.
  */
@@ -296,7 +303,7 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json(
       {
         error: "storage_unavailable",
-        message: "Anonymous aggregate store is temporarily unavailable.",
+        message: "Aggregate store is temporarily unavailable.",
       },
       { status: 503, headers: PRIVACY_HEADERS },
     );
@@ -305,7 +312,7 @@ export async function GET(): Promise<NextResponse> {
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
-    // 1. Strictly aggregate per-instance burst limiter (zero IP / cookie keying)
+    // 1. Strictly aggregate per-instance burst limiter (no IP or cookie keys)
     const burstCheck = getQuizBurstLimiter().consume();
     if (!burstCheck.allowed) {
       return NextResponse.json(
@@ -377,7 +384,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         {
           error: "validation_failed",
           message:
-            "Payload rejected by strict zero-PII schema. Only binned coordinates and anonymized counts are accepted.",
+            "Payload rejected by strict schema. Only binned coordinates and per-question answer entries are accepted.",
           issues: parsed.error.issues.slice(0, 6).map((issue) => ({
             path: issue.path.join("."),
             message: issue.message,
@@ -405,7 +412,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     // 6. Stricter separate per-instance burst limiter for `deepen_delta` writes
-    //    (limits unauthenticated counter-decrement vandalism; zero IP/cookie keying)
+    //    (limits unauthenticated counter-decrement vandalism; no IP or cookie keys)
     if (parsed.data.kind === "deepen_delta") {
       const deepenBurstCheck = getQuizDeepenBurstLimiter().consume();
       if (!deepenBurstCheck.allowed) {
@@ -497,7 +504,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json(
         {
           error: "storage_unavailable",
-          message: "Anonymous aggregate store is temporarily unavailable.",
+          message: "Aggregate store is temporarily unavailable.",
         },
         { status: 503, headers: PRIVACY_HEADERS },
       );
@@ -507,7 +514,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       {
         error: "internal_error",
         message:
-          "Unexpected server error while processing anonymous quiz statistics.",
+          "Unexpected server error while processing quiz statistics.",
       },
       { status: 500, headers: PRIVACY_HEADERS },
     );

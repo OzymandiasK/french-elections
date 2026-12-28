@@ -138,14 +138,17 @@ Other candidates stay visible in a separate section, with their percentage and t
 
 **Equal percentages** are separated by the lower mean distance $\sum p_j |u_j - c_{k,j}| / \sum p_j$, then by the number of compared items, then by the candidate id.
 
-**Statistics.** A first place enters the anonymous statistics only if the user gave at least 8 answers, at least one of them is not neutral, and no other ranked candidate has the same percentage. The server also drops first places of candidates below 50% of the item bank.
+**Statistics.** A first place enters the statistics only if the user gave at least 8 answers, at least one of them is not neutral, and no other ranked candidate has the same percentage. The server also drops first places of candidates below 50% of the item bank.
 
 The 2D coordinates of §5.2 do not use this score. Users see their live $(X, Y)$ placement next to the ranked list and an item-by-item breakdown. Full comparison: [`v0.3.0-match-score.md`](v0.3.0-match-score.md).
 
-### 5.4 Privacy-Preserving Anonymous Quiz Analytics (`D30`, CNIL / GDPR Art. 9)
-Because political opinions constitute sensitive personal data under **GDPR Art. 9 / CNIL**, anonymous respondent statistics are engineered for strict privacy by design (`web/src/lib/quiz-stats-store.ts`, `web/src/lib/quiz-protection.ts`, `/api/quiz/stats`):
+### 5.4 Quiz Analytics and Privacy (`D30`)
+Political opinions are sensitive personal data under **GDPR Art. 9**. The respondent statistics are counters (`web/src/lib/quiz-stats-store.ts`, `web/src/lib/quiz-protection.ts`, `/api/quiz/stats`):
 
-- **Zero Cookies, Zero IP Storage, Zero PII:** No user accounts, no session/analytics/consent cookies (`localeCookie: false` in `web/src/i18n/routing.ts`, verified `0` `Set-Cookie` headers across all routes), no IP address or `User-Agent` logging, no device fingerprints, and no persistent `localStorage` tracking IDs.
+- **What the browser sends:** When the results open, the browser sends each answer, the 2x priorities, the binned position and the first candidate. It sends later answers when the reader returns to the results.
+- **What the log keeps:** The Google Cloud request log keeps the IP address, `User-Agent`, time and URL of each request for 30 days, also for quiz submissions. It does not keep the answers.
+- **Limit:** With few participants, the counters of one shard can show the answers of one person. The counters are thus not always anonymous.
+- **No Cookies, No Accounts:** No user accounts, no session/analytics/consent cookies (`localeCookie: false` in `web/src/i18n/routing.ts`, verified `0` `Set-Cookie` headers across all routes), no IP address or `User-Agent` in the counters, no device fingerprints, and no persistent `localStorage` tracking IDs.
 - **10-Shard Aggregate Counter Architecture (Firestore Native `europe-west9` / Local Memory Parity):**
   - `stats/global_summary/shards/{0..9}` stores `completions`, a flat `grid` map keyed by `"${y}_${x}"` (`20 × 20` binned `(X, Y)` counts, avoiding Firestore nested arrays), `topMatch` candidate-slug counts, and `updatedAt: FieldValue.serverTimestamp()`.
   - `stats/question_histograms/shards/{0..9}` stores per-question counters under **dot-safe field keys** (`m1`, `m05`, `z0`, `p05`, `p1`, `skip`, `priority2x`, `total`) mapped cleanly back to public API keys `"-1" | "-0.5" | "0" | "0.5" | "1" | "skip"` on read so Firestore dot notation never splits decimal keys.
@@ -154,7 +157,7 @@ Because political opinions constitute sensitive personal data under **GDPR Art. 
 - **Server-Side Caching, Anonymity Threshold & Abuse Protection:**
   - Merged shard reads are served through a configurable server-side cache (`QUIZ_STATS_CACHE_TTL_MS`, default `45s`, clamped `5–60s`) with single-flight promise deduplication and generation-safe invalidation on local writes.
   - Respondent density contours, per-question histograms, and top-match charts remain strictly redacted (`null`) until reaching **$N \ge 25$** completions (`MIN_ANON_RESPONDENTS`) and carry an explicit disclaimer that they represent an opt-in web sample rather than a representative French poll.
-  - Write abuse protection combines strict `.strict()` Zod validation (HTTP `400` on unknown/PII fields), a `16 KiB` POST body ceiling, an unkeyed per-instance aggregate burst limiter (`QUIZ_STATS_BURST_LIMIT_PER_MIN`, default `600/min`, zero IP/cookie keying), deny-all direct client Firestore security rules (`infra/firestore.rules`), and an optional invisible reCAPTCHA Enterprise gate (`RECAPTCHA_ENTERPRISE_ENABLED=false` by default to maintain zero third-party cookies).
+  - Write abuse protection combines strict `.strict()` Zod validation (HTTP `400` on unknown/PII fields), a `16 KiB` POST body ceiling, an unkeyed per-instance aggregate burst limiter (`QUIZ_STATS_BURST_LIMIT_PER_MIN`, default `600/min`, no IP or cookie keys), deny-all direct client Firestore security rules (`infra/firestore.rules`), and an optional invisible reCAPTCHA Enterprise gate (`RECAPTCHA_ENTERPRISE_ENABLED=false` by default to maintain zero third-party cookies).
 
 ---
 
