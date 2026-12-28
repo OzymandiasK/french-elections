@@ -1,6 +1,7 @@
 """P9 of the retrieval protocol v1: write the stance seed and the stance evidence file.
 
-The integrator may not change a value. Each stance comes from the cell of ``evidence.json``.
+The integrator may not change a value. Each stance comes from the cell of ``evidence.json``
+and from the later steps of the deviations 22, 45 to 50 and 52.
 The seed keeps its schema (protocol section 12: no change to the formula or to the schema).
 Dates, levels, archives and history go into ``stance_evidence.json``.
 
@@ -31,6 +32,7 @@ from french_elections.typography import check_french_typography, format_french_t
 
 NNBSP: Final[str] = " "
 PROTOCOL_REF: Final[str] = "D49"
+REFUSED_REASON: Final[str] = "support_part_condition_refused"
 VIDEO_HOSTS: Final[tuple[str, ...]] = ("youtube.com", "m.youtube.com", "youtu.be")
 
 REASON_FR: Final[dict[str, str]] = {
@@ -46,6 +48,10 @@ REASON_FR: Final[dict[str, str]] = {
     ),
     "support_without_means_or_concession": (
         "soutien de la demande, mais pas du moyen ou de la concession de l’item"
+    ),
+    "support_part_condition_refused": (
+        "les déclarations retenues soutiennent la demande en partie, mais refusent le moyen "
+        "ou la concession de l’item"
     ),
     "mixed_equal": "autant de clauses centrales soutenues que rejetées",
     "balance_only": "position d’équilibre explicite sur les clauses centrales",
@@ -75,6 +81,10 @@ REASON_EN: Final[dict[str, str]] = {
     ),
     "support_without_means_or_concession": (
         "support for the demand, but not for the means or the concession of the item"
+    ),
+    "support_part_condition_refused": (
+        "the selected statements support the demand in part, but refuse the means or the "
+        "concession of the item"
     ),
     "mixed_equal": "as many core clauses supported as rejected",
     "balance_only": "an explicit middle position on the core clauses",
@@ -210,11 +220,15 @@ def rationale(cell: Mapping[str, Any]) -> dict[str, str]:
 def stance_entry(cell: Mapping[str, Any], old: Mapping[str, Any] | None) -> dict[str, Any]:
     """Return the seed entry of one cell. ``old`` gives only ``linked_claim_ids``."""
     quote = cell.get("quote")
+    urls = [str(quote["url"])] if quote else []
+    if cell["value_reason"] == REFUSED_REASON and cell["value"] is not None:
+        # The page that refuses the condition is the second source (deviation 52).
+        urls += [u for q in cell["quotes_other_side"] if (u := str(q["url"])) not in urls]
     return {
         "candidate_id": cell["candidate_id"],
         "stance": cell["value"],
         "rationale": rationale(cell),
-        "source_urls": [str(quote["url"])] if quote else [],
+        "source_urls": urls,
         "verbatim_quote_fr": quote_text(cell),
         "linked_claim_ids": list(old.get("linked_claim_ids", [])) if old else [],
     }
@@ -426,6 +440,65 @@ def apply_source_check(
     return {**evidence, "cells": cells}
 
 
+def refused_conditions(
+    clauses: Sequence[Mapping[str, Any]], codes: Mapping[str, str | None]
+) -> list[str]:
+    """Return the means and the concessions of the item that the final codes refuse.
+
+    A condition is refused if its code is ``balance``, ``oppose`` or ``oppose_partial``.
+    These are the triggers of rule v1 for the means and the concession.
+    """
+    return [
+        str(c["id"])
+        for c in clauses
+        if c["kind"] in ("means_of_A", "concession")
+        and (code := codes[str(c["id"])]) is not None
+        and (code == "balance" or code.startswith("oppose"))
+    ]
+
+
+def apply_refused_condition(
+    evidence: Mapping[str, Any],
+    clauses: Mapping[str, Sequence[Mapping[str, Any]]],
+    rows: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Return ``evidence`` with the rule of the refused condition (deviation 52).
+
+    Rule v1 lowers full support to +0.5 if a condition is refused, but it does not lower
+    support in part. This rule sets support in part with a refused condition to 0. The
+    script finds the cells from the published clause codes. ``rows`` gives only the quotes
+    of the refusal, so a row cannot set a value or select a cell.
+    """
+    todo = {r["cell"]: r for r in rows}
+    if len(todo) != len(rows):
+        raise ValueError("the refused-condition file has two rows for one cell")
+    cells = []
+    for cell in evidence["cells"]:
+        codes = {k: v["final"] for k, v in cell["clause_codes"].items()}
+        if (
+            cell["value"] != 0.5
+            or cell["value_reason"] != "support_part"
+            or not refused_conditions(clauses[cell["item_id"]], codes)
+        ):
+            cells.append(cell)
+            continue
+        row = todo.pop(cell["cell"], None)
+        if row is None:
+            raise ValueError(f"no refused-condition row for {cell['cell']}")
+        cells.append(
+            {
+                **cell,
+                "value": 0.0,
+                "value_reason": REFUSED_REASON,
+                "flags": sorted({*cell["flags"], "refused_condition"}),
+                "quotes_other_side": list(row["quotes_other_side"]),
+            }
+        )
+    if todo:
+        raise ValueError(f"the rule does not change these cells: {sorted(todo)}")
+    return {**evidence, "cells": cells}
+
+
 def build_seed(
     old_seed: Mapping[str, Any],
     evidence: Mapping[str, Any],
@@ -585,10 +658,15 @@ def write(
         Path | None,
         typer.Option(help="Locked result.json of the source check (deviation 50)."),
     ] = None,
+    refused_condition: Annotated[
+        Path | None,
+        typer.Option(help="Locked quotes of the refused conditions (deviation 52)."),
+    ] = None,
 ) -> None:
     """Write candidate_stances_seed.json and stance_evidence.json.
 
-    No value changes to another value. The source check can remove a value.
+    The source check can remove a value. The rule of the refused condition (deviation 52)
+    sets support in part to 0. No other step changes a value.
     """
     core.check_lock(run_dir, "evidence.json")
     evidence = core.load_json(run_dir / "evidence.json")
@@ -610,6 +688,10 @@ def write(
     if source_check:
         core.check_lock(source_check.parent, source_check.name)
         evidence = apply_source_check(evidence, core.load_json(source_check))
+    if refused_condition:
+        core.check_lock(refused_condition.parent, refused_condition.name)
+        clauses = {i["id"]: i["clauses"] for i in core.load_json(core.CODEBOOK_PATH)["items"]}
+        evidence = apply_refused_condition(evidence, clauses, core.load_json(refused_condition))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")
@@ -633,6 +715,8 @@ def write(
     ev = build_evidence(evidence, digest, open_cells, *sup_digests[:1], more=sup_digests[1:])
     if source_check:
         ev["source_check_sha256"] = core.sha256_file(source_check)
+    if refused_condition:
+        ev["refused_condition_sha256"] = core.sha256_file(refused_condition)
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     values = sum(

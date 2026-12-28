@@ -329,3 +329,74 @@ def test_build_evidence_lists_the_later_supplement_hashes() -> None:
     two = sr.build_evidence(ev, "abc", [], "h1", more=["h2"])
     assert two["supplement_sha256"] == "h1"
     assert two["supplement_sha256_more"] == ["h2"]
+
+
+CONDITION_CLAUSES = {
+    "q-1": [
+        {"id": "A", "kind": "independent", "core": True},
+        {"id": "B", "kind": "independent", "core": False},
+        {"id": "M", "kind": "means_of_A"},
+        {"id": "X", "kind": "concession"},
+    ]
+}
+
+
+def _condition_cell(value: float, reason: str, **final: str) -> dict[str, Any]:
+    cell = _sup_cell("a|q-1", value)
+    codes = {k: {"a": None, "b": None, "final": final.get(k)} for k in "ABMX"}
+    quote = {"text": "x", "url": "https://a.fr/1", "date": "2026-12-19", "level": "S2"}
+    return {
+        **cell,
+        "item_id": "q-1",
+        "value_reason": reason,
+        "clause_codes": codes,
+        "quote": quote,
+        "quotes_other_side": [],
+    }
+
+
+@pytest.mark.parametrize("codes", [{"X": "oppose"}, {"X": "oppose_partial"}, {"M": "balance"}])
+def test_refused_condition_sets_support_in_part_to_zero(codes: dict[str, str]) -> None:
+    cell = _condition_cell(0.5, "support_part", A="support_partial", **codes)
+    other = {"text": "y", "url": "https://a.fr/2"}
+    rows = [{"cell": "a|q-1", "quotes_other_side": [other]}]
+    out = sr.apply_refused_condition({"cells": [cell]}, CONDITION_CLAUSES, rows)["cells"][0]
+    assert out["value"] == 0.0 and out["value_reason"] == sr.REFUSED_REASON
+    assert out["quote"] == cell["quote"] and out["quotes_other_side"] == [other]
+    assert "refused_condition" in out["flags"]
+    entry = sr.stance_entry(out, None)
+    assert entry["stance"] == 0.0
+    assert entry["source_urls"] == ["https://a.fr/1", "https://a.fr/2"]
+    assert "refusent le moyen" in entry["rationale"]["fr"]
+    assert "refuse the means" in entry["rationale"]["en"]
+    assert not check_french_typography(entry["rationale"]["fr"])
+
+
+@pytest.mark.parametrize(
+    ("value", "reason", "codes"),
+    [
+        (0.5, "support_part", {"A": "support_partial"}),
+        (0.5, "support_part", {"A": "support_partial", "X": "support"}),
+        # Another independent demand is not a condition (glucksmann q-deep-25).
+        (0.5, "support_part", {"A": "support_partial", "B": "oppose"}),
+        # Rule v1 already lowered this value for the refused condition.
+        (0.5, "support_without_means_or_concession", {"A": "support", "X": "oppose"}),
+        (-0.5, "oppose_part", {"A": "oppose_partial", "X": "oppose"}),
+    ],
+)
+def test_refused_condition_leaves_other_cells(
+    value: float, reason: str, codes: dict[str, str]
+) -> None:
+    ev = {"cells": [_condition_cell(value, reason, **codes)]}
+    assert sr.apply_refused_condition(ev, CONDITION_CLAUSES, [])["cells"][0] is ev["cells"][0]
+    # A row cannot select a cell.
+    with pytest.raises(ValueError, match="does not change"):
+        sr.apply_refused_condition(
+            ev, CONDITION_CLAUSES, [{"cell": "a|q-1", "quotes_other_side": []}]
+        )
+
+
+def test_refused_condition_needs_a_row_for_each_cell() -> None:
+    cell = _condition_cell(0.5, "support_part", A="support_partial", X="oppose")
+    with pytest.raises(ValueError, match="no refused-condition row"):
+        sr.apply_refused_condition({"cells": [cell]}, CONDITION_CLAUSES, [])
