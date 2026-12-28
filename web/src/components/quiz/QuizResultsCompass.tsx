@@ -178,7 +178,7 @@ export function QuizResultsCompass({
     });
   }, [candidates, theme]);
 
-  // D3 topographic density contour paths (computed strictly when CNIL N >= 25 threshold is met)
+  // D3 topographic density contour paths (computed strictly when the N >= 25 threshold is met)
   const contourPaths = useMemo(() => {
     if (!showDensity || !stats?.thresholdMet || !stats.densityGrid) {
       return [];
@@ -452,7 +452,7 @@ export function QuizResultsCompass({
             </g>
           ))}
 
-          {/* Anonymous 20×20 D3 Respondent Density Contours (strictly N >= 25) */}
+          {/* 20×20 D3 Respondent Density Contours (strictly N >= 25) */}
           {contourPaths.length > 0 && (
             <g aria-hidden="true">
               {contourPaths.map(({ d, levelIndex, totalLevels }) => {
@@ -939,7 +939,7 @@ export function QuizResultsCompass({
         )}
       </div>
 
-      {/* Honest CNIL Density Threshold Notice & Sample Disclaimer */}
+      {/* Density Threshold Notice & Sample Disclaimer */}
       <div className="mt-3 space-y-2.5">
         {showDensity && !thresholdMet && (
           <div className="border-l-2 border-[var(--ochre)] pl-3.5 text-[0.8rem] leading-[1.48] text-[var(--ink-muted)]">

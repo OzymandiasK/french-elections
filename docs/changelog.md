@@ -4,7 +4,35 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
-## [v0.3.4] — release candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
+## [v0.3.5] — verification first (2026-12-28)
+
+This is the first public release after v0.3.0.1. It also brings v0.3.1 to v0.3.4, which had no release of their own.
+
+The site now says first what it does: it checks statements against official figures, studies and the law. Plan [`docs/plans/veracity-home-redesign.md`](plans/veracity-home-redesign.md); decisions D51 to D54 in [`docs/decisions.md`](decisions.md). No claim, score, tier or position changes.
+
+### Changed — home page
+- The home page opens with one question ("Présidentielle 2027 : qui dit vrai ?") and one checked statement with its answer. The reader can ask for another statement, one from each candidate in turn, and give a view before the answer (D51).
+- One field shows all scored statements from "contradicted" to "confirmed". Then come the subjects and the candidates in alphabetical order.
+- The compass moves to `/boussole`.
+
+### Added — statements
+- One question and five answers in words: Oui, Plutôt oui, En partie, Plutôt non, Non. A second word gives the strength of the evidence (D52).
+- `/verifications` lists the 138 checked statements with filters in the address. The 13 value choices have no verdict, so the list leaves them out and links to them.
+- `/verifications/[slug]` is one page for each statement: evidence, arguments for and against, how the answer was decided, sources. Old claim links redirect.
+- `data/processed/claim_display.json` holds one short reason in French and English for each of the 151 claims, and the type of each quote. `pipeline/scripts/build_claim_display.py` makes and checks this file.
+- Quotation marks appear only around words that the candidate says or signs (D53): 40 of 151 quotes. 86 quotes are text of the campaign or the party, 25 are reports of the press.
+
+### Changed — candidate, subject and method pages
+- Candidate pages show the checked statements first, then the positions with their quotes and sources. `/candidats` lists all candidates and says that the counts are not a ranking (D54).
+- Subject pages use the same rows. The method page explains how to read an answer.
+
+### Fixed
+- The statement page says that YouTube receives the IP address of the reader when the video loads. It does not say "no cookie". This follows the privacy text of v0.3.0.1, which is merged into this branch.
+
+### Removed
+- The video facade component of the candidate pages. The statement page loads a video only when the reader asks.
+
+## [v0.3.4] — no separate release, part of v0.3.5
 
 Owner decision 2026-12-21: v0.3.3 and v0.3.4 go out together as v0.3.4. The live site is on v0.3.0, so this release also brings v0.3.1 and v0.3.2.
 
@@ -37,7 +65,7 @@ Coverage recovery of the candidate positions (plan [`docs/plans/coverage-recover
 - Open-data bundle `data/exports/v0.3.4/` (15 files, 0 SHA-256 mismatches) with `audit-v0.3.4`: the same numbers as `audit-v0.3.3` (the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.4. Not published.
 - Run files in `data/runs/retrieval-v1/coverage_v034/` (packets, both codings, adjudication, locked `supplement_cells.json` and `g5g6.jsonl`, and a locked copy of the round-3 supplement file so the seed no longer needs the work cache). Cost: 0.27 USD Anthropic API (coder A, 2 batches) and 0.38 USD Vertex AI (G11).
 
-## [v0.3.3] — no separate release, part of v0.3.4
+## [v0.3.3] — no separate release, part of v0.3.5
 
 Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record section "Veracity review fixes v0.3.3"; deviations 36 to 44 in [`docs/retrieval-v1-deviations.md`](retrieval-v1-deviations.md); plan [`docs/plans/veracity-p1-p3-tandem.md`](plans/veracity-p1-p3-tandem.md).
 
@@ -71,7 +99,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 
 ---
 
-## [v0.3.2] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+## [v0.3.2] — no separate release, part of v0.3.5
 
 ### Added — 46 new blind-scored claims (retrieval protocol v1, part B, Batch 004)
 - **Selection:** extracts of the frozen part A corpus, marked twice (majority of three markers), at most one claim for each candidate and domain, in a seeded order (protocol 11.1). Neutral rewrite (Q1) and meaning check (Q2).
@@ -91,7 +119,7 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 
 ---
 
-## [v0.3.1] — not released (branch `claude/retrieval-part-a-be9d48`, waits for the owner)
+## [v0.3.1] — no separate release, part of v0.3.5
 
 ### Changed — stance values from retrieval protocol v1, part A
 - 480 cells (40 items × 12 candidates) coded again from a frozen corpus with exact quotes: 361 values, 119 `null`. Two blind coders (Opus 5.5 medium, `gemini-helium-high`), agreement alpha 0.973, kappa 0.827; differences decided by Neon Medium.
@@ -100,6 +128,19 @@ Fixes of the veracity review of 2026-12-20 (P1 to P3). Records: run record secti
 - Owner exception: q-deep-16 stays below the deepen variance rule (`D20`, deviation 22). Riner stays unranked (6 of 40 values).
 - Parliamentary consistency computed again from the new stances (deviation 32).
 - Records: the run record and deviations 1 to 22, 32.
+
+---
+
+## [v0.3.0.1] — privacy text (2026-12-28, tag on `main` commit `4a4d344`)
+
+### Fixed: Privacy text
+- **Error:** the site said that the quiz answers never leave the browser and that no IP address is kept. This was false from the first public version to `v0.3.0`.
+- **Facts:** the browser sends the answers, the position and the first candidate when the results open. The Google Cloud request log keeps the IP address, browser type, time and URL of each request for 30 days, but not the answers.
+- **Correction:** new French and English text in the quiz (intro and checkpoint, before the answers go out), the page footer, the method page, the legal page and the API note. The share card and link text is corrected too.
+- **Removed:** "strictly anonymous" and "CNIL compliant". With few participants, the counters can show the answers of one person. Nobody checked legal compliance.
+- **API:** the `X-Privacy-Policy` header now gives the address of the privacy section. The app does not work differently.
+- **Earlier entries** of this changelog that say "zero-PII", "anonymous" or "CNIL" about the quiz are records of their date and are not correct.
+- **Test:** `web/tests/privacy-claims.test.ts` fails if an old promise comes back.
 
 ---
 

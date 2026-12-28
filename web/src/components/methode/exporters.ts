@@ -898,7 +898,7 @@ export function buildJsonExport(
     provenance: {
       methodology_url: "/fr/methode",
       polling_compliance: "Loi n° 77-808 du 19 juillet 1977 (Commission des sondages)",
-      privacy_compliance: "CNIL / RGPD Art. 9 · Zero PII",
+      privacy_compliance: "No quiz answers and no visitor data in this file",
     },
     filters_applied: {
       domain: filters.domain,

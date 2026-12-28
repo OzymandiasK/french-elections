@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,11 @@ TASKS = {
     "missing": QUOTE,
     "words": "Nous baisserons les cotisations patronales de dix points dès la première année.",
 }
+
+
+def plain(text: str) -> str:
+    """Remove the colour codes from the output of a command."""
+    return re.sub(r"\x1b\[[0-9;]*m", "", text)
 
 
 def answer(
@@ -176,11 +182,12 @@ def test_the_command_needs_yes_and_a_limit_of_20_usd_or_less(tmp_path: Path) -> 
 
     from french_elections.cli import app
 
+    # GitHub Actions turns the colours on. A colour code can split "--yes".
     base = ["retrieval", "--run-dir", str(tmp_path), "video-ask"]
     result = CliRunner().invoke(app, [*base, "--limit-usd", "5"])
-    assert result.exit_code != 0 and "--yes" in result.output
+    assert result.exit_code != 0 and "--yes" in plain(result.output)
     result = CliRunner().invoke(app, [*base, "--limit-usd", "25", "--yes"])
-    assert result.exit_code != 0 and "20 or less" in result.output
+    assert result.exit_code != 0 and "20 or less" in plain(result.output)
 
 
 def test_a_speaker_named_without_a_banner_or_words_does_not_agree(tmp_path: Path) -> None:

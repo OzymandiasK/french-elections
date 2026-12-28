@@ -1,7 +1,7 @@
 import { DEFAULT_RECAPTCHA_EXPECTED_ACTION } from "@/lib/quiz-protection";
 
 /**
- * Lazy Opt-In reCAPTCHA Enterprise Client Helper (CNIL / GDPR Art. 9 Compliant).
+ * Lazy Opt-In reCAPTCHA Enterprise Client Helper.
  *
  * ## Strict Zero-Tracker Invariants
  * - **Disabled by default:** Reads `process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY`.
@@ -20,6 +20,9 @@ import { DEFAULT_RECAPTCHA_EXPECTED_ACTION } from "@/lib/quiz-protection";
  *   (`DEFAULT_RECAPTCHA_EXPECTED_ACTION = "quiz_stats_submit"`), and gracefully
  *   resolves to `undefined` on any load error or timeout so quiz results are
  *   never disrupted.
+ * - **Data to Google when opted in:** the browser loads a Google script, so Google receives
+ *   the IP address and browser data of the reader. Correct `privacyThirdPartyBody` in
+ *   `messages/fr.json` and `messages/en.json` before you configure the key.
  */
 
 export const RECAPTCHA_ENTERPRISE_SCRIPT_ORIGIN =

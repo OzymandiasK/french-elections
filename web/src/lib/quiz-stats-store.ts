@@ -1,14 +1,18 @@
 import { DENSITY_GRID_BINS } from "@/lib/math";
 
 /**
- * CNIL / GDPR Art. 9 Privacy-by-Design Sharded Quiz Statistics Store.
+ * Sharded Quiz Statistics Store (political opinions are GDPR Art. 9 data).
  *
- * ## Strict Privacy Invariants (CNIL / GDPR Art. 9 — Political Opinions)
- * - **Zero PII persisted:** Only anonymous, pre-aggregated counts are written to
- *   storage (total completions, 20x20 binned `(X, Y)` coordinate grid counts,
- *   candidate top-match counts, and per-question Likert/skip/priority2x counts).
- * - **Zero individual profiles or respondent IDs:** No cookies, session tokens,
- *   IP addresses, User-Agents, or raw per-user answer vectors are ever stored.
+ * ## What this store writes
+ * - **Counts only:** total completions, 20x20 binned `(X, Y)` coordinate grid counts,
+ *   candidate top-match counts, per-question Likert/skip/priority2x counts, and the time
+ *   of the last write of each shard (`updatedAt`).
+ * - **No respondent IDs:** this store writes no cookie, session token, IP address or
+ *   User-Agent.
+ * - **Limit:** counts are not always anonymous. One completion writes its summary and its
+ *   answers to the same shard index. A shard with one completion contains the answers of one
+ *   person and their time. The Cloud Run request log keeps an IP address and a time for
+ *   30 days. Do not promise anonymity in the text of the site.
  * - **Zero double-counting on Deepen Precision:** `recordDeepenDelta` shifts a
  *   respondent's binned grid cell and/or top-match candidate atomically via
  *   `+1`/`-1` deltas and appends newly answered deepen questions without ever
@@ -210,7 +214,7 @@ export type QuizStatsBackendKind = "memory" | "firestore";
 export type QuizStatsStorageBackendId = "memory_sharded" | "firestore_sharded";
 
 /**
- * Storage contract for CNIL-compliant anonymous quiz aggregates.
+ * Storage contract for the quiz counters.
  */
 export interface QuizStatsStoreAdapter {
   readonly backendId: QuizStatsStorageBackendId;

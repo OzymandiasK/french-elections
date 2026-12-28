@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # France 2027 — Bas les masques (`french-elections-web`)
-# Step 04: Automated E2E + CNIL Art. 9 Zero-Cookie / Zero-PII Verification
+# Step 04: Automated E2E + Zero-Cookie / Payload-Rejection Verification
 #
 # Works identically against a local Docker container (http://127.0.0.1:8089),
 # an IAM-authenticated private Cloud Run staging URL (--no-allow-unauthenticated
@@ -47,7 +47,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") <BASE_URL> [options]
 
-Verifies HTTP 200 routes, CNIL Art. 9 zero-cookie compliance, security headers
+Verifies HTTP 200 routes, zero Set-Cookie headers, security headers
 (including v0.2.0 Content-Security-Policy and Strict-Transport-Security by
 default), portrait assets, and strict /api/quiz/stats validation.
 

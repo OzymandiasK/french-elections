@@ -38,7 +38,7 @@ describe("comparator quotes", () => {
     for (const locale of ["fr", "en"] as const) {
       const html = render(POSITION, false, locale);
       assert.match(html, /<blockquote[^>]*lang="fr"/);
-      assert.ok(html.includes("«\u202FIl faut baisser l’impôt\u202F»"));
+      assert.ok(html.includes(">Il faut baisser l’impôt</blockquote>"));
       assert.match(html, /<cite[^>]*><a href="https:\/\/www\.example\.org\/discours"/);
       assert.ok(html.includes("example.org ↗"));
       assert.ok(!html.includes("<details"));
@@ -57,7 +57,7 @@ describe("comparator quotes", () => {
     const long = "mot ".repeat(200).trim();
     const html = render({ ...POSITION, verbatim_quote_fr: long }, false);
     assert.ok(html.includes("<details"));
-    assert.ok(html.includes(`«\u202F${long}\u202F»</blockquote>`));
+    assert.ok(html.includes(`>${long}</blockquote>`));
     const excerpt = quoteExcerpt(long);
     assert.ok(excerpt.endsWith("mot\u00A0[…]"));
     assert.ok(excerpt.length <= LONG_QUOTE_CHARS + 4);

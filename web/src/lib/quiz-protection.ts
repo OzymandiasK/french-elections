@@ -1,14 +1,15 @@
 /**
- * CNIL / GDPR Art. 9 Zero-PII Abuse Protection for `/api/quiz/stats`.
+ * Abuse Protection for `/api/quiz/stats`.
  *
- * ## Strict Privacy Invariants
- * - **Zero PII inspection or storage:** This module NEVER reads, hashes, logs,
- *   or stores client IP addresses (`X-Forwarded-For`, `X-Real-IP`, etc.),
- *   cookies, `User-Agent` strings, or browser/device fingerprints.
+ * ## Privacy Rules
+ * - **No inspection or storage in this module:** It does not read, hash, log,
+ *   or store client IP addresses (`X-Forwarded-For`, `X-Real-IP`, etc.),
+ *   cookies, `User-Agent` strings, or browser/device fingerprints. The Cloud Run
+ *   request log is separate: it keeps the IP address and `User-Agent` for 30 days.
  * - **Payload size guard:** Rejects any POST body exceeding `16 KiB`
  *   (`MAX_QUIZ_STATS_PAYLOAD_BYTES = 16384`) before JSON parsing.
  * - **Global aggregate burst token bucket:** Smooths sudden bot floods per
- *   Cloud Run container instance using a strictly global counter (zero IP or
+ *   Cloud Run container instance using a strictly global counter (no IP or
  *   cookie keying). Configurable via `QUIZ_STATS_BURST_LIMIT_PER_MIN`
  *   (default `600` POSTs/min per instance).
  * - **Stricter separate `deepen_delta` burst token bucket:** Limits
@@ -16,7 +17,7 @@
  *   `-1` shifts) per instance via a strictly stricter, unkeyed bucket
  *   configurable via `QUIZ_STATS_DEEPEN_BURST_LIMIT_PER_MIN` (default `120`
  *   `deepen_delta` POSTs/min per instance, clamped `<=` global burst limit),
- *   keeping normal `core_completion` traffic isolated with zero IP/cookie keying.
+ *   keeping normal `core_completion` traffic isolated with no IP or cookie keys.
  * - **Strict corpus allowlist validation:** Rejects any `topMatchCandidateId`,
  *   `oldTopMatchCandidateId`, `newTopMatchCandidateId`, or `questionDeltas[].itemId`
  *   not present in the published corpus (`getCorpusData()`) to prevent
@@ -25,8 +26,10 @@
  *   default (`RECAPTCHA_ENTERPRISE_ENABLED !== "true"`) so zero third-party
  *   cookies or scripts are ever set. When explicitly opted in by operators
  *   (`RECAPTCHA_ENTERPRISE_ENABLED === "true"` + `RECAPTCHA_PROJECT_ID` +
- *   `RECAPTCHA_SITE_KEY`), verifies assessment tokens server-side without ever
- *   forwarding client IP addresses or `User-Agent` headers.
+ *   `RECAPTCHA_SITE_KEY`), verifies assessment tokens server-side. This server call
+ *   does not contain the client IP address or `User-Agent`. But the browser then loads
+ *   a Google script, so Google receives them directly. The legal page says that
+ *   reCAPTCHA is not active: correct that text before you enable it.
  */
 
 export const MAX_QUIZ_STATS_PAYLOAD_BYTES = 16 * 1024; // 16 KiB
@@ -82,7 +85,7 @@ export function checkPayloadSize(
 }
 
 // ---------------------------------------------------------------------------
-// 2. Global Aggregate Per-Instance Burst Token Bucket (Zero IP / Zero Cookie)
+// 2. Global Aggregate Per-Instance Burst Token Bucket (No IP or Cookie Keys)
 // ---------------------------------------------------------------------------
 
 export function resolveBurstLimitPerMin(
@@ -116,7 +119,7 @@ export interface AggregateBurstLimiterOptions {
  * Strictly global aggregate token bucket (per container instance).
  *
  * Intentionally unkeyed: never tracks per-IP, per-cookie, or per-session
- * buckets in order to uphold CNIL Art. 9 zero-PII guarantees.
+ * buckets.
  */
 export class AggregateBurstLimiter {
   private readonly capacity: number;
@@ -252,7 +255,7 @@ export function resetQuizBurstLimiterForTests(): void {
 }
 
 // ---------------------------------------------------------------------------
-// 2b. Strict Published-Corpus Allowlist Validation (Zero PII / Anti-Pollution)
+// 2b. Strict Published-Corpus Allowlist Validation (Anti-Pollution)
 // ---------------------------------------------------------------------------
 
 export interface QuizStatsCorpusAllowlist {
@@ -496,7 +499,7 @@ async function fetchMetadataAccessToken(
  *   `{ ok: true, skipped: true }` without making any outbound request.
  * - When enabled, calls the reCAPTCHA Enterprise Assessments REST endpoint
  *   sending ONLY `{ event: { token, siteKey, expectedAction } }` — NEVER
- *   forwarding client IP address or `User-Agent` (strict CNIL Art. 9 rule).
+ *   forwarding client IP address or `User-Agent`.
  * - Authenticates via `RECAPTCHA_API_KEY` if configured, or Cloud Run's
  *   service-account ADC access token (`roles/recaptchaenterprise.agent`).
  */
@@ -539,7 +542,7 @@ export async function verifyOptionalRecaptcha(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    // Strictly omit userIpAddress / userAgent to preserve CNIL Art. 9 zero-PII posture
+    // Do not send userIpAddress / userAgent in this server call
     const response = await fetchImpl(url, {
       method: "POST",
       headers,

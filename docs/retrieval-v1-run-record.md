@@ -735,6 +735,62 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - **Not solved:** the check tests the side, not the strength. 18 of the 129 values of +1 or -1 have only partial support for both readers. In philippe q-core-09 and glucksmann q-core-03, both readers say `mixed`. Both points need an owner decision.
 - **Cost:** 0 USD on APIs; plans only.
 
+### Display text of the 151 claims (2026-12-27)
+
+Goal: give each claim the text that the new statement display needs. No claim, score, tier or citation changes.
+
+| Item | Value |
+|---|---|
+| Input | `data/processed/claims.json` (151 claims; the output file holds its SHA-256) |
+| Fields | `quote_kind` (who speaks), `focus_fr` and `focus_en` (exact part of the quote that the check tests), `note` (one sentence from the synthesis, French and English) |
+| Writer | `claude-opus-5-5`, effort medium, 3 parts |
+| Gates | `pipeline/scripts/build_claim_display.py`: focus is an exact part of the quote, each number of a note is in the synthesis or the proposition, no name of a person or a party, 170 characters or fewer, a note if and only if there is an evaluation |
+| Quote kinds | direct 109, reported 25, programme 17 |
+| Second reader | `gemini-4-neon-high` through `agy --no-swarm`, 3 parts, all 151 records |
+| Result | 25 notes refused (17 %), 0 quote kinds refused |
+| Decision | Claude Opus 5.6 read each refused note beside its synthesis, agreed with all 25 and wrote them again |
+| Second reading of the 25 | 23 accepted, 2 refused. The two were written again and passed the gates. Nobody read these last two again. |
+| Output | `data/processed/claim_display.json` |
+| Cost | 0 USD (Claude and Google plans) |
+
+Most frequent defect: the note dropped a limit of the synthesis (a population, a ceiling, "in the private sector"), or the English said more than the French.
+
+Limit: the reader is a model. No person checked the 151 notes.
+
+Correction of the quote kinds (2026-12-27, 16:20 to 16:35 UTC):
+
+- An independent review of the site found programme text in quotation marks as "Ses mots" (the candidate's own words). Cause: the brief for the writers and for the second reader permitted `direct` for programme text in the voice of the campaign. This was not decision D53 (quotation marks only for the candidate's own words).
+- New rule in `build_claim_display.py`: written text of a campaign or a party cannot be `direct`. A quote from these sources is `direct` only if its page was read and the candidate says or signs the text. The script lists these 11 exceptions with the reason for each one.
+- Result: 69 records change from `direct` to `programme`. Counts: `direct` 109 to 40, `programme` 17 to 86, `reported` 25 (no change). No note, focus, claim or score changes.
+- Pages read for the decision: 20 ambiguous quotes. The stored text of the run gave the context for 16. The public page gave it for the 4 party posts that are not in the store.
+- Test: `pipeline/tests/test_claim_display.py` (the file belongs to the current claims, each record obeys the rules, each exception is necessary).
+
+### Pilot: how many checkable statements the stored text holds (2026-12-27)
+
+Goal: answer the owner's question "is there a way to get more passages and opinions?" with a measure. This pilot adds no claim and changes no score.
+
+| Item | Value |
+|---|---|
+| Population | 1,801 stored web and official documents of the 12 active candidates, 1,534,549 words (video captions not included) |
+| Sample | 72 documents, 6 for each candidate, drawn at random (seed `fe-claim-pilot-2026-12-27`), at most 1,500 words read in each, 50,044 words in total |
+| Reader | `gemini-4-hydrogen-high` through `agy --no-swarm`, 3 folders of 24 documents in a mixed order, no candidate name added |
+| Result | 237 statements. 236 are exact parts of the text, 1 is not and was removed |
+| By type | 153 facts, 28 effects of a measure, 55 feasibility |
+| Rate | 4.7 statements for 1,000 words (lowest: Lisnard 2.5; highest: Retailleau 9.3) |
+| Raw estimate for all documents | about 7,600 statements, of which about 5,600 are facts or effects |
+| Files | Not in git, because they hold page text: `docs/project-log/sources/claim-yield-pilot-2026-12-27/` (key `63ee5773aef38942`, answers `093533ee886ccca5`, `dcde88d0979920b5`, `2f27f1f856fdaaa9`; first 16 characters of SHA-256) |
+| Cost | 0 USD (Google plan) |
+
+Incident: reads 0 and 2 stopped with no answer, because shell commands are refused in that mode. The task text was changed to "use no shell commands" and the two reads ran again. Read 1 is the first run.
+
+Limits:
+
+- One reader, no second reader and no hand check of all lines. A look at 14 lines shows that some are trivial, repeated or not useful to a voter.
+- 6 documents for each candidate give a rough estimate only. Do not compare candidates with these rates.
+- The estimate counts repeated statements each time. The number of different and useful statements is much lower.
+
+Conclusion: the stored text is not the limit. Part B read only the text near the 40 quiz questions (855 marks, 46 claims). A complete reading can give many more claims without a new search.
+
 ## Test of value rule v2 (deviation 51), 2026-12-27
 
 - **Input:** the 375 cells with a value at `f08a3a7`; 820 passages that passed the source check. Rule, limits and scripts committed first: `d8576b9` (before any reading). Folder `$R/value_rule_v2/`. `tasks.jsonl` `2fa53fca87e2`, `key.json` `06a6d5003cc9`.
@@ -803,3 +859,5 @@ Not done: the home directory table shows the score and "Pilot sample · N" but n
 - 2026-12-21 14:05 UTC: caption round (deviation 47) and its integration in v0.3.4 (deviation 48); bundle built again.
 - 2026-12-27 13:17 UTC: source check of all positions (deviation 50); seeds and bundle v0.3.4 built again.
 - 2026-12-27 15:50 UTC: test of value rule v2 (deviation 51).
+- 2026-12-27 16:03 UTC: display text of the 151 claims (writer, gates, second reader) and the yield pilot of checkable statements.
+- 2026-12-27 16:35 UTC: correction of 69 quote kinds in the display text (`direct` to `programme`).

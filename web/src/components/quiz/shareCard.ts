@@ -10,11 +10,12 @@ import { getQuizCopy } from "./copy";
 import type { SharedQuizPlacement } from "./types";
 
 /**
- * Privacy-safe client-side PNG Share Card renderer (`1200 × 630`) and stateless
+ * Client-side PNG Share Card renderer (`1200 × 630`) and stateless
  * quantized share URL serializer/parser.
  *
- * Strictly zero PII & zero individual quiz answers:
- * - Coordinates are quantized to 0.05 increments (matching the 20×20 anonymous grid).
+ * No name and no individual quiz answer. The Cloud Run request log keeps the address of a
+ * shared link that a person opens, with its coordinates and percentages:
+ * - Coordinates are quantized to 0.05 increments (matching the 20×20 grid).
  * - Only top-3 candidate match percentages are encoded (masked to blind codes when
  *   Mode Masqué is active). Candidates without a rank are never encoded (D48).
  */

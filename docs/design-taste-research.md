@@ -235,6 +235,8 @@ Every Phase 0 v2 prototype (and future Phase 2 production view) MUST pass all 12
 | **11** | **Instrument-Grade Micro-Interactions** | `0ms` subsequent hover glide across candidates; GPU-only `transform`/`opacity` `150–260ms` `ease-out`; origin-aware `scale(0.96)→1` popovers; Apple sheet curve; zero idle pulsing. | 0 `scale(0)`, 0 `transition: all`, 0 idle animations, 0 hover loops or `appendChild`-on-`focus` click bugs. |
 | **12** | **Cover-the-Title & Parisian Café Gate** | Hide the title: is it unmistakable for a generic Tailwind/v0 startup template? Show a non-engineer for 5s: do they feel curiosity and respect? | Unambiguous **Pass** on both ruthless aesthetic checks via real-browser full-window visual inspection. |
 
+> **Change of 2026-12-27 (D51):** law 1 and the map part of law 10 apply to `/boussole` only. The first screen of the home page has one main object: a statement and its verdict.
+
 ---
 
 ## 7. The Three Contrasting Phase 0 v2 Flagship Directions
