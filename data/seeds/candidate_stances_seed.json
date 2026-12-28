@@ -729,8 +729,8 @@
         "candidate_id": "villepin",
         "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : position d’équilibre explicite sur les clauses centrales. Citation datée du 20 novembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): an explicit middle position on the core clauses. Quote dated 20 November 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 20 décembre 2026 (déclarations depuis 2022, règle fixée après le contrôle d’accord) : position d’équilibre explicite sur les clauses centrales. Citation de date estimée : 20 novembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, supplement search of 20 December 2026 (statements since 2022, rule set after the agreement check): an explicit middle position on the core clauses. Quote with an estimated date: 20 November 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
           "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
@@ -6007,8 +6007,8 @@
         "candidate_id": "lisnard",
         "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 27 octobre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 27 October 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation datée du 27 octobre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote dated 27 October 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
           "https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/"
@@ -6201,8 +6201,8 @@
         "candidate_id": "retailleau",
         "stance": 0.5,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 12 novembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 12 November 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation datée du 12 novembre 2026 (site de campagne ou programme signé).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote dated 12 November 2026 (campaign site or signed programme)."
         },
         "source_urls": [
           "https://www.avecretailleau.fr/projet/mesure/reprendre-le-controle-de-nos-frontieres-de-chez-nous-jusqu"

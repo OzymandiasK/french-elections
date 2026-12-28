@@ -499,6 +499,44 @@ def apply_refused_condition(
     return {**evidence, "cells": cells}
 
 
+def apply_quote_dates(
+    evidence: Mapping[str, Any], rows: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Return ``evidence`` with the field ``date_estimated`` on each published quote.
+
+    The flag of a cell speaks about one statement only. After the source check replaced a
+    quote, the flag could be wrong. The flag now follows the public quote. No value, text
+    or date changes.
+    """
+    todo = {r["cell"]: r for r in rows}
+    if len(todo) != len(rows):
+        raise ValueError("the quote-date file has two rows for one cell")
+    cells = []
+    for cell in evidence["cells"]:
+        if cell.get("quote") is None:
+            cells.append(cell)
+            continue
+        row = todo.pop(cell["cell"], None)
+        others = cell["quotes_other_side"]
+        if row is None or len(row["quotes_other_side"]) != len(others):
+            raise ValueError(f"the quote-date file does not fit the quotes of {cell['cell']}")
+        flags = set(cell["flags"]) - {"date_estimated"}
+        cells.append(
+            {
+                **cell,
+                "flags": sorted(flags | ({"date_estimated"} if row["quote"] else set())),
+                "quote": {**cell["quote"], "date_estimated": row["quote"]},
+                "quotes_other_side": [
+                    {**q, "date_estimated": e}
+                    for q, e in zip(others, row["quotes_other_side"], strict=True)
+                ],
+            }
+        )
+    if todo:
+        raise ValueError(f"quote dates of cells without a quote: {sorted(todo)}")
+    return {**evidence, "cells": cells}
+
+
 def build_seed(
     old_seed: Mapping[str, Any],
     evidence: Mapping[str, Any],
@@ -595,6 +633,12 @@ def build_evidence(
         row = {k: c[k] for k in EVIDENCE_FIELDS}
         if "replaces_null_type" in c:
             row["replaces_null_type"] = c["replaces_null_type"]
+        # The site shows these quotes. Like the public quote in the seed, only the spaces
+        # and the guillemets change.
+        row["quotes_other_side"] = [
+            {**q, "display_text": format_french_typography(str(q["text"]))}
+            for q in c["quotes_other_side"]
+        ]
         row["owner_review_open"] = c["cell"] in open_cells
         cells.append(row)
     return {
@@ -662,6 +706,10 @@ def write(
         Path | None,
         typer.Option(help="Locked quotes of the refused conditions (deviation 52)."),
     ] = None,
+    quote_dates: Annotated[
+        Path | None,
+        typer.Option(help="Locked file that says if the date of each quote is estimated."),
+    ] = None,
 ) -> None:
     """Write candidate_stances_seed.json and stance_evidence.json.
 
@@ -692,12 +740,23 @@ def write(
         core.check_lock(refused_condition.parent, refused_condition.name)
         clauses = {i["id"]: i["clauses"] for i in core.load_json(core.CODEBOOK_PATH)["items"]}
         evidence = apply_refused_condition(evidence, clauses, core.load_json(refused_condition))
+    if quote_dates:
+        core.check_lock(quote_dates.parent, quote_dates.name)
+        evidence = apply_quote_dates(evidence, core.load_json(quote_dates))
     seed_path = seeds_dir / "candidate_stances_seed.json"
     old = core.load_json(seed_path)
     quiz = core.load_json(seeds_dir / "quiz_items_seed.json")
     exceptions = {item: exception_ref for item in variance_exception or []}
     seed = build_seed(old, evidence, quiz, as_of_date, exceptions)
     errors = typography_errors(seed)
+    if errors:
+        raise typer.BadParameter(f"gate G8 (French typography) fails for {errors}")
+    errors = [
+        str(c["cell"])
+        for c in evidence["cells"]
+        for q in c["quotes_other_side"]
+        if check_french_typography(format_french_typography(str(q["text"])))
+    ]
     if errors:
         raise typer.BadParameter(f"gate G8 (French typography) fails for {errors}")
     open_cells: list[str] = []
@@ -717,6 +776,8 @@ def write(
         ev["source_check_sha256"] = core.sha256_file(source_check)
     if refused_condition:
         ev["refused_condition_sha256"] = core.sha256_file(refused_condition)
+    if quote_dates:
+        ev["quote_dates_sha256"] = core.sha256_file(quote_dates)
     for path, data in ((seed_path, seed), (seeds_dir / "stance_evidence.json", ev)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     values = sum(

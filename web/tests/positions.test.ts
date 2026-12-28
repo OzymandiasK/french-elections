@@ -104,6 +104,76 @@ describe("candidate positions", () => {
   });
 });
 
+describe("mixed positions", () => {
+  const rows = all.flatMap((p) =>
+    p.groups.flatMap((g) => g.rows.map((row) => ({ id: p.candidateId, row }))),
+  );
+  const mixed = rows.filter(({ row }) => row.stance === 0);
+  const find = (id: string, itemId: string) =>
+    mixed.find((m) => m.id === id && m.row.itemId === itemId)?.row;
+
+  it("gives a reason to each mixed position and to no other position", () => {
+    assert.ok(mixed.length > 0);
+    for (const { id, row } of rows) {
+      assert.equal(row.mixedReason !== null, row.stance === 0, `${id} ${row.itemId}`);
+      if (row.stance !== 0) assert.deepEqual(row.otherQuotes, []);
+    }
+  });
+
+  it("shows the refusal beside the support", () => {
+    for (const [id, itemId, words] of [
+      ["attal", "q-deep-15", "prisons"],
+      ["glucksmann", "q-core-03", "efforts"],
+      ["lepen", "q-deep-06", "règle d’or"],
+      ["villepin", "q-deep-06", "déficits"],
+    ] as const) {
+      const row = find(id, itemId);
+      assert.equal(row?.mixedReason, "condition_refused", id);
+      assert.equal(row?.otherQuotes.length, 1, id);
+      assert.ok(row?.otherQuotes[0]?.text.includes(words), id);
+    }
+    // One quote holds both parts.
+    const philippe = find("philippe", "q-core-09");
+    assert.equal(philippe?.mixedReason, "condition_refused");
+    assert.deepEqual(philippe?.otherQuotes, []);
+  });
+
+  it("gives each second quote a level, a source and its own date mark", () => {
+    const second = mixed.flatMap(({ row }) => row.otherQuotes);
+    assert.ok(second.length > 0);
+    for (const q of second) {
+      assert.ok(q.level);
+      assert.ok(q.url);
+      assert.ok(q.date);
+    }
+    // The first quote of this position has an estimated date, the second has an exact one.
+    const row = find("attal", "q-deep-23");
+    assert.equal(row?.quote?.dateEstimated, true);
+    assert.equal(row?.otherQuotes[0]?.dateEstimated, false);
+  });
+
+  it("puts both quotes and the reason in the markup, and only the reason in masked mode", () => {
+    const positions = all.find((p) => p.candidateId === "attal");
+    const row = find("attal", "q-deep-15");
+    const other = row?.otherQuotes[0];
+    assert.ok(positions && row?.quote && other);
+    const render = (masked: boolean) =>
+      renderToStaticMarkup(
+        React.createElement(PositionsSection, {
+          positions,
+          displayName: "Candidat A",
+          locale: "fr",
+          masked,
+        }),
+      );
+    const reason = "mais refuse l’une de ses conditions";
+    const texts = [row.quote.text, other.text].map((t) => t.slice(0, 30));
+    for (const words of [reason, ...texts]) assert.ok(render(false).includes(words), words);
+    assert.ok(render(true).includes(reason));
+    for (const words of texts) assert.equal(render(true).includes(words), false);
+  });
+});
+
 describe("masked mode", () => {
   const sample = all.find((p) => p.quotedCount > 0);
   assert.ok(sample);
@@ -114,6 +184,7 @@ describe("masked mode", () => {
     for (const row of sample.groups.flatMap((g) => g.rows)) {
       const shown = visibleRow(row, true);
       assert.equal(shown.quote, null);
+      assert.deepEqual(shown.otherQuotes, []);
       assert.equal(shown.rationale, null);
       assert.equal(visibleRow(row, false), row);
     }

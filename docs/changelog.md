@@ -12,7 +12,15 @@ All notable project milestones, methodology revisions, and architectural updates
 - The page that refuses the condition is now the second source of four of these positions. For Philippe, one quote holds both parts.
 - CHES check: mean distance 0.207 → 0.211, economic rank correlation 0.87 → 0.83, GAL-TAN 0.98 (no change). Le Pen gets nearer to the CHES reference; Attal, Glucksmann and Philippe get farther.
 
+### Added — both sides of a mixed position on the candidate pages
+- Each of the 22 "Partagé" positions (value 0) has one sentence that gives the reason: a refused condition (5), one part supported and another rejected (10), or a middle position (7).
+- 16 of them show the second quote with its own source, date and archive link. Mode Masqué keeps the reason and hides the quotes.
+
+### Fixed — date marks of three quotes
+- The source check (deviation 50) changed the public quote of some positions, but not the mark "estimated date". lisnard q-deep-23 and retailleau q-deep-24 have an exact date; villepin q-core-03 has an estimated date. Each quote now has its own mark. No value, quote or date changes.
+
 ### Added — data and tools
+- `stance-release write --quote-dates` writes the field `date_estimated` on each quote of `stance_evidence.json`. The second quotes also get `display_text` (French spaces and guillemets).
 - `stance-release write --refused-condition` applies the rule. It finds the cells itself; the file gives only the quotes of the refusal.
 - Open-data bundle `data/exports/v0.3.6/` with `audit-v0.3.6` (the same numbers as `audit-v0.3.4`; the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.6. Not published.
 

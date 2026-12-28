@@ -16,12 +16,12 @@ export const POSITION_QUOTE_CHARS = 260;
 
 /**
  * Returns the row that the page may show.
- * In masked mode, the quote, the source and the rationale go away.
- * The question and the position words stay: they name nobody.
+ * In masked mode, the quotes, the sources and the rationale go away.
+ * The question, the position words and the reason of a mixed position stay: they name nobody.
  */
 export function visibleRow(row: PositionRow, masked: boolean): PositionRow {
   if (!masked) return row;
-  return { ...row, quote: null, rationale: null };
+  return { ...row, quote: null, otherQuotes: [], rationale: null };
 }
 
 /** Returns the start of a long text. The cut is between two words. */
@@ -205,7 +205,17 @@ function Row({ row, locale }: { row: PositionRow; locale: AppLocale }) {
           />
           {stanceWords(row.stance, locale)}
         </p>
+        {row.mixedReason && (
+          <p className="m-0 mt-1 text-[0.84rem] leading-[1.5] text-[var(--ink-muted)]">
+            {copy.mixedReason[row.mixedReason]}
+          </p>
+        )}
         {row.quote && <QuoteBlock quote={row.quote} locale={locale} />}
+        {row.otherQuotes.map((quote) => (
+          <div key={quote.text} className="mt-5">
+            <QuoteBlock quote={quote} locale={locale} />
+          </div>
+        ))}
         {row.underReview && (
           <p className="evidence-review mb-0 mt-1.5">{copy.underReview}</p>
         )}

@@ -266,7 +266,7 @@ Some quiz statements ask for a demand and add a condition: a means ("financed by
 - **Test before the change (deviation 51):** two new readers of two model families read all 375 positions without our values. On these five, the mean distance between our value and their answers goes from 0.90 to 0.40.
 - **Selection:** a script finds the positions from the published clause codes. No person selects a position or sets a value.
 - **Limit:** we set this form of the rule after we saw the results of the test. The owner accepted it on 2026-12-28.
-- **Sources:** each of these positions keeps its quote. The page that refuses the condition is the second source, if it is another page.
+- **Sources:** each of these positions keeps its quote. The page that refuses the condition is the second source, if it is another page. The candidate page shows both quotes and the reason.
 
 ### 7.8 Replay
 

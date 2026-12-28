@@ -427,3 +427,29 @@ def test_seeds_hold_the_rule_of_the_refused_condition() -> None:
         "philippe|q-core-09": (0.5, 0.0),
         "villepin|q-deep-06": (0.5, 0.0),
     }
+
+
+def test_quote_dates_mark_each_quote_and_correct_the_cell_flag() -> None:
+    cell = _condition_cell(0.0, "mixed_equal")
+    other = {"text": "y", "url": "https://a.fr/2", "date": "2026-10-01"}
+    cell |= {"quotes_other_side": [other], "flags": ["changed", "date_estimated"]}
+    ev = {"cells": [cell, _sup_cell("a|q-2", None)]}
+    row = {"cell": "a|q-1", "quote": False, "quotes_other_side": [True]}
+    out = sr.apply_quote_dates(ev, [row])["cells"]
+    assert out[0]["quote"]["date_estimated"] is False
+    assert out[0]["quotes_other_side"][0]["date_estimated"] is True
+    assert out[0]["flags"] == ["changed"] and out[0]["value"] == 0.0
+    assert "Citation datée du 19 décembre 2026" in sr.rationale(out[0])["fr"]
+    assert out[1] is ev["cells"][1]
+    with pytest.raises(ValueError, match="does not fit"):
+        sr.apply_quote_dates(ev, [{**row, "quotes_other_side": []}])
+    with pytest.raises(ValueError, match="does not fit"):
+        sr.apply_quote_dates(ev, [])
+
+
+def test_seeds_say_for_each_quote_if_the_date_is_estimated() -> None:
+    for c in _load("stance_evidence.json")["cells"]:
+        if c["quote"] is None:
+            continue
+        assert c["quote"]["date_estimated"] == ("date_estimated" in c["flags"]), c["cell"]
+        assert all(isinstance(q["date_estimated"], bool) for q in c["quotes_other_side"])

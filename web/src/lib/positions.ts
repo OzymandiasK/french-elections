@@ -40,6 +40,20 @@ export interface PositionQuoteData {
   archiveUrl: string | null;
 }
 
+/**
+ * Why a position is "mixed" (value 0). The pipeline gives the reason code.
+ * - `condition_refused`: support for a part of the demand, but a condition is refused.
+ * - `both_sides`: support for one part and rejection of another part.
+ * - `middle`: a position between the two sides.
+ */
+export type MixedReason = "condition_refused" | "both_sides" | "middle";
+
+const MIXED_REASONS: Record<string, MixedReason> = {
+  support_part_condition_refused: "condition_refused",
+  mixed_equal: "both_sides",
+  balance_only: "middle",
+};
+
 /** One question and the position of one candidate. Plain object, safe for client components. */
 export interface PositionRow {
   itemId: string;
@@ -48,6 +62,10 @@ export interface PositionRow {
   stance: LikertValue | null;
   /** Null when there is no published quote. */
   quote: PositionQuoteData | null;
+  /** The quotes of the other side of a mixed position. Empty for the other positions. */
+  otherQuotes: PositionQuoteData[];
+  /** Only for a mixed position. It names nobody, so it stays in masked mode. */
+  mixedReason: MixedReason | null;
   /** A coded position with no published quote. */
   underReview: boolean;
   rationale: BilingualText | null;
@@ -68,20 +86,26 @@ export interface CandidatePositions {
   groups: PositionGroup[];
 }
 
+const EvidenceQuoteSchema = z
+  .object({
+    text: z.string(),
+    /** The same words with French spaces and guillemets (second quotes only). */
+    display_text: z.string().optional(),
+    date: z.string().nullable().optional(),
+    date_estimated: z.boolean().optional(),
+    url: z.string().nullable().optional(),
+    archive_url: z.string().nullable().optional(),
+    level: z.enum(["S1", "S2", "S3"]).nullable().optional(),
+  })
+  .passthrough();
+
 const EvidenceCellSchema = z
   .object({
     candidate_id: z.string(),
     item_id: z.string(),
-    quote: z
-      .object({
-        text: z.string(),
-        date: z.string().nullable().optional(),
-        url: z.string().nullable().optional(),
-        archive_url: z.string().nullable().optional(),
-        level: z.enum(["S1", "S2", "S3"]).nullable().optional(),
-      })
-      .passthrough()
-      .nullable(),
+    value_reason: z.string().nullable().optional(),
+    quote: EvidenceQuoteSchema.nullable(),
+    quotes_other_side: z.array(EvidenceQuoteSchema).optional(),
   })
   .passthrough();
 
@@ -90,6 +114,7 @@ const EvidenceFileSchema = z
   .passthrough();
 
 type EvidenceCell = z.infer<typeof EvidenceCellSchema>;
+type EvidenceQuote = z.infer<typeof EvidenceQuoteSchema>;
 
 const EVIDENCE_PATH = path.resolve(
   process.cwd(),
@@ -112,6 +137,25 @@ function isDateEstimated(rationale: BilingualText | null | undefined): boolean {
   return /date estim/i.test(rationale?.fr ?? "");
 }
 
+/** True for a sentence of the press around the words of the person. */
+function isReported(level: QuoteLevel | null, text: string, lastName: string): boolean {
+  return level === "S1" && lastName !== "" && isReportedText(text, lastName);
+}
+
+function otherQuote(quote: EvidenceQuote, lastName: string): PositionQuoteData {
+  const text = (quote.display_text ?? quote.text).trim();
+  const level = quote.level ?? null;
+  return {
+    text,
+    level,
+    reported: isReported(level, text, lastName),
+    date: quote.date ?? null,
+    dateEstimated: quote.date_estimated ?? false,
+    url: quote.url ?? null,
+    archiveUrl: quote.archive_url ?? null,
+  };
+}
+
 /** Returns the positions of one candidate, grouped by subject in the site order. */
 export function getPositions(candidateId: string): CandidatePositions {
   const corpus = getCorpusData();
@@ -131,9 +175,10 @@ export function getPositions(candidateId: string): CandidatePositions {
       ? {
           text,
           level,
-          reported: level === "S1" && lastName !== "" && isReportedText(text, lastName),
+          reported: isReported(level, text, lastName),
           date: cell?.quote?.date ?? null,
-          dateEstimated: isDateEstimated(position?.rationale),
+          dateEstimated:
+            cell?.quote?.date_estimated ?? isDateEstimated(position?.rationale),
           url: position?.source_urls[0] ?? cell?.quote?.url ?? null,
           archiveUrl: cell?.quote?.archive_url ?? null,
         }
@@ -144,6 +189,11 @@ export function getPositions(candidateId: string): CandidatePositions {
       question: item.statement,
       stance,
       quote,
+      otherQuotes:
+        quote && stance === 0
+          ? (cell?.quotes_other_side ?? []).map((q) => otherQuote(q, lastName))
+          : [],
+      mixedReason: stance === 0 ? (MIXED_REASONS[cell?.value_reason ?? ""] ?? null) : null,
       underReview: isEvidenceUnderReview(position),
       rationale: position?.rationale ?? null,
     };
