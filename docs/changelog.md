@@ -4,6 +4,18 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
+## [v0.3.6] — candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
+
+### Changed — positions (deviation 52)
+- Five positions go from +0.5 to 0, because the candidate supports the demand only in part and refuses the condition of the statement: attal q-deep-15, glucksmann q-core-03, lepen q-deep-06, philippe q-core-09, villepin q-deep-06. The totals stay at 375 values and 105 `null`.
+- The rule was tested with two blind readers (deviation 51). Its narrow form was set after the results. The owner accepted it on 2026-12-28.
+- The page that refuses the condition is now the second source of four of these positions. For Philippe, one quote holds both parts.
+- CHES check: mean distance 0.207 → 0.211, economic rank correlation 0.87 → 0.83, GAL-TAN 0.98 (no change). Le Pen gets nearer to the CHES reference; Attal, Glucksmann and Philippe get farther.
+
+### Added — data and tools
+- `stance-release write --refused-condition` applies the rule. It finds the cells itself; the file gives only the quotes of the refusal.
+- Open-data bundle `data/exports/v0.3.6/` with `audit-v0.3.6` (the same numbers as `audit-v0.3.4`; the audit does not read the positions). `latest/audit_report.json` mirrors it, and the deploy default in `cd.yml` is v0.3.6. Not published.
+
 ## [v0.3.5] — verification first (2026-12-28)
 
 This is the first public release after v0.3.0.1. It also brings v0.3.1 to v0.3.4, which had no release of their own.

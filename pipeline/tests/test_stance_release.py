@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from french_elections import stance_release as sr
+from french_elections.retrieval import core
 from french_elections.typography import check_french_typography
 
 SEEDS = Path(__file__).resolve().parents[2] / "data" / "seeds"
@@ -400,3 +401,29 @@ def test_refused_condition_needs_a_row_for_each_cell() -> None:
     cell = _condition_cell(0.5, "support_part", A="support_partial", X="oppose")
     with pytest.raises(ValueError, match="no refused-condition row"):
         sr.apply_refused_condition({"cells": [cell]}, CONDITION_CLAUSES, [])
+
+
+def test_seeds_hold_the_rule_of_the_refused_condition() -> None:
+    before = {
+        (r["candidate_id"], item): r["stance"]
+        for item, rows in json.loads(
+            (Path(__file__).parent / "fixtures" / "stances_v034.json").read_text(encoding="utf-8")
+        )["stances_by_quiz_item"].items()
+        for r in rows
+    }
+    cells = _load("stance_evidence.json")["cells"]
+    clauses = {i["id"]: i["clauses"] for i in core.load_json(core.CODEBOOK_PATH)["items"]}
+    changed = {}
+    for c in cells:
+        codes = {k: v["final"] for k, v in c["clause_codes"].items()}
+        if c["value"] == 0.5 and c["value_reason"] == "support_part":
+            assert not sr.refused_conditions(clauses[c["item_id"]], codes), c["cell"]
+        if c["value"] != before[(c["candidate_id"], c["item_id"])]:
+            changed[c["cell"]] = (before[(c["candidate_id"], c["item_id"])], c["value"])
+    assert changed == {
+        "attal|q-deep-15": (0.5, 0.0),
+        "glucksmann|q-core-03": (0.5, 0.0),
+        "lepen|q-deep-06": (0.5, 0.0),
+        "philippe|q-core-09": (0.5, 0.0),
+        "villepin|q-deep-06": (0.5, 0.0),
+    }

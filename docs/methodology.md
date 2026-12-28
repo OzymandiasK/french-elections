@@ -1,7 +1,7 @@
 # Scientific Methodology & Epistemic Specification
 
 **Project:** France 2027 — Bas les masques (`french-elections`)  
-**Version:** 0.9.0 (Updated 2026-12-27, claims data v0.3.3, positions data v0.3.4)
+**Version:** 0.9.1 (Updated 2026-12-28, claims data v0.3.3, positions data v0.3.6)
 
 ---
 
@@ -258,6 +258,16 @@ Gate G4 (the speaker level) passed one sentence of another candidate. For this r
 - **Agreement of the readers:** the same speaker class for 92.1 % of the statements (kappa 0.882), and the same pass or fail result for 97.0 % (kappa 0.660).
 - **Limit:** the check looks at the side of a statement, not at its strength (0.5 or 1). Models can also share an error.
 
-### 7.7 Replay
+### 7.7 A refused condition (deviation 52)
+
+Some quiz statements ask for a demand and add a condition: a means ("financed by debt") or a concession ("without a tax rise"). The value rule lowered full support to +0.5 when a candidate refused the condition. It did not lower support in part. Since v0.3.6, support in part with a refused condition is 0.
+
+- **Effect:** five positions go from +0.5 to 0: Attal q-deep-15, Glucksmann q-core-03, Le Pen q-deep-06, Philippe q-core-09 and Villepin q-deep-06.
+- **Test before the change (deviation 51):** two new readers of two model families read all 375 positions without our values. On these five, the mean distance between our value and their answers goes from 0.90 to 0.40.
+- **Selection:** a script finds the positions from the published clause codes. No person selects a position or sets a value.
+- **Limit:** we set this form of the rule after we saw the results of the test. The owner accepted it on 2026-12-28.
+- **Sources:** each of these positions keeps its quote. The page that refuses the condition is the second source, if it is another page.
+
+### 7.8 Replay
 
 The scripts and the frozen files give the same values again. The stored requests and answers of the video check make the replay possible. Model reading is not fully deterministic. The report publishes the measured difference between runs.

@@ -1319,12 +1319,13 @@
       "cell": "attal|q-deep-15",
       "candidate_id": "attal",
       "item_id": "q-deep-15",
-      "value": 0.5,
-      "value_reason": "support_part",
+      "value": 0.0,
+      "value_reason": "support_part_condition_refused",
       "null_type": null,
       "flags": [
         "date_estimated",
-        "party_only"
+        "party_only",
+        "refused_condition"
       ],
       "clause_codes": {
         "A": {
@@ -1356,7 +1357,16 @@
         "text": "la généralisation des travaux d’intérêt général (TIG) imposés par le maire",
         "url": "https://parti-renaissance.fr/nos-ambitions/sanctionner-avec-les-travaux-dinteret-general"
       },
-      "quotes_other_side": [],
+      "quotes_other_side": [
+        {
+          "archive_url": null,
+          "date": "2026-12-19",
+          "doc_id": "d-18fdff5cdb3e4361",
+          "level": "S2",
+          "text": "Voter une loi d’urgence pour construire prisons et centres de rétention.",
+          "url": "https://doc.attal.app/programme.pdf"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
@@ -5094,12 +5104,13 @@
       "cell": "glucksmann|q-core-03",
       "candidate_id": "glucksmann",
       "item_id": "q-core-03",
-      "value": 0.5,
-      "value_reason": "support_part",
+      "value": 0.0,
+      "value_reason": "support_part_condition_refused",
       "null_type": null,
       "flags": [
         "date_estimated",
-        "party_only"
+        "party_only",
+        "refused_condition"
       ],
       "clause_codes": {
         "A": {
@@ -5121,7 +5132,16 @@
         "text": "Libérer des marges de manœuvre en supprimant les dépenses inefficaces",
         "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
       },
-      "quotes_other_side": [],
+      "quotes_other_side": [
+        {
+          "archive_url": "http://web.archive.org/web/20261211061443/https://glucks2027.fr/revolution-ecologique/200-milliards/",
+          "date": "2026-12-19",
+          "doc_id": "d-93a1965f6c8c4e96",
+          "level": "S2",
+          "text": "c’est d’abord à ceux qui peuvent le plus que nous demanderons des efforts",
+          "url": "https://glucks2027.fr/revolution-ecologique/200-milliards/"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
@@ -7477,13 +7497,14 @@
       "cell": "lepen|q-deep-06",
       "candidate_id": "lepen",
       "item_id": "q-deep-06",
-      "value": 0.5,
-      "value_reason": "support_part",
+      "value": 0.0,
+      "value_reason": "support_part_condition_refused",
       "null_type": null,
       "flags": [
         "changed",
         "contradiction",
         "date_estimated",
+        "refused_condition",
         "supplement"
       ],
       "clause_codes": {
@@ -7517,7 +7538,17 @@
         "url": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
         "gates_checked_on": "2026-12-20"
       },
-      "quotes_other_side": [],
+      "quotes_other_side": [
+        {
+          "archive_url": "https://web.archive.org/web/20261220021508/https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
+          "date": "2026-11-20",
+          "doc_id": null,
+          "gates_checked_on": "2026-12-28",
+          "level": "S2",
+          "text": "Première étape : inscrire une règle d’or dans la Constitution, par référendum. Chaque budget ne pourra adopter qu’un déficit inférieur au niveau qui stabilise la dette.",
+          "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
+        }
+      ],
       "history": [
         {
           "codes": {
@@ -12785,12 +12816,13 @@
       "cell": "philippe|q-core-09",
       "candidate_id": "philippe",
       "item_id": "q-core-09",
-      "value": 0.5,
-      "value_reason": "support_part",
+      "value": 0.0,
+      "value_reason": "support_part_condition_refused",
       "null_type": null,
       "flags": [
         "date_estimated",
-        "party_only"
+        "party_only",
+        "refused_condition"
       ],
       "clause_codes": {
         "A": {
@@ -20183,12 +20215,13 @@
       "cell": "villepin|q-deep-06",
       "candidate_id": "villepin",
       "item_id": "q-deep-06",
-      "value": 0.5,
-      "value_reason": "support_part",
+      "value": 0.0,
+      "value_reason": "support_part_condition_refused",
       "null_type": null,
       "flags": [
         "date_estimated",
-        "party_only"
+        "party_only",
+        "refused_condition"
       ],
       "clause_codes": {
         "A": {
@@ -20220,7 +20253,16 @@
         "text": "des engagements d’investissements publics supplémentaires chaque année de plus de 4 points de PIB pendant une décennie",
         "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
       },
-      "quotes_other_side": [],
+      "quotes_other_side": [
+        {
+          "archive_url": "http://web.archive.org/web/20261210064944/https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+          "date": "2026-12-19",
+          "doc_id": "d-416a8378b5f914c7",
+          "level": "S3",
+          "text": "En dessinant une trajectoire réaliste pour passer sous les 3 % de déficits en 2031",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        }
+      ],
       "history": [],
       "not_verified": [],
       "n": {
@@ -22657,5 +22699,6 @@
       "owner_review_open": false
     }
   ],
-  "source_check_sha256": "39a373ce58ebc231e7e2a933918367724f65149f8adc0b4de3de289957e7fe60"
+  "source_check_sha256": "39a373ce58ebc231e7e2a933918367724f65149f8adc0b4de3de289957e7fe60",
+  "refused_condition_sha256": "12090e3c7eb1cb4029e55b8c5cf1d790faa63c849f63d1149a3801270f05fc3c"
 }

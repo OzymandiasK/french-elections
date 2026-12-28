@@ -32,21 +32,21 @@
     "total_stance_slots": 480,
     "non_null_stance_count": 375,
     "null_stance_count": 105,
-    "unique_verified_urls": 221,
-    "live_http_200_verified_urls": 221,
+    "unique_verified_urls": 222,
+    "live_http_200_verified_urls": 222,
     "ches_benchmark_candidates_count": 9,
     "ches_citation": "Rovny, J., Polk, J., Bakker, R., Hooghe, L., Jolly, S., Marks, G., Steenbergen, M., & Vachudova, M. A. (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe. Electoral Studies, 97, 102981. https://doi.org/10.1016/j.electstud.2025.102981",
     "ches_all_40_summary": {
       "benchmarked_candidate_count": 9,
-      "economic_x_pearson_r": 0.9459,
-      "economic_x_spearman_rho": 0.8667,
-      "economic_x_mae": 0.1297,
-      "economic_x_median_ae": 0.0788,
-      "galtan_y_pearson_r": 0.9781,
+      "economic_x_pearson_r": 0.9445,
+      "economic_x_spearman_rho": 0.8333,
+      "economic_x_mae": 0.1283,
+      "economic_x_median_ae": 0.0969,
+      "galtan_y_pearson_r": 0.9751,
       "galtan_y_spearman_rho": 0.9833,
-      "galtan_y_mae": 0.1115,
+      "galtan_y_mae": 0.1175,
       "galtan_y_median_ae": 0.1144,
-      "mean_euclidean_delta": 0.2069,
+      "mean_euclidean_delta": 0.2107,
       "median_euclidean_delta": 0.1851,
       "min_euclidean_delta": 0.0161,
       "max_euclidean_delta": 0.4172
@@ -54,13 +54,13 @@
     "item_stance_variances": {
       "q-core-01": 0.7273,
       "q-core-02": 0.1942,
-      "q-core-03": 0.5608,
+      "q-core-03": 0.5833,
       "q-core-04": 0.595,
       "q-core-05": 0.1225,
       "q-core-06": 0.4219,
       "q-core-07": 0.2314,
       "q-core-08": 0.3525,
-      "q-core-09": 0.3223,
+      "q-core-09": 0.3099,
       "q-core-10": 0.7273,
       "q-core-11": 0.61,
       "q-core-12": 0.4125,
@@ -72,7 +72,7 @@
       "q-deep-03": 0.96,
       "q-deep-04": 0.5661,
       "q-deep-05": 0.5273,
-      "q-deep-06": 0.4,
+      "q-deep-06": 0.34,
       "q-deep-07": 0.2727,
       "q-deep-08": 0.4961,
       "q-deep-09": 0.2222,
@@ -81,7 +81,7 @@
       "q-deep-12": 0.4025,
       "q-deep-13": 0.3398,
       "q-deep-14": 0.64,
-      "q-deep-15": 0.4444,
+      "q-deep-15": 0.3951,
       "q-deep-16": 0.0347,
       "q-deep-17": 0.24,
       "q-deep-18": 0.4592,
@@ -648,13 +648,14 @@
       },
       {
         "candidate_id": "glucksmann",
-        "stance": 0.5,
+        "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent la demande en partie, mais refusent le moyen ou la concession de l’item. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the demand in part, but refuse the means or the concession of the item. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
-          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+          "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+          "https://glucks2027.fr/revolution-ecologique/200-milliards/"
         ],
         "verbatim_quote_fr": "Libérer des marges de manœuvre en supprimant les dépenses inefficaces",
         "linked_claim_ids": []
@@ -1589,10 +1590,10 @@
       },
       {
         "candidate_id": "philippe",
-        "stance": 0.5,
+        "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent la demande en partie, mais refusent le moyen ou la concession de l’item. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the demand in part, but refuse the means or the concession of the item. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
           "https://horizonsleparti.fr/wp-content/uploads/2026/02/Plaidoyer-Jeunes-Horizons.pdf"
@@ -3373,13 +3374,14 @@
     "q-deep-06": [
       {
         "candidate_id": "lepen",
-        "stance": 0.5,
+        "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 28 novembre 2026 (site de campagne ou programme signé).",
-          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the item in part. Quote with an estimated date: 28 November 2026 (campaign site or signed programme)."
+          "fr": "Protocole de recherche v1, recherche complémentaire du 19 décembre 2026 (déclarations depuis 2022) : les déclarations retenues soutiennent la demande en partie, mais refusent le moyen ou la concession de l’item. Citation de date estimée : 28 novembre 2026 (site de campagne ou programme signé).",
+          "en": "Retrieval protocol v1, supplement search of 19 December 2026 (statements since 2022): the selected statements support the demand in part, but refuse the means or the concession of the item. Quote with an estimated date: 28 November 2026 (campaign site or signed programme)."
         },
         "source_urls": [
-          "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne"
+          "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+          "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
         ],
         "verbatim_quote_fr": "La Banque centrale européenne devrait financer à taux favorable des investissements d’avenir : ruptures technologiques et neutralité carbone, une politique parfaitement compatible avec son mandat actuel.",
         "linked_claim_ids": []
@@ -3479,13 +3481,14 @@
       },
       {
         "candidate_id": "villepin",
-        "stance": 0.5,
+        "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent la demande en partie, mais refusent le moyen ou la concession de l’item. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the demand in part, but refuse the means or the concession of the item. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
-          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html",
+          "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         ],
         "verbatim_quote_fr": "des engagements d’investissements publics supplémentaires chaque année de plus de 4 points de PIB pendant une décennie",
         "linked_claim_ids": []
@@ -4823,13 +4826,14 @@
       },
       {
         "candidate_id": "attal",
-        "stance": 0.5,
+        "stance": 0.0,
         "rationale": {
-          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent l’item en partie. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
-          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the item in part. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
+          "fr": "Protocole de recherche v1, gel du 19 décembre 2026 : les déclarations retenues soutiennent la demande en partie, mais refusent le moyen ou la concession de l’item. Citation de date estimée : 19 décembre 2026 (texte du parti dirigé par le candidat).",
+          "en": "Retrieval protocol v1, freeze of 19 December 2026: the selected statements support the demand in part, but refuse the means or the concession of the item. Quote with an estimated date: 19 December 2026 (text of the party that the candidate leads)."
         },
         "source_urls": [
-          "https://parti-renaissance.fr/nos-ambitions/sanctionner-avec-les-travaux-dinteret-general"
+          "https://parti-renaissance.fr/nos-ambitions/sanctionner-avec-les-travaux-dinteret-general",
+          "https://doc.attal.app/programme.pdf"
         ],
         "verbatim_quote_fr": "la généralisation des travaux d’intérêt général (TIG) imposés par le maire",
         "linked_claim_ids": []
@@ -6444,8 +6448,8 @@
   },
   "computed_coordinates_preview": {
     "lepen": {
-      "x": 0.1212,
-      "y": -0.6667,
+      "x": 0.1515,
+      "y": -0.6806,
       "coded_item_count": 31,
       "null_item_count": 9,
       "coverage_pct": 77.5,
@@ -6456,8 +6460,8 @@
           "item_count": 4
         },
         "budget_debt": {
-          "x": 0.4,
-          "y": 0.5,
+          "x": 0.5,
+          "y": 0.0,
           "item_count": 5
         },
         "health": {
@@ -6493,12 +6497,12 @@
       },
       "ches_reference_x": 0.2,
       "ches_reference_y": -0.6727,
-      "ches_dx": -0.0788,
-      "ches_dy": 0.006,
-      "ches_delta": 0.079,
+      "ches_dx": -0.0485,
+      "ches_dy": -0.0079,
+      "ches_delta": 0.0491,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,079 (ΔX = -0,079, ΔY = +0,006).",
-        "en": "CHES delta: d = 0.079 (ΔX = -0.079, ΔY = +0.006)."
+        "fr": "Écart CHES : d = 0,049 (ΔX = -0,048, ΔY = -0,008).",
+        "en": "CHES delta: d = 0.049 (ΔX = -0.048, ΔY = -0.008)."
       }
     },
     "melenchon": {
@@ -6615,7 +6619,7 @@
       "calibration_notes": null
     },
     "glucksmann": {
-      "x": -0.3939,
+      "x": -0.4242,
       "y": 0.3269,
       "coded_item_count": 26,
       "null_item_count": 14,
@@ -6627,7 +6631,7 @@
           "item_count": 3
         },
         "budget_debt": {
-          "x": -0.125,
+          "x": -0.25,
           "y": 0.5,
           "item_count": 4
         },
@@ -6664,17 +6668,17 @@
       },
       "ches_reference_x": -0.3273,
       "ches_reference_y": 0.4545,
-      "ches_dx": -0.0666,
+      "ches_dx": -0.0969,
       "ches_dy": -0.1276,
-      "ches_delta": 0.1439,
+      "ches_delta": 0.1602,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,144 (ΔX = -0,067, ΔY = -0,128).",
-        "en": "CHES delta: d = 0.144 (ΔX = -0.067, ΔY = -0.128)."
+        "fr": "Écart CHES : d = 0,160 (ΔX = -0,097, ΔY = -0,128).",
+        "en": "CHES delta: d = 0.160 (ΔX = -0.097, ΔY = -0.128)."
       }
     },
     "philippe": {
-      "x": 0.3462,
-      "y": -0.3919,
+      "x": 0.359,
+      "y": -0.4189,
       "coded_item_count": 35,
       "null_item_count": 5,
       "coverage_pct": 87.5,
@@ -6700,8 +6704,8 @@
           "item_count": 5
         },
         "energy_climate": {
-          "x": 0.25,
-          "y": -0.2143,
+          "x": 0.375,
+          "y": -0.3571,
           "item_count": 4
         },
         "europe_foreign": {
@@ -6722,12 +6726,12 @@
       },
       "ches_reference_x": 0.36,
       "ches_reference_y": -0.06,
-      "ches_dx": -0.0138,
-      "ches_dy": -0.3319,
-      "ches_delta": 0.3322,
+      "ches_dx": -0.001,
+      "ches_dy": -0.3589,
+      "ches_delta": 0.3589,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,332 (ΔX = -0,014, ΔY = -0,332).",
-        "en": "CHES delta: d = 0.332 (ΔX = -0.014, ΔY = -0.332)."
+        "fr": "Écart CHES : d = 0,359 (ΔX = -0,001, ΔY = -0,359).",
+        "en": "CHES delta: d = 0.359 (ΔX = -0.001, ΔY = -0.359)."
       }
     },
     "retailleau": {
@@ -6790,7 +6794,7 @@
     },
     "attal": {
       "x": 0.3537,
-      "y": 0.0125,
+      "y": -0.0125,
       "coded_item_count": 37,
       "null_item_count": 3,
       "coverage_pct": 92.5,
@@ -6832,18 +6836,18 @@
         },
         "security_justice": {
           "x": 0.0,
-          "y": -0.25,
+          "y": -0.375,
           "item_count": 4
         }
       },
       "ches_reference_x": 0.2364,
       "ches_reference_y": 0.1818,
       "ches_dx": 0.1173,
-      "ches_dy": -0.1693,
-      "ches_delta": 0.2059,
+      "ches_dy": -0.1943,
+      "ches_delta": 0.2269,
       "calibration_notes": {
-        "fr": "Écart CHES : d = 0,206 (ΔX = +0,117, ΔY = -0,169).",
-        "en": "CHES delta: d = 0.206 (ΔX = +0.117, ΔY = -0.169)."
+        "fr": "Écart CHES : d = 0,227 (ΔX = +0,117, ΔY = -0,194).",
+        "en": "CHES delta: d = 0.227 (ΔX = +0.117, ΔY = -0.194)."
       }
     },
     "zemmour": {
@@ -6950,8 +6954,8 @@
       "calibration_notes": null
     },
     "villepin": {
-      "x": -0.0556,
-      "y": 0.4545,
+      "x": -0.0278,
+      "y": 0.4318,
       "coded_item_count": 26,
       "null_item_count": 14,
       "coverage_pct": 65.0,
@@ -6962,8 +6966,8 @@
           "item_count": 4
         },
         "budget_debt": {
-          "x": 0.2,
-          "y": 0.5,
+          "x": 0.3,
+          "y": 0.0,
           "item_count": 5
         },
         "health": {

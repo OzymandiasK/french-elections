@@ -8,7 +8,7 @@
     "tier_accuracy": 0.5357142857142857
   },
   "citation_gate_pass_rate": 1.0,
-  "corpus_version": "0.3.4",
+  "corpus_version": "0.3.6",
   "counterfactual_framing": {
     "max_framing_delta": 100.0,
     "mean_framing_delta": 7.125,
@@ -146,7 +146,7 @@
     "symmetry_index": 0.7950619061330262
   },
   "french_typography_issue_count": 0,
-  "generated_at": "2026-12-27T13:16:00.663934Z",
+  "generated_at": "2026-12-28T20:56:24.237825Z",
   "inter_rater_reliability": {
     "abstention_agreement": 0.9130434782608695,
     "escalation_rate": 0.4492753623188406,
@@ -164,7 +164,7 @@
     "fr": "Audit psychométrique du quiz (validé) : 40 items (cœur = 15, polarité +1 = 8 / -1 = 7, fuites d’identité = 0) ; IRR combinée lots 001 + 002 + 004 (125 paires numériques) : α de Krippendorff = 0,909, |ΔS| moyen = 8,02 pts, biais signé (Gemini − Claude) = +0,74 pts, taux d’escalade = 44,9 % (+ 12 paires avec une seule note et 1 paire(s) sans note, accord sur l’abstention = 0,913, α des bandes (nominal) = 0,383 ; 13 affirmations normatives non notées) ; Symétrie de couverture (validée, indice = 0,795, 0 lacune bloquante) : 11 candidats sur 12 couvrent 8/8 domaines et 1 programme partiel documenté (riner, 4/8 domaines) ; Étalonnage v3 combiné Gemini × Claude (Contrat A strict, 28 items ; notées à nouveau le 20/12/2026 avec la consigne actuelle de l’étape 3) : MAE = 8,25 pts, max = 100,00 pts (sur les 25 items numériques : MAE = 1,24 pt, dérive max = 11,00 pts) ; Cadrage contrefactuel v3 combiné (28 paires, biais moyen = 1,91 pt ; notées à nouveau le 20/12/2026 avec la consigne actuelle de l’étape 3) : sur les 27 paires non asymétriques, |Δ| moyen = 3,69 pts, max = 20,50 pts, biais = -1,72 pt, α = 0,986 (non validé)."
   },
   "overall_passed": false,
-  "report_id": "audit-v0.3.4",
+  "report_id": "audit-v0.3.6",
   "total_candidates": 12,
   "total_citations": 1129,
   "total_claims": 151
