@@ -4,7 +4,7 @@ All notable project milestones, methodology revisions, and architectural updates
 
 ---
 
-## [v0.3.6] — candidate, not deployed (branch `claude/retrieval-part-a-be9d48`, waits for the owner's local review)
+## [v0.3.6] — both sides of a mixed position (2026-12-28)
 
 ### Changed — positions (deviation 52)
 - Five positions go from +0.5 to 0, because the candidate supports the demand only in part and refuses the condition of the statement: attal q-deep-15, glucksmann q-core-03, lepen q-deep-06, philippe q-core-09, villepin q-deep-06. The totals stay at 375 values and 105 `null`.
